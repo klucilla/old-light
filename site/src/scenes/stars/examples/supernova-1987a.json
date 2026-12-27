@@ -1,0 +1,169 @@
+{
+  "phrase": {
+    "en": "In January it was not here. In February it was. What happened?",
+    "pt": "Em janeiro isto não estava aqui. Em fevereiro, estava. O que aconteceu?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#d8d6cc",
+  "clipSeconds": 14.4,
+  "story": [
+    {
+      "en": "A star blew itself apart. Harvard photographed the place on 26 January 1987 and found nothing odd. The next plate with it, on 24 February, was taken about a day after the light of the explosion reached Earth.",
+      "pt": "Uma estrela se despedaçou. Harvard fotografou o lugar em 26 de janeiro de 1987 e não havia nada de estranho. A chapa de 24 de fevereiro é de cerca de um dia depois de a luz da explosão chegar à Terra."
+    },
+    {
+      "en": "The colour side dives into the same spot, as the Hubble telescope saw it many years later. The ring is gas that the star had thrown off about 20,000 years before, lit up by the explosion.",
+      "pt": "O lado colorido mergulha no mesmo ponto, como o telescópio Hubble o viu muitos anos depois. O anel é gás que a estrela tinha soltado uns 20 mil anos antes, aceso pela explosão."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "How long did it last?",
+        "pt": "Quanto tempo durou?"
+      },
+      "text": [
+        {
+          "en": "These are the plates of the film. The blot is easy to see for more than a year, and by June 1989 the place looks as it did before.",
+          "pt": "Estas são as chapas do filme. A mancha é fácil de ver por mais de um ano, e em junho de 1989 o lugar parece o de antes."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Plate",
+            "pt": "Chapa"
+          },
+          {
+            "en": "What it shows",
+            "pt": "O que mostra"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "1909, 1938, 1946",
+              "pt": "1909, 1938, 1946"
+            },
+            {
+              "en": "Only ordinary stars",
+              "pt": "Só estrelas comuns"
+            }
+          ],
+          [
+            {
+              "en": "26 January 1987",
+              "pt": "26 de janeiro de 1987"
+            },
+            {
+              "en": "Nothing new",
+              "pt": "Nada de novo"
+            }
+          ],
+          [
+            {
+              "en": "24 February 1987",
+              "pt": "24 de fevereiro de 1987"
+            },
+            {
+              "en": "The explosion",
+              "pt": "A explosão"
+            }
+          ],
+          [
+            {
+              "en": "April 1988",
+              "pt": "Abril de 1988"
+            },
+            {
+              "en": "Fading",
+              "pt": "Apagando"
+            }
+          ],
+          [
+            {
+              "en": "June and September 1989",
+              "pt": "Junho e setembro de 1989"
+            },
+            {
+              "en": "Gone",
+              "pt": "Sumiu"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "en": "The plates, the dates and the colour photos are real. Contrast was raised so the stars show up. The dive on the colour side joins three photos of the same place, each one closer: one from a telescope in Australia and two from Hubble, taken in 2006 (the ring) and 2017. We only changed their size and turned them.",
+    "pt": "As chapas, as datas e as fotos coloridas são reais. O contraste foi aumentado para as estrelas aparecerem. O mergulho no lado colorido junta três fotos do mesmo lugar, cada uma mais de perto: uma de um telescópio na Austrália e duas do Hubble, de 2006 (o anel) e de 2017. Só mudamos o tamanho e giramos as fotos."
+  },
+  "limits": [
+    {
+      "en": "The colour side ends about 100 times closer than the glass side. At the scale of the plate, the ring would be smaller than a dot.",
+      "pt": "O lado colorido termina umas 100 vezes mais perto que o lado de vidro. Na escala da chapa, o anel seria menor que um ponto."
+    },
+    {
+      "en": "The dates are real, but the film runs fast: each plate stays for about half a second.",
+      "pt": "As datas são reais, mas o filme corre: cada chapa fica cerca de meio segundo."
+    },
+    {
+      "en": "The plates before 1987 come from bigger telescopes, so they show more stars. That is not a change in the sky.",
+      "pt": "As chapas de antes de 1987 são de telescópios maiores, por isso mostram mais estrelas. Não é uma mudança no céu."
+    },
+    {
+      "en": "We did not measure the explosion on the plates. It burnt the glass.",
+      "pt": "Não medimos a explosão nas chapas. Ela queimou o vidro."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The glass plates: Harvard Plate Stacks, Center for Astrophysics (DASCH, Data Release 7)",
+        "pt": "As chapas de vidro: Harvard Plate Stacks, Center for Astrophysics (DASCH, DR7)"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "Hubble photo of 2017 (ESA/Hubble, CC BY 4.0). Resized and turned",
+        "pt": "Foto do Hubble de 2017 (ESA/Hubble, CC BY 4.0). Tamanho mudado e girada"
+      },
+      "url": "https://esahubble.org/images/heic1704a/",
+      "credit": "NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics)"
+    },
+    {
+      "label": {
+        "en": "Hubble photo of the ring, December 2006 (ESA/Hubble, CC BY 4.0). Resized and turned",
+        "pt": "Foto do anel pelo Hubble, dezembro de 2006 (ESA/Hubble, CC BY 4.0). Tamanho mudado e girada"
+      },
+      "url": "https://esahubble.org/images/heic0704a/",
+      "credit": "NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics)"
+    },
+    {
+      "label": {
+        "en": "Wide colour photo: SkyMapper, Australian National University, through CDS Strasbourg",
+        "pt": "Foto colorida larga: SkyMapper, Universidade Nacional da Austrália, pelo CDS de Estrasburgo"
+      },
+      "url": "https://alasky.cds.unistra.fr/Skymapper/skymapper_color",
+      "credit": "The national facility capability for SkyMapper has been funded through ARC LIEF grant LE130100104 from the Australian Research Council, awarded to the University of Sydney, the Australian National University, Swinburne University of Technology, the University of Queensland, the University of Western Australia, the University of Melbourne, Curtin University of Technology, Monash University and the Australian Astronomical Observatory. SkyMapper is owned and operated by The Australian National University's Research School of Astronomy and Astrophysics. The survey data were processed and provided by the SkyMapper Team at ANU. The SkyMapper node of the All-Sky Virtual Observatory (ASVO) is hosted at the National Computational Infrastructure (NCI). Development and support of the SkyMapper node of the ASVO has been funded in part by Astronomy Australia Limited (AAL) and the Australian Government through the Commonwealth's Education Investment Fund (EIF) and National Collaborative Research Infrastructure Strategy (NCRIS), particularly the National eResearch Collaboration Tools and Resources (NeCTAR) and the Australian National Data Service Projects (ANDS)."
+    },
+    {
+      "label": {
+        "en": "The cut-out of the colour photo: hips2fits, CDS Strasbourg",
+        "pt": "O recorte da foto colorida: hips2fits, CDS de Estrasburgo"
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+      "credit": "This research made use of hips2fits, a service provided by CDS."
+    },
+    {
+      "label": {
+        "en": "Known variable stars: VSX, by the AAVSO",
+        "pt": "Estrelas variáveis conhecidas: VSX, da AAVSO"
+      },
+      "url": "https://vsx.aavso.org/"
+    }
+  ]
+}

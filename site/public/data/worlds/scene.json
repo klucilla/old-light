@@ -1,0 +1,46 @@
+{
+ "crater": {
+  "lat": 16.925,
+  "lon": 40.504,
+  "score": 10.5,
+  "odds": 34898
+ },
+ "view_m": 800,
+ "zoom_km": [
+  1000,
+  120,
+  4.0
+ ],
+ "fit_error_m": 1.2,
+ "rules": {
+  "threshold": 5.0,
+  "fade": 0.5
+ },
+ "searched": {
+  "known": {
+   "km2": 56.1,
+   "forward": 1,
+   "backward": 1
+  },
+  "unseen": {
+   "km2": 64.3,
+   "forward": 0,
+   "backward": 4
+  },
+  "later": {
+   "km2": 62.2,
+   "forward": 0,
+   "backward": 0
+  }
+ },
+ "photos": {
+  "1971": {
+   "id": "AS15-P-9527",
+   "credit": "NASA/JSC/Arizona State University"
+  },
+  "2009": {
+   "id": "M108971316LC",
+   "credit": "NASA/GSFC/Intuitive Machines"
+  }
+ }
+}

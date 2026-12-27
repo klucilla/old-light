@@ -66,7 +66,8 @@ for (const path of PAGES) {
   test(`${name} fits the screen and speaks both languages`, async ({ page }) => {
     await page.goto(path);
     await page.waitForSelector(SCENE);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+    // Not `innerWidth`: on phones it grows with the page, so a wide table would pass.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     const english = await page.locator('h1').first().innerText();
     await page.locator('[data-action="lang"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');

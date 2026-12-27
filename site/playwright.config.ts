@@ -6,7 +6,7 @@ const ci = !!process.env.CI;
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: true,
-  workers: 4,
+  workers: ci ? 4 : 2, // each session has 4 cores here: with 4 browsers the 3-second test measures the queue, not the page
   retries: ci ? 1 : 0,
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'list',
   timeout: 45_000,

@@ -35,7 +35,7 @@ where tran_flag = 1 and pl_insol_reflink like '%ExoFOP%'
 The likely reasons, which are our reading of the numbers and not confirmed:
 
 - In rows from SPOC, the value usually fits the star and the period. It goes wrong when the period was corrected later and the insolation was not. The comments of five candidates give the first period, and in all five the value still fits that one: TOI 6888.02, 7068.01, 7395.01, 7512.01 and 7855.01.
-- In rows from QLP, 45% of the values are more than 2 times off, also when the period is right. They seem to come from the shape of the transit.
+- In rows from QLP, 117 of the 379 planets that we could match in your table are more than 2 times off. In ExoFOP's own list it is 45% of 4,660 QLP candidates, also when the period is right. They seem to come from the shape of the transit.
 
 These two reasons do not explain every row. For TOI-6478 b, ExoFOP still lists a period of 1,462.21 days, which is the gap between two transits and 43 times the published 34.005 days, but that period would give about 0.0023 and not 0.0003. A recent preprint describes related cases among TESS candidates: Pagés Navarrete 2026, <https://arxiv.org/abs/2611.03019>.
 

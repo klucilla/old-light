@@ -22,12 +22,13 @@ The TNS is read as a guest, one page at a time, with a pause, and kept in `cache
 
 ## The photos
 
-Archive: ZTF at IRSA, table `ztf.ztf_current_meta_sci`, all public photos and filters that cover the position. Three windows of 30 days for each supernova:
+Archive: ZTF at IRSA, table `ztf.ztf_current_meta_sci`, all public photos and filters that cover the position. Windows of 30 days for each supernova:
 
 | Window | When | What for |
 | --- | --- | --- |
 | A | 395 to 365 days before T0 | zero level of the spot |
 | B | 425 to 395 days before T0 | false alarms: there is no supernova yet |
+| C | 365 to 335 days before T0 | false alarms, once more, after the rule changed (see Changes, 6) |
 | Hunt | 30 days before T0, up to 1 hour before it | the search |
 
 No more than 60 photos per window. If there are more, the hunt keeps the ones closest to T0, and A and B keep 60 evenly spread.
@@ -38,18 +39,20 @@ No more than 60 photos per window. If there are more, the hunt keeps the ones cl
 - Position: median of the public ZTF alerts within 3 arcseconds, from ALeRCE. Without alerts, the TNS position. The script does not show the date of the alerts at this step.
 - Brightness: fit of the point shape that ZTF publishes for that image, at the fixed position, minus the median of window A in the same field, chip, quadrant and filter. With fewer than 3 photos in A, nothing is subtracted, and the table says so.
 - Noise: spread of the same fit on empty spots 8 to 40 arcseconds away in the same cutout, so that the light of the galaxy counts.
+- Restless spots: the signal is divided by the spread of the signals of window A at that spot (1.48 times the median distance from their median), never by less than 1. The same formula for all 50 (see Changes, 6).
 - **Hit:** signal at least 5 times the noise, peak within 1.5 arcseconds of the position, and signal-to-noise higher than in every photo of window A of the same supernova.
 
 ## False alarms, measured first
 
-1. Windows A and B are measured before the hunt window.
-2. The number of hits in B, scaled to the number of photos in the hunt, is the expected number of false hits. **If it is 1 or more, the cut of 5 goes up in steps of 0.5 until it is below 1.** The final cut gets its own commit before the hunt window is opened.
+1. Windows A, B and C are measured before the hunt window.
+2. The number of hits in C (it was B, see Changes, 6), scaled to the number of photos in the hunt, is the expected number of false hits. **If it is 1 or more, the cut of 5 goes up in steps of 0.5 until it is below 1.** The final cut gets its own commit before the hunt window is opened.
 3. In the same cutouts, 20 empty spots go through the same cut.
 4. Fake stars of known brightness are planted 8 to 40 arcseconds away, to learn how faint a star the search can see.
 
 ## What counts
 
 - **Seen before T0:** two hits in different photos, or one hit with a signal of 10 times the noise or more. For a single hit, no known asteroid within 10 arcseconds, from SkyBoT.
+- With fewer than 3 usable photos in window A, any hit is only a lead: old light at the spot could pass for the star.
 - One weaker hit alone is a lead. It goes in the table, not in the count.
 - **Already known** if any of these shows the supernova at that time or before, asked in this order: the TNS page, the public ZTF alerts (ALeRCE), papers in ADS.
 - **Before the word "candidate"**, three more checks: whether a paper we lean on has an erratum ("updated-by" in Crossref); whether a list that lives on GitHub (such as the Open Supernova Catalog) already has the photo in a proposed fix, merged or not; and whatever we could not read goes under "What was not read" in this file. Whoever noticed first gets the credit, with the link.
@@ -57,7 +60,7 @@ No more than 60 photos per window. If there are more, the hunt keeps the ones cl
 
 ## What counts as searched
 
-The archive answered for the three windows, even if it had no photo. The table also says how many supernovas had photos in the hunt window. If the archive did not answer, the supernova is "not checked" and does not count.
+The archive answered for all the windows, even if it had no photo. The table also says how many supernovas had photos in the hunt window. If the archive did not answer, the supernova is "not checked" and does not count.
 
 ## Answer key
 
@@ -80,3 +83,4 @@ All made on 27 December 2026. The first two came before the list was opened and 
 3. **Two supernovas with redshift 0 left the list.** The rule says "no redshift, no place in the list". The BTS list writes 0.0 for SN 2021ok and SN 2023bry, and nothing is at distance zero: it is a missing number, not a near supernova. The next two in the same order took their places. This came after the list was seen and while the control windows were being measured, but **no photo from the 30 days before any T0 had been opened**. The control photos of the two that left are not counted.
 4. **Three more checks before the word "candidate".** Added under "What counts" when the project's rule changed. It can only turn a candidate into "already known", never the other way. No photo from the 30 days before any T0 had been opened.
 5. **Details of the count, written down before the hunt window was opened.** "Two hits in different photos" means two different exposures: where two ZTF fields overlap, the same exposure is in the archive twice. If even one photo of a supernova has no answer after several tries, that supernova is "not checked".
+6. **Restless spots, and a new control window.** The first try followed the rule to the letter and gave a cut of 59 instead of 5. One spot did it alone: SN 2024muv, beside the bright core of its galaxy. The core does not subtract well there and leaves a white lobe and a black lobe, up to 65 times the noise measured 8 to 40 arcseconds away, a year before the star. The other supernovas together had no hit in B at the cut of 5. With 59 the search would be nearly blind, and "50 searched, nothing found" would mislead. So the signal is now divided by how restless the spot is, measured in window A alone, with one formula for every supernova. Window B had already been seen when this was decided, so it can't judge the new rule. **Window C, which nobody had looked at, sets the cut and the false alarm number.** This text was committed before C was measured, and before any photo from the 30 days before any T0 was opened.

@@ -54,6 +54,16 @@ def test_the_verdict_follows_the_rule():
     assert hunt.verdict(0, 9, [hit("a", 6), hit("b", 6)]) == "seen"
     assert hunt.verdict(0, 9, [hit("a", 11)]) == "seen"
     assert hunt.verdict(0, 9, [hit("a", 11)], rock=True) == "nothing"
+    assert hunt.verdict(0, 9, [hit("a", 50), hit("b", 50)], history=False) == "lead"
+
+
+def test_a_restless_spot_needs_a_louder_star():
+    """The core of a bright galaxy never subtracts well, as at SN 2024muv: 30 up, 30 down, a year before the star."""
+    jumps = [photo("A", f, pid=str(n)) for n, f in enumerate((-30, 30, -28, 31, -33, 29, 0))]
+    calm = [photo("A", f, pid=str(n)) for n, f in enumerate((-1, 1, 0, 0.5, -0.5, 1, 0))]
+    new = photo("hunt", 60, pid="99")
+    assert not hunt.hits(hunt.signals([dict(r) for r in [*jumps, new]]), "hunt", 5)
+    assert hunt.hits(hunt.signals([dict(r) for r in [*calm, new]]), "hunt", 5)
 
 
 def test_the_first_detection_in_the_tns_is_not_always_the_first_report():

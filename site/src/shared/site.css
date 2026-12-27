@@ -30,6 +30,7 @@ button{font:inherit;cursor:pointer}
 .note{position:absolute;z-index:1;top:18px;right:18px;padding:6px 11px;background:rgba(19,14,22,.86);color:var(--white);font-size:14px;line-height:1.35;pointer-events:none}
 .pill{display:inline-block;min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:22px;background:var(--white);color:var(--silver);font:600 16px/1.4 var(--modern);text-decoration:none}
 .pill:hover{background:#fff}
+.help-stop{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill[aria-disabled="true"]{cursor:progress}
 .bar{position:fixed;z-index:3;top:18px;right:max(18px,env(safe-area-inset-right));display:flex;gap:10px}
 .hero .bar{position:absolute}

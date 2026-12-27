@@ -1,0 +1,36 @@
+name: I checked one of your findings
+description: "Tell us if it holds or falls apart. Pode escrever em português."
+title: "Check: "
+labels: [help wanted]
+body:
+  - type: input
+    id: claim
+    attributes:
+      label: Which finding? / Qual achado?
+      description: The name of its file in the claims folder.
+      placeholder: asteroids-20200114
+    validations:
+      required: true
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: What do you think now? / O que você acha agora?
+      options:
+        - It holds / Continua de pé
+        - It does not hold / Não se sustenta
+        - It was already known / Já era conhecido
+        - I am not sure yet / Ainda não sei
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How did you check it? / Como você conferiu?
+      description: Which data, which calculation or which paper. Links help a lot. Quais dados, qual conta ou qual artigo. Links ajudam muito.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: May we credit you? How? / Podemos dar o crédito a você? Como?
+      description: Leave it empty if you prefer not to be named. Deixe vazio se preferir não aparecer.

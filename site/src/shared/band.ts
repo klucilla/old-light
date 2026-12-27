@@ -1,19 +1,31 @@
-/** The light band: the one gesture of the whole site. It knows nothing about what is drawn. */
+/** The light band: the sideways gesture of the whole site. Up and down belong to the parade. It knows nothing about what is drawn. */
 import { clamp } from './paint';
 
 export const MIN = 0.02;
 export const MAX = 0.98;
 const STEP = 0.03;
+/** How far a finger goes before we know if it moves the band or the page, in pixels. */
+const SLACK = 8;
 
 /** Where a key press takes the band, or null when the key means nothing here. */
 export function keyMove(p: number, key: string): number | null {
-  if (key === 'ArrowLeft' || key === 'ArrowDown') return clamp(p - STEP, MIN, MAX);
-  if (key === 'ArrowRight' || key === 'ArrowUp') return clamp(p + STEP, MIN, MAX);
-  if (key === 'PageDown') return clamp(p - 0.2, MIN, MAX);
-  if (key === 'PageUp') return clamp(p + 0.2, MIN, MAX);
+  if (key === 'ArrowLeft') return clamp(p - STEP, MIN, MAX);
+  if (key === 'ArrowRight') return clamp(p + STEP, MIN, MAX);
   if (key === 'Home') return MIN;
   if (key === 'End') return MAX;
   return null;
+}
+
+/** What a key asks for: a step to another example, a step of the light band, or nothing. */
+export function keyMeaning(e: Pick<KeyboardEvent, 'key' | 'shiftKey'>): 'next' | 'previous' | 'left' | 'right' | null {
+  switch (e.key) {
+    case 'ArrowDown': case 'PageDown': return 'next';
+    case 'ArrowUp': case 'PageUp': return 'previous';
+    case ' ': return e.shiftKey ? 'previous' : 'next';
+    case 'ArrowLeft': return 'left';
+    case 'ArrowRight': return 'right';
+    default: return null;
+  }
 }
 
 /** The band's own motion when a scene has no `path`. */
@@ -24,17 +36,20 @@ export class LightBand {
   p = 0.5;
   /** True while a finger or the mouse holds the band. */
   held = false;
-  /** True after the space bar stops the automatic motion. */
+  /** True after Enter stops the automatic motion. */
   paused = false;
   /** When a person last moved the band, in seconds. */
   touched = -Infinity;
   readonly grip = document.createElement('div');
 
+  /** Without `hands` the band only moves by itself, as on the cards of the home page. */
   constructor(
     area: HTMLElement,
     private readonly section: HTMLElement,
     private readonly moved: () => void,
+    hands: boolean,
   ) {
+    if (!hands) return;
     const { grip } = this;
     grip.className = 'grip';
     grip.tabIndex = 0;
@@ -48,23 +63,42 @@ export class LightBand {
       const box = area.getBoundingClientRect();
       this.move((e.clientX - box.left) / box.width);
     };
-    area.addEventListener('pointerdown', (e) => {
-      if (e.button || (e.target as Element).closest('a,button')) return;
+    // A finger may be on its way up to the next example, so it only takes the band once it goes sideways, or on a tap
+    let from: number | null = null;
+    const take = (e: PointerEvent) => {
+      from = null;
       this.held = true;
       area.setPointerCapture(e.pointerId);
       follow(e);
+    };
+    area.addEventListener('pointerdown', (e) => {
+      if (e.button || (e.target as Element).closest('a,button')) return;
+      if (e.pointerType === 'touch' && !grip.contains(e.target as Element)) from = e.clientX;
+      else take(e);
     });
-    area.addEventListener('pointermove', (e) => this.held && follow(e));
-    for (const end of ['pointerup', 'pointercancel'] as const) area.addEventListener(end, () => (this.held = false));
+    area.addEventListener('pointermove', (e) => {
+      if (this.held) follow(e);
+      else if (from !== null && Math.abs(e.clientX - from) > SLACK) take(e);
+    });
+    area.addEventListener('pointerup', (e) => from !== null && follow(e));
+    for (const end of ['pointerup', 'pointercancel'] as const)
+      area.addEventListener(end, () => {
+        from = null;
+        this.held = false;
+      });
     grip.addEventListener('keydown', (e) => {
-      if (e.key === ' ') this.paused = !this.paused;
-      else {
-        const to = keyMove(this.p, e.key);
-        if (to === null) return;
-        this.move(to);
-      }
+      if (e.key === 'Enter') this.paused = !this.paused;
+      else if (!this.press(e.key)) return;
       e.preventDefault();
     });
+  }
+
+  /** Moves the band as a key asks. False when the key means nothing here. */
+  press(key: string): boolean {
+    const to = keyMove(this.p, key);
+    if (to === null) return false;
+    this.move(to);
+    return true;
   }
 
   label(text: string): void {
@@ -76,6 +110,12 @@ export class LightBand {
     this.p = clamp(p, MIN, MAX);
     this.touched = performance.now() / 1000;
     this.moved();
+  }
+
+  /** Forgets the visitor, so that the scene starts over with the band moving by itself. */
+  reset(): void {
+    this.touched = -Infinity;
+    this.paused = false;
   }
 
   /** Tells the page where the band is, so text can change side with it. */

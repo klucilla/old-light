@@ -1,17 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { MODULES, readContent } from '../../pages.ts';
 
 test.skip(({ isMobile }) => isMobile, 'the video is the same on every screen');
 
-for (const id of ['planets', 'witness', 'stars', 'asteroids', 'worlds']) {
+for (const id of MODULES) {
+  const example = readContent(id).examples[0]!;
   test(`${id} saves a video that plays`, async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto(`${id}/`);
-    await page.waitForSelector('.solo[data-ready="true"]');
+    await page.waitForSelector(`#${example}[data-ready="true"]`);
     const saved = page.waitForEvent('download', { timeout: 110_000 });
-    await page.locator('.layer.old [data-action="clip"]').dispatchEvent('click');
+    await page.locator(`#${example} [data-action="clip"]`).dispatchEvent('click');
     const download = await saved;
-    expect(download.suggestedFilename()).toMatch(new RegExp(`^old-light-${id}\\.(mp4|webm)$`));
+    expect(download.suggestedFilename()).toMatch(new RegExp(`^old-light-${example}\\.(mp4|webm)$`));
     const file = await readFile((await download.path())!);
     expect(file.length).toBeGreaterThan(100_000);
     expect(file.length).toBeLessThan(16_000_000); // small enough for chat apps

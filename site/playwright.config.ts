@@ -11,7 +11,7 @@ export default defineConfig({
   reporter: ci ? [['list'], ['html', { open: 'never' }]] : 'list',
   timeout: 45_000,
   use: {
-    baseURL: `http://localhost:${port}/old-light/`,
+    baseURL: `http://localhost:${port}/`,
     // Locally the tests use the Chrome that is already installed.
     channel: ci ? undefined : 'chrome',
     screenshot: 'only-on-failure',

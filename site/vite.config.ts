@@ -5,7 +5,7 @@ import { MODULES, pages } from './pages.ts';
 const root = import.meta.dirname;
 
 export default defineConfig({
-  base: '/old-light/',
+  base: '/',
   plugins: [pages()],
   server: { port: 5170 },
   preview: { port: 5170 },

@@ -2,6 +2,55 @@
 
 Decidido pelo dono em 27/12/2026. **Só registro: nada daqui começa antes da PARADA 2.**
 
+## Primeira ferramenta para visitantes: "Adote um asteroide"
+
+Para quem não entende nada de astronomia e se encanta com o que vê. Vale a regra "teste da avó", do `CLAUDE.md`.
+
+**O caminho**
+
+1. Escolher pela história: o tamanho comparado com coisas do dia a dia e a data da descoberta.
+2. Assistir às fotos se somando.
+3. Responder a uma pergunta só: "Você vê um ponto no círculo?"
+4. Levar uma certidão com o nome e um vídeo. O nome fica só no aparelho da pessoa.
+
+**Só inéditos.** A pessoa nunca vê uma busca que já tem resposta. Entram dois tipos:
+
+- Foto antiga nunca olhada de um asteroide próximo da Terra que já tem nome.
+- Pedaço de céu nunca procurado, onde pode surgir um sem nome.
+
+Antes de entrar na fila, confira no MPC e nos nossos registros se alguém já achou. Na tela, diga "até onde sabemos".
+
+**A fila**
+
+- Cada pedaço passa por 5 pessoas e sai. No ar ficam até 100 pedaços.
+- Se acabar, a página diz que acabou por hoje. Não repete.
+- Uma exceção: um exemplo real e conhecido, de 5 segundos, marcado como "exemplo".
+
+**Quando não aparece nada.** Muitas buscas vão terminar sem ponto. Assistir tem de ser bonito por si só, e o final precisa valer: "Você está entre as primeiras pessoas a procurar aqui".
+
+**Modo contemplar.** Tela cheia. O programa procura sozinho, um pedaço depois do outro, com um som discreto quando algo aparece. Botão de parar sempre visível.
+
+**Sem susto.** Só entram asteroides fora das listas de risco da NASA (Sentry) e da ESA, e a tela diz isso.
+
+**Por trás**
+
+- **Gabarito, só nos testes e nunca na tela:** achar de novo o 2021 DG1 e o 2025 FU24, que [um artigo](https://arxiv.org/abs/2510.07588) já encontrou em fotos antigas do ZTF.
+- **De onde vem a fila:** o mesmo artigo conta 2.676 asteroides próximos da Terra com chance de estar nessas fotos. Não achamos a lista publicada, então refaça a conta com a base da NASA/JPL. A receita dele: descobertos depois do começo do ZTF, com 5 fotos ou mais em que o brilho basta para entrar nos catálogos de sinal fraco.
+- **"Confira um achado" é o motor:** todo ponto passa pelos testes de real, já conhecido ou acaso antes de entrar em `claims/`.
+
+**Primeiro passo, da luz-4-asteroides**, depois do candidato e da placa de vídeo: pegar 10 asteroides da fila com órbita boa o bastante para a busca caber em poucos MB e medir quantos aparecem. Esse número decide se a ideia funciona.
+
+**Onde guardar as respostas.** Vai exigir um servidor pequeno, gratuito e fora dos servidores do dono. Nada foi criado. Limites lidos nas páginas oficiais em 27/12/2026:
+
+| Opção | De graça | Se passar do limite | Ponto fraco |
+| --- | --- | --- | --- |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/limits/) com [D1](https://developers.cloudflare.com/d1/platform/pricing/) | 100 mil visitas e 100 mil linhas gravadas por dia, 5 GB | dá erro até o dia seguinte, sem cobrar | é preciso escrever um programa pequeno |
+| [Firebase Firestore](https://firebase.google.com/docs/firestore/quotas) | 20 mil gravações e 50 mil leituras por dia, 1 GB | para de funcionar, sem cobrar. As páginas oficiais divergem: volta no dia seguinte ou só no mês seguinte | é do Google, e o navegador fala direto com o banco |
+| [Deno Deploy](https://deno.com/deploy/pricing) | 1 milhão de visitas por mês, 1 GB | não conferido | menos conhecido |
+| [Supabase](https://supabase.com/pricing) | 500 MB, 2 projetos | não conferido | o projeto dorme depois de 1 semana sem uso |
+
+Sugestão da luz-0-maestro: Cloudflare Workers com D1. É a que mais aguenta sem custo e não dorme.
+
 ## Uma ação do visitante por página
 
 | Página | O que a pessoa faz |
@@ -64,6 +113,8 @@ O dono do projeto, ORCID [0009-0002-4519-5457](https://orcid.org/0009-0002-4519-
 
 Notas da luz-0-maestro, 27/12/2026.
 
+- **Duas ações pedem o que o "teste da avó" proíbe.** Em Planetas, digitar um planeta e conferir números. Na Testemunha, dizer onde e quando fotografou. Falta o dono decidir como ficam.
+- **A regra "Sem servidor" do `CLAUDE.md`** muda quando as respostas dos visitantes começarem a ser guardadas.
 - **A aprovação é uma regra, não uma trava.** As sessões usam o GitHub com a conta do dono. Tecnicamente, uma delas conseguiria aprovar o `registro-oficial`.
 - **CC BY 4.0 vale só para o que é nosso.** Fotos e tabelas de Harvard, NASA, ESA, Pan-STARRS e outros seguem os termos de cada um. As estrelas do globo da Testemunha são do catálogo Hipparcos, da ESA, que não permite uso comercial (CC BY-NC 3.0 IGO). A base precisa dizer o que é de quem. O código continua em Apache 2.0.
 - **O MPC verifica quem envia.** Sem essa verificação, ele não processa achados em arquivos públicos. É um pedido do dono, com antecedência. Ver [asteroids.md](research/asteroids.md).

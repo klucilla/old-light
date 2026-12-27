@@ -8,7 +8,7 @@ Subject: Photos that caught a supernova before anyone knew
 
 Hello,
 
-Old Light is a free, open project that looks for new things in photos that already exist: https://klucilla.github.io/old-light/
+Old Light is a free, open project that looks for new things in photos that already exist: https://oldlight.refute.science/
 
 One of its scenes is about supernovas. When a star explodes, somebody has often photographed that spot hours earlier without knowing. For SN 2023ixf, in M101, several of the earliest photos came from amateur astronomers, and they helped to time the explosion. Many more may be sitting in galleries like yours.
 

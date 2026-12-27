@@ -2,14 +2,14 @@
 
 "Old light. New discoveries." Um repositório, cinco módulos, uma ideia: achar coisas novas em fotos e dados que já existem.
 
-- Site: https://klucilla.github.io/old-light/
+- Site: https://oldlight.refute.science/
 - O texto de cada sessão está em `docs/briefs/<nome da sessão>.md`. O estado de cada módulo está em `docs/status.md`.
 - Fale com o dono do projeto em português do Brasil. Código, commits, README e site em inglês, com botão de português no site.
 - Se existir `C:\Projetos\old-light\CLAUDE.local.md`, leia também. São as regras desta máquina e valem tanto quanto estas.
 
 ## Regra 1: visual primeiro
 
-- Minha avó entende a cena em 5 segundos, sem ler nada.
+- **Teste da avó**, para todas as páginas: em 10 segundos, sem ler nada, a pessoa vê algo que dá vontade de perguntar "o que é isso?". Nunca peça número, coordenada, conta ou instalação.
 - A cena já se mexe sozinha. O gesto é um só no site inteiro: arrastar a faixa de luz. À esquerda, o antigo: chapa de vidro clara, estrelas pretas, tinta. À direita, o novo: céu escuro, cor e brilho.
 - Dado real. O que for desenho ou simulação avisa na tela.
 - Cada cena tem um botão que salva um vídeo curto para compartilhar.
@@ -30,7 +30,7 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
-- O site fica só no GitHub Pages. Nada deste projeto vai para outro servidor.
+- O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.

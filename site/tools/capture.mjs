@@ -27,7 +27,7 @@ const { values, positionals } = parseArgs({
 });
 const ALL = ['home', 'planets', 'witness', 'stars', 'asteroids', 'worlds'];
 const ids = positionals.length ? positionals : ALL;
-const base = values.live ? 'https://klucilla.github.io/old-light/' : `http://localhost:${values.port}/old-light/`;
+const base = values.live ? 'https://oldlight.refute.science/' : `http://localhost:${values.port}/`;
 const out = resolve(import.meta.dirname, '../../captures');
 await mkdir(out, { recursive: true });
 

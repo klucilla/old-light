@@ -15,7 +15,14 @@ Our own calculation, on the live table of 27 December 2026, transiting planets o
 
 **The papers agree with us.** For 28 of those 40 planets, NASA lists a temperature taken from a paper. All 28 temperatures, from 26 papers, fit the star. The energy does not.
 
-**A likely reason, not checked:** the energy dates from when the planet was still a candidate, and nobody updated it when the orbit was corrected. On NASA's page for [TOI-4600 c](https://exoplanetarchive.ipac.caltech.edu/overview/TOI-4600%20c), ExoFOP has the right period, 482.8 days, beside an energy that would fit an orbit of about 11 days.
+**Two likely reasons.** ExoFOP's list has two sources, and each one misses in its own way. This is our reading of the numbers, from `planets.cause`. Nobody at ExoFOP confirmed it.
+
+- **SPOC:** the energy normally fits the star, typically within 0.6%. It goes wrong when somebody corrects the period and the energy stays. In all 5 SPOC rows whose comment gives the factor, the energy still fits the first period, within about 1%.
+- **QLP:** 45% of the energies are more than 2x off the star, also when the period is right. They seem to come from the shape of the shadow, which says little about distance.
+
+An outdated period does not explain everything. For TOI-1136 d (QLP) and TOI-178 f (SPOC) ExoFOP has the right period. For TOI-6478 b it has 1,462 days, the gap between two shadows, but that would give about 0.0023 and not 0.0003.
+
+[Pagés Navarrete 2026](https://arxiv.org/abs/2611.03019), a preprint, already describes energies kept from an earlier period, and says that QLP energies presumably come from the QLP fit.
 
 ## Answer key
 

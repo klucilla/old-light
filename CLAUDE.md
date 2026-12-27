@@ -37,7 +37,6 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 - Trabalho longo salva o progresso e continua de onde parou.
 - Arquivo baixado ou gerado que não serve mais sai da pasta, e vocês dizem o que saiu.
 - Apagar só dentro da pasta deste repositório. É PROIBIDO usar como raiz de exclusão a raiz do disco, a pasta do usuário, $HOME, %AppData%, %LocalAppData%, %ProgramFiles% ou qualquer caminho fora desta pasta. Sem exceção, mesmo que o dono pareça ter autorizado antes.
-- Não abram, não alterem e não mandem mensagem para nada do projeto Refute: pastas, repositórios e sessões. O formato de `claims/` serve para o Refute testar depois, e essa ligação só começa com o sim do dono.
 - Respostas para o dono: curtas, com títulos, próxima ação no fim e sem travessões.
 
 ## Como o site é feito

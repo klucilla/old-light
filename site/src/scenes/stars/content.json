@@ -1,5 +1,6 @@
 {
   "kind": "real",
+  "note": { "en": "Real plates, drawn glow", "pt": "Chapas reais, brilho desenhado" },
   "name": { "en": "Stars", "pt": "Estrelas" },
   "question": { "en": "What has this star done in 130 years?", "pt": "O que esta estrela fez em 130 anos?" },
   "lines": [
@@ -19,8 +20,8 @@
           "pt": "Em 4 de fevereiro de 1946, T Coronae Borealis era um pontinho. Na madrugada de 9 de fevereiro ela já tinha queimado uma mancha preta na chapa, menos de um dia depois do pico que os astrônomos estimam."
         },
         {
-          "en": "The plates show the explosion, but they cannot measure it. Each arrow on the curve means \"at least this bright\". The two round marks at the top are measurements made with a telescope and an electric light meter on 10 and 12 February.",
-          "pt": "As chapas mostram a explosão, mas não conseguem medir. Cada seta na curva quer dizer \"pelo menos isto\". As duas marcas redondas no alto são medidas feitas com telescópio e medidor elétrico de luz em 10 e 12 de fevereiro."
+          "en": "The plates show the explosion, but they cannot measure it. Each arrow on the curve means \"at least this bright\". The two round marks at the top are measurements made with a telescope and an electric light meter on 10 and 12 February. The very top is the peak that astronomers published, seen by eye.",
+          "pt": "As chapas mostram a explosão, mas não conseguem medir. Cada seta na curva quer dizer \"pelo menos isto\". As duas marcas redondas no alto são medidas feitas com telescópio e medidor elétrico de luz em 10 e 12 de fevereiro. O ponto mais alto é o pico publicado pelos astrônomos, visto a olho."
         }
       ]
     },
@@ -45,7 +46,7 @@
     }
   ],
   "real": {
-    "en": "The plates, the dates, the measurements and the colour photo are real. Contrast was raised so the stars show up. The glow in the dark sky is drawn: its size follows the measured brightness. In the dotted part of the curve nobody has measurements here, so the line joins the nearest ones.",
+    "en": "The plates, the dates, the measurements and the colour photo are real. Contrast was raised so the stars show up. The glow in the dark sky is drawn: its size follows the measured brightness. In the dotted part of the curve we have no measurements, so the line joins the nearest ones.",
     "pt": "As chapas, as datas, as medidas e a foto colorida são reais. O contraste foi aumentado para as estrelas aparecerem. O brilho no céu escuro é desenhado: o tamanho segue a luz medida. No trecho pontilhado da curva não temos medidas, então a linha une as mais próximas."
   },
   "limits": [
@@ -58,16 +59,16 @@
       "pt": "Harvard usou muitas câmeras, e cada uma desenha a mesma estrela com um tamanho. Compare com a estrela embaixo, à direita, que o nosso teste mostra estável."
     },
     {
-      "en": "The points after 2014 come from the Gaia satellite, which sees a different blue. We moved them all by the same amount, 0.88 magnitude, to match measurements of 2015. A small jump between the two parts is not news.",
-      "pt": "Os pontos depois de 2014 vêm do satélite Gaia, que enxerga outro azul. Movemos todos pelo mesmo valor, 0,88 magnitude, para casar com medidas de 2015. Um pequeno salto entre as duas partes não é novidade."
+      "en": "The points after 2014 come from the Gaia satellite, which sees a different blue. We moved them all by the same amount, 0.88 magnitude, to match blue measurements made since 2015. A small jump between the two parts is not news.",
+      "pt": "Os pontos depois de 2014 vêm do satélite Gaia, que enxerga outro azul. Movemos todos pelo mesmo valor, 0,88 magnitude, para casar com medidas em azul feitas desde 2015. Um pequeno salto entre as duas partes não é novidade."
     },
     {
       "en": "The plates end in 1989 and Gaia starts in 2014. In between, this curve is empty.",
       "pt": "As chapas acabam em 1989 e o Gaia começa em 2014. No meio, esta curva fica vazia."
     },
     {
-      "en": "The star also exploded in 1866, before these plates. Nobody knows the date of the next one.",
-      "pt": "A estrela também explodiu em 1866, antes destas chapas. Ninguém sabe a data da próxima."
+      "en": "The star also exploded in 1866, before these plates. This curve stops in 2020, so it says nothing about today.",
+      "pt": "A estrela também explodiu em 1866, antes destas chapas. Esta curva para em 2020, então não diz nada sobre hoje."
     }
   ],
   "sources": [

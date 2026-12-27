@@ -266,7 +266,7 @@ const scene: SceneFactory = async (s) => {
       g.drawImage(plate, sx - S / 2, sy - S / 2, S, S);
       g.globalCompositeOperation = 'source-over';
       lay(g, s, ink);
-      if (s.where !== 'home') say(g, taken, a, top - h * 0.04, `400 ${small} ${ANTIQUE}`, SILVER, 'left');
+      say(g, taken, a, top - h * 0.04, `400 ${small} ${ANTIQUE}`, SILVER, 'left');
     },
     drawNew: (g, { p, t }) => {
       lay(g, s, fresh);
@@ -295,7 +295,7 @@ const scene: SceneFactory = async (s) => {
       g.font = `800 ${z}px ${MODERN}`;
       const late = x + g.measureText(text).width + 30 > w;
       const font = `${late ? 700 : 800} ${z}px ${late ? ANTIQUE : MODERN}`;
-      say(g, text, x + (late ? -16 : 16), h * (wide ? 0.11 : 0.08) + z * 0.35, font, late ? INK : WHITE, late ? 'right' : 'left');
+      say(g, text, x + (late ? -16 : 16), h * (wide ? 0.11 : 0.16) + z * 0.35, font, late ? INK : WHITE, late ? 'right' : 'left');
     },
     dispose: () => soft.clear(),
   };

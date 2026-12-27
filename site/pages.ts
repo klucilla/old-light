@@ -59,7 +59,8 @@ function scene(id: Id, c: Content, solo: boolean): string {
 </section>`;
 }
 
-const link = (label: Text, url: string) => `<li><a href="${esc(url)}">${both(label)}</a></li>`;
+const link = (label: Text, url: string, credit?: string) =>
+  `<li><a href="${esc(url)}">${both(label)}</a>${credit ? `<p class="credit" lang="en">${esc(credit)}</p>` : ''}</li>`;
 
 function home(): string {
   const all = MODULES.map((id) => [id, readContent(id)] as const);
@@ -106,7 +107,7 @@ ${LANG}
   ${(c.details ?? []).map((d) => `<section><h2>${both(d.title)}</h2>${d.text.map((x) => `<p>${both(x)}</p>`).join('')}${table(d.table)}</section>`).join('\n  ')}
   <section><h2>${both({ en: 'What is real here', pt: 'O que é real aqui' })}</h2><p>${both(c.real)}</p></section>
   <section><h2>${both({ en: 'How this could be wrong', pt: 'Como isto pode estar errado' })}</h2><ul>${c.limits.map((x) => `<li>${both(x)}</li>`).join('')}</ul></section>
-  <section><h2>${both({ en: 'Sources', pt: 'Fontes' })}</h2><ul>${c.sources.map((s) => link(s.label, s.url)).join('')}</ul></section>
+  <section><h2>${both({ en: 'Sources', pt: 'Fontes' })}</h2><ul>${c.sources.map((s) => link(s.label, s.url, s.credit)).join('')}</ul></section>
 </div>
 </main>
 <footer>

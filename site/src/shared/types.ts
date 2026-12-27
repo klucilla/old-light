@@ -70,5 +70,6 @@ export interface Content {
   real: Text;
   details?: { title: Text; text: Text[]; table?: Table }[];
   limits: Text[];
-  sources: { label: Text; url: string }[];
+  /** `credit` is the sentence that the source asks for: official text, copied without changes and never translated. */
+  sources: { label: Text; url: string; credit?: string }[];
 }

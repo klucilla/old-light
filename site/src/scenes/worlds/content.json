@@ -144,17 +144,19 @@
     },
     {
       "label": {
-        "en": "1971 photo: Apollo 15 panoramic camera, AS15-P-9527. NASA/JSC/Arizona State University",
-        "pt": "Foto de 1971: câmera panorâmica da Apollo 15, AS15-P-9527. NASA/JSC/Arizona State University"
+        "en": "1971 photo: Apollo 15 panoramic camera, AS15-P-9527",
+        "pt": "Foto de 1971: câmera panorâmica da Apollo 15, AS15-P-9527"
       },
-      "url": "https://apollo.im-ldi.com/"
+      "url": "https://apollo.im-ldi.com/",
+      "credit": "NASA/JSC/Arizona State University"
     },
     {
       "label": {
-        "en": "2009 photo: LRO, M108971316L. NASA/GSFC/Intuitive Machines",
-        "pt": "Foto de 2009: LRO, M108971316L. NASA/GSFC/Intuitive Machines"
+        "en": "2009 photo: LRO, M108971316L",
+        "pt": "Foto de 2009: LRO, M108971316L"
       },
-      "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M108971316LC"
+      "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M108971316LC",
+      "credit": "NASA/GSFC/Intuitive Machines"
     },
     {
       "label": {
@@ -168,7 +170,8 @@
         "en": "The maps of the dive: LRO wide camera mosaic, served by the USGS",
         "pt": "Os mapas do mergulho: mosaico da câmera larga da LRO, servido pelo USGS"
       },
-      "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m"
+      "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m",
+      "credit": "NASA/GSFC/Intuitive Machines"
     }
   ]
 }

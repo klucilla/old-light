@@ -2,7 +2,7 @@
 import { bake, canvas, clamp, context, glow, inkRing, lay, mix, night, pixels, plate, say, smooth, TAU } from '../../shared/paint';
 import { ANTIQUE, HAND, INK, MODERN, SILVER, WHITE } from '../../shared/theme';
 import type { Ctx, SceneFactory } from '../../shared/types';
-import { dialControl, FASTEST, repaint, type Choice } from './dial';
+import { dialControl, FASTEST, type Choice } from './dial';
 import { help, helpButton } from './help';
 import { openNight, restOfNight, Sum, type Known } from './night';
 
@@ -28,10 +28,13 @@ const scene: SceneFactory = async (s) => {
   const targets = [...tour()]; // the compass keeps this list too
   const total = () => (where === 'home' ? n.files.length && Math.min(36, n.ready) : n.ready);
 
-  const D = wide ? clamp(h * 0.2, 108, 156) : 104, gap = wide ? 20 : 12, foot = wide ? 86 : 66, top = where === 'page' && wide ? 78 : wide ? 34 : 12;
+  // A card has no light band to grab at the bottom, and little height
+  const card = where === 'home', D = card ? clamp(h * 0.25, 60, 104) : wide ? clamp(h * 0.2, 108, 156) : 104;
+  const gap = wide ? 20 : 12, foot = card ? 12 : wide ? 86 : 66, top = where === 'page' && wide ? 78 : wide ? 34 : 12;
   const rw = Math.min(w * (wide ? 0.53 : 0.9), ((h - top - gap - D - foot) * n.w) / n.h), rh = (rw * n.h) / n.w;
   const x = s.cx * w - rw / 2, y = top + Math.max(0, (h - top - gap - D - foot - rh) / 2), k = rw / n.w;
-  const dx = x + D / 2, dy = y + rh + gap + D / 2;
+  // On a short, narrow phone the photo is small and in the middle: the compass goes left, so the words beside it fit
+  const dx = Math.min(x, Math.max(8, w - D - 178)) + D / 2, dy = y + rh + gap + D / 2;
 
   const [R, G, B] = s.glass;
   const negative = pixels(n.w, n.h, (i, j, o) => {
@@ -182,7 +185,7 @@ const scene: SceneFactory = async (s) => {
     for (const side of [2.4, -2.4]) g.lineTo(ax + 10 * Math.cos(a + side), ay + 10 * Math.sin(a + side));
     g.fill();
   };
-  const tx = x + D + 18, ty = dy - 8;
+  const tx = dx + D / 2 + 18, ty = dy - 8;
   const second = () => {
     if (lit) return lit.name ? `${words.near} ${lit.name}` : words.candidate;
     const p = trying();
@@ -193,13 +196,13 @@ const scene: SceneFactory = async (s) => {
 
   if (where === 'page' && !s.still) void restOfNight(n).catch((e) => console.info('Going on with fewer photos', e));
   if (s.still && where === 'page') await restOfNight(n);
-  const control = where === 'page' ? dialControl({ x: dx, y: dy, d: D, lang: s.lang, choice, targets, shown: () => [sum.vx || 0, sum.vy || 0], changed: () => s.still && repaint() }) : undefined;
-  const button = where === 'page' ? helpButton({
-    n, lang: s.lang, top: wide ? dy + 56 : h - 57, ...(wide ? { left: tx } : { right: x + rw > w - 12 ? 12 : w - x - rw }),
+  const control = where === 'page' ? dialControl({ host: s.host, x: dx, y: dy, d: D, lang: s.lang, choice, targets, shown: () => [sum.vx || 0, sum.vy || 0], changed: () => s.still && s.repaint() }) : undefined;
+  const removeHelp = where === 'page' ? helpButton({
+    n, lang: s.lang, host: s.host, tools: s.tools, x: x + rw - 10, y: y + 10,
     changed: () => {
       targets.splice(0, targets.length, ...tour());
       choice.at = -Infinity;
-      if (s.still) repaint();
+      if (s.still) s.repaint();
     },
   }) : undefined;
 
@@ -243,10 +246,10 @@ const scene: SceneFactory = async (s) => {
       const at = u < L - 0.8 ? mix(a, b, smooth(OPEN - 0.5, OPEN + 1.3, u)) : mix(b, a, smooth(L - 0.8, L, u));
       return (x + rw * at) / w;
     },
-    rest: (x + rw * (wide ? 0.5 : 0.36)) / w, // on a phone the grip stays clear of the button
+    rest: (x + rw * 0.5) / w,
     dispose: () => {
       control?.remove();
-      button?.remove();
+      removeHelp?.();
     },
   };
 };

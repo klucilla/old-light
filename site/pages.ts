@@ -1,8 +1,9 @@
 /** Writes the words into the HTML at build time, so every page reads before any script runs. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import type { Content, Text } from './src/shared/types';
+import { parse } from 'yaml';
+import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
 
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
 type Id = (typeof MODULES)[number];
@@ -10,8 +11,32 @@ const root = import.meta.dirname;
 const SITE = 'https://oldlight.refute.science/';
 const REPO = 'https://github.com/klucilla/old-light';
 
-export const readContent = (id: Id): Content =>
-  JSON.parse(readFileSync(resolve(root, `src/scenes/${id}/content.json`), 'utf8')) as Content;
+const read = (path: string) => readFileSync(resolve(root, path), 'utf8');
+export const readContent = (id: Id) => JSON.parse(read(`src/scenes/${id}/content.json`)) as ModuleContent;
+export const readExample = (id: Id, name: string) => JSON.parse(read(`src/scenes/${id}/examples/${name}.json`)) as Example;
+
+export interface Claim {
+  id: string;
+  module: string;
+  status: 'candidate' | 'possible-error' | 'withdrawn';
+  /** Who confirmed it, outside this project, with a link. */
+  confirmed_by?: { who: string; url: string }[];
+}
+export const readClaims = (): Claim[] =>
+  readdirSync(resolve(root, '../claims'))
+    .filter((f) => f.endsWith('.yaml') && !f.startsWith('_'))
+    .map((f) => parse(read(`../claims/${f}`)) as Claim);
+
+export interface Score {
+  searched: number;
+  candidates: number;
+  confirmed: number;
+}
+/** The three numbers of a page. Only the first one is typed by hand: the other two are counted from `claims/`. */
+export function score(id: Id, claims = readClaims()): Score {
+  const ours = claims.filter((c) => c.module === id && c.status !== 'withdrawn');
+  return { searched: readContent(id).hunt.searched, candidates: ours.length, confirmed: ours.filter((c) => c.confirmed_by?.length).length };
+}
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
@@ -35,6 +60,16 @@ function head(title: Text, description: string, path: string): string {
 <link rel="stylesheet" href="/src/shared/site.css">`;
 }
 
+/** What each page counts, for the sum on the home page. */
+const MANY: Record<Id, Text> = {
+  planets: { en: 'planets', pt: 'planetas' },
+  witness: { en: 'explosions', pt: 'explosões' },
+  stars: { en: 'stars', pt: 'estrelas' },
+  asteroids: { en: 'pieces of sky', pt: 'pedaços de céu' },
+  worlds: { en: 'strips of the Moon', pt: 'faixas da Lua' },
+};
+const list = (all: string[], and: string) => (all.length > 1 ? `${all.slice(0, -1).join(', ')} ${and} ${all.at(-1)}` : (all[0] ?? ''));
+
 /** Star labels in the hero: which star of the Southern Cross opens which module. */
 const STARS: { id: Id; left?: true; text: Text }[] = [
   { id: 'stars', left: true, text: { en: '130-year star', pt: 'Estrela de 130 anos' } },
@@ -44,43 +79,67 @@ const STARS: { id: Id; left?: true; text: Text }[] = [
   { id: 'worlds', text: { en: 'New crater', pt: 'Cratera nova' } },
 ];
 
-function scene(id: Id, c: Content, solo: boolean): string {
-  const h = solo ? 'h1' : 'h2';
-  const actions = solo
-    ? `<button class="pill" type="button" data-action="clip">${both({ en: 'Save video', pt: 'Salvar vídeo' })}</button>`
-    : `<a class="more" href="/${id}/">${both({ en: 'Open this scene', pt: 'Abrir esta cena' })}</a>`;
-  return `<section class="s m${solo ? ' solo' : ''}" id="${id}" data-scene="${id}" style="--glass:${c.glass}">
-  <div class="layer old">${solo ? `<a class="brand" href="/">Old Light</a>` : ''}<div class="txt">
-    <${h}>${both(c.question)}</${h}>
-    ${c.lines.map((l) => `<p>${both(l)}</p>`).join('\n    ')}
-    <div class="go">${actions}</div>
-  </div></div>
-  <div class="stage"><canvas aria-hidden="true"></canvas>${c.note ? `<p class="note">${both(c.note)}</p>` : ''}</div>
-</section>`;
+const BRAND = '<a class="brand" href="/">Old Light</a>';
+const canvas = '<canvas aria-hidden="true"></canvas>';
+const SEALS: Record<Seal, Text> = {
+  known: { en: 'already known', pt: 'já conhecido' },
+  candidate: { en: 'candidate', pt: 'candidato' },
+  'possible-error': { en: 'possible error', pt: 'possível erro' },
+};
+
+/** A card is one big link: the picture that moves, and the question. */
+function card(id: Id): string {
+  const c = readContent(id), example = c.examples[0]!;
+  return `<a class="s card" id="${id}" href="/${id}/" data-scene="${id}" data-example="${example}" style="--glass:${readExample(id, example).glass}">
+  <div class="stage">${canvas}</div>
+  <h2 class="txt">${both(c.question)}</h2>
+</a>`;
 }
+
+const number = (n: number): Text => ({ en: n.toLocaleString('en-US'), pt: n.toLocaleString('pt-BR') });
+const ERRORS: Text = { en: 'Possible errors', pt: 'Possíveis erros' };
+const CANDIDATES: Text = { en: 'Candidates', pt: 'Candidatos' };
+const scoreboard = (n: Score, what: Text, found: Text): Text[] => [
+  { en: `We searched ${number(n.searched).en} ${what.en}.`, pt: `Procuramos em ${number(n.searched).pt} ${what.pt}.` },
+  { en: `${found.en}:\u00a0${number(n.candidates).en}.`, pt: `${found.pt}:\u00a0${number(n.candidates).pt}.` },
+  { en: `Confirmed by other people:\u00a0${number(n.confirmed).en}.`, pt: `Confirmados por outras pessoas:\u00a0${number(n.confirmed).pt}.` },
+];
 
 const link = (label: Text, url: string, credit?: string) =>
   `<li><a href="${esc(url)}">${both(label)}</a>${credit ? `<p class="credit" lang="en">${esc(credit)}</p>` : ''}</li>`;
 
 function home(): string {
-  const all = MODULES.map((id) => [id, readContent(id)] as const);
+  const claims = readClaims();
+  const sum = MODULES.map((id) => score(id, claims)).reduce((x, y) => ({
+    searched: x.searched + y.searched, candidates: x.candidates + y.candidates, confirmed: x.confirmed + y.confirmed,
+  }));
+  // Only what has been searched so far
+  const searched = MODULES.filter((id) => readContent(id).hunt.searched).map((id) => MANY[id]);
+  const total = scoreboard(
+    sum,
+    { en: list(searched.map((x) => x.en), 'and'), pt: list(searched.map((x) => x.pt), 'e') },
+    { en: 'Candidates and possible errors', pt: 'Candidatos e possíveis erros' },
+  );
   const about: Text = {
-    en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. Each page tells where the data comes from and how it could be wrong.',
-    pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. Cada página conta de onde vêm os dados e como eles podem estar errados.',
+    en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. The button "How do we know?" tells where the data comes from and how it could be wrong.',
+    pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. O botão "Como sabemos?" conta de onde vêm os dados e como eles podem estar errados.',
   };
   return `<header class="s hero" id="top" data-scene="home">
   <div class="layer old">
     <p class="where">${both({ en: 'Southern Cross. A drawing, with the real star positions', pt: 'Cruzeiro do Sul. Desenho, com as posições reais das estrelas' })}</p>
-    ${STARS.map((s, i) => `<a class="star${s.left ? ' l' : ''}" data-i="${i}" href="#${s.id}">${both(s.text)}</a>`).join('\n    ')}
+    ${STARS.map((s, i) => `<a class="star${s.left ? ' l' : ''}" data-i="${i}" href="/${s.id}/">${both(s.text)}</a>`).join('\n    ')}
     <h1 class="pair"><span>Old</span> <span>Light</span></h1>
     <p class="pair line"><span>${both({ en: 'The light is old.', pt: 'A luz é antiga.' })}</span> <span>${both({ en: 'The discovery is new.', pt: 'A descoberta é nova.' })}</span></p>
     <p class="pair hint"><span>${both({ en: 'Drag', pt: 'Arraste' })}</span> <span>${both({ en: 'the light', pt: 'a luz' })}</span></p>
   </div>
-  <div class="stage"><canvas aria-hidden="true"></canvas></div>
-  ${LANG}
+  <div class="stage">${canvas}</div>
+  <div class="bar">${LANG}</div>
 </header>
 <main>
-${all.map(([id, c]) => scene(id, c, false)).join('\n')}
+<div class="cards">
+${MODULES.map(card).join('\n')}
+</div>
+<p class="total">${total.map(both).join(' ')}</p>
 </main>
 <footer>
   <div>
@@ -89,33 +148,68 @@ ${all.map(([id, c]) => scene(id, c, false)).join('\n')}
     <p>${both({ en: 'What we find is a candidate or a possible error, until other people confirm it.', pt: 'O que achamos é um candidato ou um possível erro, até que outras pessoas confirmem.' })}</p>
   </div>
   <ul>
-    ${all.map(([, c]) => link(c.sources[0]!.label, c.sources[0]!.url)).join('\n    ')}
     ${link({ en: 'Code and data on GitHub', pt: 'Código e dados no GitHub' }, REPO)}
   </ul>
 </footer>`;
 }
 
+/** Everything behind "How do we know?". */
+function how(name: string, x: Example): string {
+  const table = (t: NonNullable<Example['details']>[number]['table']) =>
+    t ? `<table><thead><tr>${t.head.map((c) => `<th scope="col">${both(c)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c) => `<td>${both(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  const items = (all: Text[]) => `<ul>${all.map((c) => `<li>${both(c)}</li>`).join('')}</ul>`;
+  return `<dialog class="how" aria-labelledby="how-${name}">
+    <div class="sheet">
+      <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
+      <h2 id="how-${name}">${both(HOW)}</h2>
+      ${x.story.map((c) => `<p>${both(c)}</p>`).join('')}
+      <div class="tools"><button class="pill" type="button" data-action="clip">${both({ en: 'Save video', pt: 'Salvar vídeo' })}</button></div>
+      ${(x.details ?? []).map((d) => `<h3>${both(d.title)}</h3>${d.text.map((c) => `<p>${both(c)}</p>`).join('')}${table(d.table)}`).join('\n      ')}
+      <h3>${both({ en: 'What is real here', pt: 'O que é real aqui' })}</h3><p>${both(x.real)}</p>
+      <h3>${both({ en: 'How this could be wrong', pt: 'Como isto pode estar errado' })}</h3>${items(x.limits)}
+      <h3>${both({ en: 'Sources', pt: 'Fontes' })}</h3><ul>${x.sources.map((c) => link(c.label, c.url, c.credit)).join('')}</ul>
+    </div>
+  </dialog>`;
+}
+const NEXT = `<button class="next" type="button" data-action="next"><span class="vh">${both({ en: 'Next example', pt: 'Próximo exemplo' })}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>`;
+const HOW: Text = { en: 'How do we know?', pt: 'Como sabemos?' };
+
+function example(id: Id, name: string, i: number): string {
+  const x = readExample(id, name), h = i ? 'h2' : 'h1';
+  return `<section class="s ex" id="${name}" data-scene="${id}" data-example="${name}" data-seconds="${x.clipSeconds}" style="--glass:${x.glass}">
+  <div class="layer old">${BRAND}<div class="txt">
+    <${h}>${both(x.phrase)}</${h}>
+    <div class="go"><span class="seal ${x.seal}">${both(SEALS[x.seal])}</span><button class="pill" type="button" data-action="how">${both(HOW)}</button></div>
+    ${NEXT}
+  </div></div>
+  <div class="stage">${canvas}${x.note ? `<p class="note">${both(x.note)}</p>` : ''}</div>
+  ${how(name, x)}
+</section>`;
+}
+
 function modulePage(id: Id): string {
-  const c = readContent(id);
-  const table = (t: NonNullable<Content['details']>[number]['table']) =>
-    t ? `<table><thead><tr>${t.head.map((x) => `<th scope="col">${both(x)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((x) => `<td>${both(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
-  return `<main>
-${scene(id, c, true)}
-${LANG}
-<div class="facts">
-  ${(c.details ?? []).map((d) => `<section><h2>${both(d.title)}</h2>${d.text.map((x) => `<p>${both(x)}</p>`).join('')}${table(d.table)}</section>`).join('\n  ')}
-  <section><h2>${both({ en: 'What is real here', pt: 'O que é real aqui' })}</h2><p>${both(c.real)}</p></section>
-  <section><h2>${both({ en: 'How this could be wrong', pt: 'Como isto pode estar errado' })}</h2><ul>${c.limits.map((x) => `<li>${both(x)}</li>`).join('')}</ul></section>
-  <section><h2>${both({ en: 'Sources', pt: 'Fontes' })}</h2><ul>${c.sources.map((s) => link(s.label, s.url, s.credit)).join('')}</ul></section>
+  const c = readContent(id), next = MODULES[(MODULES.indexOf(id) + 1) % MODULES.length]!;
+  const found = id === 'planets' ? ERRORS : CANDIDATES; // there, "candidate" already means a planet nobody confirmed
+  const nth = (i: number): Text => ({ en: `Example ${i + 1}`, pt: `Exemplo ${i + 1}` });
+  return `<div class="bar">
+  <button class="pill watch" type="button" data-action="watch" aria-pressed="false"><span class="off">${both({ en: 'Just watch', pt: 'Contemplar' })}</span><span class="on">${both({ en: 'Stop', pt: 'Parar' })}</span></button>
+  ${LANG}
 </div>
-</main>
-<footer>
-  <div><h2>${both({ en: 'The other scenes', pt: 'As outras cenas' })}</h2><p>Old light. New discoveries.</p></div>
-  <ul>
-    ${MODULES.filter((m) => m !== id).map((m) => link(readContent(m).question, `/${m}/`)).join('\n    ')}
-    ${link({ en: 'Code and data on GitHub', pt: 'Código e dados no GitHub' }, REPO)}
-  </ul>
-</footer>`;
+<nav class="dots">
+  ${[...c.examples.map((name, i) => [name, nth(i)] as const), ['end', { en: 'Scoreboard', pt: 'Placar' }] as const].map(([name, t]) => `<a href="#${name}"><span class="vh">${both(t)}</span></a>`).join('')}
+  ${NEXT}
+</nav>
+<main class="parade">
+${c.examples.map((name, i) => example(id, name, i)).join('\n')}
+<section class="end" id="end">
+  ${BRAND}
+  <div class="score">
+    ${scoreboard(score(id), c.hunt.what, found).map((t) => `<p>${both(t)}</p>`).join('\n    ')}
+    <p class="more"><a href="${REPO}/blob/main/${c.hunt.record}">${both({ en: 'Everything we searched', pt: 'Tudo o que procuramos' })}</a> <a href="${REPO}">${both({ en: 'Code and data', pt: 'Código e dados' })}</a></p>
+  </div>
+  ${card(next)}
+</section>
+</main>`;
 }
 
 export function pages(): Plugin {
@@ -127,7 +221,7 @@ export function pages(): Plugin {
     },
     configureServer(server) {
       server.watcher.on('change', (file) => {
-        if (basename(file) === 'content.json') server.ws.send({ type: 'full-reload' });
+        if (/scenes.*\.json$|claims.*\.yaml$/.test(file)) server.ws.send({ type: 'full-reload' });
       });
     },
     transformIndexHtml: {
@@ -139,7 +233,7 @@ export function pages(): Plugin {
         const title: Text = c
           ? { en: `${c.question.en} | Old Light`, pt: `${c.question.pt} | Old Light` }
           : { en: 'Old Light. New discoveries.', pt: 'Old Light. Luz antiga, descobertas novas.' };
-        const description = c ? c.lines[0]!.en : 'Five scenes that look for new things in photos and data that already exist. Drag the light: old on the left, new on the right.';
+        const description = c ? readExample(id, c.examples[0]!).story[0]!.en : 'Five scenes that look for new things in photos and data that already exist. Drag the light: old on the left, new on the right.';
         const body = (id ? modulePage(id) : home()).replace(/href="\/(?!\/)/g, `href="${base}`);
         return html.replace('<!--head-->', () => head(title, description, id ? `${id}/` : '')).replace('<!--body-->', () => body);
       },

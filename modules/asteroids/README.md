@@ -47,7 +47,7 @@ Measured on 27 December 2026 on a Ryzen 5900XT and a Radeon RX 7800 XT, for the 
 
 For the same path the two sums differ by 0.00001 at most. The signals of the search differ a little (13.0 against 12.7 for 2013 JB82) because numpy adds the photos in blocks of 12 first, to save time, and the card adds each one where it belongs.
 
-On the site the card stays asleep until the visitor clicks "help". The search is spread over 6 seconds there, and the same button stops it.
+On the site the card stays asleep until the visitor clicks "Help search", inside "How do we know?". The search is spread over 6 seconds there, with a stop button on the photo.
 
 ## Build the site data again
 

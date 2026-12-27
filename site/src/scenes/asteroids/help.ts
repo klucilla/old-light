@@ -1,16 +1,18 @@
-/** The "help" button: only its click wakes the graphics card, and the same button stops it. */
+/** The "help" button, inside "How do we know?": only its click wakes the graphics card. While it works, "Stop" lies on the photo. */
 import type { Lang } from '../../shared/types';
 import { restOfNight, type Night } from './night';
 import { NoCard, searchNight, type Progress, type Track } from './search';
 
 const WORDS = {
-  en: { idle: 'Help search', again: 'Search again', card: 'uses your graphics card', stop: 'Stop', none: 'No graphics card', instead: 'the page works without it', failed: 'It stopped', retry: 'tap to try again' },
-  pt: { idle: 'Ajudar a procurar', again: 'Procurar de novo', card: 'usa a placa de vídeo', stop: 'Parar', none: 'Sem placa de vídeo', instead: 'a página funciona sem ela', failed: 'A busca parou', retry: 'toque para tentar de novo' },
+  en: { idle: 'Help search (uses your graphics card)', busy: 'Stop the search', done: 'Search again', none: 'No graphics card here. The page works without it', failed: 'The search stopped. Try again', stop: 'Stop' },
+  pt: { idle: 'Ajudar a procurar (usa a placa de vídeo)', busy: 'Parar a busca', done: 'Procurar de novo', none: 'Sem placa de vídeo aqui. A página funciona sem ela', failed: 'A busca parou. Tentar de novo', stop: 'Parar' },
 } as const;
 
 /** Kept when the page changes size or language, so a search goes on. */
 export const help: { phase: 'idle' | 'busy' | 'done' | 'none' | 'failed'; progress?: Progress; tracks?: Track[]; stop?: AbortController } = { phase: 'idle' };
-let refresh = () => {};
+/** Every button on the page. A scene can be built twice in a row, and the one thrown away may be the last to come. */
+const buttons = new Set<() => void>();
+const refresh = () => buttons.forEach((show) => show());
 
 async function run(n: Night): Promise<void> {
   const stop = (help.stop = new AbortController());
@@ -30,32 +32,50 @@ async function run(n: Night): Promise<void> {
   refresh();
 }
 
-/** `right` and `top` place its corner, `changed` runs when a search begins, ends or stops. */
-export function helpButton(o: { n: Night; lang: Lang; left?: number; right?: number; top: number; changed: () => void }): HTMLElement {
-  const el = document.createElement('button'), words = WORDS[o.lang], big = document.createElement('span'), small = document.createElement('span');
-  el.type = 'button';
-  el.className = 'help';
-  el.style.cssText = `position:absolute;z-index:1;top:${o.top}px;${o.left === undefined ? `right:${o.right}px` : `left:${o.left}px`};min-width:146px;height:44px;padding:0 14px;border:1px solid #1f2a55;border-radius:22px;background:#fff6e6;color:#17171c;font:600 14px/1.15 var(--modern);text-align:center;cursor:pointer`;
-  small.style.cssText = 'display:block;font-size:11px;font-weight:400';
-  el.append(big, small);
+/** `x` and `y` are the top right corner of "Stop". `changed` runs when a search begins, ends or stops. Returns what takes it all away. */
+export function helpButton(o: { n: Night; lang: Lang; host: HTMLElement | null; tools: HTMLElement | null; x: number; y: number; changed: () => void }): () => void {
+  const words = WORDS[o.lang], pill = document.createElement('button'), stop = document.createElement('button');
+  pill.type = stop.type = 'button';
+  pill.className = 'pill help';
+  stop.className = 'pill help-stop';
+  stop.style.cssText = `position:absolute;z-index:3;top:${o.y}px;left:${o.x}px;translate:-100% 0;min-width:128px`;
   let shown = '';
   const show = () => {
-    const { phase, progress } = help, part = progress ? progress.done / progress.speeds.length : 0;
-    big.textContent = { idle: words.idle, busy: words.stop, done: words.again, none: words.none, failed: words.failed }[phase];
-    small.textContent = { idle: words.card, busy: `${Math.round(part * 100)}%`, done: words.card, none: words.instead, failed: words.retry }[phase];
-    el.setAttribute('aria-disabled', String(phase === 'none'));
-    if (phase !== shown) o.changed();
+    const { phase, progress } = help;
+    pill.textContent = words[phase];
+    pill.setAttribute('aria-disabled', String(phase === 'none'));
+    stop.textContent = `${words.stop} (${Math.round(progress ? (100 * progress.done) / progress.speeds.length : 0)}%)`;
+    if (phase !== shown) {
+      const focused = document.activeElement === stop;
+      if (phase === 'busy') o.host?.append(stop);
+      else stop.remove();
+      if (focused) o.host?.querySelector<HTMLElement>('.grip')?.focus({ preventScroll: true });
+      o.changed();
+    }
     shown = phase;
   };
   // The light band listens on the whole stage
-  el.addEventListener('pointerdown', (e) => e.stopPropagation());
-  el.addEventListener('click', () => {
-    if (help.phase === 'busy') help.stop?.abort();
-    else if (help.phase !== 'none') void run(o.n);
+  stop.addEventListener('pointerdown', (e) => e.stopPropagation());
+  stop.addEventListener('click', () => help.stop?.abort());
+  pill.addEventListener('click', () => {
+    if (help.phase === 'none') return;
+    if (help.phase === 'busy') return help.stop?.abort();
+    const sheet = pill.closest('dialog');
+    sheet?.close();
+    // When it could not search, the reason is on the button, so the sheet comes back
+    void run(o.n).then(() => (help.phase === 'none' || help.phase === 'failed') && pill.isConnected && sheet?.showModal());
+    stop.focus({ preventScroll: true });
   });
   shown = help.phase;
-  refresh = show;
+  if (shown === 'busy') o.host?.append(stop);
+  buttons.add(show);
   show();
-  document.querySelector('.solo .stage')?.append(el);
-  return el;
+  o.tools?.append(pill);
+  return () => {
+    pill.remove();
+    stop.remove();
+    buttons.delete(show);
+    // Out of sight, the card must not go on working. But a new size or language builds the scene again at once
+    setTimeout(() => buttons.size || help.stop?.abort(), 1000);
+  };
 }

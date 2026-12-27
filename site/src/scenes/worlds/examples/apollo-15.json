@@ -1,0 +1,81 @@
+{
+  "phrase": { "en": "What has changed here since 1971?", "pt": "O que mudou aqui desde 1971?" },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#dadbd7",
+  "clipSeconds": 9,
+  "story": [
+    { "en": "Something hit the Moon and left a new crater, about 10 meters wide. It is there in the 2009 photo, and it isn't in the 1971 one.", "pt": "Alguma coisa bateu na Lua e abriu uma cratera nova, de uns 10 metros. Ela está na foto de 2009 e não está na de 1971." },
+    { "en": "Old Light lined up the two photos and found the crater without being told where to look.", "pt": "Old Light alinhou as duas fotos e achou a cratera sem ninguém dizer onde procurar." }
+  ],
+  "real": { "en": "Both photos are real: Apollo 15 took one in 1971 and the LRO spacecraft took the other in 2009. We adjusted the tones, softened the grain of the film and bent the 1971 photo to fit the 2009 one. The turning Moon and the first steps of the dive are NASA maps made from LRO photos, on both sides. The circle is ours.", "pt": "As duas fotos são reais: a Apollo 15 tirou uma em 1971 e a sonda LRO tirou a outra em 2009. Nós ajustamos os tons, suavizamos o grão do filme e dobramos a foto de 1971 para encaixar na de 2009. A Lua girando e o começo do mergulho são mapas da NASA feitos com fotos da LRO, dos dois lados. O círculo é nosso." },
+  "details": [
+    {
+      "title": { "en": "How often is it wrong?", "pt": "Quantas vezes ele erra?" },
+      "text": [
+        { "en": "The crater was already known: the LRO camera team published it. We used it as an answer key. Then we ran the same search on ground around it and counted what it called new.", "pt": "A cratera já era conhecida: a equipe da câmera da LRO a publicou. Nós a usamos como gabarito. Depois fizemos a mesma busca no terreno em volta e contamos o que ela chamou de novo." },
+        { "en": "The first run on the strip next door went wrong: 34 new spots, all in two corners where the photos had not lined up. Now the program skips ground that does not line up, and the table shows the counts after that change.", "pt": "A primeira busca na faixa ao lado deu errado: 34 pontos novos, todos em dois cantos onde as fotos não tinham encaixado. Agora o programa pula o terreno que não encaixa, e a tabela mostra as contagens depois dessa mudança." }
+      ],
+      "table": {
+        "head": [
+          { "en": "Photos compared", "pt": "Fotos comparadas" },
+          { "en": "Area", "pt": "Área" },
+          { "en": "Called new", "pt": "Chamou de novo" }
+        ],
+        "rows": [
+          [
+            { "en": "1971 and 2009, the strip with the crater", "pt": "1971 e 2009, a faixa da cratera" },
+            { "en": "56 km²", "pt": "56 km²" },
+            { "en": "1, the crater", "pt": "1, a cratera" }
+          ],
+          [
+            { "en": "1971 and 2009, the strip next door", "pt": "1971 e 2009, a faixa ao lado" },
+            { "en": "64 km²", "pt": "64 km²" },
+            { "en": "0", "pt": "0" }
+          ],
+          [
+            { "en": "2009 and 2024, with the crater in both", "pt": "2009 e 2024, com a cratera nas duas" },
+            { "en": "62 km²", "pt": "62 km²" },
+            { "en": "0", "pt": "0" }
+          ],
+          [
+            { "en": "1971 and 2009 in reverse, where every find is an error", "pt": "1971 e 2009 ao contrário, onde todo achado é erro" },
+            { "en": "120 km²", "pt": "120 km²" },
+            { "en": "5", "pt": "5" }
+          ]
+        ]
+      }
+    }
+  ],
+  "limits": [
+    { "en": "The Sun came from the other side in 1971. A different shadow can look like a change on the ground.", "pt": "Em 1971 o Sol vinha do outro lado. Uma sombra diferente pode parecer uma mudança no chão." },
+    { "en": "Dust and grain on the film can look like a bright spot, or hide a small one.", "pt": "Poeira e grão no filme podem parecer um ponto brilhante, ou esconder um pequeno." },
+    { "en": "We wrote the search rules while looking at this strip, so its count is kinder than a blind test. The strip next door was blind only in the first run, the one with 34 errors.", "pt": "Escrevemos as regras da busca olhando para esta faixa, então a contagem dela é mais favorável que um teste às cegas. A faixa ao lado só foi às cegas na primeira busca, a dos 34 erros." },
+    { "en": "The photos say the crater formed between August 1971 and September 2009. They don't say in which year.", "pt": "As fotos dizem que a cratera se formou entre agosto de 1971 e setembro de 2009. Não dizem em que ano." }
+  ],
+  "sources": [
+    {
+      "label": { "en": "The crater that wasn't there in 1971, by the LRO camera team", "pt": "A cratera que não estava lá em 1971, da equipe da câmera da LRO" },
+      "url": "https://lroc.im-ldi.com/posts/205"
+    },
+    {
+      "label": { "en": "1971 photo: Apollo 15 panoramic camera, AS15-P-9527", "pt": "Foto de 1971: câmera panorâmica da Apollo 15, AS15-P-9527" },
+      "url": "https://apollo.im-ldi.com/",
+      "credit": "NASA/JSC/Arizona State University"
+    },
+    {
+      "label": { "en": "2009 photo: LRO, M108971316L", "pt": "Foto de 2009: LRO, M108971316L" },
+      "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M108971316LC",
+      "credit": "NASA/GSFC/Intuitive Machines"
+    },
+    {
+      "label": { "en": "The turning Moon: CGI Moon Kit, NASA's Scientific Visualization Studio", "pt": "A Lua girando: CGI Moon Kit, do Scientific Visualization Studio da NASA" },
+      "url": "https://svs.gsfc.nasa.gov/4720"
+    },
+    {
+      "label": { "en": "The maps of the dive: LRO wide camera mosaic, served by the USGS", "pt": "Os mapas do mergulho: mosaico da câmera larga da LRO, servido pelo USGS" },
+      "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m",
+      "credit": "NASA/GSFC/Intuitive Machines"
+    }
+  ]
+}

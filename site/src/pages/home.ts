@@ -1,6 +1,6 @@
 import { initLang } from '../shared/i18n';
 import { isModule, loadScene } from '../shared/modules';
-import { mountStage, twinText } from '../shared/stage';
+import { mountStage, twinText, type Mounted } from '../shared/stage';
 import type { Stage } from '../shared/types';
 import { sky, type Sky } from '../scenes/home/sky';
 
@@ -31,17 +31,32 @@ function baseline(layer: HTMLElement): number {
   return y;
 }
 
-mountStage({
+const opening = mountStage({
   section: hero,
   where: 'home',
+  example: '',
   hero: true,
   load: async () => sky,
   onReady: (stage, scene) => placeLabels(stage, scene as Sky),
-});
-for (const section of document.querySelectorAll<HTMLElement>('.m')) {
-  const id = section.dataset.scene;
-  if (!isModule(id)) continue;
-  twinText(section);
-  mountStage({ section, where: 'home', load: async () => (await loadScene[id]()).default });
+}).wake();
+
+/** The cards come one at a time, after the sky, so that none of them slows the first screen. */
+let line = opening;
+const near = new IntersectionObserver(
+  (all) => {
+    for (const { isIntersecting, target } of all) {
+      if (!isIntersecting) continue;
+      near.unobserve(target);
+      line = line.then(cards.get(target)!.wake);
+    }
+  },
+  { rootMargin: '600px' },
+);
+const cards = new Map<Element, Mounted>();
+for (const section of document.querySelectorAll<HTMLElement>('.card')) {
+  const { scene: id, example } = section.dataset;
+  if (!isModule(id) || !example) continue;
+  cards.set(section, mountStage({ section, where: 'home', example, load: async () => (await loadScene[id]()).default }));
+  near.observe(section);
 }
 initLang();

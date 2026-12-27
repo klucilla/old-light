@@ -2,52 +2,141 @@
   <a href="https://oldlight.refute.science/"><img src="docs/media/hero.webp" width="100%" alt="A band of light sweeps over the Southern Cross. On one side it is an old glass plate with black stars, on the other a dark sky full of color."></a>
 </p>
 
-# Old Light
+<h1 align="center">Old Light</h1>
 
-**Old light. New discoveries.** Old photos and public data still hold things nobody has noticed. Drag the band of light: the old record is on the left, what we can see in it today is on the right.
+<p align="center">
+  <b>We look for new things in old photos of space.</b><br>
+  Telescopes have taken millions of photos, and nobody has looked for everything in them.<br>
+  You can watch us search, and you can help.
+</p>
 
-### [Open the site](https://oldlight.refute.science/)
+<p align="center">
+  <a href="https://oldlight.refute.science/"><img src="docs/media/open.webp" width="256" alt="Open the site"></a>
+</p>
 
-It runs in any browser, on a phone or a computer, in English and Portuguese.
+<p align="center">
+  On a phone or a computer. No account, no ads, no cookies.<br>
+  <a href="README.pt-BR.md">Leia em português</a>
+</p>
 
-<table>
-  <tr>
-    <td width="33%" align="center"><a href="https://oldlight.refute.science/planets/"><img src="docs/media/planets.webp" alt="A dark planet turns out to be bright"></a><br><b>Planets</b><br>Is this planet really in the dark?</td>
-    <td width="33%" align="center"><a href="https://oldlight.refute.science/witness/"><img src="docs/media/witness.webp" alt="Two photos of a spiral galaxy, two days apart. In the second one a star is exploding"></a><br><b>Witness</b><br>Who photographed the explosion without knowing?</td>
-    <td width="33%" align="center"><a href="https://oldlight.refute.science/stars/"><img src="docs/media/stars.webp" alt="A tiny dot on a glass plate explodes in February 1946"></a><br><b>Stars</b><br>What has this star done in 130 years?</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://oldlight.refute.science/asteroids/"><img src="docs/media/asteroids.webp" alt="144 photos are added up. The stars turn into streaks and an asteroid lights up"></a><br><b>Asteroids</b><br>Is there an asteroid in this noise?</td>
-    <td align="center"><a href="https://oldlight.refute.science/worlds/"><img src="docs/media/worlds.webp" alt="The same spot on the Moon in 1971 and in 2009, with a new crater"></a><br><b>Worlds</b><br>What has changed here since 1971?</td>
-    <td align="center">All five use original photos or measurements. Each page says what is real, what is drawn and how it could be wrong.</td>
-  </tr>
-</table>
+## Five questions, and one for you
 
-## What counts as a finding
+<p align="center">
+  <a href="https://oldlight.refute.science/planets/"><img src="docs/media/planets.webp" width="32%" alt="A dark planet turns out to be bright"></a>
+  <a href="https://oldlight.refute.science/witness/"><img src="docs/media/witness.webp" width="32%" alt="Two photos of a spiral galaxy, two days apart. In the second one a star is exploding"></a>
+  <a href="https://oldlight.refute.science/stars/"><img src="docs/media/stars.webp" width="32%" alt="A tiny dot on a glass plate explodes in February 1946"></a>
+  <a href="https://oldlight.refute.science/asteroids/"><img src="docs/media/asteroids.webp" width="32%" alt="144 photos are added up. The stars turn into streaks and an asteroid lights up"></a>
+  <a href="https://oldlight.refute.science/worlds/"><img src="docs/media/worlds.webp" width="32%" alt="The same spot on the Moon in 1971 and in 2009, with a new crater"></a>
+  <a href="https://oldlight.refute.science/asteroids/"><img src="docs/media/help.webp" width="32%" alt="A graphics card tries one direction after another. The stars stretch into streaks, and moving dots light up"></a>
+</p>
 
-Anything found here is a **candidate** or a **possible error**, never a confirmed discovery. Each one gets a small file in [`claims/`](claims/) with the data, the method and a way to check it. A module has to find things that are already known before it may look for new ones.
+- **[Is this planet really in the dark?](https://oldlight.refute.science/planets/)** NASA's table gives it almost no light. Its star disagrees.
+- **[Who photographed the explosion without knowing?](https://oldlight.refute.science/witness/)** The star was already in a photo, almost 10 hours before its discovery.
+- **[What has this star done in 130 years?](https://oldlight.refute.science/stars/)** A dot on glass plates for decades. Then, in 1946, it exploded.
+- **[Is there an asteroid in this noise?](https://oldlight.refute.science/asteroids/)** Add up 144 photos along the right path, and a hidden dot lights up.
+- **[What has changed here since 1971?](https://oldlight.refute.science/worlds/)** Apollo 15 took one photo of the Moon, a probe took the other. Spot the new crater.
+- **[Can your graphics card find it?](https://oldlight.refute.science/asteroids/)** Open "How do we know?" and press "Help search". It tries 2,376 paths in seconds.
 
-## Run it
+Drag the band of light sideways: the old record is on the left, what we can see in it today is on the right. Swipe up for the next example. Or press **Just watch** and let it play on a big screen.
 
-You need Node 24.
+## What we have found so far
+
+| What | Where it stands |
+| --- | --- |
+| A faint dot that moves among the stars in 144 photos of one night, 14 January 2020. It is in neither of the two asteroid lists we checked | **Candidate.** Seen on one night only. [Check it](claims/asteroids-20200114.yaml) |
+| 150 planets whose light, in NASA's table, is more than 2 times off from what their star gives | **Possible error.** Sent to NASA's archive on 27 December 2026. [Check it](claims/planets-exofop-energies.yaml) |
+| One of them, TOI-6478 b, is listed with about a thousand times less light than its star gives | **Possible error.** Sent in the same message. [Check it](claims/planets-toi-6478-b.yaml) |
+| At least three planets that the catalog Exoplanet.eu lists as 318 times too heavy: the number of the paper is in Earths, the column is in Jupiters | **Possible error.** Not sent yet, and someone may have noticed before. [Check it](claims/planets-eu-earth-masses.yaml) |
+| At least three stars whose wobble, in the same catalog, is 1,000 times too slow: kilometers per second in a column of meters per second | **Possible error.** Not sent yet, and someone may have noticed before. [Check it](claims/planets-eu-km-per-second.yaml) |
+| Four small planets that the Open Exoplanet Catalogue lists as 11 times too wide or 318 times too heavy: Earths in a column of Jupiters again | **Possible error.** Not sent yet, and someone may have noticed before. [Check it](claims/planets-oec-earth-units.yaml) |
+| Two planets that the same catalogue lists as hot as their own stars | **Possible error.** Not sent yet, and someone may have noticed before. [Check it](claims/planets-oec-star-temperature.yaml) |
+
+**Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
+
+The project is new, and its first five hunts are running now. [See where each one stands](docs/status.md).
+
+## How you can help
+
+You don't need to know astronomy. Write in English or Portuguese, as you like.
+
+| If you have | You can |
+| --- | --- |
+| Two minutes | Open the site. If a picture does not make you ask "what is that?", [tell us which one](https://github.com/klucilla/old-light/issues/new?template=something-wrong.yml) |
+| A graphics card | On the [asteroids page](https://oldlight.refute.science/asteroids/), open **How do we know?** and press **Help search**. For now it repeats our search and checks it. Nothing leaves your device |
+| An old photo in mind | [Tell us what to look at](https://github.com/klucilla/old-light/issues/new?template=idea.yml) |
+| Some astronomy | Pick a finding above and try to knock it down. [Tell us what you saw](https://github.com/klucilla/old-light/issues/new?template=check-a-finding.yml) |
+| Some code | Start with [How to contribute](.github/CONTRIBUTING.md) |
+
+If this made you curious, a star at the top of this page helps other people find it.
+
+## Can I trust this?
+
+Better to check than to trust. This is how we try not to fool ourselves:
+
+1. **Known things first.** A search has to find what people already know before it may look for anything new.
+2. **The rule before the look.** We write down what would count as a finding, save it, and only then open the data.
+3. **We count false alarms.** We search scrambled data, or places where nothing is new. Whatever lights up there is only noise.
+4. **We look it up.** Official lists and published papers come before the word "candidate".
+5. **Other people decide.** Only someone outside this project can confirm a finding.
+
+This is the path of every hunt:
+
+```mermaid
+flowchart LR
+    A["Old photos and<br>public data"] --> B["Find what is<br>already known"]
+    B --> C["Write the rule,<br>then look"]
+    C --> D{"On an<br>official list?"}
+    D -->|yes| E["Example<br>on the site"]
+    D -->|no| F["Candidate<br>in claims/"]
+    F --> G["Other people<br>check it"]
+```
+
+On the site, the button **How do we know?** shows the numbers, the sources and how each example could be wrong.
+
+The code, the texts and the checks are made with AI (Claude), directed by [Klauber Johanes Lucilla](https://orcid.org/0009-0002-4519-5457). One more reason to check.
+
+## Run it on your computer
+
+**The site.** You need [Node](https://nodejs.org/) 22 or newer.
 
 ```sh
-cd site
+git clone --single-branch https://github.com/klucilla/old-light
+cd old-light/site
 npm ci
 npm run dev
 ```
 
 Then open http://localhost:5170/.
 
+**A search.** You need [uv](https://docs.astral.sh/uv/). This one asks our method about 20 stars whose answer is already known. It takes a few seconds.
+
+```sh
+cd old-light/modules/stars
+uv run pytest
+```
+
 | Folder | What is in it |
 | --- | --- |
 | [`site/`](site/) | The site. Vite, TypeScript, Canvas and Three.js, with no server behind it |
-| [`modules/`](modules/) | The Python that prepares the data of each scene, run with [uv](https://docs.astral.sh/uv/) |
-| [`claims/`](claims/) | One file per finding |
-| [`docs/`](docs/) | The plan of each module and [where each one stands](docs/status.md) |
+| [`modules/`](modules/) | The searches, in Python. One folder per question, each with its own test |
+| [`claims/`](claims/) | One file per finding: the data, the method and how it could be wrong |
+| [`docs/`](docs/) | The plan of each hunt, the research behind it and where each one stands. Some notes are in Portuguese |
 
-Each scene is one function that draws an old side and a new side. The contract is in [`site/src/shared/types.ts`](site/src/shared/types.ts).
+## Where the photos and data come from
+
+Everything here starts with someone who shared their data. Thank you.
+
+- **Planets:** [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), [Exoplanet.eu](https://exoplanet.eu/catalog/), [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue)
+- **Explosions and asteroids:** [Zwicky Transient Facility](https://irsa.ipac.caltech.edu/Missions/ztf.html), [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), [NASA/JPL](https://ssd.jpl.nasa.gov/), [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues)
+- **Stars:** [Harvard's glass plates](https://dasch.cfa.harvard.edu/), [Gaia](https://www.cosmos.esa.int/web/gaia), [Pan-STARRS](https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/), [SkyMapper](https://alasky.cds.unistra.fr/Skymapper/skymapper_color), [Digitized Sky Survey](https://alasky.cds.unistra.fr/DSS/DSSColor), [Hubble](https://esahubble.org/), [VSX](https://vsx.aavso.org/)
+- **The Moon:** [Apollo 15](https://apollo.im-ldi.com/) and [Lunar Reconnaissance Orbiter](https://lroc.im-ldi.com/)
+
+The credit that each source asks for is on its page of the site, under **How do we know?**.
+
+## Cite it
+
+On a computer, use **Cite this repository**, on the right side of this page. A permanent address (DOI) will come with the first release.
 
 ## License
 
-[Apache 2.0](LICENSE) for the code. Data and photos keep the license of their source, linked on each page.
+[Apache 2.0](LICENSE) for the code. Photos and data keep the license of their source, linked on each page of the site.

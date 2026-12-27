@@ -1,0 +1,16 @@
+name: Look at this
+description: "An old photo, a strange star, a catalog with odd numbers. Pode escrever em português."
+title: "Look at: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should we look at, and why? / O que devemos olhar, e por quê?
+    validations:
+      required: true
+  - type: textarea
+    id: link
+    attributes:
+      label: Where is it? / Onde está?
+      description: A link to the photo or to the data, if you have one. Um link para a foto ou para os dados, se você tiver.

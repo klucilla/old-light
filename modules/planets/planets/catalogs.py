@@ -79,10 +79,19 @@ class Planet:
     paper: str = ""
     label: str = ""  # what kind of mass NASA lists
     half: str = field(default="")
+    rounding: dict[str, float] = field(default_factory=dict)  # half a unit in the last digit
 
 
 def key(name: str) -> str:
-    return re.sub(r"[\s_\-.]+", "", name).lower()
+    """Spaces and dashes do not matter. The case of the last letter does: HD 3651 b is a planet, HD 3651 B is not."""
+    short = re.sub(r"[\s_\-.]+", "", name)
+    return short[:-1].lower() + short[-1:]
+
+
+def rounding(text: str) -> float:
+    """Half a unit in the last digit: 0.0005 for "0.007"."""
+    digits, _, power = text.strip().lower().partition("e")
+    return 0.5 * 10.0 ** (int(power or 0) - len(digits.partition(".")[2].rstrip("0")))  # NASA pads with zeros
 
 
 def value(name: str, text: str | None, plus: str | None, minus: str | None, source: str = "") -> tuple | None:
@@ -137,6 +146,7 @@ def from_nasa(rows: list[dict]) -> list[Planet]:
                 "NASA", r["pl_name"], r["hostname"], set(map(key, names)), (float(r["ra"]), float(r["dec"])), values,
                 transits=r["tran_flag"] == "1", imaged=r["ima_flag"] == "1" or r["discoverymethod"] == "Imaging",
                 two_stars=r["cb_flag"] == "1", paper=plain(r.get("pl_refname")), label=label,
+                rounding={n: rounding(r[NASA[n]]) for n in ("radius", "radius_earth", "anymass", "mass_earth") if n in values},
             )
         )  # fmt: skip
     return out

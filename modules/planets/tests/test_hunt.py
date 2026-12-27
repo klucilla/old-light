@@ -4,8 +4,8 @@ import math
 
 import pytest
 
-from planets.catalogs import Planet, degrees, key, value
-from planets.hunt import CHECKS, half, match, only_errors, planted, ready, run
+from planets.catalogs import Planet, degrees, key, rounding, value
+from planets.hunt import CHECKS, by_chance, half, match, only_errors, planted, ready, run, slip
 
 # Rounded textbook values, with small errors: Jupiter, Earth and HD 209458 b.
 SUN = {"st_mass": 1.0, "st_rad": 1.0, "st_teff": 5772}
@@ -68,9 +68,17 @@ def test_a_name_needs_the_same_place():
 
 def test_reading():
     assert key("HD 209458 b") == key("hd209458-b")
+    assert key("HD 3651 b") != key("HD 3651 B")
+    assert (rounding("0.0070000"), rounding("20"), rounding("1.5e-3")) == pytest.approx((0.0005, 0.5, 0.00005))
     assert value("e", "0", "", "") == (0, None, "")
     assert value("mass", "0", "", "") is None
     assert value("mass", "2", "0.1", "-0.4") == (2, 0.2, "")
     assert degrees("-00 30 00", False) == -0.5
     assert math.isclose(degrees("12 00 00", True), 180)
     assert half("Kepler-90") in "AB"
+
+
+def test_slips():
+    assert slip(1010) == "x1000" and slip(1 / 317) == "Earth and Jupiter masses" and slip(11.5) == "Earth and Jupiter sizes"
+    assert slip(5) == ""
+    assert by_chance([1000, 317.8]) == 0

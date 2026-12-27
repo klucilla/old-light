@@ -97,3 +97,16 @@ Nothing found also goes to the scoreboard.
 ## Changes
 
 **Before any download, 27 December 2026.** Three details that the program needed: Exoplanet.eu and OEC count only planets that they list as confirmed, `density` needs a true mass and not a minimum mass, and a value with no error in a planet that only Exoplanet.eu gives (`angle`) uses the errors of the other values alone.
+
+**After half A, before half B, 27 December 2026.** Half B is still closed. What half A taught us:
+
+1. **`b` is not `B`.** The program matched the planet HD 3651 b with the brown dwarf HD 3651 B, and GJ 229 the same way. The last letter of a name now keeps its case. This was our mistake, not the catalogs'.
+2. **Planets that glow on their own.** Exoplanet.eu lists measured temperatures of young or heavy objects in the same column. `temperature`, and the temperature between catalogs, now need a planet that transits.
+3. **The errors were too small on one side.** An error of 60% moves the logarithm more downward than upward. Sigma now takes the larger side. Before this, errors alone would have made more flags than we saw in `density` and `mass`.
+4. **Rounding.** A paper that says 0.007 Jupiters and 2.1 Earths does not contradict itself. `size-units` and `mass-units` now accept half a unit in the last digit.
+5. **Old distances.** Before Gaia, honest distances to faint stars were off by up to 2x, and `ps` cannot say who is right because its distance does not come from the paper. Between catalogs, the distance now needs 2x.
+6. **Slips with a signature.** A ratio within 3% of 1000, 100, 10, 317.83 (Earth masses in Jupiter), 11.209 (Earth sizes in Jupiter), 3.2616 (light years in a parsec) or 2 is labelled as a likely slip, in the checks where a single value explains it. To know how many land there by chance, we count the same flags around neighbours of those numbers (x1.1, x1.2, /1.1, /1.2).
+7. **Swapped letters.** When two catalogs give different periods, we look for the same period (within 1%) in another planet of the same star.
+8. **Who is the odd one.** When a planet is in all three catalogs and two agree within the cut, the third is marked.
+
+The flags of half A are recounted with this rule and stay apart from half B.

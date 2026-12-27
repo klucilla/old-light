@@ -1,9 +1,10 @@
 """Looks at one event of the hunt in every other photo with similar light, to see when the ground changed.
 
-    uv run python -m worlds.third 1-1            writes cache/third/1-1.png and says which photos it used
+    uv run python -m worlds.third 1-1                      writes cache/third/1-1.png and says which photos it used
+    uv run python -m worlds.third 5-6 M1498567311R         the same, with the photos you name
 
 Each photo is laid over the later photo of the pair. From the top: 600 m of ground
-divided by the first photo of the pair (gray is no change), then 180 m and 50 m as sharp as the photo is.
+divided by the first photo of the pair (gray is no change), then 180 m, 50 m and 20 m as sharp as the photo is.
 The downloads are erased at the end.
 """
 
@@ -21,7 +22,7 @@ from .pairs import GRID, HERE, Pair, Photo, cut, lookup
 from .sources import NAC_SCALE, Strip
 
 OUT = HERE / "cache" / "third"
-SIZES, SIDE = (600.0, 180.0, 50.0), 420  # metres of ground, pixels of each picture
+SIZES, SIDE = (600.0, 180.0, 50.0, 20.0), 420  # metres of ground, pixels of each picture
 EACH = 3  # photos before the pair, between its two photos, and after it
 
 
@@ -49,6 +50,8 @@ def views(other: Photo, after: Photo, spot: dict, files: list) -> list[np.ndarra
     helper = pair or Pair(lookup(spot["before_img"]), after)
     piece = helper.around(lon, lat)
     first, second = helper.strips([piece])
+    if pair and first.rows <= 0:
+        raise ValueError("the photo ends before this place")
     for strip in (second, first) if pair else (second,):
         if not strip.path.exists():
             strip.download()
@@ -75,7 +78,7 @@ def views(other: Photo, after: Photo, spot: dict, files: list) -> list[np.ndarra
     return out
 
 
-def main(name: str) -> None:
+def main(name: str, only: tuple[str, ...] = ()) -> None:
     with (HERE / "hunts" / "hunt-events.csv").open(encoding="utf8") as f:
         spot = next(row for row in csv.DictReader(f) if row["event"] == name)
     before, after = lookup(spot["before_img"]), lookup(spot["after_img"])
@@ -91,7 +94,9 @@ def main(name: str) -> None:
     here.sort(key=lambda q: q[0])
     groups = ([q for q in here if q[1].date < before.date], [q for q in here if before.date <= q[1].date < after.date], [q for q in here if q[1].date >= after.date])
     print(f"{name}: other photos before, between, after: {[len(g) for g in groups]}")
-    chosen = sorted([q for g in groups for q in g[:EACH]] + [(light(before, after), before), (0.0, after)], key=lambda q: q[1].date)
+    if only:
+        groups = ([(light(p, after), p) for p in map(lookup, only)],)
+    chosen = sorted([q for g in groups for q in g[: len(only) or EACH]] + [(light(before, after), before), (0.0, after)], key=lambda q: q[1].date)
     files: list[Strip] = []
     seen: dict[str, list[np.ndarray]] = {}
     for angle, p in chosen:
@@ -112,11 +117,11 @@ def main(name: str) -> None:
         cv2.putText(bar, f"{p.date} {p.name}{' *' if p in (before, after) else ''}", (4, 19), cv2.FONT_HERSHEY_SIMPLEX, 0.5, 255, 1, cv2.LINE_AA)
         wide = (np.nan_to_num(np.clip((ratio - 0.8) / 0.4, 0, 1)) * 255).astype(np.uint8)
         line = np.full((4, SIDE), 128, np.uint8)
-        columns.append(np.vstack([bar, wide, line, grey(seen[p.name][1]), line, grey(seen[p.name][2])]))
+        columns.append(np.vstack([bar, wide, line, grey(seen[p.name][1]), line, grey(seen[p.name][2]), line, grey(seen[p.name][3])]))
     OUT.mkdir(parents=True, exist_ok=True)
     rows = [columns[i : i + 6] for i in range(0, len(columns), 6)]
     empty = np.zeros_like(columns[0])
-    cv2.imwrite(str(OUT / f"{name}.png"), np.vstack([np.hstack([*(r + [empty] * (min(6, len(columns)) - len(r)))]) for r in rows]))
+    cv2.imwrite(str(OUT / f"{name}{'-named' if only else ''}.png"), np.vstack([np.hstack([*(r + [empty] * (min(6, len(columns)) - len(r)))]) for r in rows]))
     gone = {s.path for s in files if s.path.exists()}
     size = sum(p.stat().st_size for p in gone)
     for path in gone:
@@ -125,5 +130,8 @@ def main(name: str) -> None:
 
 
 if __name__ == "__main__":
-    for event in sys.argv[1:]:
-        main(event)
+    if len(sys.argv) > 2 and sys.argv[2].startswith("M"):  # one event in the photos you name, whatever their light
+        main(sys.argv[1], tuple(sys.argv[2:]))
+    else:
+        for event in sys.argv[1:]:
+            main(event)

@@ -1,0 +1,30 @@
+event,lat,lon,word,last_photo_without,first_photo_with,also_with,nearest_published_km,what_we_saw
+1-1,-18.478,94.3,mark,2020-12-18,2022-05-05,,252,dark patch with a halo; the photo of 2026-04-24 has too different a light to say
+1-2,-18.942,94.304,mark,2012-04-25,2018-01-22,2019-12-30 2020-12-18 2022-05-05 2026-04-24,258,"dark patch, about 4 m"
+1-3,-18.68,94.304,mark,2012-04-25,2018-01-22,2019-12-30 2020-12-18 2022-05-05,254,"dark patch, about 7 m"
+1-4,-18.27,94.281,false,,,,249,floor and shadow of an old crater
+1-5,-18.14,94.297,false,,,,248,slope in shadow
+1-6,-18.729,94.331,false,,,,256,slope in shadow
+2-1,20.935,215.977,mark,2016-07-04,2018-11-08,2023-07-17,149,"dark splash with uneven arms, about 15 m; the small pit beside it was there before"
+4-1,14.342,155.407,mark,2016-08-05,2022-09-26,,158,dark patch
+4-2,14.298,155.43,mark,2012-03-24,2016-08-05,2022-09-26,159,"dark patch, about 9 m"
+4-3,14.288,155.473,mark,2016-08-05,2022-09-26,,159,dark patch
+4-4,14.32,155.499,mark,2016-08-05,2022-09-26,,158,dark patch
+4-5,14.709,155.466,false,,,,146,broad shading on a slope
+4-6,14.355,155.398,false,,,,157,broad shading in an old crater
+4-7,14.37,155.443,false,,,,156,broad shading in an old crater
+4-8,13.887,155.455,mark,2012-03-24,2022-09-26,,171,bright dot of a few pixels with dark soil around it; no other photo tells more
+4-9,13.977,155.375,false,,,,169,broad shading in an old crater
+4-10,14.742,155.447,false,,,,146,broad shading in an old crater
+4-11,14.508,155.425,false,,,,153,broad shading on a slope
+5-1,10.951,151.762,mark,2017-05-31,2025-05-03,,296,dark patch with a wide halo
+5-2,11.561,151.854,mark,2018-05-20,2025-05-03,2026-03-24,278,faint dark patch
+5-3,10.129,151.752,mark,2009-08-25,2020-04-26,2025-05-03,318,"dark patch, about 10 m"
+5-4,11.107,151.801,mark,2009-08-25,2010-09-12,2018-05-20 2025-05-03 2026-03-24,291,"bright dot of about 3 m in a dark halo. It looks like a small impact, but no photo shows a hole, and there is only one earlier photo. Not confirmed"
+5-5,10.839,151.76,mark,2009-08-25,2017-05-31,2025-05-03,299,dark patch
+5-6,11.178,151.788,mark,2018-05-20,2025-05-03,2026-03-24,289,"bright dot of about 3 m in a dark halo with rays. Missing in 2009, 2010 and 2018. It looks like a small impact, but the low Sun of 2025-04-06 shows no hole 3 pixels wide. Not confirmed"
+5-7,10.415,151.78,mark,2009-08-25,2025-05-03,,310,faint dark patch next to an old crater; not checked in other photos
+5-8,10.763,151.906,mark,2009-08-25,2025-05-03,,299,very small dark patch; not checked in other photos
+5-9,10.936,151.86,mark,2009-08-25,2025-05-03,,295,faint and wide; not checked in other photos
+5-10,10.224,151.744,false,,,,315,slope in shadow
+6-1,16.904,348.024,mark,2016-03-21,2022-05-12,2023-01-12 2023-07-07,112,"dark splash with short rays, about 20 m across"

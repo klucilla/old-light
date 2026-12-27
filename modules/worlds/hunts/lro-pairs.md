@@ -1,6 +1,6 @@
 # Hunt: LRO photos against later LRO photos
 
-**State: the rule passed the blind test on 27 December 2026. The ten strips of the hunt are in `hunt.csv`.**
+**State: done on 27 December 2026. The rule passed the blind test, and we searched ten strips, 1,266 km2. No candidate.** The program raised 29 events. In 19 the ground did change, but none shows a hole. The other 10 were false alarms.
 
 The rule below was frozen in commit `822909b`, before any blind photo was downloaded. The code of the rule has not changed since.
 
@@ -39,7 +39,7 @@ Same light does not come back in less than 148 days, so the quiet pairs are half
 
 - Tables: `checked-blind.csv` and `checked-still-blind.csv`.
 - Missed: an 11.2 m crater (strong change, `halo` 4.8 where the cut is 5) and an 8.7 m crater (`halo` 4.8). Both just under the cut.
-- In one crater piece (M1098309025L and M1113630818R) there were 2 more events, away from the crater. We have not checked what they are.
+- In one crater piece (M1098309025L and M1113630818R) there were 2 more events, away from the crater. We looked later: both are false, on slopes in shadow.
 - With 10 of 12, the true share could be anywhere from about 52 to 98 per cent. With 0 events in 176 km2, the true rate of false alarms could still be up to about 1.7 per 100 km2 (95 per cent limits).
 
 ## The hunt, only if the blind test passes
@@ -50,9 +50,35 @@ Same light does not come back in less than 148 days, so the quiet pairs are half
 - **A candidate** is a `crater` that is missing in a second earlier photo and present in a second later one, and that is in no list or paper we can search. Without those extra photos it is not a candidate. The table then says `not confirmed`.
 - **Marks are not candidates.** They go in the table only. The LROC team counted over 47,000 of them.
 
+### Result: no candidate
+
+| Strip | Photos | km2 | Events | Ground changed | False |
+| --- | --- | --- | --- | --- | --- |
+| 1 | M189979410R, M1406357460L | 90 | 6 | 3 | 3 |
+| 2 | M1130420747R, M1444269734L | 105 | 1 | 1 | 0 |
+| 3 | M185240780L, M1358200638R | 144 | 0 | 0 | 0 |
+| 4 | M187227985L, M1418859021L | 127 | 11 | 5 | 6 |
+| 5 | M105880315L, M1500908520R | 255 | 10 | 9 | 1 |
+| 6 | M190680653R, M1407030586L | 119 | 1 | 1 | 0 |
+| 7 | M1146422310R, M1429645299R | 122 | 0 | 0 | 0 |
+| 8 | M106396344L, M1445217848R | 134 | 0 | 0 | 0 |
+| 9 | M1160845551L, M1428803112R | 89 | 0 | 0 | 0 |
+| 10 | M1165543353R, M1520175026L | 82 | 0 | 0 | 0 |
+| All | | **1,266** | **29** | **19** | **10** |
+
+- **Tables:** `hunt-seen.csv` has the word for each event and the dates, `hunt-events.csv` the numbers, `hunt-pieces.csv` all 124 pieces. No piece was refused.
+- **False alarms: 10 in 1,266 km2, or 0.8 per 100 km2.** All of them follow slopes, shadows or old craters. The quiet pairs of the blind test gave 0 in 176 km2, so they made the rule look better than it is on rough ground.
+- **15 of the 19 changes have a third photo that narrows the dates.** The other four (4-8, 5-7, 5-8, 5-9) rest on the two photos of the pair only, and 5-7 and 5-9 are faint.
+- **Two look like small impacts, and we cannot confirm either.**
+  - 5-6, at 11.18 N, 151.79 E: a bright dot of about 3 m in a dark halo with rays. It is missing in 2009, 2010 and 2018, and present in May 2025 and March 2026. A photo of April 2025 with a low Sun shows no hole 3 pixels wide.
+  - 5-4, at 11.11 N, 151.80 E: the same look. Missing in August 2009, present since September 2010. There is only one earlier photo, so the rule could not make it a candidate anyway.
+- No event is less than 112 km from a crater of the public list. That proves nothing: the list stops in 2015 and the team knows far more changes than it lists. We did not search papers for the marks, because marks are not candidates.
+- The places are good to a few hundred metres.
+- One person's eyes, one pass: the words `mark` and `false` were not checked by anyone else.
+
 ### What counts as a hole, written while the hunt ran
 
-The frozen rule says "a hole that was not there" and does not say how we tell. We wrote this after looking closely at 1-1, 1-2, 1-3, 2-1, 4-1 and 4-2, and before looking closely at any event of strips 5 to 10. It does not change what the program calls an event.
+The frozen rule says "a hole that was not there" and does not say how we tell. We wrote this after looking closely at 1-1, 1-2, 1-3, 2-1, 4-1 and 4-2, and before looking closely at any event of strips 5 to 10. Of strip 5 we had already seen the small pictures. It does not change what the program calls an event.
 
 - A **hole** has a dark side towards the Sun and a bright side away from it, at least 3 pixels wide in all, in the later photo of the pair and in one more photo taken after the change. The earlier photos show flat ground there.
 - A dark or bright patch without those two sides is a `mark`, however strong it is.

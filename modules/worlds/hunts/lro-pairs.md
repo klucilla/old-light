@@ -50,6 +50,15 @@ Same light does not come back in less than 148 days, so the quiet pairs are half
 - **A candidate** is a `crater` that is missing in a second earlier photo and present in a second later one, and that is in no list or paper we can search. Without those extra photos it is not a candidate. The table then says `not confirmed`.
 - **Marks are not candidates.** They go in the table only. The LROC team counted over 47,000 of them.
 
+### What counts as a hole, written while the hunt ran
+
+The frozen rule says "a hole that was not there" and does not say how we tell. We wrote this after looking closely at 1-1, 1-2, 1-3, 2-1, 4-1 and 4-2, and before looking closely at any event of strips 5 to 10. It does not change what the program calls an event.
+
+- A **hole** has a dark side towards the Sun and a bright side away from it, at least 3 pixels wide in all, in the later photo of the pair and in one more photo taken after the change. The earlier photos show flat ground there.
+- A dark or bright patch without those two sides is a `mark`, however strong it is.
+- `false` is ground that did not change: the difference follows a slope, a shadow or the edge of an old crater.
+- `worlds.third` lays every photo with similar light over the later one. The last photo without the change and the first one with it give the dates.
+
 ## What we expect
 
 - Close to zero. From the published counts, about 0.2 new craters of 5 m or more in ten pairs, and less than one of any size. We expect some marks.

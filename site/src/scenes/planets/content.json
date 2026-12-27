@@ -1,0 +1,74 @@
+{
+  "kind": "drawing",
+  "note": { "en": "Drawing, not a photo", "pt": "Desenho, não é foto" },
+  "name": { "en": "Planets", "pt": "Planetas" },
+  "question": { "en": "Is this planet really in the dark?", "pt": "Este planeta está mesmo no escuro?" },
+  "lines": [
+    {
+      "en": "NASA's catalog says TOI-6478 b gets 0.0003 of the light that reaches Earth. The size, heat and distance of its star give about 0.3. That is about a thousand times more.",
+      "pt": "O catálogo da NASA diz que TOI-6478 b recebe 0,0003 da luz que chega à Terra. O tamanho, o calor e a distância da estrela dão cerca de 0,3. É cerca de mil vezes mais."
+    },
+    {
+      "en": "Old Light checks the catalogs and shows where a number may be wrong.",
+      "pt": "Old Light confere os catálogos e mostra onde um número pode estar errado."
+    }
+  ],
+  "glass": "#d3d5cf",
+  "clipSeconds": 8,
+  "real": {
+    "en": "The numbers are real. Nobody has a photo of this planet: its colours and bands are drawn by code.",
+    "pt": "Os números são reais. Ninguém tem uma foto deste planeta: as cores e as faixas são desenhadas por código."
+  },
+  "details": [
+    {
+      "title": { "en": "Four ways to work out the light", "pt": "Quatro contas para a mesma luz" },
+      "text": [
+        {
+          "en": "Each one starts from different measurements. They land between 0.29 and 0.44 of the light Earth gets, all of them about a thousand times the catalog's 0.0003.",
+          "pt": "Cada conta parte de medidas diferentes. Elas ficam entre 0,29 e 0,44 da luz que a Terra recebe, todas perto de mil vezes o 0,0003 do catálogo."
+        }
+      ],
+      "table": {
+        "head": [
+          { "en": "What goes in", "pt": "O que entra na conta" },
+          { "en": "Light, Earth = 1", "pt": "Luz, Terra = 1" }
+        ],
+        "rows": [
+          [
+            { "en": "The planet's temperature in the discovery paper, 204 K, if it reflects nothing", "pt": "A temperatura do planeta no artigo da descoberta, 204 K, se ele não refletir nada" },
+            { "en": "0.29", "pt": "0,29" }
+          ],
+          [
+            { "en": "The star's radius and heat, with the orbit that its mass and the 34-day year give (0.126 AU)", "pt": "O raio e o calor da estrela, com a órbita que a massa dela e o ano de 34 dias dão (0,126 UA)" },
+            { "en": "0.34", "pt": "0,34" }
+          ],
+          [
+            { "en": "The star's radius and heat, with the orbit in the paper (0.1136 AU)", "pt": "O raio e o calor da estrela, com a órbita do artigo (0,1136 UA)" },
+            { "en": "0.42", "pt": "0,42" }
+          ],
+          [
+            { "en": "The star's brightness in the TESS catalog, with the orbit in the paper", "pt": "O brilho da estrela no catálogo do TESS, com a órbita do artigo" },
+            { "en": "0.44", "pt": "0,44" }
+          ]
+        ]
+      }
+    },
+    {
+      "title": { "en": "Where the 0.0003 comes from", "pt": "De onde vem o 0,0003" },
+      "text": [
+        {
+          "en": "One row of the catalog joins numbers from different places. The 0.0003 comes from a list called ExoFOP, where it goes with a temperature of 37 K. The 204 K in the same row comes from the discovery paper. Each source makes sense alone, but the two numbers do not go together.",
+          "pt": "Uma linha do catálogo junta números de lugares diferentes. O 0,0003 vem de uma lista chamada ExoFOP, onde ele acompanha uma temperatura de 37 K. Os 204 K da mesma linha vêm do artigo da descoberta. Cada fonte faz sentido sozinha, mas os dois números não combinam."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    { "en": "The catalog mixes numbers from different papers. A mismatch is a possible error, not proof of one.", "pt": "O catálogo mistura números de artigos diferentes. Uma diferença é um possível erro, não a prova de um erro." },
+    { "en": "The two orbits we used, 0.1136 and 0.126 AU, agree within the margin of the measurements.", "pt": "As duas órbitas que usamos, 0,1136 e 0,126 UA, combinam dentro da margem das medidas." }
+  ],
+  "sources": [
+    { "label": { "en": "TOI-6478 b in NASA's archive", "pt": "TOI-6478 b no arquivo da NASA" }, "url": "https://exoplanetarchive.ipac.caltech.edu/overview/TOI-6478%20b" },
+    { "label": { "en": "The discovery paper, Scott et al. 2025", "pt": "O artigo da descoberta, Scott et al. 2025" }, "url": "https://arxiv.org/abs/2504.06848" }
+  ]
+}

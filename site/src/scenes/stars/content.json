@@ -1,0 +1,31 @@
+{
+  "kind": "drawing",
+  "note": { "en": "Drawing, not measurements", "pt": "Desenho, não são medidas" },
+  "name": { "en": "Stars", "pt": "Estrelas" },
+  "question": { "en": "What has this star done in 130 years?", "pt": "O que esta estrela fez em 130 anos?" },
+  "lines": [
+    {
+      "en": "T Coronae Borealis exploded in 1866 and in 1946. The next explosion could come at any time.",
+      "pt": "T Coronae Borealis explodiu em 1866 e em 1946. A próxima explosão pode vir a qualquer momento."
+    },
+    {
+      "en": "Old Light joins Harvard's glass plates with today's telescopes to show the whole life of a star.",
+      "pt": "Old Light junta as chapas de vidro de Harvard com os telescópios de hoje e mostra a vida inteira de uma estrela."
+    }
+  ],
+  "glass": "#d8d6cc",
+  "clipSeconds": 11.5,
+  "real": {
+    "en": "The star and the years of its explosions are real. The curve and the dots are a sketch, not measurements.",
+    "pt": "A estrela e os anos das explosões são reais. A curva e os pontos são um esboço, não são medidas."
+  },
+  "limits": [
+    { "en": "A change of telescope or of plate can look like a change in the star.", "pt": "Trocar de telescópio ou de chapa pode parecer uma mudança na estrela." },
+    { "en": "Nobody knows when the next explosion comes. Many predicted dates have already passed.", "pt": "Ninguém sabe quando vem a próxima explosão. Muitas datas previstas já passaram." }
+  ],
+  "sources": [
+    { "label": { "en": "T Coronae Borealis: the explosions of 1866 and 1946", "pt": "T Coronae Borealis: as explosões de 1866 e 1946" }, "url": "https://doi.org/10.1051/0004-6361/202556617" },
+    { "label": { "en": "When will it erupt next? (2026)", "pt": "Quando será a próxima? (2026)" }, "url": "https://arxiv.org/abs/2607.15245" },
+    { "label": { "en": "Harvard's glass plates (DASCH)", "pt": "As chapas de vidro de Harvard (DASCH)" }, "url": "https://dasch.cfa.harvard.edu/" }
+  ]
+}

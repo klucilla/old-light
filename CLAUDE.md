@@ -40,6 +40,47 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 - Não abram, não alterem e não mandem mensagem para nada do projeto Refute: pastas, repositórios e sessões. O formato de `claims/` serve para o Refute testar depois, e essa ligação só começa com o sim do dono.
 - Respostas para o dono: curtas, com títulos, próxima ação no fim e sem travessões.
 
+## Como o site é feito
+
+| Onde | O quê | Quem mexe |
+| --- | --- | --- |
+| `site/src/scenes/<pasta>/scene.ts` | O desenho da cena, antigo e novo | a sessão do módulo |
+| `site/src/scenes/<pasta>/content.json` | Todo o texto da página, nas duas línguas | a sessão do módulo |
+| `site/public/data/<pasta>/` | Dados leves. Endereço com `dataUrl('<pasta>', 'arquivo')`, de `shared/modules.ts` | a sessão do módulo |
+| `modules/<pasta>/` | Python com uv. Bruto em `raw/` ou `cache/`, gabarito em `tests/` | a sessão do módulo |
+| `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml` | a sessão do módulo |
+| `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
+
+O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`w`, `h`, `cx`, `wide`, `lang`, `where`, `still`) e devolve:
+
+- `drawOld(g, f)` e `drawNew(g, f)`: chamadas a cada quadro, já recortadas pela faixa. `f.t` é o tempo em segundos e `f.p` a posição da faixa, de 0 a 1.
+- `drawOver`, `path`, `rest` e `dispose`: opcionais. `path(t)` diz por onde a faixa anda sozinha.
+
+O que ajuda:
+
+- A mesma função desenha a página, a prévia na home (`where === 'home'`, mantenha leve) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
+- A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
+- `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.
+- Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Devolve `null` se o aparelho não tem placa de vídeo ou se demora mais de 2 segundos, então toda cena 3D precisa de uma versão 2D. Teste os planos B com `?gpu=webgl` e `?gpu=none`. Exemplo em `scenes/planets/scene.ts`.
+- Quando a cena usar só dado real, troque `kind` para `real` em `content.json` e tire a `note`. Enquanto houver desenho ou simulação, o aviso fica.
+
+## Comandos
+
+Rode de dentro de `site/`, com o nome e a porta da sua sessão. O `cores.ps1` prende o comando nos processadores certos.
+
+```powershell
+npm ci
+powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm run dev -- --port 5171
+powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm run build
+powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm run preview -- --port 5171
+```
+
+Antes do PR, com o `preview` no ar:
+
+- `npm run typecheck`, `npm test` e `npx playwright test planets` (com `$env:PORT=5171`). Os três podem rodar ao mesmo tempo.
+- `npm run capture -- planets --port 5171` tira as fotos de computador e celular e salva o vídeo em `captures/`. Abra e olhe.
+- `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR.
+
 ## Git
 
 - Use a identidade que já está no git global, com e-mail noreply. Nunca exponha e-mail pessoal. Não crie commits pela API do GitHub nem pelo botão de merge do site.

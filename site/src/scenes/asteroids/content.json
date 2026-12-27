@@ -1,0 +1,28 @@
+{
+  "kind": "simulation",
+  "note": { "en": "Simulation, random noise", "pt": "Simulação, ruído sorteado" },
+  "name": { "en": "Asteroids", "pt": "Asteroides" },
+  "question": { "en": "Is there an asteroid in this noise?", "pt": "Tem um asteroide neste chuvisco?" },
+  "lines": [
+    {
+      "en": "In a single photo you can't see it. Add up 64 along the right path and the asteroid becomes a dot, while the stars become streaks.",
+      "pt": "Em uma foto só, não dá para ver. Somando 64 no rumo certo, o asteroide vira um ponto e as estrelas viram riscos."
+    },
+    {
+      "en": "This sum was made just now, on your device, with random noise.",
+      "pt": "Esta soma foi feita agora, no seu aparelho, com ruído sorteado."
+    }
+  ],
+  "glass": "#cdcfd3",
+  "clipSeconds": 9,
+  "real": {
+    "en": "The sum is real and runs on your device. The photos, the stars and the asteroid are made up.",
+    "pt": "A soma é de verdade e roda no seu aparelho. As fotos, as estrelas e o asteroide são inventados."
+  },
+  "limits": [
+    { "en": "Try enough paths and noise alone will make a dot. A real search has to count how often that happens.", "pt": "Testando rumos demais, o próprio ruído forma um ponto. Uma busca de verdade precisa contar quantas vezes isso acontece." }
+  ],
+  "sources": [
+    { "label": { "en": "Adding up photos to find asteroids (KBMOD)", "pt": "Somar fotos para achar asteroides (KBMOD)" }, "url": "https://github.com/dirac-institute/kbmod" }
+  ]
+}

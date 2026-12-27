@@ -1,0 +1,158 @@
+/** TOI-6478 b as the catalog describes it, almost without light, and as its star would light it. */
+import { gpuLayer } from '../../shared/gpu';
+import { bake, canvas, clamp, context, fbm, glow, lay, mix, night, noise, plate, say, TAU } from '../../shared/paint';
+import { ANTIQUE, HAND, INK, MODERN, SILVER, WHITE } from '../../shared/theme';
+import type { SceneFactory, Stage } from '../../shared/types';
+
+const WORDS = {
+  en: { old: ['0.0003', 'in the catalog'], new: ['about 0.3', 'about a thousand times more'] },
+  pt: { old: ['0,0003', 'no catálogo'], new: ['cerca de 0,3', 'cerca de mil vezes mais'] },
+} as const;
+
+/** Direction of the star's light: right, up, towards us. */
+const LIGHT = [0.62, 0.4, 0.675] as const;
+const TURN = 0.22; // radians per second
+
+const scene: SceneFactory = async (s) => {
+  const { w, h, wide } = s, words = WORDS[s.lang];
+  const R = Math.min(w * (wide ? 0.17 : 0.27), h * 0.31), x = s.cx * w, y = h * (wide ? 0.43 : 0.38);
+  const left = wide ? x - R : 18, right = wide ? x + R : w - 18;
+
+  const old = bake(s, (g) => {
+    plate(g, s, 31);
+    g.save();
+    g.beginPath();
+    g.arc(x, y, R, 0, TAU);
+    g.clip();
+    g.fillStyle = '#1b2036';
+    g.fillRect(x - R, y - R, 2 * R, 2 * R);
+    g.strokeStyle = 'rgba(211,213,207,.2)';
+    g.lineWidth = 1;
+    for (const [angle, step] of [[0.72, 6], [-0.5, 7.5]] as const) {
+      g.save();
+      g.translate(x, y);
+      g.rotate(angle);
+      for (let v = -R; v < R; v += step) {
+        g.beginPath();
+        g.moveTo(-R, v);
+        g.quadraticCurveTo(0, v + R * 0.16, R, v);
+        g.stroke();
+      }
+      g.restore();
+    }
+    g.restore();
+    g.lineWidth = 2.2;
+    g.strokeStyle = INK;
+    g.beginPath();
+    g.arc(x, y, R, 0, TAU);
+    g.stroke();
+    const z = clamp(R * 0.32, 38, 62);
+    say(g, words.old[0], left, y + R + z * 1.5, `${z}px ${HAND}`, INK);
+    say(g, words.old[1], left + 4, y + R + z * 1.5 + 26, `17px ${ANTIQUE}`, SILVER);
+  });
+
+  const fresh = bake(s, (g) => {
+    night(g, s, 61);
+    const sx = Math.min(w * 0.985, x + R * 2.05), sy = y - R * 1.15;
+    glow(g, sx, sy, R * 1.5, '255,120,72', 0.95);
+    glow(g, sx, sy, R * 0.42, '255,226,190', 1);
+    const z = clamp(R * 0.32, 34, 58);
+    say(g, words.new[0], right, y + R + z * 1.2, `800 ${z}px ${MODERN}`, WHITE, 'right');
+    say(g, words.new[1], right, y + R + z * 1.2 + 26, `400 16px ${MODERN}`, WHITE, 'right');
+  });
+
+  // The home page stays light: it draws the planet without loading Three.js.
+  const ball = (s.where === 'home' ? null : await sphere3d(s, R)) ?? sphere2d(R);
+
+  return {
+    drawOld: (g) => lay(g, s, old),
+    drawNew: (g, { t }) => {
+      lay(g, s, fresh);
+      glow(g, x + R * 0.2, y - R * 0.13, R * 1.55, '255,140,96', 0.34);
+      ball.turn(s.still ? 0 : t);
+      g.drawImage(ball.canvas, x - R * ball.reach, y - R * ball.reach, 2 * R * ball.reach, 2 * R * ball.reach);
+    },
+    dispose: () => ball.dispose(),
+  };
+};
+export default scene;
+
+interface Ball {
+  canvas: HTMLCanvasElement;
+  /** Half the canvas, in planet radii. */
+  reach: number;
+  turn(t: number): void;
+  dispose(): void;
+}
+
+async function sphere3d(s: Stage, R: number): Promise<Ball | null> {
+  const reach = 1.03;
+  let spin = (_: number) => {};
+  const layer = await gpuLayer({ w: 2 * R * reach, h: 2 * R * reach, dpr: s.dpr }, ({ three, tsl }) => {
+    const { color, float, mix: blend, mx_fractal_noise_float, mx_noise_float, normalView, positionLocal, vec3 } = tsl;
+    const scene = new three.Scene();
+    const camera = new three.OrthographicCamera(-reach, reach, reach, -reach, 0.1, 10);
+    camera.position.z = 4;
+    const at = positionLocal;
+    const swirl = mx_fractal_noise_float(at.mul(vec3(2.2, 4.6, 2.2)), 5);
+    const bands = mx_noise_float(vec3(float(3.1), at.y.mul(7).add(swirl.mul(1.1)), float(1.7)));
+    const tone = bands.mul(0.62).add(swirl.mul(0.24)).add(0.52).clamp(0, 1);
+    const rim = float(1).sub(normalView.z.clamp(0, 1)).pow(3);
+    const material = new three.MeshStandardNodeMaterial({ roughness: 1, metalness: 0 });
+    material.colorNode = blend(color('#8a3f45'), color('#ffd9ac'), tone);
+    const lit = normalView.dot(vec3(...LIGHT)).clamp(0, 1);
+    material.emissiveNode = color('#ff9a6b').mul(rim).mul(lit).mul(0.55);
+    const planet = new three.Mesh(new three.SphereGeometry(1, 128, 96), material);
+    planet.rotation.z = -0.12;
+    const sun = new three.DirectionalLight('#ffe6d2', 3.4);
+    sun.position.set(...LIGHT);
+    scene.add(planet, sun, new three.AmbientLight('#5a4a78', 0.18));
+    spin = (t) => (planet.rotation.y = t * TURN);
+    return { scene, camera };
+  });
+  if (!layer) return null;
+  return {
+    canvas: layer.canvas,
+    reach,
+    turn: (t) => {
+      spin(t);
+      layer.render();
+    },
+    dispose: layer.dispose,
+  };
+}
+
+function sphere2d(R: number): Ball {
+  const D = Math.round(Math.min(300, R * 2)), TW = 256, TH = 128, map = new Float32Array(TW * TH);
+  for (let j = 0; j < TH; j++)
+    for (let i = 0; i < TW; i++) {
+      const a = (i / TW) * TAU, l = (j / TH) * 9, v = fbm(3 + 1.6 * Math.cos(a), l * 0.7 + 1.6 * Math.sin(a), 4);
+      map[j * TW + i] = noise(4, l * 1.5 + v * 2.4) * 0.72 + v * 0.38;
+    }
+  const c = canvas(D, D), g = context(c), m = g.createImageData(D, D), d = m.data, half = D / 2;
+  return {
+    canvas: c,
+    reach: 1,
+    turn: (t) => {
+      const o = (t * TURN * TW) / TAU;
+      for (let y = 0, i = 0; y < D; y++)
+        for (let x = 0; x < D; x++, i += 4) {
+          const X = (x + 0.5 - half) / half, Y = (y + 0.5 - half) / half, r = X * X + Y * Y;
+          if (r >= 1) {
+            d[i + 3] = 0;
+            continue;
+          }
+          const Z = Math.sqrt(1 - r);
+          const row = (clamp(Math.asin(clamp(Y * 0.97 + X * 0.12 * Z, -1, 1)) / Math.PI + 0.5) * 127) | 0;
+          const v = map[row * TW + (((Math.atan2(X, Z) / TAU) * TW + o + 512) & 255)]!;
+          const lit = clamp(X * LIGHT[0] - Y * LIGHT[1] + Z * LIGHT[2] + 0.06), n = lit ** 0.8, f = (1 - Z) ** 3 * lit * 150;
+          d[i] = mix(120, 255, v) * n + f + 7;
+          d[i + 1] = mix(66, 206, v) * n + f * 0.72 + 5;
+          d[i + 2] = mix(74, 158, v) * n + f * 0.6 + 10;
+          d[i + 3] = 255 * clamp(((1 - Math.sqrt(r)) * half) / 1.2);
+        }
+      g.putImageData(m, 0, 0);
+    },
+    dispose: () => {},
+  };
+}

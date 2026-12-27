@@ -1,0 +1,28 @@
+{
+  "kind": "drawing",
+  "note": { "en": "Drawing, not the real photos", "pt": "Desenho, não são as fotos reais" },
+  "name": { "en": "Worlds", "pt": "Mundos" },
+  "question": { "en": "What has changed here since 1971?", "pt": "O que mudou aqui desde 1971?" },
+  "lines": [
+    {
+      "en": "A crater about 10 meters wide shows up in a photo a spacecraft took of the Moon in 2009. In the Apollo 15 photo from 1971, it isn't there.",
+      "pt": "Uma cratera de uns 10 metros aparece na foto que uma sonda fez da Lua em 2009. Na foto da Apollo 15, de 1971, ela não existe."
+    },
+    {
+      "en": "Old Light lines up photos from different years and marks what is new.",
+      "pt": "Old Light alinha fotos de épocas diferentes e marca o que apareceu."
+    }
+  ],
+  "glass": "#dadbd7",
+  "clipSeconds": 8,
+  "real": {
+    "en": "The crater, the place and the years are real. This ground is drawn by code. The original photos are in the link below.",
+    "pt": "A cratera, o lugar e os anos são reais. Este chão é desenhado por código. As fotos originais estão no link abaixo."
+  },
+  "limits": [
+    { "en": "A different shadow can look like a change on the ground.", "pt": "Uma sombra diferente pode parecer uma mudança no chão." }
+  ],
+  "sources": [
+    { "label": { "en": "The crater that wasn't there in 1971", "pt": "A cratera que não estava lá em 1971" }, "url": "https://lroc.im-ldi.com/posts/205" }
+  ]
+}

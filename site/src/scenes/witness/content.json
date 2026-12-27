@@ -1,0 +1,29 @@
+{
+  "kind": "drawing",
+  "note": { "en": "Drawing, not a photo", "pt": "Desenho, não é foto" },
+  "name": { "en": "Witness", "pt": "Testemunha" },
+  "question": { "en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?" },
+  "lines": [
+    {
+      "en": "The world learned of supernova SN 2023ixf on May 19, 2023. A photo taken 21 hours earlier already had the star exploding.",
+      "pt": "O mundo soube da supernova SN 2023ixf em 19 de maio de 2023. Uma foto feita 21 horas antes já tinha a estrela explodindo."
+    },
+    {
+      "en": "Old Light matches known explosions with photos already taken and looks for the other witnesses.",
+      "pt": "Old Light cruza explosões conhecidas com fotos já tiradas e procura as outras testemunhas."
+    }
+  ],
+  "glass": "#ccd2d5",
+  "clipSeconds": 9.2,
+  "real": {
+    "en": "The dates and the galaxy are real. The picture of the galaxy is drawn by code.",
+    "pt": "As datas e a galáxia são reais. A imagem da galáxia é desenhada por código."
+  },
+  "limits": [
+    { "en": "The earliest known photo is the earliest we know of. There may be others.", "pt": "A foto mais antiga conhecida é a mais antiga de que sabemos. Pode haver outras." },
+    { "en": "A photo of the right place at the right time can still be too faint to show the star.", "pt": "Uma foto do lugar certo na hora certa ainda pode ser fraca demais para mostrar a estrela." }
+  ],
+  "sources": [
+    { "label": { "en": "SN 2023ixf: the earliest known photos", "pt": "SN 2023ixf: as fotos mais antigas conhecidas" }, "url": "https://arxiv.org/abs/2307.14347" }
+  ]
+}

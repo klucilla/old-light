@@ -141,7 +141,7 @@ def brightness(a: np.ndarray, y: int, x: int, k: int = 7) -> float:
 
 
 def plates() -> tuple[Map, dict[str, np.ndarray], float]:
-    """The four plates on the brightness scale of the first one, by the same eight stars. Also the peak of the third brightest."""
+    """The four plates on the brightness scale of the first one, by the same nine stars. Also the peak of the third brightest."""
     grid = Map(*NGC5253, 1.5, 800, 800)
     found = {}
     for name in JULY:

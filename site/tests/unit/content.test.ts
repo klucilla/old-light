@@ -2,11 +2,16 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { MODULES, readContent } from '../../pages.ts';
+import { MODULES, readClaims, readContent, readExample, score } from '../../pages.ts';
 import { MODULES as CLIENT_MODULES } from '../../src/shared/modules';
 
 const site = resolve(import.meta.dirname, '../..');
-const LIMIT = 20 * 1024 * 1024;
+const repo = resolve(site, '..');
+const MB = 1024 * 1024;
+/** What one example may weigh. The first examples keep their files in the module's own folder. */
+const LIMIT = 1.5 * MB;
+/** Older than the limit. Take the line out when the file gets lighter, and never add one. */
+const HEAVY: Partial<Record<string, number>> = { asteroids: 3.3 * MB };
 
 /** Every { en, pt } pair inside a value, however deep. */
 function texts(value: unknown, path = ''): [string, { en?: string; pt?: string }][] {
@@ -27,37 +32,78 @@ it('lists the same modules in the page templates and in the browser code', () =>
 });
 
 describe.each(MODULES)('%s', (id) => {
-  const c = readContent(id);
+  const page = readContent(id);
+  const folder = resolve(site, 'src/scenes', id, 'examples');
+  const data = resolve(site, 'public/data', id);
 
-  it('says everything in both languages, without em dashes', () => {
-    const all = texts(c);
-    expect(all.length).toBeGreaterThan(5);
-    for (const [path, t] of all) {
-      expect(t.en, `${path}.en`).toBeTruthy();
-      expect(t.pt, `${path}.pt`).toBeTruthy();
-      expect(`${t.en}${t.pt}`, path).not.toContain('—');
-    }
+  it('has a question in both languages, and lists every example once', () => {
+    for (const [path, t] of texts(page)) for (const lang of ['en', 'pt'] as const) expect(t[lang], `${path}.${lang}`).toBeTruthy();
+    expect(page.examples.length).toBeGreaterThan(0);
+    expect([...page.examples].sort()).toEqual(readdirSync(folder).map((f) => f.replace(/\.json$/, '')).sort());
   });
-  it('warns on the stage when it is not real data', () => {
-    expect(['drawing', 'simulation', 'real']).toContain(c.kind);
-    if (c.kind !== 'real') expect(c.note).toBeTruthy();
+  it('shows a scoreboard that can be checked', () => {
+    const { searched, candidates, confirmed } = score(id);
+    expect(Number.isInteger(searched) && searched >= 0).toBe(true);
+    expect(confirmed).toBeLessThanOrEqual(candidates);
+    expect(existsSync(resolve(repo, page.hunt.record)), page.hunt.record).toBe(true);
   });
-  it('never claims a confirmed discovery', () => {
-    expect(JSON.stringify(c)).not.toMatch(/confirmed discovery|descoberta confirmada/i);
+  it('keeps the files of the first example light', () => {
+    const own = existsSync(data) ? readdirSync(data).filter((f) => !page.examples.includes(f)) : [];
+    const bytes = own.reduce((sum, f) => sum + (statSync(resolve(data, f)).isDirectory() ? weight(resolve(data, f)) : statSync(resolve(data, f)).size), 0);
+    expect(bytes).toBeLessThanOrEqual(HEAVY[id] ?? LIMIT);
   });
-  it('says how it could be wrong and where the data comes from', () => {
-    expect(c.limits.length).toBeGreaterThan(0);
-    expect(c.sources.length).toBeGreaterThan(0);
-    for (const s of c.sources) expect(s.url).toMatch(/^https:\/\//);
+
+  describe.each(page.examples)('%s', (name) => {
+    const x = readExample(id, name);
+
+    it('says everything in both languages, without em dashes', () => {
+      const all = texts(x);
+      expect(all.length).toBeGreaterThan(5);
+      for (const [path, t] of all) {
+        expect(t.en, `${path}.en`).toBeTruthy();
+        expect(t.pt, `${path}.pt`).toBeTruthy();
+        expect(`${t.en}${t.pt}`, path).not.toContain('—');
+      }
+    });
+    it('has a name that works as an address, and one short sentence', () => {
+      expect(name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+      expect([...MODULES, 'end', 'home']).not.toContain(name);
+      expect(x.phrase.en.length).toBeLessThanOrEqual(90);
+      expect(x.phrase.pt.length).toBeLessThanOrEqual(90);
+    });
+    it('carries a seal, and a claim behind it when it is ours', () => {
+      expect(['known', 'candidate', 'possible-error']).toContain(x.seal);
+      if (x.seal === 'known') return expect(x.claim).toBeUndefined();
+      const claim = readClaims().find((c) => c.id === x.claim);
+      expect(claim, `claims/${x.claim}.yaml`).toBeTruthy();
+      expect(claim!.status).toBe(x.seal);
+    });
+    it('warns on the picture when it is not real data', () => {
+      expect(['drawing', 'simulation', 'real']).toContain(x.kind);
+      if (x.kind !== 'real') expect(x.note).toBeTruthy();
+    });
+    it('never claims a confirmed discovery', () => {
+      expect(JSON.stringify(x)).not.toMatch(/confirmed discovery|descoberta confirmada/i);
+    });
+    it('says how it could be wrong and where the data comes from', () => {
+      expect(x.story.length).toBeGreaterThan(0);
+      expect(x.limits.length).toBeGreaterThan(0);
+      expect(x.sources.length).toBeGreaterThan(0);
+      for (const s of x.sources) expect(s.url).toMatch(/^https:\/\//);
+    });
+    it('has a short video and a valid plate colour', () => {
+      expect(x.clipSeconds).toBeGreaterThanOrEqual(4);
+      expect(x.clipSeconds).toBeLessThanOrEqual(20);
+      expect(x.glass).toMatch(/^#[0-9a-f]{6}$/);
+    });
+    it('keeps its own files under 1.5 MB', () => {
+      expect(weight(resolve(data, name))).toBeLessThanOrEqual(LIMIT);
+    });
   });
-  it('has a short video and a valid plate colour', () => {
-    expect(c.clipSeconds).toBeGreaterThanOrEqual(4);
-    expect(c.clipSeconds).toBeLessThanOrEqual(20);
-    expect(c.glass).toMatch(/^#[0-9a-f]{6}$/);
-  });
-  it('keeps its data under 20 MB', () => {
-    expect(weight(resolve(site, 'public/data', id))).toBeLessThanOrEqual(LIMIT);
-  });
+});
+
+it('keeps the whole site under 500 MB', () => {
+  expect(weight(resolve(site, 'public'))).toBeLessThan(500 * MB);
 });
 
 describe('claims', () => {
@@ -72,6 +118,7 @@ describe('claims', () => {
     expect(claim.data.length).toBeGreaterThan(0);
     for (const d of claim.data) for (const key of ['source', 'url', 'retrieved', 'detail']) expect(d[key], key).toBeTruthy();
     expect(claim.could_be_wrong.length).toBeGreaterThan(0);
+    for (const c of claim.confirmed_by ?? []) expect(c.who && c.url).toBeTruthy();
     if (file !== '_template.yaml') expect(file).toBe(`${claim.id}.yaml`);
   });
 });

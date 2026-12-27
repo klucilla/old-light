@@ -17,6 +17,16 @@ A crater that is in one photo and not in the other, [published by the LROC camer
 
 **Why this pair is good:** the Sun is almost as high in both photos, so the shadows have a similar length.
 
+## A larger answer key
+
+The LROC team publishes a [list of 222 new craters](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_GLOBAL_NEW_CRATERS) that formed while the LRO spacecraft was watching. Opened and checked on 27 December 2026.
+
+- **Columns:** latitude, longitude, the photo before, the photo after, and the diameter in meters.
+- **Size:** 1.2 to 16 m, half of them under 3.8 m. That is a few pixels wide in most photos.
+- **Use it twice:** as an answer key, and to see if a crater is already known. A crater that is not on the list may still be known: the list was last updated on 25 February 2025.
+- **Cite:** [Speyerer et al. 2016](https://doi.org/10.1038/nature19829).
+- The file is a small ZIP (0.9 MB). Its address redirects to a NASA server.
+
 ## More places
 
 - NASA's Orbital Data Explorer has data from the Moon, Mars, Mercury and Venus: 37.6 million products, 2.57 PB ([2026 summary](https://pds-geosciences.wustl.edu/workshops/PSCW2026/PSCW_ODE_2026.pdf)). It has a REST API at `https://oderest.rsl.wustl.edu` ([2024 summary](https://pds-geosciences.wustl.edu/workshops/LPSC2024/1406.pdf)).

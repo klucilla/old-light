@@ -101,7 +101,7 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0, step=ST
     shape = p.signal.shape[1:]
     uniform = p.weight.shape[-1] == 1
     halves_of = [np.concatenate([b for i, b in enumerate(blocks) if (2 * i >= len(blocks)) == late]) for late in (False, True)]
-    hits = []
+    hits, inner = [], np.s_[border : shape[0] - border, border : shape[1] - border]
     for cx in np.arange(west[0] + coarse / 2, west[1] + coarse, coarse):
         for cy in np.arange(south[0] + coarse / 2, south[1] + coarse, coarse):
             sums = []
@@ -130,17 +130,21 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0, step=ST
                     if uniform:
                         w1, w2 = (coverage(p, half, vx, vy) for half in halves_of)
                     snr = (s1 + s2) / np.sqrt(np.maximum(w1 + w2, 1e-9))
-                    for y, x in np.argwhere(snr > floor):
-                        a, b_ = s1[y, x] / np.sqrt(max(w1[y, x], 1e-9)), s2[y, x] / np.sqrt(max(w2[y, x], 1e-9))
-                        if min(a, b_) > HALF and border <= x < shape[1] - border and border <= y < shape[0] - border:
-                            hits.append((float(snr[y, x]), int(x), int(y), float(vx), float(vy), float(a), float(b_)))
-    return separate(hits, float(np.abs(p.hours).max()))
+                    y, x = np.nonzero(snr[inner] > floor)
+                    y, x = y + border, x + border
+                    a, b_ = (s[y, x] / np.sqrt(np.maximum(w[y, x], 1e-9)) for s, w in ((s1, w1), (s2, w2)))
+                    ok = np.minimum(a, b_) > HALF
+                    if ok.any():
+                        x, y = x[ok], y[ok]
+                        hits.append(np.stack([snr[y, x], x, y, np.full(len(x), vx), np.full(len(x), vy), a[ok], b_[ok]], 1).astype("f8"))
+    return separate(np.concatenate(hits) if hits else [], float(np.abs(p.hours).max()))
 
 
-def separate(hits: list[tuple], reach: float) -> list[dict]:
+def separate(hits, reach: float) -> list[dict]:
     """Many neighbouring guesses light up for one object. Keep the best of each family."""
     kept: list[dict] = []
-    left = np.array(sorted(hits, reverse=True), "f8").reshape(-1, 7)
+    left = np.asarray(hits, "f8").reshape(-1, 7)
+    left = left[np.lexsort(left.T[::-1])[::-1]]
     times = np.linspace(-reach, reach, 25)
     while len(left):
         snr, x, y, vx, vy, a, b = left[0].tolist()

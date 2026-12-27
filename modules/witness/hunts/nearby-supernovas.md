@@ -6,17 +6,17 @@ Written on 27 December 2026, before the list was made and before any photo was m
 
 ## The 50
 
-Only columns of the TNS decide. Whether a photo exists plays no part.
+The names come from the public list of the [ZTF Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php) (BTS), which uses the classifications of the TNS. Only its columns decide (see Changes, 1).
 
 1. Classified as a supernova. "SN impostor" and other non-supernova types stay out.
 2. Discovery date from 2019-06-01 to 2025-06-30. ZTF needs a year of photos before it for the control, and its last private photos of that period became public 18 months later.
 3. Declination of -28 degrees or more, the sky ZTF sees.
 4. SN 2023ixf stays out.
-5. Sort by the redshift in the TNS, lowest first, then by name. Take the first 50. No redshift, no place in the list.
+5. Sort by the redshift in the BTS list, lowest first, then by name. Take the first 50. No redshift, no place in the list.
 
 ## The moment to beat: T0
 
-T0 is the **earliest detection of any kind on the TNS page of the supernova**: every report and every photometry row with a magnitude, not only the "Discovery date" field. Rows marked as non-detections do not count. The page of SN 2023ixf has to give 2023-05-19 07:45:07, although its first report says 17:27:15.
+T0 is the **earliest detection of any kind on the TNS page of the supernova**: every report and every photometry row with a magnitude, not only the "Discovery date" field. Rows marked as non-detections do not count. The page of SN 2023ixf has to give 2023-05-19 03:41:35, although its first report says 17:27:15 (see Changes, 2).
 
 The TNS is read as a guest, one page at a time, with a pause, and kept in `cache/`.
 
@@ -65,3 +65,10 @@ SN 2023ixf with T0 forced to the image that announced it, 2023-05-19 17:27:15. T
 ## Later
 
 Other archives (NEOWISE, DECam, Las Cumbres, ObsTAP) are another piece, with its own rule, committed before looking.
+
+## Changes
+
+Both made on 27 December 2026, before the list was opened and before any photo was measured.
+
+1. **Where the 50 names come from.** The rule said the TNS. But its search sits behind a reCAPTCHA and gives a script nothing, and its full CSV asks guests for a full name. We go around neither. The page of each supernova is open to guests, so T0 still comes from the TNS. The price: BTS only lists supernovas that ZTF saw at some point and that reached magnitude 19, so this hunt can't say how often any supernova has a photo.
+2. **The T0 of SN 2023ixf.** The first text expected 07:45:07, the ZTF row. The page has an older one, by Stephen Limeburner, at 03:41:35. What T0 means did not change.

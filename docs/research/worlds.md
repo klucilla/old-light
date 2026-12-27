@@ -13,7 +13,7 @@ A crater that is in one photo and not in the other, [published by the LROC camer
 - **Where:** 16.92° N, 40.50° E, on the eastern side of Franz crater.
 - **What:** a new crater about 10 m wide. Its bright rays reflect more than 3 times as much light as the ground around them.
 - **Size of the view:** the 2009 image is 400 m across. For context, use the wide image M119584866M.
-- **Credit line:** NASA/GSFC/Arizona State University.
+- **Credit line:** NASA/GSFC/Intuitive Machines, as the [LROC terms](https://lroc.im-ldi.com/about/terms) ask today. Older captions say NASA/GSFC/Arizona State University. Apollo scans keep NASA/JSC/Arizona State University.
 
 **Why this pair is good:** the Sun is almost as high in both photos, so the shadows have a similar length.
 

@@ -19,7 +19,7 @@ SCALES = (2.0, 6.0)  # pixels: the hole with the soil around it, and the wider s
 HALO = 14.0  # pixels: the soil thrown far from the hole
 SLOW = 60.0  # pixels: slower changes of brightness are light and lens, not ground
 APART = 200  # pixels, 300 metres: closer peaks are one event, since a splash is wide
-THRESHOLD = 14.0
+SCORE, WIDE = 8.0, 5.0  # an event needs both: a strong change, inside a wide halo
 
 
 @dataclass(frozen=True)
@@ -120,3 +120,7 @@ def changes(seen: np.ndarray, base: np.ndarray, sun: tuple[float, float] = (1.0,
         out.append(Change(int(x), int(y), float(top), float(np.expm1(blur(flat[near], 2.0)[y - near[0].start, x - near[1].start])), float(which[y, x]), wide, float(wide_score[max(0, y - 30) : y + 31, max(0, x - 30) : x + 31].max()), hole(flat, x, y, sun)))
         cv2.circle(left, (x, y), APART, 0, -1)
     return out
+
+
+def is_event(change: dict) -> bool:
+    return change["score"] >= SCORE and change["halo"] >= WIDE

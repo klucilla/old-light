@@ -21,7 +21,8 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 
-from .pairs import GRID, HERE, MOON, Pair, ask, hits, look, lookup, turn_between
+from .pairs import HERE, MOON, Pair, ask, brief, look, lookup, turn_between
+from .change import is_event
 
 LIST = "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/GLOBAL_NEW_CRATERS/GLOBAL_NEW_CRATERS_180.ZIP"
 SMALLEST = 5.0  # metres: below this a crater is about 3 pixels wide in most photos
@@ -87,52 +88,69 @@ def plan() -> dict[str, list[dict]]:
     return parts | {"closed": fit[at:]}
 
 
-def check(row: dict) -> dict:
-    pair = Pair(lookup(row["before_img"]), lookup(row["after_img"]))
-    result = look(row["before_img"], row["after_img"], 0, tuple(row["piece"]))
+def away(pair: Pair, change: dict, lon: float, lat: float) -> int:
+    """Metres from a change to a published place."""
     about = pair.after.middle
-    out = {k: row[k] for k in ("lat", "lon", "before_img", "after_img", "diam_m")} | result
-    if "refused" in result:
-        return out | {"found": False}
-    for side in ("forward", "backward"):
-        for s in result[side]:
-            east, north, _ = pair.after.ground(about) @ np.array([s["column"], s["line"], 1.0])
-            s["away_m"] = round(float(np.hypot(east - ((row["lon"] - about[0] + 180) % 360 - 180) * MOON * np.cos(np.radians(about[1])), north - (row["lat"] - about[1]) * MOON)))
-    near = [s for s in hits(result["forward"]) if s["away_m"] <= NEAR]
-    return out | {"found": bool(near), "extra": len(hits(result["forward"])) - bool(near), "reverse": len(hits(result["backward"]))}
+    east, north, _ = pair.after.ground(about) @ np.array([change["column"], change["line"], 1.0])
+    x = ((lon - about[0] + 180) % 360 - 180) * MOON * np.cos(np.radians(about[1]))
+    return round(float(np.hypot(east - x, north - (lat - about[1]) * MOON)))
+
+
+def still(part: str) -> list[dict]:
+    """One piece of ground from each pair in hunts/still.csv: photos taken about five months apart."""
+    with (HERE / "hunts" / "still.csv").open(encoding="utf8") as f:
+        rows = [r for r in csv.DictReader(f) if r["part"] == part]
+    for r in rows:
+        there = Pair(lookup(r["before_img"]), lookup(r["after_img"])).pieces()
+        r["piece"] = there[len(there) // 2]
+    return rows
+
+
+def check(row: dict) -> dict:
+    """Looks at one piece. The published place is used only afterwards, to tell the crater from the rest."""
+    out = row | look(row["before_img"], row["after_img"], 0, tuple(row["piece"]))
+    events = [c for c in out.get("changes", []) if is_event(c)]
+    if "diam_m" in row and "refused" not in out:
+        pair = Pair(lookup(row["before_img"]), lookup(row["after_img"]))
+        for c in out["changes"]:
+            c["away_m"] = away(pair, c, row["lon"], row["lat"])
+        out["found"] = any(c["away_m"] <= NEAR for c in events)
+        events = [c for c in events if c["away_m"] > NEAR]
+    return out | {"extra": len(events)}
 
 
 def run(part: str) -> list[dict]:
-    rows = plan()[part]
+    rows = still(part) if part.startswith("still") else plan()[part]
     for row in rows:
         pair = Pair(lookup(row["before_img"]), lookup(row["after_img"]))
         for strip in pair.strips([tuple(row["piece"])]):
             strip.download()
     with ProcessPoolExecutor(4) as pool:
         out = list(pool.map(check, rows))
-    keep = HERE / "cache" / f"known-{part}.json"
-    keep.write_text(json.dumps(out))
+    (HERE / "cache" / f"known-{part}.json").write_text(json.dumps(out))
+    with (HERE / "hunts" / f"checked-{part}.csv").open("w", encoding="utf8", newline="") as f:
+        table = csv.writer(f, lineterminator="\n")
+        table.writerow(["before_img", "after_img", "diam_m", "found", "extra", "km2", "match", "error_m", "refused", "strongest: score/halo/light, > is an event"])
+        for r in out:
+            table.writerow([r.get(k, "") for k in ("before_img", "after_img", "diam_m", "found", "extra", "km2", "match", "error_m", "refused")] + [brief(r.get("changes", []))])
     return out
 
 
 def main() -> None:
     if sys.argv[1] == "plan":
-        for part, rows in plan().items():
+        for part, rows in (plan() | {p: still(p) for p in ("still-develop", "still-blind")}).items():
             print(part, len(rows))
             for r in rows:
                 a, b = lookup(r["before_img"]), lookup(r["after_img"])
-                print(f"  {r['diam_m']:4.1f} m  {r['lat']:8.3f} {r['lon']:9.3f}  {r['before_img']} {a.date}  {r['after_img']} {b.date}  Sun {a.incidence:.0f}/{b.incidence:.0f}, {turn_between(a.sun_from, b.sun_from):.0f} turned")
+                what = f"{r['diam_m']:4.1f} m  {r['lat']:8.3f} {r['lon']:9.3f}" if "diam_m" in r else "nothing expected"
+                print(f"  {what}  {r['before_img']} {a.date}  {r['after_img']} {b.date}  Sun {a.incidence:.0f}/{b.incidence:.0f}, {turn_between(a.sun_from, b.sun_from):.0f} turned")
         return
-    total = 0.0
     out = run(sys.argv[2])
     for r in out:
-        if "refused" in r:
-            print(f"{r['diam_m']:4.1f} m refused: {r['refused']}")
-            continue
-        total += r["km2"]
-        top = " ".join(f"{s['score']:.1f}/{s['fade']:.2f}@{s['away_m']}" for s in r["forward"][:4])
-        print(f"{r['diam_m']:4.1f} m found {r['found']!s:5} extra {r['extra']} reverse {r['reverse']}  {r['km2']:.1f} km2 match {r['match']:.2f} error {r['error_m']:.2f} m  {top} | back {' '.join(f'''{s['score']:.1f}/{s['fade']:.2f}''' for s in r['backward'][:3])}")
-    print(f"found {sum(r['found'] for r in out)} of {len(out)}, {total:.0f} km2, grid {GRID} m")
+        size = f"{r['diam_m']:4.1f} m found {r['found']!s:5}" if "found" in r else "still"
+        print(size, f"refused: {r['refused']}" if "refused" in r else f"extra {r['extra']}  {r['km2']:4.1f} km2 match {r['match']:.2f} error {r['error_m']:.2f} m  {brief(r['changes'])}")
+    total = sum(r.get("km2", 0) for r in out)
+    print(f"found {sum(r.get('found', False) for r in out)} of {sum('diam_m' in r for r in out)}, extra {sum(r['extra'] for r in out)} in {total:.0f} km2")
 
 
 if __name__ == "__main__":

@@ -1,42 +1,56 @@
 # Hunt: LRO photos against later LRO photos
 
-**State, 27 December 2026: in development. The rule is NOT frozen. The blind test has NOT been opened. No strip has been searched, so the scoreboard is still zero strips and zero candidates.**
+**State: the rule below is frozen by the commit that adds this line, 27 December 2026. The blind photos had not been downloaded or opened at that moment.**
 
-## Why these pairs
+## The question
 
-- The public list of the LROC team ([222 new craters](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_GLOBAL_NEW_CRATERS)) stops at photos of April 2015. The archive goes on into 2026.
-- **Not on the list does not mean new.** The team says it has [more than 600 new craters](https://www.hou.usra.edu/meetings/lpsc2026/pdf/1944.pdf), and it counted over 47,000 other surface changes. The public list has neither.
+Did the ground change between two photos that the same orbiter took years apart, under the same light?
 
-## What we learned while developing
+## The frozen rule
 
-- The rule for the 1971 film (`detect.py`) looks for bright spots only. On 3 published craters it found 1. The other two threw out dark soil.
-- Pasted copies of a bright crater all came up, 108 of 108. That number was misleading: pasted copies are easier than real craters.
-- `change.py` subtracts the two photos instead. In all 12 development pieces the published crater shows up, and in 11 it is the strongest signal. In piece 06 it comes third.
-- `halo`, the wide splash, separates craters (5.5 to 23) from nearly everything else (below 5). Exceptions seen: 7.4, 6.6, 5.8 and 5.0.
-- Many of the small signals look like real spots without a crater, not like noise. This is not checked.
+Code: `change.py`, `align.py`, `pairs.py`, and `is_event` in `change.py`.
 
-These 12 pieces were used to write the rule, so none of these numbers is a test result.
+1. **Pairs with matching light** (`same_light` in `known.py`): Sun at most 55 degrees from overhead in both photos, at most 5 degrees apart in height, at most 15 degrees turned, camera at most 5 degrees off straight down.
+2. Both photos go to a grid of 1.5 m. One is laid over the other and subtracted.
+3. **An event** needs a `score` of 8 or more (a strong change, brighter or darker) and a `halo` of 5 or more (a wide splash around it).
+4. Events closer than 300 m count as one.
 
-## Who plays which part
+## The blind test
 
-`uv run python -m worlds.known plan`, seed 20261227: 57 published craters of 5 m or more fit the light rule (`same_light`).
+| Part | What | Number that decides |
+| --- | --- | --- |
+| Craters | 12 published craters, 5 to 11 m, drawn by lot (`python -m worlds.known plan`, part `blind`) | **found 9 or more of 12**: an event within 700 m of the published place |
+| Quiet ground | 16 pieces from pairs taken about 6 months apart, in `still.csv`, part `still-blind` | **2 events or fewer** in all, and at most 2 pieces refused |
 
-- `develop` and `develop2`: 12, opened.
-- `blind`: 12, **closed**.
-- `closed`: 33, kept for a second blind test.
+- Both have to pass. A refused crater piece counts as not found.
+- Events far from the crater in the 12 crater pieces are reported but do not decide, because they may be real changes.
+- It runs once. If it fails, this rule does not search any strip. A new rule needs new craters, and 33 are kept closed for that.
 
-We moved 9 from the reserve to development after the first rule failed. No photo of the blind 12 was opened.
+Same light does not come back in less than 148 days, so the quiet pairs are half a year apart. A real change may be among them. That makes the false alarm count too high, never too low.
 
-## Left to do, in this order
+## The hunt, only if the blind test passes
 
-1. Choose the cuts for `score` and `halo` with the 12 development pieces. `THRESHOLD = 14` in `change.py` is an old guess and nothing uses it.
-2. Pick pairs taken a short time apart, where almost nothing can have changed, to count false alarms. Swapping the order does not work alone: subtraction sees the same change both ways. `hole` was meant to tell the order, but its sign is not reliable yet.
-3. Make `known.py` and `pairs.py` use `change.py`. They still use `detect.py`.
-4. Write here, in numbers, what passes and what fails. Commit and push. Only then open `blind`.
-5. If it passes, choose the 10 strips from the archive's tables alone, commit the list, and only then download.
-6. A candidate must be missing in a second earlier photo and present in a second later one. Then look in the list, the papers and ADS.
+- **Ten pairs**, chosen by `python -m worlds.choose hunt 10` from the archive's tables alone: places drawn by lot between 50 S and 50 N, first photo before 2015, second from 2020 on, at least 60 km2 in common. At each place, the pair with most ground times years. The list is committed before any download.
+- **One strip searched** = one pair, all of its pieces.
+- **Every event is looked at** and gets one of these words in the table: `crater` (a hole that was not there, with soil thrown around it), `mark` (the soil changed, no hole seen), `false` (light, camera or alignment).
+- **A candidate** is a `crater` that is missing in a second earlier photo and present in a second later one, and that is in no list or paper we can search. Without those extra photos it is not a candidate. The table then says `not confirmed`.
+- **Marks are not candidates.** They go in the table only. The LROC team counted over 47,000 of them.
 
-## For the showcase
+## What we expect
 
-- [McGetchin crater](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580579/), 222 m wide, formed in spring 2024. Before: M1273794308L and R. After: M1521345601L. At 1.3536 N, 67.1765 E. Already known. Photos not downloaded yet.
-- Development pieces with a striking splash: M1105295267R and M1181863167L (dark), M1121657069L and M1182892889L (dark), M1102230943L and M1178800923L (bright).
+- Close to zero. From the published counts, about 0.2 new craters of 5 m or more in ten pairs, and less than one of any size. We expect some marks.
+- Not on the public list does not mean new. The [public list](https://data.lroc.im-ldi.com/lroc/view_rdr/SHAPEFILE_GLOBAL_NEW_CRATERS) has 222 craters and stops at photos of April 2015. The team says it has [more than 600](https://www.hou.usra.edu/meetings/lpsc2026/pdf/1944.pdf).
+
+## What the rule cannot see
+
+- Holes without a wide splash, and changes under about 5 m.
+- Steep slopes, ground in shadow, places outside 50 S to 50 N.
+- Which photo came first: the subtraction sees the same change both ways.
+
+## How the rule was made
+
+- The rule for the 1971 film (`detect.py`) looks for bright spots only. It found 1 of 3 published craters, because the other two threw out dark soil. We dropped it for this hunt.
+- Pasted copies of a bright crater all came up, 108 of 108. Real craters are harder, so we do not use that number.
+- `change.py` was written while looking at 12 published craters (`develop`, `develop2`) and 8 quiet pieces (`still-develop`). With the frozen cuts: 11 of 12 found, 1 event away from a crater in 132 km2, 0 events in 89 km2 of quiet ground. **These are not test results**, because the cuts were chosen on them.
+- The one missed is 9.8 m wide, on rough ground: score 8 but `halo` too far from the peak, and another change scored higher.
+- We moved 9 craters from the reserve to development after the first rule failed.

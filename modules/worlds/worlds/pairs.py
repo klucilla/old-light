@@ -1,14 +1,9 @@
-"""Searches any two LRO photos of the same ground for bright splashes that are only in the later one.
+"""Searches any two LRO photos of the same ground for places that changed.
 
     uv run python -m worlds.pairs M108971316L M1488735380R        writes cache/pairs/<before>-<after>.json
 
-The rules are the ones in align.py and detect.py. This file only finds the ground the two photos share,
-cuts it in pieces and counts. Sizes and corners come from the archive, for each photo.
-
-- `forward`: bright spots that only the later photo has.
-- `backward`: the same photos with time reversed. Splashes fade over far longer than this, so every hit
-  is a false alarm.
-- `planted`: a real splash pasted at places picked by chance, to count how many we miss.
+This file finds the ground the two photos share, cuts it in pieces, lines them up (align.py), subtracts
+(change.py) and keeps a table. Sizes and corners come from the archive, for each photo.
 """
 
 from __future__ import annotations
@@ -27,8 +22,8 @@ from urllib.request import Request, urlopen
 import cv2
 import numpy as np
 
-from .align import align
-from .detect import FADE, THRESHOLD, spots
+from .align import Alignment, align
+from .change import changes, is_event
 from .sources import RAW, Strip, lro
 
 HERE = Path(__file__).resolve().parent.parent
@@ -214,76 +209,38 @@ def cut(strip: Strip, photo: Photo, window: tuple[int, int, int, int]) -> np.nda
     return cv2.resize(piece, size, interpolation=cv2.INTER_AREA if photo.across <= GRID else cv2.INTER_LINEAR)
 
 
-@cache
-def splash() -> np.ndarray:
-    """The published 2009 crater as a brightness ratio, faded to 1 at the border. From the photos of the tests."""
-    raw = cv2.imread(str(HERE / "tests" / "photos" / "crater-2009.jpg"), cv2.IMREAD_GRAYSCALE).astype(np.float32)
-    even = cv2.resize(raw, (round(raw.shape[1] * 1.41 / GRID), round(raw.shape[0] * 1.65 / GRID)), interpolation=cv2.INTER_AREA)
-    x, y, r = round(936.0 * 1.41 / GRID), round(309.2 * 1.65 / GRID), 40
-    part = even[y - r : y + r + 1, x - r : x + r + 1]
-    yy, xx = np.mgrid[-r : r + 1, -r : r + 1]
-    return 1 + np.clip((r - np.hypot(xx, yy)) / 12, 0, 1) * (part / np.median(part) - 1)
-
-
-def plant(seen: np.ndarray, base: np.ndarray, seed: int, sizes: tuple[float, ...] = (1.0, 0.7, 0.5), each: int = 4) -> list[dict]:
-    """Pastes splashes of a crater 10, 7 and 5 metres wide, one size at a time, and says which ones come up."""
-    rng = np.random.default_rng(seed)
-    open_ground = cv2.erode(np.isfinite(seen).astype(np.uint8), np.ones((161, 161), np.uint8), borderValue=0)
-    ys, xs = np.nonzero(open_ground)
-    out: list[dict] = []
-    if len(xs) == 0:
-        return out
-    for size in sizes:
-        mark = cv2.resize(splash(), None, fx=size, fy=size, interpolation=cv2.INTER_AREA)
-        r = mark.shape[0] // 2
-        mark = mark[: 2 * r + 1, : 2 * r + 1]
-        places: list[tuple[int, int]] = []
-        for _ in range(200):
-            k = rng.integers(len(xs))
-            if len(places) < each and all(np.hypot(xs[k] - x, ys[k] - y) > 120 for x, y in places):
-                places.append((int(xs[k]), int(ys[k])))
-        changed = base.copy()
-        for x, y in places:
-            changed[y - r : y - r + mark.shape[0], x - r : x - r + mark.shape[1]] *= mark
-        found = [s for s in spots(seen, changed) if s.score > THRESHOLD and s.fade > FADE]
-        out += [{"wide_m": round(10 * size), "found": any(np.hypot(s.x - x, s.y - y) < 8 for s in found)} for x, y in places]
-    return out
-
-
 def look(before: str, after: str, number: int, only: tuple[int, int, int, int] | None = None) -> dict:
     """One piece of one pair: the numbered one, or `only` when a single piece was downloaded."""
     cv2.setNumThreads(1)
     pair = Pair(lookup(before), lookup(after))
     piece = only or pair.pieces()[number]
     first, second = pair.strips([only] if only else None)
-    base = cut(second, pair.after, piece)
-    other = cut(first, pair.before, pair.window(piece))
-    out: dict = {"piece": number, "window": piece}
+    out: dict = {"before": before, "after": after, "piece": number, "window": piece}
     try:
-        fit = align(other, base, GRID, (GRID, GRID))
-        seen = fit.warp(other)
-        if np.isfinite(seen).mean() < 0.05:
-            raise ValueError("The two photos agree almost nowhere")
-
-        def keep(old: np.ndarray, new: np.ndarray) -> list[dict]:
-            """Every spot worth a second look, with its place in the later photo."""
-            return [
-                asdict(s) | {"column": round(piece[2] + s.x * GRID / pair.after.across), "line": round(piece[0] + s.y * GRID / pair.after.down)}
-                for s in spots(old, new) if s.score > 2.5
-            ]
-
+        base, seen, fit = line_up(pair, piece, first, second)
+        found = changes(seen, base, sun_on_image(pair.after))
         return out | {
-            "km2": round(float(np.isfinite(seen).sum()) * GRID**2 / 1e6 * STEP / TALL, 2),
+            "km2": round(float(np.isfinite(seen).sum()) * GRID**2 / 1e6 * (1 if only else STEP / TALL), 2),
             "match": round(fit.match, 2), "error_m": round(fit.error_px * GRID, 2),
-            "forward": keep(seen, base), "backward": keep(base, seen),
-            "planted": plant(seen, base, 100 + number),
+            "changes": [
+                {k: round(v, 3) for k, v in asdict(c).items()}
+                | {"column": round(piece[2] + c.x * GRID / pair.after.across), "line": round(piece[0] + c.y * GRID / pair.after.down)}
+                for c in found
+            ],
         }
     except ValueError as error:
         return out | {"refused": str(error)}
 
 
-def hits(found: list[dict]) -> list[dict]:
-    return [s for s in found if s["score"] > THRESHOLD and s["fade"] > FADE]
+def line_up(pair: Pair, piece: tuple[int, int, int, int], first: Strip, second: Strip) -> tuple[np.ndarray, np.ndarray, Alignment]:
+    """The later photo, and the earlier one laid over it."""
+    base = cut(second, pair.after, piece)
+    other = cut(first, pair.before, pair.window(piece))
+    fit = align(other, base, GRID, (GRID, GRID))
+    seen = fit.warp(other)
+    if np.isfinite(seen).mean() < 0.05:
+        raise ValueError("The two photos agree almost nowhere")
+    return base, seen, fit
 
 
 def place(pair: Pair, spot: dict) -> tuple[float, float]:
@@ -313,20 +270,14 @@ def search(before: str, after: str, workers: int = 4) -> dict:
 def summary(result: dict) -> dict:
     pair = Pair(lookup(result["before"]), lookup(result["after"]))
     done = [p for p in result["pieces"] if "refused" not in p]
-    unique: dict[str, list[dict]] = {}
-    for side in ("forward", "backward"):
-        unique[side] = []
-        for p in done:
-            for s in hits(p[side]):  # pieces overlap a little, so the same spot can come up twice
-                if all(np.hypot((s["column"] - t["column"]) * pair.after.across, (s["line"] - t["line"]) * pair.after.down) > 20 for t in unique[side]):
-                    unique[side].append(s | dict(zip(("lon", "lat"), (round(v, 4) for v in place(pair, s)), strict=True)))
-    planted = [q for p in done for q in p["planted"]]
+    events: list[dict] = []
+    for s in sorted((s for p in done for s in p["changes"] if is_event(s)), key=lambda s: -s["score"]):
+        # pieces overlap a little, so the same place can come up twice
+        if all(np.hypot((s["column"] - t["column"]) * pair.after.across, (s["line"] - t["line"]) * pair.after.down) > 300 for t in events):
+            events.append(s | dict(zip(("lon", "lat"), (round(v, 4) for v in place(pair, s)), strict=True)))
     return {
         "pair": pair.name, "dates": result["dates"], "km2": round(sum(p["km2"] for p in done), 1),
-        "pieces": len(result["pieces"]), "refused": len(result["pieces"]) - len(done),
-        "error_m": round(float(np.median([p["error_m"] for p in done])), 2) if done else None,
-        "forward": unique["forward"], "backward": unique["backward"],
-        "planted": {f"{w} m": [sum(q["found"] for q in planted if q["wide_m"] == w), sum(q["wide_m"] == w for q in planted)] for w in sorted({q["wide_m"] for q in planted}, reverse=True)},
+        "pieces": len(result["pieces"]), "refused": len(result["pieces"]) - len(done), "events": events,
     }
 
 
@@ -336,9 +287,12 @@ def main() -> None:
         if "refused" in p:
             print(f"{p['piece']:3} refused: {p['refused']}")
         else:
-            best = lambda found: " ".join(f"{s['score']:.1f}{'' if s['fade'] > FADE else 'x'}" for s in found[:4])  # noqa: E731
-            print(f"{p['piece']:3} {p['km2']:5.1f} km2 match {p['match']:.2f} error {p['error_m']:.1f} m | forward {best(p['forward'])} | backward {best(p['backward'])}")
+            print(f"{p['piece']:3} {p['km2']:5.1f} km2 match {p['match']:.2f} error {p['error_m']:.2f} m  {brief(p['changes'])}")
     print(json.dumps(summary(result), indent=1))
+
+
+def brief(found: list[dict], count: int = 5) -> str:
+    return " ".join(f"{'>' if is_event(s) else ''}{s['score']:.0f}/{s['halo']:.1f}/{s['light']:+.2f}" for s in found[:count])
 
 
 if __name__ == "__main__":

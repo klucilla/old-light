@@ -26,8 +26,8 @@
   },
   "limits": [
     {
-      "en": "The three asteroids with names were already known. The search also found a fourth moving dot, with its arrow almost straight to the right, that is in neither of the two lists we checked. It is only a candidate.",
-      "pt": "Os três asteroides com nome já eram conhecidos. A busca também achou um quarto ponto em movimento, com a seta quase reta para a direita, que não está em nenhuma das duas listas que consultamos. É só um candidato."
+      "en": "The three asteroids with names were already known. The search also found a fourth moving dot that is in neither of the two lists we checked. It is only a candidate.",
+      "pt": "Os três asteroides com nome já eram conhecidos. A busca também achou um quarto ponto em movimento, que não está em nenhuma das duas listas que consultamos. É só um candidato."
     },
     {
       "en": "Try enough paths and noise alone can make a dot. Ten tries without a false alarm make that rare here, not impossible.",

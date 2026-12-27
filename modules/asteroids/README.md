@@ -3,7 +3,7 @@
 Finds asteroids too faint for any single photo: guess a direction and a speed, slide 144 photos of one night to follow it, add them up.
 
 - **Photos:** Zwicky Transient Facility (ZTF), field 563, CCD 15, quadrant 1, 14 January 2020: 144 photos of 30 seconds in 2.95 hours, from the public archive at [IRSA](https://irsa.ipac.caltech.edu/Missions/ztf.html). We use the archive's own star-free ("difference") photos.
-- **What is already known there:** [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), the list of known asteroids at one place and time.
+- **What is already known there:** [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), the list of known asteroids at one place and time. `uv run python -m asteroids.second_list` asks NASA/JPL the same question.
 - **Method:** the one of [KBMOD](https://github.com/dirac-institute/kbmod), written again in numpy because KBMOD needs an NVIDIA card. Zhai et al. did the same with another ZTF night: [arXiv:1907.11299](https://arxiv.org/abs/1907.11299).
 
 ## Answer key

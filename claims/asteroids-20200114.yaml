@@ -19,7 +19,7 @@ data:
     url: https://ssd-api.jpl.nasa.gov/doc/sb_ident.html
     retrieved: 2026-12-27
     detail: Field of 0.15 degrees each way around RA 06 20 31.20, Dec +22 17 24.0, observer I41, JD 2458862.791921, two passes
-reproduce: cd modules/asteroids; uv run pytest -k without_being_told
+reproduce: cd modules/asteroids; uv run pytest -k without_being_told; uv run python -m asteroids.second_list
 could_be_wrong:
   - >-
     It may be a known asteroid with a poor orbit, far from where the lists put it. JPL puts 2023 TW38 about 100 arcseconds away,

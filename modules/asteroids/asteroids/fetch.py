@@ -77,7 +77,7 @@ def known(jd: float) -> list[dict]:
     if not path.exists():
         ask = {
             "-ep": f"{jd:.6f}", "-ra": RA, "-dec": DEC, "-rd": 0.25, "-mime": "text", "-output": "object",
-            "-loc": "I41", "-objFilter": 100, "-filter": 0, "-from": "python",
+            "-observer": "I41", "-objFilter": 100, "-filter": 0, "-from": "python",
         }
         for attempt in range(5):  # it can fail with status 200, and only the flag tells
             text = get(SKYBOT, ask).decode("utf8")

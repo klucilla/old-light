@@ -10,8 +10,6 @@ const repo = resolve(site, '..');
 const MB = 1024 * 1024;
 /** What one example may weigh. The first examples keep their files in the module's own folder. */
 const LIMIT = 1.5 * MB;
-/** Older than the limit. Take the line out when the file gets lighter, and never add one. */
-const HEAVY: Partial<Record<string, number>> = { asteroids: 3.3 * MB };
 
 /** Every { en, pt } pair inside a value, however deep. */
 function texts(value: unknown, path = ''): [string, { en?: string; pt?: string }][] {
@@ -50,7 +48,7 @@ describe.each(MODULES)('%s', (id) => {
   it('keeps the files of the first example light', () => {
     const own = existsSync(data) ? readdirSync(data).filter((f) => !page.examples.includes(f)) : [];
     const bytes = own.reduce((sum, f) => sum + (statSync(resolve(data, f)).isDirectory() ? weight(resolve(data, f)) : statSync(resolve(data, f)).size), 0);
-    expect(bytes).toBeLessThanOrEqual(HEAVY[id] ?? LIMIT);
+    expect(bytes).toBeLessThanOrEqual(LIMIT);
   });
 
   describe.each(page.examples)('%s', (name) => {

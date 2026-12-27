@@ -1,0 +1,31 @@
+name: Something is wrong, or a picture did not surprise you
+description: "A wrong number, a confusing sentence, a picture that does not move. Pode escrever em português."
+labels: [bug]
+body:
+  - type: dropdown
+    id: page
+    attributes:
+      label: Where is it? / Onde está?
+      options:
+        - Home / Página inicial
+        - Planets / Planetas
+        - Witness / Testemunha
+        - Stars / Estrelas
+        - Asteroids / Asteroides
+        - Worlds / Mundos
+        - GitHub
+        - Somewhere else / Outro lugar
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see? / O que você viu?
+      description: One sentence is enough. You can paste a picture here. Uma frase basta, e dá para colar uma imagem.
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or computer? Which browser? / Celular ou computador? Qual navegador?
+      placeholder: For example, Android phone, Chrome

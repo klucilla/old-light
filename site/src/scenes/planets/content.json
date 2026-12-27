@@ -56,26 +56,23 @@
       ],
       "table": {
         "head": [
-          { "en": "Program", "pt": "Programa" },
-          { "en": "Off by more than 2 times", "pt": "Mais de 2 vezes fora" },
-          { "en": "Likely reason", "pt": "Motivo provável" }
+          { "en": "Program, and the likely reason", "pt": "Programa e motivo provável" },
+          { "en": "Off by over 2 times", "pt": "Mais de 2 vezes fora" }
         ],
         "rows": [
           [
-            { "en": "SPOC", "pt": "SPOC" },
-            { "en": "24 of 421", "pt": "24 de 421" },
-            { "en": "Somebody corrected the length of the year, but the light stayed as it was", "pt": "Alguém corrigiu a duração do ano, mas a luz ficou como estava" }
+            { "en": "SPOC. Somebody corrected the length of the year, but the light stayed as it was", "pt": "SPOC. Alguém corrigiu a duração do ano, mas a luz ficou como estava" },
+            { "en": "24 of 421", "pt": "24 de 421" }
           ],
           [
-            { "en": "QLP", "pt": "QLP" },
-            { "en": "117 of 379", "pt": "117 de 379" },
-            { "en": "The light seems to come from the shape of the shadow, which says little about distance", "pt": "A luz parece sair do formato da sombra, que diz pouco sobre a distância" }
+            { "en": "QLP. The light seems to come from the shape of the shadow, which says little about distance", "pt": "QLP. A luz parece sair do formato da sombra, que diz pouco sobre a distância" },
+            { "en": "117 of 379", "pt": "117 de 379" }
           ]
         ]
       }
     },
     {
-      "title": { "en": "The row of planets below", "pt": "A fileira de planetas embaixo" },
+      "title": { "en": "The row of small planets", "pt": "A fileira de planetas pequenos" },
       "text": [
         { "en": "Eight real planets, picked because their listed size changed a lot: HD 97658 b, Kepler-24 b, Kepler-29 b, GJ 3470 b, Kepler-56 b, Kepler-51 c, Kepler-9 b and Kepler-9 c. The thin ring marks the size listed in 2012. The planets did not grow or shrink. The measurements changed.", "pt": "Oito planetas reais, escolhidos porque o tamanho listado mudou bastante: HD 97658 b, Kepler-24 b, Kepler-29 b, GJ 3470 b, Kepler-56 b, Kepler-51 c, Kepler-9 b e Kepler-9 c. O anel fino marca o tamanho listado em 2012. Os planetas não cresceram nem encolheram. As medidas é que mudaram." }
       ]
@@ -83,7 +80,7 @@
   ],
   "limits": [
     { "en": "The catalog mixes numbers from different papers. A mismatch is a possible error, not proof of one.", "pt": "O catálogo mistura números de artigos diferentes. Uma diferença é um possível erro, não a prova de um erro." },
-    { "en": "The two orbits we used, 0.1136 and 0.126 AU, agree within the margin of the measurements.", "pt": "As duas órbitas que usamos, 0,1136 e 0,126 UA, combinam dentro da margem das medidas." },
+    { "en": "The two orbits we used, 0.1136 and 0.126 AU, are about two error margins apart. That can happen by chance and is not a mistake.", "pt": "As duas órbitas que usamos, 0,1136 e 0,126 UA, ficam a cerca de duas margens de erro uma da outra. Isso pode acontecer por acaso e não é um erro." },
     { "en": "Nobody at ExoFOP has confirmed the likely reasons. They are our reading of the numbers.", "pt": "Ninguém do ExoFOP confirmou os motivos prováveis. Eles são a nossa leitura dos números." },
     { "en": "The sizes from 2012 to 2023 come from one catalog and the size in 2026 from another, so part of the last change may be a change of source.", "pt": "Os tamanhos de 2012 a 2023 vêm de um catálogo e o de 2026 vem de outro. Por isso, parte da última mudança pode ser só troca de fonte." }
   ],

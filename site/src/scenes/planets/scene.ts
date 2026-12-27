@@ -32,10 +32,19 @@ const LIGHT = [0.62, 0.4, 0.675] as const;
 const TURN = 0.22; // radians per second
 
 const scene: SceneFactory = async (s) => {
-  const { w, h, wide } = s, words = WORDS[s.lang], { energy, sizes } = await getData();
-  const tape = s.where === 'home' ? null : sizeTape(s, sizes, words.size); // the preview keeps to one idea
-  const R = Math.min(w * (wide ? 0.17 : 0.27), h * (tape ? (wide ? 0.24 : 0.19) : 0.31));
-  const x = s.cx * w, y = h * (tape ? (wide ? 0.32 : 0.29) : wide ? 0.43 : 0.38);
+  const { w, h, wide } = s, words = WORDS[s.lang], full = s.where !== 'home'; // the preview keeps to one idea
+  const low = full && h < (wide ? 680 : 380); // small phones and short windows
+  const size = !full ? 0.31 : wide ? (low ? 0.22 : 0.24) : low ? 0.17 : 0.19;
+  const R = Math.min(w * (wide ? 0.17 : 0.27), h * size);
+  const x = s.cx * w, y = h * (full ? (wide ? (low ? 0.3 : 0.32) : 0.29) : wide ? 0.43 : 0.38);
+  const least = low && !wide ? 26 : 34, under = low && !wide ? 18 : 22; // smallest number, and the gap to its caption
+  // The home page stays light: it draws the planet without loading Three.js.
+  const sphere = full ? sphere3d(s, R) : null; // loads while the data comes
+  const { energy, sizes } = await getData().catch(async (error) => {
+    (await sphere)?.dispose();
+    throw error;
+  });
+  const tape = full ? sizeTape(s, sizes, words.size) : null;
   const digits = (v: number) => v.toLocaleString(s.lang === 'pt' ? 'pt-BR' : 'en', { maximumSignificantDigits: 1 });
   const left = wide ? x - R : 18, right = wide ? x + R : w - 18;
 
@@ -67,9 +76,9 @@ const scene: SceneFactory = async (s) => {
     g.beginPath();
     g.arc(x, y, R, 0, TAU);
     g.stroke();
-    const z = clamp(R * 0.32, tape ? 34 : 38, 62), line = y + R + z * (tape ? 1.2 : 1.5);
+    const z = clamp(R * 0.32, tape ? least : 38, 62), line = y + R + z * (tape ? 1.2 : 1.5);
     say(g, digits(energy.listed), left, line, `${z}px ${HAND}`, INK);
-    say(g, words.listed, left + 4, line + (tape ? 22 : 26), `17px ${ANTIQUE}`, SILVER);
+    say(g, words.listed, left + 4, line + (tape ? under : 26), `17px ${ANTIQUE}`, SILVER);
   });
 
   const fresh = bake(s, (g) => {
@@ -77,13 +86,12 @@ const scene: SceneFactory = async (s) => {
     const sx = Math.min(w * 0.985, x + R * 2.05), sy = y - R * 1.15;
     glow(g, sx, sy, R * 1.5, '255,120,72', 0.95);
     glow(g, sx, sy, R * 0.42, '255,226,190', 1);
-    const z = clamp(R * 0.32, 34, 58), line = y + R + z * 1.2;
+    const z = clamp(R * 0.32, least, 58), line = y + R + z * 1.2;
     say(g, `${words.about} ${digits(energy.expected)}`, right, line, `800 ${z}px ${MODERN}`, WHITE, 'right');
-    say(g, words.more, right, line + (tape ? 22 : 26), `400 16px ${MODERN}`, WHITE, 'right');
+    say(g, words.more, right, line + (tape ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
   });
 
-  // The home page stays light: it draws the planet without loading Three.js.
-  const ball = (s.where === 'home' ? null : await sphere3d(s, R)) ?? sphere2d(R);
+  const ball = (await sphere) ?? sphere2d(R);
 
   return {
     drawOld: (g) => {

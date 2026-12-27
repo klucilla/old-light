@@ -1,0 +1,44 @@
+# Asks NASA ADS whether a finding is already known, without showing the key to anyone.
+# gh workflow run ads-search -f q='full:"TOI-6478" insolation'
+# The answer goes to the log and the summary of the run, which are public, like the question.
+name: ads-search
+run-name: "ADS: ${{ inputs.q }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: Query, in the ADS syntax
+        required: true
+        type: string
+      rows:
+        description: How many results to list (up to 50)
+        default: '20'
+        type: string
+
+permissions: {}
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Search
+        shell: bash
+        env:
+          ADS: ${{ secrets.ADS }}
+          Q: ${{ inputs.q }}
+          ROWS: ${{ inputs.rows }}
+        run: |
+          set -o pipefail
+          [[ $ROWS =~ ^[0-9]+$ ]] && ((ROWS <= 50)) || ROWS=20
+          # The header goes in through a pipe, so the key is not on a command line.
+          printf 'Authorization: Bearer %s\n' "$ADS" |
+            curl -sf -m 60 --retry 2 -H @- -G 'https://api.adsabs.harvard.edu/v1/search/query' \
+              --data-urlencode "q=$Q" --data-urlencode "rows=$ROWS" --data-urlencode 'sort=date desc' \
+              --data-urlencode 'fl=bibcode,title,year,first_author' |
+            node -e '
+              const { response: r } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+              const line = (d) => `- ${d.year} ${d.first_author ?? "?"}: ${(d.title ?? ["?"])[0]} https://ui.adsabs.harvard.edu/abs/${encodeURIComponent(d.bibcode)}`;
+              console.log(`${r.numFound} results\n\n${r.docs.map(line).join("\n")}`);
+            ' | tee -a "$GITHUB_STEP_SUMMARY"

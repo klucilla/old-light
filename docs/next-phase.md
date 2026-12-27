@@ -42,14 +42,14 @@ Antes de entrar na fila, confira no MPC e nos nossos registros se alguém já ac
 
 **Onde guardar as respostas.** Vai exigir um servidor pequeno, gratuito e fora dos servidores do dono. Nada foi criado. Limites lidos nas páginas oficiais em 27/12/2026:
 
-| Opção | De graça | Se passar do limite | Ponto fraco |
-| --- | --- | --- | --- |
-| [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/limits/) com [D1](https://developers.cloudflare.com/d1/platform/pricing/) | 100 mil visitas e 100 mil linhas gravadas por dia, 5 GB | dá erro até o dia seguinte, sem cobrar | é preciso escrever um programa pequeno |
-| [Firebase Firestore](https://firebase.google.com/docs/firestore/quotas) | 20 mil gravações e 50 mil leituras por dia, 1 GB | para de funcionar, sem cobrar. As páginas oficiais divergem: volta no dia seguinte ou só no mês seguinte | é do Google, e o navegador fala direto com o banco |
-| [Deno Deploy](https://deno.com/deploy/pricing) | 1 milhão de visitas por mês, 1 GB | não conferido | menos conhecido |
-| [Supabase](https://supabase.com/pricing) | 500 MB, 2 projetos | não conferido | o projeto dorme depois de 1 semana sem uso |
+| Opção | De graça | Pede cartão? | Se passar do limite | Ponto fraco |
+| --- | --- | --- | --- | --- |
+| [Cloudflare Workers](https://developers.cloudflare.com/workers/platform/limits/) com [D1](https://developers.cloudflare.com/d1/platform/pricing/) | 100 mil visitas e 100 mil linhas gravadas por dia, 5 GB | [não](https://workers.cloudflare.com/) | dá erro até o dia seguinte, sem cobrar | é preciso escrever um programa pequeno |
+| [Firebase Firestore](https://firebase.google.com/docs/firestore/quotas) | 20 mil gravações e 50 mil leituras por dia, 1 GB | [não](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans) | para de funcionar, sem cobrar. As páginas oficiais divergem: volta no dia seguinte ou só no mês seguinte | é do Google, e o navegador fala direto com o banco |
+| [Deno Deploy](https://deno.com/deploy/pricing) | 1 milhão de visitas por mês, 1 GB | não achado na página oficial | não conferido | menos conhecido |
+| [Supabase](https://supabase.com/pricing) | 500 MB, 2 projetos | não achado na página oficial | não conferido | o projeto dorme depois de 1 semana sem uso |
 
-Sugestão da luz-0-maestro: Cloudflare Workers com D1. É a que mais aguenta sem custo e não dorme.
+Sugestão da luz-0-maestro: Cloudflare Workers com D1. Não pede cartão, não dorme e, se passar do limite, para em vez de cobrar.
 
 ## Uma ação do visitante por página
 

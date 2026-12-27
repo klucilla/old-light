@@ -25,7 +25,10 @@ A sua está no fim do seu brief. Vale para todas:
 
 1. **Regra antes de olhar.** Escreva em `modules/<pasta>/hunts/<nome>.md` o que vai procurar, em quê, com qual corte e o que contaria como achado. Faça commit. Só depois olhe os dados. Se a regra mudar no meio, diga isso no mesmo arquivo e comece de novo em dado que ninguém olhou.
 2. **Alarme falso medido** com o mesmo corte: dado embaralhado, lugar sem nada, coisa falsa plantada. O gabarito do módulo continua passando.
-3. **Já é conhecido?** Procure nas listas oficiais e no ADS antes de chamar de candidato. O workflow manual `ads-search` pergunta ao ADS sem mostrar a chave: `gh workflow run ads-search -f q='...'`.
+3. **Já é conhecido?** Procure nas listas oficiais e no ADS antes de chamar de candidato. O workflow manual `ads-search` pergunta ao ADS sem mostrar a chave: `gh workflow run ads-search -f q='...'`. Olhe também:
+   - **O artigo tem errata?** Compare com a cópia da NASA do mesmo artigo (tabela `ps`) e olhe `updated-by` no Crossref (`https://api.crossref.org/works/<doi>`). O que ficar sem olhar vai para "What was not read", no arquivo da caçada.
+   - **O catálogo mora no GitHub?** Procure também nas propostas de correção, mesmo com Issues e pull requests desligados na página: `git fetch origin "+refs/pull/*/head:refs/pr/*"` e depois `git log --all -- "systems/<nome>.xml"`. Quem notou antes recebe o crédito, com o link.
+   - **A lista da NASA** de erros em artigos: https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html
 4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato". **Nada** também é resultado: vai para o placar. Quem criar, mudar ou retirar um arquivo de `claims/` atualiza a tabela de achados no `README.md` e no `README.pt-BR.md` no mesmo PR.
 5. Guarde no repositório a tabela inteira do que foi conferido, leve. Apague o arquivo bruto de cada pedaço já conferido e diga o que saiu.
 6. Candidato pronto vira um pacote no formato do site oficial, em `modules/<pasta>/drafts/`. Avise a luz-0-maestro e pare. O dono envia pelo formulário, com a conta dele.

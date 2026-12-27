@@ -126,6 +126,7 @@ body:has(.parade){overflow:hidden}
  .ex .txt{grid-row:3;position:relative;padding:16px 76px 20px 20px}
  .ex .go{margin-right:-62px}
  .txt .next{position:absolute;top:18px;right:20px}
+ .ex .txt :is(h1,h2){min-height:44px} /* a short sentence still leaves room for the arrow beside it */
  .ex .brand,.end .brand{top:18px;left:20px}
 }
 @media(min-width:760px){

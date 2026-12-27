@@ -100,7 +100,7 @@ const scene: SceneFactory = async (s) => {
   const x = s.cx * w, photoY = h * (wide ? 0.46 : 0.47), skyY = h * (wide ? 0.46 : 0.39);
   const galaxy = Math.min(w * (wide ? 0.26 : 0.42), h * 0.42); // 12 arcminutes, about half the galaxy
   const near = (galaxy / 720) * ARCSEC, far = Math.min(w * (wide ? 0.25 : 0.42), h * (wide ? 0.4 : 0.36)); // pixels per radian
-  const lens = wide ? { r: clamp(h * 0.14, 84, 132), x: Math.min(w - 40 - clamp(h * 0.14, 84, 132), x + galaxy * 0.86), y: h * 0.27 } : { r: h * 0.15, x: w - h * 0.15 - 14, y: h * 0.15 + 12 };
+  const lens = wide ? { r: clamp(h * 0.14, 84, 132), x: Math.min(w - 40 - clamp(h * 0.14, 84, 132), x + galaxy * 0.86), y: h * 0.27 } : { r: h * 0.15, x: w - h * 0.15 - 14, y: h * 0.15 + 42 };
   const open = s.wide ? 0.66 : 0.43, shut = 0.97;
 
   const paper = bake(s, (g) => {
@@ -206,10 +206,10 @@ const scene: SceneFactory = async (s) => {
     g.stroke();
     g.shadowColor = old ? `rgb(${s.glass.join()})` : NIGHT;
     g.shadowBlur = 8;
-    const under = lens.y + r + (wide ? 30 : 23);
+    const under = lens.y + r + (wide ? 30 : 21);
     if (old) say(g, words.nothing, lens.x, under + 2, `${text.note}px ${HAND}`, INK, 'center');
     else if (wide) say(g, words.star, lens.x, under, `800 19px ${MODERN}`, WHITE, 'center');
-    else say(g, words.star, text.x1, under + 15, `800 13px ${MODERN}`, WHITE, 'right');
+    else say(g, words.star, text.x1, under, `800 13px ${MODERN}`, WHITE, 'right');
     if (old) say(g, words.old, text.x0, text.y + (wide ? 10 : 16), `${text.hand}px ${HAND}`, INK);
     else {
       say(g, words.now, text.x1, text.y, `800 ${text.label}px ${MODERN}`, WHITE, 'right');

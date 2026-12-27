@@ -1,5 +1,6 @@
 {
   "kind": "real",
+  "note": { "en": "Real photos, borrowed color", "pt": "Fotos reais, cor emprestada" },
   "name": {"en": "Witness", "pt": "Testemunha"},
   "question": {"en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?"},
   "lines": [

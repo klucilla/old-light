@@ -1,8 +1,42 @@
 # stars
 
-Python pipeline for the `stars` scene. It downloads the source data, checks it against a known answer, and writes light files to `site/public/data/stars/` (20 MB at most).
+T Coronae Borealis on Harvard's glass plates, measured from 1898 to 1989, plus Gaia from 2014 to 2020. The pipeline downloads the measurements and plate pictures, checks the method against a known answer, and writes light files to `site/public/data/stars/` (about 800 KB).
 
-Not started yet. The plan is in [docs/briefs/luz-3-estrelas.md](../../docs/briefs/luz-3-estrelas.md).
+```powershell
+uv run pytest                                  # the answer key, offline, about a second
+uv run python -X utf8 -m stars.key             # prints the verdict on each of the 20 stars
+uv run --group build python -m stars.build     # writes the files for the site
+```
 
-- `raw/` and `cache/` hold downloads. Git ignores both.
-- `tests/` holds the answer key. CI runs it as soon as the folder exists.
+| File | What it does |
+| --- | --- |
+| `stars/api.py` | Asks the DASCH DR7 API and keeps every answer in `cache/`, so nothing is downloaded twice |
+| `stars/curve.py` | Drops the bad measurements, joins the rest, and says whether a star changes |
+| `stars/key.py` | The answer key: which stars, and where the limits come from |
+| `stars/build.py` | The curve, the plates and the modern photo for the scene |
+
+## The answer key
+
+Ten known variables from VSX must come out as changing, and ten standard stars from Landolt (1992) as steady. Both lists were fixed before we saw their plate curves. The limits come from 60 other stars in the field of T Coronae Borealis. The first run got 20 out of 20 and nothing was tuned afterwards. The curves used by the tests are in `tests/data/`.
+
+Twenty stars are a check on the method, not a measure of its error rate.
+
+## What to know about the curve
+
+- The plates caught the explosion on 9 February 1946, less than a day after the peak estimated by Schaefer (2023). The star burnt the glass, so those 25 plates only give a lower limit.
+- The two measurements near the top, 10 and 12 February 1946, are photoelectric (Gordon and Kron, listed by Schaefer).
+- Gaia's blue band is not the blue of the plates. Its points are moved by 0.88 magnitude.
+- The top of the dotted line is that published peak: magnitude 2.0 in V, seen by eye. Everything else is in B, so its height is approximate.
+- There is nothing between 1989 and 2014 here.
+- None of this is new. Schaefer measured this star on the same plates.
+
+## Sources
+
+- DASCH, Harvard: <https://dasch.cfa.harvard.edu/>, cited as they ask in <https://dasch.cfa.harvard.edu/citing/>. This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women's History Initiative Pool.
+- Grindlay et al. 2012, <https://doi.org/10.1017/S1743921312000166>
+- Schaefer 2023, <https://arxiv.org/abs/2303.04933>
+- Gaia DR4 epoch photometry. This work has made use of data from the European Space Agency (ESA) mission Gaia (<https://www.cosmos.esa.int/gaia>), processed by the Gaia Data Processing and Analysis Consortium (DPAC, <https://www.cosmos.esa.int/web/gaia/dpac/consortium>). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+- Pan-STARRS DR1 colour picture: PS1 Science Consortium, through CDS hips2fits, <https://alasky.cds.unistra.fr/hips-image-services/hips2fits>
+- VSX, AAVSO, <https://vsx.aavso.org/>. Landolt 1992, <https://doi.org/10.1086/116242>
+
+`raw/` and `cache/` hold downloads. Git ignores both.

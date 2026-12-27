@@ -92,7 +92,22 @@ const scene: SceneFactory = async (s) => {
     say(g, words.more, right, line + (tape || short ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
   });
 
-  const ball = (await sphere) ?? sphere2d(R);
+  // A graphics card can take more than a second to wake up. The page opens with the light planet and changes over when the
+  // other one is ready. The video starts with the final one.
+  const simple = sphere2d(R);
+  let round = s.where === 'clip' ? await sphere : null, since = -1, gone = false;
+  if (s.where !== 'clip')
+    void sphere?.then((ball) => {
+      if (gone) return ball?.dispose();
+      round = ball;
+      s.repaint();
+    });
+  const put = (g: Ctx, ball: Ball, t: number, a: number) => {
+    ball.turn(t);
+    g.globalAlpha = a;
+    g.drawImage(ball.canvas, x - R * ball.reach, y - R * ball.reach, 2 * R * ball.reach, 2 * R * ball.reach);
+    g.globalAlpha = 1;
+  };
 
   return {
     drawOld: (g) => {
@@ -102,11 +117,18 @@ const scene: SceneFactory = async (s) => {
     drawNew: (g, { t }) => {
       lay(g, s, fresh);
       glow(g, x + R * 0.2, y - R * 0.13, R * 1.55, '255,140,96', 0.34);
-      ball.turn(s.still ? 0 : t);
-      g.drawImage(ball.canvas, x - R * ball.reach, y - R * ball.reach, 2 * R * ball.reach, 2 * R * ball.reach);
+      const now = s.still ? 0 : t;
+      if (round && since < 0) since = s.still || s.where === 'clip' ? t - 1 : t;
+      const change = round ? smooth(since, since + 0.7, t) : 0;
+      if (change < 1) put(g, simple, now, 1);
+      if (round && change > 0) put(g, round, now, change);
       tape?.fresh(g, t);
     },
-    dispose: () => ball.dispose(),
+    dispose: () => {
+      gone = true;
+      simple.dispose();
+      round?.dispose();
+    },
   };
 };
 export default scene;
@@ -199,7 +221,7 @@ async function sphere3d(s: Stage, R: number): Promise<Ball | null> {
     scene.add(planet, sun, new three.AmbientLight('#5a4a78', 0.18));
     spin = (t) => (planet.rotation.y = t * TURN);
     return { scene, camera };
-  });
+  }, s.where === 'page' ? 12_000 : undefined);
   if (!layer) return null;
   return {
     canvas: layer.canvas,

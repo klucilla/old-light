@@ -90,7 +90,7 @@ O que ajuda:
 - Setas para cima e para baixo e espaço são do desfile. Não use essas teclas na cena.
 - A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
 - `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.
-- Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Devolve `null` se o aparelho não tem placa de vídeo ou se demora mais de 2 segundos, então toda cena 3D precisa de uma versão 2D. Teste os planos B com `?gpu=webgl` e `?gpu=none`. Exemplo em `scenes/planets/scene.ts`.
+- Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Devolve `null` se o aparelho não tem placa de vídeo ou se demora mais de 2 segundos, então toda cena 3D precisa de uma versão 2D. Abra com a 2D e troque quando a 3D ficar pronta, porque a placa pode levar mais de 1 segundo para acordar. Teste os planos B com `?gpu=webgl` e `?gpu=none`. Exemplo em `scenes/planets/scene.ts`.
 - Fonte que pede uma frase de crédito: copie a frase oficial, sem mudar nada, para a seção `Sources` do README do módulo e para o campo `credit` da fonte, no arquivo do exemplo.
 - Quando a cena usar só dado real, troque `kind` para `real` no arquivo do exemplo e tire a `note`. Enquanto houver desenho ou simulação, o aviso fica.
 

@@ -212,6 +212,9 @@ for (const gpu of ['webgl', 'none'])
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(`planets/?gpu=${gpu}`);
     await page.waitForSelector(SCENE);
+    // The page opens with a light planet: wait for the other one to take its place
+    if (gpu === 'webgl') await page.waitForSelector('html[data-gpu="webgl2"]', { timeout: 20_000 }).then(() => page.waitForTimeout(1000));
+    else await expect(page.locator('html[data-gpu]')).toHaveCount(0);
     await page.locator('.grip').first().press('Home'); // all new
     const [r, g, b] = await page.locator('.stage canvas').first().evaluate((c: HTMLCanvasElement) => {
       const box = c.getBoundingClientRect(), k = c.width / box.width;

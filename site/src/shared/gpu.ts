@@ -34,16 +34,23 @@ async function chooseBackend(): Promise<'webgpu' | 'webgl2' | null> {
 /**
  * Builds a Three.js layer of `w` by `h` CSS pixels with a transparent background.
  * Returns null when the device has no graphics chip, or when the layer is not ready in 2 seconds,
- * so every scene needs a 2D version to fall back to.
+ * so every scene needs a 2D version to fall back to. Pass a longer `patience` only when the 2D version is already on the
+ * screen and this one takes its place later.
  * Add `?gpu=webgl` to the address to test the WebGL 2 path, however slow, or `?gpu=none` to test the 2D one.
  */
-export async function gpuLayer(size: Size, build: Build): Promise<GpuLayer | null> {
+export async function gpuLayer(size: Size, build: Build, patience = PATIENCE): Promise<GpuLayer | null> {
+  const layer = await soon(size, build, patience);
+  if (layer) document.documentElement.dataset.gpu = layer.backend; // for the tests
+  return layer;
+}
+
+async function soon(size: Size, build: Build, patience: number): Promise<GpuLayer | null> {
   const asked = new URLSearchParams(location.search).get('gpu');
   if (asked === 'none') return null;
   if (asked === 'webgl') return make(size, build, true);
   const layer = chooseBackend().then((found) => (found ? make(size, build, found === 'webgl2') : null));
   let late = false;
-  const deadline = new Promise<null>((done) => setTimeout(() => done(null), PATIENCE)).then(() => ((late = true), null));
+  const deadline = new Promise<null>((done) => setTimeout(() => done(null), patience)).then(() => ((late = true), null));
   void layer.then((l) => late && l?.dispose());
   return Promise.race([layer, deadline]);
 }
@@ -61,9 +68,10 @@ async function make(size: Size, build: Build, forceWebGL: boolean): Promise<GpuL
     await renderer.init();
     const { scene, camera } = await build({ three, tsl, renderer });
     await renderer.compileAsync(scene, camera);
+    const backend = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2';
     return {
       canvas: renderer.domElement,
-      backend: (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl2',
+      backend,
       render: () => void renderer.render(scene, camera),
       dispose: () => {
         scene.traverse((o) => {

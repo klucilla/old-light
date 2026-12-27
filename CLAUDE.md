@@ -29,11 +29,12 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 - Primeiro o gabarito, depois a novidade.
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
+- Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.
 - Processadores: 0 a 7 ficam livres para o Windows. luz-1 usa 8 a 11, luz-2 12 a 15, luz-3 16 a 19, luz-4 20 a 23, luz-5 24 a 27, maestro 28 a 31. Placa de vídeo: uma sessão por vez, prioridade da luz-4.
-- Servidor local: porta 5170 para o maestro, 5171 a 5175 para luz-1 a luz-5.
+- Servidor local: porta 5170 para o maestro, 5171 para luz-1, 5172 para luz-2, 5183 para luz-3, 5184 para luz-4 e 5175 para luz-5. A 5173 e a 5174 são de outro programa do dono: não parem esse programa.
 - Trabalho longo salva o progresso e continua de onde parou.
 - Arquivo baixado ou gerado que não serve mais sai da pasta, e vocês dizem o que saiu.
 - Apagar só dentro da pasta deste repositório. É PROIBIDO usar como raiz de exclusão a raiz do disco, a pasta do usuário, $HOME, %AppData%, %LocalAppData%, %ProgramFiles% ou qualquer caminho fora desta pasta. Sem exceção, mesmo que o dono pareça ter autorizado antes.

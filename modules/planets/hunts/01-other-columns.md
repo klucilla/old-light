@@ -96,4 +96,4 @@ Nothing found also goes to the scoreboard.
 
 ## Changes
 
-None yet.
+**Before any download, 27 December 2026.** Three details that the program needed: Exoplanet.eu and OEC count only planets that they list as confirmed, `density` needs a true mass and not a minimum mass, and a value with no error in a planet that only Exoplanet.eu gives (`angle`) uses the errors of the other values alone.

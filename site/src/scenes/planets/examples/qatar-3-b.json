@@ -120,12 +120,8 @@
       "pt": "O artigo calculou a temperatura do planeta a partir da luz da estrela. Ninguém mediu. Nenhum jeito de fazer essa conta dá a temperatura da estrela."
     },
     {
-      "en": "For TOI-2236, we read the star's temperature in NASA's copy of the paper.",
-      "pt": "No caso da TOI-2236, lemos a temperatura da estrela na cópia que a NASA fez do artigo."
-    },
-    {
-      "en": "We searched the astronomy papers in ADS and found no report of this. One broad search had 56 results that we did not open, so somebody may have said it before.",
-      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Uma busca mais ampla deu 56 resultados que não abrimos. Então alguém pode já ter avisado."
+      "en": "We searched the astronomy papers in ADS and found no report of this. Somebody may have told the catalog in private.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Alguém pode ter avisado o catálogo em particular."
     }
   ],
   "sources": [

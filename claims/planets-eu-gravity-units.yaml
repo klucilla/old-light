@@ -1,0 +1,23 @@
+id: planets-eu-gravity-units
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'Exoplanet.eu lists the surface gravity of two planets in metres per second squared in a column that holds the logarithm of the gravity.'
+data:
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-27
+    detail: 'Column log_g of TIC 65910228 b (95.0) and TOI-1422 b (6.37). The mass and the size in the same rows give 3.98 and 2.80. Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Rojas et al. 2026, TIC 65910228 b'
+    url: https://arxiv.org/abs/2602.13125
+    retrieved: 2026-12-27
+    detail: 'Table 4, gravity 95.1 +11.8 -10.4 m/s2'
+  - source: 'Naponiello et al. 2026, TOI-1422'
+    url: https://arxiv.org/abs/2511.11492
+    retrieved: 2026-12-27
+    detail: 'Table 1, 6.37 with the label log g. The mass and the size in the same table give 6.35 m/s2'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'For TOI-1422 b the label is already wrong in the paper, and the catalog copied it.'
+  - 'The csv file does not name the unit of log_g. We took it from the planet pages and from the other rows.'
+  - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

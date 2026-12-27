@@ -136,33 +136,59 @@ Flags against what the published errors alone would give (half A + half B):
 
 **NASA's size, mass and density columns show nothing beyond their own errors.** That is a result too. A single row there can still be wrong.
 
-**Four possible errors**, each one a cause and not a planet, each one in `claims/`. The exact rows are in `01-slips.csv`, and `uv run python -m planets.slips` compares them with the papers.
+**Nine possible errors**, each one a cause and not a planet, each one in `claims/`. Every source was read in the paper itself, still on 27 December 2026. `uv run python -m planets.slips` prints the rows beside the papers.
 
-| Claim | Catalog | What seems to have happened | Planets read |
+| Claim | Where | What seems to have happened | Rows read |
 | --- | --- | --- | --- |
-| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses | 3 |
-| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 3 |
+| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses | 4 |
+| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 8 |
 | [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes and masses in columns of Jupiters | 4 |
 | [planets-oec-star-temperature](../../../claims/planets-oec-star-temperature.yaml) | Open Exoplanet Catalogue | The star's temperature given to the planet | 2 |
+| [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | Exoplanet.eu | The wobble of the star in place of the distance between star and companion | 17 |
+| [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | Exoplanet.eu | Gravity in m/s2 in a column of logarithms | 2 |
+| [planets-solar-radii](../../../claims/planets-solar-radii.yaml) | NASA, Exoplanet.eu and one paper | Orbits in radii of the Sun in a column of star radii | 16 |
+| [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 4 |
+| [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | four papers, copied by NASA and the Open Exoplanet Catalogue | One number that does not fit the rest of its own table | 5 |
 
-For three of the twelve rows, a value was read only in NASA's copy of the paper: Kepler-104 d, WASP-59 b and the star of TOI-2236.
+The last two may be eight separate slips. We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
+
+### The 10 largest flags of each check
+
+133 flags, all with a verdict in `01-sources.csv`:
+
+| Verdict | Flags |
+| --- | --- |
+| Possible error | 33 |
+| Mixed papers, each one agrees with itself | 35 |
+| Explained by a definition, a limit, rounding or another object, or seen before the rule | 30 |
+| Already known | 19 |
+| Source of the number not found | 15 |
+| Not read | 1 |
+
+"Mixed" comes from the program, from the page of the catalog, or from both. The other verdicts come from the source.
 
 ### Already known
 
 **Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
 
+**Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
+
+**Seen before the rule.** In the Open Exoplanet Catalogue, the orbits of Kepler-445 b, c, d and Kepler-446 b, c, d are the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. The cause is clear, but this check was not blind, so it does not count.
+
 ### What was not read
 
-The rule promised the source of the 10 largest flags of each check, and of every group of 5 or more. **That was not done.** We read the groups that looked like one slip repeated, and the distances. The rest stays as a flag, which is not a find:
-
-- **Same pattern as a claim, source not read:** TOI-2530 b, TOI-4701 b, HD 30774 b, TIC 13344668 b and Kepler-2002 b (km/s), TOI-139 b (Earth masses).
-- **One paper against itself, in NASA:** GJ 3929 b (radius ratio half of what the radius needs), TOI-2049 b (radius ratio 1.49), K2-285 d and e, TOI-262 b, TOI-2274 b, XO-6 b, HD 99706 c, Kepler-539 b.
-- **One odd number in Exoplanet.eu:** TOI-2379 b (wobble 10002 m/s, NASA's copy of the paper has 1002.5), TIC 65910228 b (log g 95), TOI-677 b.
-- **Distance 10 times too large in OEC:** K2-37 and K2-216.
+- **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
+- **Flags after the 10th of each check** were read only when they share the cause of a claim.
+- **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
-- **ExoFOP temperatures in NASA:** same source as the energies of `claims/planets-exofop-energies.yaml`. Not a new cause until shown otherwise.
-- **Small orbits in the sky, in Exoplanet.eu:** the angle column of planets found by Gaia seems to hold another quantity.
+- **TOI-2374 in Exoplanet.eu** joins two objects in one entry: the planet TOI-2374 b and the variable star SBSS 1108+574. Not counted, but it is in the message.
 
 ### Is it known?
 
-Searched on 27 December 2026: ADS, 12 queries with the `ads-search` workflow, about the catalogs, the planets and the TIC; the two Exo-MerCat papers (Alei et al. [2020](https://arxiv.org/abs/2002.01834) and [2025](https://arxiv.org/abs/2502.08473)), which merge these same catalogs, and their public list of replacements. None names these rows or these unit slips. Two limits: one broad query had 56 results that we did not open, and the Open Exoplanet Catalogue has no public list of issues to search.
+Searched on 27 December 2026, with the `ads-search` workflow, by the names of the planets, of the catalogs and of the TIC. None of the papers that we opened reports these rows or these slips, except the typo of Bryan et al. above.
+
+- The 56 results of the broad query, left closed in the first pass: the full text of 48 searched, and only the title of the other 8 seen, about instruments, disks and other subjects.
+- The two Exo-MerCat papers (Alei et al. [2020](https://arxiv.org/abs/2002.01834) and [2025](https://arxiv.org/abs/2502.08473)), which merge these same catalogs, and their public list of replacements. Also [Bashi et al. 2018](https://arxiv.org/abs/1808.10236), which compares catalogs.
+- For the new claims, nine later papers about the same planets, searched for words such as "typo" and "discrepancy".
+
+One limit: the Open Exoplanet Catalogue has no public list of issues to search, and a private message would not show.

@@ -25,12 +25,12 @@ A flag means a possible error. The table joins numbers from different papers, so
 
 ## The hunt in other columns
 
-[hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, four possible errors.
+[hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, nine possible errors. The sources of the largest flags are in [hunts/01-sources.csv](hunts/01-sources.csv).
 
 ```powershell
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
 uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
-uv run python -m planets.slips           # the twelve rows behind the claims, beside their papers. Needs no download
+uv run python -m planets.slips           # the rows behind the claims, beside their papers. Needs no download
 uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
 ```
 
@@ -64,8 +64,8 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - `planets/sizes.py`: the size of eight planets, year by year, from the git history of the Open Exoplanet Catalogue (MIT licence).
 - `drafts/nasa-email.md`: the message to NASA, sent on 27 December 2026 by the project's owner.
 - Findings: [planets-toi-6478-b](../../claims/planets-toi-6478-b.yaml) and [planets-exofop-energies](../../claims/planets-exofop-energies.yaml).
-- Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml) and [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml).
-- `drafts/exoplanet-eu.md` and `drafts/open-exoplanet-catalogue.md`: messages about them. Not sent.
+- Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml), [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml), [planets-eu-wobble-angle](../../claims/planets-eu-wobble-angle.yaml), [planets-eu-gravity-units](../../claims/planets-eu-gravity-units.yaml), [planets-solar-radii](../../claims/planets-solar-radii.yaml), [planets-single-cells](../../claims/planets-single-cells.yaml) and [planets-paper-tables](../../claims/planets-paper-tables.yaml).
+- `drafts/exoplanet-eu.md`, `drafts/open-exoplanet-catalogue.md` and `drafts/nasa-second-email.md`: messages about them. Not sent.
 - `raw/` and `cache/` hold downloads. Git ignores both.
 
 ## Sources
@@ -76,4 +76,4 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - Pagés Navarrete 2026, preprint on wrong periods in the TESS list, <https://arxiv.org/abs/2611.03019>
 - Open Exoplanet Catalogue, MIT licence, <https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue>
 - Exoplanet.eu, csv of the whole catalog, CC BY 4.0, <https://exoplanet.eu/catalog/>, credited as they ask in <https://exoplanet.eu/catalog_new/legal_notice/>. This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia.
-- Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv)
+- Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv) and [hunts/01-other-quantity.csv](hunts/01-other-quantity.csv)

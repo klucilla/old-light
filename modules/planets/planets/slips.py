@@ -7,7 +7,7 @@ import argparse
 import csv
 from pathlib import Path
 
-TABLE = Path(__file__).parents[1] / "hunts" / "01-slips.csv"
+HUNTS = Path(__file__).parents[1] / "hunts"
 # One unit in terms of the first of its kind.
 UNITS = {
     "Earth masses": 1, "Jupiter masses": 317.83,
@@ -17,8 +17,8 @@ UNITS = {
 }  # fmt: skip
 
 
-def rows():
-    with TABLE.open(encoding="utf-8", newline="") as f:
+def rows(name="01-slips"):
+    with (HUNTS / f"{name}.csv").open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
 
 
@@ -48,6 +48,15 @@ def main():
         print(
             f"  {r['planet']:22} listed {r['listed']} {r['listed_unit']}, published {r['published']} "
             f"{r['published_unit']}: {times(r):.3g} times. {r['paper']} ({r['read']}){now}"
+        )
+
+    for r in rows("01-other-quantity"):
+        if r["claim"] != claim:
+            claim = r["claim"]
+            print(f"\n{claim}")
+        print(
+            f"  {r['planet']:22} {r['column']} listed {r['listed']}, expected about {r['expected']}. "
+            f"Seems to be: {r['seems_to_be']}. {r['paper']} has {r['in_paper']} ({r['paper_unit']})"
         )
 
 

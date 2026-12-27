@@ -29,4 +29,4 @@ could_be_wrong:
   - 'Exoplanet.eu, which the files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'TOI-451 d is listed with 4.03 and the paper has 4.07, so that number may come from another fit in the same paper.'
   - 'The project keeps its issue list closed on GitHub, so there is no public place where a report would show.'
-  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

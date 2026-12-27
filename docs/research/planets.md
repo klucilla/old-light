@@ -61,7 +61,8 @@ The brief says 60 of 3,129. That was a [copy from April](https://github.com/nktk
 - **White dwarfs.** A planet can be bigger than its star there, so rule 3 breaks.
 - **Planets that glow on their own.** Young giants are hot from their birth, not from starlight. The query keeps transiting planets only.
 
-- **Units slip when a number is copied.** The four finds of hunt 1 are all a right number in the wrong column: Earths for Jupiters, km/s for m/s, the star's temperature for the planet's. Look for exact factors: 317.83, 11.209 and 1,000.
+- **Units slip when a number is copied.** Seven of the nine finds of hunt 1 are a right number in the wrong column: Earths for Jupiters, km/s for m/s, the star's temperature for the planet's, radii of the Sun for radii of the star, the wobble of the star for the orbit. Look for exact factors: 317.83, 11.209 and 1,000. Then look for the listed number in the other lines of the same table.
+- **A table read by a program can lie.** Text taken from a PDF shuffles the lines of a table. Look at the picture of the page before trusting a number.
 
 ## The time strip
 

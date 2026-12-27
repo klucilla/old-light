@@ -1,0 +1,35 @@
+id: planets-single-cells
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'Four numbers in two catalogs do not match the paper: the wobble speed of TOI-677 b and TOI-2379 b and the temperature of TOI-402 b in Exoplanet.eu, and the temperature of the star TOI-2445 in the Open Exoplanet Catalogue.'
+data:
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-27
+    detail: 'TOI-677 b (k 0.2 m/s), TOI-2379 b (k 10002 m/s) and TOI-402 Ab (temp_calculated 3109 K). Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'Star of TOI-2445 b, temperature 333 K'
+  - source: 'Hu et al. 2024, TOI-677 b'
+    url: https://arxiv.org/abs/2402.07346
+    retrieved: 2026-12-27
+    detail: 'Wobble speed 112.9 m/s. The next line of the same table, about the shape of the orbit, has 0.199 ± 0.04'
+  - source: 'Bryant et al. 2024, TOI-2379 b'
+    url: https://arxiv.org/abs/2409.01239
+    retrieved: 2026-12-27
+    detail: 'Wobble speed 1002.5 ± 6.3 m/s'
+  - source: 'Dumusque et al. 2019, TOI-402'
+    url: https://arxiv.org/abs/1903.05419
+    retrieved: 2026-12-27
+    detail: 'Temperature of planet b, 1006 K'
+  - source: 'Giacalone et al. 2022, 13 hot planets'
+    url: https://arxiv.org/abs/2201.12661
+    retrieved: 2026-12-27
+    detail: 'Star TOI-2445, 3333 ± 157 K'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'These may be four separate slips. We count them as one find, to be careful.'
+  - 'We did not find where 3109 K comes from. It may be in a source that we did not read.'
+  - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

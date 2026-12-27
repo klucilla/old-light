@@ -1,0 +1,36 @@
+id: planets-paper-tables
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'Four papers have a number that does not fit the rest of their own table, and a catalog repeats it: the radius ratio of GJ 3929 b and TOI-2049 b and the wobble speed of Kepler-539 b at NASA, and the temperatures of LHS 1140 b and c in the Open Exoplanet Catalogue.'
+data:
+  - source: 'NASA Exoplanet Archive, table pscomppars'
+    url: https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
+    retrieved: 2026-12-27
+    detail: 'GJ 3929 b (pl_ratror 0.0156), TOI-2049 b (pl_ratror 1.49) and Kepler-539 b (pl_rvamp 132.3). Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'LHS 1140 b (378.9 K) and c (708.9 K)'
+  - source: 'Beard et al. 2022, GJ 3929'
+    url: https://arxiv.org/abs/2207.10672
+    retrieved: 2026-12-27
+    detail: 'Radius ratio 0.0156. The two sizes in the same table give 0.0312'
+  - source: 'Guenther et al. 2026, five hot Jupiters'
+    url: https://doi.org/10.3847/1538-3881/ae6449
+    retrieved: 2026-12-27
+    detail: 'Table 4, radius ratio 1.49. The two sizes give 0.048, and 1.485 is the size of the planet in Jupiters'
+  - source: 'Mancini et al. 2016, Kepler-539'
+    url: https://arxiv.org/abs/1504.04625
+    retrieved: 2026-12-27
+    detail: 'Table 3, wobble speed 132.3 ± 6.3 m/s. The mass in the same table, 0.97 Jupiter, gives about 38 m/s'
+  - source: 'Lillo-Box et al. 2020, LHS 1140'
+    url: https://arxiv.org/abs/2010.06928
+    retrieved: 2026-12-27
+    detail: 'Table B.3, 378.9 and 708.9 K. The star and the orbits in the same paper give about 215 and 403 K'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'The catalogs copied these papers correctly. The slip, if it is one, is in the papers.'
+  - 'These may be four separate slips. We count them as one find, to be careful.'
+  - 'For Kepler-539 b and LHS 1140 we do not know what went wrong. The authors may have used a definition that we did not see.'
+  - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

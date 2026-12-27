@@ -1,0 +1,31 @@
+id: planets-eu-wobble-angle
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'Exoplanet.eu lists, as the distance in the sky between 17 companions and their stars, the size of the small wobble of the star, and in five of them it is another 10 times too small.'
+data:
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-27
+    detail: 'Column angular_distance of 17 rows, from 0.00011 to 0.0027 arcseconds. Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Exoplanet.eu, readme'
+    url: https://exoplanet.eu/readme/
+    retrieved: 2026-12-27
+    detail: 'Defines the column as the star and planet separation, the orbit divided by the distance'
+  - source: 'Kalinowski et al. 2026, 11 brown dwarfs'
+    url: https://arxiv.org/abs/2611.41859
+    retrieved: 2026-12-27
+    detail: 'Table 1, row alpha, 0.3501 to 2.7194 milliarcseconds'
+  - source: 'Barbato et al. 2026'
+    url: https://arxiv.org/abs/2606.29001
+    retrieved: 2026-12-27
+    detail: 'Table A.3, row a0, five companions'
+  - source: 'Marcussen et al. 2026'
+    url: https://arxiv.org/abs/2609.08590
+    retrieved: 2026-12-27
+    detail: 'HD 30246, wobble 1.6000 and orbit 40.4 milliarcseconds'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'For HD 30246 one paper gives both numbers. For the other 16 we worked out the separation from the orbit and the distance in the same row.'
+  - 'The catalog may have chosen to store the wobble in this column. Its own readme says otherwise.'
+  - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

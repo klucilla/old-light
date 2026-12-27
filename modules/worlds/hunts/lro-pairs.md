@@ -1,6 +1,8 @@
 # Hunt: LRO photos against later LRO photos
 
-**State: the rule below is frozen by the commit that adds this line, 27 December 2026. The blind photos had not been downloaded or opened at that moment.**
+**State: the rule passed the blind test on 27 December 2026. The ten strips of the hunt are in `hunt.csv`.**
+
+The rule below was frozen in commit `822909b`, before any blind photo was downloaded. The code of the rule has not changed since.
 
 ## The question
 
@@ -27,6 +29,18 @@ Code: `change.py`, `align.py`, `pairs.py`, and `is_event` in `change.py`.
 - It runs once. If it fails, this rule does not search any strip. A new rule needs new craters, and 33 are kept closed for that.
 
 Same light does not come back in less than 148 days, so the quiet pairs are half a year apart. A real change may be among them. That makes the false alarm count too high, never too low.
+
+### Result: it passed
+
+| Part | Needed | Got |
+| --- | --- | --- |
+| Craters | 9 of 12 | **10 of 12**, all within 240 m of the published place |
+| Quiet ground | 2 events or fewer, 2 refused or fewer | **0 events** in 176 km2, 0 refused |
+
+- Tables: `checked-blind.csv` and `checked-still-blind.csv`.
+- Missed: an 11.2 m crater (strong change, `halo` 4.8 where the cut is 5) and an 8.7 m crater (`halo` 4.8). Both just under the cut.
+- In one crater piece (M1098309025L and M1113630818R) there were 2 more events, away from the crater. We have not checked what they are.
+- With 10 of 12, the true share could be anywhere from about 52 to 98 per cent. With 0 events in 176 km2, the true rate of false alarms could still be up to about 1.7 per 100 km2 (95 per cent limits).
 
 ## The hunt, only if the blind test passes
 

@@ -110,3 +110,50 @@ Nothing found also goes to the scoreboard.
 8. **Who is the odd one.** When a planet is in all three catalogs and two agree within the cut, the third is marked.
 
 The flags of half A are recounted with this rule and stay apart from half B.
+
+## Results so far, 27 December 2026
+
+Half B was opened once, with the final rule. Counted over both halves: 56924 checks 8200 planets 629 flags. The tables are `01-half-a.csv.gz`, `01-half-b.csv.gz` and the two `-two-catalogs` files.
+
+Flags against what the published errors alone would give (half A + half B):
+
+| Check | Checked | Flags | Errors alone |
+| --- | --- | --- | --- |
+| NASA distance | 6,035 | 15 + 14 | 0.3 + 0.4 |
+| NASA orbit | 5,591 | 13 + 8 | 2.6 + 3.4 |
+| NASA orbit-in-stars | 4,633 | 114 + 129 | 22 + 20 |
+| NASA temperature | 4,613 | 20 + 22 | 11 + 10 |
+| NASA size | 4,664 | 14 + 11 | 12 + 11 |
+| NASA mass | 2,421 | 7 + 3 | 6.8 + 6.1 |
+| NASA density | 2,267 | 1 + 2 | 8.2 + 9.1 |
+| Exoplanet.eu mass | 2,489 | 30 + 24 | 7.0 + 7.2 |
+| Exoplanet.eu orbit | 4,786 | 32 + 18 | 3.6 + 3.2 |
+| Exoplanet.eu angle | 767 | 43 + 26 | 0.8 + 1.0 |
+| Exoplanet.eu temperature | 2,227 | 19 + 14 | 1.4 + 1.4 |
+| Exoplanet.eu gravity | 207 | 2 + 5 | 2.2 + 2.5 |
+| OEC orbit (seen before) | 2,428 | 17 + 13 | 1.3 + 1.4 |
+| OEC temperature | 1,148 | 3 + 5 | 0.8 + 0.9 |
+
+**NASA's size, mass and density columns show nothing beyond their own errors.** That is a result too. A single row there can still be wrong.
+
+**No candidate yet.** A flag is not a find until its source is read, and most sources are not read.
+
+### Read
+
+- **Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. GJ 273 (Luyten's star) is the same: 5.92 against 3.80. **Already known** for GJ 411: [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 has no such warning on its page. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
+
+### Not read yet, by likely cause
+
+Our reading of the numbers only. Each one needs its paper and a search in ADS.
+
+- **Exoplanet.eu, wobble in km/s in a column of m/s (about 1000x):** TOI-2530 b, TOI-4701 b, BD-14 3065 Ab, CoRoT-15 b, HD 30774 b, WASP-59 Ab, Kepler-2002 b, TIC 13344668 b, perhaps TOI-677 b.
+- **Earth masses in a column of Jupiters (about 318x):** in Exoplanet.eu TOI-1444 c, TOI-139 b, Kepler-104 d, KMT-2023-BLG-1431L b. In OEC HD 110113 b.
+- **Earth sizes in a column of Jupiters (about 11x):** in OEC TOI-451 d, TOI-2076 c, TOI-1411 b.
+- **The star's temperature given to the planet:** in OEC Qatar-3 b (6007 K, the same as its star).
+- **Distance 10x too large:** in OEC K2-37 and K2-216.
+- **Impossible gravity:** in Exoplanet.eu TIC 65910228 b, log g 95.
+- **One paper against itself, in NASA:** GJ 3929 b (radius ratio half of what the radius needs), TOI-2049 b (radius ratio 1.49), K2-285 d and e, TOI-262 b, TOI-2274 b, XO-6 b, HD 99706 c, Kepler-539 b.
+- **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
+- **ExoFOP temperatures in NASA:** same source as the energies of `claims/planets-exofop-energies.yaml`. Not a new cause until shown otherwise.
+
+The raw tables stay in `raw/` (not in git) until these are read.

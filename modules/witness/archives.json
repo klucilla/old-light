@@ -1,0 +1,331 @@
+{
+ "asked": "2026-12-27",
+ "from_mjd": 60082.743,
+ "to_mjd": 60083.72726,
+ "archives": [
+  {
+   "name": "AKARI Asteroid Flux Catalogue Version 1",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/catalog/asteroid_flux",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "AKARI ObsTAP service",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/ivoa/obscore",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "AKARI/IRC MIR-S slit-less spectroscopic catalogue",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/slitless_mir_spec",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "AKARI/IRC NIR Low-resolution Spectral Catalogue of Diffuse Sky Patches",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/diffuse_sky_patch",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "AKARI/IRC NIR Spectral Atlas of Galactic Planetary Nebulae",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/akari/spectrum/galactic_planetary_nebulae",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "ARI's Gaia TAP Service",
+   "url": "https://gaia.ari.uni-heidelberg.de/dr3_tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "ArVO Byurakan TAP service",
+   "url": "http://arvo-registry.sci.am/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "CADC Archive Query Service",
+   "url": "https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/argus",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "CDN VO Server TAP service",
+   "url": "http://vogate.obs-nancay.fr/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "CeSAM Virtual Observatory Server TAP service",
+   "url": "https://vo.lam.fr/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "CSIRO ASKAP Science Data Archive TAP Service",
+   "url": "https://casda.csiro.au/casda_vo_tools/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "CSIRO Australia Telescope Online Archive TAP Service",
+   "url": "https://atoavo.atnf.csiro.au/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "ESDC Multi-mission Data Services TAP",
+   "url": "https://emds.esac.esa.int/service/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "ESO TAP_OBS: a TAP service to browse and access raw and reduced data, and to query the ambient measurements, of the La Silla Paranal Observatory.",
+   "url": "https://archive.eso.org/tap_obs",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "European HST Archive TAP",
+   "url": "https://hst.esac.esa.int/tap-server/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "European JWST Archive TAP",
+   "url": "https://jwst.esac.esa.int/server/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "EVN Data Archive TAP service",
+   "url": "http://evn-vo.jive.eu/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "FAI archives TAP service",
+   "url": "https://dachs.fai.kz/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "HALCA VSOP (the VLBI Space Observatory Programme) Correlated Data",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/halca",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "HEASARC",
+   "url": "https://heasarc.gsfc.nasa.gov/xamin/vo/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "High-Energy VO Services at PADC - Observatoire de Paris TAP service",
+   "url": "http://voparis-tap-he.obspm.fr/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Hitomi Master Catalog",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/hitomi",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "INAF IA2 Project Resources TAP Service",
+   "url": "http://archives.ia2.inaf.it:80/vo/tap/projects",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "IRSA",
+   "url": "https://irsa.ipac.caltech.edu/TAP",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-NEP PDR202107 Catalogue (July, 2024)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jnep-pdr202107",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PAS EDR Catalogue (November, 2024)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jpas-edr",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PAS-E2DR (October, 2026)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jpas-e2dr",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PLUS DR1 Catalogue (July, 2018)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr1",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PLUS DR2 Catalogue (July, 2020)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr2",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PLUS DR3 Catalogue (July, 2022)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr3",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "J-PLUS DR4 Catalogue (November, 2025)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/jplus-dr4",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "JVO ALMA VO Service",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/alma",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Las Cumbres Observatory",
+   "url": "https://archive-api.lco.global/frames/",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Mercator Observatory Data Archive TAP service",
+   "url": "https://mercatorvo.ster.kuleuven.be/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "MINIJ-PAS PDR201912 Catalogue (December, 2019)",
+   "url": "https://archive.cefca.es/catalogues/vo/tap/minijpas-pdr201912",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Nobeyama Radio Telescope FITS Archive",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/nobeyama/",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "NOIRLab Astro Data Archive",
+   "url": "https://astroarchive.noirlab.edu/api/adv_search/find/",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "PADC TAP Server on voparis-tap-astro-m.obspm.fr TAP service",
+   "url": "http://voparis-tap-astro-m.obspm.fr/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Smithsonian Astrophysical Observatory Telescope Data Center TAP service",
+   "url": "http://oirsa.cfa.harvard.edu:8080/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "SSDC TAP Service",
+   "url": "https://tools.ssdc.asi.it/TAPSSDC/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "Subaru Suprime-Cam data service",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/spcam",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "The VO @ ASTRON TAP service",
+   "url": "https://vo.astron.nl/tap",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "The VSOP (the VLBI Space Observatory Programme) 5 GHz AGN (Active Galactic Nuclei) Survey Program Analysis Data",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/halca_agn",
+   "answer": "no",
+   "images": 0
+  },
+  {
+   "name": "ARI's Gaia TAP Service",
+   "url": "https://gaia.ari.uni-heidelberg.de/tap",
+   "answer": "no answer",
+   "why": "too slow"
+  },
+  {
+   "name": "Bisei Space Guard Center images",
+   "url": "http://jvo.nao.ac.jp/skynode/do/tap/bsgc/public/image",
+   "answer": "no answer",
+   "why": "table metadata not found for db=bsgc qtname=ivoa.obscore; QUERY=SELECT TOP 50 obs_collection, t_min, t_max FROM ivoa.obscore WHERE t_max > 6"
+  },
+  {
+   "name": "Einstein Probe TAP Service",
+   "url": "http://39.105.187.183:8080/tap/tap",
+   "answer": "no answer",
+   "why": "ConnectTimeout: HTTPConnectionPool(host='39.105.187.183', port=8080): Max retries exceeded with url: /tap/tap/sync (Caused by ConnectTimeout"
+  },
+  {
+   "name": "MACHO TAP",
+   "url": "http://machotap.asvo.nci.org.au/ncitap//tap",
+   "answer": "no answer",
+   "why": "Missing REQUEST paramater."
+  },
+  {
+   "name": "MAST",
+   "url": "https://mast.stsci.edu/vo-tap/api/v0.1/caom",
+   "answer": "no answer",
+   "why": "too slow"
+  },
+  {
+   "name": "Pavol Jozef Šafárik University Archive TAP service",
+   "url": "https://skvo.science.upjs.sk/tap",
+   "answer": "no answer",
+   "why": "ConnectTimeout: HTTPSConnectionPool(host='skvo.science.upjs.sk', port=443): Max retries exceeded with url: /tap/sync (Caused by ConnectTimeo"
+  },
+  {
+   "name": "Planetary web services @ FUB TAP service",
+   "url": "http://dachs.planet.fu-berlin.de/tap",
+   "answer": "no answer",
+   "why": "ConnectTimeout: HTTPConnectionPool(host='dachs.planet.fu-berlin.de', port=80): Max retries exceeded with url: /tap/sync (Caused by ConnectTi"
+  },
+  {
+   "name": "PVOL EPN-TAP TAP service",
+   "url": "http://pvol2.ehu.eus:8083/tap",
+   "answer": "no answer",
+   "why": "'ascii' codec can't decode byte 0xc3 in position 19: ordinal not in range(128)"
+  },
+  {
+   "name": "TAP VizieR query engine",
+   "url": "https://cdsarc.cds.unistra.fr/saadavizier.tap/tap",
+   "answer": "no answer",
+   "why": "404 Client Error: Not Found for url: https://cdsarc.cds.unistra.fr/saadavizier.tap/tap/sync"
+  },
+  {
+   "name": "UCL DaCHS server TAP service",
+   "url": "http://astroweb.projects.phys.ucl.ac.uk:8000/tap",
+   "answer": "no answer",
+   "why": "ConnectTimeout: HTTPConnectionPool(host='astroweb.projects.phys.ucl.ac.uk', port=8000): Max retries exceeded with url: /tap/sync (Caused by "
+  },
+  {
+   "name": "WiggleZ Final Data Release TAP",
+   "url": "http://wiggleztap.asvo.nci.org.au/ncitap//tap",
+   "answer": "no answer",
+   "why": "Missing REQUEST paramater."
+  }
+ ]
+}

@@ -44,3 +44,17 @@ Decidido em 27/12/2026. O 0,34 é uma conta nossa, não um valor da NASA. Não p
 ---
 
 Leia antes de começar: [docs/research/planets.md](../research/planets.md)
+
+---
+
+## Rodada 3: a caçada (27/12/2026)
+
+A mesma conferência em outras colunas e em mais dois catálogos públicos.
+
+1. **Outras colunas** da tabela da NASA: temperatura, tamanho, massa e distância. Para cada uma, a conta que liga a coluna às vizinhas (temperatura e luz recebida, raio e profundidade do trânsito, massa e velocidade, distância e paralaxe). Escreva a faixa normal de cada conta antes de olhar.
+2. **Mais dois catálogos**, por exemplo o Exoplanet.eu e o Open Exoplanet Catalogue. Confira a licença de cada um antes de publicar qualquer número. O mesmo planeta com valores que não combinam entre catálogos também conta.
+3. Alarme falso: quantos planetas saem da faixa só pela margem de erro publicada.
+
+Um valor que foge da conta é "possível erro", nunca erro provado: a tabela junta números de artigos diferentes. Agrupe os que têm a mesma causa. Dez casos com uma causa são um achado, não dez.
+
+**Vitrine:** 5 exemplos. O TOI-6478 b já é o primeiro.

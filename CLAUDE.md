@@ -2,6 +2,8 @@
 
 "Old light. New discoveries." Um repositório, cinco módulos, uma ideia: achar coisas novas em fotos e dados que já existem.
 
+**O objetivo é achar. O site é a vitrine da caçada, não o contrário.** O texto do dono para a Rodada 3 está em `docs/next-phase.md` e vale mais que qualquer texto mais antigo.
+
 - Site: https://oldlight.refute.science/
 - O texto de cada sessão está em `docs/briefs/<nome da sessão>.md`. O estado de cada módulo está em `docs/status.md`.
 - Fale com o dono do projeto em português do Brasil. Código, commits, README e site em inglês, com botão de português no site.
@@ -9,26 +11,38 @@
 
 ## Regra 1: visual primeiro
 
-- **Teste da avó**, para todas as páginas: em 10 segundos, sem ler nada, a pessoa vê algo que dá vontade de perguntar "o que é isso?". Nunca peça número, coordenada, conta ou instalação.
-- A cena já se mexe sozinha. O gesto é um só no site inteiro: arrastar a faixa de luz. À esquerda, o antigo: chapa de vidro clara, estrelas pretas, tinta. À direita, o novo: céu escuro, cor e brilho.
-- Dado real. O que for desenho ou simulação avisa na tela.
-- Cada cena tem um botão que salva um vídeo curto para compartilhar.
+- **Teste da avó**, para cada exemplo: se em 3 segundos, sem ler nada, a imagem não der vontade de perguntar "o que é isso?", ela fica fora do desfile. Nunca peça número, coordenada, conta ou instalação.
+- Cada página é um desfile de exemplos do mesmo assunto, em tela cheia. São dois gestos no site inteiro. **De lado:** a faixa de luz. À esquerda, o antigo: chapa de vidro clara, estrelas pretas, tinta. À direita, o novo: céu escuro, cor e brilho. **Para cima** (ou roda do mouse, setas para cima e para baixo, espaço): o próximo exemplo.
+- A tela do exemplo tem só a imagem, uma frase curta e o selo, "já conhecido" ou "candidato". Em Planetas o selo é "possível erro", porque "candidato" ali quer dizer planeta ainda não confirmado. O botão "Como sabemos?" abre números, limites, fontes e o vídeo para salvar.
+- A cena já se mexe sozinha. Dado real. O que for desenho ou simulação avisa na tela.
 - Funciona no celular e pelo teclado, respeita "reduzir movimento" e abre em até 3 segundos.
-- O código pesado roda por trás, no PC ou no GitHub Actions, e entrega arquivos leves, até 20 MB por módulo. Sem servidor.
+- O código pesado roda por trás, no PC ou no GitHub Actions, e entrega arquivos leves: cada exemplo abaixo de 1,5 MB, o site inteiro abaixo de 500 MB. Sem servidor.
 - Nenhuma tela entra na main sem captura ou vídeo no PR. Abra a imagem e olhe antes de aprovar.
 
-## Primeira cena pronta
+## A caçada
 
-No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qualquer pessoa entende. Prazo: 2 dias por sessão. Se não der, entregue a versão mais simples que funciona. Avise a luz-0-maestro quando abrir o PR. Quem faz o merge é ela.
+A sua está no fim do seu brief. Vale para todas:
+
+1. **Regra antes de olhar.** Escreva em `modules/<pasta>/hunts/<nome>.md` o que vai procurar, em quê, com qual corte e o que contaria como achado. Faça commit. Só depois olhe os dados. Se a regra mudar no meio, diga isso no mesmo arquivo e comece de novo em dado que ninguém olhou.
+2. **Alarme falso medido** com o mesmo corte: dado embaralhado, lugar sem nada, coisa falsa plantada. O gabarito do módulo continua passando.
+3. **Já é conhecido?** Procure nas listas oficiais e no ADS antes de chamar de candidato. O workflow manual `ads-search` pergunta ao ADS sem mostrar a chave: `gh workflow run ads-search -f q='...'`.
+4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato". **Nada** também é resultado: vai para o placar.
+5. Guarde no repositório a tabela inteira do que foi conferido, leve. Apague o arquivo bruto de cada pedaço já conferido e diga o que saiu.
+6. Candidato pronto vira um pacote no formato do site oficial, em `modules/<pasta>/drafts/`. Avise a luz-0-maestro e pare. O dono envia pelo formulário, com a conta dele.
+
+O placar de cada página tem três números reais: quantos foram procurados, quantos candidatos, quantos confirmados por outras pessoas. Reencontrar o que já é conhecido não conta como candidato. Zero aparece.
+
+PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-maestro quando abrir. Quem faz o merge é ela.
 
 ## Regras comuns
 
-- Processo leve: sem portões, cartas de fase ou rodadas de revisão. O progresso se mede em cenas no ar.
+- Processo leve: sem portões, cartas de fase ou rodadas de revisão. O progresso se mede em pedaços procurados e em exemplos no ar.
 - Cada sessão só mexe nas pastas do próprio módulo. Para mudar `site/src/shared/` ou o GitHub Actions, peça à luz-0-maestro.
 - Pesquise à vontade na internet: artigos, documentação e soluções. Cite a fonte no PR.
 - Primeiro o gabarito, depois a novidade.
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
+- Nenhuma chave de envio fica guardada, nem no GitHub nem no PC. O hook de `.claude/settings.json` barra os endereços de envio do MPC e do TNS em comandos e em código; só passam os de teste. Se ele barrar você, não contorne: avise a luz-0-maestro.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
@@ -49,8 +63,9 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 | `site/src/scenes/<pasta>/content.json` | Todo o texto da página, nas duas línguas | a sessão do módulo |
 | `site/public/data/<pasta>/` | Dados leves. Endereço com `dataUrl('<pasta>', 'arquivo')`, de `shared/modules.ts` | a sessão do módulo |
 | `modules/<pasta>/` | Python com uv. Bruto em `raw/` ou `cache/`, gabarito em `tests/` | a sessão do módulo |
+| `modules/<pasta>/hunts/` | A regra de cada caçada, com commit antes de olhar, e a tabela do que foi conferido | a sessão do módulo |
 | `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml` | a sessão do módulo |
-| `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
+| `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
 
 O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`w`, `h`, `cx`, `wide`, `lang`, `where`, `still`) e devolve:
 

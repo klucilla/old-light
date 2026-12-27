@@ -21,3 +21,20 @@ O texto acima é o original. Até 11/12/2026 não havia registro de nova explos�
 ---
 
 Leia antes de começar: [docs/research/stars.md](../research/stars.md)
+
+---
+
+## Rodada 3: a caçada (27/12/2026)
+
+500 estrelas, juntando as chapas de Harvard e o Gaia DR4. Procure explosões e sumiços.
+
+1. Escreva como as 500 são escolhidas, o que conta como explosão e o que conta como sumiço. Commit antes de baixar as curvas.
+2. **Mudança lenta menor que 0,2 magnitude por século não conta.** Troca de telescópio ou de chapa cria isso sozinha.
+3. Sumiço só vale se a chapa chegava fundo o bastante para mostrar a estrela. Explosão só vale em mais de uma chapa, ou numa só com a imagem recortada, olhada e sem defeito.
+4. Alarme falso: a mesma busca em estrelas estáveis e em posições vazias do céu.
+5. O Gaia DR4 já entrou na primeira cena: use o mesmo caminho. Onde ele não tiver a curva de uma estrela, diga quantas ficaram só com as chapas.
+6. Já conhecida? VSX, SIMBAD e ADS.
+
+O limite da API de Harvard é por IP: cache sempre.
+
+**Vitrine:** 5 exemplos. A T Coronae Borealis já é o primeiro.

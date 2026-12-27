@@ -14,6 +14,9 @@ uv run --group build python -X utf8 -m stars.showcase   # writes the films of th
 | `stars/api.py` | Asks the DASCH DR7 API and keeps every answer in `cache/`, so nothing is downloaded twice |
 | `stars/curve.py` | Drops the bad measurements, joins the rest, and says whether a star changes |
 | `stars/key.py` | The answer key: which stars, and where the limits come from |
+| `stars/gaia.py` | Asks the Gaia DR4 archive, and keeps the answers too |
+| `stars/sweep.py`, `stars/hunt.py`, `stars/report.py` | The hunt: choice of stars, the search in a curve, and the tables with the false alarm |
+| `stars/check.py`, `stars/look.py`, `stars/flash.py` | What is already known, the pictures of the plates, and the test for flashes on one plate |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 
@@ -22,6 +25,12 @@ uv run --group build python -X utf8 -m stars.showcase   # writes the films of th
 Ten known variables from VSX must come out as changing, and ten standard stars from Landolt (1992) as steady. Both lists were fixed before we saw their plate curves. The limits come from 60 other stars in the field of T Coronae Borealis. The first run got 20 out of 20 and nothing was tuned afterwards. The curves used by the tests are in `tests/data/`.
 
 Twenty stars are a check on the method, not a measure of its error rate.
+
+## Hunts
+
+| Hunt | Searched | Candidates |
+| --- | --- | --- |
+| [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 | 0 |
 
 ## What to know about the curve
 

@@ -50,9 +50,16 @@ def ctx(volume: str, name: str) -> np.ndarray:
     return image[::-1]  # stored south first
 
 
+def haze(image: np.ndarray, width: float) -> np.ndarray:
+    """A very wide blur, done on a small copy."""
+    down = max(1, int(width / 12))
+    small = cv2.resize(image, None, fx=1 / down, fy=1 / down, interpolation=cv2.INTER_AREA)
+    return cv2.resize(cv2.GaussianBlur(small, (0, 0), width / down), image.shape[::-1], interpolation=cv2.INTER_CUBIC)
+
+
 def level(image: np.ndarray, light: float, low: float = 0.5, high: float = 99.7) -> np.ndarray:
     """From 0 to 1, without the slow changes of light across the photo (`light`, in pixels)."""
-    even = image / cv2.GaussianBlur(image, (0, 0), light) if light else image
+    even = image / haze(image, light) if light else image
     a, b = np.nanpercentile(even, [low, high])
     return np.clip((np.nan_to_num(even, nan=float(a)) - a) / (b - a), 0, 1)
 
@@ -70,6 +77,9 @@ def twins(old: np.ndarray, new: np.ndarray, pixels: int = 12000) -> np.ndarray:
     return cv2.warpPerspective(old, turn, new.shape[::-1], flags=cv2.INTER_CUBIC, borderValue=float("nan"))
 
 
+# Height of a row over width of a column on the ground: from the corners in the archive (1.00 and 1.11), and for the
+# star also from the colour photo, which is on a map (1.126)
+TALLER = {"ice": 1.0, "star": 1.126}
 SHOTS = {
     "ice": (("mrox_1456", "G18_025234_2165_XN_36N170W"), ("mrox_4645", "U17_077719_2154_XI_35N170W")),
     "star": (("mrox_1190", "G01_018712_1840_XI_04N306W"), ("mrox_1923", "D18_034285_1837_XI_03N306W")),
@@ -77,8 +87,14 @@ SHOTS = {
 
 
 def mars(name: str) -> tuple[np.ndarray, np.ndarray]:
-    old, new = (ctx(*shot) for shot in SHOTS[name])
-    return twins(old, new), new
+    """The pair as CTX took it: rows are a little farther apart than columns, see TALLER."""
+    keep = HERE / f"cache/showcase/{name}.npz"
+    if not keep.exists():
+        old, new = (ctx(*shot) for shot in SHOTS[name])
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(keep, old=twins(old, new), new=new)
+    kept = np.load(keep)
+    return tuple(cv2.resize(kept[k], None, fx=1, fy=TALLER[name], interpolation=cv2.INTER_CUBIC) for k in ("old", "new"))  # type: ignore[return-value]
 
 
 def moon(before: str, after: str, lon: float, lat: float) -> tuple[np.ndarray, np.ndarray]:
@@ -104,16 +120,15 @@ def nasa(name: str) -> np.ndarray:
     return cv2.imread(str(fetch(f"https://images-assets.nasa.gov/image/{name}/{name}~orig.jpg", f"nasa/{name}.jpg")))
 
 
-def even(old: np.ndarray, new: np.ndarray, light: float, low: float, high: float) -> list[np.ndarray]:
-    """Both photos in the same tones, so that only the ground can differ. The scale comes from the later one."""
-    out = []
-    for im in (old, new):
-        ok = np.isfinite(im)
-        flat = np.where(ok, im, np.nanmedian(im)).astype(np.float32)
-        out.append(flat / cv2.GaussianBlur(np.minimum(flat, np.percentile(flat, 90)), (0, 0), light))
-    a, b = np.percentile(out[1], [low, high])
-    a = min(a, np.percentile(out[0], low))
-    return [np.clip((im - a) / (b - a), 0, 1) for im in out]
+def even(im: np.ndarray, light: float) -> np.ndarray:
+    """Without the slow changes of light across the photo. Around 1 everywhere."""
+    ok = np.isfinite(im)
+    flat = np.where(ok, im, np.nanmedian(im)).astype(np.float32)
+    return flat / haze(np.minimum(flat, np.percentile(flat, 90)), light)
+
+
+def tones(im: np.ndarray, dark: float, bright: float, gamma: float = 1.0) -> np.ndarray:
+    return np.clip((im - dark) / (bright - dark), 0, 1) ** gamma
 
 
 def square(im: np.ndarray, middle: tuple[float, float], half: float, size: int) -> np.ndarray:
@@ -129,33 +144,34 @@ def write(name: str, file: str, rgb: np.ndarray, quality: int = 78) -> None:
     print(f"  {name}/{file:12} {rgb.shape[1]}x{rgb.shape[0]}  {(folder / file).stat().st_size // 1024} KB")
 
 
-def both(name: str, old: np.ndarray, new: np.ndarray, gamma: float = 1.0) -> None:
-    write(name, "before.webp", tint(np.clip(old, 0, 1) ** gamma, SILVER))
-    write(name, "after.webp", tint(np.clip(new, 0, 1) ** gamma, WARM))
-
-
 def mcgetchin() -> None:
-    old, new = moon("M1404174663L", "M1534216531L", 67.1765, 1.3536)
-    old, new = even(old, new, 700, 1, 99.6)
-    both("mcgetchin", *(square(im, (840, 900), 838, 1500) for im in (old, new)), gamma=0.62)
+    old, new = (square(even(im, 700), (913, 900), 762, 1500) for im in moon("M1404174663L", "M1534216531L", 67.1765, 1.3536))
+    # The splash is so bright that each photo needs its own tones
+    write("mcgetchin", "before.webp", tint(tones(old, 0.8, float(np.percentile(old, 99.9)), 0.85), SILVER))
+    write("mcgetchin", "after.webp", tint(tones(new, 0.72, float(np.percentile(new, 99.3)), 0.72), WARM))
+
+
+def pair_of(name: str, old: np.ndarray, new: np.ndarray, middle: tuple[float, float], half: float, dark: float, bright: float, quality: int = 76) -> None:
+    """The same tones for both photos, so that only the ground can differ."""
+    for file, im, colors in (("before.webp", old, SILVER), ("after.webp", new, WARM)):
+        write(name, file, tint(tones(square(im, middle, half, 1400), dark, bright), colors), quality)
 
 
 def ice() -> None:
-    old, new = even(*mars("ice"), 500, 0.3, 99.8)
-    both("mars-ice", *(square(im, (2540, 3330), 2400, 1500) for im in (old, new)))
+    old, new = (even(im, 500) for im in mars("ice"))
+    pair_of("mars-ice", old, new, (2540, 3330), 2400, 0.85, 1.07)
 
 
-STAR = (2488.0, 3604.0)  # the crater in the CTX photo of 2013
+STAR = (2489.0, 4056.0)  # the crater in the CTX photo of 2013
 
 
 def star() -> None:
-    raw, new = mars("star")
-    old, new = even(raw, new, 700, 0.3, 99.8)
-    both("mars-star", *(square(im, STAR, 420, 1400) for im in (old, new)))
+    old, new = (even(im, 700) for im in mars("star"))
+    pair_of("mars-star", old, new, STAR, 420, 0.78, 1.16, 93)
     # The colour photo of the same day, laid on the same ground
     photo, half = nasa("PIA17932"), 105.0
     under = square(new, STAR, half, 1100)
-    first = np.array([[0.181, 0.0, 2389.5], [0.0, 0.181, 3533.0]])  # from the details that both show
+    first = np.array([[0.181, 0.0, 2389.5], [0.0, 0.181, 3985.0]])  # from the details that both show
     k = 1100 / 2 / half
     first = k * first + np.array([[0, 0, 550 - k * STAR[0]], [0, 0, 550 - k * STAR[1]]])
     grey = cv2.cvtColor(photo, cv2.COLOR_BGR2GRAY)
@@ -164,7 +180,9 @@ def star() -> None:
     print(f"  colour photo agrees with the wide one: {seen:.2f}; {np.linalg.inv(np.vstack([turn, [0, 0, 1]]))[:2].round(3).tolist()}")
     warp = lambda im: cv2.warpAffine(im, turn, (1100, 1100), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP)  # noqa: E731
     there = cv2.warpAffine(np.ones(grey.shape, np.float32), turn, (1100, 1100), flags=cv2.WARP_INVERSE_MAP)
-    there = np.clip(cv2.GaussianBlur(cv2.erode(there, np.ones((91, 91), np.uint8)), (0, 0), 22), 0, 1)
+    # It fades out over a wide border, so that no straight edge shows
+    away = np.clip(cv2.distanceTransform((np.pad(there, 1) > 0.99).astype(np.uint8), cv2.DIST_L2, 5)[1:-1, 1:-1] / 190, 0, 1)
+    there = cv2.GaussianBlur(away * away * (3 - 2 * away), (0, 0), 12)
     color = cv2.cvtColor(warp(photo), cv2.COLOR_BGR2RGB)
     folder = SITE / "mars-star"
     Image.fromarray(np.dstack([color, (there * 255).round().astype(np.uint8)])).save(folder / "color.webp", quality=80, method=6)

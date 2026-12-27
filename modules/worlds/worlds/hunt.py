@@ -23,13 +23,11 @@ HALF = 100  # pixels on each side of an event in its picture
 
 def chip(pair: Pair, spot: dict, name: str) -> None:
     """Before, after and the difference around one event."""
-    tall = round(2750 / pair.after.down)
-    top = int(np.clip(spot["line"] - tall / 2, 0, pair.after.lines - tall))
-    piece = min(pair.pieces(), key=lambda p: abs((p[0] + p[1]) / 2 - spot["line"]))
-    piece = (top, top + tall, piece[2], piece[3])
+    inside = [p for p in pair.pieces() if p[0] <= spot["line"] <= p[1]]
+    piece = max(inside, key=lambda p: min(spot["line"] - p[0], p[1] - spot["line"]))
     base, seen, _ = line_up(pair, piece, *pair.strips())
     flat, _ = difference(seen, base)
-    x, y = round((spot["column"] - piece[2]) * pair.after.across / GRID), round((spot["line"] - top) * pair.after.down / GRID)
+    x, y = round((spot["column"] - piece[2]) * pair.after.across / GRID), round((spot["line"] - piece[0]) * pair.after.down / GRID)
     pad = lambda im: np.pad(im, HALF, constant_values=np.nan)[y : y + 2 * HALF + 1, x : x + 2 * HALF + 1]  # noqa: E731
     out = []
     for im, span in ((seen, None), (base, None), (flat, (-0.2, 0.2))):

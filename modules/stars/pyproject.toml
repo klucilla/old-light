@@ -8,7 +8,7 @@ dependencies = ["numpy>=2.3"]
 
 [dependency-groups]
 # The images are only needed to rebuild the scene, not to run the answer key
-build = ["astropy>=7.1", "pillow>=11.3"]
+build = ["astropy>=7.1", "pillow>=11.3", "scipy>=1.16"]
 dev = ["pytest>=9"]
 
 [tool.pytest.ini_options]

@@ -1,0 +1,181 @@
+{
+  "phrase": {
+    "en": "This spot is a star exploding in 1895. Why did it take five months to notice?",
+    "pt": "Esta mancha é uma estrela explodindo em 1895. Por que só notaram cinco meses depois?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#ccd2d5",
+  "clipSeconds": 15,
+  "story": [
+    {
+      "en": "On July 8, 1895, a telescope in Peru photographed a star that was not there in June. The glass plate went to Harvard and joined the pile.",
+      "pt": "Em 8 de julho de 1895, um telescópio no Peru fotografou uma estrela que não estava lá em junho. A chapa de vidro foi para Harvard e entrou na pilha."
+    },
+    {
+      "en": "Five months later, on December 12, Williamina Fleming was going through the plates and found it. It was one of the closest exploding stars ever recorded.",
+      "pt": "Cinco meses depois, em 12 de dezembro, Williamina Fleming examinava as chapas e a encontrou. É uma das explosões de estrela mais próximas já registradas."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Checking the plates again",
+        "pt": "Conferindo as chapas de novo"
+      },
+      "text": [
+        {
+          "en": "Every plate has its own exposure and its own grain, so we put the four on one scale, using the same eight ordinary stars. Then we took the June plate away from each July plate.",
+          "pt": "Cada chapa tem a sua exposição e o seu grão, então pusemos as quatro na mesma escala, com as mesmas oito estrelas comuns. Depois tiramos a chapa de junho de cada chapa de julho."
+        },
+        {
+          "en": "The new light is there in all three, always at the same spot: 25 arcseconds east and 17 north of the middle of the galaxy NGC 5253. The note of 1895 puts the star 16 east and 23 north, about 11 arcseconds away from our measure. One dot of these scans is 1.4 arcseconds wide, and the star made a stain about 40 wide.",
+          "pt": "A luz nova está nas três, sempre no mesmo ponto: 25 segundos de arco a leste e 17 ao norte do meio da galáxia NGC 5253. A nota de 1895 põe a estrela 16 a leste e 23 ao norte, a uns 11 segundos de arco da nossa medida. Um ponto destas cópias digitais tem 1,4 segundo de arco, e a estrela fez uma mancha de uns 40."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Plate",
+            "pt": "Chapa"
+          },
+          {
+            "en": "Date in 1895",
+            "pt": "Data em 1895"
+          },
+          {
+            "en": "New light, times the grain",
+            "pt": "Luz nova, vezes o grão"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "b13524",
+              "pt": "b13524"
+            },
+            {
+              "en": "June 4",
+              "pt": "4 de junho"
+            },
+            {
+              "en": "the plate we compare with",
+              "pt": "a chapa de comparação"
+            }
+          ],
+          [
+            {
+              "en": "b13965",
+              "pt": "b13965"
+            },
+            {
+              "en": "July 8",
+              "pt": "8 de julho"
+            },
+            {
+              "en": "6",
+              "pt": "6"
+            }
+          ],
+          [
+            {
+              "en": "b14018",
+              "pt": "b14018"
+            },
+            {
+              "en": "July 10",
+              "pt": "10 de julho"
+            },
+            {
+              "en": "35",
+              "pt": "35"
+            }
+          ],
+          [
+            {
+              "en": "b14072",
+              "pt": "b14072"
+            },
+            {
+              "en": "July 11",
+              "pt": "11 de julho"
+            },
+            {
+              "en": "25",
+              "pt": "25"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "What the note of 1895 says",
+        "pt": "O que diz a nota de 1895"
+      },
+      "text": [
+        {
+          "en": "The star is in none of 55 plates taken from 1889 to June 14, 1895. It is on the plate of July 8, at magnitude 7.2, almost bright enough to see without a telescope. What caught Fleming's eye was its strange spectrum, on a plate of July 18.",
+          "pt": "A estrela não está em nenhuma de 55 chapas, de 1889 a 14 de junho de 1895. Está na de 8 de julho, com magnitude 7,2, quase visível sem telescópio. O que chamou a atenção de Fleming foi o espectro estranho, numa chapa de 18 de julho."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The four plates are real scans, on one brightness scale, shown on a drawn sheet of glass. The color photo is real too, taken more than a century later. The circle and the words are drawn. Dates are in universal time.",
+    "pt": "As quatro chapas são cópias digitais reais, na mesma escala de brilho, sobre um vidro desenhado. A foto colorida também é real, feita mais de um século depois. O círculo e as palavras são desenho. As datas estão no tempo universal."
+  },
+  "limits": [
+    {
+      "en": "This is not our discovery. Fleming found the star in 1895. We only measured the plates again.",
+      "pt": "Não é descoberta nossa. Fleming achou a estrela em 1895. Nós só medimos as chapas de novo."
+    },
+    {
+      "en": "The star sits on top of a bright galaxy, and old plates do not record light evenly. Our numbers say that it is there, not how bright it was.",
+      "pt": "A estrela está em cima de uma galáxia clara, e chapas antigas não registram a luz por igual. Nossos números dizem que ela está lá, não quanto brilhava."
+    },
+    {
+      "en": "The plate of July 8 is the weakest of the three, and has a gray stain on one side.",
+      "pt": "A chapa de 8 de julho é a mais fraca das três e tem uma mancha cinza de um lado."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "DASCH, Harvard: the glass plates",
+        "pt": "DASCH, Harvard: as chapas de vidro"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "Legacy Surveys: the color photo of today, CC BY 4.0",
+        "pt": "Legacy Surveys: a foto colorida de hoje, CC BY 4.0"
+      },
+      "url": "https://www.legacysurvey.org/acknowledgment/",
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+    },
+    {
+      "label": {
+        "en": "A New Star in Centaurus: the announcement, reprinted in Nature in January 1896",
+        "pt": "A New Star in Centaurus: o anúncio, republicado na Nature em janeiro de 1896"
+      },
+      "url": "https://www.nature.com/articles/053256a0"
+    },
+    {
+      "label": {
+        "en": "Schaefer 1995: the plates of SN 1895B measured again",
+        "pt": "Schaefer 1995: as chapas da SN 1895B medidas de novo"
+      },
+      "url": "https://doi.org/10.1086/309549"
+    },
+    {
+      "label": {
+        "en": "Cendes et al. 2020: looking for SN 1895B with radio telescopes",
+        "pt": "Cendes et al. 2020: a SN 1895B procurada com radiotelescópios"
+      },
+      "url": "https://doi.org/10.3847/1538-4357/ab6b2a"
+    }
+  ]
+}

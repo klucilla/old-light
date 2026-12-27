@@ -95,7 +95,7 @@
     },
     {
       "label": { "en": "ExoFOP, the list of TESS candidates", "pt": "ExoFOP, a lista de candidatos do TESS" },
-      "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=332657786"
+      "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=332657786", "credit": "This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
     },
     {
       "label": { "en": "Pagés Navarrete 2026, on wrong years in the TESS list (preprint)", "pt": "Pagés Navarrete 2026, sobre anos errados na lista do TESS (preprint)" },
@@ -107,7 +107,7 @@
     },
     {
       "label": { "en": "NASA's table, copy of 27 December 2026", "pt": "Tabela da NASA, cópia de 27 de dezembro de 2026" },
-      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html"
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html", "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
     }
   ]
 }

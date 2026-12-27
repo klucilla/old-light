@@ -30,6 +30,7 @@ No ar com dado real, gabarito passando, vídeo curto no PR e duas frases que qua
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
+- O site fica só no GitHub Pages. Nada deste projeto vai para outro servidor.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.

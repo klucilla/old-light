@@ -65,7 +65,7 @@ O dono do projeto, ORCID [0009-0002-4519-5457](https://orcid.org/0009-0002-4519-
 Notas da luz-0-maestro, 27/12/2026.
 
 - **A aprovação é uma regra, não uma trava.** As sessões usam o GitHub com a conta do dono. Tecnicamente, uma delas conseguiria aprovar o `registro-oficial`.
-- **CC BY 4.0 vale só para o que é nosso.** Fotos e tabelas de Harvard, NASA, ESA, Pan-STARRS e outros seguem os termos de cada um. A base precisa dizer o que é de quem. O código continua em Apache 2.0.
+- **CC BY 4.0 vale só para o que é nosso.** Fotos e tabelas de Harvard, NASA, ESA, Pan-STARRS e outros seguem os termos de cada um. As estrelas do globo da Testemunha são do catálogo Hipparcos, da ESA, que não permite uso comercial (CC BY-NC 3.0 IGO). A base precisa dizer o que é de quem. O código continua em Apache 2.0.
 - **O MPC verifica quem envia.** Sem essa verificação, ele não processa achados em arquivos públicos. É um pedido do dono, com antecedência. Ver [asteroids.md](research/asteroids.md).
 - **PR aberto pelo robô espera um clique.** Com o token padrão do Actions, os testes desse PR ficam parados até alguém com acesso clicar em "Approve workflows to run" ([regra do GitHub](https://docs.github.com/en/actions/concepts/security/github_token)).
 - **Tarefa agendada pode parar.** O GitHub desliga as agendadas de um repositório público depois de 60 dias sem atividade.

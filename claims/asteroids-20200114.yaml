@@ -19,6 +19,15 @@ data:
     url: https://ssd-api.jpl.nasa.gov/doc/sb_ident.html
     retrieved: 2026-12-27
     detail: Field of 0.15 degrees each way around RA 06 20 31.20, Dec +22 17 24.0, observer I41, JD 2458862.791921, two passes
+checks:
+  - date: 2026-12-27
+    what: >-
+      A second calculation, written from scratch by another Claude session with other code, on the same files the site uses. It found
+      the dot with a signal of 15.9 in the sum and 3.7 in the best single photo, present in all six parts of the night and on a
+      straight line. With the times shuffled, ten times over, the highest signal was 6.2. With the photos in negative it was 6.1.
+    limits: >-
+      It checks our arithmetic, not the photos: a flaw in the archive's files would fool both calculations. Its code is not in
+      this repository, so these numbers cannot be reproduced from here.
 reproduce: cd modules/asteroids; uv run pytest -k without_being_told; uv run python -m asteroids.second_list
 could_be_wrong:
   - >-

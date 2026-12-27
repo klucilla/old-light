@@ -23,6 +23,18 @@ The check has to flag TOI-6478 b, TOI-178 f and TOI-1136 d without help, and it 
 
 A flag means a possible error. The table joins numbers from different papers, so a mismatch does not prove a mistake.
 
+## The hunt in other columns
+
+[hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, four possible errors.
+
+```powershell
+uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
+uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
+uv run python -m planets.slips           # the twelve rows behind the claims, beside their papers. Needs no download
+```
+
+The catalogs change every day, so a new download gives slightly different counts. The tables of 27 December 2026 are in `hunts/`.
+
 ## To start again from live data
 
 ```powershell
@@ -39,6 +51,8 @@ New tables change the totals above and the ones in the tests. Update `DATE` in `
 - `planets/sizes.py`: the size of eight planets, year by year, from the git history of the Open Exoplanet Catalogue (MIT licence).
 - `drafts/nasa-email.md`: the message to NASA, sent on 27 December 2026 by the project's owner.
 - Findings: [planets-toi-6478-b](../../claims/planets-toi-6478-b.yaml) and [planets-exofop-energies](../../claims/planets-exofop-energies.yaml).
+- Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml) and [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml).
+- `drafts/exoplanet-eu.md` and `drafts/open-exoplanet-catalogue.md`: messages about them. Not sent.
 - `raw/` and `cache/` hold downloads. Git ignores both.
 
 ## Sources
@@ -48,3 +62,5 @@ New tables change the totals above and the ones in the tests. Update `DATE` in `
 - Scott et al. 2025, the discovery of TOI-6478 b, <https://arxiv.org/abs/2504.06848>
 - Pagés Navarrete 2026, preprint on wrong periods in the TESS list, <https://arxiv.org/abs/2611.03019>
 - Open Exoplanet Catalogue, MIT licence, <https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue>
+- Exoplanet.eu, csv of the whole catalog, CC BY 4.0, <https://exoplanet.eu/catalog/>, credited as they ask in <https://exoplanet.eu/catalog_new/legal_notice/>. This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia.
+- Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv)

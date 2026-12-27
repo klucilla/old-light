@@ -136,24 +136,33 @@ Flags against what the published errors alone would give (half A + half B):
 
 **NASA's size, mass and density columns show nothing beyond their own errors.** That is a result too. A single row there can still be wrong.
 
-**No candidate yet.** A flag is not a find until its source is read, and most sources are not read.
+**Four possible errors**, each one a cause and not a planet, each one in `claims/`. The exact rows are in `01-slips.csv`, and `uv run python -m planets.slips` compares them with the papers.
 
-### Read
+| Claim | Catalog | What seems to have happened | Planets read |
+| --- | --- | --- | --- |
+| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses | 3 |
+| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 3 |
+| [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes and masses in columns of Jupiters | 4 |
+| [planets-oec-star-temperature](../../../claims/planets-oec-star-temperature.yaml) | Open Exoplanet Catalogue | The star's temperature given to the planet | 2 |
 
-- **Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. GJ 273 (Luyten's star) is the same: 5.92 against 3.80. **Already known** for GJ 411: [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 has no such warning on its page. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
+For three of the twelve rows, a value was read only in NASA's copy of the paper: Kepler-104 d, WASP-59 b and the star of TOI-2236.
 
-### Not read yet, by likely cause
+### Already known
 
-Our reading of the numbers only. Each one needs its paper and a search in ADS.
+**Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
 
-- **Exoplanet.eu, wobble in km/s in a column of m/s (about 1000x):** TOI-2530 b, TOI-4701 b, BD-14 3065 Ab, CoRoT-15 b, HD 30774 b, WASP-59 Ab, Kepler-2002 b, TIC 13344668 b, perhaps TOI-677 b.
-- **Earth masses in a column of Jupiters (about 318x):** in Exoplanet.eu TOI-1444 c, TOI-139 b, Kepler-104 d, KMT-2023-BLG-1431L b. In OEC HD 110113 b.
-- **Earth sizes in a column of Jupiters (about 11x):** in OEC TOI-451 d, TOI-2076 c, TOI-1411 b.
-- **The star's temperature given to the planet:** in OEC Qatar-3 b (6007 K, the same as its star).
-- **Distance 10x too large:** in OEC K2-37 and K2-216.
-- **Impossible gravity:** in Exoplanet.eu TIC 65910228 b, log g 95.
+### What was not read
+
+The rule promised the source of the 10 largest flags of each check, and of every group of 5 or more. **That was not done.** We read the groups that looked like one slip repeated, and the distances. The rest stays as a flag, which is not a find:
+
+- **Same pattern as a claim, source not read:** TOI-2530 b, TOI-4701 b, HD 30774 b, TIC 13344668 b and Kepler-2002 b (km/s), TOI-139 b (Earth masses).
 - **One paper against itself, in NASA:** GJ 3929 b (radius ratio half of what the radius needs), TOI-2049 b (radius ratio 1.49), K2-285 d and e, TOI-262 b, TOI-2274 b, XO-6 b, HD 99706 c, Kepler-539 b.
+- **One odd number in Exoplanet.eu:** TOI-2379 b (wobble 10002 m/s, NASA's copy of the paper has 1002.5), TIC 65910228 b (log g 95), TOI-677 b.
+- **Distance 10 times too large in OEC:** K2-37 and K2-216.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
 - **ExoFOP temperatures in NASA:** same source as the energies of `claims/planets-exofop-energies.yaml`. Not a new cause until shown otherwise.
+- **Small orbits in the sky, in Exoplanet.eu:** the angle column of planets found by Gaia seems to hold another quantity.
 
-The raw tables stay in `raw/` (not in git) until these are read.
+### Is it known?
+
+Searched on 27 December 2026: ADS, 12 queries with the `ads-search` workflow, about the catalogs, the planets and the TIC; the two Exo-MerCat papers (Alei et al. [2020](https://arxiv.org/abs/2002.01834) and [2025](https://arxiv.org/abs/2502.08473)), which merge these same catalogs, and their public list of replacements. None names these rows or these unit slips. Two limits: one broad query had 56 results that we did not open, and the Open Exoplanet Catalogue has no public list of issues to search.

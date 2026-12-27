@@ -5,7 +5,7 @@ One line per module, so work can resume from here if a session stops.
 | Module | Session | State | Next step |
 | --- | --- | --- | --- |
 | site | luz-0-maestro | Online: home page and five scene pages. Planets and stars have real data | Merge the scenes of luz-2, luz-4 and luz-5. What comes after is in `next-phase.md` |
-| planets | luz-1-planetas | First scene ready with real data. The answer key passes and the draft for NASA is in `modules/planets/drafts/` | The owner decides about the e-mail. Not explained yet: how ExoFOP got 0.0003 for TOI-6478 b and 0.607 for TOI-178 f |
+| planets | luz-1-planetas | First scene ready with real data. The answer key passes. The owner sent the message to NASA on 27 December 2026 (`modules/planets/drafts/nasa-email.md`) | Wait for NASA's answer. Not explained yet: how ExoFOP got 0.0003 for TOI-6478 b and 0.607 for TOI-178 f |
 | witness | luz-2-testemunha | Not started. The page shows a drawing | Answer key: find images of SN 2023ixf from before its discovery |
 | stars | luz-3-estrelas | First scene ready: T Coronae Borealis on real plates. Answer key 20 of 20 | Fill 1989 to 2014 and after 2020 (AAVSO, ASAS-SN were offline), optional sound, then look for uncatalogued variables |
 | asteroids | luz-4-asteroides | First scene ready, with 144 real photos added up in the browser. Answer key: 3 of 3 known asteroids, 12 of 12 planted, 0 false alarms in 10 shuffles. One candidate in `claims/` | Look for the candidate on another night. Then the visitor's own search on the graphics card, only after a click on "help" and with a stop button (not built yet) |

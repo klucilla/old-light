@@ -1,96 +1,207 @@
-/** Adds up 64 noisy photos along the asteroid's path. The sum is real, the noise is random. */
-import { bake, clamp, gauss, lay, mix, night, pixels, plate, rng, say, TAU } from '../../shared/paint';
-import { HAND, INK, MODERN, SILVER, WHITE } from '../../shared/theme';
+/** Adds up 144 real photos of one night along the direction and speed the visitor picks. */
+import { bake, canvas, clamp, context, glow, inkRing, lay, mix, night, pixels, plate, say, smooth, TAU } from '../../shared/paint';
+import { ANTIQUE, HAND, INK, MODERN, SILVER, WHITE } from '../../shared/theme';
 import type { Ctx, SceneFactory } from '../../shared/types';
+import { dialControl, FASTEST, repaint, type Choice } from './dial';
+import { openNight, restOfNight, Sum } from './night';
 
 const WORDS = {
-  en: { one: 'one photo', count: (n: number) => (n === 1 ? '1 photo' : `${n} photos`) },
-  pt: { one: 'uma foto', count: (n: number) => (n === 1 ? '1 foto' : `${n} fotos`) },
+  en: { one: 'one photo', count: (n: number) => (n === 1 ? '1 photo' : `${n} photos`), still: 'Arrow at zero: only stars', turn: 'Drag the arrow', near: 'Asteroid' },
+  pt: { one: 'uma foto', count: (n: number) => (n === 1 ? '1 foto' : `${n} fotos`), still: 'Seta no zero: só estrelas', turn: 'Arraste a seta', near: 'Asteroide' },
 } as const;
-const STEPS = [1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64];
-const W = 132, H = 96;
-/** Where the asteroid is, as a fraction of the photo, and how far the sky slides per photo. */
-const TARGET = [0.73, 0.4] as const, SLIDE = [0.52, 0.2] as const;
+const LIT = 7; // the same limit as the answer key
+const OPEN = 1.2, GROW = 4, HOLD = 2.2, MOVE = 1.9;
 
-let stacked: { negative: HTMLCanvasElement; sums: HTMLCanvasElement[] } | undefined;
+/** What the visitor chose, kept when the page changes size or language. */
+const choice: Choice = { at: -Infinity, vx: 0, vy: 0 };
+const IDLE = 15; // seconds before the scene goes on by itself
 
-function stack() {
-  if (stacked) return stacked;
-  const r = rng((Math.random() * 2 ** 31) | 0), sum = new Float32Array(W * H), stars: [number, number, number][] = [];
-  const tx = W * TARGET[0], ty = H * TARGET[1], step = SLIDE[0] ** 2 + SLIDE[1] ** 2;
-  while (stars.length < 15) {
-    const x = 8 + r() * (W + 22), y = 4 + r() * (H + 6), k = clamp(((x - tx) * SLIDE[0] + (y - ty) * SLIDE[1]) / step, 0, 63);
-    // no star may drift over the asteroid
-    if (Math.hypot(x - SLIDE[0] * k - tx, y - SLIDE[1] * k - ty) > 8) stars.push([x, y, 5 + 22 * r() ** 3]);
-  }
-  const stamp = (x: number, y: number, a: number) => {
-    const X = Math.round(x), Y = Math.round(y);
-    for (let j = -3; j < 4; j++)
-      for (let i = -3; i < 4; i++) {
-        const u = X + i, v = Y + j;
-        if (u < 0 || v < 0 || u >= W || v >= H) continue;
-        sum[v * W + u]! += a * Math.exp(-((u - x) ** 2 + (v - y) ** 2) / 2.6);
-      }
-  };
-  const sums: HTMLCanvasElement[] = [];
-  let negative!: HTMLCanvasElement;
-  for (let k = 1; k <= 64; k++) {
-    for (let i = 0; i < sum.length; i++) sum[i]! += gauss(r);
-    for (const [x, y, a] of stars) stamp(x - SLIDE[0] * (k - 1), y - SLIDE[1] * (k - 1), a);
-    stamp(tx, ty, 1.25);
-    if (k === 1)
-      negative = pixels(W, H, (x, y, o) => {
-        const v = 206 - 26 * sum[y * W + x]!;
-        o[0] = v;
-        o[1] = v + 1;
-        o[2] = v + 3;
-      });
-    if (!STEPS.includes(k)) continue;
-    const q = Math.sqrt(k);
-    sums.push(
-      pixels(W, H, (x, y, o) => {
-        const t = clamp((sum[y * W + x]! / q + 1.4) / 9.4), u = t * t * (3 - 2 * t);
-        o[0] = 20 + 235 * t ** 0.85;
-        o[1] = 14 + 226 * t ** 1.15;
-        o[2] = 30 + 170 * mix(t, u, 0.6);
-      }),
-    );
-  }
-  return (stacked = { negative, sums });
-}
+const scene: SceneFactory = async (s) => {
+  const { w, h, wide, where } = s, words = WORDS[s.lang], n = await openNight();
+  if (where === 'clip') await restOfNight(n);
+  // The home page stays light: a quarter of the photos, which is not enough for the faintest one
+  const targets = where === 'home' ? n.known.filter((o) => o.V < 22) : n.known;
+  const total = () => (where === 'home' ? n.files.length && Math.min(36, n.ready) : n.ready);
 
-const scene: SceneFactory = (s) => {
-  const { w, h, wide } = s, words = WORDS[s.lang], { negative, sums } = stack();
-  const rw = Math.min(w * (wide ? 0.46 : 0.88), (h * 0.72 * W) / H), rh = (rw * H) / W, x = s.cx * w - rw / 2, y = h * 0.42 - rh / 2;
-  const photo = (g: Ctx, image: HTMLCanvasElement) => {
-    g.imageSmoothingEnabled = false;
-    g.drawImage(image, x, y, rw, rh);
-    g.imageSmoothingEnabled = true;
-  };
+  const D = wide ? clamp(h * 0.2, 108, 156) : 104, gap = wide ? 20 : 12, foot = wide ? 86 : 66, top = where === 'page' && wide ? 78 : wide ? 34 : 12;
+  const rw = Math.min(w * (wide ? 0.53 : 0.9), ((h - top - gap - D - foot) * n.w) / n.h), rh = (rw * n.h) / n.w;
+  const x = s.cx * w - rw / 2, y = top + Math.max(0, (h - top - gap - D - foot - rh) / 2), k = rw / n.w;
+  const dx = x + D / 2, dy = y + rh + gap + D / 2;
+
+  const [R, G, B] = s.glass;
+  const negative = pixels(n.w, n.h, (i, j, o) => {
+    const v = (n.photo[j * n.w + i]! - 20) / 2, d = 13 * v * (v < 0 ? 1 : 1 / (1 + v / 14));
+    o[0] = R - 14 - d;
+    o[1] = G - 14 - d;
+    o[2] = B - 12 - d;
+  });
   const old = bake(s, (g) => {
     plate(g, s, 67);
-    photo(g, negative);
+    g.drawImage(negative, x, y, rw, rh);
     g.strokeStyle = SILVER;
     g.lineWidth = 1;
     g.strokeRect(x, y, rw, rh);
-    say(g, words.one, x + 2, y + rh + 38, `32px ${HAND}`, INK);
   });
   const fresh = bake(s, (g) => night(g, s, 97));
 
+  const sum = new Sum(n), picture = canvas(n.w, n.h), q = context(picture), image = q.createImageData(n.w, n.h);
+  let lit: { name: string; x: number; y: number } | undefined;
+  const develop = () => {
+    const moving = sum.average(), d = image.data;
+    for (let i = 0, p = 0; i < moving.length; i++, p += 4) {
+      const m = clamp((moving[i]! - 0.12) / 1.7) ** 0.75, st = 0.8 * clamp(Math.log1p(sum.trail(i) * 0.5) / 4.2);
+      d[p] = 17 + 238 * m + 92 * st;
+      d[p + 1] = 14 + 208 * m + 128 * st;
+      d[p + 2] = 27 + 128 * m + 205 * st;
+      d[p + 3] = 255;
+    }
+    q.putImageData(image, 0, 0);
+    lit = undefined;
+    for (const o of targets) {
+      if (Math.hypot(o.vx - sum.vx, o.vy - sum.vy) > 3) continue;
+      const { x, y, snr } = sum.peak(o.x, o.y);
+      if (snr > LIT) lit = { name: o.name, x: x + 0.5, y: y + 0.5 };
+    }
+  };
+
+  /** The story: one photo, all of them along the first path, then on to the next asteroids by way of standing still. */
+  const LOOP = OPEN + GROW + HOLD + (targets.length - 1) * (MOVE + HOLD);
+  const story = (t: number) => {
+    const u = t % LOOP;
+    if (u < OPEN + GROW + HOLD) return { o: targets[0]!, k: 1, grow: smooth(OPEN - 0.4, OPEN + GROW, u) };
+    const v = u - (OPEN + GROW + HOLD), i = Math.floor(v / (MOVE + HOLD)), part = v % (MOVE + HOLD);
+    // Twenty steps a second are enough, and phones stay cool
+    const m = Math.min(1, Math.round((part / MOVE) * MOVE * 20) / 20 / MOVE);
+    return m < 0.5 ? { o: targets[i]!, k: 1 - smooth(0, 0.42, m), grow: 1 } : { o: targets[i + 1]!, k: smooth(0.58, 1, m), grow: 1 };
+  };
+  const chosen = () => where === 'page' && (s.still ? choice.at > -Infinity : performance.now() / 1000 - choice.at < IDLE);
+  const best = targets[1] ?? targets[0]!;
+  const update = (t: number) => {
+    const all = total();
+    let changed: boolean;
+    if (chosen()) changed = sum.to(choice.vx, choice.vy, all);
+    else if (s.still) changed = sum.to(best.vx, best.vy, all);
+    else {
+      const a = story(t);
+      changed = sum.to(a.o.vx * a.k, a.o.vy * a.k, Math.max(1, Math.round(all ** a.grow)));
+    }
+    if (changed) develop();
+  };
+  /** The asteroid of the moment, also when it is not lit yet. */
+  const subject = (t: number) => lit ?? (chosen() ? undefined : s.still ? best : story(t).o);
+
+  /** The same spot, seven times larger, on both sides of the light: nothing in one photo, a dot in the sum. */
+  const zoom = Math.min(D, rw - D - (wide ? 240 : 178)), zx = x + rw - zoom / 2, zy = dy, part = 26;
+  const loupe = (g: Ctx, from: HTMLCanvasElement, at: { x: number; y: number } | undefined, line: string) => {
+    if (!at) return;
+    const ring = Math.max(13, rw * 0.028), X = x + at.x * k, Y = y + at.y * k;
+    g.save();
+    g.beginPath();
+    g.arc(zx, zy, zoom / 2, 0, TAU);
+    g.clip();
+    g.drawImage(from, at.x - part / 2, at.y - part / 2, part, part, zx - zoom / 2, zy - zoom / 2, zoom, zoom);
+    g.restore();
+    g.strokeStyle = line;
+    g.lineWidth = 2;
+    g.beginPath();
+    g.arc(zx, zy, zoom / 2, 0, TAU);
+    g.stroke();
+    const a = Math.atan2(zy - Y, zx - X), c = Math.cos(a), e = Math.sin(a);
+    g.globalAlpha = 0.55;
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(X + ring * c, Y + ring * e);
+    g.lineTo(zx - (zoom / 2) * c, zy - (zoom / 2) * e);
+    g.stroke();
+    g.globalAlpha = 1;
+  };
+
+  const compass = (g: Ctx, color: string, strong: string, thin: number) => {
+    const r = D / 2 - 3, ax = dx + (sum.vx / FASTEST) * r, ay = dy + (sum.vy / FASTEST) * r, a = Math.atan2(ay - dy, ax - dx);
+    g.strokeStyle = color;
+    g.lineWidth = thin;
+    g.beginPath();
+    g.arc(dx, dy, r, 0, TAU);
+    g.stroke();
+    g.globalAlpha = 0.4;
+    g.beginPath();
+    g.arc(dx, dy, r / 2, 0, TAU);
+    for (let i = 0; i < 8; i++) {
+      const c = Math.cos((i * TAU) / 8), e = Math.sin((i * TAU) / 8);
+      g.moveTo(dx + c * r * 0.88, dy + e * r * 0.88);
+      g.lineTo(dx + c * r, dy + e * r);
+    }
+    g.stroke();
+    g.globalAlpha = 1;
+    g.strokeStyle = g.fillStyle = strong;
+    g.lineWidth = 3;
+    g.lineCap = 'round';
+    g.beginPath();
+    g.moveTo(dx, dy);
+    g.lineTo(ax, ay);
+    g.stroke();
+    g.beginPath();
+    g.arc(dx, dy, 3.5, 0, TAU);
+    g.fill();
+    if (Math.hypot(ax - dx, ay - dy) < 9) return;
+    g.beginPath();
+    g.moveTo(ax + 7 * Math.cos(a), ay + 7 * Math.sin(a));
+    for (const side of [2.4, -2.4]) g.lineTo(ax + 10 * Math.cos(a + side), ay + 10 * Math.sin(a + side));
+    g.fill();
+  };
+  const tx = x + D + 18, ty = dy - 8;
+  const second = () => {
+    if (lit) return `${words.near} ${lit.name}`;
+    return Math.hypot(sum.vx, sum.vy) < 2 ? words.still : '';
+  };
+  const cue = () => (where === 'page' && !(chosen() && lit) ? words.turn : '');
+
+  if (where === 'page' && !s.still) void restOfNight(n).catch((e) => console.info('Going on with fewer photos', e));
+  if (s.still && where === 'page') await restOfNight(n);
+  const control = where === 'page' ? dialControl({ x: dx, y: dy, d: D, lang: s.lang, choice, targets, shown: () => [sum.vx || 0, sum.vy || 0], changed: () => s.still && repaint() }) : undefined;
+
   return {
-    drawOld: (g) => lay(g, s, old),
-    drawNew: (g, { t }) => {
-      lay(g, s, fresh);
-      const last = STEPS.length - 1, n = s.still ? last : Math.min(last, ((t % 9) / 0.42) | 0), count = STEPS[n]!;
-      photo(g, sums[n]!);
-      say(g, words.count(count), x + rw - 2, y + rh + 36, `800 26px ${MODERN}`, WHITE, 'right');
-      if (count < 16) return;
-      g.strokeStyle = WHITE;
-      g.lineWidth = 2;
-      g.beginPath();
-      g.arc(x + rw * TARGET[0], y + rh * TARGET[1], rw * 0.045, 0, TAU);
-      g.stroke();
+    drawOld: (g, { t }) => {
+      update(t);
+      lay(g, s, old);
+      const o = subject(t);
+      if (o) inkRing(g, x + o.x * k, y + o.y * k, Math.max(13, rw * 0.028), 0.6);
+      loupe(g, negative, o, INK);
+      compass(g, SILVER, INK, 1.2);
+      say(g, words.one, tx, ty, `${wide ? 36 : 30}px ${HAND}`, INK);
+      const line = second();
+      if (line) say(g, line, tx, ty + 28, `${wide ? 18 : 16}px ${ANTIQUE}`, SILVER);
+      say(g, cue(), tx, ty + 50, `${wide ? 18 : 16}px ${ANTIQUE}`, INK);
     },
+    drawNew: (g, { t }) => {
+      update(t);
+      lay(g, s, fresh);
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(picture, x, y, rw, rh);
+      if (lit) {
+        const X = x + lit.x * k, Y = y + lit.y * k;
+        glow(g, X, Y, Math.max(26, rw * 0.05), '255,214,150', 0.75);
+        g.strokeStyle = WHITE;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(X, Y, Math.max(13, rw * 0.028), 0, TAU);
+        g.stroke();
+      }
+      loupe(g, picture, subject(t), WHITE);
+      compass(g, 'rgba(255,246,230,.75)', '#ffd79a', 1.2);
+      say(g, words.count(sum.count), tx, ty, `800 ${wide ? 30 : 25}px ${MODERN}`, WHITE);
+      const line = second();
+      if (line) say(g, line, tx, ty + 28, `${lit ? 600 : 400} ${wide ? 17 : 15}px ${MODERN}`, lit ? '#ffd79a' : WHITE);
+      say(g, cue(), tx, ty + 50, `400 ${wide ? 16 : 14}px ${MODERN}`, WHITE);
+    },
+    // The light sweeps over the photo, and the sum begins behind it
+    path: (t) => {
+      const u = t % LOOP, a = where === 'clip' ? 0.97 : 0.88, b = 0.09 + 0.035 * Math.sin(t * 0.9);
+      const at = u < LOOP - 0.8 ? mix(a, b, smooth(OPEN - 0.5, OPEN + 1.3, u)) : mix(b, a, smooth(LOOP - 0.8, LOOP, u));
+      return (x + rw * at) / w;
+    },
+    rest: (x + rw * 0.5) / w,
+    dispose: () => control?.remove(),
   };
 };
 export default scene;

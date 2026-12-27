@@ -4,10 +4,14 @@ version = "0.1.0"
 description = "Old Light: downloads, checks and builds the data for the asteroids scene"
 license = "Apache-2.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["numpy>=2.3"]
 
 [dependency-groups]
-dev = ["pytest>=9"]
+dev = ["pytest>=9", "pytest-xdist>=3.8"]
+# Only to download and rebuild the site data. The answer key runs without it.
+build = ["astropy>=7"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-n 4 -rP" # four at a time, and show what each test measured

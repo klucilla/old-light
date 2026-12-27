@@ -1,0 +1,152 @@
+{
+  "phrase": {
+    "en": "One star exploded once. Why is it in the same photo three times?",
+    "pt": "Uma estrela explodiu uma vez só. Por que ela aparece três vezes na mesma foto?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real photos, chosen colors",
+    "pt": "Fotos reais, cores escolhidas"
+  },
+  "glass": "#cfd2cf",
+  "clipSeconds": 20,
+  "story": [
+    {
+      "en": "The weight of a galaxy bends light like the bottom of a wine glass. The light of one explosion went around it by three paths of different lengths, and arrived at three different times.",
+      "pt": "O peso de uma galáxia entorta a luz como o fundo de uma taça de vinho. A luz de uma única explosão deu a volta nela por três caminhos de tamanhos diferentes e chegou em três momentos diferentes."
+    },
+    {
+      "en": "Hubble photographed it in December 2010. The photo sat in the public archive for years, until researchers found the three points and told the world in November 2022.",
+      "pt": "O Hubble fotografou isso em dezembro de 2010. A foto ficou anos no arquivo público, até que pesquisadores acharam os três pontos e contaram ao mundo em novembro de 2022."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "How we found the three points again",
+        "pt": "Como achamos os três pontos de novo"
+      },
+      "text": [
+        {
+          "en": "We took the public photos of December 2010 and December 2015, in the same color of light, laid one over the other until the galaxy canceled out, and subtracted. What was only in 2010 stays. Between 1 and 3 arcseconds from the middle of the galaxy, the three strongest things left are these.",
+          "pt": "Pegamos as fotos públicas de dezembro de 2010 e dezembro de 2015, na mesma cor de luz, pusemos uma sobre a outra até a galáxia se cancelar e subtraímos. Sobra o que só existia em 2010. Entre 1 e 3 segundos de arco do meio da galáxia, as três coisas mais fortes que sobram são estas."
+        },
+        {
+          "en": "They fall where the researchers had marked them. Each one shows a different moment of the same explosion.",
+          "pt": "Elas caem onde os pesquisadores tinham marcado. Cada uma mostra um momento diferente da mesma explosão."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Point and moment",
+            "pt": "Ponto e momento"
+          },
+          {
+            "en": "Strength, times the noise",
+            "pt": "Força, vezes o ruído"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "1, the earliest",
+              "pt": "1, o mais cedo"
+            },
+            {
+              "en": "7.3",
+              "pt": "7,3"
+            }
+          ],
+          [
+            {
+              "en": "2, about 2 days later",
+              "pt": "2, uns 2 dias depois"
+            },
+            {
+              "en": "13.5",
+              "pt": "13,5"
+            }
+          ],
+          [
+            {
+              "en": "3, about 8 days later",
+              "pt": "3, uns 8 dias depois"
+            },
+            {
+              "en": "5.1",
+              "pt": "5,1"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "How far",
+        "pt": "A que distância"
+      },
+      "text": [
+        {
+          "en": "The light left the star about 11.5 billion years ago, long before the Sun existed. The star was hundreds of times wider than the Sun.",
+          "pt": "A luz saiu da estrela há uns 11,5 bilhões de anos, muito antes de o Sol existir. A estrela era centenas de vezes mais larga que o Sol."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "Both photos are real, from the Hubble telescope. The one of 2010 was taken in one color of light and is shown as a negative, on drawn glass. The one of five years later joins three colors of light, taken in December 2015 and January 2016. The zoom uses two real pictures, one of the whole cluster and one of the galaxy. \"What changed\" is one photo minus the other, with nothing added. The circles and the numbers are drawn.",
+    "pt": "As duas fotos são reais, do telescópio Hubble. A de 2010 foi feita em uma cor de luz e aparece em negativo, sobre um vidro desenhado. A de cinco anos depois junta três cores de luz, fotografadas em dezembro de 2015 e janeiro de 2016. A aproximação usa duas imagens reais, uma do aglomerado inteiro e uma da galáxia. \"O que mudou\" é uma foto menos a outra, sem nada acrescentado. Os círculos e os números são desenho."
+  },
+  "limits": [
+    {
+      "en": "This is not our discovery. Wenlei Chen, Patrick Kelly and colleagues found it and published it in Nature. We only repeated the subtraction.",
+      "pt": "Não é descoberta nossa. Wenlei Chen, Patrick Kelly e colegas acharam e publicaram na Nature. Nós só repetimos a subtração."
+    },
+    {
+      "en": "Five years later there is still a faint stain at the three points. It is the galaxy where the star lived, which also shows three times.",
+      "pt": "Cinco anos depois ainda há uma mancha fraca nos três pontos. É a galáxia onde a estrela morava, que também aparece três vezes."
+    },
+    {
+      "en": "The dot in the middle of \"what changed\" is the core of the galaxy in front, too bright to cancel out. It is not an explosion.",
+      "pt": "O ponto no meio de \"o que mudou\" é o miolo da galáxia da frente, forte demais para se cancelar. Não é uma explosão."
+    },
+    {
+      "en": "That galaxy should show a fourth time, too faint for us to see. By the researchers' model, in that one the star had not exploded yet.",
+      "pt": "Essa galáxia deve aparecer uma quarta vez, fraca demais para vermos. Pelo modelo dos pesquisadores, nela a estrela ainda não tinha explodido."
+    },
+    {
+      "en": "The third point is the weakest. Alone, it would not be enough. It counts because it sits where the bending of light says it should.",
+      "pt": "O terceiro ponto é o mais fraco. Sozinho, não bastaria. Ele vale porque está onde a curva da luz diz que deveria estar."
+    },
+    {
+      "en": "The days of each image come from the researchers' model of the galaxy, not from our measure.",
+      "pt": "Os dias de cada imagem vêm do modelo da galáxia feito pelos pesquisadores, não da nossa medida."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Hubble: the photos, from the MAST public archive",
+        "pt": "Hubble: as fotos, do arquivo público MAST"
+      },
+      "url": "https://mast.stsci.edu/",
+      "credit": "This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. These observations are associated with program(s) 11591, 14038."
+    },
+    {
+      "label": {
+        "en": "Chen et al. 2022: the three images, in Nature",
+        "pt": "Chen et al. 2022: as três imagens, na Nature"
+      },
+      "url": "https://doi.org/10.1038/s41586-022-05252-5"
+    },
+    {
+      "label": {
+        "en": "NASA: the announcement, with the three points marked",
+        "pt": "NASA: o anúncio, com os três pontos marcados"
+      },
+      "url": "https://science.nasa.gov/asset/hubble/lensed-supernova-in-abell-370"
+    }
+  ]
+}

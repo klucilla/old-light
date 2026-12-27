@@ -10,11 +10,11 @@ import numpy as np
 
 from . import fetch
 from .night import CLIP, Night
-from .shipped import FOLDER, SIGMA
-from .stack import smooth
+from .shipped import FOLDER, SIGMA, photos, whole
+from .stack import stack
 
 X, Y, W, H = 104, 268, 304, 184  # the piece of the patch that goes to the site
-LEVELS = 2.0  # levels per unit of noise. Rounding adds 2% to the noise and halves the download
+LEVELS = 0.54  # levels per unit of noise. The sums lose 4% of their signal, and the download is less than half
 PER_FILE = 36
 
 
@@ -40,13 +40,16 @@ def main() -> None:
     for i, k in enumerate(order):
         z = np.clip((n.cube[k] - still) / spread, -CLIP, CLIP) * n.good[k]
         levels[i] = crop(z / spread) * reference / n.sigma[k] * LEVELS
-    levels = np.clip(np.round(levels), -127, 127)
-    smoothed = smooth(levels, SIGMA)
-    noise = 1.4826 * float(np.median(np.abs(smoothed - np.median(smoothed))))
+    levels = whole(levels)
+    # The noise of one photo, measured in sums of all of them in the wrong order: there, nothing adds up
+    p = photos(levels, {"noise": 1.0, "hours": n.hours[order], "dx": n.dx[order], "dy": n.dy[order]})
+    wrong = np.stack([stack(p.shuffled(200 + k), 25 + k / 2, k / 5 - 3) for k in range(30)])
+    noise = 1.4826 * float(np.median(np.abs(wrong - np.median(wrong, (1, 2), keepdims=True))))
     names, total = [], 0
     for i in range(0, len(order), PER_FILE):
         names.append(f"photos-{i // PER_FILE}.bin")
-        total += pack(names[-1], levels[i : i + PER_FILE] + 128)
+        nibbles = (levels[i : i + PER_FILE] + 8).astype("u1").reshape(-1, 2)
+        total += pack(names[-1], nibbles[:, 0] * 16 + nibbles[:, 1])
 
     sci = Night("sci")
     flat = np.stack([(a - np.median(a)) / (1.4826 * np.median(np.abs(a - np.median(a)))) for a in sci.cube])

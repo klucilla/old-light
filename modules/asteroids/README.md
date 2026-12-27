@@ -18,11 +18,11 @@ It needs no download: it runs on the very files the browser gets. The limits wer
 2. Plant 12 fakes, each as strong as the noise of one photo, and get them back.
 3. Deal the times out again at random, ten times, and count what lights up. Those are false alarms.
 
-Result on 27 December 2026 (15 tests, about 85 seconds on 4 cores):
+Result on 27 December 2026 (29 tests, half of them on the graphics card):
 
 | Test | Result |
 | --- | --- |
-| Known asteroids found | 3 of 3. The faintest, 2013 JB82, reaches 3.4 in its best single photo and 13 in the sum |
+| Known asteroids found | 3 of 3. The faintest, 2013 JB82, reaches 3.8 in its best single photo and 12 in the sum |
 | Planted asteroids found | 12 of 12 |
 | False alarms | 0 in 10 shuffles |
 | Tracks in neither list | 1, a candidate: `claims/asteroids-20200114.yaml` |
@@ -45,7 +45,9 @@ Measured on 27 December 2026 on a Ryzen 5900XT and a Radeon RX 7800 XT, for the 
 | Planted asteroids found | 12 of 12 | 12 of 12 |
 | False alarms in 10 shuffles | 0 | 0 |
 
-For the same path the two sums differ by 0.00001 at most. The signals of the search differ a little (13.0 against 12.7 for 2013 JB82) because numpy adds the photos in blocks of 12 first, to save time, and the card adds each one where it belongs.
+For the same path the two sums differ by 0.00001 at most. The signals of the search differ a little (12.6 against 12.0 for 2013 JB82) because numpy adds the photos in blocks of 12 first, to save time, and the card adds each one where it belongs.
+
+**How the photos travel.** Each pixel is a whole number from -7 to 7, two in one byte, and what the rounding takes from a pixel goes to its neighbours. The 144 photos weigh 1.5 MB instead of 3.3, the sums lose 4% of their signal, and the answer key is the same. In the test with fakes, these go through the same rounding.
 
 On the site the card stays asleep until the visitor clicks "Help search", inside "How do we know?". The search is spread over 6 seconds there, with a stop button on the photo.
 

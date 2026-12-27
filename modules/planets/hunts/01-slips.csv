@@ -1,0 +1,13 @@
+claim,catalog,planet,name_in_catalog,column,listed,listed_unit,row_updated,published,published_unit,paper,url,read
+planets-eu-earth-masses,Exoplanet.eu,KMT-2023-BLG-1431L b,KMT-2023-BLG-1431L b,mass,13.5,Jupiter masses,2023-11-23,13.5,Earth masses,Bell et al. 2024,https://arxiv.org/abs/2311.13097,paper
+planets-eu-earth-masses,Exoplanet.eu,TOI-1444 c,TOI-1444 c,mass_sini,11.8,Jupiter masses,2021-05-20,11.8,Earth masses,Dai et al. 2021,https://arxiv.org/abs/2105.08844,paper
+planets-eu-earth-masses,Exoplanet.eu,Kepler-104 d,Kepler-104 Ad,mass,5.54,Jupiter masses,2026-12-24,5.54,Earth masses,Weiss et al. 2024,https://arxiv.org/abs/2304.00071,NASA's copy of the paper
+planets-eu-km-per-second,Exoplanet.eu,CoRoT-15 b,CoRoT-15 b,k,7.36,m/s,2024-09-09,7.36,km/s,Bouchy et al. 2011,https://arxiv.org/abs/1010.0179,paper
+planets-eu-km-per-second,Exoplanet.eu,BD-14 3065 b,BD-14 3065 Ab,k,1.21,m/s,2026-07-24,1.21,km/s,Šubjak et al. 2024,https://arxiv.org/abs/2403.12311,paper
+planets-eu-km-per-second,Exoplanet.eu,WASP-59 b,WASP-59 Ab,k,0.1096,m/s,2024-09-06,109.6,m/s,Bonomo et al. 2017,https://arxiv.org/abs/1704.00373,NASA's copy of the paper
+planets-oec-earth-units,Open Exoplanet Catalogue,HD 110113 b,HD 110113 b,mass,4.55,Jupiter masses,2021-01-14,4.55,Earth masses,Osborn et al. 2021,https://arxiv.org/abs/2101.04745,paper
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-451 d,TOI-451 d,radius,4.03,Jupiter radii,2021-01-15,4.07,Earth radii,Newton et al. 2021,https://arxiv.org/abs/2102.06049,paper
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,TOI-2076 c,radius,4.438,Jupiter radii,2021-07-13,4.438,Earth radii,Hedges et al. 2021,https://arxiv.org/abs/2111.01311,paper
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-1411 b,TOI-1411 b,radius,1.36,Jupiter radii,2022-01-30,1.36,Earth radii,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
+planets-oec-star-temperature,Open Exoplanet Catalogue,Qatar-3 b,Qatar-3 b,temperature,6007,K,2016-09-18,1681,K,Alsubai et al. 2017,https://arxiv.org/abs/1606.06882,paper
+planets-oec-star-temperature,Open Exoplanet Catalogue,TOI-2236 b,TOI-2236 b,temperature,6248,K,2022-05-24,1688,K,Yee et al. 2022,https://arxiv.org/abs/2205.09728,paper

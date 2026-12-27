@@ -1,0 +1,131 @@
+{
+  "phrase": {
+    "en": "A telescope was already looking when a star blew up. What did it see?",
+    "pt": "Um telescópio já estava olhando quando uma estrela explodiu. O que ele viu?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real X-rays, 55 times faster",
+    "pt": "Raios X reais, 55 vezes mais rápido"
+  },
+  "glass": "#d2d2ca",
+  "clipSeconds": 18,
+  "story": [
+    {
+      "en": "On January 9, 2008, the Swift space telescope was watching another star that had exploded in this galaxy. In front of it, a second one blew up.",
+      "pt": "Em 9 de janeiro de 2008, o telescópio espacial Swift observava outra estrela que tinha explodido nesta galáxia. Na frente dele, uma segunda explodiu."
+    },
+    {
+      "en": "The flash of X-rays lasted a few minutes. Until then, exploding stars were almost always found days later, when their ordinary light grew.",
+      "pt": "O clarão de raios X durou poucos minutos. Até então, estrelas explodindo quase sempre eram achadas dias depois, quando a luz comum delas crescia."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Counting the hits",
+        "pt": "Contando os raios"
+      },
+      "text": [
+        {
+          "en": "Swift writes down when and where each X-ray hits its detector. We downloaded the public list and counted the ones that fell within 47 arcseconds of the star in the first ten minutes of each visit.",
+          "pt": "O Swift anota quando e onde cada raio X bate no detector. Baixamos a lista pública e contamos os que caíram a até 47 segundos de arco da estrela nos primeiros dez minutos de cada visita."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Start of the visit",
+            "pt": "Começo da visita"
+          },
+          {
+            "en": "Hits in 10 minutes",
+            "pt": "Raios em 10 minutos"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "January 6, 00:35 UTC",
+              "pt": "6 de janeiro, 00:35 UTC"
+            },
+            {
+              "en": "1",
+              "pt": "1"
+            }
+          ],
+          [
+            {
+              "en": "January 9, 13:32 UTC",
+              "pt": "9 de janeiro, 13:32 UTC"
+            },
+            {
+              "en": "677",
+              "pt": "677"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Who noticed",
+        "pt": "Quem reparou"
+      },
+      "text": [
+        {
+          "en": "Alicia Soderberg and colleagues saw the flash in the data. Other telescopes then turned to the same spot, and two days later they were already splitting the star's ordinary light into colors.",
+          "pt": "Alicia Soderberg e colegas viram o clarão nos dados. Outros telescópios se viraram para o mesmo ponto, e dois dias depois já separavam em cores a luz comum da estrela."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "Each point is one X-ray counted by Swift, at the place and moment it landed. Ten minutes pass in 11 seconds, and the visit of January 6 passes faster still. Orange points have less energy and blue ones more. The points line up in a grid because that is the grid of the detector. Their size and glow are drawn. The galaxy behind is a real photo in ordinary light, taken years later, and darker here than the original. The green streak is a star too bright for that camera.",
+    "pt": "Cada ponto é um raio X contado pelo Swift, no lugar e no momento em que bateu. Dez minutos passam em 11 segundos, e a visita de 6 de janeiro passa ainda mais rápido. Pontos laranja têm menos energia, e azuis, mais. Os pontos se alinham em grade porque essa é a grade do detector. O tamanho e o brilho deles são desenho. A galáxia ao fundo é uma foto real em luz comum, feita anos depois, e aqui está mais escura que a original. O risco verde é uma estrela forte demais para aquela câmera."
+  },
+  "limits": [
+    {
+      "en": "This is not our discovery. The flash was found in 2008 and published in Nature. We only counted the hits again.",
+      "pt": "Não é descoberta nossa. O clarão foi achado em 2008 e publicado na Nature. Nós só contamos os raios de novo."
+    },
+    {
+      "en": "Here the first photo and the discovery are the same observation. Nobody missed it for long.",
+      "pt": "Aqui a primeira foto e a descoberta são a mesma observação. Ninguém deixou isso passar por muito tempo."
+    },
+    {
+      "en": "At its strongest the flash hit the same dots of the detector several times at once, so some hits were lost. The real number is higher.",
+      "pt": "No auge, o clarão bateu várias vezes ao mesmo tempo nos mesmos pontos do detector, e alguns raios se perderam. O número real é maior."
+    },
+    {
+      "en": "The flash had already begun when the visit started, about 9 seconds before.",
+      "pt": "O clarão já tinha começado quando a visita começou, uns 9 segundos antes."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Swift: the X-rays, from the HEASARC public archive, visits 00031081001 and 00031081002",
+        "pt": "Swift: os raios X, do arquivo público HEASARC, visitas 00031081001 e 00031081002"
+      },
+      "url": "https://heasarc.gsfc.nasa.gov/docs/swift/archive/",
+      "credit": "This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC."
+    },
+    {
+      "label": {
+        "en": "Legacy Surveys: the color photo of today, CC BY 4.0",
+        "pt": "Legacy Surveys: a foto colorida de hoje, CC BY 4.0"
+      },
+      "url": "https://www.legacysurvey.org/acknowledgment/",
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+    },
+    {
+      "label": {
+        "en": "Soderberg et al. 2008: the flash, in Nature",
+        "pt": "Soderberg et al. 2008: o clarão, na Nature"
+      },
+      "url": "https://doi.org/10.1038/nature06997"
+    }
+  ]
+}

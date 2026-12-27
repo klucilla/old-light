@@ -1,0 +1,77 @@
+{
+  "phrase": {
+    "en": "What exploded here?",
+    "pt": "O que explodiu aqui?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#dadbd7",
+  "clipSeconds": 9,
+  "story": [
+    {
+      "en": "A space rock hit the Moon in the late spring of 2024 and opened a crater 222 meters wide. Nobody saw it happen.",
+      "pt": "Uma pedra do espaço bateu na Lua por volta de junho de 2024 e abriu uma cratera de 222 metros. Ninguém viu acontecer."
+    },
+    {
+      "en": "It is the largest new crater ever found in the Solar System. The LRO camera team noticed it in the fall of 2025, comparing maps of the whole Moon, and named it McGetchin.",
+      "pt": "É a maior cratera nova já achada no Sistema Solar. A equipe da câmera da LRO a percebeu no fim de 2025, comparando mapas da Lua inteira, e deu a ela o nome McGetchin."
+    }
+  ],
+  "real": {
+    "en": "Both photos are real, taken by the LRO spacecraft in April 2022 and May 2026. We bent the older one to fit the newer one and adjusted the tones of each. The Sun was high in both, so the bright part is not a trick of the light: it is soil thrown out by the impact.",
+    "pt": "As duas fotos são reais, da sonda LRO, de abril de 2022 e maio de 2026. Nós dobramos a mais antiga para encaixar na mais nova e ajustamos os tons de cada uma. O Sol estava alto nas duas, então a parte clara não é truque de luz: é solo jogado para fora pela batida."
+  },
+  "details": [
+    {
+      "title": {
+        "en": "How rare is it?",
+        "pt": "É raro?"
+      },
+      "text": [
+        {
+          "en": "By the models of the team that found it, a crater this size opens on the Moon once every 132 years or so.",
+          "pt": "Pelos modelos da equipe que a achou, uma cratera deste tamanho se abre na Lua uma vez a cada 132 anos, mais ou menos."
+        },
+        {
+          "en": "What you see is about 2.3 kilometers across. The marks of the impact go much farther: the team saw changes more than 100 kilometers away.",
+          "pt": "O que você vê tem uns 2,3 quilômetros de lado. As marcas da batida vão muito mais longe: a equipe viu mudanças a mais de 100 quilômetros."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "en": "We did not find this crater. We only lined up two public photos of it.",
+      "pt": "Não fomos nós que achamos esta cratera. Só encaixamos duas fotos públicas dela."
+    },
+    {
+      "en": "The date comes from the published article. Our two photos only say that it formed between April 2022 and May 2026.",
+      "pt": "A data vem do artigo publicado. As nossas duas fotos só dizem que ela se formou entre abril de 2022 e maio de 2026."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "A new 222-m diameter lunar crater, Science Advances, 2026",
+        "pt": "A new 222-m diameter lunar crater, Science Advances, 2026, em inglês"
+      },
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13580579/"
+    },
+    {
+      "label": {
+        "en": "2022 photo: LRO, M1404174663L",
+        "pt": "Foto de 2022: LRO, M1404174663L"
+      },
+      "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1404174663LC",
+      "credit": "NASA/GSFC/Intuitive Machines"
+    },
+    {
+      "label": {
+        "en": "2026 photo: LRO, M1534216531L",
+        "pt": "Foto de 2026: LRO, M1534216531L"
+      },
+      "url": "https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M1534216531LC",
+      "credit": "NASA/GSFC/Intuitive Machines"
+    }
+  ]
+}

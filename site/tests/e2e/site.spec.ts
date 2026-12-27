@@ -47,7 +47,7 @@ for (const path of PAGES) {
     await page.mouse.move(box.x + box.width * 0.3, y);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.7, y, { steps: 4 });
-    expect(await position(page)).toBeCloseTo(70, -1);
+    await expect.poll(() => position(page)).toBeCloseTo(70, -1); // the next frame says where the band is
     await page.mouse.up();
   });
 

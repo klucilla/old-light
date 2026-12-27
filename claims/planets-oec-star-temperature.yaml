@@ -1,0 +1,24 @@
+id: planets-oec-star-temperature
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'The Open Exoplanet Catalogue gives two planets the temperature of their own star, 6,007 K for Qatar-3 b and 6,248 K for TOI-2236 b, when the papers give about 1,680 K for each planet.'
+data:
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'Element temperature of the planets Qatar-3 b (6007 ± 52) and TOI-2236 b (6248 ± 77). The files in the main repository had the same values on 27 December 2026. Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Alsubai et al. 2017, Qatar-3b'
+    url: https://arxiv.org/abs/1606.06882
+    retrieved: 2026-12-27
+    detail: 'Star 6007 ± 52 K and planet 1681 ± 84 K'
+  - source: 'Yee et al. 2022, ten hot Jupiters'
+    url: https://arxiv.org/abs/2205.09728
+    retrieved: 2026-12-27
+    detail: 'Planet TOI-2236 b, 1688 K. The 6248 K of the star was read in NASA''s copy of the paper'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'Exoplanet.eu, which both files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
+  - 'The temperatures in the papers are calculated and not measured. They assume that the planet reflects nothing, but no way of calculating them gives the temperature of the star.'
+  - 'The project keeps its issue list closed on GitHub, so there is no public place where a report would show.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'

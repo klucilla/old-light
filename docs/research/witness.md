@@ -14,7 +14,9 @@ Víctor Buso, an amateur in Argentina, was testing a camera in September 2016 an
 
 From [Hiramatsu et al. 2023](https://doi.org/10.3847/2041-8213/acf299) and [Hosseinzadeh et al. 2023](https://doi.org/10.3847/2041-8213/ace4c4).
 
-**Any photo of that spot from those 24 hours is a witness.** These nine are already known. A smaller magnitude is brighter.
+The report reached the Transient Name Server at 21:42:21 UTC, four hours after the image.
+
+**Any photo of that spot from those 24 hours is a witness.** These ten are already known. A smaller magnitude is brighter.
 
 | Who | Hours before the announcement image | Magnitude |
 | --- | --- | --- |
@@ -27,18 +29,23 @@ From [Hiramatsu et al. 2023](https://doi.org/10.3847/2041-8213/acf299) and [Hoss
 | ZTF survey (Perley and Irani) | about 10 | 15.87 ± 0.01, green filter |
 | Koltenbah | 7 to 12 | not given |
 | Kennedy | 7 to 11 | about 15.3 |
+| Potapov (Chufarin et al.) | 0.5 | 14.27 ± 0.02 |
 
-The first row is from Hiramatsu et al., the others from Hosseinzadeh et al.
+The first row is from Hiramatsu et al., the others from Hosseinzadeh et al. (section 2.1).
+
+**Photos with nothing there** narrow down when the star exploded. Magnitude 20.4 or fainter by Chen on 18 May at 15:51 UTC, 20.5 or fainter by ATLAS (orange) 31 hours before the announcement image, and 21.27 or fainter by ZTF (green) two days before it.
 
 **The two papers disagree on the first one.** Hiramatsu et al. list a detection by Chufarin et al. at 19:49 UTC on 18 May, 40 minutes before the one by Mao et al. at 20:29. Hosseinzadeh et al. give Chufarin's group only an upper limit. On screen, "about 21 hours before" holds either way.
 
-**A good first target:** the ZTF image. Not checked: whether it is in ZTF's public files.
+**The ZTF image is public**, in the IRSA archive since September 2023: exposure 20230519322986, field 792, 19 May at 07:45:07 UTC, 30 seconds, green filter. It is the only one of the 439 ZTF photos from those hours that covers the star. We measured 15.88 in it. ObsTAP does not list it, see below.
 
 ## How to search
 
 Many professional archives answer the same question in the same way, through a standard called ObsTAP: which images cover this point, at this time? In Python, `pyvo` can ask.
 
-Not checked: we have not run this query, and we don't know which archives hold images from those hours.
+We ran it on 27 December 2026 against the 54 ObsTAP services in the registry: 43 list no image, 11 did not answer (MAST and VizieR among them). The full list is in [archives.json](../../modules/witness/archives.json).
+
+**A "no" from ObsTAP is not proof.** IRSA's own ObsTAP says no, because it does not list ZTF. The photo is in another IRSA table, `ztf.ztf_current_meta_sci`. For each new explosion, ask that table too.
 
 ```sql
 SELECT obs_collection, instrument_name, t_min, t_max, access_url

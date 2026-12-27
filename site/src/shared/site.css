@@ -184,3 +184,9 @@ footer li a{display:block;color:inherit;padding:10px 0;text-underline-offset:4px
 footer :focus-visible{outline-color:#aebcff}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The narrowest phones: the name and both buttons share one line */
+@media(max-width:359px){
+ .bar{gap:6px}
+ .bar .pill{padding:9px 10px;font-size:14px}
+ .ex .brand,.end .brand{font-size:19px;line-height:1.65}
+}

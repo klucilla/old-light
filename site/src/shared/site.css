@@ -14,6 +14,8 @@ html[lang="en"] [data-l="pt"],html[lang="pt-BR"] [data-l="en"]{display:none}
 :focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
 button{font:inherit;cursor:pointer}
 
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
 /* one scene: a canvas, the band, and the text twice (once per side) */
 .s{position:relative;overflow:hidden;background:var(--glass)}
 .stage{position:relative;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
@@ -29,7 +31,12 @@ button{font:inherit;cursor:pointer}
 .pill{display:inline-block;min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:22px;background:var(--white);color:var(--silver);font:600 16px/1.4 var(--modern);text-decoration:none}
 .pill:hover{background:#fff}
 .pill[aria-disabled="true"]{cursor:progress}
-.lang{position:absolute;z-index:3;top:18px;right:max(18px,env(safe-area-inset-right))}
+.bar{position:fixed;z-index:3;top:18px;right:max(18px,env(safe-area-inset-right));display:flex;gap:10px}
+.hero .bar{position:absolute}
+.brand{position:absolute;top:22px;left:max(5vw,28px);color:inherit;text-decoration:none;font-size:24px;line-height:1.3;padding:4px 0}
+.old .brand{font-family:var(--antique);font-weight:700}
+.new .brand,.end .brand{font-weight:800;letter-spacing:-.03em}
+.brand:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* home: the hero */
 .hero{--h:clamp(600px,100svh,880px);height:var(--h)}
@@ -51,35 +58,6 @@ button{font:inherit;cursor:pointer}
 .old .star{font-family:var(--hand);font-weight:400;font-size:23px;line-height:1.1;color:var(--ink);margin-top:-1.05em}
 .star:hover{text-decoration:underline;text-underline-offset:4px}
 
-/* a module's scene, on the home page and on its own page */
-.m h1,.m h2{font-family:var(--antique);font-weight:700;font-size:clamp(33px,4vw,52px);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
-.m p{margin-top:16px;max-width:42ch;font-family:var(--antique);font-size:19px;line-height:1.45}
-.m .new h1,.m .new h2{font-family:var(--modern);font-weight:800;font-size:clamp(29px,3.5vw,45px);line-height:1.14;letter-spacing:-.03em}
-.m .new p{font-family:var(--modern);font-size:17px;line-height:1.6}
-.m .stage p{margin:0;max-width:none;font-family:var(--modern);font-size:14px;line-height:1.35}
-.go{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
-.more{color:inherit;font-weight:600;padding:10px 0;text-underline-offset:4px}
-.old .more{color:var(--ink)}
-.brand{position:absolute;top:22px;left:max(5vw,28px);color:inherit;text-decoration:none;font-size:24px;line-height:1.3;padding:4px 0}
-.old .brand{font-family:var(--antique);font-weight:700}
-.new .brand{font-weight:800;letter-spacing:-.03em}
-.brand:hover{text-decoration:underline;text-underline-offset:4px}
-@media(min-width:760px){
- .m{height:clamp(500px,84svh,740px)}
- .m.solo{height:clamp(560px,100svh,900px)}
- .solo .note{top:25px;right:150px}
- .m .stage{position:absolute;inset:0}
- .txt{position:absolute;left:max(5vw,28px);top:50%;transform:translateY(-54%);width:37%;max-width:460px}
-}
-@media(max-width:759px){
- .m{display:flex;flex-direction:column}
- .m .old{order:1;position:static;clip-path:none;padding:26px 20px 44px}
- .m .new{display:none}
- .m .stage{height:clamp(330px,108vw,520px)}
- .solo{padding-top:80px}
- .solo .brand{left:20px}
- .note{top:10px;right:10px;padding:4px 9px}
-}
 @media(max-width:480px){
  .star{max-width:98px;font-size:15px}
  .old .star{font-size:20px;line-height:1}
@@ -88,22 +66,116 @@ button{font:inherit;cursor:pointer}
  .hero .grip{bottom:26px}
  .where{font-size:14px;max-width:43vw}
  .old .where{font-size:19px}
+ .bar{top:14px;right:12px;gap:8px}
+ .bar .pill{padding:9px 14px;font-size:15px}
 }
 
-/* below the scenes */
-.facts{padding:64px max(5vw,20px) 72px;display:grid;gap:44px 6vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
-.facts h2{font-family:var(--antique);font-size:29px;line-height:1.15;font-weight:700}
-.facts p,.facts ul{margin-top:12px;max-width:58ch}
-.facts ul{padding-left:1.1em}
-.facts li+li{margin-top:8px}
-.facts a{display:inline-block;color:var(--ink);padding:6px 0;text-underline-offset:4px}
-.facts li a{display:block;width:fit-content}
-.facts .credit{margin:0 0 6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
-.facts table{margin-top:18px;border-collapse:collapse;width:100%;max-width:58ch}
-.facts th,.facts td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid #a9aca6}
-.facts th{font-weight:600}
-.facts td:last-child,.facts th:last-child{text-align:right;padding-left:20px;white-space:nowrap}
-.facts td:last-child{font-weight:700}
+/* The question on a card, and the sentence under the picture on a phone: ink on the glass plate, clear of the band.
+   On wide screens the sentence lies on the picture, once for each side. */
+.txt,.ex .old :is(h1,h2){font-family:var(--antique);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
+.ex .new :is(h1,h2){font-family:var(--modern);font-weight:800;letter-spacing:-.03em;line-height:1.16;text-wrap:balance}
+
+/* home: five glass plates on a dark table */
+.cards{background:var(--night);display:grid;gap:8px;padding:8px;height:200svh;min-height:1180px;grid-auto-rows:minmax(0,1fr)}
+.card{display:grid;grid-template-rows:minmax(0,1fr) auto;color:var(--silver);text-decoration:none}
+.card .stage{cursor:pointer}
+.card .txt{padding:11px 16px 14px;font-size:23px}
+.card:hover .txt{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.card:focus-visible{outline:4px solid #aebcff;outline-offset:-4px;border-radius:0;z-index:1}
+.total{background:var(--night);color:var(--white);padding:34px max(5vw,20px) 10px;font-size:clamp(17px,1.25vw,21px);line-height:1.5}
+@media(min-width:760px){
+ .cards{height:100svh;min-height:560px;grid-template:repeat(2,minmax(0,1fr))/repeat(6,minmax(0,1fr));grid-auto-rows:auto}
+ .cards .card{grid-column:span 2}
+ .cards .card:nth-child(n+4){grid-column:span 3}
+ .card .txt{padding:14px 20px 17px;font-size:clamp(20px,1.85vw,29px)}
+}
+
+/* a page: one example per screen */
+body:has(.parade){overflow:hidden}
+.parade{height:100vh;height:100dvh;overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
+.ex,.end{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.ex h1,.ex h2{font-size:29px}
+.go{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.seal{display:inline-block;white-space:nowrap}
+.old .seal{padding:5px 14px 3px;border:1.5px solid var(--ink);border-radius:50%/60%;color:var(--ink);font:400 22px/1.15 var(--hand);rotate:-3deg}
+.new .seal{padding:6px 12px;border:1.5px solid var(--white);font:600 15px/1.35 var(--modern)}
+.new .seal:not(.known){background:#ffe9b8;border-color:#ffe9b8;color:var(--night)}
+.dots{position:fixed;z-index:3;right:max(10px,env(safe-area-inset-right));top:42%;transform:translateY(-50%);display:grid;justify-items:center;gap:2px}
+.dots a{display:grid;place-items:center;width:28px;height:28px}
+.dots a::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink)}
+.dots a[aria-current]::before{width:17px;height:17px;background:var(--ink);border:2.5px solid var(--white);box-shadow:0 0 0 1.5px var(--ink)}
+.next{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--white);display:grid;place-items:center;padding:0}
+.dots .next{margin-top:4px}
+.next svg{width:24px;height:24px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.at-end .dots .next,.watch .on,.watch[aria-pressed="true"] .off{display:none}
+.watch[aria-pressed="true"] .on{display:inline}
+.watching :is(.dots,.next,.lang,.brand,.grip,.dial,.go .pill){visibility:hidden}
+@media(max-width:759px){
+ .dots{top:66px;left:20px;right:20px;transform:none;display:flex;gap:5px}
+ .dots a{flex:1;width:auto;height:8px;place-items:stretch}
+ .dots a::before,.dots a[aria-current]::before{width:auto;height:4px;border:0;border-radius:2px;box-shadow:none;background:#a4a9b4}
+ .dots a[aria-current]::before{background:var(--ink)}
+ .at-end .dots a::before{background:#5d5561}
+ .at-end .dots a[aria-current]::before{background:var(--white)}
+ .dots .next{display:none}
+ .ex{display:grid;grid-template-rows:72px minmax(0,1fr) auto}
+ .ex .old{position:relative;inset:auto;clip-path:none;grid-area:1/1/4/2;display:grid;grid-template-rows:subgrid}
+ .ex .new{display:none}
+ .ex .stage{grid-area:2/1}
+ .ex .txt{grid-row:3;position:relative;padding:16px 76px 20px 20px}
+ .ex .go{margin-right:-62px}
+ .txt .next{position:absolute;top:18px;right:20px}
+ .ex .brand,.end .brand{top:18px;left:20px}
+}
+@media(min-width:760px){
+ .ex .stage{position:absolute;inset:0}
+ .txt .next{display:none}
+ .ex .txt{position:absolute;left:max(5vw,28px);top:50%;transform:translateY(-54%);width:37%;max-width:560px}
+ .ex h1,.ex h2{font-size:clamp(38px,4.6vw,68px)}
+ .ex .new h1,.ex .new h2{font-size:clamp(33px,4vw,59px)}
+ .go{margin-top:26px}
+ .note{top:76px;right:18px}
+ .dots{top:50%;right:max(16px,env(safe-area-inset-right))}
+}
+
+/* the last screen: what we searched, and the way to the next page */
+.end{position:relative;background:var(--night);color:var(--white);display:grid;grid-template-rows:auto minmax(0,1fr)}
+.score{padding:84px 60px 22px 20px;font-size:clamp(23px,2.9vw,42px);font-weight:700;line-height:1.25;letter-spacing:-.02em}
+.score p+p{margin-top:.5em}
+.score .more{margin-top:20px;font-size:16px;font-weight:400;letter-spacing:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.score a{color:inherit;padding:10px 0;text-underline-offset:4px;text-decoration-color:#a08d92}
+.end :focus-visible{outline-color:#aebcff}
+@media(min-width:760px){
+ .end{grid-template:minmax(0,1fr)/45% minmax(0,1fr)}
+ .score{align-self:center;padding:80px 4vw 40px max(5vw,28px)}
+ .end .card .txt{font-size:clamp(28px,3vw,44px);padding:22px 28px 28px}
+}
+
+/* "How do we know?": a sheet of notes beside the picture, or over its lower part on a phone */
+.how{position:fixed;inset:auto 0 0;width:100%;max-width:none;height:86dvh;max-height:none;margin:0;padding:0;border:0;background:var(--glass);color:var(--silver);overflow:hidden auto;overscroll-behavior:contain}
+.how::backdrop{background:rgba(19,14,22,.45)}
+.sheet{padding:26px max(20px,env(safe-area-inset-left)) 48px}
+.sheet .close{position:sticky;top:14px;float:right;margin:-8px 0 8px 12px}
+.sheet .tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.how h2{font-family:var(--antique);font-size:36px;line-height:1.1}
+.how h3{margin-top:40px;font-family:var(--antique);font-size:25px;line-height:1.15}
+.how p,.how ul{margin-top:12px;max-width:62ch}
+.how ul{padding-left:1.1em}
+.how li+li{margin-top:8px}
+.how a{color:var(--ink);padding:6px 0;text-underline-offset:4px}
+.how li a{display:block;width:fit-content}
+.how .credit{margin:0 0 6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.how table{margin-top:18px;border-collapse:collapse;width:100%;max-width:62ch}
+.how th,.how td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid #a9aca6}
+.how th{font-weight:600}
+.how td:last-child,.how th:last-child{text-align:right;padding-left:20px;white-space:nowrap}
+.how td:last-child{font-weight:700}
+@media(min-width:760px){
+ .how{inset:0 auto 0 0;width:max(46vw,440px);height:100dvh}
+ .sheet{padding:40px 40px 64px max(5vw,28px)}
+}
+
+/* the foot of the home page */
 footer{background:var(--night);color:var(--white);padding:56px max(5vw,20px) 64px;display:grid;gap:28px 6vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 footer h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
 footer p{margin-top:12px;max-width:52ch}
@@ -112,3 +184,9 @@ footer li a{display:block;color:inherit;padding:10px 0;text-underline-offset:4px
 footer :focus-visible{outline-color:#aebcff}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The narrowest phones: the name and both buttons share one line */
+@media(max-width:359px){
+ .bar{gap:6px}
+ .bar .pill{padding:9px 10px;font-size:14px}
+ .ex .brand,.end .brand{font-size:19px;line-height:1.65}
+}

@@ -61,7 +61,7 @@ O que ajuda:
 - A mesma função desenha a página, a prévia na home (`where === 'home'`, mantenha leve) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
 - A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
 - `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.
-- Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Teste o plano B com `?gpu=webgl`. Exemplo em `scenes/planets/scene.ts`.
+- Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Devolve `null` se o aparelho não tem placa de vídeo ou se demora mais de 2 segundos, então toda cena 3D precisa de uma versão 2D. Teste os planos B com `?gpu=webgl` e `?gpu=none`. Exemplo em `scenes/planets/scene.ts`.
 - Quando a cena usar só dado real, troque `kind` para `real` em `content.json` e tire a `note`. Enquanto houver desenho ou simulação, o aviso fica.
 
 ## Comandos

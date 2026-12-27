@@ -19,7 +19,7 @@ It runs in any browser, on a phone or a computer, in English and Portuguese.
   <tr>
     <td align="center"><a href="https://klucilla.github.io/old-light/asteroids/"><img src="docs/media/asteroids.webp" alt="An asteroid comes out of the noise"></a><br><b>Asteroids</b><br>Is there an asteroid in this noise?</td>
     <td align="center"><a href="https://klucilla.github.io/old-light/worlds/"><img src="docs/media/worlds.webp" alt="A fresh crater shows up on the Moon"></a><br><b>Worlds</b><br>What has changed here since 1971?</td>
-    <td align="center">These five are drawings and one simulation for now. Each one says so on screen until real data takes its place.</td>
+    <td align="center">For now, four of these are drawings and one is a simulation. Each one says so on screen until real data takes its place.</td>
   </tr>
 </table>
 

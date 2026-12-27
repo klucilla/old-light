@@ -116,3 +116,26 @@ for (const [width, height] of [[1440, 900], [1366, 650], [1280, 600], [1024, 768
     });
     expect(covered).toEqual([]);
   });
+
+for (const gpu of ['webgl', 'none'])
+  test(`the planet shows up with ?gpu=${gpu}`, async ({ page }, info) => {
+    test.skip(info.project.name === 'phone', 'same code on both');
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.goto(`planets/?gpu=${gpu}`);
+    await page.waitForSelector(SCENE);
+    await page.locator('.grip').first().press('Home'); // all new
+    const [r, g, b] = await page.locator('.stage canvas').first().evaluate((c: HTMLCanvasElement) => {
+      const box = c.getBoundingClientRect(), k = c.width / box.width;
+      const dot = document.createElement('canvas');
+      dot.width = dot.height = 1;
+      const g = dot.getContext('2d')!;
+      // The lit side of the planet, averaged into one pixel
+      g.drawImage(c, (box.width * 0.7 + 30) * k, box.height * 0.36 * k, 60 * k, 60 * k, 0, 0, 1, 1);
+      return [...g.getImageData(0, 0, 1, 1).data];
+    });
+    expect(r!).toBeGreaterThan(110);
+    expect(r!).toBeGreaterThan(b! + 30); // warm, not the empty sky
+    expect(g!).toBeGreaterThan(40);
+    expect(errors).toEqual([]);
+  });

@@ -1,0 +1,154 @@
+{
+  "phrase": {
+    "en": "Why was our neighbor star listed so far away?",
+    "pt": "Por que esta estrela vizinha foi parar tão longe na lista?"
+  },
+  "seal": "known",
+  "kind": "drawing",
+  "note": {
+    "en": "Real positions, drawn stars",
+    "pt": "Posições reais, estrelas desenhadas"
+  },
+  "glass": "#d3d5cf",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "Lalande 21185 is one of the nearest stars to the Sun, about 8 light-years away. NASA's table of planets lists it at 18.",
+      "pt": "Lalande 21185 é uma das estrelas mais próximas do Sol, a uns 8 anos-luz. A tabela de planetas da NASA diz 18."
+    },
+    {
+      "en": "The same row also has the measurement that gives the right distance. NASA's page for the star already warns that the number, which came from another catalog, may be wrong.",
+      "pt": "A mesma linha traz também a medida que dá a distância certa. A página da NASA sobre a estrela já avisa que o número, que veio de outro catálogo, pode estar errado."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Two distances in one row",
+        "pt": "Duas distâncias na mesma linha"
+      },
+      "text": [
+        {
+          "en": "Parallax is how much a star seems to shift while the Earth goes around the Sun. The nearer the star, the bigger the shift. Both columns are in parsecs. One parsec is 3.26 light-years.",
+          "pt": "Paralaxe é o quanto uma estrela parece se mexer enquanto a Terra dá a volta no Sol. Quanto mais perto a estrela, maior o movimento. As duas colunas estão em parsecs. Um parsec tem 3,26 anos-luz."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Star",
+            "pt": "Estrela"
+          },
+          {
+            "en": "Listed",
+            "pt": "Na lista"
+          },
+          {
+            "en": "From the parallax",
+            "pt": "Pela paralaxe"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Lalande 21185",
+              "pt": "Lalande 21185"
+            },
+            {
+              "en": "5.68",
+              "pt": "5,68"
+            },
+            {
+              "en": "2.55",
+              "pt": "2,55"
+            }
+          ],
+          [
+            {
+              "en": "Luyten's Star",
+              "pt": "Estrela de Luyten"
+            },
+            {
+              "en": "5.92",
+              "pt": "5,92"
+            },
+            {
+              "en": "3.80",
+              "pt": "3,80"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Where the slip comes from",
+        "pt": "De onde vem o escorregão"
+      },
+      "text": [
+        {
+          "en": "In NASA's table these stars are GJ 411 and GJ 273. Both distances are the same in the TESS Input Catalog, the list of stars of the TESS telescope. NASA copied them from there. We do not know how they got into that list.",
+          "pt": "Na tabela da NASA estas estrelas se chamam GJ 411 e GJ 273. As duas distâncias estão iguais no TESS Input Catalog, a lista de estrelas do telescópio TESS. A NASA copiou de lá. Não sabemos como elas foram parar nessa lista."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "The other lights",
+        "pt": "As outras luzes"
+      },
+      "text": [
+        {
+          "en": "They are real stars with known planets, up to about 7 parsecs from the Sun, at their real directions and distances. The rings are 2, 4 and 6 parsecs from the Sun. Near stars without known planets are not drawn.",
+          "pt": "São estrelas reais com planetas conhecidos, a até uns 7 parsecs do Sol, nas direções e distâncias reais. Os anéis ficam a 2, 4 e 6 parsecs do Sol. Estrelas próximas sem planetas conhecidos não aparecem."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "Directions and distances are real. The size and the glow of each star are drawn, and the color follows its temperature in a rough way.",
+    "pt": "As direções e as distâncias são reais. O tamanho e o brilho de cada estrela são desenhados, e a cor segue a temperatura dela de um jeito aproximado."
+  },
+  "limits": [
+    {
+      "en": "This is not our find. NASA already had the warning on its page, so it does not count on the scoreboard.",
+      "pt": "Este achado não é nosso. A NASA já tinha o aviso na página, então ele não conta no placar."
+    },
+    {
+      "en": "We found no warning on NASA's page for Luyten's Star, but the cause looks the same.",
+      "pt": "Não vimos aviso na página da NASA sobre a Estrela de Luyten, mas a causa parece ser a mesma."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Lalande 21185 in NASA's archive, with the warning",
+        "pt": "Lalande 21185 no arquivo da NASA, com o aviso"
+      },
+      "url": "https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411",
+      "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+    },
+    {
+      "label": {
+        "en": "TESS Input Catalog, Stassun et al. 2019",
+        "pt": "TESS Input Catalog, Stassun et al. 2019"
+      },
+      "url": "https://arxiv.org/abs/1905.10694"
+    },
+    {
+      "label": {
+        "en": "Exoplanet.eu, copy of 27 December 2026 (CC BY 4.0)",
+        "pt": "Exoplanet.eu, cópia de 27 de dezembro de 2026 (CC BY 4.0)"
+      },
+      "url": "https://exoplanet.eu/catalog/",
+      "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia."
+    },
+    {
+      "label": {
+        "en": "Our hunt: the rule, the false alarm and the tables",
+        "pt": "A nossa caçada: a regra, o alarme falso e as tabelas"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/planets/hunts/01-other-columns.md"
+    }
+  ]
+}

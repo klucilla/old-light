@@ -1,0 +1,171 @@
+{
+  "phrase": {
+    "en": "Can this little planet outweigh 13 Jupiters?",
+    "pt": "Este planetinha pesa mais que 13 Júpiteres?"
+  },
+  "seal": "possible-error",
+  "claim": "planets-eu-earth-masses",
+  "kind": "drawing",
+  "note": {
+    "en": "Real weights, drawn planets",
+    "pt": "Pesos reais, planetas desenhados"
+  },
+  "glass": "#d3d5cf",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "One catalog lists the planet KMT-2023-BLG-1431L b as heavier than 13 Jupiters. The paper that found it says 13 and a half Earths.",
+      "pt": "Um catálogo diz que o planeta KMT-2023-BLG-1431L b pesa mais que 13 Júpiteres. O artigo da descoberta diz 13 Terras e meia."
+    },
+    {
+      "en": "The number is the same. The unit is not. One Jupiter weighs as much as 318 Earths.",
+      "pt": "O número é o mesmo. A unidade é que mudou. Um Júpiter pesa o mesmo que 318 Terras."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Three planets, one slip",
+        "pt": "Três planetas, um escorregão"
+      },
+      "text": [
+        {
+          "en": "All three are in Exoplanet.eu, in the column of Jupiter masses. The one of TOI-1444 c is a minimum.",
+          "pt": "Os três estão no Exoplanet.eu, na coluna de massas de Júpiter. A do TOI-1444 c é um valor mínimo."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Planet",
+            "pt": "Planeta"
+          },
+          {
+            "en": "In the catalog",
+            "pt": "No catálogo"
+          },
+          {
+            "en": "In the paper",
+            "pt": "No artigo"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "KMT-2023-BLG-1431L b",
+              "pt": "KMT-2023-BLG-1431L b"
+            },
+            {
+              "en": "13.5 Jupiters",
+              "pt": "13,5 Júpiteres"
+            },
+            {
+              "en": "13.5 Earths",
+              "pt": "13,5 Terras"
+            }
+          ],
+          [
+            {
+              "en": "TOI-1444 c",
+              "pt": "TOI-1444 c"
+            },
+            {
+              "en": "11.8 Jupiters",
+              "pt": "11,8 Júpiteres"
+            },
+            {
+              "en": "11.8 Earths",
+              "pt": "11,8 Terras"
+            }
+          ],
+          [
+            {
+              "en": "Kepler-104 d",
+              "pt": "Kepler-104 d"
+            },
+            {
+              "en": "5.54 Jupiters",
+              "pt": "5,54 Júpiteres"
+            },
+            {
+              "en": "5.54 Earths",
+              "pt": "5,54 Terras"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "How we found it",
+        "pt": "Como achamos"
+      },
+      "text": [
+        {
+          "en": "We wrote the rule first and then compared the numbers of 8,200 planets, in three public catalogs, with each other. Some do not fit. For the ones that repeat the same slip we opened the papers.",
+          "pt": "Escrevemos a regra primeiro e depois comparamos entre si os números de 8.200 planetas, em três catálogos públicos. Alguns não combinam. Nos que repetem o mesmo escorregão, abrimos os artigos."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The weights are real. The sizes are not to scale: Jupiter is 11 times as wide as the Earth, and nobody knows how wide this planet is. The balance and the colors are drawn by code.",
+    "pt": "Os pesos são reais. Os tamanhos não estão em escala: Júpiter tem 11 vezes a largura da Terra, e ninguém sabe a largura deste planeta. A balança e as cores são desenhadas por código."
+  },
+  "limits": [
+    {
+      "en": "The planet's weight is not well known. The paper gives 13.5 Earths, but anything from about 7 to 22 fits.",
+      "pt": "O peso do planeta não é bem conhecido. O artigo dá 13,5 Terras, mas qualquer valor de uns 7 a 22 combina com os dados."
+    },
+    {
+      "en": "The catalog may have used another paper that we did not find.",
+      "pt": "O catálogo pode ter usado outro artigo que não achamos."
+    },
+    {
+      "en": "The row of Kepler-104 d changed three days before our copy, and we read its weight in NASA's copy of the paper.",
+      "pt": "A linha do Kepler-104 d mudou três dias antes da nossa cópia, e lemos o peso dele na cópia que a NASA fez do artigo."
+    },
+    {
+      "en": "We searched the astronomy papers in ADS and found no report of this. One broad search had 56 results that we did not open, so somebody may have said it before.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Uma busca mais ampla deu 56 resultados que não abrimos. Então alguém pode já ter avisado."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The discovery paper, Bell et al. 2024",
+        "pt": "O artigo da descoberta, Bell et al. 2024"
+      },
+      "url": "https://arxiv.org/abs/2311.13097"
+    },
+    {
+      "label": {
+        "en": "Exoplanet.eu, copy of 27 December 2026 (CC BY 4.0)",
+        "pt": "Exoplanet.eu, cópia de 27 de dezembro de 2026 (CC BY 4.0)"
+      },
+      "url": "https://exoplanet.eu/catalog/",
+      "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia."
+    },
+    {
+      "label": {
+        "en": "TOI-1444 c, Dai et al. 2021",
+        "pt": "TOI-1444 c, Dai et al. 2021"
+      },
+      "url": "https://arxiv.org/abs/2105.08844"
+    },
+    {
+      "label": {
+        "en": "Kepler-104 d, Weiss et al. 2024",
+        "pt": "Kepler-104 d, Weiss et al. 2024"
+      },
+      "url": "https://arxiv.org/abs/2304.00071"
+    },
+    {
+      "label": {
+        "en": "Our hunt: the rule, the false alarm and the tables",
+        "pt": "A nossa caçada: a regra, o alarme falso e as tabelas"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/planets/hunts/01-other-columns.md"
+    }
+  ]
+}

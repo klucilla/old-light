@@ -57,7 +57,17 @@ def query(adql: str, wait: float = 1500) -> list[dict[str, str]]:
             raise RuntimeError(f"{phase}: {_get(job + '/error')[0].decode()[:800]}")
         return _get(job + "/results/result")[0].decode()
 
-    return list(csv.DictReader(io.StringIO(_keep(f"query-{hashlib.sha256(adql.encode()).hexdigest()[:16]}.csv", run))))
+    def again() -> str:
+        for left in range(5, -1, -1):  # the archive drops slow queries when it is full
+            try:
+                return run()
+            except RuntimeError as error:
+                if not left or not str(error).startswith("ABORTED"):
+                    raise
+                time.sleep(20)
+        raise AssertionError
+
+    return list(csv.DictReader(io.StringIO(_keep(f"query-{hashlib.sha256(adql.encode()).hexdigest()[:16]}.csv", again))))
 
 
 def visits(source_id: str) -> list[dict[str, str]]:

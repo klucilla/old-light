@@ -28,8 +28,9 @@ def year(jd: float) -> float:
 
 def candidates() -> list[dict[str, str]]:
     def kind(names):
-        listed = ", ".join(f"'{n}'" for n in names)
-        rows = gaia.query(f"select {COLUMNS} from gaiadr4.gaia_source where phot_bp_mean_mag < 15 and phot_variable_best_class in ({listed})")
+        listed = "in (" + ", ".join(f"'{n}'" for n in names) + ")" if len(names) > 1 else f"= '{names[0]}'"
+        rows = gaia.query(f"select {COLUMNS} from gaiadr4.gaia_source "
+                          f"where phot_bp_mean_mag < 15 and phot_variable_flag = 'VARIABLE' and phot_variable_best_class {listed}")
         return sorted(rows, key=lambda r: int(r["random_index"]))
 
     first, *rest = [kind(FIRST)] + [kind([n]) for n in THEN]

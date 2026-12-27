@@ -109,6 +109,7 @@ export function mountStage({ section, where, example, load, hero = false, onRead
       lang: getLang(),
       still: reduced.matches,
       host: card ? null : area,
+      tools: card ? null : section.querySelector<HTMLElement>('.tools'),
       repaint: () => paint(),
     };
     try {

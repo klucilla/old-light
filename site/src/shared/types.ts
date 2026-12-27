@@ -25,6 +25,11 @@ export interface Stage {
   readonly still: boolean;
   /** Where a scene may put a control of its own. Take it out again in `dispose`. Null when there is no page around. */
   readonly host: HTMLElement | null;
+  /**
+   * The row of buttons inside "How do we know?", next to "Save video". Anything that is not the picture, the sentence or the
+   * seal goes here. Use the class `pill`, and take it out again in `dispose`. Null on cards and in the video.
+   */
+  readonly tools: HTMLElement | null;
   /** Under reduced motion nothing paints by itself: call this when something of the scene's own changes. */
   readonly repaint: () => void;
 }

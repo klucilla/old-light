@@ -163,7 +163,7 @@ function how(name: string, x: Example): string {
       <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
       <h2 id="how-${name}">${both(HOW)}</h2>
       ${x.story.map((c) => `<p>${both(c)}</p>`).join('')}
-      <button class="pill" type="button" data-action="clip">${both({ en: 'Save video', pt: 'Salvar vídeo' })}</button>
+      <div class="tools"><button class="pill" type="button" data-action="clip">${both({ en: 'Save video', pt: 'Salvar vídeo' })}</button></div>
       ${(x.details ?? []).map((d) => `<h3>${both(d.title)}</h3>${d.text.map((c) => `<p>${both(c)}</p>`).join('')}${table(d.table)}`).join('\n      ')}
       <h3>${both({ en: 'What is real here', pt: 'O que é real aqui' })}</h3><p>${both(x.real)}</p>
       <h3>${both({ en: 'How this could be wrong', pt: 'Como isto pode estar errado' })}</h3>${items(x.limits)}

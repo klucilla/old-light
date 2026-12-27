@@ -156,7 +156,7 @@ body:has(.parade){overflow:hidden}
 .how::backdrop{background:rgba(19,14,22,.45)}
 .sheet{padding:26px max(20px,env(safe-area-inset-left)) 48px}
 .sheet .close{position:sticky;top:14px;float:right;margin:-8px 0 8px 12px}
-.sheet>.pill[data-action="clip"]{margin-top:20px}
+.sheet .tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .how h2{font-family:var(--antique);font-size:36px;line-height:1.1}
 .how h3{margin-top:40px;font-family:var(--antique);font-size:25px;line-height:1.15}
 .how p,.how ul{margin-top:12px;max-width:62ch}

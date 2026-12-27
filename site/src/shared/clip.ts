@@ -63,7 +63,7 @@ export async function makeClip(
   await fontsReady(4000);
   const stage: Stage = {
     example, w: W, h: H - HEAD - FOOT, dpr: SCALE, wide: false, cx: 0.5,
-    glass: hexToRgb(content.glass), lang, where: 'clip', still: false, host: null, repaint: () => {},
+    glass: hexToRgb(content.glass), lang, where: 'clip', still: false, host: null, tools: null, repaint: () => {},
   };
   const scene = await factory(stage);
   const c = makeCanvas(CLIP.w, CLIP.h), g = context(c);

@@ -68,7 +68,7 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 | `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml` | a sessão do módulo |
 | `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
 
-O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`example`, `w`, `h`, `cx`, `wide`, `lang`, `where`, `still`, `host`, `repaint`) e devolve:
+O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`example`, `w`, `h`, `cx`, `wide`, `lang`, `where`, `still`, `host`, `tools`, `repaint`) e devolve:
 
 - `drawOld(g, f)` e `drawNew(g, f)`: chamadas a cada quadro, já recortadas pela faixa. `f.t` é o tempo em segundos e `f.p` a posição da faixa, de 0 a 1.
 - `drawOver`, `path`, `rest` e `dispose`: opcionais. `path(t)` diz por onde a faixa anda sozinha.
@@ -87,6 +87,7 @@ O que ajuda:
 - O cartão é pequeno, cerca de 378 por 260 no celular, sem controles e com `wide` falso. Mantenha leve e confira se nada fica cortado.
 - Só o exemplo da tela e os vizinhos ficam acordados. Os outros param, e a cena recomeça do zero quando volta.
 - Controle próprio da cena, como a seta dos asteroides: ponha em `host` e tire em `dispose`. Se ele mudar algo com movimento reduzido, chame `repaint()`.
+- Botão extra não fica na tela do exemplo: ponha em `tools`, a fileira de botões de "Como sabemos?".
 - Setas para cima e para baixo e espaço são do desfile. Não use essas teclas na cena.
 - A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
 - `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.

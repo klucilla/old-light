@@ -72,10 +72,10 @@
     }
   ],
   "sources": [
-    { "label": { "en": "Harvard's glass plates (DASCH, Data Release 7)", "pt": "As chapas de vidro de Harvard (DASCH, DR7)" }, "url": "https://dasch.cfa.harvard.edu/" },
+    { "label": { "en": "The glass plates: Harvard Plate Stacks, Center for Astrophysics (DASCH, Data Release 7)", "pt": "As chapas de vidro: Harvard Plate Stacks, Center for Astrophysics (DASCH, DR7)" }, "url": "https://dasch.cfa.harvard.edu/" },
     { "label": { "en": "The light curve since 1842, with the peak of 1946 (Schaefer, 2023)", "pt": "A curva de luz desde 1842, com o pico de 1946 (Schaefer, 2023)" }, "url": "https://arxiv.org/abs/2303.04933" },
     { "label": { "en": "Measurements after 2014: ESA, Gaia, DPAC (DR4)", "pt": "Medidas depois de 2014: ESA, Gaia, DPAC (DR4)" }, "url": "https://www.cosmos.esa.int/web/gaia" },
-    { "label": { "en": "Colour photo: PS1 Science Consortium, through CDS Strasbourg", "pt": "Foto colorida: PS1 Science Consortium, pelo CDS de Estrasburgo" }, "url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/" },
+    { "label": { "en": "Colour photo: PS1 Science Consortium, through CDS Strasbourg (ODbL licence)", "pt": "Foto colorida: PS1 Science Consortium, pelo CDS de Estrasburgo (licença ODbL)" }, "url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/" },
     { "label": { "en": "Known variable stars: VSX, by the AAVSO", "pt": "Estrelas variáveis conhecidas: VSX, da AAVSO" }, "url": "https://vsx.aavso.org/" },
     { "label": { "en": "Steady stars: the standards of Landolt (1992)", "pt": "Estrelas estáveis: os padrões de Landolt (1992)" }, "url": "https://doi.org/10.1086/116242" }
   ]

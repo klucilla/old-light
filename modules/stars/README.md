@@ -39,4 +39,11 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - Pan-STARRS DR1 colour picture: PS1 Science Consortium, through CDS hips2fits, <https://alasky.cds.unistra.fr/hips-image-services/hips2fits>
 - VSX, AAVSO, <https://vsx.aavso.org/>. Landolt 1992, <https://doi.org/10.1086/116242>
 
+## Terms of the pictures
+
+Read on 27 December 2026.
+
+- **Plates:** Harvard lifted its access restrictions on DASCH data in 2024 and asks for [credit and citation](https://dasch.cfa.harvard.edu/citing/). [Harvard Library](https://library.harvard.edu/policy-access-digital-reproductions-works-public-domain) allows free use of its open reproductions of works in the public domain. We found no written licence that names the newer plates, so do not put these pictures under a licence of our own.
+- **Colour photo:** the CDS version is under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with credit to the PS1 Science Consortium and the CDS.
+
 `raw/` and `cache/` hold downloads. Git ignores both.

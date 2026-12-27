@@ -9,7 +9,7 @@ dependencies = ["numpy>=2.3"]
 [dependency-groups]
 dev = ["pytest>=9", "pytest-xdist>=3.8"]
 # Only to download and rebuild the site data. The answer key runs without it.
-build = ["astropy>=7"]
+build = ["astropy>=7", "pillow>=11"]
 # The same search on the graphics card
 gpu = ["wgpu>=0.33"]
 

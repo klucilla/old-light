@@ -93,6 +93,17 @@ test('five cards on the home page: one screen on a computer, two on a phone', as
   await expect(page).toHaveURL(/\/stars\/$/);
 });
 
+test('the name and the buttons share the top of the narrowest phone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'same page on both');
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const lang of ['en', 'pt']) {
+    await page.goto(`planets/?lang=${lang}`);
+    await page.waitForSelector(SCENE);
+    const name = (await page.locator('.ex .old .brand').first().boundingBox())!, bar = (await page.locator('.bar').boundingBox())!;
+    expect(name.x + name.width).toBeLessThanOrEqual(bar.x);
+  }
+});
+
 /** Which screen of the parade fills the window. */
 const onScreen = (page: Page) =>
   page.evaluate(() => [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top) < 2)?.id ?? 'between');

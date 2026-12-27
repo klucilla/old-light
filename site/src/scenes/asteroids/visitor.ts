@@ -11,11 +11,13 @@ const visitor: SceneFactory = async (s) => {
   const { w, h, wide } = s, home = s.where === 'home';
   const [data, both, one, near] = await Promise.all([table<Pair>('from-another-star/pair.json'), ...['both', 'first', 'near'].map((n) => picture(`from-another-star/${n}.webp`))]) as [Pair, HTMLImageElement, HTMLImageElement, HTMLImageElement];
   const middle: [number, number] = [(data.first[0] + data.second[0]) / 2, (data.first[1] + data.second[1]) / 2];
-  const lens = home ? h * 0.2 : wide ? Math.min(h * 0.17, 150) : Math.min(w * 0.23, h * 0.13);
-  const centre: [number, number] = [s.cx * w, h * (home ? 0.68 : wide ? 0.62 : 0.56)];
+  const lens = home ? h * 0.2 : wide ? Math.min(h * 0.17, 150) : Math.min(w * 0.23, (h - 40) * 0.13);
+  // On a short phone the note at the top takes the first 50 pixels: the lens starts below it
+  const gap = home ? 26 : wide ? 74 : Math.min(60, h * 0.18);
+  const centre: [number, number] = [s.cx * w, home ? h * 0.68 : wide ? h * 0.62 : Math.max(h * 0.56, 54 + 2 * lens + gap)];
   const fit = cover(s, data.w, data.h, middle, centre, wide ? 2 : 1.5);
   const at = (p: readonly [number, number]): [number, number] => [fit.x + p[0] * fit.k, fit.y + p[1] * fit.k];
-  const A = at(data.first), B = at(data.second), lx = centre[0], ly = centre[1] - lens - (home ? 26 : wide ? 74 : 60);
+  const A = at(data.first), B = at(data.second), lx = centre[0], ly = centre[1] - lens - gap;
 
   const old = glass(s, (g) => put(g, negative(one, 0.95), fit));
   const fresh = bake(s, (g) => {

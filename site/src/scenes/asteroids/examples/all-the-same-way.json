@@ -5,6 +5,10 @@
   },
   "seal": "known",
   "kind": "real",
+  "note": {
+    "en": "Real asteroids, drawn glow",
+    "pt": "Asteroides reais, brilho desenhado"
+  },
   "glass": "#cecfd0",
   "clipSeconds": 12,
   "story": [

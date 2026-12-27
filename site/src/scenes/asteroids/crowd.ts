@@ -30,7 +30,8 @@ const crowd: SceneFactory = async (s) => {
   // The square is larger than the screen: count the ones that are on it
   const here = rocks.filter((q) => q.x0 > 0 && q.x0 < w && q.y0 > 0 && q.y0 < h).length;
   const loop = REST + RUN + HOLD + FADE, unit = wide ? 1.25 : 1;
-  const words0: [number, number] = [w * (wide ? 0.62 : 0.5), h * (wide ? 0.16 : 0.2)];
+  // On a short phone the note at the top takes the first 50 pixels
+  const words0: [number, number] = [w * (wide ? 0.62 : 0.5), wide ? h * 0.16 : Math.max(h * 0.2, 78)];
   return {
     drawOld: (g) => {
       lay(g, s, old);

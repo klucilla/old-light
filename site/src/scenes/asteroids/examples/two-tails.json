@@ -5,6 +5,10 @@
   },
   "seal": "known",
   "kind": "real",
+  "note": {
+    "en": "Real photos, chosen colors",
+    "pt": "Fotos reais, cores escolhidas"
+  },
   "glass": "#d3cfc4",
   "clipSeconds": 12,
   "story": [

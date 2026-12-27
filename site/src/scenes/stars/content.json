@@ -1,31 +1,82 @@
 {
-  "kind": "drawing",
-  "note": { "en": "Drawing, not measurements", "pt": "Desenho, não são medidas" },
+  "kind": "real",
+  "note": { "en": "Real plates, drawn glow", "pt": "Chapas reais, brilho desenhado" },
   "name": { "en": "Stars", "pt": "Estrelas" },
   "question": { "en": "What has this star done in 130 years?", "pt": "O que esta estrela fez em 130 anos?" },
   "lines": [
     {
-      "en": "T Coronae Borealis exploded in 1866 and in 1946. The next explosion could come at any time.",
-      "pt": "T Coronae Borealis explodiu em 1866 e em 1946. A próxima explosão pode vir a qualquer momento."
-    },
-    {
-      "en": "Old Light joins Harvard's glass plates with today's telescopes to show the whole life of a star.",
-      "pt": "Old Light junta as chapas de vidro de Harvard com os telescópios de hoje e mostra a vida inteira de uma estrela."
+      "en": "For half a century this star was a tiny dot on Harvard's glass photographs. In February 1946 it exploded, and the cameras caught it.",
+      "pt": "Por meio século esta estrela foi um pontinho nas fotos de vidro de Harvard. Em fevereiro de 1946 ela explodiu, e as câmeras pegaram."
     }
   ],
   "glass": "#d8d6cc",
-  "clipSeconds": 11.5,
+  "clipSeconds": 11.8,
+  "details": [
+    {
+      "title": { "en": "The star was too bright for the glass", "pt": "A estrela era brilhante demais para a chapa" },
+      "text": [
+        {
+          "en": "On 4 February 1946 T Coronae Borealis was a small dot. By the morning of 9 February it had burnt a black blot into the glass, less than a day after the peak that astronomers estimate.",
+          "pt": "Em 4 de fevereiro de 1946, T Coronae Borealis era um pontinho. Na madrugada de 9 de fevereiro ela já tinha queimado uma mancha preta na chapa, menos de um dia depois do pico que os astrônomos estimam."
+        },
+        {
+          "en": "The plates show the explosion, but they cannot measure it. Each arrow on the curve means \"at least this bright\". The two round marks at the top are measurements made with a telescope and an electric light meter on 10 and 12 February. The very top is the peak that astronomers published, seen by eye.",
+          "pt": "As chapas mostram a explosão, mas não conseguem medir. Cada seta na curva quer dizer \"pelo menos isto\". As duas marcas redondas no alto são medidas feitas com telescópio e medidor elétrico de luz em 10 e 12 de fevereiro. O ponto mais alto é o pico publicado pelos astrônomos, visto a olho."
+        }
+      ]
+    },
+    {
+      "title": { "en": "Can this method tell a star that changes?", "pt": "Este método sabe quando uma estrela muda?" },
+      "text": [
+        {
+          "en": "We tried it on 20 stars with a known answer. We chose the stars and set the limits before looking at their curves.",
+          "pt": "Testamos com 20 estrelas de resposta conhecida. Escolhemos as estrelas e fixamos os limites antes de olhar as curvas delas."
+        }
+      ],
+      "table": {
+        "head": [
+          { "en": "Test", "pt": "Teste" },
+          { "en": "Right answers", "pt": "Acertos" }
+        ],
+        "rows": [
+          [{ "en": "Stars known to change", "pt": "Estrelas que mudam" }, { "en": "10 of 10", "pt": "10 de 10" }],
+          [{ "en": "Stars known to be steady", "pt": "Estrelas estáveis" }, { "en": "10 of 10", "pt": "10 de 10" }]
+        ]
+      }
+    }
+  ],
   "real": {
-    "en": "The star and the years of its explosions are real. The curve and the dots are a sketch, not measurements.",
-    "pt": "A estrela e os anos das explosões são reais. A curva e os pontos são um esboço, não são medidas."
+    "en": "The plates, the dates, the measurements and the colour photo are real. Contrast was raised so the stars show up. The glow in the dark sky is drawn: its size follows the measured brightness. In the dotted part of the curve we have no measurements, so the line joins the nearest ones.",
+    "pt": "As chapas, as datas, as medidas e a foto colorida são reais. O contraste foi aumentado para as estrelas aparecerem. O brilho no céu escuro é desenhado: o tamanho segue a luz medida. No trecho pontilhado da curva não temos medidas, então a linha une as mais próximas."
   },
   "limits": [
-    { "en": "A change of telescope or of plate can look like a change in the star.", "pt": "Trocar de telescópio ou de chapa pode parecer uma mudança na estrela." },
-    { "en": "Nobody knows when the next explosion comes. Many predicted dates have already passed.", "pt": "Ninguém sabe quando vem a próxima explosão. Muitas datas previstas já passaram." }
+    {
+      "en": "The small vertical bars on the curve are the margin of error. February 1946 is stretched on the axis, so that each day shows.",
+      "pt": "As barrinhas verticais na curva são a margem de erro. Fevereiro de 1946 está esticado no eixo, para cada dia aparecer."
+    },
+    {
+      "en": "Harvard used many cameras, and each one draws the same star at a different size. Compare it with the star at the lower right, which our test finds steady.",
+      "pt": "Harvard usou muitas câmeras, e cada uma desenha a mesma estrela com um tamanho. Compare com a estrela embaixo, à direita, que o nosso teste mostra estável."
+    },
+    {
+      "en": "The points after 2014 come from the Gaia satellite, which sees a different blue. We moved them all by the same amount, 0.88 magnitude, to match blue measurements made since 2015. A small jump between the two parts is not news.",
+      "pt": "Os pontos depois de 2014 vêm do satélite Gaia, que enxerga outro azul. Movemos todos pelo mesmo valor, 0,88 magnitude, para casar com medidas em azul feitas desde 2015. Um pequeno salto entre as duas partes não é novidade."
+    },
+    {
+      "en": "The plates end in 1989 and Gaia starts in 2014. In between, this curve is empty.",
+      "pt": "As chapas acabam em 1989 e o Gaia começa em 2014. No meio, esta curva fica vazia."
+    },
+    {
+      "en": "The star also exploded in 1866, before these plates. This curve stops in 2020, so it says nothing about today.",
+      "pt": "A estrela também explodiu em 1866, antes destas chapas. Esta curva para em 2020, então não diz nada sobre hoje."
+    }
   ],
   "sources": [
-    { "label": { "en": "T Coronae Borealis: the explosions of 1866 and 1946", "pt": "T Coronae Borealis: as explosões de 1866 e 1946" }, "url": "https://doi.org/10.1051/0004-6361/202556617" },
-    { "label": { "en": "When will it erupt next? (2026)", "pt": "Quando será a próxima? (2026)" }, "url": "https://arxiv.org/abs/2607.15245" },
-    { "label": { "en": "Harvard's glass plates (DASCH)", "pt": "As chapas de vidro de Harvard (DASCH)" }, "url": "https://dasch.cfa.harvard.edu/" }
+    { "label": { "en": "Harvard's glass plates (DASCH, Data Release 7)", "pt": "As chapas de vidro de Harvard (DASCH, DR7)" }, "url": "https://dasch.cfa.harvard.edu/" },
+    { "label": { "en": "The light curve since 1842, with the peak of 1946 (Schaefer, 2023)", "pt": "A curva de luz desde 1842, com o pico de 1946 (Schaefer, 2023)" }, "url": "https://arxiv.org/abs/2303.04933" },
+    { "label": { "en": "Measurements after 2014: ESA, Gaia, DPAC (DR4)", "pt": "Medidas depois de 2014: ESA, Gaia, DPAC (DR4)" }, "url": "https://www.cosmos.esa.int/web/gaia" },
+    { "label": { "en": "Colour photo: PS1 Science Consortium, through CDS Strasbourg", "pt": "Foto colorida: PS1 Science Consortium, pelo CDS de Estrasburgo" }, "url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/" },
+    { "label": { "en": "Known variable stars: VSX, by the AAVSO", "pt": "Estrelas variáveis conhecidas: VSX, da AAVSO" }, "url": "https://vsx.aavso.org/" },
+    { "label": { "en": "Steady stars: the standards of Landolt (1992)", "pt": "Estrelas estáveis: os padrões de Landolt (1992)" }, "url": "https://doi.org/10.1086/116242" }
   ]
 }

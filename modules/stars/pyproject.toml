@@ -4,10 +4,13 @@ version = "0.1.0"
 description = "Old Light: downloads, checks and builds the data for the stars scene"
 license = "Apache-2.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = ["numpy>=2.3"]
 
 [dependency-groups]
+# The images are only needed to rebuild the scene, not to run the answer key
+build = ["astropy>=7.1", "pillow>=11.3"]
 dev = ["pytest>=9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

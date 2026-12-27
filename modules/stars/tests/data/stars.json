@@ -1,0 +1,162 @@
+[
+  {
+    "name": "SS Cyg",
+    "ra": 325.67834,
+    "dec": 43.58608,
+    "kind": "dwarf nova",
+    "changes": true,
+    "entry": "APASS_J214242.8+433510"
+  },
+  {
+    "name": "U Gem",
+    "ra": 118.77171,
+    "dec": 22.00133,
+    "kind": "dwarf nova",
+    "changes": true,
+    "entry": "APASS_J075505.2+220005"
+  },
+  {
+    "name": "Z Cam",
+    "ra": 126.30492,
+    "dec": 73.11086,
+    "kind": "dwarf nova",
+    "changes": true,
+    "entry": "APASS_J082513.2+730639"
+  },
+  {
+    "name": "SU Tau",
+    "ra": 87.26554,
+    "dec": 19.07275,
+    "kind": "R CrB star, fades without warning",
+    "changes": true,
+    "entry": "APASS_J054903.7+190422"
+  },
+  {
+    "name": "AG Dra",
+    "ra": 240.42087,
+    "dec": 66.80283,
+    "kind": "symbiotic star",
+    "changes": true,
+    "entry": "APASS_J160141.0+664810"
+  },
+  {
+    "name": "Z And",
+    "ra": 353.4165,
+    "dec": 48.81833,
+    "kind": "symbiotic star",
+    "changes": true,
+    "entry": "T364520661"
+  },
+  {
+    "name": "RW Aur",
+    "ra": 76.95654,
+    "dec": 30.40144,
+    "kind": "young star",
+    "changes": true,
+    "entry": "APASS_J050749.6+302405"
+  },
+  {
+    "name": "RU Her",
+    "ra": 242.56046,
+    "dec": 25.07064,
+    "kind": "Mira, pulses in 486 days",
+    "changes": true,
+    "entry": "APASS_J161014.5+250414"
+  },
+  {
+    "name": "X Ari",
+    "ra": 47.12867,
+    "dec": 10.44589,
+    "kind": "RR Lyrae, pulses in 16 hours",
+    "changes": true,
+    "entry": "APASS_J030830.9+102645"
+  },
+  {
+    "name": "W Vir",
+    "ra": 201.50829,
+    "dec": -3.37872,
+    "kind": "Cepheid, pulses in 17 days",
+    "changes": true,
+    "entry": "APASS_J132602.0-032243"
+  },
+  {
+    "name": "113 466",
+    "ra": 325.36667,
+    "dec": 0.67056,
+    "kind": "standard star, steady to 0.0007 mag in 41 nights",
+    "changes": false,
+    "entry": "APASS_J214127.4+004016"
+  },
+  {
+    "name": "93 317",
+    "ra": 28.65833,
+    "dec": 0.71667,
+    "kind": "standard star, steady to 0.0007 mag in 28 nights",
+    "changes": false,
+    "entry": "APASS_J015437.7+004301"
+  },
+  {
+    "name": "100 280",
+    "ra": 133.4,
+    "dec": -0.61139,
+    "kind": "standard star, steady to 0.0008 mag in 47 nights",
+    "changes": false,
+    "entry": "APASS_J085335.5-003641"
+  },
+  {
+    "name": "102 1081",
+    "ra": 164.26667,
+    "dec": -0.21944,
+    "kind": "standard star, steady to 0.0009 mag in 50 nights",
+    "changes": false,
+    "entry": "APASS_J105704.0-001313"
+  },
+  {
+    "name": "97 351",
+    "ra": 89.40417,
+    "dec": 0.22833,
+    "kind": "standard star, steady to 0.0009 mag in 83 nights",
+    "changes": false,
+    "entry": "T011707271"
+  },
+  {
+    "name": "104 461",
+    "ra": 190.77917,
+    "dec": -0.53917,
+    "kind": "standard star, steady to 0.0010 mag in 74 nights",
+    "changes": false,
+    "entry": "APASS_J124306.0-003218"
+  },
+  {
+    "name": "107 1006",
+    "ra": 234.64167,
+    "dec": 0.23944,
+    "kind": "standard star, steady to 0.0010 mag in 51 nights",
+    "changes": false,
+    "entry": "APASS_J153833.4+001419"
+  },
+  {
+    "name": "109 71",
+    "ra": 266.025,
+    "dec": -0.41639,
+    "kind": "standard star, steady to 0.0010 mag in 42 nights",
+    "changes": false,
+    "entry": "APASS_J174406.8-002458"
+  },
+  {
+    "name": "115 271",
+    "ra": 355.67083,
+    "dec": 0.75278,
+    "kind": "standard star, steady to 0.0010 mag in 55 nights",
+    "changes": false,
+    "entry": "T058609791"
+  },
+  {
+    "name": "95 236",
+    "ra": 59.05417,
+    "dec": 0.14528,
+    "kind": "standard star, steady to 0.0010 mag in 31 nights",
+    "changes": false,
+    "entry": "APASS_J035613.3+000847"
+  }
+]

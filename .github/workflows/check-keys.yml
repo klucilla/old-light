@@ -1,0 +1,44 @@
+# Tries the three query keys, by hand: Actions, check-keys, Run workflow.
+# It writes only "ok" or "falhou" for each one. The keys and the answers never reach the log.
+name: check-keys
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check-keys:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: One small query with each key
+        shell: bash
+        env:
+          ADS: ${{ secrets.ADS }}
+          STARGLASS: ${{ secrets.STARGLASS }}
+          ATLAS: ${{ secrets.ATLAS }}
+        run: |
+          failed=0
+          # check <name> <header with the key> <what a good answer looks like> <query>
+          check() {
+            local name=$1 header=$2 good=$3
+            shift 3
+            # The header goes in through a pipe, so the key is not on a command line either.
+            if printf '%s\n' "$header" | curl -sf -m 60 --retry 2 -H @- "$@" 2>/dev/null |
+              node -e "process.exit((a => $good)(JSON.parse(require('fs').readFileSync(0, 'utf8'))) ? 0 : 1)" >/dev/null 2>&1; then
+              echo "$name ok"
+            else
+              echo "$name falhou"
+              failed=1
+            fi
+          }
+          check ADS "Authorization: Bearer $ADS" 'a.response.numFound > 0' \
+            'https://api.adsabs.harvard.edu/v1/search/query?q=star&rows=1'
+          check STARGLASS "x-api-key: $STARGLASS" 'Array.isArray(a) && a.length > 1' \
+            -H 'Content-Type: application/json' \
+            -d '{"refcat":"apass","ra_deg":239.87567,"dec_deg":25.92017,"radius_arcsec":20}' \
+            'https://api.starglass.cfa.harvard.edu/full/dasch/dr7/querycat'
+          check ATLAS "Authorization: Token $ATLAS" '!a.detail' \
+            'https://fallingstar-data.com/forcedphot/queuepositions.json'
+          exit $failed

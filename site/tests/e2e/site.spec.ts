@@ -43,7 +43,7 @@ for (const path of PAGES) {
     await page.keyboard.press('Home');
     expect(await position(page)).toBe(2);
     const box = (await page.locator('.stage').first().boundingBox())!;
-    const y = box.y + box.height * 0.6;
+    const y = box.y + box.height * (path ? 0.25 : 0.6); // clear of the buttons under the sentence, and of the stars of the home page
     await page.mouse.move(box.x + box.width * 0.3, y);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.7, y, { steps: 4 });

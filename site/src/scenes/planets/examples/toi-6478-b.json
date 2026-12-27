@@ -1,0 +1,116 @@
+{
+  "phrase": { "en": "Is this planet really in the dark?", "pt": "Este planeta está mesmo no escuro?" },
+  "seal": "possible-error",
+  "claim": "planets-toi-6478-b",
+  "kind": "drawing",
+  "note": { "en": "Real numbers, drawn planets", "pt": "Números reais, planetas desenhados" },
+  "glass": "#d3d5cf",
+  "clipSeconds": 10,
+  "story": [
+    { "en": "NASA's catalog says the planet TOI-6478 b gets almost no light. Its star should give it about a thousand times more.", "pt": "O catálogo da NASA diz que o planeta TOI-6478 b quase não recebe luz. A estrela dele deveria dar cerca de mil vezes mais." },
+    { "en": "A telescope saw the planet's shadow twice, four years apart, and a list took that gap as the planet's year. The real year has 34 days.", "pt": "Um telescópio viu a sombra do planeta duas vezes, com quatro anos de intervalo, e uma lista anotou esse intervalo como o ano do planeta. O ano real tem 34 dias." }
+  ],
+  "real": { "en": "The numbers and the sizes are real. Nobody has a photo of these planets: their colors and bands are drawn by code.", "pt": "Os números e os tamanhos são reais. Ninguém tem uma foto destes planetas: as cores e as faixas são desenhadas por código." },
+  "details": [
+    {
+      "title": { "en": "Four ways to work out the light", "pt": "Quatro contas para a mesma luz" },
+      "text": [
+        { "en": "Each one starts from different measurements. They land between 0.29 and 0.44 of the light Earth gets, all of them about a thousand times the catalog's 0.0003.", "pt": "Cada conta parte de medidas diferentes. Elas ficam entre 0,29 e 0,44 da luz que a Terra recebe, todas perto de mil vezes o 0,0003 do catálogo." }
+      ],
+      "table": {
+        "head": [
+          { "en": "What goes in", "pt": "O que entra na conta" },
+          { "en": "Light, Earth = 1", "pt": "Luz, Terra = 1" }
+        ],
+        "rows": [
+          [
+            { "en": "The planet's temperature in the discovery paper, 204 K, if it reflects nothing", "pt": "A temperatura do planeta no artigo da descoberta, 204 K, se ele não refletir nada" },
+            { "en": "0.29", "pt": "0,29" }
+          ],
+          [
+            { "en": "The star's radius and heat, with the orbit that its mass and the 34-day year give (0.126 AU)", "pt": "O raio e o calor da estrela, com a órbita que a massa dela e o ano de 34 dias dão (0,126 UA)" },
+            { "en": "0.34", "pt": "0,34" }
+          ],
+          [
+            { "en": "The star's radius and heat, with the orbit in the paper (0.1136 AU)", "pt": "O raio e o calor da estrela, com a órbita do artigo (0,1136 UA)" },
+            { "en": "0.42", "pt": "0,42" }
+          ],
+          [
+            { "en": "The star's brightness in the TESS catalog, with the orbit in the paper", "pt": "O brilho da estrela no catálogo do TESS, com a órbita do artigo" },
+            { "en": "0.44", "pt": "0,44" }
+          ]
+        ]
+      }
+    },
+    {
+      "title": { "en": "Where the 0.0003 comes from", "pt": "De onde vem o 0,0003" },
+      "text": [
+        { "en": "One row of the catalog joins numbers from different places. The 0.0003 comes from a list called ExoFOP, where it goes with a temperature of 37 K. The 204 K in the same row comes from the discovery paper.", "pt": "Uma linha do catálogo junta números de lugares diferentes. O 0,0003 vem de uma lista chamada ExoFOP, onde ele acompanha uma temperatura de 37 K. Os 204 K da mesma linha vêm do artigo da descoberta." },
+        { "en": "ExoFOP gives this planet a year of 1,462 days. That is the gap between the two shadows that the TESS telescope caught, and it holds 43 of the real 34-day years.", "pt": "O ExoFOP dá a este planeta um ano de 1.462 dias. É o intervalo entre as duas sombras que o telescópio TESS registrou, e nele cabem 43 dos anos reais, de 34 dias." },
+        { "en": "The wrong year explains only part of it. Alone, it would give about 0.002. We do not know how the list got to 0.0003.", "pt": "O ano errado explica só uma parte. Sozinho, ele daria cerca de 0,002. Não sabemos como a lista chegou a 0,0003." }
+      ]
+    },
+    {
+      "title": { "en": "It is not the only one", "pt": "Não é o único" },
+      "text": [
+        { "en": "We made the same check for 4,621 planets. In 383 the listed light is more than twice, or less than half, of what the star should give, and 150 of those values come from ExoFOP. Two computer programs feed that list, and each one seems to miss in its own way. The table counts the 800 planets that we could match to a program.", "pt": "Fizemos a mesma conta para 4.621 planetas. Em 383, a luz listada passa do dobro, ou não chega à metade, do que a estrela deveria dar, e 150 desses valores vêm do ExoFOP. Dois programas alimentam essa lista, e cada um parece errar de um jeito. A tabela conta os 800 planetas que conseguimos ligar a um programa." }
+      ],
+      "table": {
+        "head": [
+          { "en": "Program, and the likely reason", "pt": "Programa e motivo provável" },
+          { "en": "Off by over 2 times", "pt": "Mais de 2 vezes fora" }
+        ],
+        "rows": [
+          [
+            { "en": "SPOC. Somebody corrected the length of the year, but the light stayed as it was", "pt": "SPOC. Alguém corrigiu a duração do ano, mas a luz ficou como estava" },
+            { "en": "24 of 421", "pt": "24 de 421" }
+          ],
+          [
+            { "en": "QLP. The light seems to come from the shape of the shadow, which says little about distance", "pt": "QLP. A luz parece sair do formato da sombra, que diz pouco sobre a distância" },
+            { "en": "117 of 379", "pt": "117 de 379" }
+          ]
+        ]
+      }
+    },
+    {
+      "title": { "en": "The row of small planets", "pt": "A fileira de planetas pequenos" },
+      "text": [
+        { "en": "Eight real planets, picked because their listed size changed a lot: HD 97658 b, Kepler-24 b, Kepler-29 b, GJ 3470 b, Kepler-56 b, Kepler-51 c, Kepler-9 b and Kepler-9 c. The thin ring marks the size listed in 2012. The planets did not grow or shrink. The measurements changed.", "pt": "Oito planetas reais, escolhidos porque o tamanho listado mudou bastante: HD 97658 b, Kepler-24 b, Kepler-29 b, GJ 3470 b, Kepler-56 b, Kepler-51 c, Kepler-9 b e Kepler-9 c. O anel fino marca o tamanho listado em 2012. Os planetas não cresceram nem encolheram. As medidas é que mudaram." }
+      ]
+    }
+  ],
+  "limits": [
+    { "en": "The catalog mixes numbers from different papers. A mismatch is a possible error, not proof of one.", "pt": "O catálogo mistura números de artigos diferentes. Uma diferença é um possível erro, não a prova de um erro." },
+    { "en": "The two orbits we used, 0.1136 and 0.126 AU, are about two error margins apart. That can happen by chance and is not a mistake.", "pt": "As duas órbitas que usamos, 0,1136 e 0,126 UA, ficam a cerca de duas margens de erro uma da outra. Isso pode acontecer por acaso e não é um erro." },
+    { "en": "Nobody at ExoFOP has confirmed the likely reasons. They are our reading of the numbers.", "pt": "Ninguém do ExoFOP confirmou os motivos prováveis. Eles são a nossa leitura dos números." },
+    { "en": "The sizes from 2012 to 2023 come from one catalog and the size in 2026 from another, so part of the last change may be a change of source.", "pt": "Os tamanhos de 2012 a 2023 vêm de um catálogo e o de 2026 vem de outro. Por isso, parte da última mudança pode ser só troca de fonte." }
+  ],
+  "sources": [
+    {
+      "label": { "en": "TOI-6478 b in NASA's archive", "pt": "TOI-6478 b no arquivo da NASA" },
+      "url": "https://exoplanetarchive.ipac.caltech.edu/overview/TOI-6478%20b"
+    },
+    {
+      "label": { "en": "The discovery paper, Scott et al. 2025", "pt": "O artigo da descoberta, Scott et al. 2025" },
+      "url": "https://arxiv.org/abs/2504.06848"
+    },
+    {
+      "label": { "en": "ExoFOP, the list of TESS candidates", "pt": "ExoFOP, a lista de candidatos do TESS" },
+      "url": "https://exofop.ipac.caltech.edu/tess/target.php?id=332657786",
+      "credit": "This research has made use of the Exoplanet Follow-up Observation Program (ExoFOP; DOI: 10.26134/ExoFOP5) website, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+    },
+    {
+      "label": { "en": "Pagés Navarrete 2026, on wrong years in the TESS list (preprint)", "pt": "Pagés Navarrete 2026, sobre anos errados na lista do TESS (preprint)" },
+      "url": "https://arxiv.org/abs/2611.03019"
+    },
+    {
+      "label": { "en": "Open Exoplanet Catalogue, sizes from 2012 to 2023", "pt": "Open Exoplanet Catalogue, tamanhos de 2012 a 2023" },
+      "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue"
+    },
+    {
+      "label": { "en": "NASA's table, copy of 27 December 2026", "pt": "Tabela da NASA, cópia de 27 de dezembro de 2026" },
+      "url": "https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html",
+      "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+    }
+  ]
+}

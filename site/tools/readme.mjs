@@ -7,7 +7,7 @@
  * Start `npm run preview` first, then `node tools/readme.mjs [--port N]`.
  */
 import { execFile } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs, promisify } from 'node:util';
 import { chromium } from '@playwright/test';
@@ -51,7 +51,8 @@ async function hero() {
 }
 
 const scenes = ['planets', 'witness', 'stars', 'asteroids', 'worlds'].map(async (id) => {
-  const clip = [`${id}-clip.mp4`, `${id}-clip.webm`].map((f) => join(captures, f)).find(existsSync);
+  const [first] = JSON.parse(readFileSync(join(root, `site/src/scenes/${id}/content.json`), 'utf8')).examples;
+  const clip = [`${id}-${first}-clip.mp4`, `${id}-${first}-clip.webm`].map((f) => join(captures, f)).find(existsSync);
   if (!clip) return console.error(`No video of ${id}. Run: npm run capture -- ${id}`);
   await webp(['-i', clip], join(media, `${id}.webp`), 'fps=10,scale=360:-1:flags=lanczos', 55);
 });

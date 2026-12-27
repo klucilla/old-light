@@ -2,7 +2,7 @@
 import { bake, canvas, clamp, context, glow, inkRing, lay, mix, night, pixels, plate, say, smooth, TAU } from '../../shared/paint';
 import { ANTIQUE, HAND, INK, MODERN, SILVER, WHITE } from '../../shared/theme';
 import type { Ctx, SceneFactory } from '../../shared/types';
-import { dialControl, FASTEST, repaint, type Choice } from './dial';
+import { dialControl, FASTEST, type Choice } from './dial';
 import { openNight, restOfNight, Sum } from './night';
 
 const WORDS = {
@@ -23,7 +23,9 @@ const scene: SceneFactory = async (s) => {
   const targets = where === 'home' ? n.known.filter((o) => o.V < 22) : n.known;
   const total = () => (where === 'home' ? n.files.length && Math.min(36, n.ready) : n.ready);
 
-  const D = wide ? clamp(h * 0.2, 108, 156) : 104, gap = wide ? 20 : 12, foot = wide ? 86 : 66, top = where === 'page' && wide ? 78 : wide ? 34 : 12;
+  // A card has no light band to grab at the bottom, and little height
+  const card = where === 'home', D = card ? clamp(h * 0.25, 60, 104) : wide ? clamp(h * 0.2, 108, 156) : 104;
+  const gap = wide ? 20 : 12, foot = card ? 12 : wide ? 86 : 66, top = where === 'page' && wide ? 78 : wide ? 34 : 12;
   const rw = Math.min(w * (wide ? 0.53 : 0.9), ((h - top - gap - D - foot) * n.w) / n.h), rh = (rw * n.h) / n.w;
   const x = s.cx * w - rw / 2, y = top + Math.max(0, (h - top - gap - D - foot - rh) / 2), k = rw / n.w;
   const dx = x + D / 2, dy = y + rh + gap + D / 2;
@@ -158,7 +160,7 @@ const scene: SceneFactory = async (s) => {
 
   if (where === 'page' && !s.still) void restOfNight(n).catch((e) => console.info('Going on with fewer photos', e));
   if (s.still && where === 'page') await restOfNight(n);
-  const control = where === 'page' ? dialControl({ x: dx, y: dy, d: D, lang: s.lang, choice, targets, shown: () => [sum.vx || 0, sum.vy || 0], changed: () => s.still && repaint() }) : undefined;
+  const control = where === 'page' ? dialControl({ host: s.host, x: dx, y: dy, d: D, lang: s.lang, choice, targets, shown: () => [sum.vx || 0, sum.vy || 0], changed: () => s.still && s.repaint() }) : undefined;
 
   return {
     drawOld: (g, { t }) => {

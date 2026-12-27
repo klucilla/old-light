@@ -1,8 +1,7 @@
 import { getLang, onLang } from './i18n';
-import type { ModuleId } from './modules';
-import type { Content, SceneFactory, Text } from './types';
+import { loadExample, type ModuleId } from './modules';
+import type { SceneFactory, Text } from './types';
 
-const contents = import.meta.glob<Content>('../scenes/*/content.json', { import: 'default' });
 const IDLE: Text = { en: 'Save video', pt: 'Salvar vídeo' };
 const BUSY = (k: number): Text => ({ en: `Making the video, ${k}%`, pt: `Fazendo o vídeo, ${k}%` });
 const DONE: Text = { en: 'Video saved', pt: 'Vídeo salvo' };
@@ -11,17 +10,15 @@ const FAILED: Text = {
   pt: 'Este navegador não faz vídeos. Tente Chrome, Edge ou Safari',
 };
 
-/** Wires every copy of the "save video" button of a scene. */
-export function initClipButton(section: HTMLElement, id: ModuleId, load: () => Promise<SceneFactory>): void {
-  const buttons = [...section.querySelectorAll<HTMLButtonElement>('[data-action="clip"]')];
+/** Wires the "save video" button of one example. */
+export function initClipButton(section: HTMLElement, id: ModuleId, example: string, load: () => Promise<SceneFactory>): void {
+  const button = section.querySelector<HTMLButtonElement>('[data-action="clip"]')!;
   let state: Text = IDLE;
   let busy = false;
   const show = (text: Text) => {
     state = text;
-    for (const b of buttons) {
-      b.textContent = text[getLang()];
-      b.setAttribute('aria-disabled', String(busy));
-    }
+    button.textContent = text[getLang()];
+    button.setAttribute('aria-disabled', String(busy));
   };
   onLang(() => show(state));
 
@@ -30,11 +27,11 @@ export function initClipButton(section: HTMLElement, id: ModuleId, load: () => P
     busy = true;
     show(BUSY(0));
     try {
-      const [{ makeClip }, content, factory] = await Promise.all([import('./clip'), contents[`../scenes/${id}/content.json`]!(), load()]);
-      const { blob, extension } = await makeClip(factory, content, getLang(), (k) => show(BUSY(Math.round(k * 100))));
+      const [{ makeClip }, content, factory] = await Promise.all([import('./clip'), loadExample(id, example), load()]);
+      const { blob, extension } = await makeClip(factory, example, content, getLang(), (k) => show(BUSY(Math.round(k * 100))));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `old-light-${id}.${extension}`;
+      a.download = `old-light-${example}.${extension}`;
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
       busy = false;
@@ -46,5 +43,5 @@ export function initClipButton(section: HTMLElement, id: ModuleId, load: () => P
       show(FAILED);
     }
   };
-  for (const b of buttons) b.addEventListener('click', save);
+  button.addEventListener('click', save);
 }

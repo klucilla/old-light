@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const PAGES = ['', 'planets/', 'witness/', 'stars/', 'asteroids/', 'worlds/'];
-const SCENE = '.hero[data-ready="true"], .solo[data-ready="true"]';
+const SCENE = '.hero[data-ready="true"], .ex[data-ready="true"]';
 
 const position = (page: Page) => page.locator('.grip').first().getAttribute('aria-valuenow').then(Number);
 /** A cheap fingerprint of what the first canvas shows. */
@@ -77,12 +77,99 @@ for (const path of PAGES) {
   });
 }
 
-test('every scene on the home page starts when it comes near', async ({ page }) => {
+test('five cards on the home page: one screen on a computer, two on a phone', async ({ page }, info) => {
   await page.goto('');
-  for (const section of await page.locator('.m').all()) {
-    await section.scrollIntoViewIfNeeded();
-    await expect(section).toHaveAttribute('data-ready', 'true');
+  const cards = page.locator('.card');
+  await expect(cards).toHaveCount(5);
+  const { screens, narrow } = await page.locator('.cards').evaluate((e) => ({ screens: e.clientHeight / innerHeight, narrow: e.scrollWidth - e.clientWidth }));
+  expect(screens).toBeLessThanOrEqual(info.project.name === 'phone' ? 2.01 : 1.01);
+  expect(narrow).toBe(0);
+  for (const card of await cards.all()) {
+    await card.scrollIntoViewIfNeeded();
+    await expect(card).toHaveAttribute('data-ready', 'true');
+    await expect(card.locator('.grip')).toHaveCount(0);
   }
+  await cards.nth(2).locator('canvas').click(); // anywhere on the card
+  await expect(page).toHaveURL(/\/stars\/$/);
+});
+
+/** Which screen of the parade fills the window. */
+const onScreen = (page: Page) =>
+  page.evaluate(() => [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top) < 2)?.id ?? 'between');
+
+for (const path of PAGES.slice(1)) {
+  test(`${path} is a parade: down brings the next example, up brings it back`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForSelector(SCENE);
+    const ids = await page.locator('.parade>*').evaluateAll((all) => all.map((s) => s.id));
+    const p = await position(page);
+    for (const id of ids.slice(1)) {
+      await page.keyboard.press(id === 'end' ? 'Space' : 'ArrowDown');
+      await expect.poll(() => onScreen(page)).toBe(id);
+      if (id !== 'end') await expect(page.locator(`#${id}`)).toHaveAttribute('data-ready', 'true');
+      expect(page.url()).toContain(`#${id}`);
+    }
+    await expect(page.locator('.end .card')).toHaveAttribute('data-ready', 'true');
+    await expect(page.locator('.score')).toContainText(/We searched [\d,]+ .*(Candidates|Possible errors):\s\d+.*Confirmed by other people:\s\d+/s);
+    await page.keyboard.press('ArrowUp');
+    await expect.poll(() => onScreen(page)).toBe(ids.at(-2));
+    expect(p).toBeGreaterThan(0);
+  });
+
+  test(`${path} answers "How do we know?" with numbers, limits and sources`, async ({ page }) => {
+    await page.goto(path);
+    await page.waitForSelector(SCENE);
+    await page.locator('.ex').first().locator('.layer.old [data-action="how"]').click();
+    const how = page.locator('dialog[open]');
+    await expect(how).toBeVisible();
+    for (const title of ['What is real here', 'How this could be wrong', 'Sources']) await expect(how.getByRole('heading', { name: title })).toHaveCount(1);
+    expect(await how.evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
+    await page.keyboard.press('ArrowDown'); // scrolls the sheet, not the parade
+    expect(await onScreen(page)).not.toBe('end');
+    await how.locator('[data-action="close"]').click();
+    await expect(how).toHaveCount(0);
+  });
+}
+
+test('one turn of the wheel brings one example', async ({ page }, info) => {
+  test.skip(info.project.name === 'phone', 'phones have no wheel');
+  await page.goto('planets/');
+  await page.waitForSelector(SCENE);
+  await page.mouse.move(300, 300);
+  await page.mouse.wheel(0, 100);
+  await expect.poll(() => onScreen(page)).not.toBe(await page.locator('.ex').first().getAttribute('id'));
+  await expect.poll(() => onScreen(page)).not.toBe('between');
+  await page.mouse.wheel(0, -100);
+  await expect.poll(() => onScreen(page)).toBe(await page.locator('.ex').first().getAttribute('id'));
+});
+
+test('a finger going up brings the next example and leaves the light alone', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a touch screen');
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // so that only the finger can move the light
+  await page.goto('planets/');
+  await page.waitForSelector(SCENE);
+  const cdp = await page.context().newCDPSession(page);
+  const before = await position(page);
+  const finger = (y: number) => [{ x: 90, y }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: finger(600) });
+  for (let y = 580; y >= 440; y -= 20) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: finger(y) });
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  const second = await page.locator('.parade>*').nth(1).getAttribute('id');
+  await expect.poll(() => onScreen(page)).toBe(second);
+  expect(await position(page)).toBe(before);
+});
+
+test('"just watch" hides the controls and stops when asked', async ({ page }) => {
+  await page.goto('planets/');
+  await page.waitForSelector(SCENE);
+  const button = page.locator('[data-action="watch"]');
+  await button.click();
+  await expect(button).toHaveText('Stop', { useInnerText: true });
+  await expect(page.locator('.lang')).toBeHidden();
+  await expect(button).toBeInViewport();
+  await button.click();
+  await expect(button).toHaveText('Just watch', { useInnerText: true });
+  await expect(page.locator('.lang')).toBeVisible();
 });
 
 test('every internal link leads somewhere', async ({ page, request }) => {

@@ -37,6 +37,7 @@ const scene: SceneFactory = async (s) => {
   const size = !full ? 0.31 : wide ? (low ? 0.22 : 0.24) : low ? 0.17 : 0.19;
   const R = Math.min(w * (wide ? 0.17 : 0.27), h * size);
   const x = s.cx * w, y = h * (full ? (wide ? (low ? 0.3 : 0.32) : 0.29) : wide ? 0.43 : 0.38);
+  const short = !full && h < 300; // the card on a phone
   const least = low && !wide ? 26 : 34, under = low && !wide ? 18 : 22; // smallest number, and the gap to its caption
   // The home page stays light: it draws the planet without loading Three.js.
   const sphere = full ? sphere3d(s, R) : null; // loads while the data comes
@@ -76,9 +77,9 @@ const scene: SceneFactory = async (s) => {
     g.beginPath();
     g.arc(x, y, R, 0, TAU);
     g.stroke();
-    const z = clamp(R * 0.32, tape ? least : 38, 62), line = y + R + z * (tape ? 1.2 : 1.5);
+    const z = clamp(R * 0.32, tape ? least : short ? 30 : 38, 62), line = y + R + z * (tape || short ? 1.2 : 1.5);
     say(g, digits(energy.listed), left, line, `${z}px ${HAND}`, INK);
-    say(g, words.listed, left + 4, line + (tape ? under : 26), `17px ${ANTIQUE}`, SILVER);
+    say(g, words.listed, left + 4, line + (tape || short ? under : 26), `17px ${ANTIQUE}`, SILVER);
   });
 
   const fresh = bake(s, (g) => {
@@ -88,7 +89,7 @@ const scene: SceneFactory = async (s) => {
     glow(g, sx, sy, R * 0.42, '255,226,190', 1);
     const z = clamp(R * 0.32, least, 58), line = y + R + z * 1.2;
     say(g, `${words.about} ${digits(energy.expected)}`, right, line, `800 ${z}px ${MODERN}`, WHITE, 'right');
-    say(g, words.more, right, line + (tape ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
+    say(g, words.more, right, line + (tape || short ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
   });
 
   const ball = (await sphere) ?? sphere2d(R);

@@ -59,27 +59,40 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 
 | Onde | O quê | Quem mexe |
 | --- | --- | --- |
-| `site/src/scenes/<pasta>/scene.ts` | O desenho da cena, antigo e novo | a sessão do módulo |
-| `site/src/scenes/<pasta>/content.json` | Todo o texto da página, nas duas línguas | a sessão do módulo |
-| `site/public/data/<pasta>/` | Dados leves. Endereço com `dataUrl('<pasta>', 'arquivo')`, de `shared/modules.ts` | a sessão do módulo |
+| `site/src/scenes/<pasta>/content.json` | A página: pergunta do cartão, ordem do desfile e números do placar | a sessão do módulo |
+| `site/src/scenes/<pasta>/examples/<nome>.json` | Um arquivo por exemplo: frase, selo, "Como sabemos?", limites e fontes, nas duas línguas | a sessão do módulo |
+| `site/src/scenes/<pasta>/scene.ts` | O desenho, antigo e novo. Uma função só, que recebe o nome do exemplo em `stage.example` | a sessão do módulo |
+| `site/public/data/<pasta>/<nome>/` | Dados leves do exemplo, até 1,5 MB. Endereço com `dataUrl('<pasta>', '<nome>/arquivo')`, de `shared/modules.ts`. O primeiro exemplo de cada página usa a raiz da pasta | a sessão do módulo |
 | `modules/<pasta>/` | Python com uv. Bruto em `raw/` ou `cache/`, gabarito em `tests/` | a sessão do módulo |
 | `modules/<pasta>/hunts/` | A regra de cada caçada, com commit antes de olhar, e a tabela do que foi conferido | a sessão do módulo |
 | `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml` | a sessão do módulo |
 | `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
 
-O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`w`, `h`, `cx`, `wide`, `lang`, `where`, `still`) e devolve:
+O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`example`, `w`, `h`, `cx`, `wide`, `lang`, `where`, `still`, `host`, `repaint`) e devolve:
 
 - `drawOld(g, f)` e `drawNew(g, f)`: chamadas a cada quadro, já recortadas pela faixa. `f.t` é o tempo em segundos e `f.p` a posição da faixa, de 0 a 1.
 - `drawOver`, `path`, `rest` e `dispose`: opcionais. `path(t)` diz por onde a faixa anda sozinha.
 
+Para pôr um exemplo no desfile:
+
+1. Crie `examples/<nome>.json` e ponha o nome na lista `examples` de `content.json`, na ordem do desfile. O nome vira endereço: `/stars/#mira`. O primeiro da lista também é o cartão da home.
+2. Em `scene.ts`, escolha o desenho por `stage.example`.
+3. A frase (`phrase`) é o único texto da tela: até 90 letras, de preferência uma pergunta. Número, nome de catálogo e explicação vão para "Como sabemos?".
+4. `seal` é `known`, `candidate` ou `possible-error`. Os dois últimos pedem `claim`, com o nome do arquivo em `claims/`.
+5. O placar: `hunt.searched` conta só o que foi procurado de verdade, com regra escrita antes. `hunt.record` aponta para a tabela do que foi conferido. Candidatos e confirmados saem sozinhos de `claims/`.
+
 O que ajuda:
 
-- A mesma função desenha a página, a prévia na home (`where === 'home'`, mantenha leve) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
+- A mesma função desenha a página, o cartão (`where === 'home'`) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
+- O cartão é pequeno, cerca de 378 por 260 no celular, sem controles e com `wide` falso. Mantenha leve e confira se nada fica cortado.
+- Só o exemplo da tela e os vizinhos ficam acordados. Os outros param, e a cena recomeça do zero quando volta.
+- Controle próprio da cena, como a seta dos asteroides: ponha em `host` e tire em `dispose`. Se ele mudar algo com movimento reduzido, chame `repaint()`.
+- Setas para cima e para baixo e espaço são do desfile. Não use essas teclas na cena.
 - A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
 - `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.
 - Three.js: `gpuLayer`, em `shared/gpu.ts`. Usa WebGPU e cai para WebGL 2. Devolve `null` se o aparelho não tem placa de vídeo ou se demora mais de 2 segundos, então toda cena 3D precisa de uma versão 2D. Teste os planos B com `?gpu=webgl` e `?gpu=none`. Exemplo em `scenes/planets/scene.ts`.
-- Fonte que pede uma frase de crédito: copie a frase oficial, sem mudar nada, para a seção `Sources` do README do módulo e para o campo `credit` da fonte, em `content.json`.
-- Quando a cena usar só dado real, troque `kind` para `real` em `content.json` e tire a `note`. Enquanto houver desenho ou simulação, o aviso fica.
+- Fonte que pede uma frase de crédito: copie a frase oficial, sem mudar nada, para a seção `Sources` do README do módulo e para o campo `credit` da fonte, no arquivo do exemplo.
+- Quando a cena usar só dado real, troque `kind` para `real` no arquivo do exemplo e tire a `note`. Enquanto houver desenho ou simulação, o aviso fica.
 
 ## Comandos
 
@@ -95,7 +108,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm
 Antes do PR, com o `preview` no ar:
 
 - `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura.
-- `npm run capture -- planets --port 5171` tira as fotos de computador e celular e salva o vídeo em `captures/`. Abra e olhe.
+- `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. O cartão da home: `npm run capture -- home`. Abra e olhe.
 - `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR.
 
 ## Git

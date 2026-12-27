@@ -10,4 +10,4 @@ Copy `_template.yaml` to `<module>-<short-name>.yaml`. The site tests read every
 - `possible-error`: a published number does not add up
 - `withdrawn`: we checked further and it does not hold
 
-There is no `confirmed`. Other people confirm, we don't.
+There is no `confirmed`. Other people confirm, we don't. When someone else does, list them in `confirmed_by`, with a link to what they published. The scoreboard on the site counts these files: every claim that is not withdrawn, and those that have a `confirmed_by`.

@@ -7,6 +7,8 @@ export type Ctx = CanvasRenderingContext2D;
 
 /** Everything a scene needs to know about where it is being drawn. Sizes are in CSS pixels. */
 export interface Stage {
+  /** Which example to draw: the name of its file in `examples/`. */
+  readonly example: string;
   readonly w: number;
   readonly h: number;
   readonly dpr: number;
@@ -17,10 +19,14 @@ export interface Stage {
   /** Colour of the glass plate on the old side. */
   readonly glass: Rgb;
   readonly lang: Lang;
-  /** `home` is a preview: keep it light. `clip` is the saved video. */
+  /** `home` is a small card with no controls: keep it light. `clip` is the saved video. */
   readonly where: 'home' | 'page' | 'clip';
   /** True when the visitor asked for reduced motion: show the final state, do not animate. */
   readonly still: boolean;
+  /** Where a scene may put a control of its own. Take it out again in `dispose`. Null when there is no page around. */
+  readonly host: HTMLElement | null;
+  /** Under reduced motion nothing paints by itself: call this when something of the scene's own changes. */
+  readonly repaint: () => void;
 }
 
 export interface Frame {
@@ -54,21 +60,52 @@ export interface Table {
   rows: Text[][];
 }
 
-/** `src/scenes/<folder>/content.json`: every word on a module's page. */
-export interface Content {
-  /** `drawing` and `simulation` must carry a note, which shows on the stage. */
+/**
+ * `known`: other people had already found it. `candidate`: it is on no list we know of.
+ * `possible-error`: a published number does not add up.
+ */
+export type Seal = 'known' | 'candidate' | 'possible-error';
+
+/** `src/scenes/<folder>/content.json`: what belongs to the whole page. */
+export interface ModuleContent {
+  name: Text;
+  /** The question of the card on the home page. */
+  question: Text;
+  /** Names of the files in `examples/`, in the order of the parade. The first one is also the card on the home page. */
+  examples: string[];
+  /** The scoreboard. Candidates and confirmations are counted from `claims/` when the site is built. */
+  hunt: {
+    /** How many were searched for something new. Zero is fine. Tests on known things do not count. */
+    searched: number;
+    /** What was counted: "planets", "pieces of sky". It comes right after the number. */
+    what: Text;
+    /** Path in the repository of the table with everything that was searched. */
+    record: string;
+  };
+}
+
+/** `src/scenes/<folder>/examples/<name>.json`: one screen of the parade. */
+export interface Example {
+  /** The only sentence on the screen, up to 90 characters. */
+  phrase: Text;
+  seal: Seal;
+  /** For anything that is not `known`: the id of its file in `claims/`. */
+  claim?: string;
+  /** `drawing` and `simulation` must carry a note, which shows on the picture. */
   kind: 'drawing' | 'simulation' | 'real';
   note?: Text;
-  name: Text;
-  question: Text;
-  /** Two sentences or so that anyone understands. */
-  lines: Text[];
   /** Hex colour of the glass plate. */
   glass: string;
+  /** Length of the saved video, and how long "just watch" stays here. */
   clipSeconds: number;
-  /** What on the page is real and what is not. */
-  real: Text;
+
+  /* The rest opens with "How do we know?" */
+  /** Two sentences or so that anyone understands. */
+  story: Text[];
+  /** The numbers. */
   details?: { title: Text; text: Text[]; table?: Table }[];
+  /** What on the screen is real and what is not. */
+  real: Text;
   limits: Text[];
   /** `credit` is the sentence that the source asks for: official text, copied without changes and never translated. */
   sources: { label: Text; url: string; credit?: string }[];

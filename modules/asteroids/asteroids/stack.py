@@ -91,7 +91,7 @@ def grid(limits: tuple[float, float], step: float) -> np.ndarray:
     return np.arange(limits[0], limits[1] + step / 2, step)
 
 
-def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list[dict]:
+def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0, step=STEP) -> list[dict]:
     """Tries every speed and returns the separate tracks above `floor`, brightest first."""
     order = np.argsort(p.hours)
     blocks = np.array_split(order, max(1, round(len(p) / BLOCK)))
@@ -114,10 +114,10 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list
                     if not uniform:
                         add(w, p.weight[k], sx, sy)
                 sums.append((s, w))
-            for vx in grid(west, STEP):
+            for vx in grid(west, step):
                 if not cx - coarse / 2 <= vx < cx + coarse / 2:
                     continue
-                for vy in grid(south, STEP):
+                for vy in grid(south, step):
                     if not cy - coarse / 2 <= vy < cy + coarse / 2:
                         continue
                     halves = [[np.zeros(shape, "f4"), np.zeros(shape, "f4")] for _ in range(2)]
@@ -140,13 +140,16 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list
 def separate(hits: list[tuple], reach: float) -> list[dict]:
     """Many neighbouring guesses light up for one object. Keep the best of each family."""
     kept: list[dict] = []
-    for snr, x, y, vx, vy, a, b in sorted(hits, reverse=True):
+    left = np.array(sorted(hits, reverse=True), "f8").reshape(-1, 7)
+    times = np.linspace(-reach, reach, 25)
+    while len(left):
+        snr, x, y, vx, vy, a, b = left[0].tolist()
+        kept.append({"snr": snr, "x": int(x), "y": int(y), "vx": vx, "vy": vy, "first": a, "second": b})
         # the same light if the two tracks come within a few pixels at any time of the night
-        if not any(
-            min(np.hypot(x - o["x"] + (vx - o["vx"]) * t, y - o["y"] + (vy - o["vy"]) * t) for t in np.linspace(-reach, reach, 25)) < 5
-            for o in kept
-        ):
-            kept.append({"snr": snr, "x": x, "y": y, "vx": vx, "vy": vy, "first": a, "second": b})
+        near = np.full(len(left), np.inf)
+        for t in times:
+            np.minimum(near, np.hypot(left[:, 1] - x + (left[:, 3] - vx) * t, left[:, 2] - y + (left[:, 4] - vy) * t), out=near)
+        left = left[near >= 5]
     return kept
 
 

@@ -1,0 +1,278 @@
+"""The hunt of hunts/nearby-supernovas.md: is the supernova in a ZTF photo from before its first detection in the TNS?
+
+    uv run python -m witness.hunt control     # windows A and B. This comes first
+    uv run python -m witness.hunt cut         # the cut that the false alarms allow, commit it before the next step
+    uv run python -m witness.hunt search      # the window before T0
+
+Nothing is written in raw/: each cutout is measured in memory and only the numbers stay, one line per photo.
+It picks up where it stopped.
+"""
+import csv
+import io
+import json
+import sys
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import warnings
+from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+from astropy.io import fits
+from astropy.time import Time
+from astropy.wcs import WCS
+from scipy.ndimage import map_coordinates, shift
+from scipy.signal import fftconvolve
+
+HOME = Path(__file__).parents[1]
+LIST, PHOTOS = HOME / "hunts" / "nearby-supernovas-list.csv", HOME / "hunts" / "nearby-supernovas-photos.csv"
+CUT = HOME / "hunts" / "nearby-supernovas-cut.json"
+CACHE = HOME / "cache" / "hunt"
+AGENT = {"User-Agent": "Mozilla/5.0 (research script)"}
+SCI = "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci"
+WINDOWS = {"A": (-395, -365), "B": (-425, -395), "hunt": (-30, -1 / 24)}  # days from T0
+MOST, SIZE, ZERO = 60, "3arcmin", 25.0
+RING, NEAR, SPOTS = (8.0, 40.0), 1.5, 20  # arcseconds, arcseconds, empty spots per photo
+FAKES = (17.0, 18.0, 19.0, 20.0, 21.0)
+FIELDS = ["name", "window", "pid", "exposure", "days", "mjd", "exptime", "band", "field", "ccd", "q", "seeing", "status", "zp", "flux", "noise", "away", "spots", "fakes"]
+
+
+class NoAnswer(Exception):
+    """The archive did not answer. It is not the same as answering that it has nothing."""
+
+
+def ask(url: str, tries: int = 9) -> bytes | None:
+    """None when the archive says there is no such file. It answers 503 when it is busy, so wait and ask again."""
+    for n in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=90) as r:
+                return r.read()
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                return None
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            pass
+        time.sleep(min(3 * 1.6**n, 45))
+    raise NoAnswer(url)
+
+
+def kept(name: str, url: str) -> bytes:
+    path = CACHE / name
+    if not path.exists():
+        data = ask(url)
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data or b"")
+    return path.read_bytes()
+
+
+def position(name: str, ra: float, dec: float) -> tuple[float, float]:
+    """Where the public ZTF alerts put it, or the position of the list. The dates of the alerts are not shown here."""
+    query = urllib.parse.urlencode({"ra": ra, "dec": dec, "radius": 3})
+    items = json.loads(kept(f"alerts-{name}.json", f"https://api.alerce.online/ztf/v1/objects?{query}") or b"{}").get("items", [])
+    if not items:
+        return ra, dec
+    return float(np.median([i["meanra"] for i in items])), float(np.median([i["meandec"] for i in items]))
+
+
+def photos(name: str, ra: float, dec: float, t0: float, window: str) -> list[dict]:
+    """Every photo of the window that covers the point, at most MOST of them."""
+    start, end = (t0 + d + 2400000.5 for d in WINDOWS[window])
+    query = urllib.parse.urlencode({
+        "POS": f"{ra},{dec}", "ct": "csv", "WHERE": f"obsjd>{start:.5f} AND obsjd<{end:.5f}",
+        "COLUMNS": "pid,expid,obsjd,exptime,filefracday,field,filtercode,ccdid,imgtypecode,qid,seeing",
+    })
+    text = kept(f"photos-{name}-{window}.csv", f"https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?{query}").decode()
+    rows = [r for r in csv.DictReader(io.StringIO(text)) if float(r["obsjd"]) + float(r["exptime"]) / 86400 < end]
+    rows.sort(key=lambda r: float(r["obsjd"]))
+    if len(rows) > MOST:
+        rows = rows[-MOST:] if window == "hunt" else [rows[i] for i in np.linspace(0, len(rows) - 1, MOST).round().astype(int)]
+    return rows
+
+
+def fit(image: np.ndarray, psf: np.ndarray) -> np.ndarray:
+    """For every pixel, the brightness of a star centred there: a least squares fit of the point shape."""
+    return fftconvolve(image, psf[::-1, ::-1], mode="same") / float((psf**2).sum())
+
+
+def look(fitted: np.ndarray, x: float, y: float, step: float) -> tuple[float, float]:
+    """The fit at the point, and how many arcseconds away the nearest peak is."""
+    n = 3.0 / step
+    gy, gx = np.mgrid[-n : n + 0.01 : 0.2, -n : n + 0.01 : 0.2]
+    near = map_coordinates(fitted, [y + gy, x + gx], order=3, mode="nearest")
+    near[np.hypot(gx, gy) > n] = -np.inf
+    top = np.unravel_index(np.argmax(near), near.shape)
+    return float(map_coordinates(fitted, [[y], [x]], order=3, mode="nearest")[0]), float(np.hypot(gx[top], gy[top]) * step)
+
+
+def measure(image: np.ndarray, head: fits.Header, psf: np.ndarray, ra: float, dec: float, seed: int) -> dict:
+    """The numbers of one photo, all on the scale where magnitude is ZERO - 2.5 log10(flux)."""
+    x, y = (float(v) for v in WCS(head).all_world2pix(ra, dec, 0))
+    bad = ~np.isfinite(image) | (image < -9000)
+    step = 1.012
+    j, i = np.mgrid[0 : image.shape[0], 0 : image.shape[1]]
+    r = np.hypot(i - x, j - y) * step
+    if not (8 < x < image.shape[1] - 9 and 8 < y < image.shape[0] - 9) or bad[r < 4].any():
+        return {"status": "unusable at the spot"}
+    clean = np.where(bad, 0, image).astype("f8")
+    scale = 10 ** (0.4 * (ZERO - head["MAGZP"]))
+    fitted = fit(clean, psf)
+    ring = (r > RING[0]) & (r < RING[1]) & ~bad
+    middle = float(np.median(fitted[ring]))
+    noise = float(1.4826 * np.median(np.abs(fitted[ring] - middle)))
+    if ring.sum() < 500 or noise <= 0:
+        return {"status": "unusable around it"}
+    flux, away = look(fitted, x, y, step)
+    dice = np.random.default_rng(seed)
+    spots, fakes = [], {}
+    for k in range(SPOTS + len(FAKES)):
+        while True:
+            d, a = RING[0] + (RING[1] - RING[0]) * dice.random() ** 0.5, 2 * np.pi * dice.random()
+            sx, sy = x + d / step * np.cos(a), y + d / step * np.sin(a)
+            if 14 < sx < image.shape[1] - 15 and 14 < sy < image.shape[0] - 15:
+                break
+        if k < SPOTS:
+            f, e = look(fitted, sx, sy, step)
+        else:
+            m = FAKES[k - SPOTS]
+            star = np.zeros_like(clean)
+            cx, cy, h = round(sx), round(sy), psf.shape[0] // 2
+            x0, y0 = max(cx - h, 0), max(cy - h, 0)
+            part = shift(psf, (sy - cy, sx - cx), order=3)[y0 - cy + h : image.shape[0] - cy + h, x0 - cx + h : image.shape[1] - cx + h]
+            star[y0 : y0 + part.shape[0], x0 : x0 + part.shape[1]] = part * 10 ** (0.4 * (head["MAGZP"] - m))
+            f, e = look(fit(clean + star, psf), sx, sy, step)
+        pair = [round((f - middle) / noise, 2), round(e, 2)]
+        spots.append(pair) if k < SPOTS else fakes.__setitem__(FAKES[k - SPOTS], pair)
+    return {"status": "ok", "zp": round(head["MAGZP"], 3), "flux": round((flux - middle) * scale, 3), "noise": round(noise * scale, 3), "away": round(away, 2),
+            "spots": json.dumps(spots, separators=(",", ":")), "fakes": json.dumps(fakes, separators=(",", ":"))}
+
+
+def address(p: dict) -> str:
+    day = p["filefracday"]
+    return f"{SCI}/{day[:4]}/{day[4:8]}/{day[8:]}/ztf_{day}_{int(p['field']):06d}_{p['filtercode']}_c{int(p['ccdid']):02d}_{p['imgtypecode']}_q{p['qid']}"
+
+
+def difference(p: dict, ra: float, dec: float, size: str = SIZE) -> tuple[np.ndarray, fits.Header] | None:
+    data = ask(f"{address(p)}_scimrefdiffimg.fits.fz?center={ra:.6f},{dec:.6f}&size={size}&gzip=false")
+    if not data:
+        return None
+    with fits.open(io.BytesIO(data)) as f:
+        hdu = next(h for h in f if h.data is not None)
+        return hdu.data.astype("f4"), hdu.header
+
+
+def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> dict:
+    mjd = float(p["obsjd"]) - 2400000.5
+    row = {"name": name, "window": window, "pid": p["pid"], "exposure": p["filefracday"], "days": round(mjd - t0, 4), "mjd": round(mjd, 5), "exptime": p["exptime"],
+           "band": p["filtercode"], "field": p["field"], "ccd": p["ccdid"], "q": p["qid"], "seeing": p["seeing"]}
+    found = difference(p, ra, dec)
+    shape = ask(f"{address(p)}_diffimgpsf.fits") if found else None
+    if not found or not shape:
+        return row | {"status": "no difference image"}
+    with fits.open(io.BytesIO(shape)) as f:
+        psf = f[0].data.astype("f8")
+    return row | measure(*found, psf / psf.sum(), ra, dec, seed=int(p["pid"]) % 2**32)
+
+
+def supernovas(path: Path = LIST) -> list[dict]:
+    with path.open(encoding="utf8") as f:
+        return [s | {"ra": float(s["ra"]), "dec": float(s["dec"]), "mjd0": float(Time(s["t0"]).mjd)} for s in csv.DictReader(f)]
+
+
+def read(path: Path = PHOTOS) -> list[dict]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf8") as f:
+        return list(csv.DictReader(f))
+
+
+def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6) -> None:
+    done = {(r["name"], r["window"], r["pid"]) for r in read(path)}
+    lock, trouble = threading.Lock(), []
+    new = not path.exists()
+    with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
+        out = csv.DictWriter(f, FIELDS, lineterminator="\n")
+        if new:
+            out.writeheader()
+
+        def work(job: tuple) -> None:
+            try:
+                row = one(*job)
+            except (NoAnswer, OSError) as error:
+                trouble.append((job[0], job[1], str(error)[:120]))
+                return
+            with lock:
+                out.writerow(row)
+                f.flush()
+
+        jobs = []
+        for s in targets:
+            try:
+                ra, dec = position(s["name"], s["ra"], s["dec"])
+                for w in windows:
+                    rows = photos(s["name"], ra, dec, s["mjd0"], w)
+                    jobs += [(s["name"], w, p, ra, dec, s["mjd0"]) for p in rows if (s["name"], w, p["pid"]) not in done]
+            except NoAnswer as error:
+                trouble.append((s["name"], "list of photos", str(error)[:120]))
+        print(len(jobs), "photos to measure", flush=True)
+        for n, _ in enumerate(pool.map(work, jobs), 1):
+            if n % 100 == 0:
+                print(n, "of", len(jobs), len(trouble), "without answer", flush=True)
+    print("without answer:", len(trouble), trouble[:5])
+
+
+def signals(rows: list[dict]) -> list[dict]:
+    """Adds `snr` to each usable photo: brightness minus the zero level of window A, over the noise. And `zero`, whether there was one."""
+    rows = [r for r in rows if r["status"] == "ok"]
+    level = defaultdict(list)
+    for r in rows:
+        if r["window"] == "A":
+            level[r["name"], r["field"], r["ccd"], r["q"], r["band"]].append((r["pid"], float(r["flux"])))
+    for r in rows:
+        others = [f for pid, f in level[r["name"], r["field"], r["ccd"], r["q"], r["band"]] if pid != r["pid"]]
+        r["zero"] = len(others) >= 3
+        r["snr"] = (float(r["flux"]) - (np.median(others) if r["zero"] else 0)) / float(r["noise"])
+    return rows
+
+
+def hits(rows: list[dict], window: str, cut: float) -> list[dict]:
+    """Photos of the window that pass the cut of the rule. `rows` comes from `signals`."""
+    loudest = defaultdict(lambda: -np.inf)
+    for r in rows:
+        if r["window"] == "A":
+            loudest[r["name"]] = max(loudest[r["name"]], r["snr"])
+    return [r for r in rows if r["window"] == window and r["snr"] >= cut and float(r["away"]) <= NEAR and r["snr"] > loudest[r["name"]]]
+
+
+def choose_cut() -> None:
+    """Raises the cut until window B, scaled to the size of the hunt, promises less than one false hit."""
+    rows = signals(read())
+    if any(r["window"] == "hunt" for r in rows):
+        raise SystemExit("The hunt window is already open. The cut had to come first")
+    b = [r for r in rows if r["window"] == "B"]
+    size = sum(len(photos(s["name"], *position(s["name"], s["ra"], s["dec"]), s["mjd0"], "hunt")) for s in supernovas())
+    cut = 5.0
+    while (false := len(hits(rows, "B", cut))) * size / len(b) >= 1:
+        print(cut, false, [(r["name"], r["exposure"], round(r["snr"], 1), r["zero"]) for r in hits(rows, "B", cut)][:8])
+        cut += 0.5
+    spots = [p for r in rows for p in json.loads(r["spots"])]
+    answer = {"cut": cut, "photos_in_b": len(b), "hits_in_b": false, "photos_to_search": size, "expected_false_hits": round(false * size / len(b), 2),
+              "empty_spots": len(spots), "hits_in_empty_spots": sum(s >= cut and e <= NEAR for s, e in spots)}
+    CUT.write_text(json.dumps(answer, indent=1) + "\n", encoding="utf8", newline="\n")
+    print(answer)
+
+
+if __name__ == "__main__":
+    warnings.filterwarnings("ignore")
+    match sys.argv[1]:
+        case "control":
+            run(["A", "B"], supernovas())
+        case "cut":
+            choose_cut()
+        case "search":
+            if not CUT.exists():
+                raise SystemExit("First the control and the cut")
+            run(["hunt"], supernovas())

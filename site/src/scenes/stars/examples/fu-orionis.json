@@ -1,0 +1,172 @@
+{
+  "phrase": {
+    "en": "A star lit up in 1936 and never went out. What switched it on?",
+    "pt": "Uma estrela acendeu em 1936 e nunca mais apagou. Quem ligou?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real plates, drawn glow",
+    "pt": "Chapas reais, brilho desenhado"
+  },
+  "glass": "#d8d6cc",
+  "clipSeconds": 13.2,
+  "story": [
+    {
+      "en": "FU Orionis is a baby star. Around 1936 gas began to pour onto it from the disc around it, and it has been shining ever since.",
+      "pt": "FU Orionis é uma estrela bebê. Por volta de 1936, o gás do disco em volta dela começou a cair nela sem parar, e desde então ela brilha."
+    },
+    {
+      "en": "The fan of light above it was there all along: a cloud of dust, dark until the star lit it.",
+      "pt": "O leque de luz acima dela sempre esteve lá: é uma nuvem de poeira, escura até a estrela acender."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Harvard caught it on the way up",
+        "pt": "Harvard pegou a subida"
+      },
+      "text": [
+        {
+          "en": "Nobody was watching this star. The cameras were just photographing the whole sky, night after night. The bigger the magnitude, the fainter the star.",
+          "pt": "Ninguém estava vigiando esta estrela. As câmeras só fotografavam o céu inteiro, noite após noite. Quanto maior a magnitude, mais fraca a estrela."
+        },
+        {
+          "en": "From 2014 to 2019 the Gaia satellite saw it steady at magnitude 10, in a slightly different blue.",
+          "pt": "De 2014 a 2019 o satélite Gaia a viu firme na magnitude 10, em um azul um pouco diferente."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Plate",
+            "pt": "Chapa"
+          },
+          {
+            "en": "Magnitude",
+            "pt": "Magnitude"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "28 December 1935",
+              "pt": "28 de dezembro de 1935"
+            },
+            {
+              "en": "Fainter than 15.7",
+              "pt": "Mais fraca que 15,7"
+            }
+          ],
+          [
+            {
+              "en": "19 December 1936",
+              "pt": "19 de dezembro de 1936"
+            },
+            {
+              "en": "13.5",
+              "pt": "13,5"
+            }
+          ],
+          [
+            {
+              "en": "31 January 1937",
+              "pt": "31 de janeiro de 1937"
+            },
+            {
+              "en": "11.0",
+              "pt": "11,0"
+            }
+          ],
+          [
+            {
+              "en": "9 March 1937",
+              "pt": "9 de março de 1937"
+            },
+            {
+              "en": "9.3",
+              "pt": "9,3"
+            }
+          ],
+          [
+            {
+              "en": "2 November 1978",
+              "pt": "2 de novembro de 1978"
+            },
+            {
+              "en": "10.0",
+              "pt": "10,0"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "en": "The plates, the dates, the measurements and the colour photo are real. Contrast was raised so the stars show up. In the colour photo the star was so bright that it left a hole in the picture, so we drew a small glow over it. The fan around it is the photo.",
+    "pt": "As chapas, as datas, as medidas e a foto colorida são reais. O contraste foi aumentado para as estrelas aparecerem. Na foto colorida a estrela era tão forte que deixou um buraco na imagem, então desenhamos um pequeno brilho por cima. O leque em volta é a foto."
+  },
+  "limits": [
+    {
+      "en": "Harvard used many cameras, and each one draws the same star at a different size. Compare the star with its neighbours, not with itself.",
+      "pt": "Harvard usou muitas câmeras, e cada uma desenha a mesma estrela com um tamanho. Compare a estrela com as vizinhas, não com ela mesma."
+    },
+    {
+      "en": "The dates are real, but the film runs fast: each plate stays for about half a second.",
+      "pt": "As datas são reais, mas o filme corre: cada chapa fica cerca de meio segundo."
+    },
+    {
+      "en": "The fan looks bigger on some plates because they were exposed for longer.",
+      "pt": "O leque parece maior em algumas chapas porque elas ficaram mais tempo expostas."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The glass plates: Harvard Plate Stacks, Center for Astrophysics (DASCH, Data Release 7)",
+        "pt": "As chapas de vidro: Harvard Plate Stacks, Center for Astrophysics (DASCH, DR7)"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "What feeds these stars: a review by Hartmann and Kenyon (1996)",
+        "pt": "O que alimenta essas estrelas: revisão de Hartmann e Kenyon (1996)"
+      },
+      "url": "https://doi.org/10.1146/annurev.astro.34.1.207"
+    },
+    {
+      "label": {
+        "en": "Measurements after 2014: ESA, Gaia, DPAC (DR4)",
+        "pt": "Medidas depois de 2014: ESA, Gaia, DPAC (DR4)"
+      },
+      "url": "https://www.cosmos.esa.int/web/gaia",
+      "credit": "This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement."
+    },
+    {
+      "label": {
+        "en": "Colour photo: PS1 Science Consortium, through CDS Strasbourg (ODbL licence)",
+        "pt": "Foto colorida: PS1 Science Consortium, pelo CDS de Estrasburgo (licença ODbL)"
+      },
+      "url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/",
+      "credit": "The Pan-STARRS1 Surveys (PS1) and the PS1 public science archive have been made possible through contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project Office, the Max-Planck Society and its participating institutes, the Max Planck Institute for Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The Johns Hopkins University, Durham University, the University of Edinburgh, the Queen's University Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global Telescope Network Incorporated, the National Central University of Taiwan, the Space Telescope Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G issued through the Planetary Science Division of the NASA Science Mission Directorate, the National Science Foundation Grant No. AST-1238877, the University of Maryland, Eotvos Lorand University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore Foundation."
+    },
+    {
+      "label": {
+        "en": "The cut-out of the colour photo: hips2fits, CDS Strasbourg",
+        "pt": "O recorte da foto colorida: hips2fits, CDS de Estrasburgo"
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+      "credit": "This research made use of hips2fits, a service provided by CDS."
+    },
+    {
+      "label": {
+        "en": "Known variable stars: VSX, by the AAVSO",
+        "pt": "Estrelas variáveis conhecidas: VSX, da AAVSO"
+      },
+      "url": "https://vsx.aavso.org/"
+    }
+  ]
+}

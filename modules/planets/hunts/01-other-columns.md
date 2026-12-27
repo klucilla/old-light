@@ -1,0 +1,168 @@
+# Hunt 1: the other columns, and two more catalogs
+
+Written on 27 December 2026, before downloading any of the data below. The commit that adds this file is the proof. Changes go in the last section, with the reason.
+
+**Question.** In which planets does a listed temperature, size, mass or distance not fit the numbers next to it? And where do three public catalogs tell different stories about the same planet?
+
+## Data
+
+| Catalog | What | Licence |
+| --- | --- | --- |
+| NASA Exoplanet Archive | `pscomppars` (one row per planet, mixed sources) and `ps` (one row per planet and paper) | public, with the credit line in the README |
+| [Exoplanet.eu](https://exoplanet.eu/catalog/) | the whole table, as CSV | [CC BY 4.0](https://exoplanet.eu/catalog_new/legal_notice/), read on 27 December 2026 |
+| [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue) (OEC) | `systems.xml.gz` | [MIT](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue#readme), read on 27 December 2026 |
+
+## Already seen, so not blind
+
+From the first scene. These can go in the parade but do not count as finds of this hunt.
+
+- NASA, transiting planets: energy against temperature, energy against the star, transit depth against the two sizes (82 of 4,614 more than 2x off), and temperature against the star for the rows flagged by the energy.
+- OEC: orbit against Kepler's third law (12 of 2,519 more than 2x off, HD 39392 b the worst).
+- TOI-6478 b, TOI-178 f, TOI-1136 d and TOI-4600 c, in every column.
+
+Transit depth is left out for that reason. The size check uses the radius ratio, which we never looked at.
+
+## Half and half
+
+Planets are split in two by the SHA-256 of the name of the star, so a whole system falls on one side. Half A is opened first, to find bugs in the program and traps in the rule. If the rule has to change, the change is written below and committed. Half B is opened once, after that. The numbers of the two halves are reported apart.
+
+## The checks inside one catalog
+
+Each check compares a listed value with the value that its neighbours give. `r` = listed / expected. The normal range comes from physics and from how far two honest papers usually are, not from the data.
+
+| Check | Listed | Expected | Normal `r` | NASA | EU | OEC |
+| --- | --- | --- | --- | --- | --- | --- |
+| `temperature` | equilibrium temperature | star temperature x sqrt(star radius / 2a), `a` from Kepler | 0.7 to 1.4 | yes | yes | yes |
+| `size` | planet radius | radius ratio x star radius | 0.8 to 1.25 | yes | | |
+| `size-units` | radius in Earths | radius in Jupiters x 11.209 | 0.97 to 1.03 | yes | | |
+| `mass-units` | mass in Earths | mass in Jupiters x 317.83 | 0.97 to 1.03 | yes | | |
+| `mass` | mass, or mass x sin i | from the star's wobble K, period, star mass, eccentricity | 0.67 to 1.5 | yes | yes | |
+| `density` | density | mass / radius cubed | 0.5 to 2 | yes | | |
+| `gravity` | planet log g | mass / radius squared | 0.5 to 2 | | yes | |
+| `orbit` | size of the orbit | Kepler's third law | 0.8 to 1.25 | yes | yes | seen |
+| `orbit-in-stars` | a / star radius | Kepler's third law / star radius | 0.67 to 1.5 | yes | | |
+| `distance` | distance to the star system | 1000 / parallax | 0.8 to 1.25 | yes | | |
+| `angle` | angular distance | orbit / distance to the star system | 0.8 to 1.25 | | yes | |
+
+Left out: upper and lower limits; planets around two stars (`cb_flag`); eccentricity above 0.5 in `temperature`; directly imaged planets in `temperature`, because they glow on their own; masses that come from a mass-radius relation; true masses with no inclination in `mass`, unless the planet transits; parallaxes smaller than 5 times their error in `distance`.
+
+## The same planet in two catalogs
+
+Match by name or by any alternate name, letter included, **and** by position in the sky, within 2 arcminutes. A name that matches with a position that does not is counted as "not matched", never as a disagreement.
+
+Compared: period (1.05x), orbit (1.25x), radius (1.25x), mass with mass or minimum mass with minimum mass (1.5x), equilibrium temperature (1.4x), distance to the star (1.25x).
+
+The catalogs are not independent. OEC imports from NASA since 2020 and its planet files stopped in October 2023. So each disagreement gets a label:
+
+- **another paper**: the odd value is within 2% of a value that some paper in NASA's `ps` gives. An old or a different result, not an error.
+- **unexplained**: no paper in `ps` gives it.
+
+## When is it a flag
+
+1. `r` is outside the normal range, **and**
+2. `ln r` is more than 3 times the published errors of all the values together. For each value we use the larger of its two errors. A value with no published error gets the median relative error of its column, and the row is marked.
+
+## When is it a possible error
+
+A flag alone is not a find. In NASA's table it can be two papers that disagree. For every flag we recompute the check with the numbers of one paper at a time, from `ps`, and label it:
+
+- **mixed**: each paper agrees with itself, only the mix fails. Counted, not a find.
+- **one paper**: the numbers of a single paper fail among themselves.
+- **cannot tell**: no paper has all the values.
+
+Then we read the source for the 10 largest flags of each check in each catalog, and for every group of 5 or more flags that share a source. It is a **possible error** only if the source gives another number, or if one paper contradicts itself and no definition explains it (one-sided heat, a different radius, an eccentric orbit, sin i).
+
+**The unit is the cause.** Ten rows with the same cause are one find.
+
+## Is it already known
+
+In this order: the notes and known issues of each catalog, Pagés Navarrete 2026, an erratum of the paper, and ADS with the name of the planet. Known: "already known". Nowhere: `claims/`.
+
+## False alarm
+
+1. **Only the errors.** Make every check true, move each value at random inside its published error, and count the flags. Also with the range alone, without the 3 sigma.
+2. **One paper against itself.** The share of flags in `ps`, where all values of a row come from one paper. It should be lower than in the mixed table.
+3. **Planted mistakes.** 500 rows with one value multiplied by 3, 10, 1/3 or 1/10. The share that is caught says how blind the check is.
+
+The answer key in `tests/` keeps passing.
+
+## The scoreboard
+
+- **Searched:** different planets with at least one check, in any of the three catalogs.
+- **Candidates:** causes that are a possible error and that we did not find in any list.
+- **Confirmed by other people:** 0 until somebody outside says so.
+
+Nothing found also goes to the scoreboard.
+
+## Changes
+
+**Before any download, 27 December 2026.** Three details that the program needed: Exoplanet.eu and OEC count only planets that they list as confirmed, `density` needs a true mass and not a minimum mass, and a value with no error in a planet that only Exoplanet.eu gives (`angle`) uses the errors of the other values alone.
+
+**After half A, before half B, 27 December 2026.** Half B is still closed. What half A taught us:
+
+1. **`b` is not `B`.** The program matched the planet HD 3651 b with the brown dwarf HD 3651 B, and GJ 229 the same way. The last letter of a name now keeps its case. This was our mistake, not the catalogs'.
+2. **Planets that glow on their own.** Exoplanet.eu lists measured temperatures of young or heavy objects in the same column. `temperature`, and the temperature between catalogs, now need a planet that transits.
+3. **The errors were too small on one side.** An error of 60% moves the logarithm more downward than upward. Sigma now takes the larger side. Before this, errors alone would have made more flags than we saw in `density` and `mass`.
+4. **Rounding.** A paper that says 0.007 Jupiters and 2.1 Earths does not contradict itself. `size-units` and `mass-units` now accept half a unit in the last digit.
+5. **Old distances.** Before Gaia, honest distances to faint stars were off by up to 2x, and `ps` cannot say who is right because its distance does not come from the paper. Between catalogs, the distance now needs 2x.
+6. **Slips with a signature.** A ratio within 3% of 1000, 100, 10, 317.83 (Earth masses in Jupiter), 11.209 (Earth sizes in Jupiter), 3.2616 (light years in a parsec) or 2 is labelled as a likely slip, in the checks where a single value explains it. To know how many land there by chance, we count the same flags around neighbours of those numbers (x1.1, x1.2, /1.1, /1.2).
+7. **Swapped letters.** When two catalogs give different periods, we look for the same period (within 1%) in another planet of the same star.
+8. **Who is the odd one.** When a planet is in all three catalogs and two agree within the cut, the third is marked.
+
+The flags of half A are recounted with this rule and stay apart from half B.
+
+## Results so far, 27 December 2026
+
+Half B was opened once, with the final rule. Counted over both halves: 56924 checks 8200 planets 629 flags. The tables are `01-half-a.csv.gz`, `01-half-b.csv.gz` and the two `-two-catalogs` files.
+
+Flags against what the published errors alone would give (half A + half B):
+
+| Check | Checked | Flags | Errors alone |
+| --- | --- | --- | --- |
+| NASA distance | 6,035 | 15 + 14 | 0.3 + 0.4 |
+| NASA orbit | 5,591 | 13 + 8 | 2.6 + 3.4 |
+| NASA orbit-in-stars | 4,633 | 114 + 129 | 22 + 20 |
+| NASA temperature | 4,613 | 20 + 22 | 11 + 10 |
+| NASA size | 4,664 | 14 + 11 | 12 + 11 |
+| NASA mass | 2,421 | 7 + 3 | 6.8 + 6.1 |
+| NASA density | 2,267 | 1 + 2 | 8.2 + 9.1 |
+| Exoplanet.eu mass | 2,489 | 30 + 24 | 7.0 + 7.2 |
+| Exoplanet.eu orbit | 4,786 | 32 + 18 | 3.6 + 3.2 |
+| Exoplanet.eu angle | 767 | 43 + 26 | 0.8 + 1.0 |
+| Exoplanet.eu temperature | 2,227 | 19 + 14 | 1.4 + 1.4 |
+| Exoplanet.eu gravity | 207 | 2 + 5 | 2.2 + 2.5 |
+| OEC orbit (seen before) | 2,428 | 17 + 13 | 1.3 + 1.4 |
+| OEC temperature | 1,148 | 3 + 5 | 0.8 + 0.9 |
+
+**NASA's size, mass and density columns show nothing beyond their own errors.** That is a result too. A single row there can still be wrong.
+
+**Four possible errors**, each one a cause and not a planet, each one in `claims/`. The exact rows are in `01-slips.csv`, and `uv run python -m planets.slips` compares them with the papers.
+
+| Claim | Catalog | What seems to have happened | Planets read |
+| --- | --- | --- | --- |
+| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses | 3 |
+| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 3 |
+| [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes and masses in columns of Jupiters | 4 |
+| [planets-oec-star-temperature](../../../claims/planets-oec-star-temperature.yaml) | Open Exoplanet Catalogue | The star's temperature given to the planet | 2 |
+
+For three of the twelve rows, a value was read only in NASA's copy of the paper: Kepler-104 d, WASP-59 b and the star of TOI-2236.
+
+### Already known
+
+**Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
+
+### What was not read
+
+The rule promised the source of the 10 largest flags of each check, and of every group of 5 or more. **That was not done.** We read the groups that looked like one slip repeated, and the distances. The rest stays as a flag, which is not a find:
+
+- **Same pattern as a claim, source not read:** TOI-2530 b, TOI-4701 b, HD 30774 b, TIC 13344668 b and Kepler-2002 b (km/s), TOI-139 b (Earth masses).
+- **One paper against itself, in NASA:** GJ 3929 b (radius ratio half of what the radius needs), TOI-2049 b (radius ratio 1.49), K2-285 d and e, TOI-262 b, TOI-2274 b, XO-6 b, HD 99706 c, Kepler-539 b.
+- **One odd number in Exoplanet.eu:** TOI-2379 b (wobble 10002 m/s, NASA's copy of the paper has 1002.5), TIC 65910228 b (log g 95), TOI-677 b.
+- **Distance 10 times too large in OEC:** K2-37 and K2-216.
+- **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
+- **ExoFOP temperatures in NASA:** same source as the energies of `claims/planets-exofop-energies.yaml`. Not a new cause until shown otherwise.
+- **Small orbits in the sky, in Exoplanet.eu:** the angle column of planets found by Gaia seems to hold another quantity.
+
+### Is it known?
+
+Searched on 27 December 2026: ADS, 12 queries with the `ads-search` workflow, about the catalogs, the planets and the TIC; the two Exo-MerCat papers (Alei et al. [2020](https://arxiv.org/abs/2002.01834) and [2025](https://arxiv.org/abs/2502.08473)), which merge these same catalogs, and their public list of replacements. None names these rows or these unit slips. Two limits: one broad query had 56 results that we did not open, and the Open Exoplanet Catalogue has no public list of issues to search.

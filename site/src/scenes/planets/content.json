@@ -1,10 +1,10 @@
 {
-  "name": { "en": "Planets", "pt": "Planetas" },
-  "question": { "en": "Is this planet really in the dark?", "pt": "Este planeta está mesmo no escuro?" },
-  "examples": ["toi-6478-b"],
+  "name": {"en": "Planets", "pt": "Planetas"},
+  "question": {"en": "Is this planet really in the dark?", "pt": "Este planeta está mesmo no escuro?"},
+  "examples": ["toi-6478-b", "toi-451-d", "lalande-21185", "qatar-3-b", "kmt-2023-blg-1431l-b"],
   "hunt": {
-    "searched": 4621,
-    "what": { "en": "planets", "pt": "planetas" },
-    "record": "modules/planets/README.md"
+    "searched": 8200,
+    "what": {"en": "planets", "pt": "planetas"},
+    "record": "modules/planets/hunts/01-other-columns.md"
   }
 }

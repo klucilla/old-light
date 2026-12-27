@@ -5,7 +5,8 @@ T Coronae Borealis on Harvard's glass plates, measured from 1898 to 1989, plus G
 ```powershell
 uv run pytest                                  # the answer key, offline, about a second
 uv run python -X utf8 -m stars.key             # prints the verdict on each of the 20 stars
-uv run --group build python -m stars.build     # writes the files for the site
+uv run --group build python -m stars.build     # writes the files of T Coronae Borealis for the site
+uv run --group build python -X utf8 -m stars.showcase   # writes the films of the other four stars
 ```
 
 | File | What it does |
@@ -13,7 +14,8 @@ uv run --group build python -m stars.build     # writes the files for the site
 | `stars/api.py` | Asks the DASCH DR7 API and keeps every answer in `cache/`, so nothing is downloaded twice |
 | `stars/curve.py` | Drops the bad measurements, joins the rest, and says whether a star changes |
 | `stars/key.py` | The answer key: which stars, and where the limits come from |
-| `stars/build.py` | The curve, the plates and the modern photo for the scene |
+| `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
+| `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 
 ## The answer key
 
@@ -38,6 +40,13 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - Gaia DR4 epoch photometry, credited as they ask in the [DR4 instructions](https://gea.esac.esa.int/archive/documentation/GDR4/Miscellaneous/sec_credit_and_citation_instructions/). This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
 - Pan-STARRS DR1 colour picture, credited as they ask in <https://panstarrs.stsci.edu/>. The Pan-STARRS1 Surveys (PS1) and the PS1 public science archive have been made possible through contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project Office, the Max-Planck Society and its participating institutes, the Max Planck Institute for Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The Johns Hopkins University, Durham University, the University of Edinburgh, the Queen's University Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global Telescope Network Incorporated, the National Central University of Taiwan, the Space Telescope Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G issued through the Planetary Science Division of the NASA Science Mission Directorate, the National Science Foundation Grant No. AST-1238877, the University of Maryland, Eotvos Lorand University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore Foundation.
 - The cut-out of that picture, credited as they ask in <https://alasky.cds.unistra.fr/hips-image-services/hips2fits>. This research made use of hips2fits, a service provided by CDS.
+- SkyMapper colour picture (SN 1987A), credited as they ask in <https://skymapper.anu.edu.au/how-to-cite/>. The national facility capability for SkyMapper has been funded through ARC LIEF grant LE130100104 from the Australian Research Council, awarded to the University of Sydney, the Australian National University, Swinburne University of Technology, the University of Queensland, the University of Western Australia, the University of Melbourne, Curtin University of Technology, Monash University and the Australian Astronomical Observatory. SkyMapper is owned and operated by The Australian National University's Research School of Astronomy and Astrophysics. The survey data were processed and provided by the SkyMapper Team at ANU. The SkyMapper node of the All-Sky Virtual Observatory (ASVO) is hosted at the National Computational Infrastructure (NCI). Development and support of the SkyMapper node of the ASVO has been funded in part by Astronomy Australia Limited (AAL) and the Australian Government through the Commonwealth's Education Investment Fund (EIF) and National Collaborative Research Infrastructure Strategy (NCRIS), particularly the National eResearch Collaboration Tools and Resources (NeCTAR) and the Australian National Data Service Projects (ANDS).
+- Digitized Sky Survey colour picture (Chi Cygni), with the credit given by the CDS. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.
+- Hubble, SN 1987A in 2017, <https://esahubble.org/images/heic1704a/>. NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics)
+- Hubble, the ring of SN 1987A in 2006, <https://esahubble.org/images/heic0704a/>. NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics)
+- Clayton 2012, on SU Tauri and its kind, <https://arxiv.org/abs/1206.3448>
+- Lacour et al. 2009, on Chi Cygni, <https://arxiv.org/abs/0910.3869>
+- Hartmann and Kenyon 1996, on FU Orionis and its kind, <https://doi.org/10.1146/annurev.astro.34.1.207>
 - VSX, AAVSO, <https://vsx.aavso.org/>. The site did not answer on 27 December 2026, so its credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>
 
 ## Terms of the pictures
@@ -46,5 +55,8 @@ Read on 27 December 2026.
 
 - **Plates:** Harvard lifted its access restrictions on DASCH data in 2024 and asks for [credit and citation](https://dasch.cfa.harvard.edu/citing/). [Harvard Library](https://library.harvard.edu/policy-access-digital-reproductions-works-public-domain) allows free use of its open reproductions of works in the public domain. We found no written licence that names the newer plates, so do not put these pictures under a licence of our own.
 - **Colour photo:** the CDS version is under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with credit to the PS1 Science Consortium and the CDS.
+
+- **Hubble photos:** [CC BY 4.0](https://esahubble.org/copyright/). The credit must stay visible with the picture and unchanged, so the scene draws it on the photo.
+- **SkyMapper and DSS photos:** the CDS versions, with the credits above.
 
 `raw/` and `cache/` hold downloads. Git ignores both.

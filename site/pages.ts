@@ -64,11 +64,10 @@ const link = (label: Text, url: string, credit?: string) =>
 
 function home(): string {
   const all = MODULES.map((id) => [id, readContent(id)] as const);
-  const real = all.filter(([, c]) => c.kind === 'real').length;
-  const about: Text =
-    real === MODULES.length
-      ? { en: 'Every scene uses original photos and data. Each page says where they come from and how they could be wrong.', pt: 'Todas as cenas usam fotos e dados originais. Cada página diz de onde eles vêm e como podem estar errados.' }
-      : { en: 'The numbers, the dates and the places are real. A scene that carries a "drawing" or "simulation" note is made by code to show the idea. Original photos and data are taking their place, one scene at a time.', pt: 'Os números, as datas e os lugares são reais. Uma cena com o aviso "desenho" ou "simulação" é feita por código, para mostrar a ideia. As fotos e os dados originais estão entrando no lugar, uma cena por vez.' };
+  const about: Text = {
+    en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. Each page tells where the data comes from and how it could be wrong.',
+    pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. Cada página conta de onde vêm os dados e como eles podem estar errados.',
+  };
   return `<header class="s hero" id="top" data-scene="home">
   <div class="layer old">
     <p class="where">${both({ en: 'Southern Cross. A drawing, with the real star positions', pt: 'Cruzeiro do Sul. Desenho, com as posições reais das estrelas' })}</p>

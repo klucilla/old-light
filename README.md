@@ -12,14 +12,14 @@ It runs in any browser, on a phone or a computer, in English and Portuguese.
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/planets/"><img src="docs/media/planets.webp" alt="A dark planet turns bright"></a><br><b>Planets</b><br>Is this planet really in the dark?</td>
-    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/witness/"><img src="docs/media/witness.webp" alt="A new star appears in a spiral galaxy"></a><br><b>Witness</b><br>Who photographed the explosion without knowing?</td>
-    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/stars/"><img src="docs/media/stars.webp" alt="A star flares up in 1946"></a><br><b>Stars</b><br>What has this star done in 130 years?</td>
+    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/planets/"><img src="docs/media/planets.webp" alt="A dark planet turns out to be bright"></a><br><b>Planets</b><br>Is this planet really in the dark?</td>
+    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/witness/"><img src="docs/media/witness.webp" alt="Two photos of a spiral galaxy, two days apart. In the second one a star is exploding"></a><br><b>Witness</b><br>Who photographed the explosion without knowing?</td>
+    <td width="33%" align="center"><a href="https://klucilla.github.io/old-light/stars/"><img src="docs/media/stars.webp" alt="A tiny dot on a glass plate explodes in February 1946"></a><br><b>Stars</b><br>What has this star done in 130 years?</td>
   </tr>
   <tr>
-    <td align="center"><a href="https://klucilla.github.io/old-light/asteroids/"><img src="docs/media/asteroids.webp" alt="An asteroid comes out of the noise"></a><br><b>Asteroids</b><br>Is there an asteroid in this noise?</td>
-    <td align="center"><a href="https://klucilla.github.io/old-light/worlds/"><img src="docs/media/worlds.webp" alt="A fresh crater shows up on the Moon"></a><br><b>Worlds</b><br>What has changed here since 1971?</td>
-    <td align="center">For now, four of these are drawings and one is a simulation. Each one says so on screen until real data takes its place.</td>
+    <td align="center"><a href="https://klucilla.github.io/old-light/asteroids/"><img src="docs/media/asteroids.webp" alt="144 photos are added up. The stars turn into streaks and an asteroid lights up"></a><br><b>Asteroids</b><br>Is there an asteroid in this noise?</td>
+    <td align="center"><a href="https://klucilla.github.io/old-light/worlds/"><img src="docs/media/worlds.webp" alt="The same spot on the Moon in 1971 and in 2009, with a new crater"></a><br><b>Worlds</b><br>What has changed here since 1971?</td>
+    <td align="center">All five use original photos or measurements. Each page says what is real, what is drawn and how it could be wrong.</td>
   </tr>
 </table>
 

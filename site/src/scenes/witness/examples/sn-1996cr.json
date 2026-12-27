@@ -1,0 +1,85 @@
+{
+  "phrase": {
+    "en": "A star exploded in this galaxy and nobody noticed for years. Can you find it?",
+    "pt": "Uma estrela explodiu nesta galáxia e ninguém notou por anos. Você consegue achar?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real photos, chosen colors",
+    "pt": "Fotos reais, cores escolhidas"
+  },
+  "glass": "#d0d0cc",
+  "clipSeconds": 16,
+  "story": [
+    {
+      "en": "The Circinus galaxy is close, but it hides behind the dust of the Milky Way. Around 1995 a star blew up there, and nobody saw it.",
+      "pt": "A galáxia de Circinus fica perto, mas se esconde atrás da poeira da Via Láctea. Por volta de 1995 uma estrela explodiu ali, e ninguém viu."
+    },
+    {
+      "en": "Hubble photographed what was left of it in 1996 and in 1999. Only in 2007 did a researcher announce what that dot was.",
+      "pt": "O Hubble fotografou o que sobrou dela em 1996 e em 1999. Só em 2007 um pesquisador anunciou o que era aquele ponto."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "How do you tell that dot from a star",
+        "pt": "Como separar esse ponto de uma estrela"
+      },
+      "text": [
+        {
+          "en": "By its color. The gas thrown out by the explosion shines in one exact shade of red, from hydrogen. In the photos of April 1999 we compared that red with yellow light in the 34 brightest dots around. The exploded star is 21 times redder than the typical one.",
+          "pt": "Pela cor. O gás jogado pela explosão brilha em um tom exato de vermelho, do hidrogênio. Nas fotos de abril de 1999 comparamos esse vermelho com a luz amarela nos 34 pontos mais fortes em volta. A estrela que explodiu é 21 vezes mais vermelha que o ponto típico."
+        },
+        {
+          "en": "Old photos from Australia close the date: the dot is not there in February 1995 and is there in March 1996.",
+          "pt": "Fotos antigas da Austrália fecham a data: o ponto não está lá em fevereiro de 1995 e está em março de 1996."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "Both photos are real, from the Hubble telescope. South is up, the way this galaxy looks from Brazil. The one of 1999 was taken in the red light of hydrogen and is shown as a negative, on drawn glass. Its stair shape is the shape of the camera of that time. The one of 2025 joins two colors of light, and the third is the average of the two. The dark stripe is the gap between two detectors, and the blue rings are reflections of a bright star inside the camera. The circle and the line are drawn.",
+    "pt": "As duas fotos são reais, do telescópio Hubble. O sul está para cima, como esta galáxia aparece vista do Brasil. A de 1999 foi feita na luz vermelha do hidrogênio e aparece em negativo, sobre um vidro desenhado. A forma de escada é a forma da câmera daquela época. A de 2025 junta duas cores de luz, e a terceira é a média das duas. A faixa escura é o vão entre dois detectores, e os anéis azuis são reflexos de uma estrela forte dentro da câmera. O círculo e a linha são desenho."
+  },
+  "limits": [
+    {
+      "en": "This is not our discovery. Franz Bauer identified the star in 2007, and the full story came out in 2008. We only measured the dot again.",
+      "pt": "Não é descoberta nossa. Franz Bauer identificou a estrela em 2007, e a história completa saiu em 2008. Nós só medimos o ponto de novo."
+    },
+    {
+      "en": "The day of the explosion is not known, only that it was between February 28, 1995 and March 16, 1996.",
+      "pt": "O dia da explosão não é conhecido, só que foi entre 28 de fevereiro de 1995 e 16 de março de 1996."
+    },
+    {
+      "en": "Color alone is not proof: clouds where stars are born shine in the same red. The proof came from the spectrum, taken with a large telescope in Chile.",
+      "pt": "A cor sozinha não prova: nuvens onde nascem estrelas brilham no mesmo vermelho. A prova veio do espectro, feito com um grande telescópio no Chile."
+    },
+    {
+      "en": "Both photos are from after the explosion. Hubble has no photo of the place from before it.",
+      "pt": "As duas fotos são de depois da explosão. O Hubble não tem foto do lugar de antes dela."
+    },
+    {
+      "en": "In the photo of 2025 there are two dots at the place, very close to each other. We could not tell which one is the exploded star, so we only show where to look.",
+      "pt": "Na foto de 2025 há dois pontos no lugar, muito perto um do outro. Não conseguimos dizer qual é a estrela que explodiu, então só mostramos onde olhar."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Hubble: the photos, from the MAST public archive",
+        "pt": "Hubble: as fotos, do arquivo público MAST"
+      },
+      "url": "https://mast.stsci.edu/",
+      "credit": "This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. These observations are associated with program(s) 7273, 17731."
+    },
+    {
+      "label": {
+        "en": "Bauer et al. 2008: the exploded star of Circinus, told by its archive photos",
+        "pt": "Bauer et al. 2008: a estrela explodida de Circinus, contada pelas fotos de arquivo"
+      },
+      "url": "https://doi.org/10.1086/589761"
+    }
+  ]
+}

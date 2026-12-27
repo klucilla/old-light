@@ -82,7 +82,8 @@ def main() -> None:
         if me in looked:
             r["verdict"] = looked[me]
         elif me in tested and r["events"] == "weak" and not wild and "PASS" not in tested[me]:
-            r["verdict"] = "one plate only, and it fails the test: " + ", ".join(sorted(tested[me]))
+            cannot = tested[me] & {"the field does not fit", "too few images"}  # the two plates could not be compared, so this decides nothing
+            r["verdict"] = ("undecided, one plate only: " if cannot else "one plate only, and it fails the test: ") + ", ".join(sorted(tested[me]))
         elif r["events"]:
             r["verdict"] = "listed: a kind that does this" if wild else "listed: events not looked at" if name else "OPEN"
         elif r["against_gaia"] and abs(float(r["against_gaia"])) > 1:
@@ -99,10 +100,10 @@ def main() -> None:
     numbers |= {
         "searched": sum(r["searched"] for r in table), "in_vsx": sum(bool(r["vsx_name"]) for r in table), "wrong_pairs": len(wrong),
         "looked_at": len(looked), "known_explosions_found_again": sorted(r["vsx_name"] for r in exploded if r["verdict"].startswith("listed")),
-        "open": [r["gaia_dr4"] for r in table if r["verdict"] == "OPEN"], "candidates": 0,
+        "open": [r["gaia_dr4"] for r in table if r["verdict"] == "OPEN"], "undecided": [r["gaia_dr4"] for r in table if r["verdict"].startswith("undecided")], "candidates": 0,
     }
     (HERE / "numbers.json").write_text(json.dumps(numbers, indent=2, ensure_ascii=False) + "\n", "utf8")
-    print({k: numbers[k] for k in ("searched", "in_vsx", "wrong_pairs", "looked_at", "known_explosions_found_again", "open")})
+    print({k: numbers[k] for k in ("searched", "in_vsx", "wrong_pairs", "looked_at", "known_explosions_found_again", "open", "undecided")})
     for r in table:
         if r["verdict"].startswith(("listed: events", "OPEN", "scale")):
             print(r["gaia_dr4"], r["bp"], r["against_gaia"], r["events"], r["vsx_name"], r["vsx_type"], "|", r["verdict"])

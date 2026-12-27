@@ -16,3 +16,4 @@ dev = ["pytest>=9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]

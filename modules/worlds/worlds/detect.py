@@ -22,7 +22,7 @@ import numpy as np
 SIZE = 4.0  # radius of the spots we look for, in pixels
 SLACK = 3  # the old photo may be this many pixels off
 FADE = 0.5  # share of the brightness that must be gone 3 radii away, in every direction
-THRESHOLD = 5.0  # set on the southern half of the strip, which does not hold the crater (see worlds/build.py)
+THRESHOLD = 5.0  # odds of about 150 to 1; set on the strip that holds the crater, before opening the one next door
 
 
 @dataclass(frozen=True)

@@ -3,7 +3,8 @@
 Nothing is typed in by hand: the old photo may be turned, stretched or mirrored. The steps are
 1. try every turn, with and without a mirror, and keep the one that fits best;
 2. compare small patches all over the picture and follow what is left, which is mostly relief;
-3. measure the error on patches that were kept out of step 2.
+3. measure the error on patches that were kept out of step 2;
+4. leave out the ground where the two photos still do not agree, instead of guessing there.
 """
 
 from __future__ import annotations
@@ -12,6 +13,8 @@ from dataclasses import dataclass
 
 import cv2
 import numpy as np
+
+AGREE = 0.3  # lined up ground scores about 0.6 and the rest about 0, with little in between
 
 
 def flatten(image: np.ndarray, sigma: float, smooth: float = 0.0) -> np.ndarray:
@@ -35,9 +38,19 @@ class Alignment:
     checked: int  # patches kept out of the fit
     error_px: float  # median error on those patches, in pixels of the new photo
     error_p90_px: float
+    sure: np.ndarray  # where the two photos agree
 
     def warp(self, old: np.ndarray) -> np.ndarray:
-        return cv2.remap(old.astype(np.float32), self.x, self.y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=np.nan)
+        """The old photo laid over the new one, empty where they do not line up."""
+        seen = cv2.remap(old.astype(np.float32), self.x, self.y, cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT, borderValue=np.nan)
+        return np.where(self.sure, seen, np.nan).astype(np.float32)
+
+
+def agreement(seen: np.ndarray, new: np.ndarray, width: float = 40) -> np.ndarray:
+    """How alike the two photos are around each point, from 0 to 1, once they are lined up."""
+    a, b = (flatten(np.nan_to_num(im, nan=float(np.nanmedian(im))), 14, 1.2) for im in (seen, new))
+    near = lambda im: cv2.GaussianBlur(im, (0, 0), width)  # noqa: E731
+    return near(a * b) / np.sqrt(near(a * a) * near(b * b) + 1e-6)
 
 
 def _disc(old: np.ndarray, new: np.ndarray, turns: np.ndarray, scales: tuple[float, ...], flips: tuple[int, ...]):
@@ -166,4 +179,6 @@ def align(old: np.ndarray, new: np.ndarray, old_size: float, new_size: tuple[flo
         x, y = into_old(gx + dx, gy + dy)
     if float(np.median(errors)) > 2:
         raise ValueError("The two photos do not line up")
-    return Alignment(x, y, match, landmarks, mirrored, len(errors), float(np.median(errors)), float(np.percentile(errors, 90)))
+    seen = cv2.remap(old.astype(np.float32), x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=np.nan)
+    sure = agreement(seen, new) > AGREE
+    return Alignment(x, y, match, landmarks, mirrored, len(errors), float(np.median(errors)), float(np.percentile(errors, 90)), sure)

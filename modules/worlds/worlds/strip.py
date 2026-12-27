@@ -5,7 +5,9 @@
 - `known`: 1971 against the 2009 strip that holds the published crater. We looked at its false alarms
   while writing the rules in detect.py, so its count is optimistic.
 - `unseen`: 1971 against the strip next door, taken in the same second by the twin camera. The rules were
-  frozen before we opened it, so this is the count that matters.
+  frozen before we opened it (commit 9ff6fb6). That first run gave 34 false alarms in 66 km2, all in two
+  corners where the photos had not lined up. We then added the check in align.py that leaves such ground
+  out, and the count fell to 0 in 64 km2. So this strip is no longer a blind test of that last check.
 - `backward`: the same photos with time reversed. Craters do not disappear, so every hit is a false alarm.
 - `later`: 2009 against 2024. The crater is in both, so it must not come up.
 """

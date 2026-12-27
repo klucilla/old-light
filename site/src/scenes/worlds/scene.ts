@@ -142,8 +142,8 @@ const scene: SceneFactory = async (s) => {
     say(g, year, at, top + 38, big, fresh ? WHITE : SILVER, align);
     say(g, credit, at, top + tall - 10, small, fresh ? WHITE : SILVER, align);
   };
-  const sign = (g: Ctx, i: number) => (i ? label(g, '2009', 'NASA/GSFC/Arizona State University', true) : label(g, '1971', 'NASA/JSC/Arizona State University', false));
-  const mapSign = (g: Ctx, fresh: boolean) => label(g, '', { en: 'Moon map: NASA/GSFC/Arizona State University', pt: 'Mapa da Lua: NASA/GSFC/Arizona State University' }[lang], fresh);
+  const sign = (g: Ctx, i: number) => (i ? label(g, '2009', 'NASA/GSFC/Intuitive Machines', true) : label(g, '1971', 'NASA/JSC/Arizona State University', false));
+  const mapSign = (g: Ctx, fresh: boolean) => label(g, '', { en: 'Moon map: NASA/GSFC/Intuitive Machines', pt: 'Mapa da Lua: NASA/GSFC/Intuitive Machines' }[lang], fresh);
   const ground = [before, after].map((photo, i) =>
     bake(s, (g) => {
       place(g, photo, PAIR, near);

@@ -111,5 +111,5 @@ def test_site_data_matches_the_published_crater():
     scene = (SITE.parents[2] / "src/scenes/worlds/scene.ts").read_text(encoding="utf8")
     assert f"[LAT, LON] = [{facts['crater']['lat']}, {facts['crater']['lon']}]" in scene
     assert facts["searched"]["known"]["forward"] == 1
-    assert facts["photos"]["2009"]["credit"] == "NASA/GSFC/Arizona State University"
+    assert facts["photos"]["2009"]["credit"] == "NASA/GSFC/Intuitive Machines"
     assert sum(f.stat().st_size for f in SITE.iterdir()) < 20e6

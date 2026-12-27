@@ -38,12 +38,20 @@ In reverse every hit is an error, because craters do not go away.
 - Two pieces at the south end of the first strip lie outside the film we downloaded and are refused.
 - The tests also paste the crater on quiet ground at ten random places and ask for at least eight finds.
 
-## Photos and credit
+## Sources
 
-| | File | Credit |
-| --- | --- | --- |
-| 1971 | AS15-P-9527, raw film scan, [public domain](https://apollo.im-ldi.com/ABOUT_SCANS/index.html) | NASA/JSC/Arizona State University |
-| 2009 | M108971316L and R | NASA/GSFC/Arizona State University |
-| 2024 | M1488735380R | NASA/GSFC/Arizona State University |
+Read on 27 December 2026. The credit lines are copied from the pages that ask for them.
 
-**Maps** for the turning Moon and the dive: the [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) (`lroc_color_poles_4k.tif`) and the [LROC WAC mosaic](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) from the USGS map server. Credit: NASA/GSFC/Arizona State University.
+- **1971 photo.** Apollo 15 panoramic camera, AS15-P-9527, raw film scan. Raw scans are in the public domain. Credit asked in <https://apollo.im-ldi.com/ABOUT_SCANS/index.html>: NASA/JSC/Arizona State University
+- **2009 and 2024 photos.** LRO narrow angle camera, M108971316L, M108971316R and M1488735380R, from the NASA Planetary Data System, public domain. Credit asked in <https://lroc.im-ldi.com/about/terms>: NASA/GSFC/Intuitive Machines
+- **Maps of the dive.** LROC WAC Global Morphology Mosaic, through the USGS map server. It is made of LROC images, so it takes the same line: NASA/GSFC/Intuitive Machines. The [USGS page](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) gives no credit line and says "Please cite authors": Speyerer, E. J., Robinson, M. S., Denevi, B. W., & LROC Science Team (2011). Lunar Reconnaissance Orbiter Camera global morphological map of the Moon. Paper presented at the 42nd Lunar Planetary Science Conference, Lunar and Planetary Science Institute, Houston, TX. <https://www.lpi.usra.edu/meetings/lpsc2011/pdf/2387.pdf>
+- **The turning Moon.** [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio, by Ernie Wright. It asks for no credit line: its [questions page](https://science.nasa.gov/svs/svs-faq) says the content is in the public domain. NASA's [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) ask only that NASA be acknowledged as the source.
+- **The answer key.** [The LROC post about this crater](https://lroc.im-ldi.com/posts/205). We link to it and do not copy its pictures. Its 2009 caption uses the older line, NASA/GSFC/Arizona State University.
+
+For research with the archive's LRO data, the LROC terms ask for these references:
+
+- Robinson, M.S., et. al. (2010). Lunar Reconnaissance Orbiter Camera (LROC) Instrument Overview, Space Science Reviews, Vol 150, pp. 81-124.
+- Humm, D.C., et. al. (2015). Flight Calibration of the LROC Narrow Angle Camera, Space Science Reviews Online, pg. 1-43.
+- Mahanti, P., et. al. (2015). Inflight Calibration of the Lunar Reconnaissance Orbiter Camera Wide Angle Camera, Space Science Reviews Online, pg. 1-38.
+- Speyerer, E.J., et. al. (2012). In-Flight Geometric Calibration of the Lunar Reconnaissance Orbiter Camera, Int. Arch. Photogramm. Remote Sens. Spatial Inf. Sci., XXXIX-B4, pg 511-516.
+- Robinson, M.S., Lunar Reconnaissance Orbiter Camera Experimental Data Record, LRO-L-LROC-2-EDR-V1.0, NASA Planetary Data System (2010).

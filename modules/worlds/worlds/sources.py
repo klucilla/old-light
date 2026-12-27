@@ -88,19 +88,19 @@ _PDS = "https://pds.mcp.nasa.gov/data/store/img/lunar_reconnaissance_orbiter/pds
 LRO_2009 = Strip(
     name="M108971316LC",
     url=_PDS + "LROLRC_1001/DATA/MAP/2009273/NAC/M108971316LC.IMG",
-    credit="NASA/GSFC/Arizona State University",
+    credit="NASA/GSFC/Intuitive Machines",
     header=5064, width=5064, dtype="<i2", first=0, rows=52224,
 )
 LRO_2009_RIGHT = Strip(  # the twin camera, same second, ground next door: used only to measure false alarms
     name="M108971316RC",
     url=_PDS + "LROLRC_1001/DATA/MAP/2009273/NAC/M108971316RC.IMG",
-    credit="NASA/GSFC/Arizona State University",
+    credit="NASA/GSFC/Intuitive Machines",
     header=5064, width=5064, dtype="<i2", first=0, rows=52224,
 )
 LRO_2024 = Strip(
     name="M1488735380RC",
     url=_PDS + "LROLRC_1061C/DATA/ESM5/2024348/NAC/M1488735380RC.IMG",
-    credit="NASA/GSFC/Arizona State University",
+    credit="NASA/GSFC/Intuitive Machines",
     header=5064, width=5064, dtype="<i2", first=9000, rows=36000,
 )
 ALL = (APOLLO, LRO_2009, LRO_2009_RIGHT, LRO_2024)

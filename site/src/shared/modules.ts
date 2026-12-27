@@ -1,4 +1,4 @@
-import type { SceneFactory } from './types';
+import type { Example, SceneFactory } from './types';
 
 /** Folder names, in the order they appear on the home page. */
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
@@ -15,5 +15,9 @@ export const loadScene: Record<ModuleId, () => Promise<{ default: SceneFactory }
 
 export const isModule = (id: string | undefined): id is ModuleId => MODULES.includes(id as ModuleId);
 
-/** Address of a file in `site/public/data/<folder>/`. */
+const examples = import.meta.glob<Example>('../scenes/*/examples/*.json', { import: 'default' });
+/** The words of one example. */
+export const loadExample = (id: ModuleId, name: string): Promise<Example> => examples[`../scenes/${id}/examples/${name}.json`]!();
+
+/** Address of a file in `site/public/data/<folder>/`. Files of one example go in a folder with its name: `mira/curve.json`. */
 export const dataUrl = (id: ModuleId, file: string) => `${import.meta.env.BASE_URL}data/${id}/${file}`;

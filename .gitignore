@@ -1,0 +1,30 @@
+# Claude Code
+.claude/worktrees/
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Raw data: every module can download it again
+modules/*/raw/
+modules/*/cache/
+modules/*/.venv/
+*.fits
+*.fit
+*.fits.gz
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+
+# Site
+node_modules/
+site/dist/
+site/test-results/
+site/playwright-report/
+captures/
+.vite/
+
+# System
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

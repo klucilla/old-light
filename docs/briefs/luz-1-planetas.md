@@ -1,0 +1,42 @@
+# luz-1-planetas (pasta planets)
+
+Pergunta: este planeta está com o número errado?
+
+Cena: TOI-6478 b. No lado antigo, como o catálogo da NASA o descreve, quase sem luz (0,0003 da luz que a Terra recebe). No novo, como a física manda, aceso (cerca de 0,3, cerca de mil vezes mais). Na página do módulo, mostre a faixa de 0,29 a 0,44 e explique de onde vem cada conta. Embaixo, uma fita do tempo em que os planetas do catálogo mudam de tamanho ano a ano.
+
+Dados: NASA Exoplanet Archive (TAP, tabela pscomppars). Histórico: github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue.
+
+Gabarito: apontar sozinho TOI-6478 b, TOI-178 f e TOI-1136 d. Regra: Teq / (278,3 x S^0,25), com S em relação à Terra, é normal entre 0,7 e 1,4. Na cópia de abril em github.com/nktkt/nasa-exoplanet-research (pscomppars_small_transit.csv), 60 de 3.129 ficam fora.
+
+Depois: conferir os outros 57 no site da NASA e no artigo de origem, e deixar pronto o rascunho do e-mail para a NASA.
+
+Cuidado: a tabela junta números de artigos diferentes. Diferença não prova erro.
+
+---
+
+## As contas do TOI-6478 b
+
+Decidido em 27/12/2026. O 0,34 é uma conta nossa, não um valor da NASA. Não procure a origem dele em artigos.
+
+| Conta | Órbita | Luz recebida (Terra = 1) |
+| --- | --- | --- |
+| Temperatura do planeta no artigo (204,4 K, sem reflexão) | não usa | 0,29 |
+| Terceira lei de Kepler (34,005 dias, estrela de 0,230 massa solar), raio 0,234 e 3.230 K | 0,126 UA | 0,34 |
+| Órbita do artigo, raio 0,234 e 3.230 K | 0,1136 UA | 0,42 |
+| Luminosidade da estrela no TIC e órbita do artigo | 0,1136 UA | 0,44 |
+
+- Todas ficam perto de mil vezes o valor do catálogo. A conclusão não muda com a escolha da conta.
+- Na tela, escreva "cerca de 0,3" e "cerca de mil vezes mais".
+- Na página do módulo, mostre a faixa de 0,29 a 0,44 e explique cada conta.
+- A órbita do artigo (0,1136 ± 0,0060 UA) e a de Kepler (0,126 UA) diferem em 2 sigmas. Isso não é erro. Não apresente como erro.
+
+## O que a luz-0-maestro conferiu no TAP da NASA em 27/12/2026
+
+| Planeta | S (pl_insol) | Teq (pl_eqt) | Teq / (278,3 x S^0,25) |
+| --- | --- | --- | --- |
+| TOI-6478 b | 0,0003 | 204,4 K | 5,58 |
+| TOI-178 f | 0,6071 | 521 K | 2,12 |
+| TOI-1136 d | 626,362 | 843 K | 0,61 |
+
+- Os três ficam fora da faixa de 0,7 a 1,4, como o gabarito espera.
+- O 0,0003 vem do ExoFOP, que traz junto Teq de 37 K. (37/278,3)^4 = 0,0003, então o par do ExoFOP é coerente entre si. O 204,4 K vem de Scott et al. 2025 (arXiv 2504.06848). A linha de pscomppars junta as duas fontes.

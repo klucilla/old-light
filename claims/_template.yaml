@@ -1,0 +1,14 @@
+id: planets-example
+module: planets            # planets, witness, stars, asteroids or worlds
+status: candidate          # candidate, possible-error or withdrawn
+date: 2026-12-27
+claim: One sentence that says what we found, in plain English.
+data:
+  - source: Name of the catalog, archive or paper
+    url: https://example.org
+    retrieved: 2026-12-27
+    detail: Table, row, image id or query, exact enough to fetch the same thing again
+reproduce: uv run python -m planets.check --target "example"
+could_be_wrong:
+  - The most likely reason this is not real
+  - Another reason, and how to test it

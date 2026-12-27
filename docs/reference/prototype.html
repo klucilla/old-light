@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Old Light</title>
+<meta name="claude:search" content="Protótipo visual do projeto de astronomia Old Light. A pessoa arrasta uma faixa de luz que separa o lado antigo, uma chapa de vidro clara com estrelas pretas, do lado novo, um céu colorido. Cinco cenas: planeta com número errado, foto que pegou uma supernova, estrela em 130 anos, asteroide escondido no ruído e cratera nova na Lua. Comparador de antes e depois.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Old+Standard+TT:wght@400;700&family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+<style>
+/* Plano: o lado antigo é uma chapa de vidro (cinza, prata, tinta azul). O lado novo é o céu em cor.
+   Uma faixa de luz separa os dois em todas as cenas, e o próprio nome se parte nela. */
+:root{color-scheme:light;--glass:#d3d5cf;--silver:#17181b;--ink:#26366e;--night:#130e16;--white:#fff6e6;--p:50;
+--antique:"Old Standard TT","Times New Roman",serif;--modern:"Schibsted Grotesk",system-ui,sans-serif;--hand:"La Belle Aurore","Segoe Script",cursive}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:var(--glass);scroll-behavior:smooth}
+body{font:17px/1.55 var(--modern);color:var(--silver);overflow-x:clip}
+.s{position:relative;overflow:hidden;background:var(--glass)}
+.stage{position:relative;touch-action:pan-y;cursor:ew-resize;-webkit-user-select:none;user-select:none}
+canvas{display:block;width:100%;height:100%}
+.layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.layer a{pointer-events:auto}
+.old{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.new{clip-path:inset(0 0 0 calc(var(--p)*1%));color:var(--white)}
+.grip{position:absolute;z-index:2;left:calc(var(--p)*1%);bottom:22px;width:52px;height:52px;margin-left:-26px;border-radius:50%;background:var(--white);border:1.5px solid var(--ink);display:grid;place-items:center;cursor:ew-resize;touch-action:none}
+.grip svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:4px}
+.grip:focus-visible{border-radius:50%;outline-color:#5b74e0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{height:clamp(600px,100svh,880px)}
+.hero .stage{position:absolute;inset:0}
+.pair{position:absolute;inset-inline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pair>:first-child{text-align:right}
+h1{bottom:128px;column-gap:.2em;font-size:clamp(66px,18vw,196px);line-height:1;font-weight:700}
+.old h1{font-family:var(--antique);letter-spacing:-.015em}
+.new h1{font-family:var(--modern);font-weight:800;letter-spacing:-.045em}
+.line{bottom:92px;column-gap:28px;font-size:clamp(17px,2.2vw,25px);line-height:1.2;padding-inline:12px}
+.old .line,.old .hint{font-family:var(--antique)}
+.new .line{font-weight:600}
+.hint{bottom:40px;column-gap:76px;font-size:17px;line-height:1.4}
+.star{position:absolute;color:inherit;width:max-content;max-width:210px;padding:12px 4px;margin-top:-1.35em;text-decoration:none;font-size:16px;line-height:1.25;font-weight:600}
+.star.l{text-align:right;transform:translateX(-100%)}.star.u{text-align:center;transform:translateX(-50%);margin-top:0!important;padding-top:2px}
+.old .star{font-family:var(--hand);font-weight:400;font-size:23px;line-height:1.1;color:var(--ink);margin-top:-1.05em}
+.star:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:480px){.star{max-width:98px;font-size:15px}.old .star{font-size:20px;line-height:1}.line{column-gap:22px;padding-inline:8px;font-size:15px}.grip{bottom:10px}.hero .grip{bottom:26px}}
+</style>
+<header class="s hero" id="ceu" data-s="sky">
+  <div class="layer old">
+    <a class="star l" data-i="0" href="#estrela">Estrela de 130 anos</a>
+    <a class="star l" data-i="1" href="#testemunha">Testemunha</a>
+    <a class="star" data-i="2" href="#planeta">Planeta errado</a>
+    <a class="star" data-i="3" href="#asteroide">Asteroide escondido</a>
+    <a class="star" data-i="4" href="#cratera">Cratera nova</a>
+    <h1 class="pair"><span>Old</span> <span>Light</span></h1>
+    <p class="pair line"><span>A luz é antiga.</span> <span>A descoberta é nova.</span></p>
+    <p class="pair hint"><span>Arraste</span> <span>a luz</span></p>
+  </div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</header>
+
+<style>
+.m h2{font-family:var(--antique);font-weight:700;font-size:clamp(33px,4vw,52px);line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+.m p{margin-top:16px;max-width:42ch;font-family:var(--antique);font-size:19px;line-height:1.45}
+.m .new h2{font-family:var(--modern);font-weight:800;font-size:clamp(29px,3.5vw,45px);line-height:1.14;letter-spacing:-.03em}
+.m .new p{font-family:var(--modern);font-size:17px;line-height:1.6}
+#testemunha{--glass:#ccd2d5}#estrela{--glass:#d8d6cc}#asteroide{--glass:#cdcfd3}#cratera{--glass:#dadbd7}
+@media(min-width:760px){
+ .m{height:clamp(500px,84svh,740px)}
+ .m .stage{position:absolute;inset:0}
+ .txt{position:absolute;left:max(5vw,28px);top:50%;transform:translateY(-54%);width:37%;max-width:460px}
+}
+@media(max-width:759px){
+ .m .old{position:static;clip-path:none;padding:52px 20px 22px}
+ .m .new{display:none}
+ .m .stage{height:clamp(330px,96vw,480px)}
+}
+</style>
+<main>
+<section class="s m" id="planeta" data-s="planet">
+  <div class="layer old"><div class="txt">
+    <h2>Este planeta está mesmo no escuro?</h2>
+    <p>O catálogo da NASA diz que TOI-6478 b recebe 0,0003 da luz que chega à Terra. A conta pela estrela dele dá 0,34, mil vezes mais.</p>
+    <p>Old Light confere os catálogos e mostra onde o número não fecha.</p>
+  </div></div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="s m" id="testemunha" data-s="galaxy">
+  <div class="layer old"><div class="txt">
+    <h2>Quem fotografou a explosão sem saber?</h2>
+    <p>O mundo soube da supernova SN 2023ixf em 19 de maio de 2023. Uma foto feita 21 horas antes já tinha a estrela explodindo.</p>
+    <p>Old Light cruza explosões conhecidas com fotos já tiradas e procura as outras testemunhas.</p>
+  </div></div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="s m" id="estrela" data-s="nova">
+  <div class="layer old"><div class="txt">
+    <h2>O que esta estrela fez em 130 anos?</h2>
+    <p>T Coronae Borealis explodiu em 1866 e em 1946. A próxima explosão pode vir a qualquer momento.</p>
+    <p>Old Light junta as chapas de vidro de Harvard com os telescópios de hoje e mostra a vida inteira de uma estrela.</p>
+  </div></div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="s m" id="asteroide" data-s="stack">
+  <div class="layer old"><div class="txt">
+    <h2>Tem um asteroide neste chuvisco?</h2>
+    <p>Em uma foto só, não dá para ver. Somando 64 no rumo certo, o asteroide vira um ponto e as estrelas viram riscos.</p>
+    <p>Esta soma foi feita agora, no seu aparelho, com ruído sorteado.</p>
+  </div></div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</section>
+
+<section class="s m" id="cratera" data-s="moon">
+  <div class="layer old"><div class="txt">
+    <h2>O que mudou aqui desde 1971?</h2>
+    <p>Uma cratera de uns 10 metros aparece na foto que uma sonda fez da Lua em 2009. Na foto da Apollo 15, de 1971, ela não existe.</p>
+    <p>Old Light alinha fotos de épocas diferentes e marca o que apareceu.</p>
+  </div></div>
+  <div class="stage"><canvas aria-hidden="true"></canvas></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--night);color:var(--white);padding:56px max(5vw,20px) 64px;display:grid;gap:28px 6vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+footer h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+footer p{margin-top:12px;max-width:52ch}
+footer ul{list-style:none;padding:0;display:grid;gap:4px}
+footer li a{display:block;color:inherit;padding:10px 0;text-underline-offset:4px;text-decoration-color:#a08d92}
+footer :focus-visible{outline-color:#aebcff}
+</style>
+<footer>
+  <div>
+    <h2>O que é real nesta página</h2>
+    <p>Este é um protótipo. Os números, as datas e os lugares são reais. As imagens são desenhos feitos por código, para mostrar a ideia. O site de verdade vai usar as fotos e os dados originais.</p>
+  </div>
+  <ul>
+    <li><a href="https://exoplanetarchive.ipac.caltech.edu/overview/TOI-6478%20b">TOI-6478 b no arquivo da NASA</a></li>
+    <li><a href="https://ar5iv.labs.arxiv.org/html/2307.14347">SN 2023ixf: a foto mais antiga conhecida</a></li>
+    <li><a href="https://doi.org/10.1051/0004-6361/202556617">T Coronae Borealis: as explosões de 1866 e 1946</a></li>
+    <li><a href="https://github.com/dirac-institute/kbmod">Somar fotos para achar asteroides (KBMOD)</a></li>
+    <li><a href="https://lroc.im-ldi.com/posts/205">A cratera que não estava lá em 1971</a></li>
+  </ul>
+</footer>
+
+<script>
+{
+const TAU=Math.PI*2,still=matchMedia('(prefers-reduced-motion:reduce)');
+const HAND='"La Belle Aurore","Segoe Script",cursive',MOD='"Schibsted Grotesk",system-ui,sans-serif';
+const INK='#26366e',SILVER='#17181b',WHITE='#fff6e6';
+const clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v)};
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const gauss=r=>(r()+r()+r()+r()-2)*1.73;
+
+/* ruído suave, usado no céu, no planeta e na Lua */
+const lat=new Float32Array(65536);{const r=rng(7);for(let i=0;i<65536;i++)lat[i]=r()}
+const at=(i,j)=>lat[(i&255)+((j&255)<<8)];
+const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);
+  return(at(i,j)*(1-a)+at(i+1,j)*a)*(1-b)+(at(i,j+1)*(1-a)+at(i+1,j+1)*a)*b};
+const fbm=(x,y,o=5)=>{let s=0,a=.5;while(o--){s+=a*vn(x,y);a/=2;x=x*2.03+17;y=y*2.03+9}return s};
+
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const pix=(W,H,f)=>{const c=cv(W,H);W=c.width;H=c.height;const g=c.getContext('2d'),m=g.createImageData(W,H),d=m.data,o=[0,0,0,255];
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){o[3]=255;f(x,y,o);d[i]=o[0];d[i+1]=o[1];d[i+2]=o[2];d[i+3]=o[3]}
+  g.putImageData(m,0,0);return c};
+const sprites={};
+const glow=(g,x,y,r,rgb,a=1)=>{let s=sprites[rgb];
+  if(!s){s=sprites[rgb]=cv(128,128);const q=s.getContext('2d'),l=q.createRadialGradient(64,64,0,64,64,64);
+    l.addColorStop(0,`rgba(${rgb},1)`);l.addColorStop(.08,`rgba(${rgb},.85)`);l.addColorStop(.22,`rgba(${rgb},.32)`);l.addColorStop(.5,`rgba(${rgb},.08)`);l.addColorStop(1,`rgba(${rgb},0)`);q.fillStyle=l;q.fillRect(0,0,128,128)}
+  g.globalAlpha=clamp(a);g.drawImage(s,x-r,y-r,r*2,r*2);g.globalAlpha=1};
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+const inkRing=(g,x,y,r,s=0)=>{g.strokeStyle=INK;g.lineWidth=1.7;g.lineCap='round';g.beginPath();
+  for(let i=0;i<=80;i++){const a=i/80*TAU*1.13+s,q=r*(1+.06*Math.sin(a*2+s)+.05*i/80);g[i?'lineTo':'moveTo'](x+q*Math.cos(a),y+q*Math.sin(a))}g.stroke()};
+const say=(g,t,x,y,font,color,align='left')=>{g.font=font;g.fillStyle=color;g.textAlign=align;g.fillText(t,x,y)};
+
+/* chapa de vidro e noite: fundos comuns das cenas */
+const glassRGB=el=>{const c=getComputedStyle(el).getPropertyValue('--glass').trim();return[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))};
+const plate=(g,e,n=170,dark)=>{const[R,G,B]=e.glass,W=e.w/3,H=e.h/3;
+  g.drawImage(pix(W,H,(x,y,o)=>{const v=(fbm(x/38,y/38,3)-.47)*16+(at(x,y)-.5)*7-(dark?dark(x*3,y*3):0);o[0]=R+v;o[1]=G+v;o[2]=B+v*.96}),0,0,e.w,e.h);
+  const r=rng(n);for(let i=0;i<e.w*e.h/2600;i++){const u=r(),x=r()*e.w,y=r()*e.h;if(e.wide&&x<e.w*.45&&Math.abs(y/e.h-.48)<.32)continue;g.globalAlpha=.25+.55*u;dot(g,x,y,.4+1.5*u**7,SILVER)}g.globalAlpha=1};
+const night=(g,e,n,a=[30,20,32],b=[44,30,36])=>{const W=e.w/4,H=e.h/4;
+  g.drawImage(pix(W,H,(x,y,o)=>{const f=fbm(x/60+n,y/60,4),t=smooth(.3,.75,f);o[0]=mix(14,b[0],t);o[1]=mix(11,b[1],t);o[2]=mix(20,b[2],t)}),0,0,e.w,e.h);
+  const r=rng(n);for(let i=0;i<e.w*e.h/2600;i++){const u=r(),x=r()*e.w,y=r()*e.h;glow(g,x,y,1.6+7*u**8,u>.7?'255,214,170':'214,226,255',.35+.6*u)}};
+
+const S={};
+
+/* ---------- o céu do Cruzeiro do Sul, com posições reais ---------- */
+const CRUX=[[187.79,-57.11,8.5,'255,176,112'],[191.93,-59.69,9.5,'186,208,255'],[183.79,-58.75,6,'200,216,255'],[185.34,-60.4,4.8,'255,190,130'],[186.65,-63.1,11,'190,212,255']];
+S.sky={
+ prep(e){e.k=Math.min(e.h*.46/6,e.w*.118);e.cy=e.h*.325;
+  e.q=(ra,de)=>[e.w/2-(ra-187.5)*.5*e.k,e.cy-(de+60.1)*e.k];
+  const[sx,sy]=e.q(192.6,-62.5),by=e.q(187.5,-61.9)[1];
+  e.band=(x,y)=>Math.exp(-(((y-by-(x-e.w/2)*.12)/(4.6*e.k))**2));
+  e.sack=(x,y)=>1-smooth(.55,1.15,Math.hypot((x-sx)/1.25,y-sy)/(2*e.k)+(fbm(x/70,y/70,3)-.47)*.7);
+  const r=rng(23),n=Math.min(3400,e.w*e.h/230);e.st=[];
+  for(let i=0;i<n;i++){const x=r()*e.w,y=r()*e.h,u=r();if(r()<.2+.8*e.band(x,y)*(1-.9*e.sack(x,y)))e.st.push([x,y,u,r()])}
+  e.five=CRUX.map(c=>[...e.q(c[0],c[1]),c[2],c[3]]);
+  e.labels(e.five)},
+ old(g,e){const[R,G,B]=e.glass,W=e.w/3,H=e.h/3;
+  g.drawImage(pix(W,H,(x,y,o)=>{const X=x*3,Y=y*3,b=e.band(X,Y)*(1-e.sack(X,Y)),ed=smooth(26,0,Math.min(X,Y,e.w-X,e.h-Y));
+   const v=(fbm(x/40,y/40,3)-.47)*18+(at(x,y)-.5)*9-b*46*fbm(X/90,Y/90,4)-ed*26;o[0]=R+v+3;o[1]=G+v+2;o[2]=B+v}),0,0,e.w,e.h);
+  for(const[x,y,u]of e.st){g.globalAlpha=.3+.6*u;dot(g,x,y,.4+.5*u+2.6*u**16,SILVER)}g.globalAlpha=1;
+  e.five.forEach(([x,y,r],i)=>{glow(g,x,y,r*3.4,'23,24,27',.7);dot(g,x,y,r*.86,SILVER);inkRing(g,x,y,r+13,i*1.3)});
+  g.globalAlpha=.35;g.strokeStyle='#fff';g.lineWidth=.8;const r=rng(5);for(let i=0;i<7;i++){const x=r()*e.w,y=r()*e.h,a=r()*TAU;g.beginPath();g.moveTo(x,y);g.lineTo(x+90*Math.cos(a),y+90*Math.sin(a));g.stroke()}g.globalAlpha=1;
+  if(e.w>900)say(g,'Cruzeiro do Sul',34,54,`28px ${HAND}`,INK)},
+ neu(g,e){const W=e.w/3,H=e.h/3,[cx,cy]=e.q(161.3,-59.9);
+  g.drawImage(pix(W,H,(x,y,o)=>{const X=x*3,Y=y*3,f=fbm(X/150,Y/150,5),d=fbm(X/80+40,Y/60,5),b=e.band(X,Y),s=e.sack(X,Y),q=b*smooth(.28,.72,f)*(1-.55*smooth(.42,.7,d))*(1-.94*s),
+    c=Math.exp(-((Math.hypot(X-cx,Y-cy)/(2.6*e.k))**2)),t=smooth(.45,.75,fbm(X/210+9,Y/210+3,3));
+   o[0]=15+176*q+130*c*f+10*t;o[1]=12+112*q+34*c*f+20*t;o[2]=23+92*q+52*c*f+34*t+14*b}),0,0,e.w,e.h);
+  for(const[x,y,u,c]of e.st)glow(g,x,y,1.5+2*u+11*u**16,c<.24?'255,196,140':c<.5?'255,238,214':'206,221,255',.35+.65*u);
+  for(const[x,y,r,c]of e.five){glow(g,x,y,r*7,c,.8);glow(g,x,y,r*2.1,'255,255,255',1);
+   g.strokeStyle=`rgba(${c},.55)`;g.lineWidth=1;for(const[a,b]of[[1,0],[0,1]]){g.beginPath();g.moveTo(x-a*r*4,y-b*r*4);g.lineTo(x+a*r*4,y+b*r*4);g.stroke()}
+   g.strokeStyle='rgba(255,246,230,.75)';g.lineWidth=1.2;g.beginPath();g.arc(x,y,r+13,0,TAU);g.stroke()}},
+ live(g,e,t){for(const[i,[x,y,r,c]]of e.five.entries()){const a=.5+.5*Math.sin(t*1.7+i*1.9);glow(g,x,y,r*(7+3*a),c,.28*a)}},
+ auto:(t,e)=>t<.7?1.02:mix(1.02,.5,smooth(0,1,(t-.7)/2.6)),rest:()=>.5};
+
+/* ---------- planeta: o que o catálogo diz e o que a física diz ---------- */
+S.planet={
+ prep(e){e.R=Math.min(e.w*(e.wide?.17:.27),e.h*.31);e.x=e.cx*e.w;e.y=e.h*(e.wide?.43:.38);e.l=e.wide?e.x-e.R:18;e.r=e.wide?e.x+e.R:e.w-18;
+  const D=e.D=Math.round(Math.min(300,e.R*2)),TW=256,TH=128,tx=new Float32Array(TW*TH);
+  for(let j=0;j<TH;j++)for(let i=0;i<TW;i++){const a=i/TW*TAU,l=j/TH*9,w=fbm(3+1.6*Math.cos(a),l*.7+1.6*Math.sin(a),4);tx[j*TW+i]=vn(4,l*1.5+w*2.4)*.72+w*.38}
+  const L=[.62,-.4,.675],im=e.im=cv(D,D),q=im.getContext('2d'),m=q.createImageData(D,D),d=m.data;
+  e.spin=t=>{const h=D/2,o=t*9;for(let y=0,i=0;y<D;y++)for(let x=0;x<D;x++,i+=4){const X=(x+.5-h)/h,Y=(y+.5-h)/h,r=X*X+Y*Y;if(r>=1){d[i+3]=0;continue}
+    const Z=Math.sqrt(1-r),v=tx[(clamp((Math.asin(Y*.97+X*.12*Z)/Math.PI+.5))*127|0)*256+((Math.atan2(X,Z)/TAU*256+o+512)&255)],s=clamp(X*L[0]+Y*L[1]+Z*L[2]+.06),n=Math.pow(s,.8),f=Math.pow(1-Z,3)*s*150;
+    d[i]=(mix(120,255,v)*n+f+7);d[i+1]=(mix(66,206,v)*n+f*.72+5);d[i+2]=(mix(74,158,v)*n+f*.6+10);d[i+3]=255*clamp((1-Math.sqrt(r))*h/1.2)}
+   q.putImageData(m,0,0)}},
+ old(g,e){plate(g,e,31);const{x,y,R}=e;g.save();g.beginPath();g.arc(x,y,R,0,TAU);g.clip();g.fillStyle='#1b2036';g.fillRect(x-R,y-R,2*R,2*R);
+  g.strokeStyle='rgba(211,213,207,.2)';g.lineWidth=1;for(const[a,s]of[[.72,6],[-.5,7.5]]){g.save();g.translate(x,y);g.rotate(a);for(let v=-R;v<R;v+=s){g.beginPath();g.moveTo(-R,v);g.quadraticCurveTo(0,v+R*.16,R,v);g.stroke()}g.restore()}g.restore();
+  g.lineWidth=2.2;g.strokeStyle=INK;g.beginPath();g.arc(x,y,R,0,TAU);g.stroke();
+  const z=clamp(e.R*.32,38,62);say(g,'0,0003',e.l,y+R+z*1.5,`${z}px ${HAND}`,INK);say(g,'no catálogo',e.l+4,y+R+z*1.5+26,`17px "Old Standard TT",serif`,SILVER)},
+ neu(g,e){night(g,e,61);const{x,y,R}=e;glow(g,Math.min(e.w*.985,x+R*2.05),y-R*1.15,R*1.5,'255,120,72',.95);glow(g,Math.min(e.w*.985,x+R*2.05),y-R*1.15,R*.42,'255,226,190',1);
+  const z=clamp(e.R*.32,34,58);say(g,'0,34',e.r,y+R+z*1.2,`800 ${z}px ${MOD}`,WHITE,'right');say(g,'pela física',e.r,y+R+z*1.2+26,`400 16px ${MOD}`,WHITE,'right')},
+ live(g,e,t){e.spin(t);glow(g,e.x+e.R*.2,e.y-e.R*.13,e.R*1.55,'255,140,96',.34);g.drawImage(e.im,e.x-e.R,e.y-e.R,2*e.R,2*e.R)}};
+
+/* ---------- galáxia: a foto que pegou a explosão ---------- */
+S.galaxy={
+ prep(e){const R=e.R=Math.min(e.w*(e.wide?.23:.41),e.h*(e.wide?.38:.4));e.x=e.cx*e.w;e.y=e.h*(e.wide?.45:.43);const r=rng(101);e.pt=[];e.fog=[];
+  const arm=(u,k,w)=>{const l=.1+.95*u,a=k*TAU/5+(k%2)*.22+2.3*Math.log(l*5)+gauss(r)*w*(.35+.5*l)/(l+.25);return[l*Math.cos(a),l*Math.sin(a)*.93,l]};
+  for(let i=0;i<1500;i++){const[x,y,l]=arm(r()**.8,i%5,.11);e.fog.push([x,y,(.05+.1*r())*(1.25-.5*l),l])}
+  for(let i=0;i<9500;i++){const u=r(),k=i%5;if(k==4&&u>.62&&r()<.6)continue;const[x,y,l]=arm(u**.75,k,.13);e.pt.push([x,y,r(),l])}
+  for(let i=0;i<4200;i++){const l=Math.abs(gauss(r))*.46,a=r()*TAU;e.pt.push([l*Math.cos(a),l*Math.sin(a)*.93,r()*.55,l*.6])}
+  e.sn=[e.x+R*.52,e.y-R*.42];e.box=[e.x-R*1.12,e.y-R*1.06,R*2.24,R*2.12]},
+ frame(g,e,c){const[x,y,w,h]=e.box,s=22;g.strokeStyle=c;g.lineWidth=1.8;for(const[a,b,i,j]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.beginPath();g.moveTo(a+i*s,b);g.lineTo(a,b);g.lineTo(a,b+j*s);g.stroke()}},
+ old(g,e){plate(g,e,47);glow(g,e.x,e.y,e.R*1.1,'23,24,27',.45);for(const[a,b,q]of e.fog)glow(g,e.x+a*e.R,e.y+b*e.R,q*e.R*1.5,'40,42,48',.09);for(const[a,b,u]of e.pt){g.globalAlpha=.16+.4*u;dot(g,e.x+a*e.R,e.y+b*e.R,.5+.8*u,SILVER)}g.globalAlpha=1;glow(g,e.x,e.y,e.R*.3,'23,24,27',1);this.frame(g,e,INK);
+  say(g,'antes',e.box[0]+2,e.box[1]+e.box[3]+34,`30px ${HAND}`,INK)},
+ neu(g,e){night(g,e,83,0,[30,32,46]);glow(g,e.x,e.y,e.R*1.3,'120,140,200',.4);for(const[a,b,q,l]of e.fog)glow(g,e.x+a*e.R,e.y+b*e.R,q*e.R*1.9,l<.35?'206,184,176':'128,146,200',.095);
+  for(const[a,b,u,l]of e.pt)glow(g,e.x+a*e.R,e.y+b*e.R,1.2+(u>.965?6:2.4*u*u),l<.22?'255,222,170':u>.965?'255,112,132':u>.5?'186,206,255':'236,230,240',.16+.4*u);
+  glow(g,e.x,e.y,e.R*.42,'255,224,176',.95);this.frame(g,e,WHITE);
+  say(g,e.wide?'18 de maio, 20:29 UTC':'18 de maio',e.box[0]+e.box[2],e.box[1]+e.box[3]+32,`800 20px ${MOD}`,WHITE,'right')},
+ live(g,e,t){const[x,y]=e.sn,c=still.matches?1:t%4.6,a=still.matches?1:smooth(0,.22,c)*mix(1,.42,smooth(.3,3.6,c));
+  glow(g,x,y,e.R*.5*a+6,'190,214,255',a);glow(g,x,y,e.R*.13*a+4,'255,255,255',a);
+  g.strokeStyle=`rgba(255,255,255,${.75*a})`;g.lineWidth=1.3;const L=e.R*.34*a;g.beginPath();g.moveTo(x-L,y);g.lineTo(x+L,y);g.moveTo(x,y-L);g.lineTo(x,y+L);g.stroke();
+  const q=still.matches?.5:clamp(c/1.6);g.strokeStyle=`rgba(255,246,230,${.7*(1-q)})`;g.lineWidth=1.6;g.beginPath();g.arc(x,y,8+e.R*.4*q,0,TAU);g.stroke()}};
+
+/* ---------- T Coronae Borealis: a faixa de luz é o calendário ---------- */
+const mag=y=>{let m=10+.12*Math.sin(y*10.1)+.1*(vn(y*1.7,3)-.5);m-=.75*(smooth(1935,1937,y)-smooth(1944.6,1945.2,y))+.75*(smooth(2014,2016,y)-smooth(2022.8,2023.6,y));m+=.7*(smooth(1945,1945.4,y)-smooth(1945.9,1946.1,y));
+  if(y>=1946.1)m-=7.4*Math.exp(-(y-1946.1)/.16)+1.9*Math.exp(-(((y-1946.6)/.14)**2));return m};
+S.nova={
+ prep(e){e.a=e.w*(e.wide?.475:.075);e.b=e.w*(e.wide?.955:.925);e.base=e.h*(e.wide?.72:.66);e.top=e.h*(e.wide?.3:.34);e.sx=e.w*(e.wide?.83:.72);e.sy=e.h*(e.wide?.27:.24);
+  e.yr=p=>1890+136*clamp((p*e.w-e.a)/(e.b-e.a));e.X=y=>e.a+(y-1890)/136*(e.b-e.a);e.Y=m=>mix(e.top,e.base,(m-2.4)/8.8)},
+ axis(g,e,c,f){g.strokeStyle=c;g.lineWidth=1;g.beginPath();g.moveTo(e.a,e.base+14);g.lineTo(e.b,e.base+14);g.stroke();for(let y=1890;y<=2020;y+=10){const L=(y-1890)%30?5:10;g.beginPath();g.moveTo(e.X(y),e.base+14);g.lineTo(e.X(y),e.base+14+L);g.stroke();if(!((y-1890)%30))say(g,y,e.X(y),e.base+42,f,c,'center')}},
+ old(g,e){plate(g,e,59);this.axis(g,e,INK,'16px "Old Standard TT",serif');g.strokeStyle=INK;g.lineWidth=1.4;g.lineJoin='round';g.beginPath();for(let y=1890;y<2026.9;y+=.08){g[y==1890?'moveTo':'lineTo'](e.X(y),e.Y(mag(y)))}g.stroke();
+  const r=rng(77);for(let i=0;i<230;i++){const y=1890+r()*99;if(y>1953&&y<1966)continue;dot(g,e.X(y),e.Y(mag(y)+.22*gauss(r)),1.7,SILVER)}
+  for(let i=0;i<120;i++){const y=1998+r()*28.5;dot(g,e.X(y),e.Y(mag(y)+.06*gauss(r)),1.5,SILVER)}},
+ neu(g,e){night(g,e,29);this.axis(g,e,'rgba(255,246,230,.5)',`400 15px ${MOD}`)},
+ live(g,e,t,p,X){const y=e.yr(p),f=y>1945.9?Math.exp(-(y-1945.9)/2.1):Math.exp((y-1945.9)/.35);
+  glow(g,e.sx,e.sy,26+Math.min(e.w*.42,e.h*.6)*f,'255,150,92',.55+.45*f);glow(g,e.sx,e.sy,10+Math.min(e.w*.2,e.h*.3)*f,'255,240,214',1);
+  if(f>.05){g.strokeStyle=`rgba(255,250,236,${.75*f})`;g.lineWidth=1.3;const L=Math.min(e.w*.36,e.h*.42)*f;for(const[a,b]of[[1,0],[0,1],[.3,.3],[.3,-.3]]){g.beginPath();g.moveTo(e.sx-a*L,e.sy-b*L);g.lineTo(e.sx+a*L,e.sy+b*L);g.stroke()}}},
+ over(g,e,t,p,X){const y=e.yr(p),f=y>1945.9?Math.exp(-(y-1945.9)/2.1):0;if(X>e.sx-22){g.save();g.beginPath();g.rect(0,0,X,e.h);g.clip();dot(g,e.sx,e.sy,5+5*f,SILVER);inkRing(g,e.sx,e.sy,18,.4);g.restore()}
+  const z=clamp(e.w*.05,30,50),L=X>e.w-z*2.6;say(g,Math.floor(y),X+(L?-16:16),e.h*.13+z*.3,`${L?700:800} ${z}px ${L?'"Old Standard TT",serif':MOD}`,L?INK:WHITE,L?'right':'left')},
+ auto(t,e){const c=t%13,a=e.a/e.w,b=e.b/e.w,P=y=>e.X(y)/e.w;return c<3.4?mix(P(1890),P(1944.5),smooth(0,1,c/3.4)):c<6.6?mix(P(1944.5),P(1949),(c-3.4)/3.2):c<10?mix(P(1949),b,smooth(0,1,(c-6.6)/3.4)):c<11.6?b:mix(b,a,smooth(0,1,(c-11.6)/1.4))},
+ rest:e=>e.X(1946.3)/e.w};
+
+/* ---------- somar fotos: conta de verdade, com ruído sorteado ---------- */
+const STEPS=[1,2,3,4,6,8,12,16,24,32,48,64];
+S.stack={
+ prep(e){const W=132,H=96;e.rw=Math.min(e.w*(e.wide?.46:.88),e.h*.72*W/H);e.rh=e.rw*H/W;e.x=e.cx*e.w-e.rw/2;e.y=e.h*.42-e.rh/2;e.ast=[e.x+e.rw*.73,e.y+e.rh*.4];
+  if(this.im)return;const r=rng(Date.now()&65535),sum=new Float32Array(W*H),stars=[];while(stars.length<15){const x=8+r()*(W+22),y=4+r()*(H+6),k=clamp(((x-W*.73)*.52+(y-H*.4)*.2)/.3104,0,63);if(Math.hypot(x-.52*k-W*.73,y-.2*k-H*.4)>8)stars.push([x,y,5+22*r()**3])}
+  const stamp=(x,y,a)=>{const X=Math.round(x),Y=Math.round(y);for(let j=-3;j<4;j++)for(let i=-3;i<4;i++){const u=X+i,v=Y+j;if(u<0||v<0||u>=W||v>=H)continue;sum[v*W+u]+=a*Math.exp(-((u-x)**2+(v-y)**2)/2.6)}};
+  this.im=[];for(let k=1;k<=64;k++){for(let i=0;i<sum.length;i++)sum[i]+=gauss(r);for(const[x,y,a]of stars)stamp(x-.52*(k-1),y-.2*(k-1),a);stamp(W*.73,H*.4,1.25);
+   if(k==1)this.neg=pix(W,H,(x,y,o)=>{const v=206-26*sum[y*W+x];o[0]=v;o[1]=v+1;o[2]=v+3});
+   if(STEPS.includes(k)){const q=Math.sqrt(k);this.im.push(pix(W,H,(x,y,o)=>{const t=clamp((sum[y*W+x]/q+1.4)/9.4),u=t*t*(3-2*t);o[0]=20+235*Math.pow(t,.85);o[1]=14+226*Math.pow(t,1.15);o[2]=30+170*mix(t,u,.6)}))}}},
+ rect(g,e,im){g.imageSmoothingEnabled=false;g.drawImage(im,e.x,e.y,e.rw,e.rh);g.imageSmoothingEnabled=true},
+ old(g,e){plate(g,e,67);this.rect(g,e,this.neg);g.strokeStyle=SILVER;g.lineWidth=1;g.strokeRect(e.x,e.y,e.rw,e.rh);say(g,'uma foto',e.x+2,e.y+e.rh+38,`32px ${HAND}`,INK)},
+ neu(g,e){night(g,e,97)},
+ live(g,e,t){const n=still.matches?11:Math.min(11,(t%9)/.42|0);this.rect(g,e,this.im[n]);say(g,STEPS[n]==1?'1 foto':`${STEPS[n]} fotos`,e.x+e.rw-2,e.y+e.rh+36,`800 26px ${MOD}`,WHITE,'right');
+  if(STEPS[n]>15){g.strokeStyle=WHITE;g.lineWidth=2;g.beginPath();g.arc(...e.ast,e.rw*.045,0,TAU);g.stroke()}}};
+
+/* ---------- Lua: 1971 e 2009 ---------- */
+S.moon={
+ prep(e){e.x0=e.wide?e.w*.455:0;e.rw=e.w-e.x0;const s=e.wide?2.1:1.5,W=Math.round(e.rw/s),H=Math.round(e.h/s),hm=new Float32Array(W*H),r=rng(404);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)hm[y*W+x]=fbm(x/70,y/70,5)*26+fbm(x/14+5,y/14,3)*3.2;
+  const crater=(cx,cy,R,d)=>{const q=R*1.7;for(let y=Math.max(0,cy-q|0);y<Math.min(H,cy+q);y++)for(let x=Math.max(0,cx-q|0);x<Math.min(W,cx+q);x++){const l=Math.hypot(x-cx,y-cy)/R;hm[y*W+x]+=l<1?(l*l-1)*d*R+.2*d*R*l**6:.2*d*R*Math.exp(-(l-1)*4.6)}};
+  for(let i=0,n=W*H/330;i<n;i++)crater(r()*W,r()*H,1.7+4*r()**3+24*r()**22,.34+.2*r());crater(W*.2,H*.24,H*.13,.36);crater(W*.86,H*.8,H*.17,.32);
+  const nx=((e.cx+(e.wide?.1:.16))*e.w-e.x0)/s,ny=H*.46,nr=Math.max(7,H*.035);e.cr=[e.x0+nx*s,ny*s,nr*s];
+  const shade=(f)=>pix(W,H,(x,y,o)=>{const i=y*W+x,gx=hm[y*W+Math.min(W-1,x+1)]-hm[y*W+Math.max(0,x-1)],gy=hm[Math.min(H-1,y+1)*W+x]-hm[Math.max(0,y-1)*W+x];f(.52+gx*.155+gy*.05+(fbm(x/45+3,y/45,3)-.47)*.22,x,y,o)});
+  this.a=shade((v,x,y,o)=>{v=clamp(mix(v,.56,.22)+(at(x*3,y*5)-.5)*.14);o[0]=34+190*v;o[1]=35+192*v;o[2]=36+186*v});
+  crater(nx,ny,nr,.62);
+  this.b=shade((v,x,y,o)=>{const a=Math.atan2(y-ny,x-nx),l=Math.hypot(x-nx,y-ny)/nr,ray=Math.pow(vn(a*3.2+20,2),2.2)*1.5+Math.pow(vn(a*8+50,6),3);v=v*1.02-.06+(l>1?.36*Math.exp(-(l-1)*1.1)+ray*.62*Math.exp(-(l-1)*.2):-.04);v=clamp(v,0,1.02);o[0]=16+232*Math.pow(v,1.1);o[1]=16+227*Math.pow(v,1.12);o[2]=20+218*Math.pow(v,1.13)})},
+ old(g,e){plate(g,e,71);g.drawImage(this.a,e.x0,0,e.rw,e.h);g.strokeStyle='rgba(15,16,18,.75)';g.lineWidth=1.2;const s=e.wide?118:92;for(let y=s*.55;y<e.h;y+=s)for(let x=e.x0+s*.45;x<e.w;x+=s){g.beginPath();g.moveTo(x-7,y);g.lineTo(x+7,y);g.moveTo(x,y-7);g.lineTo(x,y+7);g.stroke()}
+  this.tag(g,'1971',e.x0+18,e.h-34,`700 40px "Old Standard TT",serif`,SILVER,'rgba(218,219,215,.9)','left')},
+ tag(g,t,x,y,f,c,b,al){g.font=f;const w=g.measureText(t).width;g.fillStyle=b;g.fillRect(al=='left'?x-10:x-w-10,y-36,w+20,48);say(g,t,x,y,f,c,al)},
+ neu(g,e){g.drawImage(this.b,e.x0,0,e.rw,e.h);if(e.x0){g.save();g.beginPath();g.rect(0,0,e.x0,e.h);g.clip();night(g,e,37);g.restore()}this.tag(g,'2009',e.w-18,e.h-34,`800 38px ${MOD}`,WHITE,'rgba(19,14,22,.86)','right')},
+ live(g,e,t){const[x,y,r]=e.cr,q=still.matches?.35:(t%3)/3;g.strokeStyle=`rgba(255,246,230,${.95*(1-q)})`;g.lineWidth=2.4;g.beginPath();g.arc(x,y,r*(2+2.6*q),0,TAU);g.stroke()}};
+
+/* ---------- motor: uma faixa de luz para todas as cenas ---------- */
+const beam=(g,X,h)=>{g.save();g.globalCompositeOperation='screen';const q=g.createLinearGradient(X-60,0,X+60,0);for(const[k,v]of[[0,0],[.28,.07],[.42,.3],[.5,.95],[.58,.3],[.72,.07],[1,0]])q.addColorStop(k,`rgba(255,238,200,${v})`);g.fillStyle=q;g.fillRect(X-60,0,120,h);g.restore();g.fillStyle='#fffdf4';g.fillRect(X-1.25,0,2.5,h)};
+const all=[];
+for(const sec of document.querySelectorAll('.s')){
+  const def=S[sec.dataset.s],stage=sec.querySelector('.stage'),c=stage.querySelector('canvas'),g=c.getContext('2d'),hero=sec.classList.contains('hero'),layer=sec.querySelector('.layer');
+  const twin=layer.cloneNode(true);twin.classList.replace('old','new');twin.setAttribute('aria-hidden','true');twin.querySelectorAll('a').forEach(a=>a.tabIndex=-1);sec.append(twin);
+  const grip=document.createElement('div');grip.className='grip';grip.tabIndex=0;for(const[k,v]of Object.entries({role:'slider','aria-valuemin':0,'aria-valuemax':100,'aria-label':'Faixa de luz: antigo à esquerda, novo à direita'}))grip.setAttribute(k,v);
+  grip.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>';stage.append(grip);
+  let e,A,B,p=.5,held=false,idle=-1e9,t0=0,seen=hero,last=0;
+  const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const d=Math.min(devicePixelRatio||1,2),wide=w>=760;
+    c.width=w*d;c.height=h*d;e={w,h,wide,cx:hero?.5:wide?.705:.5,glass:glassRGB(sec),labels:f=>{for(const l of[layer,twin])for(const a of l.querySelectorAll('.star')){const[x,y,r]=f[a.dataset.i];const u=w<480&&a.dataset.i==1;a.classList.toggle('u',u);a.style.left=(u?x:a.classList.contains('l')?x-r-16:x+r+16)+'px';a.style.top=(u?y+r+16:y)+'px'}}};
+    def.prep(e);A=cv(w*d,h*d);B=cv(w*d,h*d);for(const[k,f]of[[A,'old'],[B,'neu']]){const q=k.getContext('2d');q.scale(d,d);def[f](q,e)}e.d=d;
+    if(hero){const base=l=>{const i=document.createElement('i');i.style.cssText='display:inline-block;width:0;height:0';l.querySelector('h1 span').append(i);const b=i.getBoundingClientRect().bottom;i.remove();return b};twin.querySelector('h1').style.translate='';twin.querySelector('h1').style.translate=`0 ${base(layer)-base(twin)}px`}
+    if(!t0||still.matches)p=still.matches?(def.rest?.(e)??e.cx):p;paint(last)};
+  const paint=t=>{if(!e)return;last=t;const{w,h,d}=e,X=p*w;g.setTransform(1,0,0,1,0,0);g.drawImage(A,0,0);g.setTransform(d,0,0,d,0,0);
+    g.save();g.beginPath();g.rect(X,0,w-X,h);g.clip();g.drawImage(B,0,0,w,h);def.live?.(g,e,t,p,X);g.restore();def.over?.(g,e,t,p,X);beam(g,X,h);
+    sec.style.setProperty('--p',(p*100).toFixed(2));grip.setAttribute('aria-valuenow',Math.round(clamp(p)*100))};
+  const tick=now=>{if(!e||!seen)return;now/=1000;if(!t0)t0=now;const t=now-t0;
+    if(!still.matches&&!held){const a=def.auto?def.auto(t,e):e.cx+(e.wide?.075:.13)*Math.sin(t*.62+2.4);if(hero){if(idle<0)p=a}else if(now-idle>4)p+=(a-p)*(now-idle>5.5?1:.07)}
+    paint(t)};
+  const set=v=>{p=clamp(v,.02,.98);idle=performance.now()/1000;paint(last)};
+  stage.addEventListener('pointerdown',v=>{if(v.button)return;held=true;stage.setPointerCapture(v.pointerId);set((v.clientX-stage.getBoundingClientRect().left)/e.w)});
+  stage.addEventListener('pointermove',v=>{if(held)set((v.clientX-stage.getBoundingClientRect().left)/e.w)});
+  for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>{held=false});
+  grip.addEventListener('keydown',v=>{const k={ArrowLeft:-.03,ArrowDown:-.03,ArrowRight:.03,ArrowUp:.03}[v.key];if(k)set(p+k);else if(v.key=='Home')set(.02);else if(v.key=='End')set(.98);else return;v.preventDefault()});
+  let q;const ro=new ResizeObserver(()=>{clearTimeout(q);q=setTimeout(size,e?120:0)});ro.observe(stage);
+  const io=new IntersectionObserver(v=>{seen=v[v.length-1].isIntersecting},{rootMargin:'80px'});io.observe(sec);
+  all.push({size,tick});
+}
+const loop=n=>{for(const s of all)s.tick(n);if(!still.matches)requestAnimationFrame(loop)};
+const go=()=>{if(still.matches)for(const s of all)s.size();else requestAnimationFrame(loop)};go();still.addEventListener('change',go);
+Promise.all([`20px ${HAND}`,`800 20px ${MOD}`,`600 16px ${MOD}`,'700 20px "Old Standard TT"','16px "Old Standard TT"'].map(f=>document.fonts.load(f))).then(()=>all.forEach(s=>s.size())).catch(()=>{});
+}
+</script>
+</body>
+</html>

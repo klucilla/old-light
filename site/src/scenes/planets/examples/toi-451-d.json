@@ -1,0 +1,199 @@
+{
+  "phrase": {
+    "en": "What is taking a bite out of this sun?",
+    "pt": "O que é que está mordendo este sol?"
+  },
+  "seal": "possible-error",
+  "claim": "planets-oec-earth-units",
+  "kind": "drawing",
+  "note": {
+    "en": "Real sizes, drawn star and planet",
+    "pt": "Tamanhos reais, estrela e planeta desenhados"
+  },
+  "glass": "#d6d3c8",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "One catalog lists the planet TOI-451 d as four times as wide as Jupiter. It would cover almost a quarter of its star.",
+      "pt": "Um catálogo diz que o planeta TOI-451 d tem quatro vezes a largura de Júpiter. Ele taparia quase um quarto da estrela."
+    },
+    {
+      "en": "The paper that found it says about four times as wide as the Earth. That is the small dot inside the ring. The number seems to have been copied into the wrong column.",
+      "pt": "O artigo da descoberta diz cerca de quatro vezes a largura da Terra. É o pontinho dentro do anel. O número parece ter sido copiado para a coluna errada."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "The same number, another unit",
+        "pt": "O mesmo número, outra unidade"
+      },
+      "text": [
+        {
+          "en": "Jupiter is 11 times as wide as the Earth and 318 times as heavy. Four planets in the Open Exoplanet Catalogue show the same slip.",
+          "pt": "Júpiter tem 11 vezes a largura da Terra e 318 vezes o peso. Quatro planetas do Open Exoplanet Catalogue mostram o mesmo escorregão."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Planet",
+            "pt": "Planeta"
+          },
+          {
+            "en": "In the catalog",
+            "pt": "No catálogo"
+          },
+          {
+            "en": "In the paper",
+            "pt": "No artigo"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "TOI-451 d, width",
+              "pt": "TOI-451 d, largura"
+            },
+            {
+              "en": "4.03 Jupiters",
+              "pt": "4,03 Júpiteres"
+            },
+            {
+              "en": "4.07 Earths",
+              "pt": "4,07 Terras"
+            }
+          ],
+          [
+            {
+              "en": "TOI-2076 c, width",
+              "pt": "TOI-2076 c, largura"
+            },
+            {
+              "en": "4.438 Jupiters",
+              "pt": "4,438 Júpiteres"
+            },
+            {
+              "en": "4.438 Earths",
+              "pt": "4,438 Terras"
+            }
+          ],
+          [
+            {
+              "en": "TOI-1411 b, width",
+              "pt": "TOI-1411 b, largura"
+            },
+            {
+              "en": "1.36 Jupiters",
+              "pt": "1,36 Júpiter"
+            },
+            {
+              "en": "1.36 Earths",
+              "pt": "1,36 Terra"
+            }
+          ],
+          [
+            {
+              "en": "HD 110113 b, mass",
+              "pt": "HD 110113 b, massa"
+            },
+            {
+              "en": "4.55 Jupiters",
+              "pt": "4,55 Júpiteres"
+            },
+            {
+              "en": "4.55 Earths",
+              "pt": "4,55 Terras"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "How much of the star it covers",
+        "pt": "Quanto da estrela ele tapa"
+      },
+      "text": [
+        {
+          "en": "As listed, 22% of the star. As in the paper, 0.18%.",
+          "pt": "Como está na lista, 22% da estrela. Como está no artigo, 0,18%."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How we found it",
+        "pt": "Como achamos"
+      },
+      "text": [
+        {
+          "en": "We wrote the rule first and then compared the numbers of 8,200 planets, in three public catalogs, with each other. Some do not fit. For the ones that repeat the same slip we opened the papers.",
+          "pt": "Escrevemos a regra primeiro e depois comparamos entre si os números de 8.200 planetas, em três catálogos públicos. Alguns não combinam. Nos que repetem o mesmo escorregão, abrimos os artigos."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The planet's two sizes are right next to the star's size. Nobody has a photo of this star or this planet: the surface, the colors and the path of the shadow are drawn by code. The real crossing takes hours.",
+    "pt": "Os dois tamanhos do planeta estão certos em relação ao da estrela. Ninguém tem uma foto desta estrela nem deste planeta: a superfície, as cores e o caminho da sombra são desenhados por código. A passagem real leva horas."
+  },
+  "limits": [
+    {
+      "en": "The Open Exoplanet Catalogue says it took this planet from Exoplanet.eu, which has the right value today. We cannot tell where the slip happened.",
+      "pt": "O Open Exoplanet Catalogue diz que tirou este planeta do Exoplanet.eu, que hoje tem o valor certo. Não sabemos onde foi o escorregão."
+    },
+    {
+      "en": "The catalog has 4.03 and the paper 4.07, so the number may come from another calculation in the same paper.",
+      "pt": "O catálogo tem 4,03 e o artigo 4,07. O número pode vir de outra conta do mesmo artigo."
+    },
+    {
+      "en": "We searched the astronomy papers in ADS and found no report of this. One broad search had 56 results that we did not open, so somebody may have said it before.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Uma busca mais ampla deu 56 resultados que não abrimos. Então alguém pode já ter avisado."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The discovery paper, Newton et al. 2021",
+        "pt": "O artigo da descoberta, Newton et al. 2021"
+      },
+      "url": "https://arxiv.org/abs/2102.06049"
+    },
+    {
+      "label": {
+        "en": "Open Exoplanet Catalogue, copy of 27 December 2026 (MIT licence)",
+        "pt": "Open Exoplanet Catalogue, cópia de 27 de dezembro de 2026 (licença MIT)"
+      },
+      "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue"
+    },
+    {
+      "label": {
+        "en": "TOI-2076 c, Hedges et al. 2021",
+        "pt": "TOI-2076 c, Hedges et al. 2021"
+      },
+      "url": "https://arxiv.org/abs/2111.01311"
+    },
+    {
+      "label": {
+        "en": "TOI-1411 b, Giacalone et al. 2022",
+        "pt": "TOI-1411 b, Giacalone et al. 2022"
+      },
+      "url": "https://arxiv.org/abs/2201.12661"
+    },
+    {
+      "label": {
+        "en": "HD 110113 b, Osborn et al. 2021",
+        "pt": "HD 110113 b, Osborn et al. 2021"
+      },
+      "url": "https://arxiv.org/abs/2101.04745"
+    },
+    {
+      "label": {
+        "en": "Our hunt: the rule, the false alarm and the tables",
+        "pt": "A nossa caçada: a regra, o alarme falso e as tabelas"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/planets/hunts/01-other-columns.md"
+    }
+  ]
+}

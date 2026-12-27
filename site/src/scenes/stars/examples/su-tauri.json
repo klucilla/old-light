@@ -1,0 +1,170 @@
+{
+  "phrase": {
+    "en": "This star vanished for months and came back. Who hid it?",
+    "pt": "Esta estrela sumiu por meses e voltou. Quem a escondeu?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real plates, drawn glow",
+    "pt": "Chapas reais, brilho desenhado"
+  },
+  "glass": "#d8d6cc",
+  "clipSeconds": 9.8,
+  "story": [
+    {
+      "en": "The star SU Tauri hid itself. Now and then it puffs out a cloud of soot. When the cloud is on our side, it covers the star until it drifts away.",
+      "pt": "A própria estrela, SU Tauri, se escondeu. De vez em quando ela solta uma nuvem de fuligem. Quando a nuvem fica do nosso lado, cobre a estrela até se espalhar."
+    },
+    {
+      "en": "Look at the twin dots in the middle. In 1930 the left one goes out and the right one stays.",
+      "pt": "Olhe os dois pontos gêmeos no meio. Em 1930 o da esquerda apaga e o da direita fica."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "How much light was lost?",
+        "pt": "Quanta luz se perdeu?"
+      },
+      "text": [
+        {
+          "en": "The bigger the magnitude, the fainter the star. On 29 November 1930 the plate reached magnitude 15.9 and SU Tauri was not on it. Before the fall it had 10.9. So it lost at least 99% of its light.",
+          "pt": "Quanto maior a magnitude, mais fraca a estrela. Em 29 de novembro de 1930 a chapa chegava à magnitude 15,9 e a SU Tauri não estava nela. Antes da queda, ela tinha 10,9. Ou seja, perdeu pelo menos 99% da luz."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Plate",
+            "pt": "Chapa"
+          },
+          {
+            "en": "Magnitude",
+            "pt": "Magnitude"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "27 February 1930",
+              "pt": "27 de fevereiro de 1930"
+            },
+            {
+              "en": "10.9",
+              "pt": "10,9"
+            }
+          ],
+          [
+            {
+              "en": "28 August 1930",
+              "pt": "28 de agosto de 1930"
+            },
+            {
+              "en": "Fainter than 15.3",
+              "pt": "Mais fraca que 15,3"
+            }
+          ],
+          [
+            {
+              "en": "29 November 1930",
+              "pt": "29 de novembro de 1930"
+            },
+            {
+              "en": "Fainter than 15.9",
+              "pt": "Mais fraca que 15,9"
+            }
+          ],
+          [
+            {
+              "en": "22 January 1931",
+              "pt": "22 de janeiro de 1931"
+            },
+            {
+              "en": "14.4",
+              "pt": "14,4"
+            }
+          ],
+          [
+            {
+              "en": "9 April 1931",
+              "pt": "9 de abril de 1931"
+            },
+            {
+              "en": "12.7",
+              "pt": "12,7"
+            }
+          ],
+          [
+            {
+              "en": "21 September 1931",
+              "pt": "21 de setembro de 1931"
+            },
+            {
+              "en": "10.8",
+              "pt": "10,8"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "en": "The plates, the dates, the measurements and the colour photo are real. Contrast was raised so the stars show up. On the colour side we painted over the star and the camera marks around it, and drew its light back: the size follows what the plates measured on each date.",
+    "pt": "As chapas, as datas, as medidas e a foto colorida são reais. O contraste foi aumentado para as estrelas aparecerem. No lado colorido, cobrimos a estrela e as marcas da câmera em volta dela, e desenhamos a luz dela de volta: o tamanho segue o que as chapas mediram em cada data."
+  },
+  "limits": [
+    {
+      "en": "Harvard used many cameras, and each one draws the same star at a different size. Compare the star with its neighbours, not with itself.",
+      "pt": "Harvard usou muitas câmeras, e cada uma desenha a mesma estrela com um tamanho. Compare a estrela com as vizinhas, não com ela mesma."
+    },
+    {
+      "en": "The dates are real, but the film runs fast: each plate stays for about half a second.",
+      "pt": "As datas são reais, mas o filme corre: cada chapa fica cerca de meio segundo."
+    },
+    {
+      "en": "The film has no plate between February and August 1930, so it does not show the day the star began to fade.",
+      "pt": "O filme não tem chapa entre fevereiro e agosto de 1930, então não mostra o dia em que a estrela começou a apagar."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The glass plates: Harvard Plate Stacks, Center for Astrophysics (DASCH, Data Release 7)",
+        "pt": "As chapas de vidro: Harvard Plate Stacks, Center for Astrophysics (DASCH, DR7)"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "Why these stars hide: a review by Clayton (2012)",
+        "pt": "Por que essas estrelas se escondem: revisão de Clayton (2012)"
+      },
+      "url": "https://arxiv.org/abs/1206.3448"
+    },
+    {
+      "label": {
+        "en": "Colour photo: PS1 Science Consortium, through CDS Strasbourg (ODbL licence)",
+        "pt": "Foto colorida: PS1 Science Consortium, pelo CDS de Estrasburgo (licença ODbL)"
+      },
+      "url": "https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/",
+      "credit": "The Pan-STARRS1 Surveys (PS1) and the PS1 public science archive have been made possible through contributions by the Institute for Astronomy, the University of Hawaii, the Pan-STARRS Project Office, the Max-Planck Society and its participating institutes, the Max Planck Institute for Astronomy, Heidelberg and the Max Planck Institute for Extraterrestrial Physics, Garching, The Johns Hopkins University, Durham University, the University of Edinburgh, the Queen's University Belfast, the Harvard-Smithsonian Center for Astrophysics, the Las Cumbres Observatory Global Telescope Network Incorporated, the National Central University of Taiwan, the Space Telescope Science Institute, the National Aeronautics and Space Administration under Grant No. NNX08AR22G issued through the Planetary Science Division of the NASA Science Mission Directorate, the National Science Foundation Grant No. AST-1238877, the University of Maryland, Eotvos Lorand University (ELTE), the Los Alamos National Laboratory, and the Gordon and Betty Moore Foundation."
+    },
+    {
+      "label": {
+        "en": "The cut-out of the colour photo: hips2fits, CDS Strasbourg",
+        "pt": "O recorte da foto colorida: hips2fits, CDS de Estrasburgo"
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+      "credit": "This research made use of hips2fits, a service provided by CDS."
+    },
+    {
+      "label": {
+        "en": "Known variable stars: VSX, by the AAVSO",
+        "pt": "Estrelas variáveis conhecidas: VSX, da AAVSO"
+      },
+      "url": "https://vsx.aavso.org/"
+    }
+  ]
+}

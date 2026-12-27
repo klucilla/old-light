@@ -1,0 +1,161 @@
+{
+  "phrase": {
+    "en": "Two suns, or a sun and its planet?",
+    "pt": "Dois sóis, ou um sol e o planeta dele?"
+  },
+  "seal": "possible-error",
+  "claim": "planets-oec-star-temperature",
+  "kind": "drawing",
+  "note": {
+    "en": "Real temperatures, drawn star and planet",
+    "pt": "Temperaturas reais, estrela e planeta desenhados"
+  },
+  "glass": "#d8d2c6",
+  "clipSeconds": 14,
+  "story": [
+    {
+      "en": "One catalog says the planet Qatar-3 b is as hot as the star it goes around, down to the last digit. It would shine like a second sun.",
+      "pt": "Um catálogo diz que o planeta Qatar-3 b é tão quente quanto a estrela que ele circula, até o último dígito. Ele brilharia como um segundo sol."
+    },
+    {
+      "en": "The discovery paper gives the planet less than a third of that heat. The star's temperature seems to have been written in the planet's place.",
+      "pt": "O artigo da descoberta dá ao planeta menos de um terço desse calor. A temperatura da estrela parece ter sido escrita no lugar da do planeta."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "The same slip, twice",
+        "pt": "O mesmo escorregão, duas vezes"
+      },
+      "text": [
+        {
+          "en": "Temperatures of the planets, in kelvin. Take away 273 to get degrees Celsius. Both numbers in the catalog are exactly the temperature of the star.",
+          "pt": "Temperaturas dos planetas, em kelvin. Tire 273 para ter graus Celsius. Os dois números do catálogo são exatamente a temperatura da estrela."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Planet",
+            "pt": "Planeta"
+          },
+          {
+            "en": "In the catalog",
+            "pt": "No catálogo"
+          },
+          {
+            "en": "In the paper",
+            "pt": "No artigo"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "Qatar-3 b",
+              "pt": "Qatar-3 b"
+            },
+            {
+              "en": "6,007",
+              "pt": "6.007"
+            },
+            {
+              "en": "1,681",
+              "pt": "1.681"
+            }
+          ],
+          [
+            {
+              "en": "TOI-2236 b",
+              "pt": "TOI-2236 b"
+            },
+            {
+              "en": "6,248",
+              "pt": "6.248"
+            },
+            {
+              "en": "1,688",
+              "pt": "1.688"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "title": {
+        "en": "Still a furnace",
+        "pt": "Mesmo assim, uma fornalha"
+      },
+      "text": [
+        {
+          "en": "At about 1,700 kelvin iron is close to melting. The side of the planet that faces the star would glow red.",
+          "pt": "A uns 1.700 kelvin, o ferro está perto de derreter. O lado do planeta voltado para a estrela brilharia em vermelho."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How we found it",
+        "pt": "Como achamos"
+      },
+      "text": [
+        {
+          "en": "We wrote the rule first and then compared the numbers of 8,200 planets, in three public catalogs, with each other. Some do not fit. For the ones that repeat the same slip we opened the papers.",
+          "pt": "Escrevemos a regra primeiro e depois comparamos entre si os números de 8.200 planetas, em três catálogos públicos. Alguns não combinam. Nos que repetem o mesmo escorregão, abrimos os artigos."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The temperatures are real. The sizes, the distance and the speed are not: the real planet is much smaller next to its star and farther from it. The colors and the clouds are drawn by code.",
+    "pt": "As temperaturas são reais. Os tamanhos, a distância e a velocidade não: o planeta real é bem menor ao lado da estrela e fica mais longe dela. As cores e as nuvens são desenhadas por código."
+  },
+  "limits": [
+    {
+      "en": "The Open Exoplanet Catalogue says it took this planet from Exoplanet.eu, which has the right value today. We cannot tell where the slip happened.",
+      "pt": "O Open Exoplanet Catalogue diz que tirou este planeta do Exoplanet.eu, que hoje tem o valor certo. Não sabemos onde foi o escorregão."
+    },
+    {
+      "en": "The paper calculated the planet's temperature from the star's light. Nobody measured it. No way of doing that sum gives the temperature of the star.",
+      "pt": "O artigo calculou a temperatura do planeta a partir da luz da estrela. Ninguém mediu. Nenhum jeito de fazer essa conta dá a temperatura da estrela."
+    },
+    {
+      "en": "For TOI-2236, we read the star's temperature in NASA's copy of the paper.",
+      "pt": "No caso da TOI-2236, lemos a temperatura da estrela na cópia que a NASA fez do artigo."
+    },
+    {
+      "en": "We searched the astronomy papers in ADS and found no report of this. One broad search had 56 results that we did not open, so somebody may have said it before.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Uma busca mais ampla deu 56 resultados que não abrimos. Então alguém pode já ter avisado."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The discovery paper, Alsubai et al. 2017",
+        "pt": "O artigo da descoberta, Alsubai et al. 2017"
+      },
+      "url": "https://arxiv.org/abs/1606.06882"
+    },
+    {
+      "label": {
+        "en": "TOI-2236 b, Yee et al. 2022",
+        "pt": "TOI-2236 b, Yee et al. 2022"
+      },
+      "url": "https://arxiv.org/abs/2205.09728"
+    },
+    {
+      "label": {
+        "en": "Open Exoplanet Catalogue, copy of 27 December 2026 (MIT licence)",
+        "pt": "Open Exoplanet Catalogue, cópia de 27 de dezembro de 2026 (licença MIT)"
+      },
+      "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue"
+    },
+    {
+      "label": {
+        "en": "Our hunt: the rule, the false alarm and the tables",
+        "pt": "A nossa caçada: a regra, o alarme falso e as tabelas"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/planets/hunts/01-other-columns.md"
+    }
+  ]
+}

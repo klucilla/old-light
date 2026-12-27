@@ -61,6 +61,8 @@ The brief says 60 of 3,129. That was a [copy from April](https://github.com/nktk
 - **White dwarfs.** A planet can be bigger than its star there, so rule 3 breaks.
 - **Planets that glow on their own.** Young giants are hot from their birth, not from starlight. The query keeps transiting planets only.
 
+- **Units slip when a number is copied.** The four finds of hunt 1 are all a right number in the wrong column: Earths for Jupiters, km/s for m/s, the star's temperature for the planet's. Look for exact factors: 317.83, 11.209 and 1,000.
+
 ## The time strip
 
 The [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue) (MIT licence, [Rein 2012](https://arxiv.org/abs/1211.7121) (not read in full)) keeps its whole history in git, since January 2011. The numbers below are our own calculation.

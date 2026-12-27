@@ -19,7 +19,7 @@ Code: `change.py`, `align.py`, `pairs.py`, and `is_event` in `change.py`.
 
 | Part | What | Number that decides |
 | --- | --- | --- |
-| Craters | 12 published craters, 5 to 11 m, drawn by lot (`python -m worlds.known plan`, part `blind`) | **found 9 or more of 12**: an event within 700 m of the published place |
+| Craters | 12 published craters, 5 to 11 m, drawn by lot (`python -m worlds.known plan`, part `blind`) | **found 9 or more of 12**: an event within 700 m of the published place (the distance is reported too) |
 | Quiet ground | 16 pieces from pairs taken about 6 months apart, in `still.csv`, part `still-blind` | **2 events or fewer** in all, and at most 2 pieces refused |
 
 - Both have to pass. A refused crater piece counts as not found.
@@ -52,5 +52,5 @@ Same light does not come back in less than 148 days, so the quiet pairs are half
 - The rule for the 1971 film (`detect.py`) looks for bright spots only. It found 1 of 3 published craters, because the other two threw out dark soil. We dropped it for this hunt.
 - Pasted copies of a bright crater all came up, 108 of 108. Real craters are harder, so we do not use that number.
 - `change.py` was written while looking at 12 published craters (`develop`, `develop2`) and 8 quiet pieces (`still-develop`). With the frozen cuts: 11 of 12 found, 1 event away from a crater in 132 km2, 0 events in 89 km2 of quiet ground. **These are not test results**, because the cuts were chosen on them.
-- The one missed is 9.8 m wide, on rough ground: score 8 but `halo` too far from the peak, and another change scored higher.
+- The one missed is 9.8 m wide, on rough ground. It scored 7.5, just under the cut.
 - We moved 9 craters from the reserve to development after the first rule failed.

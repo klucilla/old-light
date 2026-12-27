@@ -114,7 +114,8 @@ def check(row: dict) -> dict:
         pair = Pair(lookup(row["before_img"]), lookup(row["after_img"]))
         for c in out["changes"]:
             c["away_m"] = away(pair, c, row["lon"], row["lat"])
-        out["found"] = any(c["away_m"] <= NEAR for c in events)
+        out["away_m"] = min((c["away_m"] for c in events), default="")
+        out["found"] = out["away_m"] != "" and out["away_m"] <= NEAR
         events = [c for c in events if c["away_m"] > NEAR]
     return out | {"extra": len(events)}
 
@@ -130,9 +131,9 @@ def run(part: str) -> list[dict]:
     (HERE / "cache" / f"known-{part}.json").write_text(json.dumps(out))
     with (HERE / "hunts" / f"checked-{part}.csv").open("w", encoding="utf8", newline="") as f:
         table = csv.writer(f, lineterminator="\n")
-        table.writerow(["before_img", "after_img", "diam_m", "found", "extra", "km2", "match", "error_m", "refused", "strongest: score/halo/light, > is an event"])
+        table.writerow(["before_img", "after_img", "diam_m", "found", "away_m", "extra", "km2", "match", "error_m", "refused", "strongest: score/halo/light, > is an event"])
         for r in out:
-            table.writerow([r.get(k, "") for k in ("before_img", "after_img", "diam_m", "found", "extra", "km2", "match", "error_m", "refused")] + [brief(r.get("changes", []))])
+            table.writerow([r.get(k, "") for k in ("before_img", "after_img", "diam_m", "found", "away_m", "extra", "km2", "match", "error_m", "refused")] + [brief(r.get("changes", []))])
     return out
 
 

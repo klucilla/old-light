@@ -37,6 +37,7 @@ const scene: SceneFactory = async (s) => {
   const size = !full ? 0.31 : wide ? (low ? 0.22 : 0.24) : low ? 0.17 : 0.19;
   const R = Math.min(w * (wide ? 0.17 : 0.27), h * size);
   const x = s.cx * w, y = h * (full ? (wide ? (low ? 0.3 : 0.32) : 0.29) : wide ? 0.43 : 0.38);
+  const short = !full && h < 300; // the card on a phone
   const least = low && !wide ? 26 : 34, under = low && !wide ? 18 : 22; // smallest number, and the gap to its caption
   // The home page stays light: it draws the planet without loading Three.js.
   const sphere = full ? sphere3d(s, R) : null; // loads while the data comes
@@ -76,9 +77,9 @@ const scene: SceneFactory = async (s) => {
     g.beginPath();
     g.arc(x, y, R, 0, TAU);
     g.stroke();
-    const z = clamp(R * 0.32, tape ? least : 38, 62), line = y + R + z * (tape ? 1.2 : 1.5);
+    const z = clamp(R * 0.32, tape ? least : short ? 30 : 38, 62), line = y + R + z * (tape || short ? 1.2 : 1.5);
     say(g, digits(energy.listed), left, line, `${z}px ${HAND}`, INK);
-    say(g, words.listed, left + 4, line + (tape ? under : 26), `17px ${ANTIQUE}`, SILVER);
+    say(g, words.listed, left + 4, line + (tape || short ? under : 26), `17px ${ANTIQUE}`, SILVER);
   });
 
   const fresh = bake(s, (g) => {
@@ -88,10 +89,25 @@ const scene: SceneFactory = async (s) => {
     glow(g, sx, sy, R * 0.42, '255,226,190', 1);
     const z = clamp(R * 0.32, least, 58), line = y + R + z * 1.2;
     say(g, `${words.about} ${digits(energy.expected)}`, right, line, `800 ${z}px ${MODERN}`, WHITE, 'right');
-    say(g, words.more, right, line + (tape ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
+    say(g, words.more, right, line + (tape || short ? under : 26), `400 16px ${MODERN}`, WHITE, 'right');
   });
 
-  const ball = (await sphere) ?? sphere2d(R);
+  // A graphics card can take more than a second to wake up. The page opens with the light planet and changes over when the
+  // other one is ready. The video starts with the final one.
+  const simple = sphere2d(R);
+  let round = s.where === 'clip' ? await sphere : null, since = -1, gone = false;
+  if (s.where !== 'clip')
+    void sphere?.then((ball) => {
+      if (gone) return ball?.dispose();
+      round = ball;
+      s.repaint();
+    });
+  const put = (g: Ctx, ball: Ball, t: number, a: number) => {
+    ball.turn(t);
+    g.globalAlpha = a;
+    g.drawImage(ball.canvas, x - R * ball.reach, y - R * ball.reach, 2 * R * ball.reach, 2 * R * ball.reach);
+    g.globalAlpha = 1;
+  };
 
   return {
     drawOld: (g) => {
@@ -101,11 +117,18 @@ const scene: SceneFactory = async (s) => {
     drawNew: (g, { t }) => {
       lay(g, s, fresh);
       glow(g, x + R * 0.2, y - R * 0.13, R * 1.55, '255,140,96', 0.34);
-      ball.turn(s.still ? 0 : t);
-      g.drawImage(ball.canvas, x - R * ball.reach, y - R * ball.reach, 2 * R * ball.reach, 2 * R * ball.reach);
+      const now = s.still ? 0 : t;
+      if (round && since < 0) since = s.still || s.where === 'clip' ? t - 1 : t;
+      const change = round ? smooth(since, since + 0.7, t) : 0;
+      if (change < 1) put(g, simple, now, 1);
+      if (round && change > 0) put(g, round, now, change);
       tape?.fresh(g, t);
     },
-    dispose: () => ball.dispose(),
+    dispose: () => {
+      gone = true;
+      simple.dispose();
+      round?.dispose();
+    },
   };
 };
 export default scene;
@@ -198,7 +221,7 @@ async function sphere3d(s: Stage, R: number): Promise<Ball | null> {
     scene.add(planet, sun, new three.AmbientLight('#5a4a78', 0.18));
     spin = (t) => (planet.rotation.y = t * TURN);
     return { scene, camera };
-  });
+  }, s.where === 'page' ? 12_000 : undefined);
   if (!layer) return null;
   return {
     canvas: layer.canvas,

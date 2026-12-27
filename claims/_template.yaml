@@ -12,3 +12,7 @@ reproduce: uv run python -m planets.check --target "example"
 could_be_wrong:
   - The most likely reason this is not real
   - Another reason, and how to test it
+# Only when somebody outside this project has checked it:
+# confirmed_by:
+#   - who: Name of the person or team
+#     url: https://example.org/what-they-published

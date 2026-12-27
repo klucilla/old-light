@@ -100,7 +100,7 @@ const scene: SceneFactory = async (s) => {
   const x = s.cx * w, photoY = h * (wide ? 0.46 : 0.47), skyY = h * (wide ? 0.46 : 0.39);
   const galaxy = Math.min(w * (wide ? 0.26 : 0.42), h * 0.42); // 12 arcminutes, about half the galaxy
   const near = (galaxy / 720) * ARCSEC, far = Math.min(w * (wide ? 0.25 : 0.42), h * (wide ? 0.4 : 0.36)); // pixels per radian
-  const lens = wide ? { r: clamp(h * 0.14, 84, 132), x: Math.min(w - 40 - clamp(h * 0.14, 84, 132), x + galaxy * 0.86), y: h * 0.27 } : { r: h * 0.15, x: w - h * 0.15 - 14, y: h * 0.15 + 42 };
+  const lens = wide ? { r: clamp(h * 0.14, 84, 132), x: Math.min(w - 40 - clamp(h * 0.14, 84, 132), x + galaxy * 0.86), y: h * 0.27 } : home ? { r: h * 0.15, x: w - h * 0.15 - 14, y: h * 0.15 + 26 } : { r: Math.min(h * 0.15, 78), x: w - Math.min(h * 0.15, 78) - 14, y: Math.min(h * 0.15, 78) + 56 };
   const open = s.wide ? 0.66 : 0.43, shut = 0.97;
 
   const paper = bake(s, (g) => {

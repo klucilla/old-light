@@ -41,6 +41,28 @@ These only read public lists. Nothing is sent anywhere. On 27 December 2026:
 - **Other known asteroids with a poor orbit cannot be ruled out.** 67 of them have the candidate inside their 3-sigma error, which is many degrees long, and 35 of those move at a similar speed. None is known well enough to say yes or no. The table is `hunts/poor-orbits.csv`.
 - **Loose reports, seen by somebody but never tied to an orbit:** the Minor Planet Center's file has 29,195 of them within 45 days. Six are in the wide box around the forecast, and no orbit of ours explains any. This is weak evidence: few telescopes report things this faint, and none of them had to be looking there.
 
+## The same search on a graphics card
+
+```powershell
+uv run --group gpu pytest                    # the same answer key, by numpy and by the card
+uv run --group gpu python -m asteroids.gpu   # finds the same tracks and times both
+```
+
+One shader, `site/src/scenes/asteroids/search.wgsl`, does the work in both places: here through [wgpu](https://github.com/pygfx/wgpu-py), and in the browser through WebGPU. It needs no CUDA, so any recent card will do. Without a card those tests are skipped, as on GitHub.
+
+Measured on 27 December 2026 on a Ryzen 5900XT and a Radeon RX 7800 XT, for the whole search: 2,376 speeds over 144 photos.
+
+| | numpy, one core | graphics card |
+| --- | --- | --- |
+| Time | 12 s | 0.23 s, or 0.6 s with the start |
+| Known asteroids found | 3 of 3 | 3 of 3 |
+| Planted asteroids found | 12 of 12 | 12 of 12 |
+| False alarms in 10 shuffles | 0 | 0 |
+
+For the same path the two sums differ by 0.00001 at most. The signals of the search differ a little (13.0 against 12.7 for 2013 JB82) because numpy adds the photos in blocks of 12 first, to save time, and the card adds each one where it belongs.
+
+On the site the card stays asleep until the visitor clicks "Help search", inside "How do we know?". The search is spread over 6 seconds there, with a stop button on the photo.
+
 ## Build the site data again
 
 ```powershell

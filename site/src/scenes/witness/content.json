@@ -22,7 +22,7 @@
     {
       "title": {"en": "Ten who already had the star", "pt": "Dez que já tinham a estrela"},
       "text": [
-        {"en": "These are the known witnesses, from two papers of 2023. Most are amateur astronomers. The photos belong to them, so only the times are here. A smaller magnitude is brighter: the star was growing fast.", "pt": "Estas são as testemunhas conhecidas, de dois artigos de 2023. A maioria é de astrônomos amadores. As fotos são deles, por isso aqui só há os horários. Magnitude menor é mais brilho: a estrela crescia depressa."}
+        {"en": "These are the known witnesses, from two papers of 2023. Most are amateur astronomers. The photos belong to them, so only the times are here. The two papers are in the sources below. A smaller magnitude is brighter: the star was growing fast.", "pt": "Estas são as testemunhas conhecidas, de dois artigos de 2023. A maioria é de astrônomos amadores. As fotos são deles, por isso aqui só há os horários. Os dois artigos estão nas fontes, abaixo. Magnitude menor é mais brilho: a estrela crescia depressa."}
       ],
       "table": {
         "head": [{"en": "Who", "pt": "Quem"}, {"en": "Hours before the discovery", "pt": "Horas antes da descoberta"}, {"en": "Magnitude", "pt": "Magnitude"}],
@@ -48,7 +48,7 @@
     }
   ],
   "limits": [
-    {"en": "This photo is not our discovery. Daniel Perley and Ido Irani reported it right after the announcement. We used it to test the search.", "pt": "Esta foto não é descoberta nossa. Daniel Perley e Ido Irani a apontaram logo depois do anúncio. Ela serviu para testar a busca."},
+    {"en": "This photo is not our discovery. The astronomers Perley and Irani found it after the announcement. We used it to test the search.", "pt": "Esta foto não é descoberta nossa. Os astrônomos Perley e Irani a acharam depois do anúncio. Ela serviu para testar a busca."},
     {"en": "Older photos exist, up to 21.6 hours before the discovery. The two papers disagree on the very first one.", "pt": "Há fotos mais antigas, até 21,6 horas antes da descoberta. Os dois artigos discordam sobre a primeira de todas."},
     {"en": "There may be other witnesses. Some archives did not answer, and most amateur photos are in no public archive.", "pt": "Pode haver outras testemunhas. Alguns arquivos não responderam, e a maioria das fotos de amadores não está em arquivo público."},
     {"en": "A photo of the right place at the right time can still be too faint to show the star.", "pt": "Uma foto do lugar certo na hora certa ainda pode ser fraca demais para mostrar a estrela."}

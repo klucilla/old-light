@@ -4,7 +4,7 @@ Who photographed the explosion without knowing? Given an explosion, this module 
 
 ## Answer key: SN 2023ixf
 
-The search finds the photo that the ZTF telescope took on 19 May 2023 at 07:45 UTC, 9.7 hours before the discovery image. Daniel Perley and Ido Irani had already reported it, so it tests the search. It is not a finding of ours.
+The search finds the photo that the ZTF telescope took on 19 May 2023 at 07:45 UTC, 9.7 hours before the discovery image. Perley and Irani (2023) had already reported it, so it tests the search. It is not a finding of ours.
 
 | Check | Ours | Published |
 | --- | --- | --- |

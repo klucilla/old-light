@@ -249,7 +249,8 @@ def hits(rows: list[dict], window: str, cut: float) -> list[dict]:
 
 def choose_cut() -> None:
     """Raises the cut until window B, scaled to the size of the hunt, promises less than one false hit."""
-    rows = signals(read())
+    names = {s["name"] for s in supernovas()}
+    rows = signals([r for r in read() if r["name"] in names])
     if any(r["window"] == "hunt" for r in rows):
         raise SystemExit("The hunt window is already open. The cut had to come first")
     b = [r for r in rows if r["window"] == "B"]

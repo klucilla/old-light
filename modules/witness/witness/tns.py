@@ -63,7 +63,7 @@ def bright_transients() -> list[dict[str, str]]:
         path.parent.mkdir(exist_ok=True)
         with urllib.request.urlopen(urllib.request.Request(BTS, headers=AGENT), timeout=60) as r:
             path.write_bytes(r.read())
-    rows = [r for r in csv.DictReader(path.read_text(encoding="utf8").strip().splitlines()) if r["IAUID"].startswith("SN") and r["type"].startswith("SN") and r["redshift"] not in ("", "-")]
+    rows = [r for r in csv.DictReader(path.read_text(encoding="utf8").strip().splitlines()) if r["IAUID"].startswith("SN") and r["type"].startswith("SN") and r["redshift"] not in ("", "-") and float(r["redshift"]) > 0]
     return sorted(rows, key=lambda r: (float(r["redshift"]), r["IAUID"]))
 
 

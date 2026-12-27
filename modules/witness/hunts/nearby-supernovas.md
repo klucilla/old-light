@@ -68,7 +68,8 @@ Other archives (NEOWISE, DECam, Las Cumbres, ObsTAP) are another piece, with its
 
 ## Changes
 
-Both made on 27 December 2026, before the list was opened and before any photo was measured.
+All made on 27 December 2026. The first two came before the list was opened and before any photo was measured.
 
 1. **Where the 50 names come from.** The rule said the TNS. But its search sits behind a reCAPTCHA and gives a script nothing, and its full CSV asks guests for a full name. We go around neither. The page of each supernova is open to guests, so T0 still comes from the TNS. The price: BTS only lists supernovas that ZTF saw at some point and that reached magnitude 19, so this hunt can't say how often any supernova has a photo.
 2. **The T0 of SN 2023ixf.** The first text expected 07:45:07, the ZTF row. The page has an older one, by Stephen Limeburner, at 03:41:35. What T0 means did not change.
+3. **Two supernovas with redshift 0 left the list.** The rule says "no redshift, no place in the list". The BTS list writes 0.0 for SN 2021ok and SN 2023bry, and nothing is at distance zero: it is a missing number, not a near supernova. The next two in the same order took their places. This came after the list was seen and while the control windows were being measured, but **no photo from the 30 days before any T0 had been opened**. The control photos of the two that left are not counted.

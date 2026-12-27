@@ -270,11 +270,15 @@ def choose_cut() -> None:
 def asteroids(ra: float, dec: float, mjd: float, radius: float = 10) -> list[str]:
     """Known asteroids within `radius` arcseconds at that moment, seen from Palomar, from SkyBoT."""
     query = urllib.parse.urlencode({"-ep": f"{mjd + 2400000.5:.6f}", "-ra": ra, "-dec": dec, "-rs": radius, "-mime": "text", "-output": "basic", "-observer": "I41"})
-    data = ask(f"https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?{query}")
-    if data == b"":  # it answers 204, with nothing inside, when there is no asteroid there
-        return []
-    text = (data or b"").decode("utf8", "replace")
-    if "# Flag: 1" not in text:
+    for wait in (5, 20, 60, 0):
+        data = ask(f"https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?{query}")
+        if data == b"":  # it answers 204, with nothing inside, when there is no asteroid there
+            return []
+        text = (data or b"").decode("utf8", "replace")
+        if "# Flag: 1" in text:
+            break
+        time.sleep(wait)
+    else:
         raise NoAnswer(f"SkyBoT: {text[:80]}")
     return [line.split("|")[1].strip() for line in text.splitlines() if "|" in line and not line.startswith("#")]
 

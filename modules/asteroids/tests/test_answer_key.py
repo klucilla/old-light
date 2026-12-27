@@ -105,7 +105,7 @@ def test_recovers_planted_asteroids(raw, meta, found, look):
     levels = raw.copy()
     for o in planted:
         plant(levels, hours, dx, dy, o["x"], o["y"], o["vx"], o["vy"], flux, shipped.SIGMA)
-    tracks = look(np.round(levels))
+    tracks = look(shipped.whole(levels))  # packed the way the site packs its photos
     back = sum(match(o, tracks) is not None for o in planted)
     print(f"{back} of {PLANTED} planted asteroids came back")
     assert back >= 0.8 * PLANTED

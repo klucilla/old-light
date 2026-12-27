@@ -1,10 +1,13 @@
-"""The answer key. It runs on the very files the browser downloads, with limits fixed beforehand in stack.py."""
+"""The answer key. It runs on the very files the browser downloads, with limits fixed beforehand in stack.py.
+
+Every test runs twice: added up by numpy, and by the graphics card when there is one.
+"""
 
 import numpy as np
 import pytest
 
-from asteroids import shipped
-from asteroids.stack import SOUTH, WEST, THRESHOLD, plant, search
+from asteroids import gpu, shipped
+from asteroids.stack import SOUTH, WEST, plant, search, stack
 
 SHUFFLES = 10
 PLANTED = 12
@@ -21,9 +24,26 @@ def raw():
     return shipped.raw()
 
 
+@pytest.fixture(scope="module", params=["numpy", "card"])
+def look(request, meta):
+    """The search, by either way: takes the photos and, for the shuffles, the times."""
+    dx, dy = np.array(meta["dx"]), np.array(meta["dy"])
+    if request.param == "numpy":
+        def by_numpy(levels, hours=meta["hours"]):
+            p = shipped.photos(levels, meta)
+            p.hours = np.array(hours)
+            return search(p)
+
+        return by_numpy
+    card = gpu.device()
+    if card is None:
+        pytest.skip("no graphics card here, or no wgpu: uv run --group gpu pytest")
+    return lambda levels, hours=meta["hours"]: gpu.Card(card, levels + 128, meta["noise"]).search(np.array(hours), dx, dy)
+
+
 @pytest.fixture(scope="module")
-def found(raw, meta):
-    return search(shipped.photos(raw, meta))
+def found(raw, look):
+    return look(raw)
 
 
 def match(track, tracks, pixels=4, speed=2.5):
@@ -66,7 +86,7 @@ def test_one_of_them_is_in_no_single_photo(raw, meta, found):
     assert min(np.median(s) for s in singles.values()) < 1.5
 
 
-def test_recovers_planted_asteroids(raw, meta, found):
+def test_recovers_planted_asteroids(raw, meta, found, look):
     r, planted = np.random.default_rng(1801), []  # the year the first asteroid was found
     hours, dx, dy = (np.array(meta[k]) for k in ("hours", "dx", "dy"))
     reach = np.abs(hours).max()
@@ -85,14 +105,31 @@ def test_recovers_planted_asteroids(raw, meta, found):
     levels = raw.copy()
     for o in planted:
         plant(levels, hours, dx, dy, o["x"], o["y"], o["vx"], o["vy"], flux, shipped.SIGMA)
-    tracks = search(shipped.photos(np.round(levels), meta))
+    tracks = look(np.round(levels))
     back = sum(match(o, tracks) is not None for o in planted)
     print(f"{back} of {PLANTED} planted asteroids came back")
     assert back >= 0.8 * PLANTED
 
 
 @pytest.mark.parametrize("seed", range(SHUFFLES))
-def test_photos_out_of_order_show_nothing(raw, meta, seed):
-    alarms = search(shipped.photos(raw, meta).shuffled(seed), floor=THRESHOLD)
+def test_photos_out_of_order_show_nothing(raw, meta, look, seed):
+    alarms = look(raw, shipped.photos(raw, meta).shuffled(seed).hours)
     print(f"shuffle {seed}: {len(alarms)} false alarms", alarms)
     assert len(alarms) <= 1
+
+
+def test_the_card_adds_up_the_same_numbers_as_numpy(raw, meta):
+    card = gpu.device()
+    if card is None:
+        pytest.skip("no graphics card here, or no wgpu: uv run --group gpu pytest")
+    speeds = np.array([[0, 0], [27.6, -1.0], [37.4, -3.1], [44.3, 14.4]])
+    hits = gpu.Card(card, raw + 128, meta["noise"]).above(speeds, np.array(meta["hours"]), np.array(meta["dx"]), np.array(meta["dy"]), floor=3.5)
+    p, worst = shipped.photos(raw, meta), 0.0
+    for vx, vy in speeds:
+        here, sums = [h for h in hits if (h[3], h[4]) == (vx, vy)], stack(p, vx, vy)
+        halves = [stack(p.part(k), vx, vy) for k in np.array_split(np.argsort(p.hours), 2)]
+        expected = (sums > 3.5) & (np.minimum(*halves) > 3)
+        assert abs(len(here) - expected.sum()) <= 2  # a pixel right on the limit may fall either way
+        worst = max([worst, *(abs(sums[y, x] - snr) for snr, x, y, *_ in here)])
+    print(f"{len(hits)} pixels compared, the furthest {worst:.5f} apart")
+    assert len(hits) > 50 and worst < 0.01

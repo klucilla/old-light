@@ -3,7 +3,7 @@ import { beam } from './band';
 import { canvas as makeCanvas, clamp, context, hexToRgb, mix, smooth } from './paint';
 import { drawFrame } from './stage';
 import { ANTIQUE, fontsReady, MODERN, NIGHT, SILVER, WHITE } from './theme';
-import type { Content, Ctx, Lang, SceneFactory, SceneInstance, Stage } from './types';
+import type { Ctx, Example, Lang, SceneFactory, SceneInstance, Stage } from './types';
 
 export const CLIP = { w: 1080, h: 1350, fps: 30 } as const;
 const SCALE = 2;
@@ -31,7 +31,7 @@ export function wrap(measure: (s: string) => number, text: string, width: number
   return line ? [...lines, line] : lines;
 }
 
-function frameText(g: Ctx, content: Content, lang: Lang, side: 'old' | 'new'): void {
+function frameText(g: Ctx, content: Example, lang: Lang, side: 'old' | 'new'): void {
   const old = side === 'old';
   g.fillStyle = old ? content.glass : NIGHT;
   g.fillRect(0, 0, W, HEAD);
@@ -40,7 +40,7 @@ function frameText(g: Ctx, content: Content, lang: Lang, side: 'old' | 'new'): v
   g.textAlign = 'left';
   const size = old ? 35 : 31, step = 40;
   g.font = old ? `700 ${size}px ${ANTIQUE}` : `800 ${size}px ${MODERN}`;
-  const lines = wrap((s) => g.measureText(s).width, content.question[lang], W - 48);
+  const lines = wrap((s) => g.measureText(s).width, content.phrase[lang], W - 48);
   lines.forEach((line, i) => g.fillText(line, 24, HEAD / 2 + 12 + (i - (lines.length - 1) / 2) * step));
   g.font = old ? `700 21px ${ANTIQUE}` : `800 19px ${MODERN}`;
   g.fillText('Old light. New discoveries.', 24, H - FOOT + 36);
@@ -55,14 +55,15 @@ function frameText(g: Ctx, content: Content, lang: Lang, side: 'old' | 'new'): v
 
 export async function makeClip(
   factory: SceneFactory,
-  content: Content,
+  example: string,
+  content: Example,
   lang: Lang,
   onProgress: (done: number) => void,
 ): Promise<{ blob: Blob; extension: 'mp4' | 'webm' }> {
   await fontsReady(4000);
   const stage: Stage = {
-    w: W, h: H - HEAD - FOOT, dpr: SCALE, wide: false, cx: 0.5,
-    glass: hexToRgb(content.glass), lang, where: 'clip', still: false,
+    example, w: W, h: H - HEAD - FOOT, dpr: SCALE, wide: false, cx: 0.5,
+    glass: hexToRgb(content.glass), lang, where: 'clip', still: false, host: null, tools: null, repaint: () => {},
   };
   const scene = await factory(stage);
   const c = makeCanvas(CLIP.w, CLIP.h), g = context(c);

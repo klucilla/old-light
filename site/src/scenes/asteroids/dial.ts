@@ -7,6 +7,7 @@ export const FASTEST = 50;
 const MAGNET = 2.2;
 const ARCSECONDS = 1.0125;
 
+type Aim = Pick<Known, 'vx' | 'vy'>;
 export interface Choice {
   /** When the visitor last moved the arrow, in seconds. */
   at: number;
@@ -20,22 +21,12 @@ const VALUE = {
 };
 
 /** Near a known asteroid the arrow clicks into place: the right speed is one pixel wide on a phone. */
-export function magnet(vx: number, vy: number, targets: Known[]): [number, number] {
-  const near = targets.find((o) => Math.hypot(o.vx - vx, o.vy - vy) < MAGNET);
+export function magnet(vx: number, vy: number, targets: Aim[]): [number, number] {
+  const off = (o: Aim) => Math.hypot(o.vx - vx, o.vy - vy), near = targets.filter((o) => off(o) < MAGNET).sort((a, b) => off(a) - off(b))[0];
   return near ? [near.vx, near.vy] : [vx, vy];
 }
 
-/**
- * Under reduced motion the stage only paints when the light band moves, and it offers no other way to ask.
- * So the band takes one step and comes straight back.
- */
-export function repaint(): void {
-  const grip = document.querySelector('.solo .grip');
-  const keys = Number(grip?.getAttribute('aria-valuenow')) < 50 ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
-  for (const key of keys) grip?.dispatchEvent(new KeyboardEvent('keydown', { key }));
-}
-
-export function dialControl(o: { x: number; y: number; d: number; lang: Lang; choice: Choice; targets: Known[]; shown: () => [number, number]; changed: () => void }): HTMLElement {
+export function dialControl(o: { host: HTMLElement | null; x: number; y: number; d: number; lang: Lang; choice: Choice; targets: Aim[]; shown: () => [number, number]; changed: () => void }): HTMLElement {
   const { choice } = o, el = document.createElement('div');
   // Above the text, which covers the stage, and clear of the light band
   el.style.cssText = `position:absolute;z-index:2;left:${o.x - o.d / 2}px;top:${o.y - o.d / 2}px;width:${o.d}px;height:${o.d}px;border-radius:50%;cursor:grab;touch-action:none`;
@@ -80,6 +71,6 @@ export function dialControl(o: { x: number; y: number; d: number; lang: Lang; ch
     set(v * Math.cos(a), v * Math.sin(a), false);
   });
   tell();
-  document.querySelector('.solo .stage')?.append(el);
+  o.host?.append(el);
   return el;
 }

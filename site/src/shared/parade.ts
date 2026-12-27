@@ -1,0 +1,116 @@
+/** One screen after another: up, wheel, arrows and space bring the next example. "Just watch" does it alone. */
+import { keyMeaning } from './band';
+import { reduced, type Mounted } from './stage';
+
+export interface Slide {
+  readonly section: HTMLElement;
+  /** Missing on the last screen, which only invites to the next page. */
+  readonly scene?: Mounted;
+  /** How long "just watch" stays here, in seconds. */
+  readonly seconds: number;
+  /** Runs the first time the slide is close. */
+  readonly near?: () => void;
+}
+
+export function initParade(scroller: HTMLElement, slides: Slide[]): void {
+  const root = document.documentElement;
+  const dots = [...document.querySelectorAll<HTMLAnchorElement>('.dots a')];
+  const examples = slides.filter((s) => s.scene).length;
+  let here = -1;
+  let heading = 0;
+
+  const go = (to: number, quietly = false) => {
+    heading = Math.max(0, Math.min(slides.length - 1, to));
+    // The keyboard follows: a light band that is out of sight must not keep the focus
+    const focused = document.activeElement, section = slides[heading]!.section;
+    if (focused?.classList.contains('grip') && !section.contains(focused)) section.querySelector<HTMLElement>('.grip')?.focus({ preventScroll: true });
+    scroller.scrollTo({ top: section.offsetTop, behavior: quietly || reduced.matches ? 'instant' : 'smooth' });
+  };
+
+  /** Only what is on the screen and its neighbours stay awake, and the neighbours wait for it to be ready. */
+  const arrive = async (i: number) => {
+    if (i === here) return;
+    here = heading = i;
+    dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    root.classList.toggle('at-end', !slides[i]!.scene);
+    history.replaceState(null, '', i ? `#${slides[i]!.section.id}` : location.pathname + location.search);
+    watchFrom(i);
+    slides.forEach((s, k) => Math.abs(k - i) > 1 && s.scene?.sleep());
+    await slides[i]!.scene?.wake();
+    if (i !== here) return;
+    slides[i]!.near?.();
+    for (const k of [i + 1, i - 1]) {
+      if (i !== here) return;
+      slides[k]?.near?.();
+      await slides[k]?.scene?.wake();
+    }
+  };
+  const look = new IntersectionObserver(
+    (all) => {
+      for (const e of all) if (e.isIntersecting) void arrive(slides.findIndex((s) => s.section === e.target));
+    },
+    { root: scroller, threshold: 0.6 },
+  );
+  for (const s of slides) look.observe(s.section);
+
+  addEventListener('keydown', (e) => {
+    const target = e.target as Element;
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
+    if (e.key === 'Escape') return watch(false);
+    if (target.closest('input,textarea,select') || (e.key === ' ' && target.closest('button'))) return;
+    const meaning = keyMeaning(e);
+    if (!meaning) return;
+    if (meaning === 'next') go(heading + 1);
+    else if (meaning === 'previous') go(heading - 1);
+    else {
+      const band = slides[here]?.scene?.band;
+      if (!band) return;
+      band.press(e.key);
+    }
+    e.preventDefault();
+  });
+  for (const b of document.querySelectorAll('[data-action="next"]')) b.addEventListener('click', () => go(heading + 1));
+  dots.forEach((d, k) =>
+    d.addEventListener('click', (e) => {
+      e.preventDefault();
+      go(k);
+    }),
+  );
+
+  /* Just watch */
+  let watching = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let awake: WakeLockSentinel | undefined;
+  const watchFrom = (i: number) => {
+    clearTimeout(timer);
+    if (!watching) return;
+    // The last screen is an invitation, so the parade goes back to the first example instead
+    timer = setTimeout(() => (examples > 1 ? go((i + 1) % examples, i + 1 >= examples) : watchFrom(i)), slides[i]!.seconds * 1000);
+  };
+  const watch = (on: boolean) => {
+    if (on === watching) return;
+    watching = on;
+    root.classList.toggle('watching', on);
+    for (const b of document.querySelectorAll('[data-action="watch"]')) b.setAttribute('aria-pressed', String(on));
+    if (on) {
+      if (!slides[here]?.scene) go(0, true);
+      // Neither is allowed everywhere, and the parade works without them
+      void root.requestFullscreen?.().catch(() => {});
+      void navigator.wakeLock?.request('screen').then((lock) => (watching ? (awake = lock) : void lock.release()), () => {});
+    } else {
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      void awake?.release();
+      awake = undefined;
+    }
+    watchFrom(here);
+  };
+  for (const b of document.querySelectorAll('[data-action="watch"]')) b.addEventListener('click', () => watch(!watching));
+  document.addEventListener('fullscreenchange', () => {
+    // A resize moves the screens, so the parade finds its place again
+    go(here, true);
+    if (!document.fullscreenElement) watch(false);
+  });
+
+  const first = slides.findIndex((s) => s.section.id && `#${s.section.id}` === location.hash);
+  if (first > 0) go(first, true);
+}

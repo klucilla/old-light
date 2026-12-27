@@ -32,18 +32,36 @@ export function drawFrame(g: Ctx, scene: SceneInstance, s: Stage, f: Frame): voi
 export interface MountOptions {
   section: HTMLElement;
   where: 'home' | 'page';
+  /** The name of the example to draw. */
+  example: string;
   load: () => Promise<SceneFactory>;
   /** The hero keeps the band where the visitor leaves it. */
   hero?: boolean;
   onReady?: (stage: Stage, scene: SceneInstance) => void;
 }
 
-const mounted = new Set<(now: number) => void>();
+/** Nothing is downloaded or drawn until `wake`. */
+export interface Mounted {
+  readonly band: LightBand;
+  /** Loads and draws the scene. Done when it is on the screen, or when it could not start. */
+  wake(): Promise<void>;
+  /** Lets go of the scene and its memory. `wake` brings it back. */
+  sleep(): void;
+}
+
+type Tick = (now: number) => void;
+const mounted = new Set<Tick>();
+/** Cards on the screen. They share the time of one or two scenes, because all of them can be in view at once. */
+const cards = new Set<Tick>();
+const CARDS_PER_FRAME = 2;
+let turn = 0;
 let running = false;
 function loop(now: number): void {
   running = !reduced.matches;
   if (!running) return;
   for (const tick of mounted) tick(now / 1000);
+  const hand = [...cards];
+  for (let k = 0; k < Math.min(CARDS_PER_FRAME, hand.length); k++) hand[turn++ % hand.length]!(now / 1000);
   requestAnimationFrame(loop);
 }
 function start(): void {
@@ -53,11 +71,12 @@ function start(): void {
 }
 reduced.addEventListener('change', start);
 
-export function mountStage({ section, where, load, hero = false, onReady }: MountOptions): void {
+export function mountStage({ section, where, example, load, hero = false, onReady }: MountOptions): Mounted {
   const area = section.querySelector<HTMLElement>('.stage')!;
   const c = area.querySelector('canvas') ?? area.appendChild(makeCanvas(1, 1));
   const g = context(c);
   const glass = hexToRgb(getComputedStyle(section).getPropertyValue('--glass').trim());
+  const card = where === 'home' && !hero;
 
   let factory: SceneFactory | undefined;
   let scene: SceneInstance | undefined;
@@ -65,8 +84,7 @@ export function mountStage({ section, where, load, hero = false, onReady }: Moun
   let build = 0;
   let t0: number | undefined;
   let t = 0;
-  let near = false;
-  let seen = false;
+  let awake = false;
 
   const paint = () => {
     band.publish();
@@ -76,25 +94,28 @@ export function mountStage({ section, where, load, hero = false, onReady }: Moun
     drawFrame(g, scene, stage, { t, p: band.p, x });
     beam(g, x, stage.h);
   };
-  const band = new LightBand(area, section, paint);
+  const band = new LightBand(area, section, paint, !card);
   band.label(pick(BAND_LABEL));
 
   const make = async () => {
     const w = area.clientWidth, h = area.clientHeight;
-    if (!near || !w || !h) return;
+    if (!awake || !w || !h) return;
     const mine = ++build;
-    const wide = w >= 760;
+    const wide = !card && w >= 760; // a card has its words below, so the whole picture is free
     const next: Stage = {
-      w, h, wide, glass, where,
+      w, h, wide, glass, where, example,
       dpr: Math.min(devicePixelRatio || 1, 2),
       cx: hero ? 0.5 : wide ? 0.705 : 0.5,
       lang: getLang(),
       still: reduced.matches,
+      host: card ? null : area,
+      tools: card ? null : section.querySelector<HTMLElement>('.tools'),
+      repaint: () => paint(),
     };
     try {
       factory ??= (await Promise.all([load(), fontsReady()]))[0];
       const made = await factory(next);
-      if (mine !== build) return made.dispose?.(); // a newer build is on its way
+      if (mine !== build) return made.dispose?.(); // a newer build is on its way, or the scene went to sleep
       scene?.dispose?.();
       const first = !scene;
       scene = made;
@@ -108,13 +129,14 @@ export function mountStage({ section, where, load, hero = false, onReady }: Moun
       onReady?.(next, made);
       start();
     } catch (error) {
+      if (mine !== build) return;
       section.dataset.ready = 'error';
       console.error('This scene could not start', error);
     }
   };
 
-  mounted.add((now) => {
-    if (!scene || !stage || !seen) return;
+  const tick: Tick = (now) => {
+    if (!scene || !stage) return;
     t0 ??= now;
     t = now - t0;
     if (!band.held && !band.paused) {
@@ -124,30 +146,48 @@ export function mountStage({ section, where, load, hero = false, onReady }: Moun
       else if (!hero && idle > 4) band.p += (auto - band.p) * (idle > 5.5 ? 1 : 0.07); // eases back after the visitor lets go
     }
     paint();
-  });
+  };
+  const startOver = () => {
+    t0 = undefined;
+    band.reset();
+  };
+  new IntersectionObserver((all) => {
+    const seen = all.at(-1)!.isIntersecting;
+    (card ? cards : mounted)[seen ? 'add' : 'delete'](tick);
+    if (!seen && !hero) startOver(); // every visit sees the scene from its beginning
+  }).observe(section);
 
   let wait: ReturnType<typeof setTimeout> | undefined;
   const remake = () => {
     clearTimeout(wait);
-    wait = setTimeout(make, scene ? 120 : 0);
+    if (scene) wait = setTimeout(make, 120);
+    else void make();
   };
   new ResizeObserver(remake).observe(area);
-  new IntersectionObserver(([e]) => (seen = !!e?.isIntersecting), { rootMargin: '80px' }).observe(section);
-  const approach = new IntersectionObserver(
-    ([e]) => {
-      if (!e?.isIntersecting) return;
-      near = true;
-      approach.disconnect();
-      remake();
-    },
-    { rootMargin: '600px' },
-  );
-  approach.observe(section);
   reduced.addEventListener('change', remake);
   onLang(() => {
     band.label(pick(BAND_LABEL));
     remake();
   });
+
+  return {
+    band,
+    wake() {
+      if (awake) return Promise.resolve();
+      awake = true;
+      return make();
+    },
+    sleep() {
+      if (!awake) return;
+      awake = false;
+      build++;
+      scene?.dispose?.();
+      scene = stage = undefined;
+      startOver();
+      c.width = c.height = 1;
+      delete section.dataset.ready;
+    },
+  };
 }
 
 /** The text of a scene exists twice, once for each side. The band decides which one shows. */
@@ -157,6 +197,6 @@ export function twinText(section: HTMLElement): HTMLElement {
   twin.classList.replace('old', 'new');
   twin.setAttribute('aria-hidden', 'true');
   for (const el of twin.querySelectorAll<HTMLElement>('a,button')) el.tabIndex = -1;
-  section.append(twin);
+  old.after(twin);
   return twin;
 }

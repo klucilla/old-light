@@ -9,7 +9,7 @@ from planets.archive import ROOT, tois
 from planets.build import OUT, energies
 from planets.rules import factor
 
-CONTENT = json.loads((ROOT.parents[1] / "site/src/scenes/planets/content.json").read_text(encoding="utf-8"))
+CONTENT = json.loads((ROOT.parents[1] / "site/src/scenes/planets/examples/toi-6478-b.json").read_text(encoding="utf-8"))
 
 
 def test_the_scene_file_matches_the_check():

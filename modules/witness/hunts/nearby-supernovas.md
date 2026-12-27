@@ -52,6 +52,7 @@ No more than 60 photos per window. If there are more, the hunt keeps the ones cl
 - **Seen before T0:** two hits in different photos, or one hit with a signal of 10 times the noise or more. For a single hit, no known asteroid within 10 arcseconds, from SkyBoT.
 - One weaker hit alone is a lead. It goes in the table, not in the count.
 - **Already known** if any of these shows the supernova at that time or before, asked in this order: the TNS page, the public ZTF alerts (ALeRCE), papers in ADS.
+- **Before the word "candidate"**, three more checks: whether a paper we lean on has an erratum ("updated-by" in Crossref); whether a list that lives on GitHub (such as the Open Supernova Catalog) already has the photo in a proposed fix, merged or not; and whatever we could not read goes under "What was not read" in this file. Whoever noticed first gets the credit, with the link.
 - **Candidate** only if none of them does.
 
 ## What counts as searched
@@ -61,6 +62,10 @@ The archive answered for the three windows, even if it had no photo. The table a
 ## Answer key
 
 SN 2023ixf with T0 forced to the image that announced it, 2023-05-19 17:27:15. The search has to return ZTF exposure 20230519322986, and nothing in window B. The known check has to say "already known".
+
+## What was not read
+
+Filled in when the search ends: photos and archives without an answer, and papers or lists we could not open.
 
 ## Later
 
@@ -73,3 +78,4 @@ All made on 27 December 2026. The first two came before the list was opened and 
 1. **Where the 50 names come from.** The rule said the TNS. But its search sits behind a reCAPTCHA and gives a script nothing, and its full CSV asks guests for a full name. We go around neither. The page of each supernova is open to guests, so T0 still comes from the TNS. The price: BTS only lists supernovas that ZTF saw at some point and that reached magnitude 19, so this hunt can't say how often any supernova has a photo.
 2. **The T0 of SN 2023ixf.** The first text expected 07:45:07, the ZTF row. The page has an older one, by Stephen Limeburner, at 03:41:35. What T0 means did not change.
 3. **Two supernovas with redshift 0 left the list.** The rule says "no redshift, no place in the list". The BTS list writes 0.0 for SN 2021ok and SN 2023bry, and nothing is at distance zero: it is a missing number, not a near supernova. The next two in the same order took their places. This came after the list was seen and while the control windows were being measured, but **no photo from the 30 days before any T0 had been opened**. The control photos of the two that left are not counted.
+4. **Three more checks before the word "candidate".** Added under "What counts" when the project's rule changed. It can only turn a candidate into "already known", never the other way. No photo from the 30 days before any T0 had been opened.

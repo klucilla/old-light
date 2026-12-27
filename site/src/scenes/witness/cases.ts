@@ -156,7 +156,7 @@ async function harvard(s: Stage): Promise<SceneInstance> {
       d.credit(g, 'new', LEGACY);
     },
     path: (t) => band(clock(t)),
-    rest: s.wide ? 0.7 : 0.5,
+    rest: s.wide ? 0.76 : 0.62, // right of the star, which stays whole
   };
 }
 
@@ -211,7 +211,7 @@ async function lens(s: Stage): Promise<SceneInstance> {
       const c = clock(t);
       return mix(mix(mix(open, 0.965, smooth(5.2, 6.8, c)), end, smooth(14.4, 16, c)), open, smooth(END - 1.6, END, c));
     },
-    rest: s.wide ? 0.7 : 0.5,
+    rest: s.wide ? 0.92 : 0.94, // the three points stay on one side
   };
 }
 

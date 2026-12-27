@@ -36,12 +36,8 @@
       "table": {
         "head": [
           {
-            "en": "Plate",
-            "pt": "Chapa"
-          },
-          {
-            "en": "Date in 1895",
-            "pt": "Data em 1895"
+            "en": "Plate, 1895",
+            "pt": "Chapa, 1895"
           },
           {
             "en": "New light, times the grain",
@@ -51,26 +47,18 @@
         "rows": [
           [
             {
-              "en": "b13524",
-              "pt": "b13524"
+              "en": "June 4 (b13524)",
+              "pt": "4 de junho (b13524)"
             },
             {
-              "en": "June 4",
-              "pt": "4 de junho"
-            },
-            {
-              "en": "the plate we compare with",
-              "pt": "a chapa de comparação"
+              "en": "baseline",
+              "pt": "base"
             }
           ],
           [
             {
-              "en": "b13965",
-              "pt": "b13965"
-            },
-            {
-              "en": "July 8",
-              "pt": "8 de julho"
+              "en": "July 8 (b13965)",
+              "pt": "8 de julho (b13965)"
             },
             {
               "en": "6",
@@ -79,12 +67,8 @@
           ],
           [
             {
-              "en": "b14018",
-              "pt": "b14018"
-            },
-            {
-              "en": "July 10",
-              "pt": "10 de julho"
+              "en": "July 10 (b14018)",
+              "pt": "10 de julho (b14018)"
             },
             {
               "en": "35",
@@ -93,12 +77,8 @@
           ],
           [
             {
-              "en": "b14072",
-              "pt": "b14072"
-            },
-            {
-              "en": "July 11",
-              "pt": "11 de julho"
+              "en": "July 11 (b14072)",
+              "pt": "11 de julho (b14072)"
             },
             {
               "en": "25",

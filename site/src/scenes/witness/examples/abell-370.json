@@ -40,12 +40,8 @@
       "table": {
         "head": [
           {
-            "en": "Point",
-            "pt": "Ponto"
-          },
-          {
-            "en": "Moment of the explosion",
-            "pt": "Momento da explosão"
+            "en": "Point and moment",
+            "pt": "Ponto e momento"
           },
           {
             "en": "Strength, times the noise",
@@ -55,12 +51,8 @@
         "rows": [
           [
             {
-              "en": "1",
-              "pt": "1"
-            },
-            {
-              "en": "the earliest",
-              "pt": "o mais cedo"
+              "en": "1, the earliest",
+              "pt": "1, o mais cedo"
             },
             {
               "en": "7.3",
@@ -69,12 +61,8 @@
           ],
           [
             {
-              "en": "2",
-              "pt": "2"
-            },
-            {
-              "en": "about 2 days later",
-              "pt": "uns 2 dias depois"
+              "en": "2, about 2 days later",
+              "pt": "2, uns 2 dias depois"
             },
             {
               "en": "13.5",
@@ -83,12 +71,8 @@
           ],
           [
             {
-              "en": "3",
-              "pt": "3"
-            },
-            {
-              "en": "about 8 days after the first",
-              "pt": "uns 8 dias depois do primeiro"
+              "en": "3, about 8 days later",
+              "pt": "3, uns 8 dias depois"
             },
             {
               "en": "5.1",
@@ -129,8 +113,8 @@
       "pt": "O ponto no meio de \"o que mudou\" é o miolo da galáxia da frente, forte demais para se cancelar. Não é uma explosão."
     },
     {
-      "en": "A fourth image should exist, but it is too faint to see next to the galaxy.",
-      "pt": "Deve existir uma quarta imagem, mas ela é fraca demais para aparecer ao lado da galáxia."
+      "en": "That galaxy should show a fourth time, too faint for us to see. By the researchers' model, in that one the star had not exploded yet.",
+      "pt": "Essa galáxia deve aparecer uma quarta vez, fraca demais para vermos. Pelo modelo dos pesquisadores, nela a estrela ainda não tinha explodido."
     },
     {
       "en": "The third point is the weakest. Alone, it would not be enough. It counts because it sits where the bending of light says it should.",

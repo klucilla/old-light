@@ -8,7 +8,7 @@ Dados: NASA Exoplanet Archive (TAP, tabela pscomppars). Histórico: github.com/O
 
 Gabarito: apontar sozinho TOI-6478 b, TOI-178 f e TOI-1136 d. Regra: Teq / (278,3 x S^0,25), com S em relação à Terra, é normal entre 0,7 e 1,4. Na cópia de abril em github.com/nktkt/nasa-exoplanet-research (pscomppars_small_transit.csv), 60 de 3.129 ficam fora.
 
-Depois: conferir os outros 57 no site da NASA e no artigo de origem, e deixar pronto o rascunho do e-mail para a NASA.
+Depois: na tabela da NASA de 27/12/2026, dos 60 valores de luz que mais fogem da conta (mais de 5 vezes), 40 vêm do ExoFOP. Não são os 60 da cópia de abril: aqui a conta compara a luz com a estrela e o período. Confirmar essa causa e deixar pronto o rascunho do e-mail para a NASA.
 
 Cuidado: a tabela junta números de artigos diferentes. Diferença não prova erro.
 
@@ -39,4 +39,8 @@ Decidido em 27/12/2026. O 0,34 é uma conta nossa, não um valor da NASA. Não p
 | TOI-1136 d | 626,362 | 843 K | 0,61 |
 
 - Os três ficam fora da faixa de 0,7 a 1,4, como o gabarito espera.
-- O 0,0003 vem do ExoFOP, que traz junto Teq de 37 K. (37/278,3)^4 = 0,0003, então o par do ExoFOP é coerente entre si. O 204,4 K vem de Scott et al. 2025 (arXiv 2504.06848). A linha de pscomppars junta as duas fontes.
+- O 0,0003 vem do ExoFOP, que traz junto Teq de 37 K. (37/278,3)^4 = 0,0003, então os dois números do ExoFOP combinam entre si, mas não com a estrela nem com a órbita de 34 dias. O 204,4 K vem de Scott et al. 2025 (arXiv 2504.06848). A linha de pscomppars junta as duas fontes.
+
+---
+
+Leia antes de começar: [docs/research/planets.md](../research/planets.md)

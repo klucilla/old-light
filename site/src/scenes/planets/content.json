@@ -57,8 +57,8 @@
       "title": { "en": "Where the 0.0003 comes from", "pt": "De onde vem o 0,0003" },
       "text": [
         {
-          "en": "One row of the catalog joins numbers from different places. The 0.0003 comes from a list called ExoFOP, where it goes with a temperature of 37 K. The 204 K in the same row comes from the discovery paper. Each source makes sense alone, but the two numbers do not go together.",
-          "pt": "Uma linha do catálogo junta números de lugares diferentes. O 0,0003 vem de uma lista chamada ExoFOP, onde ele acompanha uma temperatura de 37 K. Os 204 K da mesma linha vêm do artigo da descoberta. Cada fonte faz sentido sozinha, mas os dois números não combinam."
+          "en": "One row of the catalog joins numbers from different places. The 0.0003 comes from a list called ExoFOP, where it goes with a temperature of 37 K. The 204 K in the same row comes from the discovery paper. The two ExoFOP numbers agree with each other, but not with the star or with the 34-day orbit.",
+          "pt": "Uma linha do catálogo junta números de lugares diferentes. O 0,0003 vem de uma lista chamada ExoFOP, onde ele acompanha uma temperatura de 37 K. Os 204 K da mesma linha vêm do artigo da descoberta. Os dois números do ExoFOP combinam entre si, mas não com a estrela nem com a órbita de 34 dias."
         }
       ]
     }

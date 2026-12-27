@@ -17,3 +17,7 @@ Cuidado: trocar de telescópio ou de chapa cria mudança de brilho falsa. Toda c
 ## Nota da luz-0-maestro, 27/12/2026
 
 O texto acima é o original. Até 11/12/2026 não havia registro de nova explosão da T Coronae Borealis. Confira de novo antes de publicar qualquer frase sobre a próxima.
+
+---
+
+Leia antes de começar: [docs/research/stars.md](../research/stars.md)

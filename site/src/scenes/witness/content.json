@@ -24,6 +24,6 @@
     { "en": "A photo of the right place at the right time can still be too faint to show the star.", "pt": "Uma foto do lugar certo na hora certa ainda pode ser fraca demais para mostrar a estrela." }
   ],
   "sources": [
-    { "label": { "en": "SN 2023ixf: the earliest known photos", "pt": "SN 2023ixf: as fotos mais antigas conhecidas" }, "url": "https://arxiv.org/abs/2307.14347" }
+    { "label": { "en": "SN 2023ixf: the earliest known photos", "pt": "SN 2023ixf: as fotos mais antigas conhecidas" }, "url": "https://doi.org/10.3847/2041-8213/acf299" }
   ]
 }

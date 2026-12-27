@@ -11,3 +11,7 @@ Gabarito: alinhar o par e achar essa cratera sem ajuda.
 Depois: outros lugares e outros mundos.
 
 Cuidado: sombra diferente imita mudança. Meça o alarme falso antes de mostrar um achado. Siga a regra de crédito das imagens.
+
+---
+
+Leia antes de começar: [docs/research/worlds.md](../research/worlds.md)

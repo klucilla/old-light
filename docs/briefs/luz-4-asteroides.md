@@ -11,3 +11,7 @@ Gabarito: recuperar asteroides falsos plantados por você e pelo menos um real, 
 Depois: campanha com voluntários, cada visitante processando um pedaço.
 
 Cuidado: só use a placa de vídeo de alguém depois de um clique em "ajudar", com botão de parar. Nada vai ao MPC sem o meu sim.
+
+---
+
+Leia antes de começar: [docs/research/asteroids.md](../research/asteroids.md)

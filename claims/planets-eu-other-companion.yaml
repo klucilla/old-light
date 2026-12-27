@@ -1,0 +1,20 @@
+id: planets-eu-other-companion
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'Exoplanet.eu gives four small planets, K2-123 b, K2-153 b, K2-174 b and K2-321 b, the mass of another companion, of 8 to 9 Jupiters, that the paper suspects much farther from the star.'
+data:
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-27
+    detail: 'Column mass of K2-123 b (8.9), K2-153 b (9.0), K2-174 b (8.6) and K2-321 b (7.8). The planet pages cite Kiefer et al. 2024. Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Kiefer et al. 2024, companion candidates with Gaia'
+    url: https://arxiv.org/abs/2409.16993
+    retrieved: 2026-12-27
+    detail: 'Table B.1, mass of the inferred companion, the same four numbers in Jupiter masses, at 1.75 to 1.90 au. Section 4.2 says that the known planets are within 0.1 au and of Neptune size, and that Gaia shows additional companions'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'The catalog may use the number as an upper limit on purpose. For K2-321 b its page shows an error that reaches almost zero. For the other three it shows no error.'
+  - 'The mass that we expect for each planet, 7 to 10 Earths, comes from a relation between size and mass, not from a measurement.'
+  - 'This find did not come out of the rule of hunt 1. Three of the four planets came from the owner of the project, as a hint of wrong units. The papers showed another cause and the fourth planet.'
+  - 'We searched ADS by the names of the four planets, from 2019 on, and only the title and abstract. Two results came back, the 2019 paper with the K2-174 b size and one on another subject.'

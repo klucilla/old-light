@@ -39,3 +39,10 @@ planets-paper-tables,NASA Exoplanet Archive,TOI-2049 b,TOI-2049 b,pl_ratror,1.49
 planets-paper-tables,NASA Exoplanet Archive,Kepler-539 b,Kepler-539 b,pl_rvamp,132.30000,,unknown,132.3,m/s,38.15,Mancini et al. 2016,https://arxiv.org/abs/1504.04625
 planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 b,LHS 1140 b,temperature,378.9,,unknown,378.9,K,215.2,Lillo-Box et al. 2020,https://arxiv.org/abs/2010.06928
 planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 c,LHS 1140 c,temperature,708.9,,unknown,708.9,K,402.7,Lillo-Box et al. 2020,https://arxiv.org/abs/2010.06928
+planets-eu-other-companion,Exoplanet.eu,K2-123 b,K2-123 b,mass,8.9,2025-09-12,"mass of another companion, farther out",8.9,"Jupiter masses, another companion",0.032,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-153 b,K2-153 b,mass,9.0,2025-08-04,"mass of another companion, farther out",9.0,"Jupiter masses, another companion",0.021,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-174 b,K2-174 b,mass,8.6,2025-08-04,"mass of another companion, farther out",8.6,"Jupiter masses, another companion",0.029,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-321 b,K2-321 b,mass,7.8,2026-08-18,"mass of another companion, farther out",7.8,"Jupiter masses, another companion",0.022,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 b,TOI-2076 b,radius,0.2928,2021-07-13,size before the erratum,3.282,"Earth radii, before the erratum",0.2230,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 d,TOI-2076 d,radius,0.3693,2021-07-13,size before the erratum,4.14,"Earth radii, before the erratum",0.2819,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-1807 b,TOI-1807 b,radius,0.16496,2021-07-13,size before the erratum,1.849,"Earth radii, before the erratum",0.1122,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477

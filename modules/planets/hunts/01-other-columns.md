@@ -136,13 +136,13 @@ Flags against what the published errors alone would give (half A + half B):
 
 **NASA's size, mass and density columns show nothing beyond their own errors.** That is a result too. A single row there can still be wrong.
 
-**Nine possible errors**, each one a cause and not a planet, each one in `claims/`. Every source was read in the paper itself, still on 27 December 2026. `uv run python -m planets.slips` prints the rows beside the papers.
+**Nine possible errors** from this hunt, each one a cause and not a planet, each one in `claims/`. Every source was read in the paper itself, still on 27 December 2026. `uv run python -m planets.slips` prints the rows beside the papers.
 
 | Claim | Where | What seems to have happened | Rows read |
 | --- | --- | --- | --- |
-| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses | 4 |
-| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 8 |
-| [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes and masses in columns of Jupiters | 4 |
+| [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses, and once the opposite | 5 |
+| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 9 |
+| [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes in a column of Jupiters | 3 |
 | [planets-oec-star-temperature](../../../claims/planets-oec-star-temperature.yaml) | Open Exoplanet Catalogue | The star's temperature given to the planet | 2 |
 | [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | Exoplanet.eu | The wobble of the star in place of the distance between star and companion | 17 |
 | [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | Exoplanet.eu | Gravity in m/s2 in a column of logarithms | 2 |
@@ -151,6 +151,13 @@ Flags against what the published errors alone would give (half A + half B):
 | [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | four papers, copied by NASA and the Open Exoplanet Catalogue | One number that does not fit the rest of its own table | 5 |
 
 The last two may be eight separate slips. We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
+
+**Two more did not come out of the rule.** They showed up while the papers were being checked again, so they count as possible errors of the module and not of this hunt.
+
+| Claim | Where | What seems to have happened | Rows read |
+| --- | --- | --- | --- |
+| [planets-eu-other-companion](../../../claims/planets-eu-other-companion.yaml) | Exoplanet.eu | The mass of another companion, farther out, given to a small planet | 4 |
+| [planets-oec-old-radii](../../../claims/planets-oec-old-radii.yaml) | Open Exoplanet Catalogue | Sizes from before the erratum of the paper | 3 |
 
 ### The 10 largest flags of each check
 
@@ -173,10 +180,16 @@ The last two may be eight separate slips. We count them as two, to be careful. T
 
 **Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
 
+**HD 110113 b.** The Open Exoplanet Catalogue lists 4.55 Jupiters, and the paper has 4.55 Earths. The GitHub user hirokisnd noticed it first and [proposed the correction](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) on 24 December 2026. We had counted it as ours and took it out. The same proposal fixes the orbit of HD 39392 b.
+
 **Seen before the rule.** In the Open Exoplanet Catalogue, the orbits of Kepler-445 b, c, d and Kepler-446 b, c, d are the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. The cause is clear, but this check was not blind, so it does not count.
 
 ### What was not read
 
+- **Errata were not checked in the first pass,** although the rule asked for them. That is how the old size of TOI-2076 c got into our table. Checked on 27 December 2026 for all the papers behind the claims, in Crossref (`updated-by`) and against NASA's copy of the same papers (`ps`). Two have corrections that matter to look at: Hedges et al. 2021, with [new sizes](https://doi.org/10.3847/1538-3881/ac4477), and Cañas et al. 2023, where the [correction](https://doi.org/10.3847/1538-4365/acfb7e) touches other stars. Not in Crossref, or too new to have an erratum: Bell et al. 2024, Kalinowski et al. 2026, Barbato et al. 2026, Marcussen et al. 2026, Thomas et al. 2026 and Pagés Navarrete 2026.
+- **The proposals on GitHub were not checked either.** Now all 713 of the Open Exoplanet Catalogue were searched by file. Only HD 110113 and HD 39392 were there.
+- **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. A hunt of its own runs the density in the other two catalogs.
+- **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
 - **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
 - **Flags after the 10th of each check** were read only when they share the cause of a claim.
 - **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
@@ -191,4 +204,6 @@ Searched on 27 December 2026, with the `ads-search` workflow, by the names of th
 - The two Exo-MerCat papers (Alei et al. [2020](https://arxiv.org/abs/2002.01834) and [2025](https://arxiv.org/abs/2502.08473)), which merge these same catalogs, and their public list of replacements. Also [Bashi et al. 2018](https://arxiv.org/abs/1808.10236), which compares catalogs.
 - For the new claims, nine later papers about the same planets, searched for words such as "typo" and "discrepancy".
 
-One limit: the Open Exoplanet Catalogue has no public list of issues to search, and a private message would not show.
+- [NASA's list of errors in papers](https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html), last updated on 15 July 2026: of our planets, only TOI-677 is there, for its coordinates in another paper. Since August 2026 the notes are on the page of each system, and we did not open those.
+
+One limit: a private message to a catalog would not show.

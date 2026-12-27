@@ -2,12 +2,12 @@ id: planets-eu-km-per-second
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Exoplanet.eu lists the wobble speed of at least eight stars in metres per second with the number in kilometres per second, which makes it 1,000 times too slow.'
+claim: 'Exoplanet.eu lists the wobble speed of at least nine stars in metres per second with the number in kilometres per second, which makes it 1,000 times too slow.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'Column k of CoRoT-15 b (7.36), BD-14 3065 Ab (1.21), WASP-59 Ab (0.1096), TOI-2530 b (0.862), TOI-4701 b (1.915), TIC 13344668 b (4.8), HD 30774 b (5.0) and Kepler-2002 b (2.0). The planet pages show K in m/s. Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'Column k of CoRoT-15 b (7.36), BD-14 3065 Ab (1.21), WASP-59 Ab (0.1096), TOI-2530 b (0.862), TOI-4701 b (1.915), TIC 13344668 b (4.8), HD 30774 b (5.0), Kepler-2002 b (2.0) and Gaia-15 B b (3.03). The planet pages show K in m/s. Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Bouchy et al. 2011, CoRoT-15b'
     url: https://arxiv.org/abs/1010.0179
     retrieved: 2026-12-27
@@ -32,7 +32,12 @@ data:
     url: https://arxiv.org/abs/2302.07713
     retrieved: 2026-12-27
     detail: 'Table 8, Kepler-2002 b (KOI-2513), 2.0 ± 0.1 km/s'
+  - source: 'Thomas et al. 2026, Gaia-15'
+    url: https://arxiv.org/abs/2612.39110
+    retrieved: 2026-12-27
+    detail: 'Table 1, K of Gaia-15 B b, 3.03 ± 0.15 km/s. Submitted and not yet accepted'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet. HD 30774 b, Kepler-2002 b and Gaia-15 B b went as hints, because their papers had not been read for that message.'
   - 'The csv file does not name the unit of k. We took m/s from the planet pages and from the other rows.'
   - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

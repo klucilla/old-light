@@ -25,7 +25,7 @@ A flag means a possible error. The table joins numbers from different papers, so
 
 ## The hunt in other columns
 
-[hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, nine possible errors. The sources of the largest flags are in [hunts/01-sources.csv](hunts/01-sources.csv).
+[hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, nine possible errors, and two more found while checking the papers again. The sources of the largest flags are in [hunts/01-sources.csv](hunts/01-sources.csv).
 
 ```powershell
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
@@ -64,8 +64,9 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - `planets/sizes.py`: the size of eight planets, year by year, from the git history of the Open Exoplanet Catalogue (MIT licence).
 - `drafts/nasa-email.md`: the message to NASA, sent on 27 December 2026 by the project's owner.
 - Findings: [planets-toi-6478-b](../../claims/planets-toi-6478-b.yaml) and [planets-exofop-energies](../../claims/planets-exofop-energies.yaml).
-- Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml), [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml), [planets-eu-wobble-angle](../../claims/planets-eu-wobble-angle.yaml), [planets-eu-gravity-units](../../claims/planets-eu-gravity-units.yaml), [planets-solar-radii](../../claims/planets-solar-radii.yaml), [planets-single-cells](../../claims/planets-single-cells.yaml) and [planets-paper-tables](../../claims/planets-paper-tables.yaml).
-- `drafts/exoplanet-eu.md`, `drafts/open-exoplanet-catalogue.md` and `drafts/nasa-second-email.md`: messages about them. Not sent.
+- Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml), [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml), [planets-eu-wobble-angle](../../claims/planets-eu-wobble-angle.yaml), [planets-eu-gravity-units](../../claims/planets-eu-gravity-units.yaml), [planets-solar-radii](../../claims/planets-solar-radii.yaml), [planets-single-cells](../../claims/planets-single-cells.yaml), [planets-paper-tables](../../claims/planets-paper-tables.yaml), [planets-eu-other-companion](../../claims/planets-eu-other-companion.yaml) and [planets-oec-old-radii](../../claims/planets-oec-old-radii.yaml).
+- `drafts/exoplanet-eu.md`: the message sent to Exoplanet.eu on 27 December 2026.
+- `drafts/exoplanet-eu-second.md`, `drafts/open-exoplanet-catalogue.md` and `drafts/nasa-second-email.md`: the next messages. Not sent.
 - `raw/` and `cache/` hold downloads. Git ignores both.
 
 ## Sources

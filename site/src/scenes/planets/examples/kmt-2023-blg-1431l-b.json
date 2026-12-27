@@ -30,8 +30,8 @@
       },
       "text": [
         {
-          "en": "All four are in Exoplanet.eu, in the column of Jupiter masses. The ones of TOI-1444 c and Kepler-104 d are minimums, and the one of TOI-139 b is a prediction.",
-          "pt": "Os quatro estão no Exoplanet.eu, na coluna de massas de Júpiter. As do TOI-1444 c e do Kepler-104 d são valores mínimos, e a do TOI-139 b é uma previsão."
+          "en": "All four are in Exoplanet.eu, in the column of Jupiter masses. The ones of TOI-1444 c and Kepler-104 d are minimums, and the one of TOI-139 b is a prediction. A fifth planet, 55 Cnc d, has the opposite slip: 0.012 Jupiters in the catalog, 3.82 in the paper.",
+          "pt": "Os quatro estão no Exoplanet.eu, na coluna de massas de Júpiter. As do TOI-1444 c e do Kepler-104 d são valores mínimos, e a do TOI-139 b é uma previsão. Um quinto planeta, o 55 Cnc d, tem o escorregão contrário: 0,012 Júpiter no catálogo, 3,82 no artigo."
         }
       ],
       "table": {
@@ -140,8 +140,8 @@
       "pt": "As linhas do Kepler-104 d e do TOI-139 b mudaram três dias antes da nossa cópia. Alguém pode ainda estar mexendo nelas."
     },
     {
-      "en": "We searched the astronomy papers in ADS and found no report of this. Somebody may have told the catalog in private.",
-      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Alguém pode ter avisado o catálogo em particular."
+      "en": "We told the catalog on 27 December 2026 and there is no answer yet. We found no earlier report in the astronomy papers in ADS.",
+      "pt": "Avisamos o catálogo em 27 de dezembro de 2026 e ainda não há resposta. Não achamos nenhum aviso anterior nos artigos de astronomia do ADS."
     }
   ],
   "sources": [
@@ -180,6 +180,13 @@
         "pt": "TOI-139 b, Mistry et al. 2023"
       },
       "url": "https://arxiv.org/abs/2301.09865"
+    },
+    {
+      "label": {
+        "en": "55 Cnc d, Moutou et al. 2026",
+        "pt": "55 Cnc d, Moutou et al. 2026"
+      },
+      "url": "https://arxiv.org/abs/2510.11523"
     },
     {
       "label": {

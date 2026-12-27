@@ -120,8 +120,8 @@
       "pt": "O artigo calculou a temperatura do planeta a partir da luz da estrela. Ninguém mediu. Nenhum jeito de fazer essa conta dá a temperatura da estrela."
     },
     {
-      "en": "We searched the astronomy papers in ADS and found no report of this. Somebody may have told the catalog in private.",
-      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Alguém pode ter avisado o catálogo em particular."
+      "en": "We searched the astronomy papers in ADS and the corrections proposed to the catalog, and found no report of this. Somebody may have told the catalog in private.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e nas correções propostas ao catálogo, e não achamos nenhum aviso sobre isto. Alguém pode ter avisado o catálogo em particular."
     }
   ],
   "sources": [

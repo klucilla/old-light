@@ -62,6 +62,8 @@ The brief says 60 of 3,129. That was a [copy from April](https://github.com/nktk
 - **Planets that glow on their own.** Young giants are hot from their birth, not from starlight. The query keeps transiting planets only.
 
 - **Units slip when a number is copied.** Seven of the nine finds of hunt 1 are a right number in the wrong column: Earths for Jupiters, km/s for m/s, the star's temperature for the planet's, radii of the Sun for radii of the star, the wobble of the star for the orbit. Look for exact factors: 317.83, 11.209 and 1,000. Then look for the listed number in the other lines of the same table.
+- **Look for the erratum before the paper.** `updated-by` in Crossref and the copy at NASA show it in a minute. TOI-2076 had one since 2022.
+- **The same digits do not prove the unit.** Four masses in Exoplanet.eu looked like Earths in a column of Jupiters. They were Jupiters, of another companion of the star.
 - **A table read by a program can lie.** Text taken from a PDF shuffles the lines of a table. Look at the picture of the page before trusting a number.
 
 ## The time strip

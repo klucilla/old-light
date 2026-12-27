@@ -2,16 +2,12 @@ id: planets-oec-earth-units
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'The Open Exoplanet Catalogue lists four small planets with the number that the paper gives in Earths written in a Jupiter column, 11 times too wide or 318 times too heavy.'
+claim: 'The Open Exoplanet Catalogue lists three small planets with the number that the paper gives in Earths written in a Jupiter column, 11 times too wide.'
 data:
   - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
     url: https://github.com/OpenExoplanetCatalogue/oec_gzip
     retrieved: 2026-12-27
-    detail: 'HD 110113 b (mass 4.55), TOI-451 d (radius 4.03), TOI-2076 c (radius 4.438) and TOI-1411 b (radius 1.36, and a mass of 2.5 that looks the same). The files in the main repository had the same values on 27 December 2026. Exact rows in modules/planets/hunts/01-slips.csv'
-  - source: 'Osborn et al. 2021, HD 110113 b'
-    url: https://arxiv.org/abs/2101.04745
-    retrieved: 2026-12-27
-    detail: 'Abstract, 4.55 ± 0.62 Earth masses'
+    detail: 'TOI-451 d (radius 4.03), TOI-2076 c (radius 4.438) and TOI-1411 b (radius 1.36, and a mass of 2.5 that looks the same). The files in the main repository had the same values on 27 December 2026. Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Newton et al. 2021, TOI-451'
     url: https://arxiv.org/abs/2102.06049
     retrieved: 2026-12-27
@@ -19,7 +15,11 @@ data:
   - source: 'Hedges et al. 2021, TOI-2076'
     url: https://arxiv.org/abs/2111.01311
     retrieved: 2026-12-27
-    detail: 'Planet c, 4.438 ± 0.046 Earth radii'
+    detail: 'Planet c, 4.438 ± 0.046 Earth radii, before the correction'
+  - source: 'Hedges et al. 2022, erratum of the TOI-2076 paper'
+    url: https://doi.org/10.3847/1538-3881/ac4477
+    retrieved: 2026-12-27
+    detail: 'Planet c, 3.38 ± 0.08 Earth radii. The first paper was too large by the size of the star'
   - source: 'Giacalone et al. 2022, 13 hot planets'
     url: https://arxiv.org/abs/2201.12661
     retrieved: 2026-12-27
@@ -28,5 +28,6 @@ reproduce: uv run python -m planets.slips
 could_be_wrong:
   - 'Exoplanet.eu, which the files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'TOI-451 d is listed with 4.03 and the paper has 4.07, so that number may come from another fit in the same paper.'
-  - 'The project keeps its issue list closed on GitHub, so there is no public place where a report would show.'
+  - 'A fourth planet with the same slip, HD 110113 b, was noticed first by the GitHub user hirokisnd, who proposed the correction on 24 December 2026 (https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8). It is not part of this find.'
+  - 'Issues and pull requests are switched off on the GitHub page of the catalog, but the proposed corrections are still in the data of the repository. We searched all of them on 27 December 2026 and none touches these rows.'
   - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

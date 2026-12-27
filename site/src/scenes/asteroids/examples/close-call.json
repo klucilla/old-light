@@ -1,0 +1,104 @@
+{
+  "phrase": {
+    "en": "What scratched the sky here?",
+    "pt": "O que riscou o céu aqui?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#d0cec4",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "A rock the size of a car. Almost seven hours before these photos it passed 2,950 kilometers above the ground, closer than many satellites. It was still so fast that each photo of 30 seconds caught a scratch, not a dot.",
+      "pt": "Uma pedra do tamanho de um carro. Quase sete horas antes destas fotos, ela passou a 2.950 quilômetros do chão, mais perto que muitos satélites. Ainda ia tão rápido que cada foto de 30 segundos pegou um risco, e não um ponto."
+    },
+    {
+      "en": "Nobody knew it was coming. A student found the scratches afterwards, in these very photos.",
+      "pt": "Ninguém sabia que ela vinha. Um estudante achou os riscos depois, nestas mesmas fotos."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "What you see",
+        "pt": "O que você vê"
+      },
+      "text": [
+        {
+          "en": "Five photos taken in 17 minutes on 16 August 2020. Each scratch is where the rock, called 2020 QG, went during 30 seconds. Between the third and the fourth the telescope was looking elsewhere.",
+          "pt": "Cinco fotos tiradas em 17 minutos, em 16 de agosto de 2020. Cada risco é o caminho da pedra, chamada 2020 QG, durante 30 segundos. Entre a terceira e a quarta, o telescópio olhava para outro lugar."
+        },
+        {
+          "en": "It is 3 to 6 meters wide. When it was found, no other asteroid had been seen passing so close without hitting us.",
+          "pt": "Ela tem de 3 a 6 metros. Quando foi achada, nenhum outro asteroide tinha sido visto passando tão perto sem bater."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Was it dangerous?",
+        "pt": "Era perigosa?"
+      },
+      "text": [
+        {
+          "en": "No. A rock this small breaks up high in the air, as a fireball.",
+          "pt": "Não. Uma pedra tão pequena se desfaz lá no alto, como uma bola de fogo."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The stars and the five scratches are real, each at its place. We painted the scratches gold and drew the dotted line and the light that travels along it.",
+    "pt": "As estrelas e os cinco riscos são reais, cada um no seu lugar. Pintamos os riscos de dourado e desenhamos a linha pontilhada e a luz que corre por ela."
+  },
+  "limits": [
+    {
+      "en": "This is not our find. The team of the telescope found it on the day of the photos.",
+      "pt": "Este achado não é nosso. A equipe do telescópio achou a pedra no dia das fotos."
+    },
+    {
+      "en": "The light runs along the line in seconds. In the sky it took 17 minutes.",
+      "pt": "A luz percorre a linha em segundos. No céu, foram 17 minutos."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Five photos from 16 August 2020 (Zwicky Transient Facility, IRSA)",
+        "pt": "Cinco fotos de 16 de agosto de 2020 (Zwicky Transient Facility, IRSA)"
+      },
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {
+        "en": "The closest flyby on record (NASA/JPL, 2020)",
+        "pt": "A passagem mais próxima já registrada (NASA/JPL, 2020)"
+      },
+      "url": "https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/"
+    },
+    {
+      "label": {
+        "en": "How the student found it (Caltech, 2020)",
+        "pt": "Como o estudante achou (Caltech, 2020)"
+      },
+      "url": "https://www.pma.caltech.edu/news/ztf-finds-closest-known-asteroid-fly-earth"
+    },
+    {
+      "label": {
+        "en": "Where it was in each photo (Horizons, NASA/JPL)",
+        "pt": "Onde ele estava em cada foto (Horizons, NASA/JPL)"
+      },
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov"
+    }
+  ]
+}

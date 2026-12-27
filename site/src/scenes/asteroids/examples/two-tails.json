@@ -1,0 +1,104 @@
+{
+  "phrase": {
+    "en": "This is an asteroid. So why does it have two tails?",
+    "pt": "Isto é um asteroide. Então por que ele tem duas caudas?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#d3cfc4",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "It is shedding dust. Gault is a rock about 4 kilometers wide, and it seems to spin so fast that it throws pieces of itself into space. Sunlight pushes the dust into a line. Two outbursts, two tails.",
+      "pt": "Ele está soltando poeira. Gault é uma pedra de uns 4 quilômetros, e parece girar tão rápido que joga pedaços de si no espaço. A luz do Sol empurra a poeira e forma uma linha. Dois jatos, duas caudas."
+    },
+    {
+      "en": "In one photo you can barely see the dust. We added up 38 photos of the same night, following the asteroid, and the second tail came out: the short one, right next to the rock.",
+      "pt": "Em uma foto só, mal dá para ver a poeira. Somamos 38 fotos da mesma noite, seguindo o asteroide, e a segunda cauda apareceu: a curta, bem ao lado da pedra."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "What you see",
+        "pt": "O que você vê"
+      },
+      "text": [
+        {
+          "en": "On the glass: one photo of 30 seconds, from 8 February 2019. In colour: the sum of 38 photos from about four hours of that night.",
+          "pt": "No vidro: uma foto de 30 segundos, de 8 de fevereiro de 2019. Em cores: a soma de 38 fotos, de cerca de quatro horas daquela noite."
+        },
+        {
+          "en": "The picture is 8 arcminutes wide, a quarter of the full Moon. The long tail runs off the edge.",
+          "pt": "A imagem tem 8 minutos de arco de largura, um quarto da Lua cheia. A cauda longa sai pela borda."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How they know",
+        "pt": "Como descobriram"
+      },
+      "text": [
+        {
+          "en": "Gault was found in 1988 and looked like any other asteroid for thirty years. The tails were noticed in January 2019. From their shape, astronomers worked out when the dust left: around 28 October and 30 December 2018.",
+          "pt": "Gault foi achado em 1988 e por trinta anos pareceu um asteroide comum. As caudas foram notadas em janeiro de 2019. Pela forma delas, astrônomos calcularam quando a poeira saiu: por volta de 28 de outubro e de 30 de dezembro de 2018."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The photos, the asteroid and the dust are real. We took the stars out of the sum, so that they do not cover the tail, and put back the stars of one photo in blue. The golden colour is ours: the photos are in shades of grey.",
+    "pt": "As fotos, o asteroide e a poeira são reais. Tiramos as estrelas da soma, para não cobrirem a cauda, e pusemos de volta as estrelas de uma foto só, em azul. O dourado é nosso: as fotos são em tons de cinza."
+  },
+  "limits": [
+    {
+      "en": "This is not our find. Other teams found the tails in 2019 and studied them with many telescopes. We only added up old photos again.",
+      "pt": "Este achado não é nosso. Outras equipes acharam as caudas em 2019 e estudaram com vários telescópios. Nós só somamos de novo as fotos antigas."
+    },
+    {
+      "en": "Spinning too fast is the best explanation so far, not a proven one.",
+      "pt": "Girar rápido demais é a melhor explicação até agora, não uma certeza."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "38 photos from 8 February 2019 (Zwicky Transient Facility, IRSA)",
+        "pt": "38 fotos de 8 de fevereiro de 2019 (Zwicky Transient Facility, IRSA)"
+      },
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {
+        "en": "Hubble watches the asteroid come apart (NASA, 2019)",
+        "pt": "O Hubble vê o asteroide se desfazer (NASA, 2019)"
+      },
+      "url": "https://science.nasa.gov/missions/hubble/hubble-watches-spun-up-asteroid-coming-apart/"
+    },
+    {
+      "label": {
+        "en": "The dates of the two outbursts (ESA/Hubble, 2019)",
+        "pt": "As datas dos dois jatos (ESA/Hubble, 2019)"
+      },
+      "url": "https://esahubble.org/news/heic1906/"
+    },
+    {
+      "label": {
+        "en": "Where it was in each photo (Horizons, NASA/JPL)",
+        "pt": "Onde ele estava em cada foto (Horizons, NASA/JPL)"
+      },
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov"
+    }
+  ]
+}

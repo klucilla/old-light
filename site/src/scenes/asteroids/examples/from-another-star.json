@@ -1,0 +1,104 @@
+{
+  "phrase": {
+    "en": "One of these dots came from another star. Which one?",
+    "pt": "Um destes pontos veio de outra estrela. Qual?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#d0d1cb",
+  "clipSeconds": 16,
+  "story": [
+    {
+      "en": "The one that changes place. These two photos were taken an hour apart. Thousands of stars stayed where they were, and one faint dot moved. It is 3I/ATLAS, a comet that was born around another star.",
+      "pt": "O que muda de lugar. As duas fotos foram tiradas com uma hora de diferença. Milhares de estrelas ficaram paradas, e um ponto fraquinho andou. É o 3I/ATLAS, um cometa que nasceu em volta de outra estrela."
+    },
+    {
+      "en": "It is only the third visitor of this kind ever seen. When these photos were taken, on 28 June 2025, nobody knew it existed. It was discovered three days later.",
+      "pt": "É só o terceiro visitante desse tipo já visto. Quando estas fotos foram tiradas, em 28 de junho de 2025, ninguém sabia que ele existia. Ele foi descoberto três dias depois."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "What you see",
+        "pt": "O que você vê"
+      },
+      "text": [
+        {
+          "en": "Two photos of the same place, at 07:02 and 08:03 universal time. The first is blue and the second orange, so a star that is in both looks white or close to it.",
+          "pt": "Duas fotos do mesmo lugar, às 07:02 e às 08:03, hora universal. A primeira é azul e a segunda é laranja, então uma estrela que está nas duas fica branca, ou quase."
+        },
+        {
+          "en": "The circle on top shows the place of the ring, magnified, in the photo of that hour. The visitor moved 71 arcseconds, a twenty-sixth of the width of the full Moon.",
+          "pt": "O círculo de cima mostra o lugar do anel, ampliado, na foto daquela hora. O visitante andou 71 segundos de arco, um vinte e seis avos da largura da Lua cheia."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "How they know it is from outside",
+        "pt": "Como sabem que veio de fora"
+      },
+      "text": [
+        {
+          "en": "It is too fast for the Sun to hold. Old photos like these ones made the known path longer, and helped to settle the question soon after the discovery.",
+          "pt": "Ele é rápido demais para o Sol segurar. Fotos antigas como estas alongaram o caminho conhecido e ajudaram a tirar a dúvida logo depois da descoberta."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The two photos and every dot in them are real. The colours show which photo the light comes from, not the true colour of the stars. We drew the rings, the dotted line and the glow.",
+    "pt": "As duas fotos e todos os pontos são reais. As cores mostram de que foto veio a luz, e não a cor verdadeira das estrelas. Desenhamos os anéis, a linha pontilhada e o brilho."
+  },
+  "limits": [
+    {
+      "en": "This is not our find. The ATLAS telescope in Chile discovered it, and other teams had already found it in these old photos.",
+      "pt": "Este achado não é nosso. O telescópio ATLAS, no Chile, fez a descoberta, e outras equipes já tinham achado o visitante nestas fotos antigas."
+    },
+    {
+      "en": "It is a comet, not an asteroid. It is here because it hid in the photos the same way.",
+      "pt": "Ele é um cometa, e não um asteroide. Está aqui porque se escondia nas fotos do mesmo jeito."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Two photos from 28 June 2025 (Zwicky Transient Facility, IRSA)",
+        "pt": "Duas fotos de 28 de junho de 2025 (Zwicky Transient Facility, IRSA)"
+      },
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {
+        "en": "The visitor in ZTF photos from before the discovery (Ye et al. 2025)",
+        "pt": "O visitante em fotos do ZTF de antes da descoberta (Ye et al. 2025)"
+      },
+      "url": "https://arxiv.org/abs/2509.08792"
+    },
+    {
+      "label": {
+        "en": "How old photos helped (Caltech, 2025)",
+        "pt": "Como as fotos antigas ajudaram (Caltech, 2025)"
+      },
+      "url": "https://www.pma.caltech.edu/news/zwicky-transient-facility-nabs-an-interstellar-visitor"
+    },
+    {
+      "label": {
+        "en": "Where it was in each photo (Horizons, NASA/JPL)",
+        "pt": "Onde ele estava em cada foto (Horizons, NASA/JPL)"
+      },
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov"
+    }
+  ]
+}

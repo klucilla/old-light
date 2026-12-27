@@ -51,6 +51,13 @@ WHERE dataproduct_type = 'image'
 
 The times are days in MJD: 60082.743 is first light, 60083.727 is the announcement image.
 
+## The list of supernovas
+
+Use the daily public file of the Transient Name Server (TNS), the official list. It needs no account. Read on 27 December 2026.
+
+- [How it works](https://www.wis-tns.org/content/tns-getting-started), under "Daily CSV staging". [The full file](https://www.wis-tns.org/sites/default/files/tns_public_objects/tns_public_objects.csv.zip) is a ZIP of 15 MB.
+- The TNS asks people not to use its API for large searches or to match many objects. Download the file once and work on the copy.
+
 ## AstroBin
 
 - Searching by date needs a Lite or Premium plan, and by coordinates the Ultimate plan ([its features page](https://welcome.astrobin.com/features/advanced-search)). We don't know whether its API allows either.

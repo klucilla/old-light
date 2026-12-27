@@ -28,6 +28,14 @@ That takes a lot of computing. One team used the machines of a national laborato
 
 25 images of 512 x 512 pixels, 2 bytes each, make 13 MB. Not checked: the time on a visitor's graphics card. Measure it before you promise anything on screen.
 
+## Reporting to the Minor Planet Center
+
+Since 11 December 2026 the MPC only processes finds in public archives [from people it has verified](https://docs.minorplanetcenter.net/mpc-ops-docs/archival-submissions/how-to-submit-archival-observations/). Read on 27 December 2026.
+
+- MPC staff do the verification. Review by its committee for archival observations (SARC) is no longer required.
+- They ask for finds of scientific interest first, with a short reason. Others may wait for months, and requests can be declined.
+- The page lists the accepted archives with their observatory codes. DECam (W84), ZTF (I41), Pan-STARRS (F51, F52), Rubin (X05) and TESS (C57) are there.
+
 ## Traps
 
 - **Stars win.** Subtract a reference image first, or every bright star looks like a find.

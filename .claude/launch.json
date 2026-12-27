@@ -4,8 +4,8 @@
     { "name": "maestro", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5170"], "port": 5170 },
     { "name": "luz-1-planetas", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5171"], "port": 5171 },
     { "name": "luz-2-testemunha", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5172"], "port": 5172 },
-    { "name": "luz-3-estrelas", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5173"], "port": 5173 },
-    { "name": "luz-4-asteroides", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5174"], "port": 5174 },
+    { "name": "luz-3-estrelas", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5183"], "port": 5183 },
+    { "name": "luz-4-asteroides", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5184"], "port": 5184 },
     { "name": "luz-5-mundos", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "site", "run", "dev", "--", "--port", "5175"], "port": 5175 }
   ]
 }

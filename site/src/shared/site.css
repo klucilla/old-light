@@ -98,7 +98,7 @@ button{font:inherit;cursor:pointer}
 .facts li+li{margin-top:8px}
 .facts a{display:inline-block;color:var(--ink);padding:6px 0;text-underline-offset:4px}
 .facts li a{display:block;width:fit-content}
-.facts .credit{margin:0 0 6px;font-size:15px;line-height:1.5}
+.facts .credit{margin:0 0 6px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
 .facts table{margin-top:18px;border-collapse:collapse;width:100%;max-width:58ch}
 .facts th,.facts td{text-align:left;vertical-align:top;padding:10px 0;border-bottom:1px solid #a9aca6}
 .facts th{font-weight:600}

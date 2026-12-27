@@ -1,6 +1,6 @@
 {
   "kind": "real",
-  "note": { "en": "Real photos, borrowed color", "pt": "Fotos reais, cor emprestada" },
+  "note": {"en": "Real photos, borrowed color", "pt": "Fotos reais, cor emprestada"},
   "name": {"en": "Witness", "pt": "Testemunha"},
   "question": {"en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?"},
   "lines": [
@@ -25,26 +25,20 @@
         {"en": "These are the known witnesses, from two papers of 2023. Most are amateur astronomers. The photos belong to them, so only the times are here. The two papers are in the sources below. A smaller magnitude is brighter: the star was growing fast.", "pt": "Estas são as testemunhas conhecidas, de dois artigos de 2023. A maioria é de astrônomos amadores. As fotos são deles, por isso aqui só há os horários. Os dois artigos estão nas fontes, abaixo. Magnitude menor é mais brilho: a estrela crescia depressa."}
       ],
       "table": {
-        "head": [{"en": "Who", "pt": "Quem"}, {"en": "Hours before the discovery", "pt": "Horas antes da descoberta"}, {"en": "Magnitude", "pt": "Magnitude"}],
+        "head": [{"en": "Who", "pt": "Quem"}, {"en": "Hours before", "pt": "Horas antes"}, {"en": "Magnitude", "pt": "Magnitude"}],
         "rows": [
           [{"en": "Chufarin et al.", "pt": "Chufarin et al."}, {"en": "21.6", "pt": "21,6"}, {"en": "18.8", "pt": "18,8"}],
           [{"en": "Mao et al.", "pt": "Mao et al."}, {"en": "21.0", "pt": "21,0"}, {"en": "17.7", "pt": "17,7"}],
-          [{"en": "Hamann", "pt": "Hamann"}, {"en": "17 to 20", "pt": "17 a 20"}, {"en": "not given", "pt": "não informado"}],
+          [{"en": "Hamann", "pt": "Hamann"}, {"en": "17 to 20", "pt": "17 a 20"}, {"en": "not given", "pt": "sem valor"}],
           [{"en": "Oostermeyer", "pt": "Oostermeyer"}, {"en": "16 to 20", "pt": "16 a 20"}, {"en": "17.3", "pt": "17,3"}],
           [{"en": "Limeburner", "pt": "Limeburner"}, {"en": "14", "pt": "14"}, {"en": "15.5", "pt": "15,5"}],
           [{"en": "Filippenko et al.", "pt": "Filippenko et al."}, {"en": "11", "pt": "11"}, {"en": "16.0", "pt": "16,0"}],
-          [{"en": "ZTF, Palomar", "pt": "ZTF, Palomar"}, {"en": "10", "pt": "10"}, {"en": "15.9", "pt": "15,9"}],
-          [{"en": "Koltenbah", "pt": "Koltenbah"}, {"en": "7 to 12", "pt": "7 a 12"}, {"en": "not given", "pt": "não informado"}],
+          [{"en": "ZTF", "pt": "ZTF"}, {"en": "10", "pt": "10"}, {"en": "15.9", "pt": "15,9"}],
+          [{"en": "Koltenbah", "pt": "Koltenbah"}, {"en": "7 to 12", "pt": "7 a 12"}, {"en": "not given", "pt": "sem valor"}],
           [{"en": "Kennedy", "pt": "Kennedy"}, {"en": "7 to 11", "pt": "7 a 11"}, {"en": "15.3", "pt": "15,3"}],
           [{"en": "Potapov", "pt": "Potapov"}, {"en": "0.5", "pt": "0,5"}, {"en": "14.3", "pt": "14,3"}]
         ]
       }
-    },
-    {
-      "title": {"en": "Photo credit", "pt": "Crédito das fotos"},
-      "text": [
-        {"en": "ZTF, Caltech and IPAC. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.", "pt": "ZTF, Caltech e IPAC. Baseado em observações do telescópio Samuel Oschin de 48 polegadas e do telescópio de 60 polegadas do Observatório Palomar, no projeto Zwicky Transient Facility. O ZTF tem apoio da National Science Foundation, projetos AST-1440341 e AST-2034437, e de uma colaboração com Caltech, IPAC, Oskar Klein Center da Universidade de Estocolmo, Universidade de Maryland, Universidade da Califórnia em Berkeley, Universidade de Wisconsin em Milwaukee, Universidade de Warwick, Universidade Ruhr, Universidade Cornell, Universidade Northwestern e Universidade Drexel. A operação é de COO, IPAC e UW."}
-      ]
     }
   ],
   "limits": [
@@ -56,7 +50,13 @@
   "sources": [
     {
       "label": {"en": "ZTF: the photos, from the public archive", "pt": "ZTF: as fotos, do arquivo público"},
-      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {"en": "IRSA, the archive that keeps the photos: ZTF Image Service", "pt": "IRSA, o arquivo que guarda as fotos: ZTF Image Service"},
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
     },
     {
       "label": {"en": "Hosseinzadeh et al. 2023: the first hours of SN 2023ixf, and who photographed them", "pt": "Hosseinzadeh et al. 2023: as primeiras horas da SN 2023ixf e quem as fotografou"},
@@ -71,8 +71,9 @@
       "url": "https://doi.org/10.1088/1538-3873/aae8ac"
     },
     {
-      "label": {"en": "Stars on the globe: Bright Star Catalogue, 5th edition", "pt": "Estrelas do globo: Bright Star Catalogue, 5ª edição"},
-      "url": "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html"
+      "label": {"en": "Stars on the globe: Hipparcos catalogue, ESA, CC BY-NC 3.0 IGO", "pt": "Estrelas do globo: catálogo Hipparcos, ESA, CC BY-NC 3.0 IGO"},
+      "url": "https://www.cosmos.esa.int/web/hipparcos/catalogues",
+      "credit": "Credit: ESA"
     }
   ]
 }

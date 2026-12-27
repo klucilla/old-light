@@ -2,7 +2,7 @@
 
     uv run python -m witness.sky
 
-Stars: Bright Star Catalogue, 5th edition (Hoffleit and Warren 1991), from HEASARC.
+Stars: Hipparcos catalogue (ESA 1997), from ESA's Gaia archive.
 """
 import csv
 import json
@@ -11,14 +11,15 @@ from pathlib import Path
 
 import numpy as np
 import pyvo
+from astropy.coordinates import SkyCoord
 from scipy.spatial import ConvexHull
 
 from witness import find, irsa, key
 from witness.build import OUT
 
 SAVED = Path(__file__).parents[1] / "cache/ztf_window.csv"
-# The Big Dipper, from the tip of the handle, by number in the catalogue. M101 sits just above the handle
-DIPPER = [5191, 5054, 4905, 4660, 4554, 4295, 4301, 4660]
+# The Big Dipper, from the tip of the handle, by Hipparcos number. M101 sits just above the handle
+DIPPER = [67301, 65378, 62956, 59774, 58001, 53910, 54061, 59774]
 
 
 def every_photo() -> list[dict[str, str]]:
@@ -60,6 +61,14 @@ def back(x: float, y: float, ra0: float, dec0: float) -> tuple[float, float]:
     return float(ra % 360), float(dec)
 
 
+def place(star) -> tuple[float, float]:
+    """Degrees. Two bright double stars have no solved position, only the one written in hours and degrees."""
+    if not np.ma.is_masked(star["ra"]):
+        return float(star["ra"]), float(star["de"])
+    spot = SkyCoord(str(star["rahms"]), str(star["dedms"]), unit=("hourangle", "deg"))
+    return float(spot.ra.deg), float(spot.dec.deg)
+
+
 def main() -> None:
     rows = every_photo()
     found = find.witnesses(rows, key.RA, key.DEC, key.FIRST_LIGHT, key.ANNOUNCED)
@@ -75,18 +84,18 @@ def main() -> None:
     assert holds == [witness], holds  # what the scene shows and what the search says must agree
     piece = find.around([(float(found[0][f"ra{i}"]), float(found[0][f"dec{i}"])) for i in (1, 2, 3, 4)])
 
-    heasarc = pyvo.dal.TAPService("https://heasarc.gsfc.nasa.gov/xamin/vo/tap")
-    stars = heasarc.run_sync("SELECT hr, ra, dec, vmag, bv_color FROM bsc5p WHERE vmag < 5", maxrec=5000).to_table()
-    at = {int(s["hr"]): (float(s["ra"]), float(s["dec"])) for s in stars}
+    esa = pyvo.dal.TAPService("https://gea.esac.esa.int/tap-server/tap")
+    stars = esa.run_sync("SELECT hip, ra, de, rahms, dedms, vmag, b_v FROM public.hipparcos WHERE vmag < 5 ORDER BY hip", maxrec=5000).to_table()
+    at = {int(s["hip"]): place(s) for s in stars}
     data = {
         "photos": photos,  # minutes after midnight UTC, filter (1 green, 2 red, 3 infrared), four corners
         "witness": witness,
         "piece": [round(v, 3) for p in piece for v in p],
-        "stars": [[round(float(s["ra"]), 2), round(float(s["dec"]), 2), round(float(s["vmag"]), 1), round(float(np.ma.filled(s["bv_color"], 0.5)), 1)] for s in stars],
-        "dipper": [round(v, 2) for hr in DIPPER for v in at[hr]],
+        "stars": [[*(round(v, 2) for v in at[int(s["hip"])]), round(float(s["vmag"]), 1), round(float(np.ma.filled(s["b_v"], 0.5)), 1)] for s in stars],
+        "dipper": [round(v, 2) for hip in DIPPER for v in at[hip]],
     }
     path = OUT / "sky.json"
-    path.write_text(json.dumps(data, separators=(",", ":")), encoding="utf8", newline="\n")
+    path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf8", newline="\n")
     print(len(photos), "photos, witness is number", witness + 1, "at", photos[witness], len(stars), "stars", path.stat().st_size // 1024, "KB")
     print("first", photos[0], "last", photos[-1])
 

@@ -40,6 +40,20 @@ uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of th
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Draft of a request to AstroBin. Not sent |
 
-## Credit
+## Sources
 
-Photos: ZTF, Caltech and IPAC. The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) allows any use with credit. The full acknowledgment is on the scene's page. Processing: [Masci et al. 2018](https://doi.org/10.1088/1538-3873/aae8ac). Stars: Bright Star Catalogue, 5th edition, from [HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html).
+- ZTF photos, cited as they ask in the [release notes](https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/ztf_release_notes_latest), section 1.a. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.
+- Masci et al. 2018, how ZTF photos are processed, which the same page asks to cite: <https://doi.org/10.1088/1538-3873/aae8ac>
+- IRSA, the archive that keeps them, cited as they ask in <https://irsa.ipac.caltech.edu/ack.html>. ZTF Image Service: <https://doi.org/10.26131/IRSA539>. This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology.
+- Hipparcos catalogue, the stars of the globe, cited as they ask in <https://www.cosmos.esa.int/web/hipparcos/catalogues>. Credit: ESA
+- Hosseinzadeh et al. 2023, <https://doi.org/10.3847/2041-8213/ace4c4>, and Hiramatsu et al. 2023, <https://doi.org/10.3847/2041-8213/acf299>: times and magnitudes only
+
+The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.
+
+## Terms of the pictures
+
+Read on 27 December 2026.
+
+- **Photos:** the [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) allows any use of images on IPAC's public sites, with credit. We found no separate licence for ZTF data files.
+- **Stars:** Hipparcos is under [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/deed.en), so not for commercial use. We did not use the Bright Star Catalogue: [HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html) offers it only for scientific research and does not own the rights.
+- **Amateur photos:** none is copied here.

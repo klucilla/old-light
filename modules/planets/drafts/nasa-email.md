@@ -1,10 +1,10 @@
-# Draft for the NASA Exoplanet Archive
+# Message to the NASA Exoplanet Archive
 
-**Not sent.** Only the owner of the project sends it, through the archive's own help desk: <https://exoplanetarchive.ipac.caltech.edu/support/helpdesk/>. Run the query again on the day, because the table keeps changing.
+**Sent on 27 December 2026** by the owner of the project, through the archive's own help desk: <https://exoplanetarchive.ipac.caltech.edu/support/helpdesk/>. This is the text that was sent.
 
 ---
 
-**Subject:** Insolation values from ExoFOP that do not match the published orbit (pscomppars)
+**Subject:** ExoFOP insolation values that do not fit the orbit (pscomppars)
 
 Hello,
 
@@ -43,6 +43,9 @@ Would it make sense for the composite table to prefer a value calculated from th
 
 The code, the data and the full list of checks are public: <https://github.com/klucilla/old-light/tree/main/modules/planets>
 
+These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.
+
 Thank you,
 
-[name of the sender]
+Klauber Lucilla
+ORCID 0009-0002-4519-5457

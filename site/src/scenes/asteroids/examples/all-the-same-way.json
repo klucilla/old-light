@@ -1,0 +1,82 @@
+{
+  "phrase": {
+    "en": "Why are they all going the same way?",
+    "pt": "Por que todos vão para o mesmo lado?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real asteroids, drawn glow",
+    "pt": "Asteroides reais, brilho desenhado"
+  },
+  "glass": "#cecfd0",
+  "clipSeconds": 12,
+  "story": [
+    {
+      "en": "Because we are passing them. These dots are asteroids, much farther than the Moon, going around the Sun the same way we do. The Earth is on the inside lane and overtakes them, so they all seem to slide back together.",
+      "pt": "Porque nós é que estamos ultrapassando. Estes pontos são asteroides, muito além da Lua, girando em volta do Sol para o mesmo lado que nós. A Terra está na pista de dentro e passa na frente, então todos parecem andar para trás juntos."
+    },
+    {
+      "en": "All of this is one square of sky, less than two full Moons wide, in one night. In a single photo most of them do not show at all.",
+      "pt": "Tudo isto é um quadrado de céu, com menos de duas Luas cheias de largura, em uma noite. Em uma foto só, a maioria nem aparece."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "What you see",
+        "pt": "O que você vê"
+      },
+      "text": [
+        {
+          "en": "The photos are from 9 February 2019: 49 of them, in 3.7 hours. Each line is the path of one asteroid in that time. Your screen shows part of the square, and counts only the ones on it.",
+          "pt": "As fotos são de 9 de fevereiro de 2019: 49, em 3,7 horas. Cada linha é o caminho de um asteroide nesse tempo. A sua tela mostra uma parte do quadrado e conta só os que estão nela."
+        },
+        {
+          "en": "A list of known asteroids says that 39 should be there. We added up the photos along each path, and 38 stand out from the noise. The one that does not is the faintest.",
+          "pt": "Uma lista de asteroides conhecidos diz que 39 deviam estar ali. Somamos as fotos ao longo de cada caminho, e 38 se destacam do ruído. O que falta é o mais fraco."
+        }
+      ]
+    }
+  ],
+  "real": {
+    "en": "The stars are from a real photo. The asteroids are real too: their places and paths come from the list, and we only draw the ones that show up in the photos. The dots, lines and colours are ours, larger than in the sky, and brighter asteroids get larger dots.",
+    "pt": "As estrelas são de uma foto real. Os asteroides também são reais: os lugares e os caminhos vêm da lista, e só desenhamos os que aparecem nas fotos. Os pontos, as linhas e as cores são nossos, maiores do que no céu, e os asteroides mais brilhantes ganham pontos maiores."
+  },
+  "limits": [
+    {
+      "en": "All 38 were already known. We use this square to test the search, not to claim anything new.",
+      "pt": "Os 38 já eram conhecidos. Usamos este quadrado para testar a busca, e não para anunciar nada novo."
+    },
+    {
+      "en": "The list has only what somebody has already found. Fainter asteroids are surely there too.",
+      "pt": "A lista só tem o que alguém já achou. Com certeza há outros ali, mais fracos."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "49 photos from 9 February 2019 (Zwicky Transient Facility, IRSA)",
+        "pt": "49 fotos de 9 de fevereiro de 2019 (Zwicky Transient Facility, IRSA)"
+      },
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {
+        "en": "Known asteroids at that place and time (SkyBoT, IMCCE)",
+        "pt": "Asteroides conhecidos naquele lugar e hora (SkyBoT, IMCCE)"
+      },
+      "url": "https://ssp.imcce.fr/webservices/skybot/",
+      "credit": "This research has made use of LTE SkyBoT VO tool"
+    }
+  ]
+}

@@ -1,10 +1,25 @@
 {
-  "name": { "en": "Asteroids", "pt": "Asteroides" },
-  "question": { "en": "Is there an asteroid in this noise?", "pt": "Tem um asteroide neste chuvisco?" },
-  "examples": ["three-in-the-noise"],
+  "name": {
+    "en": "Asteroids",
+    "pt": "Asteroides"
+  },
+  "question": {
+    "en": "Is there an asteroid in this noise?",
+    "pt": "Tem um asteroide neste chuvisco?"
+  },
+  "examples": [
+    "three-in-the-noise",
+    "two-tails",
+    "close-call",
+    "from-another-star",
+    "all-the-same-way"
+  ],
   "hunt": {
     "searched": 1,
-    "what": { "en": "piece of sky", "pt": "pedaço de céu" },
+    "what": {
+      "en": "piece of sky",
+      "pt": "pedaço de céu"
+    },
     "record": "modules/asteroids/README.md"
   }
 }

@@ -23,6 +23,7 @@ SKYBOT = "https://ssp.imcce.fr/webservices/skybot/api/conesearch.php"
 # ZTF field 563, CCD 15, quadrant 1: 144 photos of 30 s in 2.95 hours, close to the ecliptic
 FIELD, CCD, QUADRANT, NIGHT = 563, 15, 1, "20200114"
 RA, DEC, SIZE = 95.13, 22.29, 900  # degrees, degrees, arcseconds
+RADIUS = 0.25  # degrees, of the circle of known asteroids we ask for
 STAR_PHOTOS = 15  # how many untouched photos we keep, to draw the stars
 
 
@@ -76,7 +77,7 @@ def known(jd: float) -> list[dict]:
     path = CACHE / f"known-{jd:.6f}.json"
     if not path.exists():
         ask = {
-            "-ep": f"{jd:.6f}", "-ra": RA, "-dec": DEC, "-rd": 0.25, "-mime": "text", "-output": "object",
+            "-ep": f"{jd:.6f}", "-ra": RA, "-dec": DEC, "-rd": RADIUS, "-mime": "text", "-output": "object",
             "-observer": "I41", "-objFilter": 100, "-filter": 0, "-from": "python",
         }
         for attempt in range(5):  # it can fail with status 200, and only the flag tells

@@ -82,4 +82,12 @@ were not opened.
 
 ## What came out
 
-Nothing yet.
+**Changed on 27 December 2026, after the rule was public.** The limits, the photos drawn, the count and the controls are the same.
+
+- A cut counts only when more than half of its pixels hold a measurement. In a second try outside the ten (2019 EM1) some cuts were empty, and one
+  of them spoiled the whole sum. When this changed, one of the ten had already printed its result: 2020 RR2, with a signal of 9.33. It runs again.
+- The archive was refusing requests (error 503), so the program now waits and tries again, and keeps each finished asteroid.
+- Written before the other nine: an asteroid that loses photos this way stays in the ten, even with fewer than 5 left. We judge it with the photos it has and
+  give their number.
+
+The result is still running.

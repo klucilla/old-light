@@ -22,7 +22,6 @@ from astropy.wcs import WCS
 
 from .exposures import CAMERA, FILTERS, centres, plane, square, table
 from .fetch import CACHE, IBE
-from .fetch import get as archive
 from .stack import smooth
 
 WORK = CACHE / "adopt"
@@ -223,6 +222,21 @@ def choose() -> None:
 # --- looking ---
 
 
+def patient(url: str) -> bytes:
+    """Nothing when the archive has no such photo. When it is busy (503), waits longer each time."""
+    for attempt in range(40):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as answer:
+                return answer.read()
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return b""
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            pass
+        time.sleep(random.uniform(1, 2) * min(3 + attempt, 20))
+    raise RuntimeError(f"the archive did not answer: {url}")
+
+
 def cut(x: dict, ra: float, dec: float, side: int = SIDE):
     """A square of the archive's difference photo, or None when the archive has none."""
     file = WORK / "cuts" / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
@@ -231,13 +245,7 @@ def cut(x: dict, ra: float, dec: float, side: int = SIDE):
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_{x['imgtypecode']}_q{x['qid']}_scimrefdiffimg.fits.fz"
         url = f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={side}arcsec&gzip=false"
-        try:
-            data = archive(url)
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
-            data = b""
-        file.write_bytes(data)
+        file.write_bytes(patient(url))
     if not file.stat().st_size:
         return None
     with fits.open(file) as hdus:
@@ -317,10 +325,10 @@ def seen(r: dict) -> bool:
 def one(r: dict) -> dict:
     orbit = Orbit(r["pdes"])
     cuts, used = [], []
-    with ThreadPoolExecutor(4) as pool:
+    with ThreadPoolExecutor(3) as pool:
         all_cuts = list(pool.map(lambda x: cut(x, x["ra"], x["dec"]), r["photos"]))
     for x, got in zip(r["photos"], all_cuts):
-        if got is not None and got[0].size:
+        if got is not None and np.mean(got[0] > -1000) > 0.5:  # the archive has no difference photo there, or mostly holes
             cuts.append(Cut(x, *got))
             used.append(x)
     centre, spread = orbit.spread(np.array([x["jd"] for x in used]))
@@ -348,7 +356,10 @@ def look() -> None:
     chosen = json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]
     out = []
     for r in chosen:
-        out.append(one(r))
+        file = WORK / f"result-{r['pdes'].replace(' ', '_')}.json"
+        if not file.exists():
+            file.write_text(json.dumps(one(r)), "utf8")
+        out.append(json.loads(file.read_text("utf8")))
         print(json.dumps(out[-1]), flush=True)
     (WORK / "result.json").write_text(json.dumps(out, indent=1), "utf8")
     print(sum(o["seen"] for o in out), "of", len(out), "show up;", sum(o["false"] for o in out), "false in", sum(o["empty"] for o in out))
@@ -410,7 +421,7 @@ def key(name: str = "2021 DG1", since: str = "2018-07-20", until: str = "2018-10
             square_ = int(np.median(where[here][where[here] >= 0]))
             m = int(np.flatnonzero(here).mean())
             got = cut({**x, "ccdid": CAMERA[square_]["ccd"], "qid": CAMERA[square_]["quadrant"]}, ra[m], dec[m], 300)
-            if got is None or min(got[0].shape) < 30:
+            if got is None or min(got[0].shape) < 30 or np.mean(got[0] > -1000) < 0.5:
                 continue
             c = Cut(x, *got)
             for i, side in enumerate(range(-3, 4)):

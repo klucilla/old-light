@@ -80,7 +80,7 @@ def main() -> None:
     print(f"Rule 1, energy against temperature: {sum(r.fails_temperature for r in warm)} of {len(warm)} outside {NORMAL[0]} to {NORMAL[1]}")
     for limit in (2, 5):
         off = [r for r in star if r.fails_star(limit)]
-        print(f"Rule 2, energy against the star: {len(off)} of {len(star)} off by more than {limit}x, {sum(r.source == 'ExoFOP' for r in off)} of them from ExoFOP")
+        print(f"Rule 2, energy against the star: {len(off)} of {len(star)} off by more than {limit}x, {sum(r.source == 'ExoFOP' for r in off)} of them from ExoFOP, which gives {sum(r.source == 'ExoFOP' for r in star)} of the energies")
     for r in sorted(star, key=lambda r: -factor(r.star))[: a.list]:
         print(f"  {r.name}: listed {r.listed:g}, expected {r.expected:.3g}, source {r.source}")
 

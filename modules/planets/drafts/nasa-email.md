@@ -22,7 +22,7 @@ Three examples, read on 27 December 2026. "Expected" is R² (T / 5772)⁴ / a²,
 
 In all three, the published temperature agrees with the expected value and not with the listed one.
 
-Of the 811 transiting planets with an ExoFOP insolation, 150 differ from the expected value by more than 2 times. For every other source together it is 233 of 3,810.
+Of the 811 transiting planets with an ExoFOP insolation and every value the calculation needs, 150 differ from the expected value by more than 2 times. For every other source together it is 233 of 3,810.
 
 This query returns the ExoFOP rows with everything the calculation needs:
 

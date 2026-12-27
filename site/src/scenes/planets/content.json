@@ -52,7 +52,7 @@
     {
       "title": { "en": "It is not the only one", "pt": "Não é o único" },
       "text": [
-        { "en": "We made the same check for 4,621 planets. In 383 the listed light is more than twice, or less than half, of what the star should give, and 150 of those values come from ExoFOP. Two computer programs feed that list, and each one seems to miss in its own way.", "pt": "Fizemos a mesma conta para 4.621 planetas. Em 383, a luz listada passa do dobro, ou não chega à metade, do que a estrela deveria dar, e 150 desses valores vêm do ExoFOP. Dois programas alimentam essa lista, e cada um parece errar de um jeito." }
+        { "en": "We made the same check for 4,621 planets. In 383 the listed light is more than twice, or less than half, of what the star should give, and 150 of those values come from ExoFOP. Two computer programs feed that list, and each one seems to miss in its own way. The table counts the 800 planets that we could match to a program.", "pt": "Fizemos a mesma conta para 4.621 planetas. Em 383, a luz listada passa do dobro, ou não chega à metade, do que a estrela deveria dar, e 150 desses valores vêm do ExoFOP. Dois programas alimentam essa lista, e cada um parece errar de um jeito. A tabela conta os 800 planetas que conseguimos ligar a um programa." }
       ],
       "table": {
         "head": [

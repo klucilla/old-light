@@ -1,0 +1,24 @@
+id: planets-exofop-energies
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: In NASA's composite table, 150 of the 811 transiting planets whose energy comes from ExoFOP are off by more than 2 times from what the star and the period give, against 233 of 3,810 for every other source.
+data:
+  - source: NASA Exoplanet Archive, table pscomppars
+    url: https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
+    retrieved: 2026-12-27
+    detail: All rows with tran_flag=1. The query is QUERY in modules/planets/planets/archive.py and the copy is modules/planets/snapshot/nasa.csv.gz
+  - source: ExoFOP, list of TESS candidates
+    url: https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=csv
+    retrieved: 2026-12-27
+    detail: Columns Source, Period, Duration, Depth, Planet Insolation, star temperature, radius and log(g), and Comments. Copy in modules/planets/snapshot/exofop.csv.gz
+  - source: Pagés Navarrete 2026, preprint on wrong periods in the TESS list
+    url: https://arxiv.org/abs/2611.03019
+    retrieved: 2026-12-27
+    detail: Already reports energies kept from an earlier period, and says that QLP energies presumably come from the QLP fit. That part is not new here
+reproduce: uv run python -m planets.check for the counts, and uv run python -m planets.cause for the likely reasons
+could_be_wrong:
+  - The two causes are our reading of the numbers. Nobody at ExoFOP confirmed them. In SPOC rows the energy fits the first period after somebody corrected the period (5 of 5 rows whose comment gives the factor). In QLP rows the energy seems to come from the shape of the shadow.
+  - The calculation assumes a round orbit. On a very stretched orbit the average energy is higher, up to 2 times at an eccentricity of 0.87.
+  - NASA may take the star's radius, mass or temperature from another paper than the one behind the energy. Compare the energy with the star in ExoFOP's own row to test it, as planets.cause does.
+  - ExoFOP's planets may orbit other kinds of star than the rest, so part of the gap between 150 of 811 and 233 of 3,810 may come from the star's data.

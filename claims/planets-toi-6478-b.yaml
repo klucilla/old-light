@@ -1,0 +1,23 @@
+id: planets-toi-6478-b
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: NASA's composite table says that TOI-6478 b gets 0.0003 of the light Earth gets, about a thousand times less than its star and its 34-day year give (0.29 to 0.44, depending on the calculation).
+data:
+  - source: NASA Exoplanet Archive, table pscomppars
+    url: https://exoplanetarchive.ipac.caltech.edu/overview/TOI-6478%20b
+    retrieved: 2026-12-27
+    detail: Row TOI-6478 b, columns pl_insol (0.0003, reference ExoFOP), pl_eqt (204.4 K, reference Scott et al. 2025), pl_orbper, st_rad, st_teff and st_mass. Copy in modules/planets/snapshot/nasa.csv.gz
+  - source: ExoFOP, list of TESS candidates
+    url: https://exofop.ipac.caltech.edu/tess/target.php?id=332657786
+    retrieved: 2026-12-27
+    detail: Row of the candidate with a period of 1462.21 days and the comment "found in faint-star QLP search; period likely shorter". Copy in modules/planets/snapshot/exofop.csv.gz
+  - source: Scott et al. 2025, the discovery paper
+    url: https://arxiv.org/abs/2504.06848
+    retrieved: 2026-12-27
+    detail: Period 34.005019 days, orbit 0.1136 au, star of 0.234 solar radii and 3230 K. The first two shadows seen by TESS are 43 periods apart, which is 1462.2 days
+reproduce: uv run python -m planets.check --target "TOI-6478 b"
+could_be_wrong:
+  - The composite table joins values from different sources and NASA says that a row may not agree with itself. The value may be an accepted limit of the table and not a mistake.
+  - ExoFOP may define or round this energy in a way we do not know. The 1462-day year alone would give about 0.0023, not 0.0003, so we do not know how the value was made.
+  - The star could be much fainter than the paper says. Its radius, its temperature and its brightness in the TESS catalog would all have to be wrong for that.

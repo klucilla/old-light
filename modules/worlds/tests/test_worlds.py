@@ -14,14 +14,19 @@ import pytest
 
 from worlds.align import align
 from worlds.detect import new_spots
+from worlds.strip import GRID
 
 PHOTOS = Path(__file__).parent / "photos"
 SITE = Path(__file__).resolve().parents[3] / "site/public/data/worlds"
-OLD, NEW = 2.0, (1.41, 1.65)  # metres per pixel of the two photos
+OLD, RAW_NEW, NEW = 2.0, (1.41, 1.65), (GRID, GRID)  # metres per pixel: 1971, 2009 as cut, 2009 as searched
 
 
 def photo(name: str) -> np.ndarray:
-    return cv2.imread(str(PHOTOS / f"{name}.jpg"), cv2.IMREAD_GRAYSCALE).astype(np.float32)
+    image = cv2.imread(str(PHOTOS / f"{name}.jpg"), cv2.IMREAD_GRAYSCALE).astype(np.float32)
+    if name.endswith("2009"):  # on the same square pixels as the real search
+        h, w = image.shape
+        image = cv2.resize(image, (round(w * RAW_NEW[0] / GRID), round(h * RAW_NEW[1] / GRID)), interpolation=cv2.INTER_LINEAR)
+    return image
 
 
 @cache
@@ -31,15 +36,10 @@ def pair(place: str):
     return fit, fit.warp(old), new
 
 
-def published() -> tuple[float, float]:
-    """Where the crater is, from the picture on the LROC page: 400 m across with the crater in the middle."""
-    page = photo("published-2009")[:, ::-1]  # the camera's own files are mirrored here
-    small = cv2.resize(page, None, fx=1 / NEW[0], fy=1 / NEW[1], interpolation=cv2.INTER_AREA)
-    match = cv2.matchTemplate(photo("crater-2009"), small, cv2.TM_CCOEFF_NORMED)
-    _, top, _, (x, y) = cv2.minMaxLoc(match)
-    match[max(0, y - 15) : y + 15, max(0, x - 15) : x + 15] = -1
-    assert top > 0.7 and top - match.max() > 0.2  # one place fits, and no other comes close
-    return x + small.shape[1] / 2, y + 200 / NEW[1]
+# Column and line of the crater in crater-2009.jpg. We matched the picture on https://lroc.im-ldi.com/posts/205,
+# 400 m across with the crater in the middle, against this photo: one place fits (0.78) and the next best
+# is far behind (0.48). Only the checks below use it. The search never sees it.
+PUBLISHED = (936.0 * RAW_NEW[0] / GRID, 309.2 * RAW_NEW[1] / GRID)
 
 
 def metres(spot, place: tuple[float, float]) -> float:
@@ -58,14 +58,14 @@ def test_finds_the_new_crater_and_nothing_else():
     _, old, new = pair("crater")
     found = new_spots(old, new)
     assert len(found) == 1
-    assert metres(found[0], published()) < 15
+    assert metres(found[0], PUBLISHED) < 15
 
 
 def test_finds_it_with_the_old_photo_turned_and_mirrored():
     old, new = np.rot90(photo("crater-1971"))[:, ::-1].copy(), photo("crater-2009")
     found = new_spots(align(old, new, OLD, NEW).warp(old), new)
     assert len(found) == 1
-    assert metres(found[0], published()) < 15
+    assert metres(found[0], PUBLISHED) < 15
 
 
 def test_stays_silent_where_nothing_changed():
@@ -76,7 +76,7 @@ def test_stays_silent_where_nothing_changed():
 def test_sees_the_same_crater_when_it_is_put_somewhere_else():
     """Pastes the crater on quiet ground, at places picked by chance, to count how many we miss."""
     fit, old, new = pair("quiet")
-    x, y = (round(v) for v in published())
+    x, y = (round(v) for v in PUBLISHED)
     r = 40
     yy, xx = np.mgrid[-r : r + 1, -r : r + 1]
     soft = np.clip((r - np.hypot(xx, yy)) / 12, 0, 1)

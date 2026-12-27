@@ -124,8 +124,6 @@ def fixtures() -> None:
             path = TESTS / f"{name}-{year}.jpg"
             Image.fromarray(byte(im)).save(path, quality=92)
             print(path.name, im.shape, path.stat().st_size // 1024, "KB")
-    thumb = Image.open(RAW / "published/M108971316L_thumba.png").convert("L")
-    thumb.crop((0, 0, 800, 760)).resize((400, 380), Image.Resampling.LANCZOS).save(TESTS / "published-2009.jpg", quality=92)
 
 
 def main() -> None:

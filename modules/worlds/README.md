@@ -12,7 +12,7 @@ uv run python -m worlds.build               # writes the light files the scene u
 uv run python -m worlds.build --fixtures    # cuts the photos the tests use
 ```
 
-`raw/` and `cache/` hold downloads and results. Git ignores both. The build also needs two pieces of the LRO wide camera mosaic and the CGI Moon Kit map in `raw/`; see "Maps" below.
+`raw/` and `cache/` hold downloads and results. Git ignores both.
 
 ## How it works
 
@@ -32,8 +32,9 @@ In reverse every hit is an error, because craters do not go away.
 
 **Read these counts with care.**
 
-- The score and its limits were written while looking at the strip with the crater, so that count is kind.
-- We froze the rules (commit `9ff6fb6`) and only then opened the strip next door. That blind run gave **34 false alarms in 66 km2**, all in two corners where the photos had not lined up. We added the check that leaves such ground out, and the count fell to 0. The strip is no longer blind for that check. A new one is still needed.
+- The score and its limits were written while looking at the strip with the crater, so that count is kind. The first score we tried ranked the crater second; we changed the formula after looking at it.
+- The limit is a score of 5. The crater gets 10.5 in the full search, and the best spot next door gets 4.8, so that zero is a near miss. On the small photos of the tests there is less ground to learn from, and the crater gets only 5.7.
+- We froze the rules (commit `9ff6fb6`) and only then opened the strip next door. That blind run gave **34 false alarms in 66 km2**, all in two corners where the photos had not lined up ([every hit](blind-run.json)). We added the check that leaves such ground out, and the count fell to 0. The strip is no longer blind for that check. A new one is still needed.
 - Two pieces at the south end of the first strip lie outside the film we downloaded and are refused.
 - The tests also paste the crater on quiet ground at ten random places and ask for at least eight finds.
 
@@ -45,4 +46,4 @@ In reverse every hit is an error, because craters do not go away.
 | 2009 | M108971316L and R | NASA/GSFC/Arizona State University |
 | 2024 | M1488735380R | NASA/GSFC/Arizona State University |
 
-**Maps** for the turning Moon and the dive: the [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) (`lroc_color_poles_4k.tif`) and the [LROC WAC mosaic](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) from the USGS map server, layer `LROC_WAC`: `wac_wide.png` covers longitude 20 to 61 and latitude -3 to 37, `wac_near.png` covers 38 to 43 and 14.5 to 19.3.
+**Maps** for the turning Moon and the dive: the [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720) (`lroc_color_poles_4k.tif`) and the [LROC WAC mosaic](https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m) from the USGS map server. Credit: NASA/GSFC/Arizona State University.

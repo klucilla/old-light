@@ -105,6 +105,25 @@ LRO_2024 = Strip(
 )
 ALL = (APOLLO, LRO_2009, LRO_2009_RIGHT, LRO_2024)
 
+# Maps for the turning Moon and the dive. The search does not use them.
+_USGS = (
+    "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/moon_simp_cyl.map&SERVICE=WMS&VERSION=1.1.1"
+    "&REQUEST=GetMap&LAYERS=LROC_WAC&STYLES=&SRS=EPSG:4326&FORMAT=image/png"
+)
+MAPS = {  # west, south, east, north in degrees
+    "wac_wide.png": _USGS + "&BBOX=20,-3,61,37&WIDTH=1640&HEIGHT=1600",
+    "wac_near.png": _USGS + "&BBOX=38,14.5,43,19.3&WIDTH=1600&HEIGHT=1536",
+    "lroc_color_poles_4k.tif": "https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_poles_4k.tif",
+}
+
+
+def download_maps() -> None:
+    for name, url in MAPS.items():
+        if not (RAW / name).exists():
+            with urlopen(Request(url, headers={"User-Agent": "map-download/1.0"}), timeout=120) as answer:
+                data = answer.read()
+            (RAW / name).write_bytes(data)
+
 
 def shrink(block: np.ndarray, down: int, across: int) -> np.ndarray:
     """Averages blocks of `down` rows by `across` columns."""
@@ -130,4 +149,5 @@ def film(rows: slice, columns: slice, down: int = 1, across: int = 1) -> np.ndar
 if __name__ == "__main__":
     for strip in ALL:
         strip.download()
+    download_maps()
     sys.exit(0)

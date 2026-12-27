@@ -155,7 +155,7 @@ const scene: SceneFactory = async (s) => {
   /** Pixels per km at second `t`. */
   const height = (t: number) => far * (near / far) ** smooth(TURN, LAND, t);
   /** From here on, what fills the view is a photo of 1971 or 2009, not the map. */
-  const onPhotos = (t: number) => 4 * height(t) > reach;
+  const onPhotos = (t: number) => 1.5 * height(t) > reach;
   const draw = (g: Ctx, t: number, i: 0 | 1) => {
     if (!dive || !ball || t >= LAND) return lay(g, s, ground[i]!);
     const scale = height(t);

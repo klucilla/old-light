@@ -1,29 +1,79 @@
 {
-  "kind": "drawing",
-  "note": { "en": "Drawing, not a photo", "pt": "Desenho, não é foto" },
-  "name": { "en": "Witness", "pt": "Testemunha" },
-  "question": { "en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?" },
+  "kind": "real",
+  "note": {"en": "Real photos, borrowed color", "pt": "Fotos reais, cor emprestada"},
+  "name": {"en": "Witness", "pt": "Testemunha"},
+  "question": {"en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?"},
   "lines": [
-    {
-      "en": "The world learned of supernova SN 2023ixf on May 19, 2023. A photo taken 21 hours earlier already had the star exploding.",
-      "pt": "O mundo soube da supernova SN 2023ixf em 19 de maio de 2023. Uma foto feita 21 horas antes já tinha a estrela explodindo."
-    },
-    {
-      "en": "Old Light matches known explosions with photos already taken and looks for the other witnesses.",
-      "pt": "Old Light cruza explosões conhecidas com fotos já tiradas e procura as outras testemunhas."
-    }
+    {"en": "On May 19, 2023, an amateur astronomer in Japan found a star exploding in the galaxy M101, and the news went around the world.", "pt": "Em 19 de maio de 2023, um astrônomo amador do Japão achou uma estrela explodindo na galáxia M101, e a notícia correu o mundo."},
+    {"en": "Almost 10 hours earlier, a telescope in California had already photographed it, and nobody had noticed.", "pt": "Quase 10 horas antes, um telescópio na Califórnia já tinha fotografado a estrela, e ninguém tinha reparado."}
   ],
   "glass": "#ccd2d5",
-  "clipSeconds": 9.2,
-  "real": {
-    "en": "The dates and the galaxy are real. The picture of the galaxy is drawn by code.",
-    "pt": "As datas e a galáxia são reais. A imagem da galáxia é desenhada por código."
-  },
+  "clipSeconds": 19,
+  "real": {"en": "Both photos are real, taken by the ZTF camera at Palomar, California. South is up, the way this part of the sky looks from Brazil. The May 17 photo is shown as a negative, dark stars on a drawn glass plate. The May 19 photo was taken through a green filter, so all its light is from that night, but the colors come from older photos of the same place by the same telescope. The new star is in none of those, so it stays white. The 439 frames, their times and the stars on the globe are real positions. The lines and the glow are drawn.", "pt": "As duas fotos são reais, feitas pela câmera ZTF em Palomar, na Califórnia. O sul está para cima, como esse pedaço do céu aparece visto do Brasil. A foto de 17 de maio aparece em negativo, com estrelas escuras sobre uma chapa de vidro desenhada. A de 19 de maio foi feita com filtro verde: toda a luz é daquela noite, mas as cores vêm de fotos mais antigas do mesmo lugar, do mesmo telescópio. A estrela nova não está em nenhuma delas, por isso fica branca. As 439 molduras, os horários e as estrelas do globo são posições reais. As linhas e o brilho são desenho."},
+  "details": [
+    {
+      "title": {"en": "How the search found it", "pt": "Como a busca achou a foto"},
+      "text": [
+        {"en": "Between the explosion and the discovery there are almost 24 hours. In that time the telescope took 439 photos, all over the sky. We asked its public archive which of them cover the exact spot of the star. The answer is one: photo 232, at 07:45 UTC, 9.7 hours before the discovery.", "pt": "Entre a explosão e a descoberta há quase 24 horas. Nesse tempo o telescópio fez 439 fotos, espalhadas pelo céu. Perguntamos ao arquivo público dele quais cobrem o ponto exato da estrela. A resposta é uma: a foto 232, às 07:45 UTC, 9,7 horas antes da descoberta."},
+        {"en": "Then we measured the star in the photo. Magnitude 15.88, and astronomers had published 15.87. In the photo from two days earlier there is nothing at that spot.", "pt": "Depois medimos a estrela na foto. Magnitude 15,88, e os astrônomos tinham publicado 15,87. Na foto de dois dias antes não há nada nesse ponto."},
+        {"en": "Many archives share a common index, so we asked all 54 of them too. In 43 the index lists no photo of that spot in those hours, and 11 did not answer. The index can miss photos: this one is not in it, only in the telescope's own list.", "pt": "Muitos arquivos usam um índice em comum, então perguntamos também aos 54. Em 43 o índice não lista foto daquele ponto naquelas horas, e 11 não responderam. O índice pode deixar fotos de fora: esta não está nele, só na lista do próprio telescópio."}
+      ]
+    },
+    {
+      "title": {"en": "Ten who already had the star", "pt": "Dez que já tinham a estrela"},
+      "text": [
+        {"en": "These are the known witnesses, from two papers of 2023. Most are amateur astronomers. The photos belong to them, so only the times are here. The two papers are in the sources below. A smaller magnitude is brighter: the star was growing fast.", "pt": "Estas são as testemunhas conhecidas, de dois artigos de 2023. A maioria é de astrônomos amadores. As fotos são deles, por isso aqui só há os horários. Os dois artigos estão nas fontes, abaixo. Magnitude menor é mais brilho: a estrela crescia depressa."}
+      ],
+      "table": {
+        "head": [{"en": "Who", "pt": "Quem"}, {"en": "Hours before", "pt": "Horas antes"}, {"en": "Magnitude", "pt": "Magnitude"}],
+        "rows": [
+          [{"en": "Chufarin et al.", "pt": "Chufarin et al."}, {"en": "21.6", "pt": "21,6"}, {"en": "18.8", "pt": "18,8"}],
+          [{"en": "Mao et al.", "pt": "Mao et al."}, {"en": "21.0", "pt": "21,0"}, {"en": "17.7", "pt": "17,7"}],
+          [{"en": "Hamann", "pt": "Hamann"}, {"en": "17 to 20", "pt": "17 a 20"}, {"en": "not given", "pt": "sem valor"}],
+          [{"en": "Oostermeyer", "pt": "Oostermeyer"}, {"en": "16 to 20", "pt": "16 a 20"}, {"en": "17.3", "pt": "17,3"}],
+          [{"en": "Limeburner", "pt": "Limeburner"}, {"en": "14", "pt": "14"}, {"en": "15.5", "pt": "15,5"}],
+          [{"en": "Filippenko et al.", "pt": "Filippenko et al."}, {"en": "11", "pt": "11"}, {"en": "16.0", "pt": "16,0"}],
+          [{"en": "ZTF", "pt": "ZTF"}, {"en": "10", "pt": "10"}, {"en": "15.9", "pt": "15,9"}],
+          [{"en": "Koltenbah", "pt": "Koltenbah"}, {"en": "7 to 12", "pt": "7 a 12"}, {"en": "not given", "pt": "sem valor"}],
+          [{"en": "Kennedy", "pt": "Kennedy"}, {"en": "7 to 11", "pt": "7 a 11"}, {"en": "15.3", "pt": "15,3"}],
+          [{"en": "Potapov", "pt": "Potapov"}, {"en": "0.5", "pt": "0,5"}, {"en": "14.3", "pt": "14,3"}]
+        ]
+      }
+    }
+  ],
   "limits": [
-    { "en": "The earliest known photo is the earliest we know of. There may be others.", "pt": "A foto mais antiga conhecida é a mais antiga de que sabemos. Pode haver outras." },
-    { "en": "A photo of the right place at the right time can still be too faint to show the star.", "pt": "Uma foto do lugar certo na hora certa ainda pode ser fraca demais para mostrar a estrela." }
+    {"en": "This photo is not our discovery. The astronomers Perley and Irani found it after the announcement. We used it to test the search.", "pt": "Esta foto não é descoberta nossa. Os astrônomos Perley e Irani a acharam depois do anúncio. Ela serviu para testar a busca."},
+    {"en": "Older photos exist, up to 21.6 hours before the discovery. The two papers disagree on the very first one.", "pt": "Há fotos mais antigas, até 21,6 horas antes da descoberta. Os dois artigos discordam sobre a primeira de todas."},
+    {"en": "There may be other witnesses. Some archives did not answer, and most amateur photos are in no public archive.", "pt": "Pode haver outras testemunhas. Alguns arquivos não responderam, e a maioria das fotos de amadores não está em arquivo público."},
+    {"en": "A photo of the right place at the right time can still be too faint to show the star.", "pt": "Uma foto do lugar certo na hora certa ainda pode ser fraca demais para mostrar a estrela."}
   ],
   "sources": [
-    { "label": { "en": "SN 2023ixf: the earliest known photos", "pt": "SN 2023ixf: as fotos mais antigas conhecidas" }, "url": "https://doi.org/10.3847/2041-8213/acf299" }
+    {
+      "label": {"en": "ZTF: the photos, from the public archive", "pt": "ZTF: as fotos, do arquivo público"},
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {"en": "IRSA, the archive that keeps the photos: ZTF Image Service", "pt": "IRSA, o arquivo que guarda as fotos: ZTF Image Service"},
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {"en": "Hosseinzadeh et al. 2023: the first hours of SN 2023ixf, and who photographed them", "pt": "Hosseinzadeh et al. 2023: as primeiras horas da SN 2023ixf e quem as fotografou"},
+      "url": "https://doi.org/10.3847/2041-8213/ace4c4"
+    },
+    {
+      "label": {"en": "Hiramatsu et al. 2023: when the star exploded", "pt": "Hiramatsu et al. 2023: quando a estrela explodiu"},
+      "url": "https://doi.org/10.3847/2041-8213/acf299"
+    },
+    {
+      "label": {"en": "Masci et al. 2018: how ZTF photos are processed", "pt": "Masci et al. 2018: como as fotos do ZTF são processadas"},
+      "url": "https://doi.org/10.1088/1538-3873/aae8ac"
+    },
+    {
+      "label": {"en": "Stars on the globe: Hipparcos catalogue, ESA, CC BY-NC 3.0 IGO", "pt": "Estrelas do globo: catálogo Hipparcos, ESA, CC BY-NC 3.0 IGO"},
+      "url": "https://www.cosmos.esa.int/web/hipparcos/catalogues",
+      "credit": "Credit: ESA"
+    }
   ]
 }

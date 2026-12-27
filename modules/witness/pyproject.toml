@@ -4,10 +4,19 @@ version = "0.1.0"
 description = "Old Light: downloads, checks and builds the data for the witness scene"
 license = "Apache-2.0"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "astropy>=8.0.3",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "pyvo>=1.10.0",
+    "scipy>=1.18.1",
+]
 
 [dependency-groups]
 dev = ["pytest>=9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
+markers = ["live: asks the real archive, so it needs the network"]
+addopts = "-m 'not live'"

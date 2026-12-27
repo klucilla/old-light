@@ -8,7 +8,9 @@ if ($args.Count -lt 2 -or -not $first.ContainsKey($args[0])) {
 }
 # Child processes inherit the affinity of this shell.
 [Diagnostics.Process]::GetCurrentProcess().ProcessorAffinity = [IntPtr]([int64]15 -shl $first[$args[0]])
-$command, $rest = $args[1..($args.Count - 1)]
+$command = $args[1]
+# Always a list: PowerShell would pass a lone argument letter by letter.
+$rest = @($args | Select-Object -Skip 2)
 # npm.ps1 and npx.ps1 lose `--` too, so take the .cmd when there is one.
 if (Get-Command "$command.cmd" -ErrorAction SilentlyContinue) { $command = "$command.cmd" }
 & $command @rest

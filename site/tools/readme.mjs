@@ -31,7 +31,7 @@ async function hero() {
   const page = await browser.newPage({ viewport: size });
   // The page runs on a clock we move by hand, so every frame is exact however slow the screenshot is
   await page.clock.install();
-  await page.goto(`http://localhost:${values.port}/old-light/?lang=en`);
+  await page.goto(`http://localhost:${values.port}/?lang=en`);
   await page.waitForSelector('.hero[data-ready="true"]');
   await page.addStyleTag({ content: '.lang{visibility:hidden}' });
   await page.clock.runFor(4500);

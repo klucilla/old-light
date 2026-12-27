@@ -7,7 +7,7 @@ import type { Content, Text } from './src/shared/types';
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
 type Id = (typeof MODULES)[number];
 const root = import.meta.dirname;
-const SITE = 'https://klucilla.github.io/old-light/';
+const SITE = 'https://oldlight.refute.science/';
 const REPO = 'https://github.com/klucilla/old-light';
 
 export const readContent = (id: Id): Content =>

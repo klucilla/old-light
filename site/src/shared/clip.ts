@@ -45,7 +45,7 @@ function frameText(g: Ctx, content: Content, lang: Lang, side: 'old' | 'new'): v
   g.font = old ? `700 21px ${ANTIQUE}` : `800 19px ${MODERN}`;
   g.fillText('Old light. New discoveries.', 24, H - FOOT + 36);
   g.font = old ? `400 17px ${ANTIQUE}` : `400 16px ${MODERN}`;
-  g.fillText('klucilla.github.io/old-light', 24, H - FOOT + 61);
+  g.fillText('oldlight.refute.science', 24, H - FOOT + 61);
   if (!content.note) return;
   g.textAlign = 'right';
   wrap((s) => g.measureText(s).width, content.note[lang], 170).forEach((line, i, all) =>

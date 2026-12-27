@@ -113,6 +113,26 @@
     },
     {
       "title": {
+        "en": "Let your graphics card search",
+        "pt": "Deixe a sua placa de vídeo procurar"
+      },
+      "text": [
+        {
+          "en": "The help button runs the whole search on your device: 2,376 directions and speeds, one after the other, in a few seconds. It starts only when you click, and the same button stops it. Nothing leaves your device.",
+          "pt": "O botão de ajudar faz a busca inteira no seu aparelho: 2.376 rumos e velocidades, um atrás do outro, em alguns segundos. Ela só começa quando você clica, e o mesmo botão para tudo. Nada sai do seu aparelho."
+        },
+        {
+          "en": "The compass fills up with the paths already tried and shines where a dot stood out. Then the arrow visits each dot, also the fourth one, which is only a candidate.",
+          "pt": "A bússola vai se enchendo com os rumos já testados e brilha onde um ponto se destacou. Depois a seta visita cada ponto, também o quarto, que é só um candidato."
+        },
+        {
+          "en": "For now you repeat our search and check it: it is the same program we run. On our computer the graphics card takes a quarter of a second, and the processor 12 seconds.",
+          "pt": "Por enquanto você repete e confere a nossa busca: é o mesmo programa que nós usamos. No nosso computador, a placa de vídeo leva um quarto de segundo, e o processador, 12 segundos."
+        }
+      ]
+    },
+    {
+      "title": {
         "en": "Did we check it?",
         "pt": "Isso foi conferido?"
       },

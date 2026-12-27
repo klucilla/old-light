@@ -1,0 +1,30 @@
+id: asteroids-20200114
+module: asteroids
+status: candidate
+date: 2026-12-27
+claim: >-
+  A faint dot, about magnitude 22, moves among the stars in 144 photos of the night of 14 January 2020 and matches no asteroid
+  in the two lists we checked. In the middle of the night (07:00 UT) it was near RA 95.179, Dec +22.321, moving 28 arcseconds
+  per hour west and 1 north. We saw it on one night only.
+data:
+  - source: Zwicky Transient Facility difference photos, IRSA archive
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-27
+    detail: Field 563, CCD 15, quadrant 1, r band, 144 exposures of 30 seconds, cut to 900 arcseconds around RA 95.13, Dec +22.29
+  - source: SkyBoT, IMCCE
+    url: https://ssp.imcce.fr/webservices/skybot/
+    retrieved: 2026-12-27
+    detail: Cone of 0.25 degrees around RA 95.13, Dec +22.29, observer I41, JD 2458862.730521, 2458862.791921 and 2458862.853322
+  - source: Small-Body Identification API, NASA/JPL
+    url: https://ssd-api.jpl.nasa.gov/doc/sb_ident.html
+    retrieved: 2026-12-27
+    detail: Field of 0.15 degrees each way around RA 06 20 31.20, Dec +22 17 24.0, observer I41, JD 2458862.791921, two passes
+reproduce: cd modules/asteroids; uv run pytest -k without_being_told
+could_be_wrong:
+  - >-
+    It may be a known asteroid with a poor orbit, far from where the lists put it. JPL puts 2023 TW38 about 100 arcseconds away,
+    at another speed (30 west, 5 north), and SkyBoT gives that orbit an error of many degrees. A second night would tell.
+  - Other people may have reported the same dot without an orbit, and such reports are not in the two lists. We did not look there.
+  - >-
+    It may be a flaw left by the archive when it takes the stars out. Against this, its signal is spread over the whole night
+    (9.6 and 10.3 in the two halves) and nothing stands still along its path. No other night was checked.

@@ -67,11 +67,12 @@ async function scene(id, lang) {
   await webp(['-i', clip], join(media(lang), `${id}.webp`), 'fps=10,scale=360:-1:flags=lanczos', 55);
 }
 
-const QUESTION = { en: 'Can your graphics card find it?', pt: 'A sua placa de vídeo consegue achar?' };
+// The two sides use two typefaces, so the line breaks are ours
+const QUESTION = { en: 'Can your graphics\ncard find it?', pt: 'A sua placa de vídeo\nconsegue achar?' };
 
 /** Films the page while the visitor's own card searches, with the words of the other videos around the photo. */
 async function help(lang, frames) {
-  const FPS = 5, BEFORE = 2, AFTER = 9.5, LONGEST = 45;
+  const FPS = 5, BEFORE = 2, LONGEST = 45;
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-webgpu'] });
   let k = 0;
   try {
@@ -88,7 +89,7 @@ async function help(lang, frames) {
         .film::after{inset:auto 0 0;height:84px}
         .film.now::before,.film.now::after{background:var(--night)}
         .film p{position:absolute;z-index:1;left:24px;margin:0;white-space:nowrap}
-        .film .q{top:64px;translate:0 -50%;width:492px;white-space:normal;font:700 35px/40px var(--antique)}
+        .film .q{top:64px;translate:0 -50%;white-space:pre;font:700 35px/40px var(--antique)}
         .film .a{bottom:42px;font:700 21px/1.2 var(--antique)}
         .film .b{bottom:18px;font:400 17px/1.2 var(--antique)}
         .film.now .q{font:800 31px/40px var(--modern)}
@@ -116,7 +117,7 @@ async function help(lang, frames) {
     const start = performance.now();
     const seconds = () => (performance.now() - start) / 1000;
     let phase = 'before', found = Infinity;
-    while (seconds() < found + AFTER) {
+    for (;;) {
       if (seconds() > LONGEST) throw new Error('The search did not end in time');
       if (phase === 'before' && seconds() > BEFORE) {
         await button.dispatchEvent('click');
@@ -126,6 +127,8 @@ async function help(lang, frames) {
         phase = 'done';
         found = seconds();
       }
+      // After the search the arrow visits every dot it found. The film ends when the light sweeps back to begin again
+      if (seconds() > found + 2 && (await page.locator('.ex').first().evaluate((e) => Number(e.style.getPropertyValue('--p')))) > 22) break;
       await page.screenshot({ path: frame(frames, k), type: 'jpeg', quality: 95 });
       await page.waitForTimeout(Math.max(0, (++k / FPS - seconds()) * 1000));
     }

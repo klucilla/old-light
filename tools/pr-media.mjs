@@ -69,8 +69,12 @@ try {
       if (attempt === 5) throw error;
     }
   }
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }
-for (const file of ready)
-  console.log(`![${basename(file, '.webp')}](https://raw.githubusercontent.com/klucilla/old-light/captures/${folder}/${basename(file)})`);
+if (!process.exitCode)
+  for (const file of ready)
+    console.log(`![${basename(file, '.webp')}](https://raw.githubusercontent.com/klucilla/old-light/captures/${folder}/${basename(file)})`);

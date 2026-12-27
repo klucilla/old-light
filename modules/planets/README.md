@@ -31,6 +31,7 @@ A flag means a possible error. The table joins numbers from different papers, so
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
 uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
 uv run python -m planets.slips           # the twelve rows behind the claims, beside their papers. Needs no download
+uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
 ```
 
 The catalogs change every day, so a new download gives slightly different counts. The tables of 27 December 2026 are in `hunts/`.
@@ -44,6 +45,18 @@ uv run python -m planets.build     # writes site/public/data/planets/planets.jso
 ```
 
 New tables change the totals above and the ones in the tests. Update `DATE` in `planets/archive.py` too.
+
+## The page
+
+The drawings are in `site/src/scenes/planets/`, one file for each example.
+
+| Example | Drawing | Where its numbers come from |
+| --- | --- | --- |
+| `toi-6478-b` | `dark.ts` | `planets.build` |
+| `toi-451-d` | `bite.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
+| `lalande-21185` | `neighbors.ts` | `planets.neighbors`: directions and distances from Exoplanet.eu, the wrong distances from NASA's table |
+| `qatar-3-b` | `twins.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
+| `kmt-2023-blg-1431l-b` | `scales.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 
 ## What is where
 

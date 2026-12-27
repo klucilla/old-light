@@ -3,6 +3,7 @@
     uv run python -m witness.hunt control     # windows A and B. This comes first
     uv run python -m witness.hunt cut         # the cut that the false alarms allow, commit it before the next step
     uv run python -m witness.hunt search      # the window before T0
+    uv run python -m witness.hunt judge       # one line per supernova, by the rule
 
 Nothing is written in raw/: each cutout is measured in memory and only the numbers stay, one line per photo.
 It picks up where it stopped.
@@ -30,7 +31,7 @@ from scipy.signal import fftconvolve
 
 HOME = Path(__file__).parents[1]
 LIST, PHOTOS = HOME / "hunts" / "nearby-supernovas-list.csv", HOME / "hunts" / "nearby-supernovas-photos.csv"
-CUT = HOME / "hunts" / "nearby-supernovas-cut.json"
+CUT, RESULTS = HOME / "hunts" / "nearby-supernovas-cut.json", HOME / "hunts" / "nearby-supernovas-results.csv"
 CACHE = HOME / "cache" / "hunt"
 AGENT = {"User-Agent": "Mozilla/5.0 (research script)"}
 SCI = "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci"
@@ -266,6 +267,64 @@ def choose_cut() -> None:
     print(answer)
 
 
+def asteroids(ra: float, dec: float, mjd: float, radius: float = 10) -> list[str]:
+    """Known asteroids within `radius` arcseconds at that moment, seen from Palomar, from SkyBoT."""
+    query = urllib.parse.urlencode({"-ep": f"{mjd + 2400000.5:.6f}", "-ra": ra, "-dec": dec, "-rs": radius, "-mime": "text", "-output": "basic", "-observer": "I41"})
+    data = ask(f"https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?{query}")
+    if data == b"":  # it answers 204, with nothing inside, when there is no asteroid there
+        return []
+    text = (data or b"").decode("utf8", "replace")
+    if "# Flag: 1" not in text:
+        raise NoAnswer(f"SkyBoT: {text[:80]}")
+    return [line.split("|")[1].strip() for line in text.splitlines() if "|" in line and not line.startswith("#")]
+
+
+def verdict(missing: int, usable: int, found: list[dict], rock: bool = False) -> str:
+    """The words of the rule. Two hits must be two exposures: one exposure can be in the archive twice, where two fields overlap."""
+    if missing:
+        return "not checked"
+    if not usable:
+        return "no photo"
+    if len({r["exposure"] for r in found}) >= 2 or (found and max(r["snr"] for r in found) >= 10 and not rock):
+        return "seen"
+    return "lead" if found and not rock else "nothing"
+
+
+def judge() -> None:
+    cut, table = json.loads(CUT.read_text(encoding="utf8"))["cut"], []
+    everything = read()
+    rows = signals([dict(r) for r in everything])
+    before = hits(rows, "hunt", cut)
+    for s in supernovas():
+        name = s["name"]
+        ra, dec = position(name, s["ra"], s["dec"])
+        got = {(r["window"], r["pid"]) for r in everything if r["name"] == name}
+        asked = [(w, p["pid"]) for w in WINDOWS for p in photos(name, ra, dec, s["mjd0"], w)]
+        usable = [r for r in rows if r["name"] == name and r["window"] == "hunt"]
+        found = sorted((r for r in before if r["name"] == name), key=lambda r: float(r["mjd"]))
+        missing = sum(a not in got for a in asked)
+        single = len({r["exposure"] for r in found}) == 1
+        rocks = asteroids(ra, dec, float(found[0]["mjd"])) if single else []
+        best = max(usable, key=lambda r: r["snr"], default=None)
+        table.append({
+            "name": name, "t0": s["t0"], "verdict": verdict(missing, len(usable), found, bool(rocks)), "control_photos": sum(w != "hunt" for w, _ in asked), "photos_before_t0": sum(w == "hunt" for w, _ in asked),
+            "usable_before_t0": len(usable), "without_answer": missing, "hits": len(found), "best_signal": round(best["snr"], 1) if best else "", "best_days": best["days"] if best else "",
+            "faintest_it_could_see": round(max(ZERO - 2.5 * np.log10(cut * float(r["noise"])) for r in usable), 1) if usable else "", "first_hit_mjd": found[0]["mjd"] if found else "",
+            "first_hit_exposure": found[0]["exposure"] if found else "", "asteroid": " ".join(rocks),
+        })
+    with RESULTS.open("w", encoding="utf8", newline="") as f:
+        out = csv.DictWriter(f, table[0], lineterminator="\n")
+        out.writeheader()
+        out.writerows(table)
+    count = defaultdict(int)
+    for r in table:
+        count[r["verdict"]] += 1
+    print(dict(count))
+    for r in table:
+        if r["hits"]:
+            print(r)
+
+
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     match sys.argv[1]:
@@ -277,3 +336,5 @@ if __name__ == "__main__":
             if not CUT.exists():
                 raise SystemExit("First the control and the cut")
             run(["hunt"], supernovas())
+        case "judge":
+            judge()

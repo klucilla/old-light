@@ -42,6 +42,20 @@ def test_a_hit_needs_the_cut_the_place_and_more_than_any_control_photo():
     assert not hunt.hits(hunt.signals([*quiet, *loud, photo("hunt", 7.1, pid="6")]), "hunt", 5)
 
 
+def test_the_verdict_follows_the_rule():
+    def hit(exposure: str, snr: float) -> dict:
+        return {"exposure": exposure, "snr": snr}
+
+    assert hunt.verdict(1, 9, [hit("a", 50), hit("b", 50)]) == "not checked"
+    assert hunt.verdict(0, 0, []) == "no photo"
+    assert hunt.verdict(0, 9, []) == "nothing"
+    assert hunt.verdict(0, 9, [hit("a", 6)]) == "lead"
+    assert hunt.verdict(0, 9, [hit("a", 6), hit("a", 6)]) == "lead"  # one exposure, in two overlapping fields
+    assert hunt.verdict(0, 9, [hit("a", 6), hit("b", 6)]) == "seen"
+    assert hunt.verdict(0, 9, [hit("a", 11)]) == "seen"
+    assert hunt.verdict(0, 9, [hit("a", 11)], rock=True) == "nothing"
+
+
 def test_the_first_detection_in_the_tns_is_not_always_the_first_report():
     def row(**cells: str) -> str:
         return "<tr>" + "".join(f'<td class="cell-{k}">{v}</td>' for k, v in cells.items()) + "</tr>"
@@ -53,3 +67,9 @@ def test_the_first_detection_in_the_tns_is_not_always_the_first_report():
     )
     assert tns.discovered(html) == "2023-05-19 17:27:15"
     assert tns.detections(html)[0][0] == "2023-05-19 07:45:07"
+
+
+@pytest.mark.live
+def test_skybot_knows_an_asteroid_and_an_empty_place():
+    assert hunt.asteroids(344.5329, -18.0346, 59000.25) == ["2021 VJ97"]
+    assert hunt.asteroids(200.0, 60.0, 59000.25) == []

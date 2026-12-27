@@ -48,21 +48,32 @@
         "en": "144 photos from one night, 14 January 2020 (Zwicky Transient Facility, IRSA)",
         "pt": "144 fotos de uma noite, 14 de janeiro de 2020 (Zwicky Transient Facility, IRSA)"
       },
-      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
     },
     {
       "label": {
         "en": "Known asteroids at that place and time (SkyBoT, IMCCE)",
         "pt": "Asteroides conhecidos naquele lugar e hora (SkyBoT, IMCCE)"
       },
-      "url": "https://ssp.imcce.fr/webservices/skybot/"
+      "url": "https://ssp.imcce.fr/webservices/skybot/",
+      "credit": "This research has made use of LTE SkyBoT VO tool"
     },
     {
       "label": {
         "en": "A second list, to check the fourth dot (Small-Body Identification, NASA/JPL)",
         "pt": "Uma segunda lista, para conferir o quarto ponto (Small-Body Identification, NASA/JPL)"
       },
-      "url": "https://ssd-api.jpl.nasa.gov/doc/sb_ident.html"
+      "url": "https://ssd-api.jpl.nasa.gov/doc/sb_ident.html",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Identification API. https://ssd.jpl.nasa.gov"
     },
     {
       "label": {

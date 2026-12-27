@@ -27,6 +27,20 @@ Result on 27 December 2026 (15 tests, about 85 seconds on 4 cores):
 | False alarms | 0 in 10 shuffles |
 | Tracks in neither list | 1, a candidate: `claims/asteroids-20200114.yaml` |
 
+## Has somebody already seen the candidate?
+
+```powershell
+uv run --group build python -m asteroids.who_else tw38      # needs the photos in cache/
+uv run --group build python -m asteroids.who_else orbits    # asks SkyBoT and NASA/JPL, about 15 minutes
+uv run --group build python -m asteroids.who_else reports   # 129 MB from the Minor Planet Center
+```
+
+These only read public lists. Nothing is sent anywhere. On 27 December 2026:
+
+- **2023 TW38, the known asteroid nearest to it, is another dot.** It is in the same photos, 345 arcseconds west of where NASA/JPL puts it. That is far, but it is on the very line where NASA/JPL says the error may be (0.1 of the way to the 3-sigma edge) and moves at the speed NASA/JPL gives, within 0.4 arcseconds per hour. Signal 11 in the sum, present in all six parts of the night, magnitude 22.9. So this is probably 2023 TW38 (we did not work out the chance of a coincidence), and the candidate is not it: it lies at 2.7 times the way to that edge, and hardly moves north, while 2023 TW38 does.
+- **Other known asteroids with a poor orbit cannot be ruled out.** 67 of them have the candidate inside their 3-sigma error, which is many degrees long, and 35 of those move at a similar speed. None is known well enough to say yes or no. The table is `hunts/poor-orbits.csv`.
+- **Loose reports, seen by somebody but never tied to an orbit:** the Minor Planet Center's file has 29,195 of them within 45 days. Six are in the wide box around the forecast, and no orbit of ours explains any. This is weak evidence: few telescopes report things this faint, and none of them had to be looking there.
+
 ## Build the site data again
 
 ```powershell
@@ -46,4 +60,6 @@ The sentences are the official ones, copied unchanged on 27 December 2026 from t
   - They also ask for the DOI of the data: Zwicky Transient Facility Image Service, <https://doi.org/10.26131/IRSA539>
 - **Known asteroids:** SkyBoT, IMCCE, credited as asked in <https://ssp.imcce.fr/webservices/skybot/>. This research has made use of LTE SkyBoT VO tool
 - **Second list of known asteroids:** Small-Body Identification, <https://ssd-api.jpl.nasa.gov/doc/sb_ident.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Identification API. https://ssd.jpl.nasa.gov
+- **Poor orbits:** Horizons, <https://ssd.jpl.nasa.gov/horizons/>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov
+- **Loose reports:** Isolated Tracklet File, Minor Planet Center, <https://www.minorplanetcenter.net/iau/ECS/MPCAT-OBS/MPCAT-OBS.html>. Its [FAQ](https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/) answers the question of how to credit it with: Data from the MPC's database is made freely available to the public. Funding for this data and the MPC's operations comes from a NASA PDCO grant (80NSSC22M0024), administered via a University of Maryland - SAO subaward (106075-Z6415201). The MPC's computing equipment is funded in part by the above award, and in part by funding from the Tamkin Foundation.
 - **Method, no data used:** [KBMOD](https://github.com/dirac-institute/kbmod), whose README asks for no sentence, and Zhai et al. 2019, <https://arxiv.org/abs/1907.11299>

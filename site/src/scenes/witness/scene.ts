@@ -1,4 +1,6 @@
 /**
+ * SN 2023ixf, the first example of the page and its card on the home page.
+ *
  * Two real photos of the same spot, two days apart, and the night the second one comes from.
  *
  * The story, over and over: the band uncovers a star that was not there. The view pulls back to the whole sky,
@@ -7,10 +9,10 @@
  *
  * South is up, the way this part of the sky looks from Brazil. Built by modules/witness.
  */
-import { dataUrl } from '../../shared/modules';
 import { bake, clamp, dot, fbm, glow, grain, lay, mix, pixels, say, smooth, TAU } from '../../shared/paint';
 import { HAND, INK, MODERN, NIGHT, SILVER, WHITE } from '../../shared/theme';
 import type { Ctx, Frame, SceneFactory, Stage } from '../../shared/types';
+import { keep, photo } from './files';
 
 const WORDS = {
   en: {
@@ -53,24 +55,6 @@ const outline = (c: number[]): Vec[] =>
   });
 const pairs = (list: number[]) => Array.from({ length: list.length / 2 }, (_, i) => direction(list[i * 2]!, list[i * 2 + 1]!));
 
-// Downloads stay here, because the scene is built again on every resize
-const kept = new Map<string, Promise<unknown>>();
-const keep = <T>(name: string, get: (url: string) => Promise<T>): Promise<T> => {
-  let file = kept.get(name) as Promise<T> | undefined;
-  if (!file) {
-    file = get(dataUrl('witness', name));
-    file.catch(() => kept.delete(name));
-    kept.set(name, file);
-  }
-  return file;
-};
-const photo = (name: string) =>
-  keep(name, async (url) => {
-    const image = new Image();
-    image.src = url;
-    await image.decode();
-    return image;
-  });
 const wholeNight = () =>
   keep('sky.json', async (url): Promise<Night> => {
     const raw = (await (await fetch(url)).json()) as Raw;
@@ -87,7 +71,7 @@ const wholeNight = () =>
 const T = { sweep: 1.6, seen: 3.8, leave: 7.4, sky: 9.7, full: 13.3, back: 16.6, end: 19 };
 const HOME = { back: 7.8, end: 9.8 };
 
-const scene: SceneFactory = async (s) => {
+const m101: SceneFactory = async (s) => {
   const { w, h, wide } = s, words = WORDS[s.lang], home = s.where === 'home';
   const [oldWide, newWide, oldClose, newClose] = await Promise.all([
     photo(home ? 'plate-home.webp' : 'plate.webp'), photo(home ? 'sky-home.webp' : 'sky.webp'), photo('close-plate.webp'), photo('close-sky.webp'),
@@ -361,6 +345,8 @@ const scene: SceneFactory = async (s) => {
     rest: open,
   };
 };
+/** The other cases are in their own file, which only loads with the page. */
+const scene: SceneFactory = async (s) => (s.example === 'sn-2023ixf' ? m101(s) : (await import('./cases')).default(s));
 export default scene;
 
 const TINT: Record<number, string> = { 1: '96,214,190', 2: '255,132,104', 3: '196,140,255' }; // green, red and infrared filters

@@ -1,10 +1,25 @@
 {
-  "name": { "en": "Worlds", "pt": "Mundos" },
-  "question": { "en": "What has changed here since 1971?", "pt": "O que mudou aqui desde 1971?" },
-  "examples": ["apollo-15"],
+  "name": {
+    "en": "Worlds",
+    "pt": "Mundos"
+  },
+  "question": {
+    "en": "What has changed here since 1971?",
+    "pt": "O que mudou aqui desde 1971?"
+  },
+  "examples": [
+    "apollo-15",
+    "mcgetchin",
+    "mars-star",
+    "io",
+    "mars-ice"
+  ],
   "hunt": {
-    "searched": 2,
-    "what": { "en": "strips of the Moon", "pt": "faixas da Lua" },
+    "searched": 0,
+    "what": {
+      "en": "strips of the Moon",
+      "pt": "faixas da Lua"
+    },
     "record": "modules/worlds/README.md"
   }
 }

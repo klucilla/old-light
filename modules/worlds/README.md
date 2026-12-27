@@ -48,6 +48,15 @@ Read on 27 December 2026. The credit lines are copied from the pages that ask fo
 - **The turning Moon.** [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio, by Ernie Wright. It asks for no credit line: its [questions page](https://science.nasa.gov/svs/svs-faq) says the content is in the public domain. NASA's [media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) ask only that NASA be acknowledged as the source.
 - **The answer key.** [The LROC post about this crater](https://lroc.im-ldi.com/posts/205). We link to it and do not copy its pictures. Its 2009 caption uses the older line, NASA/GSFC/Arizona State University.
 
+### The other examples of the parade
+
+Four changes that other teams found. We only lined up the public photos.
+
+- **McGetchin crater.** LRO narrow angle camera, M1404174663L (April 2022) and M1534216531L (May 2026). Credit: NASA/GSFC/Intuitive Machines. Size, date and name come from [A new 222-m diameter lunar crater](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580579/), Science Advances, 2026.
+- **The star on Mars.** CTX, G01_018712_1840 (2010) and D18_034285_1837 (2013), from the NASA Planetary Data System. Credit: NASA/JPL-Caltech/MSSS. The color photo is HiRISE, [PIA17932](https://images.nasa.gov/details/PIA17932). Credit there: NASA/JPL-Caltech/Univ. of Arizona. The [HiRISE page](https://www.uahirise.org/ESP_034285_1835) asks for NASA/JPL-Caltech/UArizona.
+- **The Mars crater that shook the ground.** CTX, G18_025234_2165 (2011) and U17_077719_2154 (2023). Credit: NASA/JPL-Caltech/MSSS. The date and the ice come from [NASA](https://www.nasa.gov/missions/insight/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/).
+- **Io.** Galileo, 4 April and 19 September 1997, [PIA00744](https://www.jpl.nasa.gov/images/pia00744-arizona-sized-io-eruption/). Credit: NASA/JPL/University of Arizona.
+
 For research with the archive's LRO data, the LROC terms ask for these references:
 
 - Robinson, M.S., et. al. (2010). Lunar Reconnaissance Orbiter Camera (LROC) Instrument Overview, Space Science Reviews, Vol 150, pp. 81-124.

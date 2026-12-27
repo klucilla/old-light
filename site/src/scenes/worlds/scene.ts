@@ -2,10 +2,11 @@
  * The Moon turns, the camera dives to one spot, and the band swaps a photo from 1971 for one from 2009.
  * Both photos are real. `modules/worlds` lined them up and found the crater.
  */
-import { dataUrl } from '../../shared/modules';
-import { bake, canvas, clamp, context, lay, mix, night, plate, say, smooth, TAU } from '../../shared/paint';
-import { ANTIQUE, MODERN, SILVER, WHITE } from '../../shared/theme';
+import { bake, canvas, clamp, context, lay, mix, smooth, TAU } from '../../shared/paint';
+import { SILVER, WHITE } from '../../shared/theme';
 import type { Ctx, SceneFactory } from '../../shared/types';
+import { leftEdge, load, paper, sweep } from './kit';
+import { PAIRS, pair } from './pair';
 
 type Picture = HTMLCanvasElement;
 interface Step {
@@ -20,19 +21,6 @@ const PAIR = 0.8; // km across the two photos
 const [LAT, LON] = [16.925, 40.504]; // the crater, from scene.json; the tests keep them equal
 const TURN = 1.1; // second when the dive starts
 const LAND = 4; // second when it ends
-
-const files = new Map<string, Promise<HTMLImageElement>>();
-const load = (name: string) => {
-  let file = files.get(name);
-  if (!file) {
-    const image = new Image();
-    image.src = dataUrl('worlds', `${name}.webp`);
-    file = image.decode().then(() => image);
-    file.catch(() => files.delete(name));
-    files.set(name, file);
-  }
-  return file;
-};
 
 /** Fades the four edges out, so one step of the zoom melts into the next. */
 const melt = (image: HTMLImageElement): Picture => {
@@ -100,48 +88,21 @@ const globe = (map: HTMLImageElement) => {
   return { old, fresh, turn, size: n / R };
 };
 
-const scene: SceneFactory = async (s) => {
+const apollo: SceneFactory = async (s) => {
   const { w, h, wide, lang } = s;
   // The preview on the home page and the calm version start on the ground
   const dive = s.where !== 'home' && !s.still;
   const [before, after, zoom, map] = await Promise.all([load('before'), load('after'), dive ? loadSteps() : [], dive ? load('moon') : null]);
   const ball = map && globe(map);
 
-  const x0 = wide ? w * 0.455 : 0, x = s.cx * w, y = h * 0.46;
+  const x0 = leftEdge(s), x = s.cx * w, y = h * 0.46;
   // The photos have to reach every edge of the free area
   const reach = Math.max(x - x0, w - x, y, h - y);
   const near = Math.max((reach * 2) / (PAIR * 0.98), Math.min(w - x0, h) / (wide ? 0.55 : 0.46)); // pixels per km on the ground
   const far = (Math.min(w - x0, h) * 0.37) / MOON; // and for the whole Moon
   const place = (g: Ctx, image: CanvasImageSource, km: number, scale: number) => g.drawImage(image, x - (km * scale) / 2, y - (km * scale) / 2, km * scale, km * scale);
 
-  const backs = [bake(s, (g) => plate(g, s, 71)), bake(s, (g) => night(g, s, 37))] as const;
-  /** The sheet the text is written on: solid behind the words, then it lets the Moon show. */
-  const sheets = backs.map((back) =>
-    bake(s, (g) => {
-      if (!x0) return;
-      lay(g, s, back);
-      g.globalCompositeOperation = 'destination-in';
-      const q = g.createLinearGradient(x0 - 26, 0, x0 + 26, 0);
-      q.addColorStop(0, '#000');
-      q.addColorStop(1, 'transparent');
-      g.fillStyle = q;
-      g.fillRect(0, 0, w, h);
-    }),
-  );
-
-  /** Year and credit in a box of their own, clear of the grip at the bottom of a phone. */
-  const label = (g: Ctx, year: string, credit: string, fresh: boolean) => {
-    const at = fresh ? w - 18 : x0 + 18, align = fresh ? 'right' : 'left', top = wide ? h - (year ? 82 : 46) : 10;
-    const big = fresh ? `800 38px ${MODERN}` : `700 40px ${ANTIQUE}`, small = `400 11px ${MODERN}`, tall = year ? 64 : 28;
-    g.font = big;
-    let width = g.measureText(year).width;
-    g.font = small;
-    width = Math.max(width, g.measureText(credit).width);
-    g.fillStyle = fresh ? 'rgba(19,14,22,.82)' : 'rgba(218,219,215,.9)';
-    g.fillRect((fresh ? at - width : at) - 10, top, width + 20, tall);
-    say(g, year, at, top + 38, big, fresh ? WHITE : SILVER, align);
-    say(g, credit, at, top + tall - 10, small, fresh ? WHITE : SILVER, align);
-  };
+  const { backs, sheets, label } = paper(s);
   const sign = (g: Ctx, i: number) => (i ? label(g, '2009', 'NASA/GSFC/Intuitive Machines', true) : label(g, '1971', 'NASA/JSC/Arizona State University', false));
   const mapSign = (g: Ctx, fresh: boolean) => label(g, '', { en: 'Moon map: NASA/GSFC/Intuitive Machines', pt: 'Mapa da Lua: NASA/GSFC/Intuitive Machines' }[lang], fresh);
   const ground = [before, after].map((photo, i) =>
@@ -172,7 +133,7 @@ const scene: SceneFactory = async (s) => {
       g.globalAlpha = 1;
     });
     lay(g, s, sheets[i]!);
-if (onPhotos(t)) sign(g, i);
+    if (onPhotos(t)) sign(g, i);
     else if (wide) mapSign(g, i === 1);
   };
 
@@ -212,13 +173,13 @@ if (onPhotos(t)) sign(g, i);
     drawOver: (g, { t }) => {
       if (dive && !wide && !onPhotos(t)) mapSign(g, true);
     },
-    path: (t) => {
-      const u = t - start;
-      if (u < 0) return s.cx + span * smooth(TURN, LAND, t);
-      const c = u % 7.6; // 1971 for a second, sweep, 2009 for longer, and back
-      return s.cx + span * (1 - 2 * smooth(0.6, 2, c) + 2 * smooth(5.4, 7, c));
-    },
+    path: (t) => (t < start ? s.cx + span * smooth(TURN, LAND, t) : sweep(s, span, t - start)),
     rest: s.cx - span * 0.75,
   };
+};
+
+const scene: SceneFactory = (s) => {
+  const other = PAIRS[s.example];
+  return other ? pair(s, other) : apollo(s);
 };
 export default scene;

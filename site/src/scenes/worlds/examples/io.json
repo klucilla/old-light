@@ -1,0 +1,44 @@
+{
+  "phrase": {
+    "en": "Where did this giant stain come from?",
+    "pt": "De onde veio esta mancha gigante?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#dadbd7",
+  "clipSeconds": 9,
+  "story": [
+    {
+      "en": "From a volcano. This is Io, a moon of Jupiter, and the dark stain is 400 kilometers wide. It was not there five months earlier.",
+      "pt": "De um vulcão. Esta é Io, uma lua de Júpiter, e a mancha escura tem 400 quilômetros. Cinco meses antes ela não estava lá."
+    },
+    {
+      "en": "Between the two photos, the Galileo spacecraft saw a plume 120 kilometers high coming out of the same place. The volcano is called Pillan.",
+      "pt": "Entre as duas fotos, a sonda Galileo viu um jato de 120 quilômetros de altura saindo do mesmo lugar. O vulcão se chama Pillan."
+    }
+  ],
+  "real": {
+    "en": "Both photos are real, taken by the Galileo spacecraft on April 4 and September 19, 1997. The pair was prepared by NASA. We separated the two halves, bent the first one to fit the second, and enlarged them. We did not change the colors.",
+    "pt": "As duas fotos são reais, da sonda Galileo, de 4 de abril e 19 de setembro de 1997. O par foi preparado pela NASA. Nós separamos as duas metades, dobramos a primeira para encaixar na segunda e ampliamos. Não mexemos nas cores."
+  },
+  "limits": [
+    {
+      "en": "We did not find this change. The Galileo team did.",
+      "pt": "Não fomos nós que achamos esta mudança. Foi a equipe da Galileo."
+    },
+    {
+      "en": "Not every difference is on the ground. NASA warns that part of it comes from the light and the angle of each photo, most of all in the dark spot at the bottom left.",
+      "pt": "Nem toda diferença está no chão. A NASA avisa que parte vem da luz e do ângulo de cada foto, principalmente na mancha escura embaixo, à esquerda."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "Arizona-sized Io Eruption, PIA00744",
+        "pt": "Arizona-sized Io Eruption, PIA00744, em inglês"
+      },
+      "url": "https://www.jpl.nasa.gov/images/pia00744-arizona-sized-io-eruption/",
+      "credit": "NASA/JPL/University of Arizona"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use Old Light, please cite it like this.
+title: "Old Light: new discoveries in old photos and public data"
+abstract: Five searches for things nobody has noticed in public astronomy data, from Harvard's glass plates to photos of the Moon, and a site that shows them. Findings are candidates or possible errors until other people confirm them.
+type: software
+authors:
+  - family-names: Lucilla
+    given-names: Klauber Johanes
+    orcid: https://orcid.org/0009-0002-4519-5457
+repository-code: https://github.com/klucilla/old-light
+url: https://oldlight.refute.science/
+license: Apache-2.0
+keywords:
+  - astronomy
+  - citizen science
+  - asteroids
+  - exoplanets
+  - supernovae
+  - variable stars
+  - Moon
+  - open data

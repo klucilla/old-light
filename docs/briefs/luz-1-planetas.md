@@ -58,3 +58,9 @@ A mesma conferência em outras colunas e em mais dois catálogos públicos.
 Um valor que foge da conta é "possível erro", nunca erro provado: a tabela junta números de artigos diferentes. Agrupe os que têm a mesma causa. Dez casos com uma causa são um achado, não dez.
 
 **Vitrine:** 5 exemplos. O TOI-6478 b já é o primeiro.
+
+## Próxima caçada, depois da PARADA 2B (pedido do dono em 27/12/2026)
+
+Erratas que não chegaram aos catálogos. Para cada artigo da tabela `ps` com correção publicada, ver se a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue ainda mostram o número velho. Comece medindo quantos artigos têm errata. Regra escrita antes, como sempre.
+
+O caso que deu a ideia: a errata de Hedges et al. (2022, AJ 163, 143, doi 10.3847/1538-3881/ac4477) mudou os raios de TOI-2076 e TOI-1807, e o Open Exoplanet Catalogue ainda mostra os antigos.

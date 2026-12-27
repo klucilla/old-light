@@ -1,0 +1,68 @@
+{
+  "phrase": {
+    "en": "Who drew this star on Mars?",
+    "pt": "Quem desenhou esta estrela em Marte?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#dadbd7",
+  "clipSeconds": 10,
+  "story": [
+    {
+      "en": "A rock from space did. It hit Mars between July 2010 and May 2012 and blew the dust away in every direction.",
+      "pt": "Foi uma pedra do espaço. Ela bateu em Marte entre julho de 2010 e maio de 2012 e varreu a poeira para todos os lados."
+    },
+    {
+      "en": "The crater is the dot in the middle, about 30 meters wide. The debris flew as far as 15 kilometers.",
+      "pt": "A cratera é o pontinho no meio, de uns 30 metros. Os pedaços voaram até 15 quilômetros."
+    }
+  ],
+  "real": {
+    "en": "The photos are real, from two cameras on the same spacecraft, Mars Reconnaissance Orbiter. The wide camera, in black and white, took one photo in 2010 and one on November 19, 2013. The color photo in the middle is from that same day in 2013. Its colors are stronger than the eye would see: the blue is ground without the red dust. We bent the 2010 photo to fit, laid the color photo on top and gave a warm tint to the gray of 2013.",
+    "pt": "As fotos são reais, de duas câmeras da mesma sonda, a Mars Reconnaissance Orbiter. A câmera larga, em preto e branco, tirou uma foto em 2010 e outra em 19 de novembro de 2013. A foto colorida do meio é desse mesmo dia de 2013. As cores são mais fortes do que o olho veria: o azul é chão sem a poeira vermelha. Nós dobramos a foto de 2010 para encaixar, pusemos a colorida por cima e demos um tom quente ao cinza de 2013."
+  },
+  "limits": [
+    {
+      "en": "We did not find this crater. The teams of the two cameras did.",
+      "pt": "Não fomos nós que achamos esta cratera. Foram as equipes das duas câmeras."
+    },
+    {
+      "en": "There is no color photo from before the impact, so up close the 2010 side looks blurred. That is the limit of its camera, not a change on the ground.",
+      "pt": "Não existe foto colorida de antes da batida, então de perto o lado de 2010 fica borrado. É o limite da câmera, não uma mudança no chão."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "A Spectacular New Impact Crater and Its Ejecta, by the HiRISE team",
+        "pt": "A Spectacular New Impact Crater and Its Ejecta, da equipe da HiRISE, em inglês"
+      },
+      "url": "https://www.uahirise.org/ESP_034285_1835",
+      "credit": "NASA/JPL-Caltech/UArizona"
+    },
+    {
+      "label": {
+        "en": "The color photo, PIA17932",
+        "pt": "A foto colorida, PIA17932"
+      },
+      "url": "https://images.nasa.gov/details/PIA17932",
+      "credit": "NASA/JPL-Caltech/Univ. of Arizona"
+    },
+    {
+      "label": {
+        "en": "2010 photo: CTX, G01_018712_1840",
+        "pt": "Foto de 2010: CTX, G01_018712_1840"
+      },
+      "url": "https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/mrox_1190/data/G01_018712_1840_XI_04N306W.IMG",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    },
+    {
+      "label": {
+        "en": "2013 photo: CTX, D18_034285_1837",
+        "pt": "Foto de 2013: CTX, D18_034285_1837"
+      },
+      "url": "https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/mrox_1923/data/D18_034285_1837_XI_03N306W.IMG",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    }
+  ]
+}

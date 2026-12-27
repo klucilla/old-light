@@ -90,4 +90,36 @@ were not opened.
 - Written before the other nine: an asteroid that loses photos this way stays in the ten, even with fewer than 5 left. We judge it with the photos it has and
   give their number.
 
-The result is still running.
+**10 of 10 show up.** False alarms: 0 in 480 empty places. Fakes recovered: 240 of 240.
+
+| Asteroid | Photos used | Signal predicted | Signal | Without its best photo | Shows up | False alarms | Fakes back |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 2020 RR2 | 14 (2 missing) | 11.9 | 9.3 | 8.8 | yes | 0 of 48 | 24 of 24 |
+| 2019 BJ5 | 17 | 26.6 | 28.8 | 26.2 | yes | 0 of 48 | 24 of 24 |
+| 2022 MA1 | 11 | 10.5 | 8.1 | 7.4 | yes | 0 of 48 | 24 of 24 |
+| 2024 TB22 | 32 | 16.1 | 28.7 | 19.2 | yes | 0 of 48 | 24 of 24 |
+| 2019 CE5 | 18 | 12.9 | 10.6 | 9.3 | yes | 0 of 48 | 24 of 24 |
+| 2020 WA5 | 10 (3 missing) | 22.9 | 27.4 | 23.4 | yes | 0 of 48 | 24 of 24 |
+| 2019 PJ | 5 | 13.7 | 21.4 | 11.3 | yes | 0 of 48 | 24 of 24 |
+| 2025 DD1 | 14 | 23.4 | 24.2 | 21.9 | yes | 0 of 48 | 24 of 24 |
+| 2018 RM2 | 35 (1 missing) | 26.3 | 26.5 | 25.5 | yes | 0 of 48 | 24 of 24 |
+| 2021 PR2 | 12 (2 missing) | 21.6 | 24.1 | 18.9 | yes | 0 of 48 | 24 of 24 |
+
+- **2020 RR2** came out at 9.33 again, the same as before the change.
+- **Some empty places were loud.** Four asteroids had one above 5 (2024 TB22, 2019 CE5, 2025 DD1 and 2021 PR2, up to 20.1). They did not count because the
+  signal came from a single photo. Without the second limit there would have been false alarms.
+- **Reports.** On 27 December 2026 the Minor Planet Center's list of reports has none of the ten before the "first report" of the table. All our photos are
+  older than that. So no report from these photos is in that list. We sent nothing to anyone.
+- **The table** is `hunts/adopt-10.csv`.
+
+**The answer key did not come back.** 2021 DG1 was not found, in three tries on the same 8 photos and along 14,000 arcseconds of line:
+
+1. As written: a flaw in one photo reached a signal of 571 and hid everything else.
+2. Each photo limited to a signal of 10, and the strongest left out: 10.0, when photos slid at random reach 8.0 to 10.7.
+3. Each photo limited to 1.5 times what is expected there: 12.6, when photos slid at random reach 15.6.
+
+The code keeps the second one. We do not know whether the asteroid is fainter than predicted or our line misses it. The paper's other asteroid, 2025 FU24,
+was not tried: its place is uncertain by tens of thousands of arcseconds.
+
+**What this says about the page.** For an asteroid with a good orbit, where there is only one place to look, the idea works. For one with a bad orbit, we have
+not shown that it works. And the ten are not any ten: it took 288 names to find them, because most have too few photos or are too faint.

@@ -431,15 +431,24 @@ def key(name: str = "2021 DG1", since: str = "2018-07-20", until: str = "2018-10
         bottoms.append(model**2 / noise**2)
         print(x["filefracday"], x["filtercode"], round(float(signal[k]), 1), "covered", round(float((model[3] > 0).mean()), 2), flush=True)
     top, bottom = np.array(tops), np.array(bottoms)
-    total = top.sum(0) / np.sqrt(np.maximum(bottom.sum(0), 1e-9))
+    # Second try: a flaw in one photo reached a signal of 571 and hid all the rest. Now no photo decides alone:
+    # each one counts up to a signal of 10, and the strongest is left out of the sum
+    alone = top / np.sqrt(np.maximum(bottom, 1e-9))
+    top = top * np.minimum(1, 10 / np.maximum(alone, 1e-9))
+
+    def calm(a, b):
+        best = np.argmax(a / np.sqrt(np.maximum(b, 1e-9)), 0)[None]
+        rest = lambda v: v.sum(0) - np.take_along_axis(v, best, 0)[0]  # noqa: E731
+        return rest(a) / np.sqrt(np.maximum(rest(b), 1e-9))
+
+    total = calm(top, bottom)
     at = np.unravel_index(np.argmax(total), total.shape)
     single = top[:, at[0], at[1]] / np.sqrt(np.maximum(bottom[:, at[0], at[1]], 1e-9))
     rng, control = np.random.default_rng(SEED), []
     for _ in range(20):  # the same photos, each slid along the line by its own amount: no orbit can join them
         slide = rng.integers(200, len(u) - 200, len(top))
-        a = sum(np.roll(top[j], slide[j], -1) for j in range(len(top)))
-        b = sum(np.roll(bottom[j], slide[j], -1) for j in range(len(top)))
-        control.append(float((a / np.sqrt(np.maximum(b, 1e-9))).max()))
+        a, b = (np.array([np.roll(v[j], slide[j], -1) for j in range(len(v))]) for v in (top, bottom))
+        control.append(float(calm(a, b).max()))
     return {"name": name, "photos": len(top), "tried": int(total.size), "signal": float(total.max()), "step": float(u[at[1]]), "side": int(at[0]) - 3,
             "each": [round(float(v), 1) for v in single], "slid": [round(v, 1) for v in sorted(control)[::-1]]}  # fmt: skip
 

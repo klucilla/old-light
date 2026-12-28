@@ -157,4 +157,4 @@ On a computer, use **Cite this repository**, on the right side of this page. A p
 
 ## License
 
-[Apache 2.0](LICENSE) for the code. Photos and data keep the license of their source, linked on each page of the site.
+[Apache 2.0](LICENSE) for the code, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for our tables and texts. Photos and data keep the license of their source. [What belongs to whom](DATA.md).

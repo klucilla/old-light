@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-that-vanished",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2007-07",
+   "phrase": {
+    "en": "The star in the circle was a giant.",
+    "pt": "A estrela dentro do círculo era uma gigante."
+   },
+   "alt": {
+    "en": "Blurry dots of light, orange and blue. A blue circle marks a bright white one.",
+    "pt": "Pontos de luz borrados, laranja e azuis. Um círculo azul marca um branco e forte."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1719b/",
+    "credit": "NASA, ESA, and C. Kochanek (OSU) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2015-10",
+   "phrase": {
+    "en": "Same place, a sharper photo. Where is it?",
+    "pt": "Mesmo lugar, foto mais nítida. Cadê ela?"
+   },
+   "alt": {
+    "en": "The same dots, smaller and sharper. The blue circle is empty.",
+    "pt": "Os mesmos pontos, menores e mais nítidos. O círculo azul está vazio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1719b/",
+    "credit": "NASA, ESA, and C. Kochanek (OSU) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016-10",
+   "phrase": {
+    "en": "It lived here. Ten stars were seen exploding here in a century, but not this one.",
+    "pt": "Ela morava aqui. Dez estrelas foram vistas explodindo aqui em um século, menos ela."
+   },
+   "alt": {
+    "en": "A wide spiral galaxy, blue and dusty, with a bright yellow heart.",
+    "pt": "Uma galáxia espiral larga, azul e empoeirada, com o coração amarelo e brilhante."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2101a/",
+    "credit": "ESA/Hubble & NASA, A. Leroy, K. S. Long (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can a star disappear without exploding?",
+  "pt": "Uma estrela pode sumir sem explodir?"
+ },
+ "how": [
+  {
+   "en": "Maybe this one did. It was about 25 times heavier than the Sun. In 2009 it became much brighter for some months, and then it faded away. A star like that should end in a great explosion, and nobody saw one.",
+   "pt": "Talvez esta tenha feito isso. Ela era umas 25 vezes mais pesada que o Sol. Em 2009 ficou muito mais brilhante por alguns meses, e depois se apagou. Uma estrela assim deveria acabar numa grande explosão, e ninguém viu nenhuma."
+  },
+  {
+   "en": "The idea is that it fell into itself and became a black hole, almost in silence. The astronomers noticed because they photograph the same galaxies year after year, to see if some star is missing.",
+   "pt": "A ideia é que ela caiu para dentro de si mesma e virou um buraco negro, quase em silêncio. Os astrônomos perceberam porque fotografam as mesmas galáxias ano após ano, para ver se falta alguma estrela."
+  },
+  {
+   "en": "They still argue about it. In 2023, the Webb telescope found something warm and full of dust in that place. One study says that two stars may have joined into one: https://arxiv.org/abs/2309.16121. Another, of 2026, says that the black hole explains it better: https://arxiv.org/abs/2604.05019",
+   "pt": "Eles ainda discutem. Em 2023, o telescópio Webb achou uma coisa quente e cheia de poeira naquele lugar. Um estudo diz que duas estrelas podem ter virado uma só: https://arxiv.org/abs/2309.16121. Outro, de 2026, diz que o buraco negro explica melhor: https://arxiv.org/abs/2604.05019"
+  },
+  {
+   "en": "The star is N6946-BH1, in the galaxy NGC 6946, about 22 million light-years away. The circles come from the original picture. The last photo joins images of 2016, made with light that our eyes cannot see. We cut the photos and made them smaller.",
+   "pt": "A estrela é a N6946-BH1, na galáxia NGC 6946, a uns 22 milhões de anos-luz. Os círculos já vêm na imagem original. A última foto junta imagens de 2016, feitas com uma luz que os nossos olhos não veem. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

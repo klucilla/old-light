@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "falling-stone",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2021-08-11",
+   "phrase": {
+    "en": "On an August night, a line of light appeared among the stars.",
+    "pt": "Numa noite de agosto, um risco de luz apareceu no meio das estrelas."
+   },
+   "alt": {
+    "en": "A slanted line of light in a starry sky, beside the dark top of a tree",
+    "pt": "Um risco de luz inclinado num céu estrelado, ao lado da copa escura de uma árvore"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202108110001",
+    "credit": "NASA/Bill Ingalls"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2021-08-11",
+   "phrase": {
+    "en": "A little over an hour later, there was another one.",
+    "pt": "Pouco mais de uma hora depois, teve outro."
+   },
+   "alt": {
+    "en": "A short line of light among the stars, above dark pine trees",
+    "pt": "Um risco de luz curto no meio das estrelas, acima de pinheiros escuros"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202108110003",
+    "credit": "NASA/Bill Ingalls"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2025-08-03",
+   "phrase": {
+    "en": "Four years later, in the same place: green on one side, orange on the other.",
+    "pt": "Quatro anos depois, no mesmo lugar: verde de um lado, laranja do outro."
+   },
+   "alt": {
+    "en": "A line of light, green at one end and orange at the other, above dark pine trees",
+    "pt": "Um risco de luz, verde numa ponta e laranja na outra, acima de pinheiros escuros"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202508030001",
+    "credit": "NASA/Bill Ingalls"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Did a star fall from the sky?",
+  "pt": "Uma estrela caiu do céu?"
+ },
+ "how": [
+  {
+   "en": "No. It was a crumb from space. It came into the air so fast that it burned and shone for a moment. The stars are still all in their places.",
+   "pt": "Não. Foi uma migalha do espaço. Ela entrou no ar tão depressa que queimou e brilhou por um instante. As estrelas continuam todas no lugar."
+  },
+  {
+   "en": "Every August there are many, because the Earth crosses the trail of dust left by a comet, Swift-Tuttle. This rain of meteors is called the Perseids. The meteors arrive at about 59 kilometres per second.",
+   "pt": "Todo mês de agosto tem muitas, porque a Terra atravessa a trilha de poeira deixada por um cometa, o Swift-Tuttle. Essa chuva de meteoros se chama Perseidas. Os meteoros chegam a uns 59 quilômetros por segundo."
+  },
+  {
+   "en": "The three photos are from Spruce Knob, in West Virginia, in the United States. In each one the camera stayed open for 30 seconds. On the night of the last one there was a second rain, the Alpha Capricornids, and the caption does not say which of the two this meteor came from. We only cut the photos and changed their size.",
+   "pt": "As três fotos são de Spruce Knob, na Virgínia Ocidental, nos Estados Unidos. Em cada uma, a câmera ficou aberta por 30 segundos. Na noite da última havia uma segunda chuva, a das Alfa Capricornídeas, e a legenda não diz de qual das duas veio este meteoro. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

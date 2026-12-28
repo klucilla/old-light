@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2005-11-29",
+   "raw": "https://images-assets.nasa.gov/image/iss012e09639/iss012e09639~orig.jpg",
+   "box": [
+    0.2,
+    0.08,
+    0.74,
+    0.98
+   ],
+   "phrase": {
+    "en": "In the middle of the desert there are rings, one inside the other.",
+    "pt": "No meio do deserto tem uns anéis, um dentro do outro."
+   },
+   "alt": {
+    "en": "Rocky rings in an orange desert, one inside the other, like a target",
+    "pt": "Anéis de pedra num deserto laranja, um dentro do outro, como um alvo"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss012e09639",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2009-07-25",
+   "raw": "https://images-assets.nasa.gov/image/iss020e026195/iss020e026195~orig.jpg",
+   "box": [
+    0.15,
+    0,
+    0.88,
+    0.965
+   ],
+   "phrase": {
+    "en": "The sand runs over the rings like a river.",
+    "pt": "A areia passa por cima dos anéis como um rio."
+   },
+   "alt": {
+    "en": "Dark rock in the shape of a ring, with stripes of pale sand across it",
+    "pt": "Pedra escura em forma de anel, com faixas de areia clara por cima"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss020e026195",
+    "credit": "NASA/Koichi Wakata"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2023-09-18",
+   "raw": "https://images-assets.nasa.gov/image/iss069e089635/iss069e089635~orig.jpg",
+   "box": [
+    0.32,
+    0.18,
+    0.7,
+    0.8
+   ],
+   "phrase": {
+    "en": "With more ground around it, the whole desert looks combed.",
+    "pt": "Com mais chão em volta, o deserto inteiro parece penteado."
+   },
+   "alt": {
+    "en": "Desert with long parallel stripes and a small oval ring in the middle",
+    "pt": "Um deserto com riscos compridos e paralelos e um anel oval pequeno no meio"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss069e089635",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who drew a target in the sand?",
+  "pt": "Quem desenhou um alvo na areia?"
+ },
+ "how": [
+  {
+   "en": "A stone or a comet that fell from space, more than 300 million years ago. The blow left rings in the rock. Later, earth covered everything, and the wind has been uncovering it.",
+   "pt": "Uma pedra ou um cometa que caiu do espaço, há mais de 300 milhões de anos. A pancada deixou anéis na rocha. Depois a terra cobriu tudo, e o vento foi descobrindo."
+  },
+  {
+   "en": "It is the Aorounga crater, in Chad, in the Sahara desert. The long stripes around it are valleys that the wind dug over thousands of years.",
+   "pt": "É a cratera Aorounga, no Chade, no deserto do Saara. Os riscos compridos em volta são vales que o vento cavou durante milhares de anos."
+  },
+  {
+   "en": "The three photos were taken by astronauts on the International Space Station. We only cut the photos and changed their size.",
+   "pt": "As três fotos foram tiradas por astronautas, na Estação Espacial Internacional. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

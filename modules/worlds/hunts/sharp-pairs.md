@@ -6,7 +6,7 @@ The [first hunt](lro-pairs.md) searched ten strips. It found 19 places where the
 
 ## What stays the same
 
-- What the program calls an event: `score` of 8 or more and `halo` of 5 or more, on a grid of 1.5 m, with matching light. The code of the rule (`change.py`, `align.py`, `pairs.py`, `same_light`) is the one frozen in `822909b`.
+- What the program calls an event: `score` of 8 or more and `halo` of 5 or more, on a grid of 1.5 m, with matching light. The code of the rule (`change.py`, `align.py`, `pairs.py`, `same_light`) is the one frozen in `822909b`. The only changes in those files since then are about downloads: they wait when the server asks for fewer requests, and keep the label of each photo.
 - The three words, `crater`, `mark` and `false`, and what counts as a hole, as written in the [first file](lro-pairs.md): a dark side towards the Sun and a bright side away from it, at least 3 pixels wide in all.
 - Marks are not candidates.
 

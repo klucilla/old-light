@@ -8,9 +8,11 @@ All files are uncompressed, so we ask the archive for a block of rows instead of
 from __future__ import annotations
 
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import cv2
@@ -20,6 +22,19 @@ RAW = Path(__file__).resolve().parent.parent / "raw"
 PARTS = 4
 NAC_SCALE = 3.05185094759972e-05  # SCALING_FACTOR in the label: stored integer to I/F
 NAC_FIRST_VALID = -32752  # VALID_MINIMUM in the label
+
+
+def patient(request: Request, timeout: float):  # noqa: ANN201
+    """Opens an address. When the server says there were too many requests, or is out, it waits longer each time."""
+    for k in range(7):
+        try:
+            return urlopen(request, timeout=timeout)
+        except HTTPError as error:
+            if error.code not in (429, 500, 502, 503, 504) or k == 6:
+                raise
+            asked = error.headers.get("Retry-After", "")
+            time.sleep(min(900, max(int(asked) if asked.isdigit() else 0, 20 * 2**k)))
+    raise AssertionError
 
 
 @dataclass(frozen=True)
@@ -56,7 +71,7 @@ class Strip:
             have = path.stat().st_size if path.exists() else 0
             if have < want:
                 span = f"bytes={start + edges[i] + have}-{start + edges[i + 1] - 1}"
-                with urlopen(Request(self.url, headers={"Range": span}), timeout=60) as reply, path.open("ab") as out:
+                with patient(Request(self.url, headers={"Range": span}), 60) as reply, path.open("ab") as out:
                     if reply.status != 206:
                         raise RuntimeError(f"{self.url} did not send a part of the file")
                     while block := reply.read(1 << 20):

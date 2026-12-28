@@ -176,7 +176,7 @@ def tidy(out: list[dict], part: str) -> None:
                 picture(spot, [(light(a, b), a), (0.0, b)], HERE / "cache" / "events" / part / f"{n}.png")
             except (ValueError, IndexError, KeyError, RuntimeError, OSError) as error:
                 print(f"  {n} has no picture: {str(error)[:120]}")
-        for strip in Pair(a, b).strips([tuple(r["piece"])]):
+        for strip in Pair(a, b).strips([tuple(r["window"])]):
             strip.path.unlink(missing_ok=True)
 
 

@@ -237,6 +237,14 @@ def test_a_story_from_start_to_end_and_the_same_day_twice(offline, tmp_path):
     assert (state / "told.json").read_text(encoding="utf-8") == told
 
 
+def test_a_place_that_no_orbit_photo_fits_is_not_a_failure(offline, tmp_path, monkeypatch):
+    monkeypatch.setattr(place, "fit", lambda *a: None)
+    day = f"{dt.date.fromisoformat(offline['date_received'][:10]) + dt.timedelta(days=1)}"
+    with pytest.raises(daily.Nothing, match="orbit"):
+        daily.run(day, tmp_path / "state", tmp_path / "out")
+    assert not (tmp_path / "state").exists()
+
+
 def test_the_robot_accepts_the_story_and_every_story_of_the_archive(offline, tmp_path):
     robot = ROOT / "tools" / "daily" / "robot.py"
     if not robot.is_file():
@@ -262,6 +270,7 @@ def test_the_arrival_has_all_its_photos():
     assert len({c["file"] for c in chapters}) == len(chapters) >= 20
     for c in chapters:
         assert (arrival.HERE / c["file"]).stat().st_size <= 120_000
+        assert np.median(cv2.imread(str(arrival.HERE / c["file"]), cv2.IMREAD_GRAYSCALE)) < 190  # or the page dims it
         assert all(len(t) <= 90 for t in c["phrase"].values()) and c["credit"].startswith("NASA/")
 
 

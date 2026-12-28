@@ -110,7 +110,7 @@ def tell(item: dict, m: dict, stops: dict, told: list[dict], among: int, out: Pa
     turn = (n + n // 3) % len(old)  # another photo, and another distance, each time
     ground = place.before(stop["lon"], stop["lat"], old[turn:] + old[:turn], wide or WIDTHS[n % len(WIDTHS)], side, angle)
     if not ground:
-        raise RuntimeError("no photo from orbit fits the map in this place")
+        raise Nothing("there is a new photo, but no photo from orbit fits the map where the robot is now")
     chapters = arrival.chapters()
     chapter = chapters[n % len(chapters)]
     kind = photo.camera(item)

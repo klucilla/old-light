@@ -24,7 +24,7 @@ It chose a photo on 20 of the 60 days. I looked at the 20: all passed. But a pho
 
 ### Result
 
-Run twice, in separate processes, with the same answer both times.
+Run twice, in separate processes, with the same answer both times. The 45 photos are in [`choice.csv`](choice.csv).
 
 | | Days |
 | --- | --- |

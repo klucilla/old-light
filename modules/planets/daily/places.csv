@@ -1,0 +1,117 @@
+catalog,name_in_catalog,column,ra,dec,since
+Exoplanet.eu,2MASS J0323-4542 b,angular_distance,50.80217,-45.7012,2026-12-01
+Exoplanet.eu,2MASS J0844-4814 b,angular_distance,131.05383,-48.23475,2026-12-01
+Exoplanet.eu,2MASS J0933-5828 b,angular_distance,143.39967,-58.47069,2026-12-01
+Exoplanet.eu,2MASS J1653-5741 b,angular_distance,253.46808,-57.69843,2026-12-01
+Exoplanet.eu,2MASS J1926-1045 b,angular_distance,291.60153,-10.76111,2026-12-01
+Exoplanet.eu,2MASS J2041-0326 b,angular_distance,310.47235,-3.43449,2026-12-01
+Exoplanet.eu,2MASS J2057+1406 b,angular_distance,314.28929,14.11639,2026-06-30
+Exoplanet.eu,55 Cnc Ad,mass_sini,133.14921,28.33082,2026-12-24
+Exoplanet.eu,BD-14 3065 Ab,k,153.66971,15.64287,2026-07-24
+Exoplanet.eu,BEBOP-3 (AB)b,orbital_period,110.90287,79.13253,2025-06-18
+Exoplanet.eu,CoRoT-15 b,k,97.11667,6.18624,2024-09-09
+Exoplanet.eu,G 123-45 b,k,189.11931,35.20023,2024-07-11
+Exoplanet.eu,G 145-23 b,angular_distance,318.05304,17.5548,2026-12-01
+Exoplanet.eu,Gaia-15 B b,k,209.09488,11.79344,2026-12-24
+Exoplanet.eu,HD 134113 b,eccentricity,226.94583,8.87972,2024-07-03
+Exoplanet.eu,HD 164922 d,mass_sini,270.625,26.31278,2023-06-28
+Exoplanet.eu,HD 164922 d,semi_major_axis,270.625,26.31278,2023-06-28
+Exoplanet.eu,HD 167665 b,eccentricity,274.35,-28.28889,2025-09-09
+Exoplanet.eu,HD 167665 b,inclination,274.35,-28.28889,2025-09-09
+Exoplanet.eu,HD 167665 b,mass,274.35,-28.28889,2025-09-09
+Exoplanet.eu,HD 167665 b,orbital_period,274.35,-28.28889,2025-09-09
+Exoplanet.eu,HD 167665 b,semi_major_axis,274.35,-28.28889,2025-09-09
+Exoplanet.eu,HD 219134 c,mass_sini,348.32083,57.16833,2021-02-16
+Exoplanet.eu,HD 30246 b,angular_distance,71.62661,15.47204,2026-09-09
+Exoplanet.eu,HD 30774 b,k,72.30551,-31.42655,2024-06-20
+Exoplanet.eu,HD 43920 Bb,angular_distance,93.46829,-65.51431,2026-12-01
+Exoplanet.eu,HD 48948 b,temp_calculated,102.4875,60.33553,2024-06-27
+Exoplanet.eu,HD 48948 c,eccentricity,102.4875,60.33553,2024-06-27
+Exoplanet.eu,HD 48948 c,temp_calculated,102.4875,60.33553,2024-06-27
+Exoplanet.eu,HD 48948 d,eccentricity,102.4875,60.33553,2024-06-27
+Exoplanet.eu,HD 48948 d,temp_calculated,102.4875,60.33553,2024-06-27
+Exoplanet.eu,HD 89839 b,star_distance,155.17083,-53.66417,2026-07-22
+Exoplanet.eu,HIP 105707 b,angular_distance,321.15251,32.12299,2026-09-09
+Exoplanet.eu,HIP 41378 b,radius,126.61667,10.08028,2025-02-10
+Exoplanet.eu,HIP 60865 b,angular_distance,187.12858,35.27689,2026-06-30
+Exoplanet.eu,K2-123 b,mass,134.44418,21.45353,2025-09-12
+Exoplanet.eu,K2-153 b,mass,183.80919,2.02095,2025-08-04
+Exoplanet.eu,K2-168 b,semi_major_axis,333.10989,-16.34175,2021-02-05
+Exoplanet.eu,K2-168 c,semi_major_axis,333.10989,-16.34175,2024-05-28
+Exoplanet.eu,K2-174 b,mass,60.79284,16.34745,2025-08-04
+Exoplanet.eu,K2-198 b,semi_major_axis,198.84381,-6.46489,2021-02-05
+Exoplanet.eu,K2-198 c,semi_major_axis,198.84381,-6.46489,2021-02-05
+Exoplanet.eu,K2-198 d,semi_major_axis,198.84381,-6.46489,2021-02-05
+Exoplanet.eu,K2-309 Ac,radius,61.33333,20.15722,2024-08-06
+Exoplanet.eu,K2-321 b,mass,156.40527,2.51435,2026-08-18
+Exoplanet.eu,K2-43 b,semi_major_axis,169.11714,-3.97544,2021-02-05
+Exoplanet.eu,K2-43 c,semi_major_axis,169.11714,-3.97544,2026-06-27
+Exoplanet.eu,KIC 9451096 (AB)b,k,284.80708,46.09796,2026-11-02
+Exoplanet.eu,KMT-2023-BLG-1431L b,mass,271.18333,-29.74389,2023-11-23
+Exoplanet.eu,Kepler-104 Ad,mass,287.60461,42.16678,2026-12-24
+Exoplanet.eu,Kepler-2002 b,k,293.66885,46.37925,2025-09-25
+Exoplanet.eu,Kepler-808 Ab,semi_major_axis,291.59409,48.44561,2024-07-29
+Exoplanet.eu,L 386-14 b,angular_distance,122.58475,-40.94823,2026-12-01
+Exoplanet.eu,L 83-26 b,angular_distance,343.10371,-71.21341,2026-12-01
+Exoplanet.eu,LHS 1610 b,angular_distance,58.175,17.01778,2025-03-19
+Exoplanet.eu,PSR B1802-07 b,orbital_period,271.2079,-7.59019,2024-06-13
+Exoplanet.eu,PSR J1555-2908 b,k,238.91941,-29.14123,2024-06-23
+Exoplanet.eu,PSR J1810+1744 b,orbital_period,272.65533,17.74373,2024-07-02
+Exoplanet.eu,Ross 458 (AB)b,angular_distance,195.19583,12.37583,2026-09-21
+Exoplanet.eu,SCR J1214-2345 b,semi_major_axis,183.53616,-23.7547,2026-11-23
+Exoplanet.eu,TIC 13344668 b,k,78.71979,-29.72966,2026-02-04
+Exoplanet.eu,TIC 65910228 b,log_g,108.71467,-29.43053,2026-02-17
+Exoplanet.eu,TOI-139 b,mass,336.40417,-34.90972,2026-12-24
+Exoplanet.eu,TOI-1422 b,log_g,354.24082,39.63927,2025-11-17
+Exoplanet.eu,TOI-1444 c,mass_sini,305.475,70.94361,2021-05-20
+Exoplanet.eu,TOI-2374 Bb,mass,319.49792,-22.04981,2025-09-16
+Exoplanet.eu,TOI-2379 b,k,358.34204,-53.04316,2024-08-30
+Exoplanet.eu,TOI-2530 b,k,16.77291,-68.36805,2026-03-29
+Exoplanet.eu,TOI-2537 c,mass_sini,54.38825,10.05775,2024-12-26
+Exoplanet.eu,TOI-2796 b,semi_major_axis,84.15417,0.89639,2022-10-31
+Exoplanet.eu,TOI-402 Ab,temp_calculated,36.86825,-27.63518,2025-02-11
+Exoplanet.eu,TOI-4701 b,k,72.79389,-8.44734,2026-03-29
+Exoplanet.eu,TOI-5734 b,k,111.25583,37.23112,2026-02-23
+Exoplanet.eu,TOI-677 b,k,144.11953,-50.46328,2024-02-13
+Exoplanet.eu,TYC 198-493-1 b,angular_distance,120.52172,2.6124,2026-06-30
+Exoplanet.eu,TYC 4998-437-1 b,angular_distance,221.63023,-7.40956,2026-06-30
+Exoplanet.eu,UCAC4 042-004661 b,angular_distance,122.90454,-81.68433,2026-12-01
+Exoplanet.eu,UScoCTIO 66 b,semi_major_axis,240.45648,-23.8523,2025-03-18
+Exoplanet.eu,WASP-13 b,k,140.10417,33.8825,2026-10-12
+Exoplanet.eu,WASP-59 Ab,k,349.625,24.8892,2024-09-06
+Exoplanet.eu,WASP-63 b,angular_distance,94.3375,-38.32333,2013-03-22
+Exoplanet.eu,[DRS2009] 1996 b,semi_major_axis,83.95476,-5.55905,2025-09-01
+NASA Exoplanet Archive,EPIC 205950854 c,pl_ratdor,333.10989,-16.34175,2019-08-15
+NASA Exoplanet Archive,GJ 3929 b,pl_ratror,239.57917,35.40667,2022-08-01
+NASA Exoplanet Archive,Gl 725 B c,sy_dist,280.69535,59.62706,2026-08-20
+NASA Exoplanet Archive,K2-168 b,pl_ratdor,333.10989,-16.34175,2019-08-15
+NASA Exoplanet Archive,K2-198 b,pl_ratdor,198.84381,-6.46489,2019-08-15
+NASA Exoplanet Archive,K2-198 c,pl_ratdor,198.84381,-6.46489,2019-08-15
+NASA Exoplanet Archive,K2-198 d,pl_ratdor,198.84381,-6.46489,2019-08-15
+NASA Exoplanet Archive,K2-43 b,pl_ratdor,169.11714,-3.97544,2019-08-15
+NASA Exoplanet Archive,K2-43 c,pl_ratdor,169.11714,-3.97544,2019-08-15
+NASA Exoplanet Archive,Kepler-539 b,pl_rvamp,299.12245,41.86676,2016-05-10
+NASA Exoplanet Archive,Kepler-633 b,sy_dist,295.21744,40.59225,2016-05-06
+NASA Exoplanet Archive,Kepler-633 c,sy_dist,295.21744,40.59225,2021-12-05
+NASA Exoplanet Archive,Kepler-636 b,sy_dist,293.59206,41.09509,2016-05-06
+NASA Exoplanet Archive,TIC 279401253 c,pl_ratdor,57.65721,-15.02623,2023-03-15
+NASA Exoplanet Archive,TOI-2049 b,pl_ratror,346.90967,56.69453,2026-07-30
+NASA Exoplanet Archive,TOI-4427 b,pl_ratror,135.04875,72.14783,2026-07-30
+NASA Exoplanet Archive,ZTF J1230-2655 b,pl_ratdor,187.56913,-26.93093,2025-03-25
+NASA Exoplanet Archive,ZTF J1828+2308 b,pl_ratdor,277.20321,23.144,2025-03-25
+Open Exoplanet Catalogue,Kepler-538 b,semimajoraxis,297.48655,49.6234,2019-09-26
+Open Exoplanet Catalogue,LHS 1140 b,temperature,11.24583,-15.27139,2021-06-13
+Open Exoplanet Catalogue,LHS 1140 c,temperature,11.24583,-15.27139,2021-06-13
+Open Exoplanet Catalogue,LTT 1445 A c,semimajoraxis,45.46248,-16.5945,2021-08-02
+Open Exoplanet Catalogue,Qatar-3 b,temperature,359.15197,36.21296,2016-09-18
+Open Exoplanet Catalogue,TOI-1408 b,period,313.5125,72.58056,2023-10-15
+Open Exoplanet Catalogue,TOI-1411 b,radius,232.94605,47.05555,2022-01-30
+Open Exoplanet Catalogue,TOI-1807 b,radius,201.28333,38.9225,2021-07-13
+Open Exoplanet Catalogue,TOI-2076 b,radius,217.39167,39.79056,2021-07-13
+Open Exoplanet Catalogue,TOI-2076 c,radius,217.39167,39.79056,2021-07-13
+Open Exoplanet Catalogue,TOI-2076 d,radius,217.39167,39.79056,2021-07-13
+Open Exoplanet Catalogue,TOI-2236 b,temperature,20.16667,-86.98,2022-05-24
+Open Exoplanet Catalogue,TOI-2445,star temperature,43.31667,0.0525,2022-01-30
+Open Exoplanet Catalogue,TOI-451 d,radius,62.96639,-37.93973,2021-01-15
+Open Exoplanet Catalogue,WASP-60 b,star mass,356.6667,31.1558,2011-09-13
+Open Exoplanet Catalogue,WASP-91 b,period,357.84583,-70.15278,2017-01-17

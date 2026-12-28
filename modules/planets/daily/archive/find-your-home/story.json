@@ -43,8 +43,8 @@
    "file": "now.webp",
    "date": "2013-07-19",
    "phrase": {
-    "en": "The view from behind Saturn. All of us are in this photo.",
-    "pt": "A vista de trás de Saturno. Todos nós estamos nesta foto."
+    "en": "The view from behind Saturn. Our home is in this photo.",
+    "pt": "A vista de trás de Saturno. A nossa casa está nesta foto."
    },
    "alt": {
     "en": "The rings of Saturn cross the top of the photo. Below them, in the dark, a tiny blue dot.",
@@ -58,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "You are in this photo. Can you find yourself?",
-  "pt": "Você está nesta foto. Consegue se achar?"
+  "en": "You live in this photo. Can you find your home?",
+  "pt": "Você mora nesta foto. Consegue achar a sua casa?"
  },
  "how": [
   {
-   "en": "Look for the brightest dot in the dark part, a little to the right of the middle and below the thin line. It is blue. That is the Earth, with everybody who was alive on 19 July 2013. The other small dots are stars.",
-   "pt": "Procure o ponto mais forte na parte escura, um pouco à direita do meio e abaixo da linha fina. Ele é azul. É a Terra, com todo mundo que estava vivo em 19 de julho de 2013. Os outros pontinhos são estrelas."
+   "en": "Look for the brightest dot in the dark part, a little to the right of the middle and below the thin line. It is blue. That is the Earth, with your home and everybody else's. The other small dots are stars.",
+   "pt": "Procure o ponto mais forte na parte escura, um pouco à direita do meio e abaixo da linha fina. Ele é azul. É a Terra, com a sua casa e a de todo mundo. Os outros pontinhos são estrelas."
   },
   {
    "en": "The Cassini spacecraft took it from Saturn, 1.4 billion kilometers from us. The Sun was hidden behind Saturn, and that is why the camera could look this way.",

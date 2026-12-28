@@ -1,5 +1,5 @@
 {
- "find-yourself": {
+ "find-your-home": {
   "before": { "url": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg", "of": 1280, "box": [65, 73, 1215, 1223] },
   "after": { "url": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg", "of": 1920, "box": [951, 797, 1331, 1177] },
   "now": { "url": "https://images-assets.nasa.gov/image/PIA17171/PIA17171~orig.jpg", "of": 838, "box": [238, 130, 838, 730] }

@@ -1,0 +1,15 @@
+{
+  "name": "old-light-adopt-server",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "db": "wrangler d1 execute old-light-adopt --local --file schema.sql",
+    "dev": "wrangler dev --port 8787 --var LOCAL:yes",
+    "test": "node --test test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}

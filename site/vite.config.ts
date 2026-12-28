@@ -20,6 +20,9 @@ const fontsFirst = (): Plugin => ({
   },
 });
 
+/** The small server of "Adopt an asteroid". It is a public address, not a key. Only the built site asks it, and the page works without it. */
+if (process.argv.includes('build')) process.env.VITE_ADOPT_API ??= 'https://old-light-adopt.old-light.workers.dev';
+
 export default defineConfig({
   base: '/',
   plugins: [pages(), fontsFirst()],
@@ -28,7 +31,7 @@ export default defineConfig({
   build: {
     target: 'es2023',
     chunkSizeWarningLimit: 900, // Three.js, loaded only by the scenes that use it
-    rolldownOptions: { input: [resolve(root, 'index.html'), ...MODULES.map((id) => resolve(root, id, 'index.html'))] },
+    rolldownOptions: { input: ['', ...MODULES, 'adopt'].map((page) => resolve(root, page, 'index.html')) },
   },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

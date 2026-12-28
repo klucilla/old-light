@@ -24,6 +24,7 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 | K2-43 b and c, K2-168 b, EPIC 205950854 c, K2-198 b, c and d | pl_ratdor from Hedges et al. 2019 | The values equal the orbit in solar radii. The radius ratios are close to solar radii too |
 | GJ 3929 b | pl_ratror 0.0156, Beard et al. 2022 | 0.0312 |
 | TOI-2049 b | pl_ratror 1.49, Guenther et al. 2026 | 0.048. The planet has 1.485 Jupiter radii |
+| TOI-4427 b | pl_ratror 0.1073, same paper | 0.135 from the two sizes, 0.136 from the depth. The 0.1073 is also the value of TOI-2578 b, in the next column |
 | Kepler-539 b | pl_rvamp 132.3, Mancini et al. 2016 | About 38 m/s for 0.97 Jupiter masses |
 | HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.97. Trifonov et al. 2022 describe a typo in the same table, for HD 33142 c |
 
@@ -31,9 +32,10 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 
 - TIC 279401253 c has pl_ratdor 75.2. In the table of [Bozhilov et al. 2023](https://arxiv.org/abs/2302.10838) that is the second fit of planet b. The first one, 71.9, is on your row of planet b. The paper gives none for planet c, and its orbit and star give about 120.
 
-**4. A distance that its source has corrected**
+**4. Three distances that their source has corrected**
 
 - Gl 725 B has sy_dist 6.842357, credited to TICv8. The parallax on the same page, 285.2 mas, gives 3.51 parsecs, and Gl 725 A is listed at 3.5214. The files of TIC 7, 8 and 8.1 have 6.8423567 for TIC 392572237. The version now at MAST has 3.52247, after the correction of duplicate entries in [Paegert et al. 2021](https://arxiv.org/abs/2108.04778). [Ould-Elhkim et al. 2026](https://arxiv.org/abs/2601.22815) give 3.5231 ± 0.0003.
+- Kepler-636 (310.301) and Kepler-633 (680.54) are old numbers too. TIC 7 and 8 have both. MAST now has 497.466 for TIC 138297607 and 933.377 for TIC 138969239, both marked SPLIT. Gaia DR3 gives about 475 and 936 parsecs, so for Kepler-636 the number at MAST is itself about 5% too large. We compared your 4,480 stars with a TICv8 distance, and 4,469 are equal to MAST within 0.1%.
 
 We may have misread a definition. If so, we would like to know and will correct our notes.
 

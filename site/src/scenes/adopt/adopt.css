@@ -16,6 +16,8 @@ body:has(.adopt) .brand{font-family:var(--antique);font-weight:700;color:var(--s
 .rock strong{font:700 clamp(20px,2vw,30px)/1.12 var(--antique)}
 .rock span{font-size:15px}
 .rock strong+span{margin-top:3px}
+.rock small{display:block;font-size:15px;color:var(--ink)}
+.rock small:empty{display:none}
 .rock strong span{font-size:inherit}
 .rock:hover{background:rgba(255,246,230,.85)}
 .rock:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}

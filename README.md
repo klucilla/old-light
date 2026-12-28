@@ -58,14 +58,14 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-gravity-units.yaml) |
 | Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-solar-radii.yaml) |
 | Seven single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-single-cells.yaml) |
-| Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-paper-tables.yaml) |
+| Five papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-paper-tables.yaml) |
 | Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-other-companion.yaml) |
 | Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-old-radii.yaml) |
-| Six planets with one wrong digit or with the decimal point in the wrong place, in two catalogs. One of them has a year of 347 days, and the paper has 547 | **Possible error.** Not sent yet. [Check it](claims/planets-digits.yaml) |
-| 12 planets, in three catalogs, with a number that belongs to something else. One has the mass of its neighbor. In another, the size went into the box of the mass | **Possible error.** Not sent yet. [Check it](claims/planets-other-line.yaml) |
+| Seven planets with one wrong digit or with the decimal point in the wrong place, in two catalogs. One of them has a year of 347 days, and the paper has 547 | **Possible error.** Not sent yet. [Check it](claims/planets-digits.yaml) |
+| 17 planets, in three catalogs, with a number that belongs to something else. One has the mass of its neighbor. In another, the size went into the box of the mass. In a third, the spin of a dead star became the year of its companion | **Possible error.** Not sent yet. [Check it](claims/planets-other-line.yaml) |
 | Two planets with a number from before a correction in the Open Exoplanet Catalogue. One is listed 32% too far from its star. The other has a year that is wrong by only half a second | **Possible error.** Not sent yet. [Check it](claims/planets-oec-before-errata.yaml) |
 | Three planets of one star with numbers from before a correction in Exoplanet.eu. The nearest one is listed at 684 °C, and the corrected paper says 442 °C | **Possible error.** Not sent yet. [Check it](claims/planets-eu-before-erratum.yaml) |
-| A neighbor star with a planet that NASA lists at 22 light-years. It is at 11.5. The catalog that the number came from has corrected it, and the copy at NASA still has the old one | **Possible error.** Not sent yet. [Check it](claims/planets-nasa-old-distance.yaml) |
+| A neighbor star with a planet that NASA lists at 22 light-years. It is at 11.5. The catalog that the number came from has corrected it, and the copy at NASA still has the old one. The same happened to two far stars | **Possible error.** Not sent yet. [Check it](claims/planets-nasa-old-distance.yaml) |
 | 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
@@ -157,4 +157,4 @@ On a computer, use **Cite this repository**, on the right side of this page. A p
 
 ## License
 
-[Apache 2.0](LICENSE) for the code. Photos and data keep the license of their source, linked on each page of the site.
+[Apache 2.0](LICENSE) for the code, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for our tables and texts. Photos and data keep the license of their source. [What belongs to whom](DATA.md).

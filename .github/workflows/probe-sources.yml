@@ -1,0 +1,23 @@
+# Do the sources of the daily stories answer from inside GitHub? By hand, whenever a source looks dead.
+name: probe-sources
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: One project, so the other sources are left in peace
+        type: choice
+        options: ['', Planets, Witness, Stars, Asteroids, Worlds]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 tools/daily/probe.py "$ONLY"
+        env:
+          ONLY: ${{ inputs.only }}

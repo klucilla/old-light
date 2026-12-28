@@ -11,7 +11,8 @@ const sql = (command) =>
   JSON.parse(execFileSync(process.execPath, ['node_modules/wrangler/bin/wrangler.js', 'd1', 'execute', 'old-light-adopt', '--local', '--json', '--command', command], { encoding: 'utf8' }))[0].results;
 const post = (body, origin = PAGE) =>
   fetch(`${API}/answer`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: typeof body === 'string' ? body : JSON.stringify(body) });
-const done = async () => (await (await fetch(`${API}/done`, { headers: { origin: PAGE } })).json()).done;
+const list = async () => (await fetch(`${API}/done`, { headers: { origin: PAGE } })).json();
+const done = async () => (await list()).done;
 
 before(() => sql('DELETE FROM answers'));
 
@@ -19,6 +20,7 @@ test('keeps five answers and no more, also when they arrive together', async () 
   assert.deepEqual(await done(), []);
   const all = await Promise.all(Array.from({ length: 9 }, (_, i) => post({ piece: FULL, seen: i % 2 === 0 }).then((r) => r.json())));
   assert.equal(all.filter((a) => a.kept).length, 5);
+  assert.deepEqual(all.filter((a) => a.kept).map((a) => a.look).sort(), [1, 2, 3, 4, 5]); // each one gets their own number
   assert.deepEqual(await done(), [FULL]);
 });
 
@@ -35,8 +37,14 @@ test('refuses what the page does not send', async () => {
 });
 
 test('extra fields never reach the database', async () => {
-  assert.deepEqual(await (await post({ piece: ONCE, seen: false, name: 'x' })).json(), { kept: true });
+  assert.deepEqual(await (await post({ piece: ONCE, seen: false, name: 'x' })).json(), { kept: true, look: 1 });
   assert.deepEqual(Object.keys(sql(`SELECT * FROM answers WHERE piece = '${ONCE}'`)[0]), ['piece', 'seen', 'at']);
+});
+
+test('says how many people answered, and never what they answered', async () => {
+  const all = await list();
+  assert.deepEqual(all, { done: [FULL], looks: { [FULL]: 5, [ONCE]: 1 } });
+  assert.doesNotMatch(JSON.stringify(all), /seen|true|false/);
 });
 
 test('answers the browser about who may ask', async () => {

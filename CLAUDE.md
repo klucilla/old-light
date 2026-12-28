@@ -57,12 +57,14 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.
 - **O único servidor é o do "Adote um asteroide":** um Worker e um banco D1 na Cloudflare, os dois com o nome `old-light-adopt`, só no plano gratuito. **Ninguém abre as fotos da fila:** nem em captura, nem em teste, nem no site no ar. Quem olha primeiro é o visitante. Para testar, use o exemplo conhecido. Ele guarda o pedaço, a resposta e a hora, e mais nada: sem nome, e-mail ou IP. O site inteiro, e o "Adote" também, funciona com ele fora do ar. Ninguém mexe no que já existe nessa conta, ninguém publica nele sem o sim do dono, e nenhuma chave vai para arquivo, log, PR ou chat.
+- **Vitrine diária:** um robô no GitHub Actions coleta uma história por dia de cada projeto. O contrato está em `docs/daily.md`. Só ele escreve nas branches `daily` e `daily-photos`. Sozinho, ele diz no máximo "pista automática, ainda não conferida".
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
 - **Diário dos catálogos:** o workflow `catalog-diary` compara todo dia a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue, e guarda só o que mudou na branch `catalogs`. Ninguém mais escreve nela. Se uma linha dos nossos achados mudar, ele pede uma conferência. O robô nunca mexe em `claims/` nem no placar.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.
-- Processadores: 0 a 7 ficam livres para o dono, que trabalha neste PC. luz-1 usa 8 a 11, luz-2 usa 14, 15, 24 e 25, luz-3 usa 16 a 19, luz-4 usa 22, 23, 26 e 27, maestro 28 a 31. A luz-5 está parada e emprestou os dela. **Ninguém usa o 12 e o 20:** o Windows registrou uma falha nos dois em 13/11/2026. O 13 e o 21 são a outra metade dos mesmos núcleos e também ficam de fora. Placa de vídeo: uma sessão por vez, prioridade da luz-4.
+- Processadores: 0 a 7 ficam livres para o dono, que trabalha neste PC. luz-1 usa 8 a 11, luz-2 usa 14, 15, 24 e 25, luz-3 usa 16 a 19, luz-4 usa 22, 23, 26 e 27, maestro 28 a 31. A luz-5 só faz trabalho leve, nos de 24 a 27, e divide com as outras. **Ninguém usa o 12 e o 20:** o Windows registrou uma falha nos dois em 13/11/2026. O 13 e o 21 são a outra metade dos mesmos núcleos e também ficam de fora. Placa de vídeo: uma sessão por vez, prioridade da luz-4.
 - **Medir duas vezes** (regra do dono, 28/12/2026, para todas as sessões): este PC já devolveu arquivo da memória com um bit trocado, com o disco certo. Todo número que vira achado é medido duas vezes, em execuções separadas, com os arquivos lidos do disco, e não da cópia que o Windows guarda na memória. Se as duas não derem o mesmo, o número não vale.
+- **IRSA, o arquivo das fotos do ZTF** (regra do dono, 28/12/2026): nada de consulta pesada. Pedidos pequenos, no máximo 2 conexões, e a luz-2 e a luz-4 nunca ao mesmo tempo. Se ele cair, esperem com pausas cada vez maiores e retomem de onde pararam. Falta de resposta não conta como foto ruim.
 - Servidor local: porta 5170 para o maestro, 5171 para luz-1, 5172 para luz-2, 5183 para luz-3, 5184 para luz-4 e 5175 para luz-5. A 5173 e a 5174 são de outro programa do dono: não parem esse programa.
 - Trabalho longo salva o progresso e continua de onde parou. Ele roda no PC, por trás, sem gastar limite de uso: deixe rodando e espere o aviso de término, sem ficar lendo o log.
 - Arquivo baixado ou gerado que não serve mais sai da pasta, e vocês dizem o que saiu.
@@ -122,7 +124,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm
 
 Antes do PR, com o `preview` no ar:
 
-- `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura.
+- `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura. Os testes da página principal pedem antes `npm run build:sample`, que põe histórias inventadas no lugar das do dia.
 - `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. O cartão da home: `npm run capture -- home`. Abra e olhe.
 - `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR. Ele transforma fotos e vídeos em WebP de até 500 KB. Não ponha nada nessa branch por outro caminho: nem MP4, nem GIF, nem arquivo maior.
 

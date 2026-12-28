@@ -1,6 +1,6 @@
 sn,window_plates,window_tested,window_passing,control,verdict,why
 1986G,4,4,1,passes,weak candidate,"A faint smudge on one plate, dsb01964, 1.04 days before the discovery. No source we read has an earlier image. Nothing is sent before a second photo confirms it"
-1985L,2,2,2,none could be used,undecided,"Clear image on dnb04736, but no later plate passed the method and three sources could not be read. dnb04706 passes the numbers and the picture shows nothing"
+1985L,2,2,2,none could be used,known,"Clear image on dnb04736, of 11 June 1985. C.-Y. Shao measured it on that plate in July 1985 (IAUC 4080). We missed that line at first and called it undecided. dnb04706 passes the numbers and the picture shows nothing"
 1983U,1,1,1,passes,undecided,"The middle of the galaxy stretches towards the supernova on dnb03813, 1.7 days before the first measurement, but the eye sees no separate star"
 1939B,32,10,3,none could be used,known,"Measured at Harvard in 1939 on plates from 39 days before"
 1937D,2,2,2,passes,known,"Harvard Bulletin 910 has a measurement from 9.5 days before"

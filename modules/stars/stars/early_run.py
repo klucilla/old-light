@@ -119,7 +119,7 @@ def verdict(r: dict, past: list[dict]) -> None:
     r["answer"] = "PASS both" if new and grew else "PASS new" if new else "PASS grew" if grew else "nothing"
 
 
-def jobs(sn: Supernova, days: int, exact: bool, chosen: dict | None = None) -> list:
+def jobs(sn: Supernova, days: int, exact: bool, chosen: dict | None = None, circle: float | None = None) -> list:
     every = [p for p in plates(sn) if p["edge"] > 0.5]
     deep = [p for p in every if p["limit"] >= sn.mag]
     window = [p for p in deep if sn.found - 30 <= p["jd"] < sn.found]
@@ -131,7 +131,7 @@ def jobs(sn: Supernova, days: int, exact: bool, chosen: dict | None = None) -> l
     older = [p for p in every if sn.found - 15 * YEAR < p["jd"] < sn.found - YEAR and p["series"] in cameras and p["limit"] >= min(w["limit"] for w in window) - 0.3]
     dice = np.random.default_rng(int(sn.name[:4]))
     older = [older[i] for i in sorted(dice.permutation(len(older))[:10])]
-    reach = 8 if exact else 15
+    reach = circle or (8 if exact else 15)
     return [(sn, kind, p, *olds(p, every, sn), reach, None) for kind, group in (("window", window), ("after", after), ("older", older)) for p in group]
 
 

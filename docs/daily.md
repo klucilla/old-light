@@ -1,0 +1,116 @@
+# Vitrine diária: o robô e as cinco histórias
+
+Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos com data: **antes, depois, agora**. A ordem do dono está em [next-phase.md](next-phase.md), em "Vitrine diária". Este arquivo é o contrato entre o robô, que é da luz-0-maestro, e o coletor de cada módulo.
+
+## O que o robô faz
+
+- Roda no GitHub Actions, só com código: `.github/workflows/daily.yml` e `tools/daily/robot.py`. Sem IA, sem custo e sem chave nova.
+- Tenta várias vezes por dia, e de novo depois de cada atualização do site, porque o GitHub atrasa ou perde horários marcados. O projeto que já saiu hoje não roda outra vez.
+- Cada projeto roda separado, com o próprio limite de tempo. Se uma fonte cair, as outras quatro saem.
+- Confere cada história antes de publicar. A que não passar fica fora, e o site continua com a última, com a data dela.
+- Guarda as tabelas e as histórias na branch `daily`, com histórico, e as fotos na branch `daily-photos`, sempre em um commit só, reescrito. Nada disso entra na `main`. **Só o robô escreve nessas duas.**
+- As fotos guardadas somam no máximo 200 MB. Quando passar disso, saem as fotos dos dias mais antigos. O texto, as datas e os links desses dias ficam.
+
+As fontes já provadas de dentro do GitHub estão em `tools/daily/probe.py`. Fonte nova entra lá primeiro, e o coletor só é escrito depois que ela responder.
+
+## A noite que se abriu hoje
+
+É a única coleta do próprio robô: `tools/daily/night.py`. Toda tarde, ele pega no IRSA a lista das fotos do ZTF que se abriram, na ordem em que foram tiradas, e cruza com as supernovas do Bright Transient Survey que estão dentro delas e que o ZTF só notou depois. O resultado fica em `nights/<noite>.json`, na branch `daily`, e o site desenha.
+
+- Só listas. Nenhuma foto é aberta, e a página diz "nós ainda não olhamos". Abrir as fotos é trabalho da Testemunha.
+- Noite sem foto nenhuma: ele volta até seis noites, e a página mostra a data certa.
+- Quem trocar o ZTF por outro levantamento mexe só na classe `Camera`.
+
+## O coletor de cada módulo
+
+É um arquivo, `modules/<pasta>/<pasta>/daily.py`. O robô roda assim, de dentro de `modules/<pasta>/`:
+
+```
+uv run --locked python -X utf8 -m <pasta>.daily --day 2026-12-29 --state <pasta com o que ele guardou> --out <pasta vazia>
+```
+
+- `--day`: o dia da coleta, em UTC.
+- `--state`: o que o coletor guardou nos outros dias. Ele lê e escreve aqui: tabelas leves, em CSV ou JSON, até 5 MB. É a única memória dele.
+- `--out`: aqui ele deixa `story.json` e as fotos.
+
+Como ele termina:
+
+| Código | Quer dizer | O que o robô faz |
+| --- | --- | --- |
+| 0 | Há uma história nova em `--out` | Confere e publica. Guarda `--state` junto com ela |
+| 3 | Deu tudo certo, mas ainda não há novidade | Guarda `--state` e tenta de novo mais tarde |
+| outro | Não deu. A última linha da saída diz por quê, em uma frase | Joga fora as mudanças em `--state` e tenta de novo mais tarde |
+
+**O coletor nunca escolhe história velha.** Depois das 20 h UTC, se o projeto ainda não saiu, o robô pega a próxima do acervo e põe a etiqueta "do acervo".
+
+Regras:
+
+- Até 10 minutos. No máximo **2 conexões por site**, com pausa entre os pedidos, e `User-Agent` com o endereço do projeto e sem e-mail.
+- Testes em `modules/<pasta>/tests/`, com respostas pequenas guardadas. O teste não usa a internet.
+- Repetir o mesmo dia com o mesmo `--state` dá a mesma história.
+- **Procurar algo novo é caçada.** O coletor que usa a etiqueta `lead` tem antes um arquivo em `modules/<pasta>/hunts/` com a regra, o corte e o alarme falso medido, com commit antes da primeira busca. O robô não mexe no placar nem em `claims/`.
+- **A fila do "Adote" fica fechada.** Pedaço de céu que entra ou pode entrar nela não aparece em história, em captura nem em teste. O primeiro olhar é do visitante.
+- **Noite do ZTF:** as fotos abrem 60 dias depois, na mesma hora em que foram tiradas. A noite só está inteira depois das 14 h UTC. Antes disso, use a noite anterior. Noite nublada tem poucas fotos: diga isso, e não finja uma noite cheia.
+- O ZTF e o Rubin entram pela mesma porta: o código que pede o alerta fica em uma função só, com o nome da câmera como parâmetro.
+
+## `story.json`
+
+```json
+{
+  "day": "2026-12-29",
+  "label": "story",
+  "photos": [
+    { "when": "before", "file": "before.webp", "date": "2009-11-03",
+      "phrase": { "en": "...", "pt": "..." }, "alt": { "en": "...", "pt": "..." },
+      "source": { "name": "...", "url": "https://...", "credit": "..." } },
+    { "when": "after", "...": "..." },
+    { "when": "now", "...": "..." }
+  ],
+  "question": { "en": "...?", "pt": "...?" },
+  "how": [{ "en": "...", "pt": "..." }]
+}
+```
+
+| Campo | Regra |
+| --- | --- |
+| `label` | `story`, ou `lead` para "pista automática, ainda não conferida". O robô nunca escreve "candidato", "possível erro" ou "descoberta" por conta própria |
+| `claim` | Só para contar um achado que já tem arquivo em `claims/`: o nome do arquivo, sem `.yaml`. Aí o selo é o do arquivo |
+| `photos` | Sempre três, nesta ordem. As datas andam para a frente |
+| `date` | O dia em que a foto foi tirada, e não o de hoje. Vale `1898`, `1898-05` ou `1898-05-12`. No cartão desenhado com números, é o dia em que o número foi publicado ou lido |
+| `file` | WebP, de 400 a 1.200 pixels de largura e **até 120 KB**. Foto lisa, sem nada para ver, não passa |
+| `phrase` | Uma frase por foto, até 90 letras, sem nome de catálogo |
+| `question` | Uma pergunta, até 90 letras. É ela que faz a pessoa voltar amanhã |
+| `credit` | A frase oficial da fonte, sem mudar nada. Foto sem licença clara não entra |
+| `drawn` | `true` na foto que for desenho ou simulação. A página avisa |
+| `how` | De um a quatro parágrafos curtos para "Como sabemos?", com os números e os limites |
+
+Teste da avó: em 3 segundos, sem ler nada, as três fotos dão vontade de perguntar "o que é isso?". Na página, elas ficam lado a lado no computador e uma embaixo da outra no celular, então cada uma precisa funcionar pequena, com cerca de 350 por 220 pixels. Deixe o assunto no meio.
+
+## O site
+
+`tools/daily/for-site.sh` traz as histórias antes da montagem. Sem elas, o site é montado do mesmo jeito. A página principal mostra a história mais nova de cada projeto, e `/today/#<dia>` mostra os dias guardados.
+
+Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/daily/`: `npm run build:sample`, de dentro de `site/`. Para as fotos do PR, com as histórias no lugar: `npm run capture -- today`.
+
+## Depois do ZTF
+
+Conferido em 28/12/2026, nas páginas oficiais:
+
+- **ZTF:** a fase atual vai [até 31/12/2026](https://www.ztf.caltech.edu/ztf-public-releases.html), com verba para [2025 e 2026](https://www.ztf.caltech.edu/new/nsf-funds-ztf-to-work-with-vera-rubin.html). Um [parceiro novo](https://www.ztf.caltech.edu/new/dza-joins-ztf.html) entrou em abril de 2026. Não achamos nenhum texto oficial sobre 2027. Mesmo que o telescópio pare, as noites já fotografadas continuam se abrindo até 1º de março de 2027.
+- **Rubin:** os alertas são públicos, com o recorte em volta de cada um. [As fotos inteiras ficam fechadas por dois anos](https://rubinobservatory.org/for-scientists/data-policy), e o Rubin não dá acesso a quem não tem direito aos dados, nem depois disso.
+
+| O que usa o ZTF hoje | O Rubin pode entrar no lugar? |
+| --- | --- |
+| Testemunha e Estrelas, a foto de "agora" | Sim, pelos alertas. A fonte já está provada |
+| A noite que se abriu, e a busca da Testemunha nas fotos inteiras | Não. Vai precisar de outro arquivo aberto, ainda não escolhido |
+| Asteroides, a busca nas fotos antigas | Não precisa: o que o ZTF já abriu continua aberto |
+
+## O acervo
+
+Cada módulo guarda pelo menos 14 histórias prontas em `modules/<pasta>/daily/archive/<nome>/`, cada uma com `story.json`, no mesmo formato e sem `day`, e as três fotos. O robô usa em ordem alfabética, sem repetir até acabar a lista.
+
+Para conferir uma história no PC, sem publicar nada:
+
+```
+uv run --no-project --with pillow python -X utf8 tools/daily/robot.py check <pasta da história>
+```

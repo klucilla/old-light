@@ -22,25 +22,25 @@ data:
     detail: 'Table 1, row a/R*. The seven values equal the orbit in solar radii to the last digit. The radius ratios in the same table are close to the planet size in solar radii too'
 reproduce: uv run python -m planets.slips
 confirmed_by:  # one page for each planet, all read on 28 December 2026
-  - who: Exoplanet.eu, page of K2-43 b
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_43_b--7312/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-43 c
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_43_c--7313/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-168 b
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_168_b--7314/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-168 c
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_168_c--7315/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-198 b
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_198_b--7316/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-198 c
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_198_c--7317/
     date: 2026-12-28
-  - who: Exoplanet.eu, page of K2-198 d
+  - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_198_d--7318/
     date: 2026-12-28
 could_be_wrong:

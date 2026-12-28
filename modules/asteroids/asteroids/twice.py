@@ -15,7 +15,7 @@ import os
 import subprocess
 import sys
 
-from .adopt import CUTS, HUNTS, WORK
+from .adopt import CUTS, HUNTS, SBDB, WORK, ask
 from .alone import main, slug
 from .disk import SUMS, disk
 
@@ -51,13 +51,23 @@ def reread(sums: dict[str, str]) -> list[str]:
     return [f"file {f} is not what it was in the first run" for f, total in sums.items() if hashlib.sha256(disk(CUTS / f)).hexdigest() != total]
 
 
+def orbit(name: str) -> tuple:
+    """Which orbit JPL gives today. The two runs need the same one."""
+    o = json.loads(ask(SBDB, {"sstr": name}))["orbit"]
+    return o["orbit_id"], o["soln_date"]
+
+
 def twice(name: str) -> bool:
+    before = orbit(name)
     for turn in (0, 1):
         for old in (WORK / "twice" / str(turn)).glob(f"{slug(name)}-*"):
             old.unlink()
         print(f"--- {name}, run {turn + 1}", flush=True)
         subprocess.run([sys.executable, "-u", "-X", "utf8", "-W", "ignore", "-m", "asteroids.twice", name, str(turn)], check=True,
                        env={**os.environ, "CUTS": AGAIN if turn else CUTS.name})  # fmt: skip
+    if orbit(name) != before:  # looked at before the tables are compared, and whatever they say
+        print(f"{name}: JPL changed the orbit during the two runs. Both are done again", flush=True)
+        return twice(name)
     sums = json.loads((WORK / "twice" / "0" / f"{slug(name)}-sums.json").read_text("utf8"))
     wrong = differences(name) + reread(sums)
     if wrong:

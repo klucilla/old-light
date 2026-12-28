@@ -86,7 +86,10 @@ def third() -> None:
     file = WORK / "third-proof.json"
     if file.exists():
         sys.exit("the three were already drawn")  # JPL's list changes with time, and a second draw could give others
-    names = pool()
+    drawn = WORK / "third-pool.json"
+    if not drawn.exists():  # a draw that was interrupted goes on with the same list
+        drawn.write_text(json.dumps(pool()), "utf8")
+    names = json.loads(drawn.read_text("utf8"))
     random.Random(SEED).shuffle(names)
     t, kept, seen = table(), [], []
     middle = centres(t)

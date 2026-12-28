@@ -12,7 +12,7 @@ import json
 import numpy as np
 from astropy.io import fits
 
-from .adopt import BAD, CUTS, HUNTS, SHIFTS, WORK, Cut, body, cut, horizons, offsets, patient, shifted
+from .adopt import BAD, CUTS, HUNTS, SHIFTS, WORK, Cut, body, cut, horizons, keep, offsets, patient, shifted
 from .disk import disk
 from .exposures import FILTERS, table
 from .fetch import IBE
@@ -26,10 +26,9 @@ def plain(x: dict, ra: float, dec: float):
     """The same square of the photo itself, with nothing subtracted, or None."""
     file = CUTS / f"plain-{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{SIDE}.fits"
     if not file.exists():
-        file.parent.mkdir(parents=True, exist_ok=True)
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_o_q{x['qid']}_sciimg.fits"
-        file.write_bytes(patient(f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={SIDE}arcsec&gzip=false"))
+        keep(file, patient(f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={SIDE}arcsec&gzip=false"))
     data = disk(file)
     if not data:
         return None

@@ -65,7 +65,7 @@ The program said that all the distances in the flags come from the TESS Input Ca
 So we looked at the 22 stars of this group, one by one, in the TIC and in NASA's own references:
 
 - **17 have the distance of the TIC.**
-- **Gl 725 B** cites the TIC, but the TIC now has 3.52 parsecs and not 6.84. Still not explained.
+- **Gl 725 B** cites the TIC, but the TIC now has 3.52 parsecs and not 6.84. Explained later the same day: it is the number of an older version of the TIC, and now a [possible error](01-other-columns.md#an-old-distance-at-nasa).
 - **Four have another source:** Kepler-345, Kepler-1512 and Kepler-756 (Morton et al. 2016) and TCP J05074264+2447555 (Fukui et al. 2019, 505 ± 47 parsecs, from microlensing).
 
 These 5 planets went from "already known" to "mixed" in the two tables of the hunt.

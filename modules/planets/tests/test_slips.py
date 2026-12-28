@@ -23,6 +23,7 @@ OWN_FACTOR = {
     "Ross 458 (AB)b": 0.1,
     "WASP-91 b": 1.798581 / 2.798581,
     "TOI-1408 b": 1,  # half a second in 4.4 days, see the test below
+    "Gl 725 B c": 6.842357 / 3.5231,
     ("HD 48948 b", "temp_calculated"): 957 / 715,
     ("HD 48948 c", "temp_calculated"): 553 / 413,
     ("HD 48948 d", "temp_calculated"): 349 / 261,
@@ -123,12 +124,14 @@ def test_the_same_row_already_says_that_something_is_wrong():
     assert 0.001294 < 0.3 * 0.0563 / 9.9  # LHS 1610 b
     # The orbit in radii of the star:
     assert 75.2 < 0.7 * 0.591 * 215.03 / 1.06  # TIC 279401253 c
+    # The listed distance, and the one that the parallax gives:
+    assert 6.842357 > 1.9 * 1000 / 285.2  # Gl 725 B c
 
 
 def test_the_large_flags_all_have_a_verdict():
     table = rows("01-sources")
     assert len(table) == 134
-    assert Counter(r["verdict"] for r in table)["possible error"] == 34
+    assert Counter(r["verdict"] for r in table)["possible error"] == 35
     claims = {r["claim"] for r in rows() + rows("01-other-quantity")}
     assert {r["note"] for r in table if r["verdict"] == "possible error"} <= claims
 

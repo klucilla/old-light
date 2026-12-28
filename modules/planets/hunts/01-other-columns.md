@@ -167,10 +167,10 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 | Verdict | Flags |
 | --- | --- |
-| Possible error | 33 |
+| Possible error | 34 |
 | Mixed papers, each one agrees with itself | 36 |
 | Explained by a definition, a limit, rounding or another object, or seen before the rule | 29 |
-| Already known | 19 |
+| Already known | 18 |
 | Source of the number not found | 15 |
 | Not read | 1 |
 
@@ -213,9 +213,18 @@ Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
 - **Errata:** Crossref has none for the papers that we could look up.
 - **Did somebody see it before?** We asked ADS about each planet, together with the names of the catalogs, on 28 December 2026. Only the titles were read, and at most the first 12 answers of each. Eleven of those papers use the catalogs, and we searched their text for words like "wrong" and "typo" next to our planets. Nothing. The list of errors in papers of NASA and the proposals of the Open Exoplanet Catalogue have nothing either. The Issues of that catalogue are turned off. Somebody may have told the catalogs in private.
 
+### An old distance at NASA
+
+**Gl 725 B, one of the nearest stars with a planet.** NASA lists 6.84 parsecs, and the star is at 3.52. We had called this row "already known", like the other distances of the TESS Input Catalog (TIC). It is not the same case: today the TIC has 3.52. On 28 December 2026 we looked for the origin.
+
+- **Where 6.84 came from.** Versions 7 (2018), 8 (2019) and 8.1 of the TIC list 6.8423567 for this star, TIC 392572237, with no parallax. Versions 8 and 8.1 have the star twice, and the second entry, from Gaia, has 3.52247. After that the authors joined the pairs of this kind ([Paegert et al. 2021](https://arxiv.org/abs/2108.04778), section 3.1.2), and now the first entry has 3.52247 too. NASA keeps the number from before.
+- **Proofs that do not need the TIC.** The parallax in the same row gives 3.51. The other star of the pair is on the same page at 3.5214. [The paper of the planet](https://arxiv.org/abs/2601.22815) says 3.5231. Gaia DR2 and DR3 give 3.52.
+- **Who noticed.** The authors of the TIC corrected their own catalog, and the credit for that is theirs. The page of the star at NASA has no warning, unlike the one of GJ 411. The list of errors in papers and ADS have nothing. So the possible error is only the copy at NASA: [planets-nasa-old-distance](../../../claims/planets-nasa-old-distance.yaml).
+- **Not known:** how the TIC got 6.84 in 2018, and whether other rows of NASA keep a number that the TIC corrected later. The other 17 stars of the group have today the same distance in both.
+
 ### Already known
 
-**Distances from the TESS Input Catalog (TIC) v8.** 24 planets of 18 stars. Our first text said 29 planets of 22 stars. The [draw](01-sample.md) showed that the distances of Kepler-345, Kepler-1512, Kepler-756 and TCP J05074264+2447555 come from other papers, so they went to "mixed". For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
+**Distances from the TESS Input Catalog (TIC) v8.** 23 planets of 17 stars. Our first text said 29 planets of 22 stars. The [draw](01-sample.md) showed that the distances of Kepler-345, Kepler-1512, Kepler-756 and TCP J05074264+2447555 come from other papers, so they went to "mixed". For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. Gl 725 B was in this group too, and left it on 28 December 2026: see [its own case](#an-old-distance-at-nasa). For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
 
 **Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
 

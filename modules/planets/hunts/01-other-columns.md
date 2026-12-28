@@ -240,7 +240,8 @@ Read later on 28 December 2026. One is still closed: FN Lyr b, in a journal that
 - **Where 6.84 came from.** Versions 7 (2018), 8 (2019) and 8.1 of the TIC list 6.8423567 for this star, TIC 392572237, with no parallax. Versions 8 and 8.1 have the star twice, and the second entry, from Gaia, has 3.52247. After that the authors joined the pairs of this kind ([Paegert et al. 2021](https://arxiv.org/abs/2108.04778), section 3.1.2), and now the first entry has 3.52247 too. NASA keeps the number from before.
 - **Proofs that do not need the TIC.** The parallax in the same row gives 3.51. The other star of the pair is on the same page at 3.5214. [The paper of the planet](https://arxiv.org/abs/2601.22815) says 3.5231. Gaia DR2 and DR3 give 3.52.
 - **Who noticed.** The authors of the TIC corrected their own catalog, and the credit for that is theirs. The page of the star at NASA has no warning, unlike the one of GJ 411. The list of errors in papers and ADS have nothing. So the possible error is only the copy at NASA: [planets-nasa-old-distance](../../../claims/planets-nasa-old-distance.yaml).
-- **Not known:** how the TIC got 6.84 in 2018, and whether other rows of NASA keep a number that the TIC corrected later. The other 17 stars of the group have today the same distance in both.
+- **Other rows of NASA:** compared later the same day in [hunt 4](04-old-distances.md). Two more stars, Kepler-633 and Kepler-636.
+- **Not known:** how the TIC got 6.84 in 2018. The other 17 stars of the group have today the same distance in both.
 
 ### Already known
 

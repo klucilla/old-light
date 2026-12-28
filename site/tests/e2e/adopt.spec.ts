@@ -8,14 +8,19 @@ interface Piece { id: string; name: string; weights: number[]; days: string[] }
 interface Queue { looked: boolean; first: number; example: Piece; pieces: Piece[]; later: Piece[] }
 type Sent = { piece: string; seen: boolean };
 
-/** The page with the example in the place of every asteroid. `full` is what the server says is complete. */
-async function visit(page: Page, { full = () => [] as string[], on = (): boolean => true, path = 'adopt/' } = {}) {
+/**
+ * The page with the example in the place of every asteroid. `full` is what the server says is complete.
+ * `looks` is how many people have looked at each one. Without it, the server is the first version, which does not say.
+ */
+async function visit(page: Page, { full = () => [] as string[], on = (): boolean => true, path = 'adopt/', looks = undefined as ((q: Queue) => Record<string, number>) | undefined } = {}) {
   const sent: Sent[] = [], asked: string[] = [], errors: string[] = [];
-  let queue!: Queue;
+  let queue!: Queue, came!: () => void;
+  const arrived = new Promise<void>((done) => (came = done)); // the page asks for the queue and for the server at the same time
   page.on('request', (r) => asked.push(`${r.url()} ${r.postData() ?? ''}`));
   page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/data/adopt/queue.json', async (route) => {
     queue = (await (await route.fetch()).json()) as Queue;
+    came();
     const hide = (p: Piece) => ({ ...p, weights: queue.example.weights, days: queue.example.days });
     await route.fulfill({ json: { ...queue, pieces: queue.pieces.map(hide), later: (queue.later ?? []).map(hide) } });
   });
@@ -27,9 +32,11 @@ async function visit(page: Page, { full = () => [] as string[], on = (): boolean
     if (!on()) return route.abort();
     const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' };
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    if (route.request().url().endsWith('/done')) return route.fulfill({ headers, json: { done: full() } });
-    sent.push(route.request().postDataJSON() as Sent);
-    return route.fulfill({ headers, json: { kept: true } });
+    if (looks) await arrived;
+    if (route.request().url().endsWith('/done')) return route.fulfill({ headers, json: { done: full(), ...(looks ? { looks: looks(queue) } : {}) } });
+    const got = route.request().postDataJSON() as Sent;
+    sent.push(got);
+    return route.fulfill({ headers, json: { kept: true, ...(looks ? { look: (looks(queue)[got.piece] ?? 0) + 1 } : {}) } });
   });
   await page.goto(path);
   return { sent, asked, errors, queue: () => queue };
@@ -101,6 +108,8 @@ test.describe('without movement', () => {
     await page.reload();
     await expect.poll(() => sent.length).toBe(1);
     expect(sent[0]!.seen).toBe(false);
+    // The server has it. The page takes it off the list when the reply arrives, a moment later
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('old-light-adopt-waiting'))).toBe('[]');
     await page.reload();
     await step(page, 'choose');
     expect(sent).toHaveLength(1);
@@ -142,6 +151,41 @@ test.describe('without movement', () => {
     await page.reload();
     await expect(page.locator('h1')).toContainText(/That is all for today|Por hoje acabou/);
   });
+
+  const HOW_MANY = /ha(ve|s) already looked|Nobody has looked|You are the first person|You are number|já olh|Ninguém olhou|Você é a/;
+  test('adopt: says who is the first to look, when the server confirms', async ({ page }) => {
+    await visit(page, { path: 'adopt/?lang=en', looks: () => ({}) });
+    await step(page, 'choose');
+    await expect(page.locator('.rock small')).toHaveText(Array(3).fill('Nobody has looked yet'), { useInnerText: true });
+    await look(page);
+    await expect(page.locator('.note')).toHaveText('You are the first person to look', { useInnerText: true });
+    await press(page, 'no');
+    await expect(page.locator('h1')).toHaveText('You are the first person to look here', { useInnerText: true });
+  });
+
+  test('adopt: says how many have looked, and the number of this visitor', async ({ page }) => {
+    await visit(page, { path: 'adopt/?lang=pt', looks: (q) => Object.fromEntries(q.pieces.map((p) => [p.id, 2])) });
+    await step(page, 'choose');
+    await expect(page.locator('.rock small')).toHaveText(Array(3).fill('2 de 5 já olharam'), { useInnerText: true });
+    await look(page);
+    await expect(page.locator('.note')).toHaveText('2 de 5 já olharam', { useInnerText: true });
+    await press(page, 'yes');
+    await expect(page.locator('h1')).toHaveText('Você é a 3ª das cinco pessoas que olham aqui', { useInnerText: true });
+  });
+
+  for (const [when, on] of [['is off', () => false], ['does not say', () => true]] as const)
+    test(`adopt: not a word about how many have looked when the server ${when}`, async ({ page }) => {
+      await visit(page, { on });
+      await step(page, 'choose');
+      expect(await page.locator('main').innerText()).not.toMatch(HOW_MANY);
+      await look(page);
+      expect(await page.locator('main').innerText()).not.toMatch(HOW_MANY);
+      await press(page, 'no');
+      await step(page, 'paper');
+      await page.waitForTimeout(500);
+      await expect(page.locator('h1')).toContainText(/among the first people|entre as primeiras pessoas/);
+      expect(await page.locator('main').innerText()).not.toMatch(HOW_MANY);
+    });
 
   test('adopt speaks both languages, and explains itself', async ({ page }) => {
     await visit(page, { path: 'adopt/?lang=en' });

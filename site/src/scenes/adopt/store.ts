@@ -23,22 +23,26 @@ export const mine = () => read<string[]>(MINE, []);
 export const taught = () => read(TAUGHT, false);
 export const teach = () => write(TAUGHT, true);
 
-/** Pieces that five people have already answered. Empty when the server does not answer in time. */
-export async function done(): Promise<string[]> {
-  if (!API) return [];
+/** The pieces that five people have already answered, and how many people answered each one. No `looks`, no word about it on the page. */
+export interface Said { done: string[]; looks?: Record<string, number> }
+/** What the server says. Empty when it does not answer in time. */
+export async function said(): Promise<Said> {
+  if (!API) return { done: [] };
   try {
     const r = await fetch(`${API}/done`, { signal: AbortSignal.timeout(2500), credentials: 'omit' });
-    return r.ok ? ((await r.json()) as { done: string[] }).done : [];
+    return r.ok ? ((await r.json()) as Said) : { done: [] };
   } catch {
-    return [];
+    return { done: [] };
   }
 }
 
-let sending = false;
+/** Which answer mine was, for each piece: 1 is the first. Only the server knows. */
+const number = new Map<string, number>();
+let sending: Promise<void> | undefined;
 /** Sends what is waiting, one at a time. What the server refuses for good is dropped, and the rest waits for the next visit. */
-export async function flush(): Promise<void> {
-  if (!API || sending) return;
-  sending = true;
+export const flush = (): Promise<void> => (sending ??= send().finally(() => (sending = undefined)));
+async function send(): Promise<void> {
+  if (!API) return;
   try {
     for (let next = read<Answer[]>(WAITING, [])[0]; next; next = read<Answer[]>(WAITING, [])[0]) {
       const r = await fetch(`${API}/answer`, {
@@ -47,13 +51,15 @@ export async function flush(): Promise<void> {
       });
       if (!r.ok && r.status !== 400) break;
       write(WAITING, read<Answer[]>(WAITING, []).slice(1));
+      const { look } = (await r.json()) as { look?: number };
+      if (look) number.set(next.piece, look);
     }
-  } catch { /* the server is off */ } finally {
-    sending = false;
-  }
+  } catch { /* the server is off */ }
 }
-export function answer(piece: string, seen: boolean): void {
+/** Keeps the answer and sends it. Gives which answer it was, or nothing when the server did not say. */
+export async function answer(piece: string, seen: boolean): Promise<number | undefined> {
   write(MINE, [...mine(), piece]);
   if (API) write(WAITING, [...read<Answer[]>(WAITING, []), { piece, seen }]);
-  void flush();
+  await flush();
+  return number.get(piece);
 }

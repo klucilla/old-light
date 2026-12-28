@@ -1,6 +1,6 @@
 """Does every source of the daily stories answer from where this runs? Real questions, and the answer has to make sense.
 
-Run by .github/workflows/probe-sources.yml, inside GitHub, and by hand on a PC: python tools/daily/probe.py
+Run by .github/workflows/probe-sources.yml, inside GitHub, and by hand on a PC: python tools/daily/probe.py [Worlds]
 One worker per site, one request at a time in each, so no site ever sees more than one connection.
 """
 import base64
@@ -83,6 +83,20 @@ def alerce_ztf_stamp():
     return ', '.join(f"{k} {picture(get('https://avro.alerce.online/get_stamp', {'oid': STATE['oid'], 'candid': STATE['candid'], 'type': k, 'format': 'png'}))}" for k in ('science', 'template'))
 
 
+def alerce_ztf_fits():
+    return picture(get('https://avro.alerce.online/get_stamp', {'oid': STATE['oid'], 'candid': STATE['candid'], 'type': 'science', 'format': 'fits'}))
+
+
+def vsx(base):
+    def ask():
+        text = get(f'https://{base}/viz-bin/asu-tsv', {'-source': 'B/vsx/vsx', '-out.max': 50, '-out': 'OID,Name,RAJ2000,DEJ2000,Type,max,min', 'max': '<8', 'min': '>14', 'V': '==0'}).decode('utf-8', 'replace')
+        rows = [line for line in text.splitlines() if line.strip() and not line.startswith('#')][3:]
+        if not rows:
+            raise ValueError(text[:80])
+        return f"{len(rows)} known variable stars, the first is {rows[0].split(chr(9))[1].strip()}"
+    return ask
+
+
 def alerce_rubin():
     base = 'https://api-lsst.alerce.online/'
     items = js(base + 'object_api/list_objects', {'survey': 'lsst', 'n_det': 3, 'order_by': 'lastmjd', 'order_mode': 'DESC', 'page_size': 5})['items']
@@ -154,15 +168,50 @@ def perseverance():
     return f"{r['total_images']} raw photos, newest of sol {photo['sol']}, {photo['date_taken_utc'][:10]}, {picture(get(photo['image_files']['medium']))}; rover at {path['lon']:.4f}, {path['lat']:.4f}"
 
 
+def landing():
+    r = js('https://mars.nasa.gov/rss/api/', {'feed': 'raw_images', 'category': 'mars2020', 'feedtype': 'json', 'ver': '1.2', 'num': 100, 'page': 0, 'order': 'sol asc', 'search': 'LCAM'})
+    photo = r['images'][0]
+    return f"{len(r['images'])} photos of the descent in the list, the first of sol {photo['sol']}: {picture(get(photo['image_files']['medium']))}"
+
+
+def whole_path():
+    stops = js('https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json')['features']
+    if len(stops) < 100:
+        raise ValueError(f'only {len(stops)} stops')
+    return f"{len(stops)} stops of the rover, from sol {stops[0]['properties']['sol']} to {stops[-1]['properties']['sol']}"
+
+
+ORBIT = 'ESP_058930_1985_COLOR'  # HiRISE, from before the landing
+
+
+def orbit_list():
+    r = js('https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_uncontrolled_observations/items', {'bbox': '77.2325,18.4354,77.2329,18.4358', 'datetime': '2005-01-01T00:00:00Z/2021-02-18T00:00:00Z', 'limit': 100})
+    one = next((f for f in r['features'] if ORBIT in f['id']), None)
+    if not one:
+        raise ValueError(f"{ORBIT} is not among {[f['id'] for f in r['features']][:5]}")
+    return f"{len(r['features'])} photos from orbit before the landing, {one['id']} of {str(one['properties'].get('datetime') or one['properties'].get('start_datetime'))[:10]}"
+
+
+def orbit_piece():
+    url = f'https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/{ORBIT}/{ORBIT}.tif'
+    with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT, 'Range': 'bytes=0-65535'}), timeout=60) as r:
+        if r.status != 206:  # the whole file is 907 MB: never read it
+            raise ValueError(f'HTTP {r.status}, and not a piece')
+        body, whole = r.read(65536), r.headers['Content-Range']
+    if body[:3] != b'II+' or len(body) != 65536:
+        raise ValueError(f'{len(body)} bytes, {body[:8]!r}')
+    return f'HTTP 206, {len(body)} bytes of a BigTIFF, {whole}'
+
+
 def hips(survey, ra, dec, fov, extra=None):
     return lambda: picture(get('https://alasky.cds.unistra.fr/hips-image-services/hips2fits', {'hips': survey, 'ra': ra, 'dec': dec, 'fov': fov, 'width': 300, 'height': 300, 'format': 'jpg', **(extra or {})}))
 
 
 def lroc():
-    text = get('https://lroc.im-ldi.com/news').decode('utf-8', 'replace')
-    if 'LROC' not in text:
+    text = get('https://lroc.im-ldi.com/news_tags/PDS%20Release').decode('utf-8', 'replace')
+    if 'PDS' not in text:
         raise ValueError(text[:80])
-    return f'news page, {len(text) / 1000:.0f} kB'
+    return f'page of the releases, {len(text) / 1000:.0f} kB'
 
 
 SITES = [
@@ -171,17 +220,21 @@ SITES = [
     [('Planets', 'Open Exoplanet Catalogue', oec)],
     [('Witness', 'IRSA: which ZTF nights opened', ztf_nights), ('Witness', 'IRSA: a ZTF photo', ztf_photo)],
     [('Witness', 'Bright Transient Survey', bts)],
-    [('Witness, Stars', 'ALeRCE: ZTF alerts', alerce_ztf), ('Witness, Stars', 'ALeRCE: ZTF stamps', alerce_ztf_stamp)],
+    [('Witness, Stars', 'ALeRCE: ZTF alerts', alerce_ztf), ('Witness, Stars', 'ALeRCE: ZTF stamps', alerce_ztf_stamp), ('Stars', 'ALeRCE: a ZTF stamp in FITS', alerce_ztf_fits)],
     [('Witness, Stars', 'ALeRCE: Rubin alerts and stamps', alerce_rubin)],
     [('Stars', 'Harvard plates (StarGlass)', starglass)],
+    [('Stars', 'VSX, in the copy of VizieR at Harvard', vsx('vizier.cfa.harvard.edu'))],
+    [('Stars', 'VSX, in the copy of VizieR at the CDS', vsx('vizier.cds.unistra.fr'))],
     [('Asteroids', 'JPL small-body database', sbdb)],
     [('Asteroids', 'JPL Horizons', horizons)],
     [('Asteroids', 'SkyBoT', skybot)],
-    [('Worlds', 'Perseverance photos and path', perseverance)],
-    [('Worlds', 'LROC news', lroc)],
+    [('Worlds', 'Perseverance photos and path', perseverance), ('Worlds', 'Perseverance: every stop of the path', whole_path), ('Worlds', 'Perseverance: the descent', landing)],
+    [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
+    [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
+    [('Worlds', 'LROC releases', lroc)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
-    [('All', 'STScI: Palomar plates', lambda: picture(get('https://archive.stsci.edu/cgi-bin/dss_search', {'v': 'poss1_red', 'r': 180, 'd': 20, 'e': 'J2000', 'h': 5, 'w': 5, 'f': 'gif'}, timeout=120)))],
+    [('Planets, Stars', 'STScI: Palomar plates', lambda: picture(get('https://archive.stsci.edu/cgi-bin/dss_search', {'v': 'poss1_red', 'r': 180, 'd': 20, 'e': 'J2000', 'h': 5, 'w': 5, 'f': 'gif'}, timeout=120)))],
 ]
 
 
@@ -205,8 +258,12 @@ def ask(checks):
 
 
 def main():
-    with cf.ThreadPoolExecutor(len(SITES)) as pool:
-        rows = [row for part in pool.map(ask, SITES) for row in part]
+    only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
+    sites = [s for s in ([c for c in site if only in c[0]] for site in SITES) if s]
+    if not sites:
+        sys.exit(f'no source for {only!r}')
+    with cf.ThreadPoolExecutor(len(sites)) as pool:
+        rows = [row for part in pool.map(ask, sites) for row in part]
     lines = ['| | For | Source | Seconds | Tries | Answer |', '| --- | --- | --- | ---: | ---: | --- |']
     lines += [f"| {'yes' if ok else 'NO'} | {module} | {name} | {spent:.1f} | {tries} | {said} |" for ok, module, name, spent, said, tries in rows]
     text = f"{sum(r[0] for r in rows)} of {len(rows)} answered, {NOW:%Y-%m-%d %H:%M} UTC\n\n" + '\n'.join(lines) + '\n'

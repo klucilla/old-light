@@ -40,3 +40,6 @@ planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,HD 48948 d,temp_calculated,349
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,HD 48948 c,eccentricity,0.55,no unit,2024-06-27,0.11,no unit,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,HD 48948 d,eccentricity,0.055,no unit,2024-06-27,0.13,no unit,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-nasa-old-distance,NASA Exoplanet Archive,Gl 725 B c,Gl 725 B c,sy_dist,6.84235700,parsecs,2026-08-20,3.5231,parsecs,Ould-Elhkim et al. 2026,https://arxiv.org/abs/2601.22815,paper
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-636 b,Kepler-636 b,sy_dist,310.30100000,parsecs,2016-05-06,497.466,parsecs,TESS Input Catalog at MAST,https://arxiv.org/abs/2108.04778,table
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-633 b,Kepler-633 b,sy_dist,680.54000000,parsecs,2016-05-06,933.377,parsecs,TESS Input Catalog at MAST,https://arxiv.org/abs/2108.04778,table
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-633 c,Kepler-633 c,sy_dist,680.54000000,parsecs,2021-12-05,933.377,parsecs,TESS Input Catalog at MAST,https://arxiv.org/abs/2108.04778,table

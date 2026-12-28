@@ -9,6 +9,7 @@ Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos 
 - Cada projeto roda separado, com o próprio limite de tempo. Se uma fonte cair, as outras quatro saem.
 - Confere cada história antes de publicar. A que não passar fica fora, e o site continua com a última, com a data dela.
 - Guarda as tabelas e as histórias na branch `daily`, com histórico, e as fotos na branch `daily-photos`, sempre em um commit só, reescrito. Nada disso entra na `main`. **Só o robô escreve nessas duas.**
+- As fotos do acervo de Planetas e Estrelas ficam fora do arquivo do release, porque têm dono ([DATA.md](../DATA.md)). As de Mundos entram.
 - As fotos guardadas somam no máximo 200 MB. Quando passar disso, saem as fotos dos dias mais antigos. O texto, as datas e os links desses dias ficam.
 
 As fontes já provadas de dentro do GitHub estão em `tools/daily/probe.py`. Fonte nova entra lá primeiro, e o coletor só é escrito depois que ela responder.

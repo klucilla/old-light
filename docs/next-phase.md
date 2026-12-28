@@ -1,5 +1,21 @@
 # Próxima fase
 
+## Respostas do dono (28/12/2026)
+
+Texto do dono, copiado sem mudar nada.
+
+> 1. Servidor do "Adote": SIM. Podem publicar a versão nova do Worker old-light-adopt na minha conta da Cloudflare. Só esse Worker, sem mexer no banco nem em mais nada da conta. Depois confiram /done e a página no celular, sem deixar resposta de teste no banco de verdade. Se algo falhar, voltem para a versão anterior e me contem.
+>
+> 2. luz-4: SIM às três diferenças propostas em 2025-dd1.md: as primeiras 30 fotos, o período de março de 2018 a fevereiro de 2025 sem o limite das 60 melhores, e só fotos em que a etapa 4 tem com o que comparar. O filtro de estrelas fica fora. Os limites para passar não mudam. Registrem o meu sim e enviem a regra antes do sorteio.
+>
+> 3. luz-4, mais uma regra, escrita também antes do sorteio: se a prova passar, o pedido ao MPC só segue com pelo menos 2 posições do 2025 DD1, em noites diferentes, confirmadas pelas duas medidas. Só as confirmadas entram no texto e na tabela. Eu leio o texto de novo antes de enviar.
+>
+> 4. IRSA fora do ar: esperem, com pausas cada vez maiores, e retomem de onde pararam. Nada de consulta pesada lá. A luz-4 e a luz-2 não usam o IRSA ao mesmo tempo.
+>
+> 5. A página "Hoje" vem primeiro. A noite diferente por visitante, na placa de vídeo, fica para depois da PARADA 5: a medição de vocês mostrou que ela quase não ajuda na conta.
+>
+> PARADA 4 e PARADA 5 continuam iguais.
+
 ## Vitrine diária (28/12/2026)
 
 Texto do dono, copiado sem mudar nada. O contrato do robô com cada módulo está em [daily.md](daily.md).
@@ -103,6 +119,8 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
   - três asteroides novos, com órbita de código 0, sorteados só entre os que estavam de 5 a 10 graus da linha da Via Láctea nas fotos, com no máximo duas fotos por noite.
 
   Cada um precisa de pelo menos 5 posições aprovadas nos quatro passos. Os outros limites não mudam. Se não passar, para de vez: o pedido ao MPC não sai, e `hunts/2025-dd1.md` conta por quê.
+
+  **Encerrado em 28/12/2026: a terceira prova não passou.** Dois dos três asteroides passaram. O 45655 teve duas posições além de 3 erros, e o limite era uma. O 2025 DD1 não foi medido, e o pedido ao MPC não sai. [A história inteira](../modules/asteroids/hunts/2025-dd1.md).
 - **Pesquisa liberada para todas as sessões.** As regras estão no `CLAUDE.md`, em "Regras comuns".
 - **luz-5** pode ficar parada. A mancha nova 20-5 da Lua fica só no registro, porque nenhum dos três selos é honesto para ela.
 - Depois, a Rodada 4 segue.

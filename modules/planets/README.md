@@ -31,11 +31,14 @@ A flag means a possible error. The table joins numbers from different papers, so
 
 [hunts/01-sample.md](hunts/01-sample.md) tests the 302 flags of hunt 1 that only a program had judged. 30 were drawn and read in their sources. No slip was hidden.
 
+[hunts/04-old-distances.md](hunts/04-old-distances.md) compares NASA's distances with the catalog that they came from, as it is today. 4,480 stars, and three have an old number.
+
 ```powershell
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
 uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
 uv run python -m planets.slips           # the rows behind the claims, beside their papers. Needs no download
 uv run python -m planets.density         # hunt 2, with its false alarm
+uv run python -m planets.distances       # hunt 4. First: python -m planets.distances get a, and later get b
 uv run python -m planets.labels          # masses that lost their label on the way from NASA
 uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
 ```

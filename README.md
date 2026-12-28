@@ -65,7 +65,7 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | 17 planets, in three catalogs, with a number that belongs to something else. One has the mass of its neighbor. In another, the size went into the box of the mass. In a third, the spin of a dead star became the year of its companion | **Possible error.** Not sent yet. [Check it](claims/planets-other-line.yaml) |
 | Two planets with a number from before a correction in the Open Exoplanet Catalogue. One is listed 32% too far from its star. The other has a year that is wrong by only half a second | **Possible error.** Not sent yet. [Check it](claims/planets-oec-before-errata.yaml) |
 | Three planets of one star with numbers from before a correction in Exoplanet.eu. The nearest one is listed at 684 °C, and the corrected paper says 442 °C | **Possible error.** Not sent yet. [Check it](claims/planets-eu-before-erratum.yaml) |
-| A neighbor star with a planet that NASA lists at 22 light-years. It is at 11.5. The catalog that the number came from has corrected it, and the copy at NASA still has the old one | **Possible error.** Not sent yet. [Check it](claims/planets-nasa-old-distance.yaml) |
+| A neighbor star with a planet that NASA lists at 22 light-years. It is at 11.5. The catalog that the number came from has corrected it, and the copy at NASA still has the old one. The same happened to two far stars | **Possible error.** Not sent yet. [Check it](claims/planets-nasa-old-distance.yaml) |
 | 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
@@ -157,4 +157,4 @@ On a computer, use **Cite this repository**, on the right side of this page. A p
 
 ## License
 
-[Apache 2.0](LICENSE) for the code. Photos and data keep the license of their source, linked on each page of the site.
+[Apache 2.0](LICENSE) for the code, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for our tables and texts. Photos and data keep the license of their source. [What belongs to whom](DATA.md).

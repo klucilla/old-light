@@ -176,6 +176,33 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 "Mixed" comes from the program, from the page of the catalog, or from both. The other verdicts come from the source.
 
+### The other 495 flags
+
+Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv` has 492 rows:
+
+| Verdict | Flags | In a claim already | From a paper | From the rows of the catalogs | From the numbers alone |
+| --- | --- | --- | --- | --- | --- |
+| Possible error | 48 | 25 | 22 | 1 | 0 |
+| Mixed papers | 204 | 0 | 4 | 9 | 191 |
+| Explained | 138 | 0 | 36 | 10 | 92 |
+| Already known | 20 | 0 | 1 | 0 | 19 |
+| Source of the number not found | 21 | 0 | 18 | 3 | 0 |
+| Not read | 61 | 0 | 0 | 0 | 0 |
+
+**Most of these were not read in a paper.** The last column is a program, `planets/verdicts.py`. It says "mixed" when the row joins numbers of different papers, or when an angle fits an older orbit or an older distance of the planet. It says "explained" when the Kepler table fits the orbit apart from the star. A slip could still hide there. The column `read` of each row says where its verdict came from.
+
+**Flags that look like a digit, a decimal point or a unit came first.** 66 of the 629 have that look, and 12 were in the first pass. Of the other 54, 17 were settled with a paper, a claim or the catalogs, and 37 with the numbers alone. All the 37 are orbits in star radii at NASA, or the distance of the TESS catalog.
+
+**One rule for "possible error".** The paper has to show which number of the row is wrong, and we have to know what the listed number is: another quantity, another planet, a digit or a decimal point. When the paper shows another number and we do not know where the listed one came from, it is "source not found". That is the case of PPL 15 b, 2MASS J1839+4424 b, upsilon Andromedae d, HIP 12961 b and HAT-P-34 b. For WASP-63 b nobody opened a paper: the angle is ten times what the orbit and the distance of the same row give.
+
+**22 planets with a new possible error**, in `01-rest-errors.csv`, with what the paper prints (`published`) and the same number in the unit of the catalog (`expected`, sometimes our sum). Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
+
+- **A digit or a decimal point:** BEBOP-3 (AB)b has a period of 347 days, and the paper has 547. WASP-91 b has 1.798581, and the paper has 2.798581. HD 134113 b has an eccentricity of 0.0891, and the paper has 0.891. SCR J1214-2345 b has an orbit of 370 au, and the 3.5 arcseconds of the paper give about 37.
+- **HD 164922 d is not only a slip of the catalog.** A table of [Rosenthal et al. 2021](https://arxiv.org/abs/2105.11583) prints the numbers of planet e with the letter d. Another table of the same paper has them with the letter e.
+- **Still there on 28 December 2026:** all the rows of Exoplanet.eu and of the Open Exoplanet Catalogue. The one of NASA was seen in the file of 27 December.
+- **Errata:** Crossref has none for the papers that we could look up.
+- **Before any claim or message:** ADS was not asked about these planets one by one.
+
 ### Already known
 
 **Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
@@ -195,7 +222,7 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 - **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. [Hunt 2](02-density.md) runs the density in the other two catalogs.
 - **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
 - **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
-- **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`, and the other flags are being read.
+- **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`. The other flags are in the next section.
 - **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
 - **TOI-2374 in Exoplanet.eu** joins two objects in one entry: the planet TOI-2374 b and the variable star SBSS 1108+574. Not counted, but it is in the message.

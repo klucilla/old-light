@@ -35,9 +35,13 @@
     0.5,
     1
    ],
+   "alone": [
+    0,
+    1
+   ],
    "phrase": {
-    "en": "The probe came closer. The hole is as wide as a third of the moon.",
-    "pt": "A sonda chegou mais perto. O buraco tem um terço da largura da lua."
+    "en": "A sharper photo: the hole is as wide as a third of the moon.",
+    "pt": "Uma foto mais nítida: o buraco tem um terço da largura da lua."
    },
    "alt": {
     "en": "The same moon, sharper, with a huge crater and a mountain in the middle of it",

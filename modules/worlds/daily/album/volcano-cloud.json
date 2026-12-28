@@ -31,9 +31,9 @@
    "date": "2007-02-28",
    "raw": "https://images-assets.nasa.gov/image/PIA09248/PIA09248~orig.jpg",
    "crop": [
-    0.47,
-    0.4,
-    1
+    0.46,
+    0.28,
+    0.84
    ],
    "phrase": {
     "en": "Another probe passed by. The cloud looks like an open umbrella.",

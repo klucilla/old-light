@@ -1,7 +1,7 @@
 {
  "label": "story",
  "idea": "giant-planet",
- "cover": "before",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -55,8 +55,8 @@
    "raw": "https://images-assets.nasa.gov/image/PIA18274/PIA18274~orig.jpg",
    "crop": [
     0.5,
-    0.38,
-    0.95
+    0.44,
+    0.64
    ],
    "phrase": {
     "en": "From far away, with the rings: it looks like a small nut on the planet.",

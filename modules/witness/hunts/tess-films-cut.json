@@ -1,0 +1,18 @@
+{
+  "cut": 5.0,
+  "films": 56,
+  "ready": 56,
+  "neighbors": 6292,
+  "neighbors_that_pass": 38,
+  "false_hits_expected_from_neighbors": 0.68,
+  "first_orbits": 50,
+  "first_orbits_that_pass": 0,
+  "false_hits_expected_from_first_orbits": 0.0,
+  "films_that_show_half_of_the_planted_stars": {
+    "17.5": 40,
+    "18.5": 16,
+    "19.0": 4,
+    "19.5": 0,
+    "20.0": 0
+  }
+}

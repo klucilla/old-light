@@ -70,3 +70,8 @@ def test_one_of_two_photos_side_by_side_gets_black_sky_around_it():
     sent = cv2.imencode(".png", both)[1].tobytes()
     full = album.whole({"raw": "two.png", "alone": [0, 0.5]}, lambda url: sent)
     assert full.shape == (100, 150, 3) and (full[:, 35:115] == 200).all() and not full[:, :35].any() and not full[:, 115:].any()
+
+
+def test_every_story_says_its_idea():
+    for file in (album.HERE / "archive").glob("*/story.json"):
+        assert json.loads(file.read_text(encoding="utf-8")).get("idea"), file.parent.name

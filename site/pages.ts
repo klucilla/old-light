@@ -126,7 +126,7 @@ const ways = (confirmed: number): { what: Text; how: Text; url: string }[] => [
   { what: { en: 'Work on the code', pt: 'Mexa no código' }, how: { en: 'Everything is open, with a guide for the first step.', pt: 'Tudo é aberto, com um guia para o primeiro passo.' }, url: `${REPO}/blob/main/.github/CONTRIBUTING.md` },
 ];
 const helpHtml = (confirmed: number) => `<section class="help" id="help">
-  <div class="intro"><h2>${both({ en: 'Help us search', pt: 'Ajude a procurar' })}</h2><p>${both({ en: 'The easiest way takes two minutes and asks for no account.', pt: 'O jeito mais fácil leva dois minutos e não pede cadastro.' })}</p></div>
+  <div class="intro"><h2>${both({ en: 'Help us search', pt: 'Ajude a procurar' })}</h2><p>${both({ en: 'The easiest way takes less than a minute and asks for no account.', pt: 'O jeito mais fácil leva menos de um minuto e não pede cadastro.' })}</p></div>
   <a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
     <div class="stage">${canvas}</div>
     <div class="txt"><h3>${both({ en: 'Look for an asteroid', pt: 'Procure um asteroide' })}</h3><p>${both({ en: 'Watch old photos add up and say if you see a dot. As far as we know, nobody has looked there before.', pt: 'Veja fotos antigas se somando e diga se aparece um ponto. Até onde sabemos, ninguém olhou ali antes.' })}</p><span class="pill big-go">${both({ en: 'Start', pt: 'Começar' })}</span></div>
@@ -170,7 +170,7 @@ function home(): string {
   const also = !today ? [] : [...others.map((x) => storyLink(x, '/daily/', today.day)), ...(today.night ? [nightLink(today.night)] : [])];
   const stories = !today || !first ? '' : `<section class="today" id="today">
   <header class="intro"><h2 data-day="${today.day}"><span class="is-today">${both({ en: 'Today, ', pt: 'Hoje, ' })}</span>${both(dayName(today.day))}</h2>
-  <p>${both({ en: 'Each story is three photos: before, after and now.', pt: 'Cada história tem três fotos: antes, depois e agora.' })}</p>
+  <p>${both({ en: 'Every day a robot looks for news in the archives of the telescopes, and tells it in three photos: before, after and now.', pt: 'Todo dia, um robô procura novidade nos arquivos dos telescópios e conta em três fotos: antes, depois e agora.' })}</p>
   ${collectedHtml(today.last)}</header>
   ${storyHtml(first, { base: '/daily/', day: today.day })}
   ${also.length ? `<div class="more-today"><h3 data-day="${today.day}">${dated({ en: 'Also today', pt: 'Também hoje' }, { en: 'More stories', pt: 'Mais histórias' })}</h3><ul>${also.join('')}</ul></div>` : ''}

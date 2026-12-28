@@ -1,0 +1,37 @@
+plate,day,asteroid,mag,nearest_arcsec,seen,chance,tied,good_tie,sha256
+dsb00686,day before,Jupiter,-2.3,758.912143,False,0.0,0,False,6dbb776481a5fa31
+dsb00686,day before,Saturn,0.7,78.002049,False,0.0,0,False,3034808d3a84e65a
+dsb00686,day before,Ganymede,5.2,inf,False,0.0,0,False,b0105d3ac5a9e654
+dsb00686,day before,Io,5.7,inf,False,0.0,0,False,bf8e01ec7318128a
+dsb00686,day before,Europe,5.8,inf,False,0.0,0,False,3d76fd4fc8ca0999
+dsb00686,day before,Callisto,6.4,559.735933,False,0.0,0,False,43f18410cc607256
+dsb00686,day before,Titan,8.4,168.109344,False,0.001,0,False,6dc6a4d1639a4673
+dsb00686,day before,Rhea,9.8,62.420897,False,0.0,0,False,a54896e6491d232e
+dsb00686,day before,Nysa,10.0,130.907057,False,0.002,9,True,3a63ef063c3304ce
+dsb00686,day before,Tethys,10.3,74.183257,False,0.0,0,False,13098a88c45e7317
+dsb00686,day before,Dione,10.5,74.514494,False,0.0,0,False,9fc4442f7401008a
+dsb00686,day before,Iapetus,11.2,161.304508,False,0.001,0,False,9c6a611db1ca3315
+dsb00686,date,Jupiter,-2.3,inf,False,0.0,0,False,bb1c41ccccd4c133
+dsb00686,date,Saturn,0.7,163.253847,False,0.0,0,False,e9984a16bbe3bf22
+dsb00686,date,Ganymede,5.2,inf,False,0.0,0,False,009d6ef2e4aae010
+dsb00686,date,Io,5.7,inf,False,0.0,0,False,0e8c1ef954bca207
+dsb00686,date,Europe,5.8,inf,False,0.0,0,False,82f95ca838e992f1
+dsb00686,date,Callisto,6.4,743.864135,False,0.0,0,False,73b8a1360b928c20
+dsb00686,date,Titan,8.4,6.191714,True,0.0,0,False,27c83ce291911003
+dsb00686,date,Rhea,9.8,82.248725,False,0.0,0,False,452a714de73cd837
+dsb00686,date,Nysa,10.0,3.874228,True,0.002,8,True,33a8ba5510f1c808
+dsb00686,date,Tethys,10.3,186.51254,False,0.0,0,False,4444cc3ac4223fdd
+dsb00686,date,Dione,10.5,114.886758,False,0.0,0,False,e30b06c43251201c
+dsb00686,date,Iapetus,11.2,262.125328,False,0.001,0,False,fc2b455a4363c343
+dsb00686,day after,Jupiter,-2.3,inf,False,0.0,0,False,2c7249e3f7cef205
+dsb00686,day after,Saturn,0.7,310.90925,False,0.0,0,False,1215c83dda9a1065
+dsb00686,day after,Ganymede,5.2,inf,False,0.0,0,False,fe3b335a33fd2ac9
+dsb00686,day after,Io,5.7,inf,False,0.0,0,False,7259c544e0362fa6
+dsb00686,day after,Europe,5.8,inf,False,0.0,0,False,00b41ec838f86733
+dsb00686,day after,Callisto,6.4,inf,False,0.0,0,False,8c2002a835778e90
+dsb00686,day after,Titan,8.4,189.168192,False,0.0,0,False,f06b89b12e4420fc
+dsb00686,day after,Rhea,9.8,299.171582,False,0.0,0,False,335e6b1304459ac3
+dsb00686,day after,Nysa,10.0,276.128753,False,0.001,6,True,bdf97fe4f3950bd6
+dsb00686,day after,Tethys,10.3,295.167602,False,0.0,0,False,c7ce4b28b9ee4177
+dsb00686,day after,Dione,10.5,365.717826,False,0.001,0,False,02551fe96ebc4901
+dsb00686,day after,Iapetus,11.2,157.430666,False,0.001,0,False,35411898a86e4b5e

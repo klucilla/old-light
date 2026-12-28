@@ -21,6 +21,7 @@ from . import api, before
 from .early_check import MIDDLE, moment
 
 NEAR, BRIGHTEST, ABOVE = 8.0, 12, 0.5
+NOT_ASTEROIDS = "Comet", "Planet", "Satellite", "Dwarf Planet"  # SkyBoT lists them too, and the rule is about asteroids
 DAYS = {"day before": -1, "date": 0, "day after": 1}
 
 
@@ -44,7 +45,7 @@ def bodies(ra: float, dec: float, jd: float, wide: float) -> dict[str, tuple[flo
     out = {}
     for line in kept.read_text(encoding="utf8").splitlines():
         c = [x.strip() for x in line.split("|")]
-        if line.startswith("#") or len(c) < 6:
+        if line.startswith("#") or len(c) < 6 or c[4] in NOT_ASTEROIDS:
             continue
         h, d = [float(x) for x in c[2].split()], c[3].split()
         south = -1 if d[0].startswith("-") else 1
@@ -71,14 +72,16 @@ def check(number: str, day: str, ra: float, dec: float) -> list[dict]:
             except Exception:
                 continue  # off the glass
             place, tied, scatter = before.anchor(picture, plate, a, d)
-            if tied < 6 or scatter > 6:
-                continue
+            # The rule says nothing about a poor tie. So those count too, at the place that the archive gives, and the table says which.
+            good = tied >= 6 and scatter <= 6
+            if not good:
+                place = np.zeros(2)
             tried += 1
             file = api._file("cutout", dict(plate_id=number, solution_number=plate["solution"], center_ra_deg=a, center_dec_deg=d))
             seen, x = before.images(picture, 5), MIDDLE + place
-            near = float(np.hypot(seen[:, 0] - x[0], seen[:, 1] - x[1]).min() * before.PIXEL)
+            near = float(np.hypot(seen[:, 0] - x[0], seen[:, 1] - x[1]).min() * before.PIXEL) if len(seen) else float("inf")
             crowd = len(seen) * np.pi * (NEAR / before.PIXEL) ** 2 / before.BOX**2
-            out.append(dict(plate=number, day=when, asteroid=name, mag=m, nearest_arcsec=repr(round(near, 6)), seen=near <= NEAR, chance=round(crowd, 3), tied=tied, sha256=hashlib.sha256(file.read_bytes()).hexdigest()[:16]))
+            out.append(dict(plate=number, day=when, asteroid=name, mag=m, nearest_arcsec=repr(round(near, 6)), seen=near <= NEAR, chance=round(crowd, 3), tied=tied, good_tie=good, sha256=hashlib.sha256(file.read_bytes()).hexdigest()[:16]))
     return out
 
 
@@ -91,13 +94,18 @@ def verdict(rows: list[dict]) -> str:
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "dot":  # test 2, the dot itself: asteroids within 5 arcminutes, 8 February 1981 at 10:21 UT
+        jd = Time("1981-02-08T10:21:00").jd
+        found = bodies(63.03829, -32.87022, jd, 5 / 60)
+        print("JD", jd, "asteroids within 5 arcminutes:", found or "none")
+        sys.exit()
     number, day, ra, dec = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4])
     rows = check(number, day, ra, dec)
     for r in rows:
         print("  ", *r.values())
     for d in DAYS:
         print(d, sum(r["seen"] for r in rows if r["day"] == d), "seen of", sum(r["day"] == d for r in rows))
-    print("==>", number, verdict(rows))
+    print("==>", number, verdict(rows), "| with good ties only:", verdict([r for r in rows if r["good_tie"]]))
     if rows:
         out = Path("hunts/2026-12-sn-1981a") / f"date-{number}.csv"
         out.parent.mkdir(exist_ok=True)

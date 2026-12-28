@@ -4,7 +4,7 @@
     uv run --group build python -m stars.printed measure  # the brightest thing that is on the photo and not on the reference
 
 The rule is in hunts/2026-12-sn-1981a.md, test 1, source 3. The figure and the plates are not in the repository: see that file for where they come from.
-It never prints the distance to the dot of the Harvard plates.
+"measure" never uses the place of the dot of the Harvard plates. "distance" does, and it reads the table that "measure" left.
 """
 
 import csv
@@ -24,6 +24,7 @@ PHOTO, REFERENCE, STARS = Path("cache/web/plate1.jpeg"), Path("cache/dss/blue.fi
 FRAME = slice(300, 2895), slice(330, 2365)  # the figure inside the page, rows and columns
 RA, DEC, WIDE = 63.0411667, -32.87, 40.0  # 04h12m09.88s, -32d52m12s and the radius of the rule, in arcseconds
 YEAR = 1981.82
+DOT = 63.0382917, -32.8702222  # 04h12m09.19s, -32d52m12.8s, only for the distance
 SEEN, SAME, FAINTER = 5.0, 3.0, 1.5  # noise units, arcseconds, magnitudes
 
 
@@ -143,6 +144,11 @@ def main() -> None:
         near = np.hypot(*now[pairs[:, 0]].T)
         close = near < 300
         print(name, "tied by", len(pairs), "stars, rms east and north", repr(res.std(0).round(3)), "| within 5 arcminutes:", close.sum(), res[close].std(0).round(3), "mean", res[close].mean(0).round(3), "| faintest", mags[pairs[:, 1]].max().round(1), "| magnitudes agree within", round(spread, 2), "for", n)
+    if sys.argv[1:] == ["distance"]:  # only after the table is committed
+        rms = max(0.5, float(np.sqrt((photo[5].std(0) ** 2).mean())))
+        new = next(r for r in csv.DictReader(open("hunts/2026-12-sn-1981a/photo-1981-10-27.csv", encoding="utf8")) if r["new"] == "True")
+        e, n = (plane(np.array([float(new["ra"])]), np.array([float(new["dec"])])) - plane(np.array([DOT[0]]), np.array([DOT[1]])))[0]
+        print("from the dot to the brightest new thing:", repr(float(np.hypot(e, n))), "arcseconds; limit", repr(3.03 * float(np.hypot(2.0, rms))), "error of the photo", repr(rms))
     if sys.argv[1:] != ["measure"]:
         return
     pz, pf, _, _, pnow, _ = photo

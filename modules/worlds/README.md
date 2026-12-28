@@ -63,6 +63,7 @@ Every day a robot asks for a story of Mars in three photos: the place **before**
 uv run python -X utf8 -m worlds.daily --day 2026-12-28 --state raw/state --out raw/out   # about a minute
 uv run python -X utf8 -m worlds.arrival      # the 22 photos of the landing again, from the raw files
 uv run python -X utf8 -m worlds.shelf        # the 22 stories of the archive again
+uv run python -X utf8 -m worlds.album        # the other stories of the archive again, from the plans in daily/album/
 uv run python -X utf8 -m worlds.place        # new copies of the ground around the robot
 ```
 
@@ -71,6 +72,7 @@ uv run python -X utf8 -m worlds.place        # new copies of the ground around t
 - **When the survey does not answer.** `daily/orbit/` keeps pieces of two HiRISE photos, of 21 and 26 February 2019, 5 km wide, around the place where the rover was in December 2026. They serve until it leaves that ground. Then run `worlds.place` again. An answer that is not a piece (HTTP 206) is refused before it is read: a whole photo has 907 MB.
 - **The beam.** It comes from the attitude and the camera direction written in each photo. For 1,362 photos of the colour camera it agrees with the map's own heading: the middle 80% within 1 degree, the worst 5 degrees.
 - **After.** The landing was filmed by six cameras. The list dates these photos by the day they reached Earth, so they were picked by hand, once, and carry the day of the landing.
+- **The archive.** For the days without a new photo. 22 stories come from the rover. The others tell of other moons, the Moon, the Earth and Mars from orbit: each has a plan in `daily/album/`, with the address of the three photos and the piece we show, and `album.py` builds it. What comes next is in [daily/album/README.md](daily/album/README.md).
 - **New means new.** Only photos that reached Earth after the last story count. In a replay of 4 to 28 December 2026 this gave 6 stories in 25 days. The other days belong to the archive.
 
 ## Sources
@@ -84,6 +86,10 @@ Read on 28 December 2026.
 - **Photos from orbit.** HiRISE, prepared by the [USGS](https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_uncontrolled_observations), CC0. Credit: NASA/JPL-Caltech/UArizona.
 - **The map of the landing.** `daily/landing-map.webp` is a piece of the [Mars 2020 Terrain Relative Navigation CTX mosaic](https://doi.org/10.5066/P9GV1ND3), R. L. Fergason and others, USGS, CC0. We only made it smaller.
 - **Who did it before.** The way to unfold the colour of a grey raw photo is common knowledge among people who process these images; we learned it from [mars-raw-utils](https://github.com/MarsRaw/mars-raw-utils), MIT License. We used the idea, not the code. The form of the photo list is explained in [mars2020api](https://github.com/out-of-cheese-error/mars2020api).
+- **The other stories of the archive.** Each story.json has the page and the credit of its three photos, and we only cut and shrink them.
+  - The photos of Mars and of Hyperion are from the [NASA Image and Video Library](https://images.nasa.gov/), under the NASA rules above. Days and colour notes were read in the captions of the [JPL Photojournal](https://science.nasa.gov/photojournal/), in the copy of the [Ring-Moon Systems Node](https://pds-rings.seti.org/press_releases/). For PIA09654 the caption gives 4 April 2007 and other records give 5 April, so the page says only the month.
+  - Apollo 16: [AS16-113-18339](https://images.nasa.gov/details/as16-113-18339) and AS16-117-18841, from the [Apollo Lunar Surface Journal](https://apollojournals.org/alsj/a16/images16.html). The site from orbit is LROC M175179080, in the post [Orion, Up Close](https://lroc.im-ldi.com/posts/520), taken on 6 November 2011 according to the [archive of LROC](https://data.lroc.im-ldi.com/lroc/view_lroc/LRO-L-LROC-3-CDR-V1.0/M175179080LC). Credit: NASA/GSFC/Arizona State University.
+  - Aral Sea: [World of Change](https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/), NASA Earth Observatory, MODIS on the Terra satellite. The day is in the name of each file.
 
 ### The page
 

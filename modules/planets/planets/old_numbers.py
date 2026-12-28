@@ -37,6 +37,8 @@ ANSWER_KEY = {"TOI-2076 b", "TOI-2076 c", "TOI-2076 d", "TOI-1807 b"}
 ALREADY_KNOWN = {"TOI-2048 b"}
 Cell = tuple[str, str, str]  # the number as it is written, and its two errors
 Row = tuple[str, str | None, dict[str, Cell]]  # name, bibcode or None if the catalog gives no paper, cells
+OLD = "old"
+NOT_DEFAULT = "old, in a row that NASA replaced by a newer paper"
 
 
 def equal(listed: str, number: str, unit: str) -> bool:
@@ -117,6 +119,31 @@ def open_catalog() -> list[Row]:
     return out
 
 
+def defaults() -> set[tuple[str, str]]:
+    """(name, bibcode) of the rows that NASA shows first. The others stay there, but nobody needs their erratum."""
+    with gzip.open(ROOT / "raw" / "ps.csv.gz", "rt", encoding="utf-8") as f:
+        return {
+            (key(r["pl_name"]), (re.findall(r"abs/([^/ ]+)", r["pl_refname"]) or [""])[0])
+            for r in csv.DictReader(f)
+            if r["default_flag"] == "1"
+        }
+
+
+def elsewhere(rows: list[Row], change: dict) -> list[str]:
+    """The other papers at NASA that give the same old number for that planet. Then it may have come from them."""
+    quantity = change["quantity"].partition(",")[0]
+    return sorted(
+        {
+            bibcode or "no paper"
+            for name, bibcode, cells in rows
+            if key(name) in names(change["planet"])
+            and bibcode != change["paper"]
+            and quantity in cells
+            and equal(cells[quantity][0], change["old"], change["unit"])
+        }
+    )
+
+
 def names(planet: str) -> set[str]:
     star, letter = planet.rsplit(" ", 1)
     return {key(planet)} | ({key(f"{OTHER_NAMES[star]} {letter}")} if star in OTHER_NAMES else set())
@@ -130,7 +157,7 @@ def compare() -> tuple[list[dict], dict]:
         "Exoplanet.eu": europe(),
         "Open Exoplanet Catalogue": open_catalog(),
     }
-    out = []
+    first, out = defaults(), []
     for c in changes:
         quantity = c["quantity"].partition(",")[0]
         if quantity not in COLUMNS:
@@ -148,7 +175,8 @@ def compare() -> tuple[list[dict], dict]:
                 seen.add(listed)
                 verdict = "neither"
                 if equal(listed, c["new"], c["unit"]):
-                    verdict = "new"
+                    both = c["old"] and equal(listed, c["old"], c["unit"])
+                    verdict = "too few digits to tell" if both else "new"
                 elif not c["old"]:
                     verdict = "not the new one, and the old one was not read"
                 elif equal(listed, c["old"], c["unit"]):
@@ -161,6 +189,10 @@ def compare() -> tuple[list[dict], dict]:
                         if far(listed, plus, minus, c["old"], c["new"])
                         else "old, small change"
                     )
+                if verdict == OLD and bibcode is not None and (key(name), bibcode) not in first:
+                    verdict = NOT_DEFAULT
+                if verdict == OLD and bibcode is None and (others := elsewhere(lists["NASA Exoplanet Archive"], c)):
+                    verdict = "old, but also in " + " ".join(others)
                 out.append(
                     {
                         "catalog": catalog, "planet": c["planet"], "quantity": c["quantity"], "old": c["old"],
@@ -171,16 +203,24 @@ def compare() -> tuple[list[dict], dict]:
     return out, {"changes": changes, "lists": lists}
 
 
-def shuffled(data: dict, times: int = 1000) -> dict[str, float]:
-    """Each pair of old and new goes to a planet drawn from the whole catalog. How many "old" appear by chance?"""
+def shuffled(data: dict, only_list: bool, times: int = 1000) -> dict[str, float]:
+    """Each pair of old and new goes to another planet. How many "old" appear by chance?
+
+    The rule asks for the planets of our list. The whole catalog is a second look, because our list is short.
+    """
     draw, out = random.Random(3), {}
+    ours = set().union(*(names(c["planet"]) for c in data["changes"]))
     for catalog, rows in data["lists"].items():
         hits = tries = 0
         for c in data["changes"]:
             quantity = c["quantity"].partition(",")[0]
             if quantity not in COLUMNS or not c["old"]:
                 continue
-            cells = [r[2][quantity][0] for r in rows if quantity in r[2] and key(r[0]) not in names(c["planet"])]
+            cells = [
+                r[2][quantity][0]
+                for r in rows
+                if quantity in r[2] and key(r[0]) not in names(c["planet"]) and (key(r[0]) in ours or not only_list)
+            ]
             if not cells:
                 continue
             for listed in draw.choices(cells, k=times):
@@ -200,8 +240,9 @@ def main(write: bool) -> None:
             )
     for catalog in data["lists"]:
         print(catalog, dict(Counter(r["verdict"] for r in rows if r["catalog"] == catalog)))
-    print("Shuffled:")
-    shuffled(data)
+    for only_list in (True, False):
+        print("Shuffled, planets of the list:" if only_list else "Shuffled, whole catalog:")
+        shuffled(data, only_list)
     if write:
         with (ROOT / "hunts" / "03-compared.csv").open("w", encoding="utf-8", newline="") as f:
             table = csv.DictWriter(f, list(rows[0]), lineterminator="\n")

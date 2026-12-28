@@ -36,3 +36,21 @@ def test_the_answer_key_is_found_again() -> None:
     rows, _ = old_numbers.compare()
     found = {r["planet"] for r in rows if r["verdict"] == "answer key"}
     assert found == old_numbers.ANSWER_KEY
+
+
+def test_a_number_that_another_paper_also_gives_is_not_from_the_erratum() -> None:
+    change = {
+        "planet": "TOI-1 b",
+        "paper": "2020A",
+        "quantity": "period",
+        "old": "3.21",
+        "unit": "days",
+    }
+    rows = [
+        ("TOI-1 b", "2020A", {"period": ("3.21", "", "")}),
+        ("TOI-1 b", "2022B", {"period": ("3.2100", "", "")}),
+        ("TOI-1 b", "2023C", {"period": ("3.35", "", "")}),
+        ("TOI-1 c", "2024D", {"period": ("3.21", "", "")}),
+    ]
+    assert old_numbers.elsewhere(rows, change) == ["2022B"]
+    assert old_numbers.elsewhere(rows[:1] + rows[2:], change) == []

@@ -2,7 +2,7 @@ paper,name,notice,published,planets,read,result,note
 2013ApJ...776...10W,Wang et al. 2013,10.1088/0004-637x/778/1/84,2013-11-6,PH2 b,page,no number changed,tables 3 and 4 printed again; the row of PH2 b is equal in the two
 2013ApJ...778..185M,Masuda et al. 2013,10.1088/0004-637x/793/1/67,2014-9-5,KOI-94 c; KOI-94 d; KOI-94 e,page,changed,orbit in star radii and period of KOI-94 c and e; small
 2016ApJ...820..112K,Kipping et al. 2016,10.3847/0004-637x/822/2/118,2016-5-10,Kepler-167 b; Kepler-167 c; Kepler-167 d; Kepler-167 e,page,no number changed,an author was missing
-2009ApJ...707..167S,Southworth et al. 2009,10.1088/0004-637x/723/2/1829,2010-10-26,WASP-18 b,page,no number changed,the clock was 85 s late: only the time of the transit is wrong
+2009ApJ...707..167S,Southworth et al. 2009,10.1088/0004-637x/723/2/1829,2010-10-26,WASP-18 b,page,"withdrawn, no new number",the clock was 85 s late: the time of the transit and the period of the paper should not be used
 2013Natur.494..452B,Barclay et al. 2013,10.1038/nature12067,2013-4,Kepler-37 b; Kepler-37 c; Kepler-37 d,,not read,"the site of Nature was off the air, error 503"
 2024MNRAS.528.1930K,Kang et al. 2024,10.1093/mnras/stae1429,2024-6-14,HAT-P-19 b; HAT-P-51 b; HAT-P-55 b; HAT-P-65 b,page,no number changed,the time of transit of HAT-P-65 b had a wrong digit
 2023MNRAS.522..582R,Rathcke et al. 2023,10.1093/mnras/stad1411,2023-5-11,WASP-101 b,page,no number changed,acknowledgement
@@ -25,12 +25,12 @@ paper,name,notice,published,planets,read,result,note
 2026ApJ..1004..172L,Liu et al. 2026,10.3847/1538-4357/ae8518,2026-7-17,2MASS J0249-0557 c,page,no number changed,a citation
 2023Natur.622..255N,Naponiello et al. 2023,10.1038/s41586-023-06748-4,2023-10-20,TOI-1853 b,,not read,"the site of Nature was off the air, error 503"
 2009ApJ...691.1265L,Luhman et al. 2009,10.1088/0004-637x/720/2/1781,2010-8-25,FU Tau b,page,no number changed,"brightness of FU Tau b, which is not in our list of quantities"
-2011PASJ...63..287F,Fukui et al. 2011,10.1093/pasj/63.2.473,2011-4-25,WASP-5 b,page,no number changed,affiliations; the public extract is the whole of it
+2011PASJ...63..287F,Fukui et al. 2011,10.1093/pasj/63.2.473,2011-4-25,WASP-5 b,extract,not read,the public extract speaks only of affiliations and the page is not free
 2009ApJ...692L.100J,Johnson et al. 2009,10.1088/2041-8205/712/1/l122,2010-3-5,WASP-10 b,page,no number changed,time of the transit of WASP-10 b
 2023ApJS..265...50C,Cañas et al. 2023,10.3847/1538-4365/acfb7e,2023-10-1,KOI-2513.01,page,no number changed,"rows of two tables, of other stars"
 2013ApJ...772L..15R,Rameau et al. 2013,10.1088/2041-8205/776/1/l17,2013-9-30,HD 95086 b,page,no number changed,authors were missing
 2023MNRAS.526L.111G,Galazutdinov et al. 2023,10.1093/mnrasl/slae027,2024-3-29,TOI-1408 b,page,changed,"all the numbers of TOI-1408 b, by little"
-2011AJ....141..179C,Chan et al. 2011,10.1088/0004-6256/144/3/90,2012-8-16,HAT-P-3 b,page,no number changed,"it is about WASP-12, by less than a tenth of the error; NASA cites the paper for HAT-P-3 b"
+2011AJ....141..179C,Chan et al. 2011,10.1088/0004-6256/144/3/90,2012-8-16,HAT-P-3 b,page,changed,"numbers of WASP-12 b, by a tenth of the error or less; NASA cites the paper for HAT-P-3 b"
 2019NatAs...3.1099G,Günther et al. 2019,10.1038/s41550-019-0889-6,2019-8-15,TOI-270 b; TOI-270 c; TOI-270 d,,not read,"the site of Nature was off the air, error 503"
 2020NatAs...4.1148J,Jenkins et al. 2020,10.1038/s41550-020-01252-5,2020-10-13,LTT 9779 b,,not read,"the site of Nature was off the air, error 503"
 2020Natur.582..497P,Plavchan et al. 2020,10.1038/s41586-020-2516-1,2020-7-15,AU Mic b,,not read,"the site of Nature was off the air, error 503"

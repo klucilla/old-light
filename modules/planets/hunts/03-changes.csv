@@ -38,3 +38,8 @@ paper,notice,planet,quantity,old,new,unit,old_read
 2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,temperature,,261,K,
 2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 c,eccentricity,,0.11,,
 2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,eccentricity,,0.13,,
+2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,inclination,86.0,86.2,deg,page
+2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,orbit in star radii,3.097,3.105,,page
+2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,mass,1.404,1.403,Jupiter masses,page
+2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,radius,1.736,1.732,Jupiter radii,page
+2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,star mass,1.35,1.36,Sun masses,page

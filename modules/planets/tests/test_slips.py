@@ -25,6 +25,9 @@ OWN_FACTOR = {
     "TOI-1408 b": 1,  # half a second in 4.4 days, see the test below
     "Gl 725 B c": 6.842357 / 3.5231,
     "Kepler-808 b": 0.0166 / 0.0116,
+    "Kepler-636 b": 310.301 / 497.466,
+    "Kepler-633 b": 680.54 / 933.377,
+    "Kepler-633 c": 680.54 / 933.377,
     ("HD 48948 b", "temp_calculated"): 957 / 715,
     ("HD 48948 c", "temp_calculated"): 553 / 413,
     ("HD 48948 d", "temp_calculated"): 349 / 261,
@@ -58,8 +61,9 @@ def test_each_slip_is_the_one_its_claim_names():
 
 
 def test_every_row_was_read_in_the_paper_itself():
-    # Kepler-808 b was read in the table that NASA keeps for the paper
-    assert {r["planet"] for r in rows() if r["read"] != "paper"} == {"Kepler-808 b"}
+    # Except the ones that live in a table: the candidates of Kepler at NASA, and the TESS Input Catalog at MAST
+    tables = {"Kepler-808 b", "Kepler-636 b", "Kepler-633 b", "Kepler-633 c"}
+    assert {r["planet"] for r in rows() if r["read"] != "paper"} == tables
 
 
 def test_a_number_of_another_quantity_equals_the_one_in_the_paper():

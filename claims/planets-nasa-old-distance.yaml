@@ -2,7 +2,7 @@ id: planets-nasa-old-distance
 module: planets
 status: possible-error
 date: 2026-12-28
-claim: 'NASA lists the star Gl 725 B, which has a planet, at 6.84 parsecs, about 22 light-years. That is an old number of the TESS Input Catalog, which later corrected it to 3.52. The star is about 11.5 light-years away.'
+claim: 'NASA lists the star Gl 725 B, which has a planet, at 6.84 parsecs, about 22 light-years. That is an old number of the TESS Input Catalog, which later corrected it to 3.52. The star is about 11.5 light-years away. Two far stars, Kepler-636 and Kepler-633, have an old number of the same catalog too.'
 data:
   - source: 'NASA Exoplanet Archive, tables pscomppars and ps, Gl 725 B c'
     url: https://exoplanetarchive.ipac.caltech.edu/overview/Gl%20725%20B
@@ -28,11 +28,31 @@ data:
     url: https://gea.esac.esa.int/archive/
     retrieved: 2026-12-28
     detail: 'Parallax 283.86 ± 0.11 mas in DR2 and 283.838 ± 0.029 mas in DR3. Both give 3.52 parsecs'
-reproduce: uv run python -m planets.slips
+  - source: 'NASA Exoplanet Archive, table pscomppars, every star with a distance of the TESS Input Catalog'
+    url: https://exoplanetarchive.ipac.caltech.edu/
+    retrieved: 2026-12-28
+    detail: 'Hunt 4 compared 4,480 stars with the catalog at MAST: 4,469 have the same distance. Kepler-636 has 310.301 parsecs and Kepler-633 has 680.540, both credited to TICv8, with no error and no parallax'
+  - source: 'TESS Input Catalog, the version at MAST today, TIC 138297607 and TIC 138969239'
+    url: https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html
+    retrieved: 2026-12-28
+    detail: 'Kepler-636 has 497.466 parsecs and Kepler-633 has 933.377, both marked SPLIT. Section 3.1.3 of Paegert et al. 2021 explains the mark: an older survey saw one star where Gaia sees two, and the entry now has the numbers of the brighter one'
+  - source: 'TESS Input Catalog, the older versions 7 (2018) and 8 (2019)'
+    url: https://archive.stsci.edu/tess/tic_ctl.html
+    retrieved: 2026-12-28
+    detail: 'Version 7, file tic_dec40_00N__42_00N.csv.gz at MAST: 310.30099 and 680.53998, from a list of Kepler stars. Version 8, in the copy of VizieR (IV/38): 310.3010 and 680.5400. Version 8.2, also in VizieR (IV/39): 497.466 and 933.377'
+  - source: 'Gaia DR3, Kepler-636 and Kepler-633'
+    url: https://gea.esac.esa.int/archive/
+    retrieved: 2026-12-28
+    detail: 'Parallax 2.105 ± 0.015 and 1.068 ± 0.012 mas, which give 475 and 936 parsecs'
+reproduce: 'uv run python -m planets.distances get a, later get b, and then uv run python -m planets.distances. The numbers of Gaia and of the older versions were asked by hand: the queries are in modules/planets/hunts/04-old-distances.md. The rows are in uv run python -m planets.slips'
 could_be_wrong:
   - 'Not sent to NASA yet.'
   - 'This is an old value and not a slip of NASA. The makers of the TESS Input Catalog found the problem in their own catalog and corrected it. What we did not find is anybody saying that the copy at NASA still has the old number.'
   - 'We do not know how the TESS Input Catalog got 6.84 in 2018.'
   - 'NASA cites version 8, and its number is the one of versions 8 and 8.1. It may be keeping one version for all its stars on purpose.'
+  - 'For Kepler-636 the catalog at MAST is not exact either: 497 parsecs, and Gaia DR3 gives 475. It passed our limit of 5% by little, 4.7%. With the usual small correction of the Gaia parallax, 0.02 to 0.04 mas, it would be 5.7 to 6.7% and would not pass. The number of NASA, 310, is about 34% away in every case.'
+  - 'For the two far stars the right value here is the one of the TESS Input Catalog of today. If NASA changes to the distance of Gaia, that is a correction too.'
+  - 'Mugrauer 2019 (https://doi.org/10.1093/mnras/stz2673) already used the Gaia DR2 parallax of Kepler-636, 1.982 mas, which gives 505 parsecs. We read its table at VizieR, and not the paper, which is closed.'
+  - 'Kepler-636 and Kepler-633 have a faint star beside them. The distances here are of the brighter one, which NASA takes as the star of the planets.'
   - 'Only the distance is wrong. The numbers of the planet do not use it.'
   - 'We looked for somebody who had noticed: the notes on the page of the star, the list of errors in papers of NASA, and ADS with the name of the star and of the catalog. Nothing. Somebody may have told NASA in private.'

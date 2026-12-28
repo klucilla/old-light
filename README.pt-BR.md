@@ -44,7 +44,10 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | O quê | Em que pé está |
 | --- | --- |
 | Um ponto fraco que anda entre as estrelas em 144 fotos de uma noite, 14 de janeiro de 2020. Ele não está em nenhuma das duas listas de asteroides que consultamos | **Candidato.** Visto em uma noite só. Procuramos em outras três noites, e nenhuma confirma. [Confira](claims/asteroids-20200114.yaml) |
-| A supernova 1986G em uma chapa de vidro tirada um dia antes de alguém notar. Nenhuma fonte que lemos fala dessa imagem | **Candidata.** Vista em uma chapa só. Ainda não enviada. [Confira](claims/stars-1986g.yaml) |
+| Uma foto da supernova SN 2024ahv feita 56 horas antes de alguém avisar | **Candidato.** Vista em uma foto só. A explosão em si foi achada por outras pessoas. [Confira](claims/witness-sn-2024ahv.yaml) |
+| Quatro fotos da supernova SN 2021qvv da véspera do primeiro aviso | **Candidato.** Não achamos em lista nenhuma. [Confira](claims/witness-sn-2021qvv.yaml) |
+| Duas fotos da supernova SN 2021smj de duas horas antes do primeiro registro | **Candidato.** Não achamos em lista nenhuma. [Confira](claims/witness-sn-2021smj.yaml) |
+| Uma mancha leve no lugar onde surgiu a supernova 1986G, em uma chapa de vidro da véspera da descoberta | **Candidata fraca.** É uma mancha só, em uma chapa só. Nada é enviado a ninguém antes de uma segunda foto confirmar. [Confira](claims/stars-1986g.yaml) |
 | 150 planetas com a luz, na tabela da NASA, mais de 2 vezes fora do que a estrela deles dá | **Possível erro.** Enviado ao arquivo da NASA em 27 de dezembro de 2026. [Confira](claims/planets-exofop-energies.yaml) |
 | Um deles, o TOI-6478 b, aparece com cerca de mil vezes menos luz do que a estrela dele dá | **Possível erro.** Enviado na mesma mensagem. [Confira](claims/planets-toi-6478-b.yaml) |
 | Pelo menos cinco planetas com a unidade de massa trocada no catálogo Exoplanet.eu. Quatro aparecem 318 vezes mais pesados, Terras em uma coluna de Júpiteres, e um aparece 318 vezes mais leve | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-eu-earth-masses.yaml) |

@@ -33,7 +33,7 @@ Twenty stars are a check on the method, not a measure of its error rate.
 | Hunt | Searched | Candidates |
 | --- | --- | --- |
 | [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 ([table](hunts/2026-12-500-stars/table.csv)) | 0 |
-| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)) | 1, SN 1986G |
+| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it |
 
 ## What to know about the curve
 

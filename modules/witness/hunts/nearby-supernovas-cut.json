@@ -1,0 +1,12 @@
+{
+ "cut": 5.0,
+ "photos_in_d": 782,
+ "hits_in_d": 0,
+ "photos_to_search": 1067,
+ "expected_false_hits": 0.0,
+ "hits_in_d_at_5": 0,
+ "photos_in_b_and_c": 1957,
+ "hits_in_b_and_c": 0,
+ "empty_spots": 74960,
+ "hits_in_empty_spots": 83
+}

@@ -3,8 +3,9 @@ module: stars
 status: candidate
 date: 2026-12-27
 claim: >-
-  Supernova 1986G, in the galaxy Centaurus A, is on a Harvard glass plate exposed on 2 May 1986 at 11:09 UT, 1.04 days before
-  Robert Evans discovered it by eye on 3.5 May. No source we read mentions an image earlier than that discovery.
+  Weak candidate. A Harvard glass plate exposed on 2 May 1986 at 11:09 UT has a faint smudge where supernova 1986G appeared, in the
+  galaxy Centaurus A, 1.04 days before Robert Evans discovered it by eye on 3.5 May. It may be the supernova. It is one smudge on
+  one plate, and nothing is sent to anybody until a second photo confirms it. No source we read mentions an earlier image.
 data:
   - source: DASCH Data Release 7, Harvard Plate Stacks
     url: https://dasch.cfa.harvard.edu/
@@ -21,7 +22,7 @@ data:
 reproduce: cd modules/stars; uv run --group build python -X utf8 -m stars.early_check 1986G
 could_be_wrong:
   - >-
-    It rests on one plate. The image passes only the second of our two tests, because the galaxy behind it is bright. The same test
+    It rests on one faint smudge on one plate, and a flaw in the glass can look like that. The image passes only the second of our two tests, because the galaxy behind it is bright. The same test
     let one false image through in this hunt, and the eye removed it. Against a flaw, the image is round and falls 1.2 arcseconds
     from the supernova on the later plate.
   - >-

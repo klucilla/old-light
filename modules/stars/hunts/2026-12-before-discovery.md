@@ -1,6 +1,6 @@
 # Hunt 2: supernovae on a plate before anybody noticed
 
-**Where it stands, 27 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One candidate, SN 1986G. The results are [below](#result-of-the-first-22). The 10-day and 30-day groups are still to do.
+**Where it stands, 27 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One weak candidate, SN 1986G: a faint smudge on a single plate. Nothing is sent to anybody until a second photo confirms it. The results are [below](#result-of-the-first-22). The 10-day and 30-day groups are still to do.
 
 **The rule. Written on 27 December 2026, before opening any plate.** What had been seen until then: the list of supernovae, the dates and depths of the plates, the first published measurements of eight of the supernovae (1895B, 1937C, 1939A, 1939B, 1939C, 1940B, 1941A, 1950B), and four rows of the Asiago catalogue. No picture.
 
@@ -86,18 +86,20 @@ There were 105 plates in the 30 days before the dates, and 36 of them could be t
 
 | Verdict | Supernovae |
 | --- | --- |
-| Candidate | 1986G |
+| Weak candidate | 1986G |
 | Undecided | 1983U, 1985L |
 | Known | 1937D, 1939B |
 | Not tested, in the sense of the rule | The other 17 |
 
 Only the first five count as searched. For the other 17 the rule does not let us say "it was not there yet": no later plate proves that the method sees that supernova, or no plate could be used.
 
-### SN 1986G in Centaurus A: a candidate
+### SN 1986G in Centaurus A: a weak candidate
 
-![The same place on four plates: nothing on 15 April 1986, a faint dot on 2 May, a stronger dot on 14 May, nothing in July](2026-12-before-discovery/1986G.png)
+**In plain words: it is a faint smudge on one plate.** The numbers below say it is in the right place and looks as it should, but one smudge can still be a flaw in the glass. So it is weak, it is not shown on the site, and nothing is sent to anybody until a second photo confirms it.
 
-Plate dsb01964, middle of the exposure on 2 May 1986 at 11:09 UT, shows an image at the place of the supernova. Robert Evans found it on [3.5 May](https://www.cbat.eps.harvard.edu/iauc/04200/04208.html), 1.04 days later. The first measured photo we found is from 3.605 May, with the UK Schmidt, B = 13.23.
+![The same place on four plates: nothing on 15 April 1986, a faint smudge on 2 May, a stronger dot on 14 May, nothing in July](2026-12-before-discovery/1986G.png)
+
+Plate dsb01964, middle of the exposure on 2 May 1986 at 11:09 UT, shows a faint smudge at the place of the supernova. Robert Evans found it on [3.5 May](https://www.cbat.eps.harvard.edu/iauc/04200/04208.html), 1.04 days later. The first measured photo we found is from 3.605 May, with the UK Schmidt, B = 13.23.
 
 - **The method.** It passes by the second way, "grew": 7.5 times the usual scatter of 10 older plates, and higher than all of them. By the first way it stays just short, 4.5 where 5 is needed. No other place among 400 on the plate is as high.
 - **Same place.** The image is 1.2 arcseconds from the supernova on plate dsb01975, of 14 May. Stars fit between the two plates within 1.9.

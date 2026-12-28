@@ -3,21 +3,21 @@
 The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. Six of the 47 are ready. This is the list of the other 41.
 
 - The questions are drafts. A line in the list is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
-- The Earth, the moons, the ground of the worlds, and the hexagon and the rose of Saturn belong to luz-5. The Sun belongs to luz-3.
-- **To confirm** marks 11 lines that touch the subject of another session, or that the table of [docs/many-people.md](../../../docs/many-people.md) gives to nobody: moons in front of a planet, the night of Saturn, the ground of Mars, a nebula, and Mars, Venus and Mercury seen whole. If the maestro says no, another idea takes the place.
+- The Earth, all the moons, the ground of the worlds, Saturn against the Sun, and the hexagon and the rose of Saturn belong to luz-5. The Sun belongs to luz-3, except Venus and Mercury passing in front of it, which are ours.
+- **To confirm** marks 6 lines that the division of 28 December 2026 does not settle: Mars, Venus and Mercury seen whole, and a nebula. If the maestro says no, another idea takes the place.
 - No idea has more than 8.
 
 | Idea | Ready | To do | Total |
 | --- | --- | --- | --- |
 | `moving-stars` | 8 | 0 | 8 |
-| `wrong-numbers` | 5, the fixed examples | 1 | 6 |
+| `wrong-numbers` | 5, the fixed examples | 2 | 7 |
 | `giant-storms` | 1 | 7 | 8 |
 | `crashes` | 1 | 1 | 2 |
-| `rings` | 1 | 6 | 7 |
+| `rings` | 1 | 7 | 8 |
 | `changing-faces` | 0 | 8 | 8 |
-| `crossings` | 1 | 6 | 7 |
-| `distant-worlds` | 1 | 6 | 7 |
-| `planet-nursery` | 1 | 6 | 7 |
+| `crossings` | 1 | 2 | 3 |
+| `distant-worlds` | 1 | 7 | 8 |
+| `planet-nursery` | 1 | 7 | 8 |
 | All | 19 | 41 | 60 |
 
 ## giant-storms
@@ -40,50 +40,50 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 10. Neptune, 1989 to Webb: "Que argola é esta em volta de Netuno?"
 11. The faint ring of Jupiter: "Júpiter também tem um anel. Cadê?"
 12. The dark spokes on the rings of Saturn: "Quem passou o dedo nos anéis de Saturno?"
-13. Saturn with the Sun behind it: "Quem apagou a luz de Saturno?" *To confirm.*
-14. The rings from very close: "Isto é um disco de música?"
+13. The rings from very close: "Isto é um disco de música?"
+14. The rings of Uranus seen from the side, 2007: "Que risco é este no meio de Urano?"
+15. The first photos of Saturn, on glass, in the 1800s: "Saturno tem orelhas?"
 
 ## changing-faces
 
-15. The dust storm that hid the whole of Mars: "Quem apagou o desenho de Marte?" *To confirm.*
-16. The white cap of Mars in winter and in summer: "Que chapéu branco é este?" *To confirm.*
-17. The pole of Uranus that becomes white: "Por que Urano está ficando branco de um lado?"
-18. Venus with clouds and without clouds: "O que tem embaixo das nuvens de Vênus?" *To confirm.*
-19. Half of Mercury that nobody had seen until 2008: "Como metade de um planeta ficou escondida?" *To confirm.*
-20. The lights at the poles of Jupiter: "Quem acendeu as luzes no alto de Júpiter?"
-21. Uranus lying on its side: "Por que este planeta roda deitado?"
-22. Venus as a thin moon in a telescope: "Isto é a Lua?" *To confirm.*
+16. The dust storm that hid the whole of Mars: "Quem apagou o desenho de Marte?" *To confirm.*
+17. The white cap of Mars in winter and in summer: "Que chapéu branco é este?" *To confirm.*
+18. The pole of Uranus that becomes white: "Por que Urano está ficando branco de um lado?"
+19. Venus with clouds and without clouds: "O que tem embaixo das nuvens de Vênus?" *To confirm.*
+20. Half of Mercury that nobody had seen until 2008: "Como metade de um planeta ficou escondida?" *To confirm.*
+21. The lights at the poles of Jupiter: "Quem acendeu as luzes no alto de Júpiter?"
+22. Uranus lying on its side: "Por que este planeta roda deitado?"
+23. Venus as a thin moon in a telescope: "Isto é a Lua?" *To confirm.*
 
 ## crossings
 
-23. Mercury on the Sun: "Tem um planeta nesta foto do Sol. Onde?"
-24. Three shadows on Jupiter: "Quem fez as três pintas em Júpiter?" *To confirm.*
+24. Mercury on the Sun: "Tem um planeta nesta foto do Sol. Onde?"
 25. Two planets that almost touched in the sky in 2020: "São duas estrelas ou dois planetas?"
-26. Four moons in front of Saturn: "Quantas luas estão passando aqui?" *To confirm.*
-27. Io in front of Jupiter: "Que bolinha é esta na frente de Júpiter?" *To confirm.*
-28. Mercury on the Sun, seen from Mars: "Quem viu isto do chão de Marte?" *To confirm.*
 
 ## distant-worlds
 
-29. A planet that hides behind its star and comes back, 2014 to 2018, and its new brother of 2026: "Para onde foi o planeta?"
-30. The first photo of a planet of another star, 2004: "Qual destes dois é o planeta?"
-31. A planet that vanished, because it was a cloud of dust: "Este planeta existiu mesmo?"
-32. Two giant planets and a star like our Sun: "Qual destes pontos é a estrela?"
-33. The cold neighbor that Webb photographed: "Quem é este vizinho gelado?"
-34. The light next to the nearest star like the Sun, seen once by Webb: "Tem alguém ao lado desta estrela?"
+26. A planet that hides behind its star and comes back, 2014 to 2018, and its new brother of 2026: "Para onde foi o planeta?"
+27. The first photo of a planet of another star, 2004: "Qual destes dois é o planeta?"
+28. A planet that vanished, because it was a cloud of dust: "Este planeta existiu mesmo?"
+29. Two giant planets and a star like our Sun: "Qual destes pontos é a estrela?"
+30. The cold neighbor that Webb photographed: "Quem é este vizinho gelado?"
+31. The light next to the nearest star like the Sun, seen once by Webb: "Tem alguém ao lado desta estrela?"
+32. A planet that people knew was there, and then photographed: "Como alguém sabia para onde olhar?"
 
 ## planet-nursery
 
-35. The disk with golden grooves: "Quem riscou este disco?"
-36. The cocoons in the nebula of Orion: "O que está crescendo dentro deste casulo?" *To confirm.*
-37. A shadow that turns on a disk of dust: "De quem é esta sombra?"
-38. A disk in a spiral: "Por que este disco virou um caracol?"
-39. The first disk of dust ever photographed, 1984: "Que risco é este dos dois lados da estrela?"
-40. The planet in the gap of a disk of many rings: "Quem mora no espaço entre os anéis?"
+33. The disk with golden grooves: "Quem riscou este disco?"
+34. The cocoons in the nebula of Orion: "O que está crescendo dentro deste casulo?" *To confirm.*
+35. A shadow that turns on a disk of dust: "De quem é esta sombra?"
+36. A disk in a spiral: "Por que este disco virou um caracol?"
+37. The first disk of dust ever photographed, 1984: "Que risco é este dos dois lados da estrela?"
+38. The planet in the gap of a disk of many rings: "Quem mora no espaço entre os anéis?"
+39. A disk seen exactly from the side, dark in the middle: "Que hambúrguer é este no céu?"
 
 ## wrong-numbers
 
-41. One more of our findings, through `claim`, if it fits in three pictures: "Quem mediu este planeta com a régua errada?"
+40. One more of our findings, through `claim`, if it fits in three pictures: "Quem mediu este planeta com a régua errada?"
+41. Another one of our findings, through `claim`: "Este planeta encolheu ou alguém mediu de novo?"
 
 ## The 8 stars that left
 

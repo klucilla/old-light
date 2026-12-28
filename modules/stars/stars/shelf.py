@@ -51,6 +51,20 @@ STORIES = {
     "star-in-a-cocoon": [(("a07885", 287.8795, 16.8606, 6, 0, 1), WHOLE), (HUBBLE.format("potw1533a"), WHOLE), (WEBB.format("weic2307a"), WHOLE)],
     "broken-star": [(("mc29126", 350.866, 58.8117, 8, 0, 1), WHOLE), (HUBBLE.format("heic0609a"), (0.12, 0, 0.88, 1)), (WEBB.format("weic2330a"), WHOLE)],
     "bite-out-of-the-sun": [(SUN.format(f"2025/07/25/20250725_{n}_1024_0171.jpg"), DISK) for n in ("022634", "032658", "034658")],
+    "fingerprint": [(("mc29681", 305.1166, 43.8545, 8, 0, 1), WHOLE)] + [(WEBB.format(n), (0.06, 0, 0.98, 1)) for n in ("weic2501e", "weic2501d")],
+    "hole-in-the-sky": [(("a03794", 260.661, -23.826, 9, 0, 1), WHOLE), (ESO.format("eso0102a"), WHOLE), (ESO.format("eso0102b"), WHOLE)],
+    "sun-with-freckles": [(SUN.format(n), (0.01, 0.005, 0.99, 0.965)) for n in ("2019/12/10/20191210_120000_1024_HMIIC.jpg", "2024/08/08/20240808_133000_1024_HMIIC.jpg", "2026/12/15/20261215_094500_1024_HMIIC.jpg")],
+    # the same height of the Sun in the three, and the box goes to the right with the tornado
+    "tornado-on-the-sun": [
+        (SUN.format("2023/03/14/20230314_114906_4096_0304.jpg"), (0.44, 0.02, 0.66, 0.2)),
+        (SUN.format("2023/03/17/20230317_115806_4096_0304.jpg"), (0.55, 0.02, 0.77, 0.2)),
+        (SUN.format("2023/03/18/20230318_043830_4096_0304.jpg"), (0.55, 0.02, 0.77, 0.2)),
+    ],
+    "butterfly": [(("a23368", 258.435, -37.103, 5, 0, 1), WHOLE), (HUBBLE.format("heic0910h"), WHOLE), (HUBBLE.format("heic2011b"), WHOLE)],
+    "two-balloons": [(("a13259", 161.265, -59.684, 10, 0, 1), WHOLE), (HUBBLE.format("opo9623a"), WHOLE), (HUBBLE.format("heic1912a"), WHOLE)],
+    "bubble-that-grows": [(HUBBLE.format(n).replace("large", "screen"), WHOLE) for n in ("opo0032d", "opo0032e", "opo0032f")],
+    "ring-of-fire": [(("mc26423", 187.7059, 12.3911, 9, 0, 1), WHOLE), (HUBBLE.format("opo0020a"), WHOLE), (ESO.format("eso1907a"), (0.22, 0, 0.78, 1))],
+    "glowing-spider": [(("a07101", 84.676, -69.101, 17, 0, 1), WHOLE), (HUBBLE.format("heic1206a"), (0, 0, 0.75, 1)), (WEBB.format("weic2212a"), (0.22, 0, 0.78, 1))],
 }
 
 

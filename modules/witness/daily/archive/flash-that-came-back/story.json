@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-in-the-act",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2025-07-03",
+   "phrase": {
+    "en": "In the red circle, the light left by a flash that repeated.",
+    "pt": "No círculo vermelho, a luz que sobrou de um clarão que se repetiu."
+   },
+   "alt": {
+    "en": "White dots on a dark sky. A red circle marks a bright one.",
+    "pt": "Pontos brancos no céu escuro. Um círculo vermelho marca um que brilha forte."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso2514c/",
+    "credit": "ESO/A. Levan, A. Martin-Carrillo et al./NASA/ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2025-07-15",
+   "phrase": {
+    "en": "Twelve days later, only a stain was left.",
+    "pt": "Doze dias depois, só sobrou uma mancha."
+   },
+   "alt": {
+    "en": "The same dots. Inside the red circle there is now only a weak smudge.",
+    "pt": "Os mesmos pontos. Dentro do círculo vermelho agora só existe um borrão fraco."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso2514c/",
+    "credit": "ESO/A. Levan, A. Martin-Carrillo et al./NASA/ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-07-15",
+   "phrase": {
+    "en": "From space, on the same day: the stain is a whole galaxy.",
+    "pt": "Do espaço, no mesmo dia: a mancha é uma galáxia inteira."
+   },
+   "alt": {
+    "en": "The same place, much sharper, with spikes on the stars. The smudge in the circle is a thin, long galaxy.",
+    "pt": "O mesmo lugar, bem mais nítido, com pontas nas estrelas. O borrão do círculo é uma galáxia fina e comprida."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://www.eso.org/public/images/eso2514c/",
+    "credit": "ESO/A. Levan, A. Martin-Carrillo et al./NASA/ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What explodes more than once on the same day?",
+  "pt": "O que é que explode mais de uma vez no mesmo dia?"
+ },
+ "how": [
+  {
+   "en": "Nobody knows for sure. Flashes like this come from the end of a star, and an end happens only once. Most last some seconds or minutes. This one came back several times over a day, on 2 July 2025, and nobody had ever seen anything like it.",
+   "pt": "Ninguém sabe ao certo. Clarões assim vêm do fim de uma estrela, e fim só acontece uma vez. A maioria dura segundos ou minutos. Este voltou várias vezes ao longo de um dia, em 2 de julho de 2025, e ninguém tinha visto nada parecido."
+  },
+  {
+   "en": "There are two main ideas: a giant star that fell into itself in an unusual way, or a star torn apart by a black hole. Neither one explains everything yet.",
+   "pt": "Existem duas ideias principais: uma estrela gigante que caiu para dentro de si mesma de um jeito fora do comum, ou uma estrela rasgada por um buraco negro. Nenhuma das duas explica tudo ainda."
+  },
+  {
+   "en": "Later, people noticed that another space telescope, Einstein Probe, had seen it almost a day before the alert. At first it was not even clear if it came from our own galaxy. The first photo gave the exact place, and Hubble showed that there is another galaxy there, seen from the side.",
+   "pt": "Depois se percebeu que outro telescópio espacial, o Einstein Probe, já o tinha visto quase um dia antes do aviso. No começo nem se sabia se ele vinha da nossa própria galáxia. A primeira foto deu o lugar exato, e o Hubble mostrou que ali existe outra galáxia, vista de lado."
+  },
+  {
+   "en": "The flash is GRB 250702B. The first two photos come from the VLT, in Chile, and the last one from Hubble, all made on purpose. They show light that our eyes cannot see, so they are in black and white. The red circles come from the original picture. We cut the pieces and made them smaller.",
+   "pt": "O clarão é o GRB 250702B. As duas primeiras fotos são do VLT, no Chile, e a última é do Hubble, todas feitas de propósito. Elas mostram uma luz que os nossos olhos não veem, e por isso estão em preto e branco. Os círculos vermelhos já vêm na imagem original. Nós cortamos e diminuímos os pedaços."
+  }
+ ]
+}

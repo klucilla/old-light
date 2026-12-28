@@ -177,7 +177,7 @@ def test_a_new_planet_is_news_with_a_real_plate(tmp_path):
     key, story = told(tmp_path, world)
     before, after, now = story["photos"]
     assert key == "new/Test b" and "drawn" not in before and after["drawn"] and now["drawn"]
-    assert (before["date"], after["date"], after["source"]["url"]) == ("1953-05-14", "2026-11", "https://example.org/paper")
+    assert (before["date"], after["date"], after["source"]["url"]) == ("1953-05", "2026-11", "https://example.org/paper")
     passes(tmp_path)
 
 

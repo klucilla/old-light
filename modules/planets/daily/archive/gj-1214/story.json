@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1950-07-11",
+   "date": "1950-07",
    "phrase": {
     "en": "Nobody knew that this star had a planet.",
     "pt": "Ninguém sabia que esta estrela tinha um planeta."
@@ -22,7 +22,7 @@
   {
    "when": "after",
    "file": "after.webp",
-   "date": "1997-04-13",
+   "date": "1997-04",
    "phrase": {
     "en": "47 years later, the star is no longer in its place.",
     "pt": "47 anos depois, a estrela já saiu do lugar."

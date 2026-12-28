@@ -654,12 +654,12 @@ def new_planets(changes: list[dict], diary: Diary) -> list[dict]:
 
 
 def old_plate(ra: float, dec: float, ask=fetch) -> tuple[Image.Image, str]:
-    """The star on a glass plate, and the day it was taken. North is up."""
+    """The star on a glass plate, and the month it was taken: two archives give days that differ by one. North is up."""
     survey = "poss1_red" if dec > -28 else "poss2ukstu_red"
     ask_for = {"v": survey, "r": f"{ra:.5f}", "d": f"{dec:.5f}", "e": "J2000", "h": 6, "w": 9.6, "f": "fits", "c": "none"}
     body = ask(PLATES + urllib.parse.urlencode(ask_for), tries=2, timeout=90)
     head, pixels = fits(body)
-    return scenes.plate(pixels), head["DATE-OBS"][:10]
+    return scenes.plate(pixels), head["DATE-OBS"][:7]
 
 
 def fits(body: bytes):
@@ -687,7 +687,7 @@ def new_story(c: dict, ask=fetch, read_on: str = "", total: int = 0) -> tuple[di
     ra, dec = float(facts["ra"]), float(facts["dec"])
     plate, taken = old_plate(ra, dec, ask)
     photo = sky(ra, dec, ask)
-    years = dt.date.fromisoformat(taken).year - 2015.5  # the star moves: where was it on the day of the plate?
+    years = int(taken[:4]) - 2015.5  # the star moves: where was it on the day of the plate?
     east, north = (years * (number(facts[c]) or 0) / 1000 * scenes.W / (9.6 * 60) for c in ("sy_pmra", "sy_pmdec"))
     found = facts["disc_pubdate"][:7]
     year = number(facts["pl_orbper"])

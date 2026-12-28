@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1955-02-28",
+   "date": "1955-02",
    "phrase": {
     "en": "Nobody knew that this star had a planet.",
     "pt": "Ninguém sabia que esta estrela tinha um planeta."
@@ -22,7 +22,7 @@
   {
    "when": "after",
    "file": "after.webp",
-   "date": "1991-02-09",
+   "date": "1991-02",
    "phrase": {
     "en": "36 years later, the star is no longer in its place.",
     "pt": "36 anos depois, a estrela já saiu do lugar."
@@ -40,7 +40,7 @@
   {
    "when": "now",
    "file": "now.webp",
-   "date": "2026-01-28",
+   "date": "2026-02-03",
    "phrase": {
     "en": "The same sky, without the plate. The dashed ring is where it was.",
     "pt": "O mesmo céu, sem a chapa. O anel tracejado é onde ela estava."

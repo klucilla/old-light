@@ -25,6 +25,7 @@ from planets.daily import CREDIT, DSS, NASA, PLATES, TAP, both, fetch, pick, row
 
 OUT = ROOT / "daily" / "archive"
 CACHE = ROOT / "cache" / "moving"
+ESO = "https://archive.eso.org/dss/dss/image?"
 ZTF = "https://irsa.ipac.caltech.edu/ibe/"
 ZTF_CREDIT = (
     "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of "
@@ -51,12 +52,9 @@ STARS = {
     "gj-3378": ("GJ 3378", pick("How do we know it is the same star?", "Como sabemos que é a mesma estrela?")),
     "g-192-15": ("G 192-15", pick("Is it the star that moves, or are we the ones moving?", "É a estrela que anda ou somos nós?")),
     "lhs-1478": ("LHS 1478", pick("What else changed in the sky while nobody was looking?", "O que mais mudou no céu enquanto ninguém olhava?")),
-    "gj-463": ("GJ 463", pick("Does our Sun also move like this?", "O nosso Sol também anda assim?")),
     "lhs-3154": ("LHS 3154", pick("Could a star ever come close to us?", "Uma estrela pode chegar perto de nós um dia?")),
     "g-261-6": ("G 261-6", pick("How many stars here have planets we have not found?", "Quantas estrelas aqui têm planetas que não achamos?")),
     "gj-3988": ("GJ 3988", pick("Would the shapes of the constellations last forever?", "O desenho das constelações dura para sempre?")),
-    "wolf-1069": ("Wolf 1069", pick("What is the fastest thing you can see standing still?", "Qual é a coisa mais rápida que parece parada?")),
-    "toi-6324": ("TOI-6324", pick("Would you notice, if nobody had kept the old photo?", "Você notaria, se ninguém tivesse guardado a foto antiga?")),
 }  # fmt: skip
 
 
@@ -122,18 +120,45 @@ def newest(name: str, ra: float, dec: float, wide: float) -> tuple[bytes, str]:
     rows = rows_of(kept(f"{name}.csv", ZTF + "search/ztf/products/sci?" + urllib.parse.urlencode(ask)))
     public = [r for r in rows if r["filtercode"] == "zr" and float(r["seeing"]) < 2.6 and float(r["maglimit"]) > 19.8]
     public = [r for r in public if r["ipac_pub_date"][:10] < f"{dt.date.today()}" and clear_of_the_queue(r["filefracday"][:8])]
-    for r in sorted(public, key=lambda r: r["filefracday"], reverse=True)[:6]:
+    cut_off = set()  # the pieces of the camera whose edge crosses this field
+    for r in sorted(public, key=lambda r: r["filefracday"], reverse=True):
+        piece = r["field"], r["ccdid"], r["qid"]
+        if piece in cut_off:
+            continue
         day = r["filefracday"]
         file = f"ztf_{day}_{int(r['field']):06d}_{r['filtercode']}_c{int(r['ccdid']):02d}_{r['imgtypecode']}_q{r['qid']}_sciimg.fits"
         cut = urllib.parse.urlencode({"center": f"{ra},{dec}", "size": f"{wide * 60 * 1.25:.0f}arcsec", "gzip": "false"})
         try:
             body = kept(f"{name}-{day}.fits", f"{ZTF}data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{file}?{cut}")
             on_the_grid(body, ra, dec, wide)
-        except (OSError, ValueError) as error:
+        except ValueError as error:
             print(f"  {day}: {error}")
+            cut_off.add(piece)
             continue
         return body, f"{day[:4]}-{day[4:6]}-{day[6:8]}"
     raise ValueError(f"no photo covers the piece of sky ({len(rows)} rows, {len(public)} good and public)")
+
+
+def plate(slug: str, survey: str, ra: float, dec: float, wide: float) -> tuple[bytes, str]:
+    """The plate and its day. STScI made these scans, and ESO has a copy of them that answers when STScI does not."""
+    ask = {"v": survey, "r": f"{ra:.5f}", "d": f"{dec:.5f}", "e": "J2000", "h": f"{wide:.1f}", "w": f"{wide * 1.3:.1f}", "f": "fits", "c": "none"}
+    copy = {"ra": f"{ra:.5f}", "dec": f"{dec:.5f}", "equinox": "J2000", "x": f"{wide * 1.3:.1f}", "y": f"{wide:.1f}", "mime-type": "image/x-fits"}
+    copy["Sky-Survey"] = "DSS1" if survey == "poss1_red" else "DSS2-red"
+    file = CACHE / f"{slug}-{survey}.fits"
+    if not file.is_file():
+        try:
+            body = fetch(PLATES + urllib.parse.urlencode(ask), tries=1, timeout=60)
+        except OSError:
+            body = fetch(ESO + urllib.parse.urlencode(copy), tries=2)
+        file.write_bytes(body)
+    body = file.read_bytes()
+    head = open_fits(body)[1]
+    if not head["REGION"].startswith("XE" if survey == "poss1_red" else "XP"):
+        raise ValueError(f"{head['REGION']} is not a red plate from Palomar")
+    day = re.split("[T ]", head["DATE-OBS"].strip())[0]
+    if re.fullmatch(r"\d\d/\d\d/\d\d", day):  # the old way: day, month, year
+        day = f"19{day[6:]}-{day[3:5]}-{day[:2]}"
+    return body, day.replace("/", "-")
 
 
 def years_of(day: str) -> float:
@@ -157,9 +182,7 @@ def build(slug: str) -> None:
     wide = max(4.2, 75 * speed / 60_000 * 1.9)
     pictures, days, sky = {}, {}, {}
     for when, survey in (("before", "poss1_red"), ("after", "poss2ukstu_red")):
-        ask = {"v": survey, "r": f"{middle[0]:.5f}", "d": f"{middle[1]:.5f}", "e": "J2000", "h": f"{wide:.1f}", "w": f"{wide * 1.3:.1f}", "f": "fits", "c": "none"}
-        body = kept(f"{slug}-{survey}.fits", PLATES + urllib.parse.urlencode(ask))
-        days[when] = open_fits(body)[1]["DATE-OBS"][:10]
+        body, days[when] = plate(slug, survey, *middle, wide)
         sky[when] = on_the_grid(body, *middle, wide)
         pictures[when] = scenes.plate(sky[when][::-1])
     body, days["now"] = newest(slug, *middle, wide)
@@ -203,7 +226,7 @@ def build(slug: str) -> None:
     seen = "found" if count == 1 else "the first one found"
     story = {
         "label": "story",
-        "photos": [{"when": w, "file": f"{w}.webp", "date": days[w], "phrase": phrases[w], "alt": alts[w], "source": ztf if w == "now" else plates} for w in days],
+        "photos": [{"when": w, "file": f"{w}.webp", "date": days[w] if w == "now" else days[w][:7], "phrase": phrases[w], "alt": alts[w], "source": ztf if w == "now" else plates} for w in days],
         "question": question,
         "how": [
             pick(f"The star is {host}, {say(light, 'en')} light years from us. {planets_en}, {seen} in {found}. {first['pl_name']} goes around the star in {say(lap, 'en')} days.",

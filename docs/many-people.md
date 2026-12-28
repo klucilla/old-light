@@ -95,6 +95,20 @@ O segundo conta as prontas, aponta as repetidas e monta a folha de contato: a ca
 6. **Foto real, com licença lida.** Fonte, link e a frase oficial de crédito. Sem licença clara, não entra. Desenho e simulação avisam com `drawn`, e nunca são a capa se houver foto real.
 7. **Nada de achado novo.** Achado nosso só com arquivo em `claims/`, pelo campo `claim`. Nenhuma foto da fila do "Adote" e nada do que ainda vai ser perguntado ao visitante.
 
+## Quem conta o quê
+
+Para duas sessões não contarem a mesma história:
+
+| Assunto | De quem |
+| --- | --- |
+| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Planetas de outras estrelas | luz-1 |
+| Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
+| O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
+| Asteroides e cometas pequenos | luz-4 |
+| Luas, o chão dos mundos, a Terra, e em Saturno o hexágono, a tempestade em rosa e a noite | luz-5 |
+
+Os exemplos fixos contam no limite de 8 por ideia, porque a pessoa vê tudo no mesmo baralho. História que sai não deixa o nome para outra.
+
 ## Como trabalhar
 
 1. **Primeiro PR: 5 histórias de 5 ideias diferentes**, e no texto do PR uma lista com uma linha para cada uma das outras. É para acertar o caminho antes do volume.

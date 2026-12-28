@@ -101,7 +101,7 @@ Para duas sessões não contarem a mesma história:
 
 | Assunto | De quem |
 | --- | --- |
-| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Planetas de outras estrelas | luz-1 |
+| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Marte, Vênus e Mercúrio inteiros, vistos de longe. Planetas de outras estrelas, e os discos e casulos onde eles nascem | luz-1 |
 | Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
 | O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
 | Asteroides e cometas, e quem os visitou | luz-4 |

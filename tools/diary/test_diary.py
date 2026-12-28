@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import diary
@@ -30,6 +31,11 @@ class Findings(unittest.TestCase):
     def test_every_possible_error_is_watched_or_says_why_not(self):
         covered = {w["claim"] for w in diary.watched()} | {diary.LABELS} | diary.NOT_WATCHED.keys()
         self.assertEqual(diary.possible_errors() - covered, set(), "add its rows to a table of the hunt, or a reason to NOT_WATCHED")
+
+    def test_a_corrected_or_confirmed_claim_is_still_watched(self):
+        for claim, still in (("status: corrected\ncorrected_by:\n", True), ("status: possible-error\nconfirmed_by:\n", True), ("status: withdrawn\n", False)):
+            with mock.patch.object(Path, "read_text", return_value=claim):
+                self.assertEqual("planets-single-cells" in diary.possible_errors(), still, claim)
 
     def test_the_wrong_value_never_counts_as_the_right_one(self):
         for w in diary.watched():

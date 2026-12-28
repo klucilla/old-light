@@ -1,0 +1,27 @@
+id: witness-sn-2021qvv
+module: witness
+status: candidate
+date: 2026-12-27
+claim: Four public ZTF photos show SN 2021qvv up to 25.5 hours before the first detection in the Transient Name Server.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-27
+    detail: ztf_20210622192593_000525_zr_c06_o_q3, 2021-06-22 04:37 UTC, magnitude 17.4 in the r filter, 28.6 times the noise. Also exposures 20210622250104 (r), 20210622279155 (g) and 20210622280093 (g)
+  - source: Transient Name Server, page of SN 2021qvv
+    url: https://www.wis-tns.org/object/2021qvv
+    retrieved: 2026-12-27
+    detail: First detection on 2021-06-23 06:10:04 UTC, reported by ATLAS. The same page lists a ZTF photo of 2021-06-22 06:43:12 as a non-detection, with a limit of 18.4
+reproduce: uv run python -m witness.hunt search
+checks:
+  - date: 2026-12-28
+    what: >-
+      A second measurement by this project, made separately, on the same photos in the ZTF archive. The star is at the right
+      place, with a signal of 40.1 times the noise in exposure 20210622192593. The earlier exposure 20210620214676 does not show it (-0.6).
+      Aperture with a radius equal to the seeing, and 300 empty spots in each photo. No empty spot is above the signal.
+    limits: >-
+      Same project and same photos, so it does not count as confirmed by other people. The code of this
+      second measurement is not in this repository.
+could_be_wrong:
+  - The core of the galaxy NGC 4442 is close and does not subtract well. The star is a separate point in all four photos
+  - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

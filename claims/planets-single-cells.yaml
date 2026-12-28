@@ -2,16 +2,20 @@ id: planets-single-cells
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Six numbers in two catalogs do not match the paper: the wobble speed of TOI-677 b and TOI-2379 b, the temperature of TOI-402 b and the sizes of HIP 41378 b and V1298 Tau c in Exoplanet.eu, and the temperature of the star TOI-2445 in the Open Exoplanet Catalogue.'
+claim: 'Seven numbers in two catalogs do not match the paper: the mass of TOI-2374 b, the wobble speed of TOI-677 b and TOI-2379 b, the temperature of TOI-402 b and the sizes of HIP 41378 b and V1298 Tau c in Exoplanet.eu, and the temperature of the star TOI-2445 in the Open Exoplanet Catalogue.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'TOI-677 b (k 0.2 m/s), TOI-2379 b (k 10002 m/s), TOI-402 Ab (temp_calculated 3109 K), HIP 41378 b (radius 0.054) and K2-309 Ac, another name of V1298 Tau c (radius 0.0428). Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'TOI-2374 Bb (mass 1.194 Jupiter masses), TOI-677 b (k 0.2 m/s), TOI-2379 b (k 10002 m/s), TOI-402 Ab (temp_calculated 3109 K), HIP 41378 b (radius 0.054) and K2-309 Ac, another name of V1298 Tau c (radius 0.0428). Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
     url: https://github.com/OpenExoplanetCatalogue/oec_gzip
     retrieved: 2026-12-27
     detail: 'Star of TOI-2445 b, temperature 333 K'
+  - source: 'Yee et al. 2025, TOI-2374 b'
+    url: https://arxiv.org/abs/2509.11565
+    retrieved: 2026-12-28
+    detail: 'Mass 0.194 +0.014 -0.015 Jupiters, with a wobble speed of 28.0 m/s. The catalog has the same error, 0.015, and in the same row a wobble speed of 29.6 m/s, which also gives about 0.2'
   - source: 'Hu et al. 2024, TOI-677 b'
     url: https://arxiv.org/abs/2402.07346
     retrieved: 2026-12-27
@@ -38,7 +42,9 @@ data:
     detail: 'Radius of V1298 Tau c, 0.45 ± 0.01 Jupiters. The error in the catalog, 0.0009, is the one of the ratio between planet and star, 0.0337 ± 0.0009. The other two papers that the catalog cites have about 0.44 and 0.499'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'These may be six separate slips. We count them as one find, to be careful.'
+  - 'Sent to the two catalogs on 27 December 2026, no answer yet.'
+  - 'These may be seven separate slips. We count them as one find, to be careful.'
+  - 'TOI-2374 Bb had been flagged by hunt 1 and was not read then. The owner of the project found it on 27 December 2026, while checking the message.'
   - 'We did not find where 3109 K, 0.054 and 0.0428 come from. They may be in a source that we did not read.'
   - 'HIP 41378 b and V1298 Tau c are planets that we had looked at before the rule of hunt 2, so they are not a find of that hunt.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

@@ -43,21 +43,25 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 
 | What | Where it stands |
 | --- | --- |
-| A faint dot that moves among the stars in 144 photos of one night, 14 January 2020. It is in neither of the two asteroid lists we checked | **Candidate.** Seen on one night only. [Check it](claims/asteroids-20200114.yaml) |
+| A faint dot that moves among the stars in 144 photos of one night, 14 January 2020. It is in neither of the two asteroid lists we checked | **Candidate.** Seen on one night only. We looked on three other nights, and none confirms it. [Check it](claims/asteroids-20200114.yaml) |
+| A photo of supernova SN 2024ahv taken 56 hours before anyone reported it | **Candidate.** Seen in one photo. The explosion itself was found by other people. [Check it](claims/witness-sn-2024ahv.yaml) |
+| Four photos of supernova SN 2021qvv from the day before the first report | **Candidate.** We found them in no list. [Check it](claims/witness-sn-2021qvv.yaml) |
+| Two photos of supernova SN 2021smj from two hours before the first record | **Candidate.** We found them in no list. [Check it](claims/witness-sn-2021smj.yaml) |
+| A faint smudge where supernova 1986G appeared, on a glass plate from one day before its discovery | **Weak candidate.** One smudge on one plate. We looked in ten archives and found no second photo. Nothing is sent to anybody until a second photo confirms it. [Check it](claims/stars-1986g.yaml) |
 | 150 planets whose light, in NASA's table, is more than 2 times off from what their star gives | **Possible error.** Sent to NASA's archive on 27 December 2026. [Check it](claims/planets-exofop-energies.yaml) |
 | One of them, TOI-6478 b, is listed with about a thousand times less light than its star gives | **Possible error.** Sent in the same message. [Check it](claims/planets-toi-6478-b.yaml) |
 | At least five planets with the wrong unit of mass in the catalog Exoplanet.eu. Four are 318 times too heavy, Earths in a column of Jupiters, and one is 318 times too light | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-earth-masses.yaml) |
 | At least nine stars whose wobble, in the same catalog, is 1,000 times too slow: kilometers per second in a column of meters per second | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-km-per-second.yaml) |
-| Three small planets that the Open Exoplanet Catalogue lists as at least 11 times too wide: Earths in a column of Jupiters again | **Possible error.** Not sent yet. [Check it](claims/planets-oec-earth-units.yaml) |
-| Two planets that the same catalogue lists as hot as their own stars | **Possible error.** Not sent yet. [Check it](claims/planets-oec-star-temperature.yaml) |
-| 17 companions of stars whose distance from the star, in Exoplanet.eu, is really the size of the star's own small wobble | **Possible error.** Not sent yet. [Check it](claims/planets-eu-wobble-angle.yaml) |
-| Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Not sent yet. [Check it](claims/planets-eu-gravity-units.yaml) |
-| Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-solar-radii.yaml) |
-| Six single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-single-cells.yaml) |
-| Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Not sent yet. [Check it](claims/planets-paper-tables.yaml) |
-| Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Not sent yet. [Check it](claims/planets-eu-other-companion.yaml) |
-| Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Not sent yet. [Check it](claims/planets-oec-old-radii.yaml) |
-| 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Not sent yet. [Check it](claims/planets-oec-nasa-labels.yaml) |
+| Three small planets that the Open Exoplanet Catalogue lists as at least 11 times too wide: Earths in a column of Jupiters again | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-earth-units.yaml) |
+| Two planets that the same catalogue lists as hot as their own stars | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-star-temperature.yaml) |
+| 17 companions of stars whose distance from the star, in Exoplanet.eu, is really the size of the star's own small wobble | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-wobble-angle.yaml) |
+| Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-gravity-units.yaml) |
+| Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-solar-radii.yaml) |
+| Seven single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-single-cells.yaml) |
+| Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-paper-tables.yaml) |
+| Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-other-companion.yaml) |
+| Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-old-radii.yaml) |
+| 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
 
@@ -70,6 +74,7 @@ You don't need to know astronomy. Write in English or Portuguese, as you like.
 | If you have | You can |
 | --- | --- |
 | Two minutes | Open the site. If a picture does not make you ask "what is that?", [tell us which one](https://github.com/klucilla/old-light/issues/new?template=something-wrong.yml) |
+| Two minutes, and good eyes | [Adopt an asteroid](https://oldlight.refute.science/adopt/): watch old photos add up and say if you see a dot. As far as we know, nobody has looked for it there before. We keep only the asteroid, your answer and the time |
 | A graphics card | On the [asteroids page](https://oldlight.refute.science/asteroids/), open **How do we know?** and press **Help search**. For now it repeats our search and checks it. Nothing leaves your device |
 | An old photo in mind | [Tell us what to look at](https://github.com/klucilla/old-light/issues/new?template=idea.yml) |
 | Some astronomy | Pick a finding above and try to knock it down. [Tell us what you saw](https://github.com/klucilla/old-light/issues/new?template=check-a-finding.yml) |
@@ -125,7 +130,7 @@ uv run pytest
 
 | Folder | What is in it |
 | --- | --- |
-| [`site/`](site/) | The site. Vite, TypeScript, Canvas and Three.js, with no server behind it |
+| [`site/`](site/) | The site. Vite, TypeScript, Canvas and Three.js. It is only files: the one server keeps the answers of "Adopt an asteroid", and the site works without it |
 | [`modules/`](modules/) | The searches, in Python. One folder per question, each with its own test |
 | [`claims/`](claims/) | One file per finding: the data, the method and how it could be wrong |
 | [`docs/`](docs/) | The plan of each hunt, the research behind it and where each one stands. Some notes are in Portuguese |

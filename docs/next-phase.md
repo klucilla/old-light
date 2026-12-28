@@ -37,6 +37,28 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
 >
 > PARADA 3: quando o candidato tiver a resposta da terceira noite, as 50 supernovas fecharem e o "Adote" abrir no PC. Parem antes de publicar o servidor.
 
+## Depois da PARADA 3 (decisões do dono em 28/12/2026)
+
+- **SN 2024ahv, SN 2021qvv e SN 2021smj** foram medidas de novo, à parte, nas fotos do arquivo do ZTF. Nas três a estrela está no lugar certo e não aparece em uma foto de dias antes. Ficam como candidatas.
+- **SN 1986G:** na chapa de 2 de maio há só uma mancha leve. Fica como candidata fraca, e nenhum aviso sai enquanto uma segunda foto não confirmar.
+- **"Adote":** pode publicar, nesta ordem.
+  1. Os dez de teste dão lugar à fila real de 93, montada sem ninguém olhar as fotos. Com cinco respostas cada, ela acaba em 465 respostas. Os 42 do cinturão principal ficam prontos para entrar antes disso.
+  2. Só no plano gratuito do Workers. Um Worker e um banco, com nome começando por `old-light`, e mais nada na conta.
+  3. O login é com o dono no PC. Se o endereço público mostrar algo pessoal dele, parar e avisar.
+  4. Testar no ar com uma resposta, apagar essa resposta, e só então juntar o PR da página.
+  **Feito em 28/12/2026.** Endereço: `old-light-adopt.old-light.workers.dev`. A resposta de teste foi apagada antes de a página entrar.
+  A fila ficou com 89, e não 93, na frente dos 42: um asteroide tinha só 4 fotos boas, e em três a soma tem ruído demais ([a conta](../modules/asteroids/hunts/adopt-queue.md)). São 445 respostas. Os 13 que o dono escolheu pelas listas vêm primeiro.
+- **2025 DD1, pedido ao MPC.** O MPC confere cada posição em uma foto só, sem soma. A luz-4 repete a medida do dono com um programa do repositório, sem ver a dele antes. Passa se as seis fotos claras baterem em 0,3 segundo de arco; se não baterem, para e mostra. É um asteroide já conhecido: não é descoberta e não entra no placar. O pedido fica em `modules/asteroids/drafts/mpc-verification.md` como "não enviado", e quem envia é o dono.
+  Antes de medir, o programa precisa passar em uma prova com asteroides de órbita muito boa. As duas primeiras não passaram. **A terceira é a última**, com regra escrita e enviada antes do sorteio. Mudam só três coisas:
+  - conta apenas a posição que passou nos quatro passos do MPC; a recusada fica na tabela, fora da prova;
+  - o círculo de busca passa a 2,5 segundos de arco, na prova e no 2025 DD1;
+  - três asteroides novos, com órbita de código 0, sorteados só entre os que estavam de 5 a 10 graus da linha da Via Láctea nas fotos, com no máximo duas fotos por noite.
+
+  Cada um precisa de pelo menos 5 posições aprovadas nos quatro passos. Os outros limites não mudam. Se não passar, para de vez: o pedido ao MPC não sai, e `hunts/2025-dd1.md` conta por quê.
+- **Pesquisa liberada para todas as sessões.** As regras estão no `CLAUDE.md`, em "Regras comuns".
+- **luz-5** pode ficar parada. A mancha nova 20-5 da Lua fica só no registro, porque nenhum dos três selos é honesto para ela.
+- Depois, a Rodada 4 segue.
+
 ## Rodada 3: caçar de verdade
 
 Texto do dono, 27/12/2026, copiado sem mudar nada. A PARADA 2B aconteceu em 27/12/2026. O que a Rodada 4 não mudou continua valendo.

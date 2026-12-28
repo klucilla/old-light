@@ -26,6 +26,7 @@ data:
     detail: 'TOI-1411.01, 1.36 ± 0.16 Earth radii'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'TOI-2076 c is about 15 times too wide, and not 11, because the authors also corrected its size in 2022.'
   - 'Exoplanet.eu, which the files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'TOI-451 d is listed with 4.03 and the paper has 4.07, so that number may come from another fit in the same paper.'

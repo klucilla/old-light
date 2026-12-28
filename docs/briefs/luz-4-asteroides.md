@@ -39,8 +39,8 @@ Nesta ordem:
 
 1. **Prioridade máxima da rodada: o candidato.** Termine a noite de 19/12/2019 e faça o teste da terceira noite, 30/01/2020, com regra e commit antes de abrir as fotos. Não aparecer também é resposta. **Se o ponto passar, avise a luz-0-maestro na hora**, antes de qualquer outra coisa, e prepare o pacote do MPC em `modules/asteroids/drafts/`. Ninguém envia.
 2. **O tamanho da fila do "Adote":** só pela lista, sem abrir foto, quantos dos 2.309 entram na mesma regra de `hunts/adopt-10.md`? Se der menos de 100, conte também asteroides do cinturão principal. **As fotos da fila ficam fechadas:** quem olha primeiro é o visitante. Confira o programa em asteroides que já foram olhados.
-3. **O "Adote" abrindo no PC.** O plano da página está em `next-phase.md`.
-   - O Worker e o banco D1 ficam em `modules/asteroids/adopt-server/` e rodam só no PC, com `npx wrangler dev`. Não rode `wrangler login` nem `wrangler deploy`: isso é da PARADA 3, com o dono.
+3. **O "Adote" abrindo no PC.** Feito, e no ar desde 28/12/2026. O plano da página está em `next-phase.md`.
+   - O Worker e o banco D1 ficam em `modules/asteroids/adopt-server/` e no PC rodam com `npx wrangler dev`. Não rode `wrangler login` nem `wrangler deploy`: cada versão nova pede o sim do dono, e quem publica é a luz-0-maestro.
    - O banco guarda só o pedaço, a resposta e a hora. Sem nome, e-mail ou IP, nem no registro de erros.
    - Com o servidor desligado, a página continua funcionando. Teste assim também.
    - A página nova precisa de um lugar em `site/pages.ts`. Diga à luz-0-maestro o que precisa, e ela faz.

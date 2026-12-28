@@ -77,12 +77,34 @@ for (const path of PAGES) {
   });
 }
 
-test('five cards on the home page: one screen on a computer, two on a phone', async ({ page }, info) => {
+test('the site opens in the language of the device, and the button wins', async ({ browser, baseURL }, info) => {
+  const opens = async (locale: string, path = '') => {
+    const context = await browser.newContext({ ...info.project.use, locale });
+    const page = await context.newPage();
+    await page.goto(new URL(path, baseURL).href);
+    return page;
+  };
+  for (const [locale, lang] of [['pt-BR', 'pt-BR'], ['pt-PT', 'pt-BR'], ['en-US', 'en'], ['es-ES', 'en']] as const) {
+    const page = await opens(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page).toHaveTitle(lang === 'en' ? /New discoveries/ : /descobertas novas/);
+    await page.context().close();
+  }
+  const page = await opens('pt-BR', '?lang=pt');
+  await page.locator('[data-action="lang"]').click();
+  await page.reload(); // even with a language written in the address
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto(new URL('stars/', baseURL).href);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.context().close();
+});
+
+test('six cards on the home page: one screen on a computer, under two and a half on a phone', async ({ page }, info) => {
   await page.goto('');
   const cards = page.locator('.card');
-  await expect(cards).toHaveCount(5);
+  await expect(cards).toHaveCount(6);
   const { screens, narrow } = await page.locator('.cards').evaluate((e) => ({ screens: e.clientHeight / innerHeight, narrow: e.scrollWidth - e.clientWidth }));
-  expect(screens).toBeLessThanOrEqual(info.project.name === 'phone' ? 2.01 : 1.01);
+  expect(screens).toBeLessThanOrEqual(info.project.name === 'phone' ? 2.41 : 1.01);
   expect(narrow).toBe(0);
   for (const card of await cards.all()) {
     await card.scrollIntoViewIfNeeded();
@@ -91,6 +113,9 @@ test('five cards on the home page: one screen on a computer, two on a phone', as
   }
   await cards.nth(2).locator('canvas').click(); // anywhere on the card
   await expect(page).toHaveURL(/\/stars\/$/);
+  await page.goto('');
+  await page.locator('#adopt canvas').click();
+  await expect(page).toHaveURL(/\/adopt\/$/);
 });
 
 test('the name and the buttons share the top of the narrowest phone', async ({ page }, info) => {

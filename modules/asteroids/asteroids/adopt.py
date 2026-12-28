@@ -264,8 +264,10 @@ class Cut:
         self.sigma = max(float(x["seeing"]), 1.5) / 2.355 / 1.0125  # pixels
         # A gauss in, its own height out: flux of the dot
         self.flux = self.gather(clean)
-        self.noise = 1.4826 * np.median(np.abs(self.flux - np.median(self.flux)))
         self.near_hole = smooth(self.hole.astype(float), self.sigma)
+        # Only where there is a measurement. The holes are filled with zeros, and with many of them the photo passed for a quiet one
+        measured = self.flux[self.near_hole <= 0.05]
+        self.noise = 1.4826 * float(np.median(np.abs(measured - np.median(measured)))) if measured.size >= 500 else np.inf  # inf: it weighs nothing
         self.data = clean
         self.zero = float(header["MAGZP"])
         self.model = 10 ** (0.4 * (self.zero - x["V"] - COLOUR[x["filtercode"]]))  # counts we expect

@@ -6,6 +6,7 @@ from planets.slips import rows, times
 
 JUPITER_IN_EARTHS = 11.209  # radii
 OWN_FACTOR = {
+    "TOI-2374 b": 1.194 / 0.194,
     "TOI-677 b": 0.2 / 112.9,
     "TOI-2379 b": 10,
     "TOI-402 Ab": 3.09,
@@ -51,8 +52,8 @@ def test_a_number_of_another_quantity_equals_the_one_in_the_paper():
 
 def test_the_large_flags_all_have_a_verdict():
     table = rows("01-sources")
-    assert len(table) == 133
-    assert Counter(r["verdict"] for r in table)["possible error"] == 33
+    assert len(table) == 134
+    assert Counter(r["verdict"] for r in table)["possible error"] == 34
     claims = {r["claim"] for r in rows() + rows("01-other-quantity")}
     assert {r["note"] for r in table if r["verdict"] == "possible error"} <= claims
 

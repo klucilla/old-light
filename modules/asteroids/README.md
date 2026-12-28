@@ -27,6 +27,36 @@ Result on 27 December 2026 (29 tests, half of them on the graphics card):
 | False alarms | 0 in 10 shuffles |
 | Tracks in neither list | 1, a candidate: `claims/asteroids-20200114.yaml` |
 
+## Has somebody already seen the candidate?
+
+```powershell
+uv run --group build python -m asteroids.who_else tw38      # needs the photos in cache/
+uv run --group build python -m asteroids.who_else orbits    # asks SkyBoT and NASA/JPL, about 15 minutes
+uv run --group build python -m asteroids.who_else reports   # 129 MB from the Minor Planet Center
+```
+
+These only read public lists. Nothing is sent anywhere. On 27 December 2026:
+
+- **2023 TW38, the known asteroid nearest to it, is another dot.** It is in the same photos, 345 arcseconds west of where NASA/JPL puts it. That is far, but it is on the very line where NASA/JPL says the error may be (0.1 of the way to the 3-sigma edge) and moves at the speed NASA/JPL gives, within 0.4 arcseconds per hour. Signal 11 in the sum, present in all six parts of the night, magnitude 22.9. So this is probably 2023 TW38 (we did not work out the chance of a coincidence), and the candidate is not it: it lies at 2.7 times the way to that edge, and hardly moves north, while 2023 TW38 does.
+- **Other known asteroids with a poor orbit cannot be ruled out.** 67 of them have the candidate inside their 3-sigma error, which is many degrees long, and 35 of those move at a similar speed. None is known well enough to say yes or no. The table is `hunts/poor-orbits.csv`.
+- **Loose reports, seen by somebody but never tied to an orbit:** the Minor Planet Center's file has 29,195 of them within 45 days. Six are in the wide box around the forecast, and no orbit of ours explains any. This is weak evidence: few telescopes report things this faint, and none of them had to be looking there.
+
+## Is the candidate there on another night?
+
+Not that we can say. The rules were published before the photos were downloaded.
+
+| Night | What came out | Where |
+| --- | --- | --- |
+| 19 December 2019, 60 photos | Two dots pass, in a noisy part of the sky. By the rule, we cannot tell | `hunts/second-night.md` |
+| 18 December 2019, 39 photos | Too shallow and too noisy to say anything | `hunts/third-night.md` |
+| 30 January 2020, 2 deep photos from Chile | Not confirmed. From the first dot of December, one smudge passes that was already there years before (56% chance of seeing ours). From the second, nothing (76%) | `hunts/third-night.md` |
+
+```powershell
+uv run --group build python -m asteroids.second_night fetch   # then search, some hours
+uv run --group build python -m asteroids.third_night look     # 18 December
+uv run --group build python -m asteroids.chile fetch          # 30 January, 670 MB. Then gate, then look
+```
+
 ## The same search on a graphics card
 
 ```powershell
@@ -64,6 +94,10 @@ The archive refuses more than a few connections per address, so the download use
 
 Yes, 10 of 10, with 0 false alarms in 480 empty places and 240 of 240 fakes recovered. An asteroid with a badly known orbit, 2021 DG1, was not found. The rule, written before, and the result are in [`hunts/adopt-10.md`](hunts/adopt-10.md).
 
+How many more could be adopted? Counted from the lists, without opening a photo: 103 of 2,309 near-Earth asteroids fit the same rule, and 93 of them have not been looked at. In the main belt, 42 of 500 drawn by lot fit, which means about 3,500 of 41,348. See [`hunts/adopt-queue.md`](hunts/adopt-queue.md).
+
+The page "Adopt an asteroid" is in `site/src/scenes/adopt/`. `asteroids/adoption.py` packs its photos, and [`adopt-server/`](adopt-server/README.md) is its small server. Its queue has 131 asteroids that nobody has looked at in these photos, as far as we know: 89 near Earth, and 42 of the main belt that open when the 89 are done. A program checked the files and no picture was opened. One known example, 2018 RM2, shows what a dot looks like.
+
 ## The other examples of the page
 
 All of them are known objects in public ZTF photos. `asteroids/examples.py` downloads the photos and writes the small files of the site:
@@ -87,8 +121,13 @@ The sentences are the official ones, copied unchanged on 27 December 2026 from t
   - They also ask for the DOI of the data: Zwicky Transient Facility Image Service, <https://doi.org/10.26131/IRSA539>
 - **Known asteroids:** SkyBoT, IMCCE, credited as asked in <https://ssp.imcce.fr/webservices/skybot/>. This research has made use of LTE SkyBoT VO tool
 - **Second list of known asteroids:** Small-Body Identification, <https://ssd-api.jpl.nasa.gov/doc/sb_ident.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Identification API. https://ssd.jpl.nasa.gov
+- **Poor orbits:** Horizons, <https://ssd.jpl.nasa.gov/horizons/>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov
+- **Loose reports:** Isolated Tracklet File, Minor Planet Center, <https://www.minorplanetcenter.net/iau/ECS/MPCAT-OBS/MPCAT-OBS.html>. Its [FAQ](https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/) answers the question of how to credit it with: Data from the MPC's database is made freely available to the public. Funding for this data and the MPC's operations comes from a NASA PDCO grant (80NSSC22M0024), administered via a University of Maryland - SAO subaward (106075-Z6415201). The MPC's computing equipment is funded in part by the above award, and in part by funding from the Tamkin Foundation.
 - **Where the objects of the examples were:** Horizons, <https://ssd.jpl.nasa.gov/horizons/>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov
 - **First reports of the ten in `hunts/adopt-10.md`:** Observations API, Minor Planet Center, <https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/>. Its [FAQ](https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/) answers the question of how to credit it with: Data from the MPC's database is made freely available to the public. Funding for this data and the MPC's operations comes from a NASA PDCO grant (80NSSC22M0024), administered via a University of Maryland - SAO subaward (106075-Z6415201). The MPC's computing equipment is funded in part by the above award, and in part by funding from the Tamkin Foundation.
 - **Orbits of the ten and their errors:** Small-Body Database, <https://ssd-api.jpl.nasa.gov/doc/sbdb.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body DataBase API. https://ssd.jpl.nasa.gov
+- **The list of asteroids that could be adopted:** Small-Body Database Query, <https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Database Query API. https://ssd.jpl.nasa.gov
+- **Risk lists, to leave those asteroids out:** Sentry, <https://ssd-api.jpl.nasa.gov/doc/sentry.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Sentry API. https://ssd.jpl.nasa.gov. And the [risk list of ESA](https://neo.ssa.esa.int/risk-list), whose terms page shows no sentence of credit.
 - **Answer key of `hunts/adopt-10.md`:** Li, Geringer-Sameth and Golovich, <https://arxiv.org/abs/2510.07588>
+- **Photos from Chile, for `hunts/third-night.md`:** Astro Data Archive, <https://astroarchive.noirlab.edu/>, credited as asked in <https://noirlab.edu/science/about/scientific-acknowledgments>, with the program and the name in the file header filled in. This research draws upon DECam data as distributed by the Astro Data Archive at NSF NOIRLab. NOIRLab is managed by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the U.S. National Science Foundation. This project used data obtained with the Dark Energy Camera (DECam), which was constructed by the Dark Energy Survey (DES) collaboration. Funding for the DES Projects has been provided by the US Department of Energy, the US National Science Foundation, the Ministry of Science and Education of Spain, the Science and Technology Facilities Council of the United Kingdom, the Higher Education Funding Council for England, the National Center for Supercomputing Applications at the University of Illinois at Urbana-Champaign, the Kavli Institute for Cosmological Physics at the University of Chicago, Center for Cosmology and Astro-Particle Physics at the Ohio State University, the Mitchell Institute for Fundamental Physics and Astronomy at Texas A&M University, Financiadora de Estudos e Projetos, Fundação Carlos Chagas Filho de Amparo à Pesquisa do Estado do Rio de Janeiro, Conselho Nacional de Desenvolvimento Científico e Tecnológico and the Ministério da Ciência, Tecnologia e Inovação, the Deutsche Forschungsgemeinschaft and the Collaborating Institutions in the Dark Energy Survey. The Collaborating Institutions are Argonne National Laboratory, the University of California at Santa Cruz, the University of Cambridge, Centro de Investigaciones Enérgeticas, Medioambientales y Tecnológicas–Madrid, the University of Chicago, University College London, the DES-Brazil Consortium, the University of Edinburgh, the Eidgenössische Technische Hochschule (ETH) Zürich, Fermi National Accelerator Laboratory, the University of Illinois at Urbana-Champaign, the Institut de Ciències de l’Espai (IEEC/CSIC), the Institut de Física d’Altes Energies, Lawrence Berkeley National Laboratory, the Ludwig-Maximilians Universität München and the associated Excellence Cluster Universe, the University of Michigan, NSF NOIRLab, the University of Nottingham, the Ohio State University, the OzDES Membership Consortium, the University of Pennsylvania, the University of Portsmouth, SLAC National Accelerator Laboratory, Stanford University, the University of Sussex, and Texas A&M University. Based on observations at NSF Cerro Tololo Inter-American Observatory, a program of NOIRLab (NOIRLab Prop. ID 2018B-0122; PI: Rest), which is managed by the Association of Universities for Research in Astronomy (AURA) under a cooperative agreement with the U.S. National Science Foundation.
 - **Method, no data used:** [KBMOD](https://github.com/dirac-institute/kbmod), whose README asks for no sentence, and Zhai et al. 2019, <https://arxiv.org/abs/1907.11299>

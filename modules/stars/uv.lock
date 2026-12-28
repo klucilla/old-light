@@ -130,6 +130,7 @@ build = [
 ]
 dev = [
     { name = "pytest" },
+    { name = "scipy" },
 ]
 
 [package.metadata]
@@ -141,7 +142,10 @@ build = [
     { name = "pillow", specifier = ">=11.3" },
     { name = "scipy", specifier = ">=1.16" },
 ]
-dev = [{ name = "pytest", specifier = ">=9" }]
+dev = [
+    { name = "pytest", specifier = ">=9" },
+    { name = "scipy", specifier = ">=1.16" },
+]
 
 [[package]]
 name = "packaging"

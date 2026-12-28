@@ -108,6 +108,9 @@ were not opened.
 - **2020 RR2** came out at 9.33 again, the same as before the change.
 - **Some empty places were loud.** Four asteroids had one above 5 (2024 TB22, 2019 CE5, 2025 DD1 and 2021 PR2, up to 20.1). They did not count because the
   signal came from a single photo. Without the second limit there would have been false alarms.
+- **The noise was measured again on 28 December 2026.** A flaw in our program: the holes of a photo were filled with zeros and entered the measure of its noise, so a photo with many holes passed for a quiet one and
+  weighed too much. In one of the 32 photos of 2024 TB22 the noise came out five times too low. Now only the measured part counts, and a test guards it (`tests/test_adopt.py`). All ten ran again: still **10 of 10**, 0 false alarms in 480 and
+  240 of 240 fakes. The signal of 2024 TB22 goes from 28.7 to 19.1, and no other changes by more than 0.6. The table above is the one from the first run, and `hunts/adopt-10.csv` has the new numbers.
 - **Reports.** On 27 December 2026 the Minor Planet Center's list of reports has none of the ten before the "first report" of the table. All our photos are
   older than that. So no report from these photos is in that list. We sent nothing to anyone.
 - **The table** is `hunts/adopt-10.csv`.
@@ -117,6 +120,8 @@ were not opened.
 1. As written: a flaw in one photo reached a signal of 571 and hid everything else.
 2. Each photo limited to a signal of 10, and the strongest left out: 10.0, when photos slid at random reach 8.0 to 10.7.
 3. Each photo limited to 1.5 times what is expected there: 12.6, when photos slid at random reach 15.6.
+
+On 28 December 2026 the second one ran again with the noise measured the new way (see above): 6.3, when photos slid at random reach 8.0. Still not found.
 
 The code keeps the second one. We do not know whether the asteroid is fainter than predicted or our line misses it. The paper's other asteroid, 2025 FU24,
 was not tried: its place is uncertain by tens of thousands of arcseconds.

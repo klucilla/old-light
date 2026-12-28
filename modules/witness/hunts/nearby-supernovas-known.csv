@@ -1,0 +1,10 @@
+name,hours_before_t0,by_eye,standing,where
+2024ahv,55.8,a clear star,candidate,"Not in the TNS, the ZTF alerts or ADS"
+2024abfl,31.3,"a clear star, beside a badly subtracted one",already known,"Gerard et al. 2026, https://doi.org/10.3847/1538-4357/ae5a3a, gives this photo. Also Li et al. 2026, https://doi.org/10.3847/1538-4357/ae5a9e"
+2021qvv,25.5,"a clear star, in four photos",candidate,"Not in the TNS, the ZTF alerts, ADS or the Open Supernova Catalog"
+2024iss,14.9,a clear star,already known,"Yete et al. 2026, https://arxiv.org/abs/2603.20375, gives this photo"
+2023wcr,7.9,a clear star,already known,"Das et al. 2025, https://doi.org/10.1088/1538-3873/adcaeb, gives a first detection four days earlier, MJD 60244.5"
+2025mvn,1.9,a clear star,not settled,"Wang et al. 2026, https://arxiv.org/abs/2612.31582, measured the ZTF photos, and their full table is not public yet"
+2021smj,1.9,"a clear star, in two photos",candidate,"Not in the TNS, the ZTF alerts, ADS, YSE DR1 or the Open Supernova Catalog"
+2021hiz,1.7,a clear star,not settled,"Dhawan et al. 2022, https://arxiv.org/abs/2203.04241, used the ZTF light curve and does not print it. YSE DR1 starts at T0"
+2021gmj,1.1,"a clear star, in two photos",already known,"Das et al. 2025, https://doi.org/10.1088/1538-3873/adcaeb, gives a first detection at MJD 59293.2, the same as this photo to the decimal they print"

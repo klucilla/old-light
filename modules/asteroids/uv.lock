@@ -210,6 +210,7 @@ build = [
     { name = "pillow" },
 ]
 dev = [
+    { name = "astropy" },
     { name = "pytest" },
     { name = "pytest-xdist" },
 ]
@@ -226,6 +227,7 @@ build = [
     { name = "pillow", specifier = ">=11" },
 ]
 dev = [
+    { name = "astropy", specifier = ">=7" },
     { name = "pytest", specifier = ">=9" },
     { name = "pytest-xdist", specifier = ">=3.8" },
 ]

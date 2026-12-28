@@ -15,6 +15,12 @@ export function setLang(lang: Lang): void {
   } catch {
     // Private windows may refuse storage. The page still changes language.
   }
+  // The button wins over a language written in the address, also after the page is loaded again
+  const url = new URL(location.href);
+  if (url.searchParams.has('lang')) {
+    url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+  }
   for (const tell of listeners) tell();
 }
 

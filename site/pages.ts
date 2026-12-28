@@ -56,7 +56,7 @@ function head(title: Text, description: string, path: string): string {
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
-<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};try{var q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang");if(/^pt/.test(q||""))d.lang="pt-BR"}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q;try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang")}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
 <link rel="stylesheet" href="/src/shared/site.css">`;
 }
 
@@ -95,6 +95,12 @@ function card(id: Id): string {
   <h2 class="txt">${both(c.question)}</h2>
 </a>`;
 }
+
+/** The door to "Adopt an asteroid". It is not a module, so it has no example of its own: the card shows the known one. */
+const adoptCard = () => `<a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
+  <div class="stage">${canvas}</div>
+  <h2 class="txt">${both({ en: 'Want to look for an asteroid with us?', pt: 'Quer procurar um asteroide com a gente?' })}</h2>
+</a>`;
 
 const number = (n: number): Text => ({ en: n.toLocaleString('en-US'), pt: n.toLocaleString('pt-BR') });
 const ERRORS: Text = { en: 'Possible errors', pt: 'Possíveis erros' };
@@ -138,6 +144,7 @@ function home(): string {
 <main>
 <div class="cards">
 ${MODULES.map(card).join('\n')}
+${adoptCard()}
 </div>
 <p class="total">${total.map(both).join(' ')}</p>
 </main>
@@ -212,6 +219,11 @@ ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 </main>`;
 }
 
+/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
+const adoptPage = () => `<div class="bar">${LANG}</div>
+${BRAND}
+<main class="adopt"></main>`;
+
 export function pages(): Plugin {
   let base = '/';
   return {
@@ -228,14 +240,19 @@ export function pages(): Plugin {
       order: 'pre',
       handler(html, { filename }) {
         const dir = basename(dirname(filename)) as Id;
+        const place = (path: string, title: Text, description: string, body: string) =>
+          html.replace('<!--head-->', () => head(title, description, path)).replace('<!--body-->', () => body.replace(/href="\/(?!\/)/g, `href="${base}`));
+        if (basename(dirname(filename)) === 'adopt') {
+          const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
+          return place('adopt/', words.title, words.description.en, adoptPage());
+        }
         const id = MODULES.includes(dir) ? dir : null;
         const c = id && readContent(id);
         const title: Text = c
           ? { en: `${c.question.en} | Old Light`, pt: `${c.question.pt} | Old Light` }
           : { en: 'Old Light. New discoveries.', pt: 'Old Light. Luz antiga, descobertas novas.' };
         const description = c ? readExample(id, c.examples[0]!).story[0]!.en : 'Five scenes that look for new things in photos and data that already exist. Drag the light: old on the left, new on the right.';
-        const body = (id ? modulePage(id) : home()).replace(/href="\/(?!\/)/g, `href="${base}`);
-        return html.replace('<!--head-->', () => head(title, description, id ? `${id}/` : '')).replace('<!--body-->', () => body);
+        return place(id ? `${id}/` : '', title, description, id ? modulePage(id) : home());
       },
     },
   };

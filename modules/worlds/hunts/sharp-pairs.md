@@ -60,7 +60,7 @@ Again close to zero new craters of 5 m or more, and many marks. The [team's list
 | Craters | 9 or more of 11 | **11 of 11**, events 28 to 160 m from the published places ([checked-blind2.csv](checked-blind2.csv)) |
 | Quiet ground | 2 events or fewer, at most 2 pieces refused | **0 events** in 119 km2, 1 of 12 pieces refused ([checked-still2.csv](checked-still2.csv)) |
 
-- Reported only: in all 11 craters, of 5.0 to 13.1 m, the later photo shows a dark and a bright side. So in photos this sharp we would see the hole of a new crater of 5 m or more.
+- Reported only: in all 11 craters, of 5.0 to 13.1 m, the later photo shows a dark and a bright side. At first we counted 10: the one of 13.1 m lies outside the small crop, and shows its hole clearly in the wider one. So in photos this sharp we expect to see the hole of a new crater of 5 m or more.
 - One more event showed up in 79 km2 of crater pieces, away from the crater (pair M1102531531R and M1148470057R). We did not look at it.
 
 ## The strips: no candidate
@@ -110,19 +110,19 @@ The places are good to a few hundred meters.
 
 ## Is any of them known?
 
-- **Public list of 222 craters:** the nearest one to any event is 44 km away. That proves little. The list stops in 2015, and the team knows more than 600 craters and tens of thousands of marks.
+- **Public list of 222 craters:** the nearest one to any event is 44 km away. That proves little. The list stops in 2015, and the team knows more than 600 craters and over 47,000 marks ([first file](lro-pairs.md)).
 - **ADS:** [23 papers](https://github.com/klucilla/old-light/actions/runs/52218044609) on new craters in LROC photos, titles only. A [search for the photos](https://github.com/klucilla/old-light/actions/runs/52221462233) that show seven of the best spots found none.
 - **McGetchin crater**, 222 m, spring 2024: [its paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC13580579/) finds changes out to a little more than 1,000 times its radius, about 110 km. Our nearest event is hundreds of kilometers away.
-- **Flashes seen from Earth**, NELIOTA, [2017 to 2019](https://www.aanda.org/articles/aa/full_html/2020/01/aa36709-19/T4.html) and [2019 to 2023](https://arxiv.org/abs/2403.19613). None matches within their error of 0.5 degrees, about 15 km. The nearest with a fitting date are 27 km from 29-1 (22 October 2022) and 48 km from 2-1 (4 March 2017). With this many flashes and marks, one that near is expected by chance.
+- **Flashes seen from Earth**, NELIOTA: all 295 of its two tables, [2017 to 2019](https://arxiv.org/abs/1911.06101) and [2019 to 2023](https://arxiv.org/abs/2403.19613), against the 46 marks. None matches within their error of 0.5 degrees, about 15 km. The nearest with a fitting date are 27 km from 29-1 (22 October 2022) and 48 km from 2-1 (4 March 2017). With this many flashes and marks, one that near is no surprise.
 
 ## What we expected, and what came
 
-The LROC team [quotes](https://www.hou.usra.edu/meetings/lpsc2026/pdf/1944.pdf) about 140 new craters above 10 m a year on the whole Moon. For our ground and years that is about 0.06. If small craters grow in number with the cube of the size, it is about 0.5 above 5 m. Finding none is normal.
+A standard model, [quoted by the LROC team](https://www.hou.usra.edu/meetings/lpsc2026/pdf/1944.pdf), predicts 140 new craters above 10 m a year on the whole Moon. For our ground and years that is about 0.06. If small craters grow in number with the cube of the size, it is about 0.5 above 5 m. Finding none is normal.
 
 ## What was not read
 
 - **The papers behind the 23 titles.** We read the abstract of LPSC 2026 number 1944 and parts of the two McGetchin papers. We did not open the others.
-- **21 flashes** of the second NELIOTA table (numbers 176 to 196, July 2021 to June 2022): the file we read splits their dates from their places. We compared the places we could read, without dates, and found none within 50 km. Flashes seen by other programs were not checked.
+- **Flashes seen by other programs**, and any after August 2023.
 - **The team's own list** of more than 600 craters.
 - **Corrections:** Crossref shows none for the paper of the 222 craters or for the two McGetchin papers. We did not look for proposed corrections anywhere else.
 - **More photos** of the 39 marks that are not bright spots: only the four photos chosen before the hunt.

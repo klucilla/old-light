@@ -13,7 +13,7 @@ They were all taken by the same robot, so they look alike. The rule allows 8 per
 
 **Retired, 10:** hill, dunes-of-stone, jagged, river-of-stone, castle, white, sharp, far-mountain, view, first-walk. Most of them asked what the visitor would do or feel, so there was no answer to give, or they repeated a landscape that another one shows better. Nobody uses these names again.
 
-With 5 fixed examples, 12 of the rover and the 15 below, 28 are missing for 60. The list has 29, so one can fail.
+With 5 fixed examples, 12 of the rover and the 25 below, 18 are missing for 60. The list has 21, so three can fail.
 
 The word between marks is the `idea` in `story.json`: at most 8 of each, with the fixed examples. Of the fixed examples, apollo-15, mars-ice, mars-star and mcgetchin are `new-crater`, and io is `caught-happening`.
 
@@ -36,6 +36,18 @@ The word between marks is the `idea` in `story.json`: at most 8 of each, with th
 | dirty-robot | `left-behind` | Quem sujou este robô? |
 | cut-mountain | `changed-earth` | Quem cortou o alto desta montanha? |
 | drawn-island | `changed-earth` | Quem desenhou uma palmeira no mar? |
+| big-hole-moon | `strange-moon` | O que quase quebrou esta lua? |
+| six-sides | `giant-planet` | Quem desenhou seis lados neste planeta? |
+| find-your-home | `home-from-afar` | Você consegue achar a sua casa? |
+| earth-eye | `look-alike` | A Terra tem um olho? |
+| flying-shadow | `left-behind` | De quem é esta sombra em Marte? |
+| wreck | `left-behind` | Que nave quebrada é esta? |
+| volcano-cloud | `caught-happening` | Esta lua está soltando fumaça? |
+| bitten-sun | `caught-happening` | Que batata é esta na frente do Sol? |
+| shrinking-ice | `changed-earth` | Quem comeu este rio de gelo? |
+| striped-forest | `changed-earth` | Por que esta floresta tem listras? |
+
+The idea of `find-your-home` came from the session of Planets, which had made it with two photos that were already in `tiny-dot`. We made it again with three others.
 
 ## The next ones
 
@@ -44,39 +56,30 @@ A giant planet seen whole, from far away, belongs to Stars (`red-spot`, `no-ring
 | Name | Question | Photos |
 | --- | --- | --- |
 | **Strange moons**, `strange-moon` | | |
-| big-hole-moon | O que quase quebrou esta lua? | Mimas, PIA01968 (1980), PIA12570 (2010) and one more |
 | two-colour-moon | Por que esta lua tem um lado claro e um escuro? | Iapetus, PIA08384 (2007) and two to find |
 | patched-moon | Quem remendou esta lua? | Miranda, PIA01490 (1986) and two to find |
-| melon-moon | Isto é um melão ou uma lua? | Triton, PIA00317 (1989) and two to find |
+| melon-moon | Isto é um melão ou uma lua? | Triton, PIA02234, PIA00317 and PIA01537 (all 1989) |
 | **Giant planets**, `giant-planet` | | |
-| six-sides | Quem desenhou seis lados em Saturno? | Saturn, PIA18274, PIA17122 (2013) and one to find. Not PIA14946: it is `rose-storm` in other colours |
 | night-saturn | Onde está o Sol nesta foto? | Saturn, PIA14934 and two to find |
 | **Our house from far away**, `home-from-afar` | | |
 | star-home | Qual destas estrelas é a nossa casa? | PIA05547 (2004), PIA17936 (2014) and one more |
-| two-balls | Quem é a bola pequena ao lado da Terra? | PIA01967 (1977), PIA00342 and one more |
+| two-balls | Quem é a bola pequena ao lado da Terra? | PIA00013 or PIA01967 (1977), PIA00342 and PIA10244 (2007) |
 | passing-by | Quem passou na frente da Terra? | DSCOVR (2015) and two to find |
-| earth-shadow | De quem é esta sombra na Terra? | An eclipse seen from space, to find |
+| earth-shadow | De quem é esta sombra na Terra? | An eclipse seen from the Space Station: iss006e05064 (2002), iss031e041635 (2012), iss070e003785 (2023) |
 | **It looks like something else**, `look-alike` | | |
 | bear | Tem um urso em Marte? | HiRISE ESP_076769_1380 (2022) and two to find |
-| smile | Quem desenhou este sorriso? | Galle crater, PIA01676 (1999) and two to find |
-| mouse | Tem um rato em outro planeta? | Mercury, MESSENGER, to find |
+| smile | Quem desenhou este sorriso? | Galle crater, PIA01676 and PIA02325 (1999) and one to find |
+| mouse | Tem um rato em outro planeta? | Mercury, GSFC_20171208_Archive_e001693 (2012) and two to find |
 | fake-trees | São árvores em Marte? | HiRISE, to find |
 | space-berries | Quem espalhou estas bolinhas em Marte? | PIA05564 (2004) and two to find |
 | **What people left there**, `left-behind` | | |
 | falling | O que está caindo de paraquedas? | PIA10705 (2008), Perseverance (2021), and Curiosity (2012), which waits for a sharper copy than the 176 pixels of the library |
-| flying-shadow | De quem é esta sombra em Marte? | Ingenuity (2021, 2024), to find |
-| torn-wheel | Quem furou esta roda? | Curiosity (2012, 2013 and later), to find |
-| wreck | Que nave quebrada é esta? | The landing shell of Perseverance (2022), to find |
+| torn-wheel | Quem furou esta roda? | Curiosity, PIA16134 (2012), PIA21486 (2017), PIA26016 (2023) |
 | **Seen while it happened**, `caught-happening` | | |
-| dust-dancer | O que está dançando em Marte? | PIA15116 (2012) and two to find |
+| dust-dancer | O que está dançando em Marte? | PIA15116 and PIA15545 (2012) and one to find |
 | falling-ice | O que está caindo desta montanha? | PIA10245 (2008) and two to find |
 | gone-ice | Para onde foi o branco? | Phoenix, two days of June 2008, and PIA10741 |
 | covered-planet | Quem apagou Marte? | Hubble (2001, 2018), to find |
-| volcano-cloud | Que nuvem é esta saindo da lua? | Io, PIA01971 (1979), PIA09248 (2007) and one more |
-| bitten-sun | Que batata é esta na frente do Sol? | Phobos seen from Mars (2022) and two to find |
-| **The Earth that changed**, `changed-earth` | | |
-| striped-forest | Quem riscou esta floresta? | Rondônia, NASA Earth Observatory, to find |
-| shrinking-ice | Até onde ia este gelo? | Columbia Glacier, NASA Earth Observatory, to find |
 | **Found on the way** | | |
 | moon-hole | O que tem dentro deste buraco na Lua? | PIA13518 (2010) and two to find |
 | fallen-iron | De onde veio esta pedra de ferro? | PIA07269 (2005) and two to find |

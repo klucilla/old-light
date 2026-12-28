@@ -20,11 +20,9 @@ export const readExample = (id: Id, name: string) => JSON.parse(read(`src/scenes
 export interface Claim {
   id: string;
   module: string;
-  status: 'candidate' | 'possible-error' | 'corrected' | 'withdrawn';
-  /** Who confirmed it, outside this project, with a link. */
-  confirmed_by?: { who: string; url: string }[];
-  /** The source corrected the number after our notice: how many rows, of how many in the claim. */
-  corrected_by?: { who: string; url: string; date: string | Date; rows: number; of: number; which: string }[];
+  status: 'candidate' | 'possible-error' | 'withdrawn';
+  /** Who confirmed it, outside this project, with a link. When a catalog corrected its numbers after our notice: how many rows, of how many in the claim, and which. */
+  confirmed_by?: { who: string; url: string; date?: string | Date; rows?: number; of?: number; which?: string }[];
 }
 export const readClaims = (): Claim[] =>
   readdirSync(resolve(root, '../claims'))
@@ -35,17 +33,17 @@ export interface Score {
   searched: number;
   candidates: number;
   confirmed: number;
-  /** Rows, not findings: a source may correct a part. */
+  /** Rows, not findings: a catalog may correct a part. */
   corrected: number;
 }
-/** The numbers of a page. Only the first one is typed by hand: the others are counted from `claims/`. What the source has corrected is no longer a candidate. */
+/** The numbers of a page. Only the first one is typed by hand: the others are counted from `claims/`. */
 export function score(id: Id, claims = readClaims()): Score {
   const ours = claims.filter((c) => c.module === id && c.status !== 'withdrawn');
   return {
     searched: readContent(id).hunt.searched,
-    candidates: ours.filter((c) => c.status !== 'corrected').length,
+    candidates: ours.length,
     confirmed: ours.filter((c) => c.confirmed_by?.length).length,
-    corrected: ours.flatMap((c) => c.corrected_by ?? []).reduce((n, x) => n + x.rows, 0),
+    corrected: ours.flatMap((c) => c.confirmed_by ?? []).reduce((n, x) => n + (x.rows ?? 0), 0),
   };
 }
 

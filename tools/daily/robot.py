@@ -94,6 +94,13 @@ def claim_status(name: str) -> str:
     return status[1]
 
 
+def corrected(name: str) -> str:
+    """The seal of a story about a row that a catalog corrected after our notice: the claim has to say so."""
+    text = (ROOT / "claims" / f"{name}.yaml").read_text(encoding="utf-8")
+    need(re.search(r"^confirmed_by:\r?\n(?:[ -].*\n)*? +rows: *[1-9]", text, re.M), f"corrected: {name} names no catalog that corrected its rows")
+    return "corrected"
+
+
 def check(folder: Path, day: str | None = None) -> dict:
     """The story as it will be kept, with its photos named by their content. `day` is None for a story of the archive."""
     try:
@@ -107,6 +114,8 @@ def check(folder: Path, day: str | None = None) -> dict:
     story = {"label": raw["label"]}
     if raw.get("claim") is not None:
         story |= {"claim": raw["claim"], "seal": claim_status(raw["claim"])}
+        if raw.get("corrected") is True:
+            story["seal"] = corrected(raw["claim"])
 
     photos = raw.get("photos")
     need(isinstance(photos, list) and [p.get("when") for p in photos if isinstance(p, dict)] == ["before", "after", "now"], "photos: three, in the order before, after, now")

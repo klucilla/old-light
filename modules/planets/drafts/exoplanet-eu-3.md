@@ -8,7 +8,7 @@
 
 Hello,
 
-This is my last list for now. It adds 16 values in 15 rows to my two messages of 27 December. They are in your file of 28 December 2026.
+This is my last list for now. It adds 21 values in 18 rows to my two messages of 27 December. They are in your file of 28 December 2026.
 
 | Planet | Column | Listed | Paper |
 | --- | --- | --- | --- |
@@ -28,6 +28,20 @@ This is my last list for now. It adds 16 values in 15 rows to my two messages of
 | G 123-45 b | k | 209.03 | 7.388 ± 0.017 km/s, [Winters et al. 2020](https://arxiv.org/abs/2004.11225). The minimum mass ratio is 0.20903 |
 | HD 89839 b | star_distance | 17.65 | 57 ± 2 parsecs, [Moutou et al. 2011](https://arxiv.org/abs/1012.3830). The parallax is 17.65 mas |
 | LHS 1610 b | angular_distance | 0.001294 | 1.294 mas is the wobble of the star, [Fitzmaurice et al. 2023](https://arxiv.org/abs/2310.07827). The orbit and the distance of the row give 0.0057 arcseconds |
+
+The five values of HD 48948 are the ones of the first version of the paper, [Dalal et al. 2024](https://doi.org/10.1093/mnras/stae1367). The authors corrected them in October 2024, after your rows were made.
+
+| Planet | Column | Listed | [Erratum](https://doi.org/10.1093/mnras/stae2228) |
+| --- | --- | --- | --- |
+| HD 48948 b | temp_calculated | 957.0 | 715 ± 10 K |
+| HD 48948 c | temp_calculated | 553.0 | 413 ± 6 K |
+| HD 48948 d | temp_calculated | 349.0 | 261 ± 4 K |
+| HD 48948 c | eccentricity | 0.55 | 0.11 ± 0.08 |
+| HD 48948 d | eccentricity | 0.055 | 0.13 ± 0.11 |
+
+The last one is small beside its own error.
+
+The two errors of omega of HD 48948 b, 4448.0, look like +48 and -44 degrees joined. The paper has 0.68 +0.84 -0.77 radians.
 
 We may be missing a source that you used. If so, please tell us and we will correct our notes.
 

@@ -1,0 +1,33 @@
+id: planets-eu-before-erratum
+module: planets
+status: possible-error
+date: 2026-12-28
+claim: 'Exoplanet.eu still lists the three planets of HD 48948 with numbers from before an erratum of October 2024: temperatures of 957, 553 and 349 K and not 715, 413 and 261, and eccentricities of 0.55 for planet c and 0.055 for planet d, and not 0.11 and 0.13.'
+data:
+  - source: 'Exoplanet.eu, rows of HD 48948 b, c and d, updated on 27 June 2024'
+    url: https://exoplanet.eu/catalog/
+    retrieved: 2026-12-28
+    detail: 'temp_calculated 957.0, 553.0 and 349.0 K. eccentricity 0.55 for c and 0.055 for d. Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Dalal et al. 2024, the paper, in the open copy of the University of St Andrews'
+    url: https://research-repository.st-andrews.ac.uk/handle/10023/30204
+    retrieved: 2026-12-28
+    detail: 'Table 3: 957 ± 11, 553 ± 6 and 349 ± 4 K, and in the TWEAKS analysis an eccentricity of 0.55 ± 0.044 for c and 0.055 ± 0.044 for d. The same numbers as the catalog, errors included'
+  - source: 'Erratum of Dalal et al. 2024'
+    url: https://doi.org/10.1093/mnras/stae2228
+    retrieved: 2026-12-28
+    detail: 'Table 1: 715 ± 10, 413 ± 6 and 261 ± 4 K, and 0.11 ± 0.08 for c and 0.13 ± 0.11 for d. The authors say that the temperatures had a mathematical error and the eccentricities a typographical one'
+  - source: 'A proof that does not need the erratum'
+    url: https://research-repository.st-andrews.ac.uk/handle/10023/30204
+    retrieved: 2026-12-28
+    detail: 'The formula of the paper, with its own star (4,593 K and 0.679 Suns wide) and its own orbits, gives 715, 413 and 261 K. The sum is in modules/planets/tests/test_slips.py'
+  - source: 'NASA Exoplanet Archive, table ps'
+    url: https://exoplanetarchive.ipac.caltech.edu/overview/HD%2048948
+    retrieved: 2026-12-28
+    detail: 'NASA has the old numbers and the new ones in two rows, and shows the new ones first. That row was updated on 19 November 2026'
+reproduce: uv run python -m planets.old_numbers
+could_be_wrong:
+  - 'Not sent to the catalogue yet.'
+  - 'These are old values and not slips of the catalogue. The rows are from June 2024, before the erratum.'
+  - 'For planet d the change of the eccentricity is small beside its error: 0.055 ± 0.044 before and 0.13 ± 0.11 after.'
+  - 'The authors call the three planets candidates.'
+  - 'We looked for somebody who had noticed: the list of errors in papers of NASA does not have the star, and ADS has only three texts that name it: the paper, its erratum and a thesis whose text we did not read. Somebody may have told the catalogue in private.'

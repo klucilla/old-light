@@ -33,11 +33,11 @@ paper,notice,planet,quantity,old,new,unit,old_read
 2021AJ....162..154D,10.3847/1538-3881/ac9e51,Kepler-1704 b,semimajor axis,2.026,2.027,au,page
 2021AJ....162..154D,10.3847/1538-3881/ac9e51,Kepler-1704 b,inclination,89.01,89.00,deg,page
 2021AJ....162..154D,10.3847/1538-3881/ac9e51,Kepler-1704 b,eccentricity,0.921,0.920,,page
-2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 b,temperature,,715,K,
-2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 c,temperature,,413,K,
-2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,temperature,,261,K,
-2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 c,eccentricity,,0.11,,
-2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,eccentricity,,0.13,,
+2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 b,temperature,957,715,K,page
+2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 c,temperature,553,413,K,page
+2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,temperature,349,261,K,page
+2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 c,eccentricity,0.55,0.11,,page
+2024MNRAS.531.4464D,10.1093/mnras/stae2228,HD 48948 d,eccentricity,0.055,0.13,,page
 2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,inclination,86.0,86.2,deg,page
 2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,orbit in star radii,3.097,3.105,,page
 2011AJ....141..179C,10.1088/0004-6256/144/3/90,WASP-12 b,mass,1.404,1.403,Jupiter masses,page

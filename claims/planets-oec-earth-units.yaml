@@ -2,7 +2,7 @@ id: planets-oec-earth-units
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'The Open Exoplanet Catalogue lists three small planets with the number that the paper gives in Earths written in a Jupiter column, 11 times too wide.'
+claim: 'The Open Exoplanet Catalogue lists three small planets with the number that the paper gives in Earths written in a Jupiter column, at least 11 times too wide.'
 data:
   - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
     url: https://github.com/OpenExoplanetCatalogue/oec_gzip
@@ -26,6 +26,7 @@ data:
     detail: 'TOI-1411.01, 1.36 ± 0.16 Earth radii'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'TOI-2076 c is about 15 times too wide, and not 11, because the authors also corrected its size in 2022.'
   - 'Exoplanet.eu, which the files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'TOI-451 d is listed with 4.03 and the paper has 4.07, so that number may come from another fit in the same paper.'
   - 'A fourth planet with the same slip, HD 110113 b, was noticed first by the GitHub user hirokisnd, who proposed the correction on 24 December 2026 (https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8). It is not part of this find.'

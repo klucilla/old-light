@@ -1,0 +1,16 @@
+{
+  // One Worker and one database, both on the free plan. Not published: that waits for the owner.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "old-light-adopt",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Nothing about a visit is written down, not even when something breaks
+  "observability": { "enabled": false },
+  "send_metrics": false,
+  "d1_databases": [
+    // The id is made when the owner publishes. On the PC the database is a file in .wrangler/
+    { "binding": "DB", "database_name": "old-light-adopt", "database_id": "00000000-0000-0000-0000-000000000000" }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": {
+    "en": "Adopt an asteroid",
+    "pt": "Adote um asteroide"
+  },
+  "description": {
+    "en": "Choose an asteroid, watch old photos add up and say if you see a dot. As far as we know, nobody has looked for it there before.",
+    "pt": "Escolha um asteroide, veja fotos antigas se somando e diga se aparece um ponto. Até onde sabemos, ninguém procurou ali antes."
+  },
+  "story": [
+    {
+      "en": "These asteroids already have a name. The question is if they were already in older photos, from before anyone reported them.",
+      "pt": "Estes asteroides já têm nome. A pergunta é se eles já estavam em fotos mais antigas, de antes de alguém avisar que eles existem."
+    },
+    {
+      "en": "One old photo is too weak to be sure. So we move the photos to follow the asteroid and add them up. If it was there, its light piles up in the middle.",
+      "pt": "Uma foto antiga é fraca demais para ter certeza. Então movemos as fotos para seguir o asteroide e somamos todas. Se ele estava ali, a luz dele se junta no meio."
+    }
+  ],
+  "after": [
+    {
+      "en": "Five people look at each asteroid, and then it leaves the page. A dot is only a clue. We test it before we say anything, and nothing goes to an official list by itself.",
+      "pt": "Cinco pessoas olham cada asteroide, e depois ele sai da página. Um ponto é só uma pista. Nós testamos antes de dizer qualquer coisa, e nada vai sozinho para uma lista oficial."
+    }
+  ],
+  "kept": [
+    {
+      "en": "Our server keeps three things: which asteroid, yes or no, and the time. No name, no e-mail, no address of your device.",
+      "pt": "Nosso servidor guarda três coisas: qual asteroide, sim ou não, e a hora. Sem nome, sem e-mail, sem o endereço do seu aparelho."
+    },
+    {
+      "en": "The name on the certificate never leaves this device. The page also works when the server is off: your answer waits here and goes on your next visit.",
+      "pt": "O nome da certidão nunca sai deste aparelho. A página também funciona com o servidor desligado: sua resposta espera aqui e vai na próxima visita."
+    }
+  ],
+  "real": {
+    "en": "The photos, the places and the dates are real. The archive of the telescope took the stars out. We chose the colours, and the rocks on the first screen are drawings: nobody has seen their shape.",
+    "pt": "As fotos, os lugares e as datas são reais. O arquivo do telescópio tirou as estrelas. As cores são escolha nossa, e as pedras da primeira tela são desenho: ninguém viu a forma delas."
+  },
+  "limits": [
+    {
+      "en": "The size comes from the brightness. A dark rock can be almost twice as large as we say, and a light one smaller.",
+      "pt": "O tamanho vem do brilho. Uma pedra escura pode ter quase o dobro do que dizemos, e uma clara pode ser menor."
+    },
+    {
+      "en": "The place comes from the orbit by NASA/JPL. If the orbit is wrong, the dot can be outside the circle.",
+      "pt": "O lugar vem da órbita da NASA/JPL. Se a órbita estiver errada, o ponto pode estar fora do círculo."
+    },
+    {
+      "en": "Leftover light from a star can look like a dot. That is why we test every one.",
+      "pt": "Um resto de luz de estrela pode parecer um ponto. Por isso testamos todos."
+    },
+    {
+      "en": "None of these asteroids was on the risk lists of NASA (Sentry) or ESA on 27 December 2026.",
+      "pt": "Nenhum destes asteroides estava nas listas de risco da NASA (Sentry) ou da ESA em 27 de dezembro de 2026."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The photos (Zwicky Transient Facility, IRSA)",
+        "pt": "As fotos (Zwicky Transient Facility, IRSA)"
+      },
+      "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+      "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+    },
+    {
+      "label": {
+        "en": "The archive that keeps the photos (NASA/IPAC Infrared Science Archive)",
+        "pt": "O arquivo que guarda as fotos (NASA/IPAC Infrared Science Archive)"
+      },
+      "url": "https://doi.org/10.26131/IRSA539",
+      "credit": "This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology."
+    },
+    {
+      "label": {
+        "en": "Where each asteroid was in each photo (Horizons, NASA/JPL)",
+        "pt": "Onde cada asteroide estava em cada foto (Horizons, NASA/JPL)"
+      },
+      "url": "https://ssd.jpl.nasa.gov/horizons/",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov"
+    },
+    {
+      "label": {
+        "en": "Brightness, first reports and orbits (Small-Body Database, NASA/JPL)",
+        "pt": "Brilho, primeiros registros e órbitas (Small-Body Database, NASA/JPL)"
+      },
+      "url": "https://ssd-api.jpl.nasa.gov/doc/sbdb_query.html",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Database Query API. https://ssd.jpl.nasa.gov"
+    },
+    {
+      "label": {
+        "en": "The rule, and the test with ten asteroids",
+        "pt": "A regra, e o teste com dez asteroides"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/asteroids/hunts/adopt-10.md"
+    }
+  ]
+}

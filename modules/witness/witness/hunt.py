@@ -1,6 +1,6 @@
 """The hunt of hunts/nearby-supernovas.md: is the supernova in a ZTF photo from before its first detection in the TNS?
 
-    uv run python -m witness.hunt control     # windows A, B and C. This comes first
+    uv run python -m witness.hunt control     # windows A to D. This comes first
     uv run python -m witness.hunt cut         # the cut that the false alarms allow, commit it before the next step
     uv run python -m witness.hunt search      # the window before T0
     uv run python -m witness.hunt key         # the answer key: SN 2023ixf, before the image that announced it
@@ -38,7 +38,7 @@ CUT, RESULTS = HOME / "hunts" / "nearby-supernovas-cut.json", HOME / "hunts" / "
 CACHE = HOME / "cache" / "hunt"
 AGENT = {"User-Agent": "Mozilla/5.0 (research script)"}
 SCI = "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci"
-WINDOWS = {"A": (-395, -365), "B": (-425, -395), "C": (-365, -335), "hunt": (-30, -1 / 24)}  # days from T0
+WINDOWS = {"A": (-395, -365), "B": (-425, -395), "C": (-365, -335), "D": (-335, -305), "hunt": (-30, -1 / 24)}  # days from T0
 MOST, SIZE, ZERO = 60, "3arcmin", 25.0
 RING, NEAR, SPOTS = (8.0, 40.0), 1.5, 20  # arcseconds, arcseconds, empty spots per photo
 FAKES = (17.0, 18.0, 19.0, 20.0, 21.0)
@@ -231,6 +231,8 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
 def signals(rows: list[dict]) -> list[dict]:
     """Adds to each usable photo `snr`: brightness minus the zero level of window A, over the noise, over how restless the spot is.
 
+    The zero level can only take light away: below zero it counts as zero, or a few bad photos in A would invent a star.
+
     `restless` is the spread of the signals of window A, never less than 1. It is 1 at a quiet spot and large where the
     subtraction of a bright galaxy core fails. `zero` says if there was a zero level, `history` if A had 3 photos or more.
     """
@@ -242,7 +244,7 @@ def signals(rows: list[dict]) -> list[dict]:
     for r in rows:
         others = [f for pid, f in level[r["name"], r["field"], r["ccd"], r["q"], r["band"]] if pid != r["pid"]]
         r["zero"] = len(others) >= 3
-        r["snr"] = (float(r["flux"]) - (np.median(others) if r["zero"] else 0)) / float(r["noise"])
+        r["snr"] = (float(r["flux"]) - (max(0.0, float(np.median(others))) if r["zero"] else 0)) / float(r["noise"])
         if r["window"] == "A":
             quiet[r["name"]].append(r["snr"])
     for r in rows:
@@ -263,7 +265,7 @@ def hits(rows: list[dict], window: str, cut: float) -> list[dict]:
 
 
 def choose_cut() -> None:
-    """Raises the cut until window C, scaled to the size of the hunt, promises less than one false hit."""
+    """Raises the cut until window D, scaled to the size of the hunt, promises less than one false hit."""
     everything = read()
     if any(r["window"] == "hunt" for r in everything):
         raise SystemExit("The hunt window is already open. The cut had to come first")
@@ -272,17 +274,17 @@ def choose_cut() -> None:
     for s in supernovas():
         place = position(s["name"], s["ra"], s["dec"])
         size += len(photos(s["name"], *place, s["mjd0"], "hunt"))
-        if any((s["name"], w, p["pid"]) not in got for w in "ABC" for p in photos(s["name"], *place, s["mjd0"], w)):
+        if any((s["name"], w, p["pid"]) not in got for w in "ABCD" for p in photos(s["name"], *place, s["mjd0"], w)):
             raise SystemExit(f"The control of {s['name']} is not complete")
     names = {s["name"] for s in supernovas()}
     rows = signals([r for r in everything if r["name"] in names])
-    c = [r for r in rows if r["window"] == "C"]
+    d = [r for r in rows if r["window"] == "D"]
     cut = 5.0
-    while (false := len(hits(rows, "C", cut))) * size / len(c) >= 1:
+    while (false := len(hits(rows, "D", cut))) * size / len(d) >= 1:
         cut += 0.5
     spots = [p for r in rows for p in json.loads(r["spots"])]
-    answer = {"cut": cut, "photos_in_c": len(c), "hits_in_c": false, "photos_to_search": size, "expected_false_hits": round(false * size / len(c), 2),
-              "hits_in_c_at_5": len(hits(rows, "C", 5.0)), "photos_in_b": sum(r["window"] == "B" for r in rows), "hits_in_b": len(hits(rows, "B", cut)),
+    answer = {"cut": cut, "photos_in_d": len(d), "hits_in_d": false, "photos_to_search": size, "expected_false_hits": round(false * size / len(d), 2),
+              "hits_in_d_at_5": len(hits(rows, "D", 5.0)), "photos_in_b_and_c": sum(r["window"] in "BC" for r in rows), "hits_in_b_and_c": sum(len(hits(rows, w, cut)) for w in "BC"),
               "empty_spots": len(spots), "hits_in_empty_spots": sum(s >= cut and e <= NEAR for s, e in spots)}
     CUT.write_text(json.dumps(answer, indent=1) + "\n", encoding="utf8", newline="\n")
     print(answer)
@@ -369,7 +371,7 @@ if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     match sys.argv[1]:
         case "control":
-            run(["A", "B", "C"], supernovas())
+            run(["A", "B", "C", "D"], supernovas())
         case "cut":
             choose_cut()
         case "search":

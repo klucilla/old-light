@@ -42,6 +42,15 @@ def test_a_hit_needs_the_cut_the_place_and_more_than_any_control_photo():
     assert not hunt.hits(hunt.signals([*quiet, *loud, photo("hunt", 7.1, pid="6")]), "hunt", 5)
 
 
+def test_bad_control_photos_cannot_invent_a_star():
+    """SN 2019yvr: three dark photos in A made a "zero" of -380, and an empty photo became a star of 19 times the noise."""
+    dark = [photo("A", f, pid=str(n)) for n, f in enumerate((-380, -731, -37))]
+    empty, star = photo("C", -5.6, pid="8"), photo("C", 4000, pid="9")
+    rows = hunt.signals([*dark, empty, star])
+    assert next(r for r in rows if r["pid"] == "8")["snr"] <= 0
+    assert [r["pid"] for r in hunt.hits(rows, "C", 5)] == ["9"]
+
+
 def test_the_verdict_follows_the_rule():
     def hit(exposure: str, snr: float) -> dict:
         return {"exposure": exposure, "snr": snr}

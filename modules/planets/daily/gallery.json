@@ -70,7 +70,7 @@
   "now": {"url": "https://images-assets.nasa.gov/image/NHQ201911110006/NHQ201911110006~large.jpg", "of": 1920, "box": [60, 60, 1860, 1860]}
  },
  "second-red-spot": {
-  "before": {"url": "https://images-assets.nasa.gov/image/PIA00700/PIA00700~orig.jpg", "of": 1700, "box": [590, 130, 1470, 680]},
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA00700/PIA00700~orig.jpg", "of": 1700, "box": [430, 120, 1030, 495]},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0619a.jpg", "of": 3000, "box": [80, 560, 1480, 1435]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2404b.jpg", "of": 1312, "box": [230, 500, 1130, 1062], "ring": [844, 950, 36]}
  },

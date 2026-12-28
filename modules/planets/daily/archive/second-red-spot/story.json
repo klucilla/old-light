@@ -8,12 +8,12 @@
    "file": "before.webp",
    "date": "1997-02-19",
    "phrase": {
-    "en": "Jupiter had three big white storms. Here are two of them.",
-    "pt": "Júpiter tinha três grandes tempestades brancas. Aqui estão duas."
+    "en": "Jupiter had three big white storms. Here is one of them.",
+    "pt": "Júpiter tinha três grandes tempestades brancas. Aqui está uma delas."
    },
    "alt": {
-    "en": "Two pale oval storms in orange clouds, seen very close.",
-    "pt": "Duas tempestades ovais claras no meio de nuvens alaranjadas, vistas bem de perto."
+    "en": "A pale oval storm in orange clouds, seen very close.",
+    "pt": "Uma tempestade oval clara no meio de nuvens alaranjadas, vistas bem de perto."
    },
    "source": {
     "name": "NASA Galileo",
@@ -72,8 +72,8 @@
    "pt": "Por que uma tempestade fica vermelha? Ninguém sabe ao certo. Algumas substâncias das nuvens podem fazer isso. Depois ela ficou clara, e em 2024 estava de novo um pouco mais vermelha."
   },
   {
-   "en": "The photos are real. In the first one, the colors are close to what the eye would see. We only cut them, and drew the ring in the last one. License of the last two: CC BY 4.0.",
-   "pt": "As fotos são reais. Na primeira, as cores são próximas das que o olho veria. Nós só cortamos, e desenhamos o anel na última. Licença das duas últimas: CC BY 4.0."
+   "en": "The photos are real. In the first one, the colors are close to what the eye would see, and the black corner has no photo. We only cut them, and drew the ring in the last one. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. Na primeira, as cores são próximas das que o olho veria, e o canto preto ficou sem foto. Nós só cortamos, e desenhamos o anel na última. Licença das duas últimas: CC BY 4.0."
   }
  ]
 }

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995",
+   "phrase": {
+    "en": "From far away, Jupiter has a spot, low on the right.",
+    "pt": "De longe, Júpiter tem uma pinta, embaixo, à direita."
+   },
+   "alt": {
+    "en": "The whole of Jupiter, with bands of brown and white clouds and an orange spot.",
+    "pt": "Júpiter inteiro, com faixas de nuvens marrons e brancas e uma pinta laranja."
+   },
+   "source": {
+    "name": "NASA Hubble",
+    "url": "https://commons.wikimedia.org/wiki/File:A_Jupiter_Storm_(1995-18-284).jpg",
+    "credit": "Reta Beebe, Amy Simon (New Mexico State Univ.), and NASA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2009",
+   "phrase": {
+    "en": "From close by, the spot looks like an eye.",
+    "pt": "De perto, a pinta parece um olho."
+   },
+   "alt": {
+    "en": "An orange oval with rings inside, among pink and white clouds.",
+    "pt": "Um oval laranja com anéis por dentro, no meio de nuvens rosadas e brancas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic1410b/",
+    "credit": "NASA, ESA, and A. Simon (Goddard Space Flight Center). Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley). Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2014",
+   "phrase": {
+    "en": "And the eye is getting smaller.",
+    "pt": "E o olho está ficando menor."
+   },
+   "alt": {
+    "en": "The orange eye again, smaller and rounder, among clouds that curl around it.",
+    "pt": "O olho laranja de novo, menor e mais redondo, no meio de nuvens que se enrolam."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic1410b/",
+    "credit": "NASA, ESA, and A. Simon (Goddard Space Flight Center). Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley). Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Whose eye is this?",
+  "pt": "De quem é este olho?"
+ },
+ "how": [
+  {
+   "en": "It is a storm on Jupiter, larger than the whole Earth. It has been turning there for more than a hundred years, and Jupiter has no ground to stop it.",
+   "pt": "É uma tempestade em Júpiter, maior que a Terra inteira. Ela gira ali há mais de cem anos, e Júpiter não tem chão para fazer ela parar."
+  },
+  {
+   "en": "It is shrinking. In the 1800s, three Earths fit side by side in it. In these photos, it went from 21 thousand kilometers in 1995 to 18 thousand in 2009 and 16 thousand in 2014. In 2014, nobody knew why.",
+   "pt": "Ela está encolhendo. No século 19, cabiam três Terras lado a lado dentro dela. Nestas fotos, ela foi de 21 mil quilômetros em 1995 para 18 mil em 2009 e 16 mil em 2014. Em 2014, ninguém sabia o motivo."
+  },
+  {
+   "en": "The three photos are real, from the Hubble telescope. The last two have the same scale, so you can compare them. The colors of the photos were made stronger. We only cut a piece of the last two. Their license: CC BY 4.0.",
+   "pt": "As três fotos são reais, do telescópio Hubble. As duas últimas estão na mesma escala, então dá para comparar. As cores das fotos foram reforçadas. Nós só cortamos um pedaço das duas últimas. Licença delas: CC BY 4.0."
+  }
+ ]
+}

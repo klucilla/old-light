@@ -86,9 +86,9 @@ It downloads no catalog. The changes and today's values come from the branch `ca
 
 The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
 
-`daily/archive/` has the stories for the days without news. Five of them show whole planets, seen from far away. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
+`daily/archive/` has the stories for the days without news. Six of them show whole planets, seen from far away. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
 
-The other 16 are stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
+The other 8 are stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
 
 ## What is where
 
@@ -123,5 +123,6 @@ The other 16 are stars with planets that moved across the sky in 70 years, with 
   - NASA, <https://images.nasa.gov/>, free to use with credit: <https://www.nasa.gov/nasa-brand-center/images-and-media/>
   - ESA/Hubble and ESA/Webb, CC BY 4.0: <https://esahubble.org/copyright/> and <https://esawebb.org/copyright/>
   - ESO, and ALMA by way of ESO, CC BY 4.0: <https://www.eso.org/public/copyright/>
+  - STScI, by way of Wikimedia Commons, public domain, with credit: <https://www.stsci.edu/copyright>. Two photos of Jupiter: [1995](https://commons.wikimedia.org/wiki/File:A_Jupiter_Storm_(1995-18-284).jpg) and [2009](https://commons.wikimedia.org/wiki/File:Jupiter_impact_closeup_Hs-2009-23-b-full_tif.png)
   - The transit of Venus of 1882, U.S. Naval Observatory, public domain: <https://commons.wikimedia.org/wiki/File:1882_transit_of_venus.jpg>
 - The map of the Earth in `daily/earth.webp`: Blue Marble 2002, public domain, <https://commons.wikimedia.org/wiki/File:Blue_Marble_2002.png>. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation).

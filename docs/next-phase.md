@@ -119,6 +119,8 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
   - três asteroides novos, com órbita de código 0, sorteados só entre os que estavam de 5 a 10 graus da linha da Via Láctea nas fotos, com no máximo duas fotos por noite.
 
   Cada um precisa de pelo menos 5 posições aprovadas nos quatro passos. Os outros limites não mudam. Se não passar, para de vez: o pedido ao MPC não sai, e `hunts/2025-dd1.md` conta por quê.
+
+  **Encerrado em 28/12/2026: a terceira prova não passou.** Dois dos três asteroides passaram. O 45655 teve duas posições além de 3 erros, e o limite era uma. O 2025 DD1 não foi medido, e o pedido ao MPC não sai. [A história inteira](../modules/asteroids/hunts/2025-dd1.md).
 - **Pesquisa liberada para todas as sessões.** As regras estão no `CLAUDE.md`, em "Regras comuns".
 - **luz-5** pode ficar parada. A mancha nova 20-5 da Lua fica só no registro, porque nenhum dos três selos é honesto para ela.
 - Depois, a Rodada 4 segue.

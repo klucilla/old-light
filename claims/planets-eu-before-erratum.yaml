@@ -23,7 +23,7 @@ data:
   - source: 'NASA Exoplanet Archive, table ps'
     url: https://exoplanetarchive.ipac.caltech.edu/overview/HD%2048948
     retrieved: 2026-12-28
-    detail: 'NASA has the old numbers and the new ones in two rows, and shows the new ones first since 19 November 2026'
+    detail: 'NASA has the old numbers and the new ones in two rows, and shows the new ones first. That row was updated on 19 November 2026'
 reproduce: uv run python -m planets.old_numbers
 could_be_wrong:
   - 'Not sent to the catalogue yet.'

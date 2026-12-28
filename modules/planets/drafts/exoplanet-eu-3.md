@@ -39,6 +39,8 @@ The five values of HD 48948 are the ones of the first version of the paper, [Dal
 | HD 48948 c | eccentricity | 0.55 | 0.11 ± 0.08 |
 | HD 48948 d | eccentricity | 0.055 | 0.13 ± 0.11 |
 
+The last one is small beside its own error.
+
 The two errors of omega of HD 48948 b, 4448.0, look like +48 and -44 degrees joined. The paper has 0.68 +0.84 -0.77 radians.
 
 We may be missing a source that you used. If so, please tell us and we will correct our notes.

@@ -79,7 +79,7 @@ Não precisa entender de astronomia. Escreva em português ou em inglês, como p
 | Se você tem | Você pode |
 | --- | --- |
 | Dois minutos | Abrir o site. Se uma imagem não der vontade de perguntar "o que é isso?", [conte qual foi](https://github.com/klucilla/old-light/issues/new?template=something-wrong.yml) |
-| Dois minutos e bons olhos | [Adotar um asteroide](https://oldlight.refute.science/adopt/?lang=pt): ver fotos antigas se somando e dizer se aparece um ponto. Até onde sabemos, ninguém procurou por ele ali antes. Guardamos só o asteroide, a sua resposta e a hora |
+| Menos de um minuto e bons olhos | [Adotar um asteroide](https://oldlight.refute.science/adopt/?lang=pt): ver fotos antigas se somando e dizer se aparece um ponto. Até onde sabemos, ninguém procurou por ele ali antes. Guardamos só o asteroide, a sua resposta e a hora |
 | Uma placa de vídeo | Na [página dos asteroides](https://oldlight.refute.science/asteroids/?lang=pt), abrir **Como sabemos?** e tocar em **Ajudar a procurar**. Por enquanto ela repete a nossa busca e confere. Nada sai do seu aparelho |
 | Uma foto antiga na cabeça | [Contar o que devemos olhar](https://github.com/klucilla/old-light/issues/new?template=idea.yml) |
 | Alguma astronomia | Escolher um achado acima e tentar derrubar. [Conte o que viu](https://github.com/klucilla/old-light/issues/new?template=check-a-finding.yml) |

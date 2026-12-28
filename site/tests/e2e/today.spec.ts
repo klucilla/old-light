@@ -62,6 +62,15 @@ test('no page calls an old day today, and both say when the robot stopped', asyn
     await page.goto(`${path}?lang=en`);
     await expect(page.locator(title).first()).toHaveText('December 29', { useInnerText: true });
     await expect(page.locator('.collected')).toHaveText(/^Last collected/, { useInnerText: true });
+    if (!path)
+      for (const lang of ['en', 'pt']) {
+        await page.goto(`?lang=${lang}`);
+        await page.waitForSelector('.hero[data-ready="true"]');
+        const said = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.hero,.today>.intro,.more-today')].map((e) => e.innerText).join('\n'));
+        expect(said).toContain(lang === 'en' ? 'More stories' : 'Mais histórias');
+        expect(said).not.toMatch(/today|hoje/i);
+      }
+    await page.goto(`${path}?lang=en`);
     await at(page, '2026-12-31T03:00:00Z');
     await page.reload();
     await expect(page.locator('.collected.late')).toHaveText(/^The robot has brought nothing since/, { useInnerText: true });

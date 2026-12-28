@@ -139,6 +139,16 @@ for (const path of [...PAGES, 'today/', 'adopt/'])
     }
   });
 
+test('the language of the address goes along to the next page', async ({ page }) => {
+  await page.goto('?lang=pt');
+  await page.locator('.top a').nth(3).click();
+  await page.goto('worlds/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.goto('worlds/?lang=en');
+  await page.locator('.top a').first().click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+});
+
 test('the bar leads to the three places, from any page', async ({ page }) => {
   /** The place is right under the bar, and not behind it. */
   const arrived = (id: string) => expect.poll(() => page.locator(id).evaluate((e) => Math.abs(e.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().bottom))).toBeLessThan(1);

@@ -1,6 +1,6 @@
 /** "The night that opened today": the sky as a glass plate, and each photo of that night opens a window in it, in the order the telescope took them. */
 import type { Text } from '../shared/types';
-import { both, dayName, dayFull, esc } from './story.ts';
+import { both, dated, dayName, dayFull, esc } from './story.ts';
 
 export interface Night {
   /** The day the photos opened to everybody, 60 days after the night. */
@@ -22,7 +22,7 @@ const TWOMASS = 'This publication makes use of data products from the Two Micron
 /** The browser shows one of the two: the day that the photos opened is only sometimes today. */
 function title(n: Night): string {
   const opened = dayName(n.opened);
-  return `<span class="is-today">${both({ en: 'The night that opened today', pt: 'A noite que se abriu hoje' })}</span><span class="not-today">${both({ en: `The night that opened on ${opened.en}`, pt: `A noite que se abriu em ${opened.pt}` })}</span>`;
+  return dated({ en: 'The night that opened today', pt: 'A noite que se abriu hoje' }, { en: `The night that opened on ${opened.en}`, pt: `A noite que se abriu em ${opened.pt}` });
 }
 
 /** The night as one small link: the same round glass, with its windows open. */

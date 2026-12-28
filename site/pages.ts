@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 import { parse } from 'yaml';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
 import { nightLink, type Night } from './src/today/night.ts';
-import { both, collectedHtml, dayName, esc, inOrder, PROJECT, storyHtml, storyLink, type DailyIndex, type Day, type Story } from './src/today/story.ts';
+import { both, collectedHtml, dated, dayName, esc, inOrder, PROJECT, storyHtml, storyLink, type DailyIndex, type Day, type Story } from './src/today/story.ts';
 
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
 type Id = (typeof MODULES)[number];
@@ -70,7 +70,7 @@ function head(title: Text, description: string, path: string): string {
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
-<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q;try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang")}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
+<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q=new URLSearchParams(location.search).get("lang"),k="old-light-lang";try{q?localStorage.setItem(k,/^pt/i.test(q)?"pt":"en"):q=localStorage.getItem(k)}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
 <link rel="stylesheet" href="/src/shared/site.css">${path && path !== 'today/' ? '' : '\n<link rel="stylesheet" href="/src/today/today.css">'}${path ? '' : '\n<link rel="stylesheet" href="/src/pages/home.css">'}`;
 }
 
@@ -173,7 +173,7 @@ function home(): string {
   <p>${both({ en: 'Each story is three photos: before, after and now.', pt: 'Cada história tem três fotos: antes, depois e agora.' })}</p>
   ${collectedHtml(today.last)}</header>
   ${storyHtml(first, { base: '/daily/', day: today.day })}
-  ${also.length ? `<div class="more-today"><h3>${both({ en: 'Also today', pt: 'Também hoje' })}</h3><ul>${also.join('')}</ul></div>` : ''}
+  ${also.length ? `<div class="more-today"><h3 data-day="${today.day}">${dated({ en: 'Also today', pt: 'Também hoje' }, { en: 'More stories', pt: 'Mais histórias' })}</h3><ul>${also.join('')}</ul></div>` : ''}
 </section>
 `;
   const news = stories ? '#today' : '/today/';
@@ -182,7 +182,7 @@ function home(): string {
     <p class="pair name"><span>Old</span> <span>Light</span></p>
     <div class="say"><h1>${both({ en: 'We look for new things in old photos of space.', pt: 'Procuramos coisas novas em fotos antigas do espaço.' })}</h1>
     <p>${both({ en: 'Telescopes have taken millions of photos, and nobody has looked for everything in them. You can help.', pt: 'Os telescópios já tiraram milhões de fotos, e ninguém procurou tudo o que há nelas. Você pode ajudar.' })}</p>
-    <p class="do"><a class="pill main" href="/adopt/">${both({ en: 'Look for an asteroid', pt: 'Procurar um asteroide' })}</a><a class="pill" href="${news}">${both({ en: 'See what is new today', pt: 'Ver a novidade de hoje' })}</a></p></div>
+    <p class="do"><a class="pill main" href="/adopt/">${both({ en: 'Look for an asteroid', pt: 'Procurar um asteroide' })}</a><a class="pill" href="${news}" data-day="${today?.day ?? ''}">${dated({ en: 'See what is new today', pt: 'Ver a novidade de hoje' }, { en: 'See the latest news', pt: 'Ver as novidades' })}</a></p></div>
     <p class="drawn">${both({ en: 'The Southern Cross, in a drawing', pt: 'O Cruzeiro do Sul, em desenho' })}</p>
   </div>
   <div class="stage">${canvas}</div>

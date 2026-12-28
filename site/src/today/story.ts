@@ -58,6 +58,8 @@ export const PROJECTS = Object.keys(PROJECT) as Project[];
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
+/** Words that hold only on the day itself, and the ones for later. The element around them carries the day in `data-day`. */
+export const dated = (today: Text, later: Text) => `<span class="is-today">${both(today)}</span><span class="not-today">${both(later)}</span>`;
 
 const LOCALE = { en: 'en-US', pt: 'pt-BR' } as const;
 const say = (date: string, how: Intl.DateTimeFormatOptions): Text => {

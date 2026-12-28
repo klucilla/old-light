@@ -105,4 +105,24 @@ Every photo is one line in the table, written as soon as it is measured. The pro
 
 ## Changes
 
-None yet.
+1. **28 December 2026: first records from long before the discovery.** luz-0-maestro noticed this while reviewing the list. **The list was already known, and no photo of it had been opened.**
+
+   In 9 of the 132 supernovas to search, T0 is 258 to 1,153 days before the discovery date on the same TNS page. The 30 days before such a T0 say nothing about the explosion. For some of them ZTF did not exist yet, or has no photos from a year before. The search would find nothing by construction, and the 9 would still count as searched.
+
+   So one more line decides the group: **if T0 is more than 100 days before the discovery date of the same page, the supernova stays in the table as "first record long before the discovery". It is not searched and does not count.** This replaces "nobody leaves" for these 9 only. 123 are left to search.
+
+   | Supernova | T0 | Discovery | Days between |
+   | --- | --- | --- | ---: |
+   | SN 2019wqq | 2019-03-28 | 2019-12-11 | 258 |
+   | SN 2022oqm | 2021-05-22 | 2022-07-11 | 415 |
+   | SN 2020avf | 2018-06-13 | 2020-01-25 | 591 |
+   | SN 2022ngb | 2020-06-20 | 2022-06-21 | 731 |
+   | SN 2021do | 2018-12-14 | 2021-01-02 | 750 |
+   | SN 2023ldh | 2021-04-29 | 2023-05-28 | 759 |
+   | SN 2020aaxs | 2018-06-13 | 2020-11-25 | 896 |
+   | SN 2021krf | 2018-06-07 | 2021-04-30 | 1,058 |
+   | SN 2021dsz | 2017-12-27 | 2021-02-22 | 1,153 |
+
+   **We chose the 100 days after seeing these numbers.** The next longest gap in the list is 43 days (SN 2021aess), so any limit between 43 and 258 days gives the same groups. SN 2021aess and SN 2023fyq (23 days) stay in the search. In hunt 1 the longest gap was 10 days.
+
+   We do not move the T0 of the 9 to their second record: that would be another rule. And we do not say that the old records are wrong. One could be an earlier outburst of the same star. We did not look into it.

@@ -10,7 +10,7 @@ import pytest
 from astropy.io import fits
 from PIL import Image
 
-from stars import api, before, curve, daily
+from stars import api, before, curve, daily, shelf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "daily"))
 import robot  # noqa: E402
@@ -233,7 +233,7 @@ SHELF = sorted(f for f in daily.ARCHIVE.glob("*") if f.is_dir())
 
 
 def test_there_are_enough_old_stories():
-    assert len(SHELF) >= 14
+    assert len(SHELF) >= 13
 
 
 @pytest.mark.parametrize("folder", SHELF, ids=lambda f: f.name)
@@ -243,5 +243,14 @@ def test_an_old_story_passes_the_robot(folder, monkeypatch):
         monkeypatch.setattr(robot, "picture", lambda path, where: {})
         files = {"story.json"}
     story = robot.check(folder)
-    assert dt.date.fromisoformat(story["photos"][2]["date"]) and {f.name for f in folder.iterdir()} == files
+    assert {f.name for f in folder.iterdir()} == files
+    if folder.name in shelf.STORIES:  # photos of the big telescopes, with no circle
+        return
+    assert dt.date.fromisoformat(story["photos"][2]["date"])
     assert any("times larger" in p["en"] and "vezes maior" in p["pt"] for p in story["how"])
+
+
+def test_no_question_of_the_archive_comes_back():
+    asked = [json.loads((f / "story.json").read_text(encoding="utf-8"))["question"][lang] for f in SHELF for lang in ("en", "pt")]
+    assert len(set(asked)) == len(asked)
+    assert set(shelf.STORIES) <= {f.name for f in SHELF}

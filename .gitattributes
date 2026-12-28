@@ -19,3 +19,5 @@ site/public/today export-ignore
 docs/media export-ignore
 site/tests/daily/photos export-ignore
 modules/stars/hunts/**/*.png export-ignore
+modules/planets/daily/**/*.webp export-ignore
+modules/stars/daily/**/*.webp export-ignore

@@ -7,6 +7,7 @@ uv run pytest                                  # the answer key, offline, about 
 uv run python -X utf8 -m stars.key             # prints the verdict on each of the 20 stars
 uv run --group build python -m stars.build     # writes the files of T Coronae Borealis for the site
 uv run --group build python -X utf8 -m stars.showcase   # writes the films of the other four stars
+uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> --out <empty folder>   # the story of the day
 ```
 
 | File | What it does |
@@ -21,6 +22,7 @@ uv run --group build python -X utf8 -m stars.showcase   # writes the films of th
 | `stars/early_check.py`, `stars/published.py` | The checks on one image (place, brightness, asteroids, date), and what was already measured |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
+| `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |
 
 ## The answer key
 
@@ -36,6 +38,22 @@ Twenty stars are a check on the method, not a measure of its error rate.
 | [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 14 of 75: 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)), 6 of the next 23 ([table](hunts/2026-12-before-discovery/verdicts-10.csv)) and 3 of the last 30 ([table](hunts/2026-12-before-discovery/verdicts-30.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
 | [Is the dot SN 1981A?](hunts/2026-12-sn-1981a.md) | A second look at one supernova of the hunt above, so it adds nothing to the count | 0. The dot did not pass the test against a photo by other people, of October 1981. The file says why that photo is weak evidence |
 | [The ones that could not be tested, with better places](hunts/2026-12-better-places.md) | 1 of the 61 that hunt 2 could not test: SN 1917A. 8 of them had a better place, and 7 still cannot be tested ([table](hunts/2026-12-better-places/verdicts.csv)) | 0 |
+
+## The daily story
+
+Every day the robot of [docs/daily.md](../../docs/daily.md) asks `stars/daily.py` for one star that changed this week, in three photos: two Harvard plates and the alert. It is a story and not a hunt: only stars that VSX already lists as variable get in, so the label is always `story` and nothing here counts as searched.
+
+1. The latest alerts of ZTF, through ALeRCE, are matched by place (2 arcseconds) with the variables of VSX that change by 3 magnitudes or more.
+2. In one filter, the last alert of the week has to differ from one 3 to 10 days older by 5 times the error, and by 0.15 magnitude for the red stars that pulse or 0.5 for the others, which flicker every night. Measures with an error of 0.1 or more are left out.
+3. DASCH gives every plate of the star, looked up within 2 arcseconds, so that the numbers are never those of a neighbour. The two plates come from the same camera, with 2.5 magnitudes between them, or with the star missing from a plate that goes that deep.
+4. The two plates are opened and measured: on one the star is round and at least 12 times the noise, and on the other at least 4 times weaker, with nothing that clear beside it in the circle.
+5. An alert photo with more than 5% missing is not used. The star that fails gives its place to the next, and the text says how many were passed over for want of plates. Those are written down and not opened again on other days.
+
+The circle in the middle of each photo shows 63 arcseconds, the size of a ZTF alert photo. It is the same photo enlarged on the plates. In the last one, the circle is this week's alert, and the field around it is the Digitized Sky Survey, from plates of 1975 to 1998.
+
+BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its explosion under a star 3.7 arcseconds away, so the rule above would leave it out, and the text gives no magnitude for that plate.
+
+**Rubin** does not replace ZTF here yet. On 28 December 2026 none of 25 bright long-period variables of the south, picked at random, was in its alerts, and none of 5,924 recent alerts of variable stars was one of our stars. Its photos have about 30 pixels, some 6 arcseconds, and are not turned to the north. If the ZTF alerts stop, the collector ends with "nothing new" and the robot uses the archive.
 
 ## What to know about the curve
 
@@ -70,7 +88,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - The photo of NGC 1532 of October 1981: Sandage and Fomalont 1993, <https://ui.adsabs.harvard.edu/abs/1993ApJ...407...14S>, measured and not copied here. Its reference is a UK Schmidt plate of the Digitized Sky Survey, credited above, with Chi Cygni
 - APASS, AAVSO, through DASCH. SkyBoT, IMCCE, <https://ssp.imcce.fr/webservices/skybot/>
 - Lists of plates asked for a second photo of SN 1986G: UK Schmidt Telescope, <https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html>. Wide-Field Plate Database, Tsvetkov et al. 1997, VizieR VI/90. APPLAUSE DR4, <https://www.plate-archive.org/>. Münster Flare Survey through GAVO, <https://dc.g-vo.org/flare_survey/q/web/info>. StarGlass, Harvard, <https://starglass.cfa.harvard.edu/>. We found no fixed credit sentence on the pages of these lists that we opened
-- VSX, AAVSO, <https://vsx.aavso.org/>. The site did not answer on 27 December 2026, so its credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>
+- VSX, AAVSO, <https://vsx.aavso.org/>, Watson, Henden and Price 2006, and its copy in VizieR, [B/vsx](https://cdsarc.cds.unistra.fr/viz-bin/cat/B/vsx). The daily story asks for it on the day and keeps no copy. On 27 and 28 December 2026 the site and the [data usage guidelines](https://www.aavso.org/data-usage-guidelines) did not open, so the credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>
+- ZTF alerts, the last photo of each daily story, through [ALeRCE](https://alerce.science/) (Förster et al. 2021, <https://doi.org/10.3847/1538-3881/abe9bc>). ZTF is credited as it asks in the [release notes](https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/ztf_release_notes_latest), section 1.a. The sentence goes with each photo, in `stars/daily.py`. We found no fixed sentence for ALeRCE
 
 ## Terms of the pictures
 
@@ -81,6 +100,7 @@ Read on 27 December 2026.
 
 - **Hubble photos:** [CC BY 4.0](https://esahubble.org/copyright/). The credit must stay visible with the picture and unchanged, so the scene draws it on the photo.
 - **SDSS photo:** [CC BY](https://www.sdss.org/collaboration/image-use-policy/), credited to the Sloan Digital Sky Survey. The CDS version is under ODbL 1.0.
-- **SkyMapper and DSS photos:** the CDS versions, with the credits above.
+- **SkyMapper and DSS photos:** the CDS versions, with the credits above. The [DSS colour version](https://alasky.cds.unistra.fr/DSS/DSSColor/properties) is under ODbL 1.0.
+- **ZTF alert photos:** the alerts are public, and we found no separate licence for them. The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) covers the images on its own sites, with credit.
 
 `raw/` and `cache/` hold downloads. Git ignores both.

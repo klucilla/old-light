@@ -83,6 +83,20 @@ def alerce_ztf_stamp():
     return ', '.join(f"{k} {picture(get('https://avro.alerce.online/get_stamp', {'oid': STATE['oid'], 'candid': STATE['candid'], 'type': k, 'format': 'png'}))}" for k in ('science', 'template'))
 
 
+def alerce_ztf_fits():
+    return picture(get('https://avro.alerce.online/get_stamp', {'oid': STATE['oid'], 'candid': STATE['candid'], 'type': 'science', 'format': 'fits'}))
+
+
+def vsx(base):
+    def ask():
+        text = get(f'https://{base}/viz-bin/asu-tsv', {'-source': 'B/vsx/vsx', '-out.max': 50, '-out': 'OID,Name,RAJ2000,DEJ2000,Type,max,min', 'max': '<8', 'min': '>14', 'V': '==0'}).decode('utf-8', 'replace')
+        rows = [line for line in text.splitlines() if line.strip() and not line.startswith('#')][3:]
+        if not rows:
+            raise ValueError(text[:80])
+        return f"{len(rows)} known variable stars, the first is {rows[0].split(chr(9))[1].strip()}"
+    return ask
+
+
 def alerce_rubin():
     base = 'https://api-lsst.alerce.online/'
     items = js(base + 'object_api/list_objects', {'survey': 'lsst', 'n_det': 3, 'order_by': 'lastmjd', 'order_mode': 'DESC', 'page_size': 5})['items']
@@ -160,6 +174,13 @@ def landing():
     return f"{len(r['images'])} photos of the descent in the list, the first of sol {photo['sol']}: {picture(get(photo['image_files']['medium']))}"
 
 
+def whole_path():
+    stops = js('https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json')['features']
+    if len(stops) < 100:
+        raise ValueError(f'only {len(stops)} stops')
+    return f"{len(stops)} stops of the rover, from sol {stops[0]['properties']['sol']} to {stops[-1]['properties']['sol']}"
+
+
 ORBIT = 'ESP_058930_1985_COLOR'  # HiRISE, from before the landing
 
 
@@ -199,19 +220,21 @@ SITES = [
     [('Planets', 'Open Exoplanet Catalogue', oec)],
     [('Witness', 'IRSA: which ZTF nights opened', ztf_nights), ('Witness', 'IRSA: a ZTF photo', ztf_photo)],
     [('Witness', 'Bright Transient Survey', bts)],
-    [('Witness, Stars', 'ALeRCE: ZTF alerts', alerce_ztf), ('Witness, Stars', 'ALeRCE: ZTF stamps', alerce_ztf_stamp)],
+    [('Witness, Stars', 'ALeRCE: ZTF alerts', alerce_ztf), ('Witness, Stars', 'ALeRCE: ZTF stamps', alerce_ztf_stamp), ('Stars', 'ALeRCE: a ZTF stamp in FITS', alerce_ztf_fits)],
     [('Witness, Stars', 'ALeRCE: Rubin alerts and stamps', alerce_rubin)],
     [('Stars', 'Harvard plates (StarGlass)', starglass)],
+    [('Stars', 'VSX, in the copy of VizieR at Harvard', vsx('vizier.cfa.harvard.edu'))],
+    [('Stars', 'VSX, in the copy of VizieR at the CDS', vsx('vizier.cds.unistra.fr'))],
     [('Asteroids', 'JPL small-body database', sbdb)],
     [('Asteroids', 'JPL Horizons', horizons)],
     [('Asteroids', 'SkyBoT', skybot)],
-    [('Worlds', 'Perseverance photos and path', perseverance), ('Worlds', 'Perseverance: the descent', landing)],
+    [('Worlds', 'Perseverance photos and path', perseverance), ('Worlds', 'Perseverance: every stop of the path', whole_path), ('Worlds', 'Perseverance: the descent', landing)],
     [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
     [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
     [('Worlds', 'LROC releases', lroc)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
-    [('All', 'STScI: Palomar plates', lambda: picture(get('https://archive.stsci.edu/cgi-bin/dss_search', {'v': 'poss1_red', 'r': 180, 'd': 20, 'e': 'J2000', 'h': 5, 'w': 5, 'f': 'gif'}, timeout=120)))],
+    [('Planets, Stars', 'STScI: Palomar plates', lambda: picture(get('https://archive.stsci.edu/cgi-bin/dss_search', {'v': 'poss1_red', 'r': 180, 'd': 20, 'e': 'J2000', 'h': 5, 'w': 5, 'f': 'gif'}, timeout=120)))],
 ]
 
 

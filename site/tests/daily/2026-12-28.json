@@ -1,0 +1,350 @@
+{
+ "day": "2026-12-28",
+ "stories": [
+  {
+   "day": "2026-12-28",
+   "project": "witness",
+   "kind": "new",
+   "label": "story",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "witness-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4628,
+     "phrase": {
+      "en": "A made-up galaxy, before.",
+      "pt": "Um exemplo inventado de galáxia."
+     },
+     "alt": {
+      "en": "A blurred galaxy",
+      "pt": "Exemplo borrado de galáxia"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     },
+     "gone": true
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "witness-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4668,
+     "phrase": {
+      "en": "A made-up galaxy, after.",
+      "pt": "Um exemplo inventado de galáxia."
+     },
+     "alt": {
+      "en": "A blurred galaxy",
+      "pt": "Exemplo borrado de galáxia"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "now",
+     "date": "2026-12-28",
+     "file": "witness-now-28.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4498,
+     "phrase": {
+      "en": "A made-up galaxy, now.",
+      "pt": "Um exemplo inventado de galáxia."
+     },
+     "alt": {
+      "en": "A blurred galaxy",
+      "pt": "Exemplo borrado de galáxia"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    }
+   ],
+   "question": {
+    "en": "Where does this galaxy go?",
+    "pt": "Para onde vai este exemplo de galáxia?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ]
+  },
+  {
+   "day": "2026-12-28",
+   "project": "asteroids",
+   "kind": "archive",
+   "label": "story",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "asteroids-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4472,
+     "phrase": {
+      "en": "A made-up rock, before.",
+      "pt": "Um exemplo inventado de pedra."
+     },
+     "alt": {
+      "en": "A blurred rock",
+      "pt": "Exemplo borrado de pedra"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "asteroids-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4238,
+     "phrase": {
+      "en": "A made-up rock, after.",
+      "pt": "Um exemplo inventado de pedra."
+     },
+     "alt": {
+      "en": "A blurred rock",
+      "pt": "Exemplo borrado de pedra"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "now",
+     "date": "2026-12-28",
+     "file": "asteroids-now-28.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4760,
+     "phrase": {
+      "en": "A made-up rock, now.",
+      "pt": "Um exemplo inventado de pedra."
+     },
+     "alt": {
+      "en": "A blurred rock",
+      "pt": "Exemplo borrado de pedra"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    }
+   ],
+   "question": {
+    "en": "Where does this rock go?",
+    "pt": "Para onde vai este exemplo de pedra?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ],
+   "name": "one"
+  },
+  {
+   "day": "2026-12-28",
+   "project": "worlds",
+   "kind": "new",
+   "label": "story",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "worlds-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4450,
+     "phrase": {
+      "en": "A made-up hill, before.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "worlds-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4398,
+     "phrase": {
+      "en": "A made-up hill, after.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "now",
+     "date": "2026-12-28",
+     "file": "worlds-now-28.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4460,
+     "phrase": {
+      "en": "A made-up hill, now.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    }
+   ],
+   "question": {
+    "en": "Where does this hill go?",
+    "pt": "Para onde vai este exemplo de morro?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ]
+  }
+ ],
+ "night": {
+  "opened": "2026-12-28",
+  "night": "2026-10-29",
+  "camera": "ZTF",
+  "photos": 4,
+  "windows": [
+   [
+    [
+     -0.52,
+     -0.61
+    ],
+    [
+     -0.44,
+     -0.67
+    ],
+    [
+     -0.41,
+     -0.63
+    ],
+    [
+     -0.49,
+     -0.57
+    ]
+   ],
+   [
+    [
+     -0.44,
+     -0.67
+    ],
+    [
+     -0.35,
+     -0.72
+    ],
+    [
+     -0.32,
+     -0.67
+    ],
+    [
+     -0.41,
+     -0.63
+    ]
+   ],
+   [
+    [
+     0.8,
+     -0.1
+    ],
+    [
+     0.88,
+     -0.1
+    ],
+    [
+     0.88,
+     -0.02
+    ],
+    [
+     0.8,
+     -0.02
+    ]
+   ]
+  ],
+  "shots": [
+   [
+    138,
+    0
+   ],
+   [
+    200,
+    1
+   ],
+   [
+    500,
+    2
+   ],
+   [
+    700,
+    0
+   ]
+  ],
+  "later": [
+   {
+    "name": "SN2026abc",
+    "type": "SN Ia",
+    "at": [
+     0.84,
+     -0.06
+    ],
+    "days": 6
+   },
+   {
+    "name": "SN2026abd",
+    "type": "SN II",
+    "at": [
+     -0.46,
+     -0.62
+    ],
+    "days": 1
+   }
+  ]
+ }
+}

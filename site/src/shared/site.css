@@ -44,9 +44,9 @@ button{font:inherit;cursor:pointer}
 .hero .stage{position:absolute;inset:0}
 .pair{position:absolute;inset-inline:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .pair>:first-child{text-align:right}
-.hero h1{bottom:128px;column-gap:.2em;font-size:min(clamp(66px,18vw,196px),var(--h)*.445 - 160px);line-height:1;font-weight:700}
-.old h1{font-family:var(--antique);letter-spacing:-.015em}
-.new h1{font-family:var(--modern);font-weight:800;letter-spacing:-.045em}
+.hero .name{bottom:128px;column-gap:.2em;font-size:min(clamp(66px,18vw,196px),var(--h)*.445 - 160px);line-height:1;font-weight:700}
+.old .name{font-family:var(--antique);letter-spacing:-.015em}
+.new .name{font-family:var(--modern);font-weight:800;letter-spacing:-.045em}
 .line{bottom:92px;column-gap:28px;font-size:clamp(17px,2.2vw,25px);line-height:1.2;padding-inline:12px}
 .old .line,.old .hint{font-family:var(--antique)}
 .new .line{font-weight:600}

@@ -3,6 +3,7 @@ import { isModule, loadScene } from '../shared/modules';
 import { mountStage, twinText, type Mounted } from '../shared/stage';
 import type { Stage } from '../shared/types';
 import { sky, type Sky } from '../scenes/home/sky';
+import { initToday } from '../today/today';
 
 const hero = document.querySelector<HTMLElement>('.hero')!;
 const layers = [hero.querySelector<HTMLElement>('.layer.old')!, twinText(hero)] as const;
@@ -18,18 +19,21 @@ function placeLabels(stage: Stage, { stars }: Sky): void {
       a.style.top = `${under ? y + r + 16 : y}px`;
     }
   const [old, fresh] = layers;
-  const title = fresh.querySelector<HTMLElement>('h1')!;
+  const title = fresh.querySelector<HTMLElement>('.name')!;
   title.style.translate = '';
   title.style.translate = `0 ${baseline(old) - baseline(fresh)}px`;
 }
 function baseline(layer: HTMLElement): number {
   const mark = document.createElement('i');
   mark.style.cssText = 'display:inline-block;width:0;height:0';
-  layer.querySelector('h1 span')!.append(mark);
+  layer.querySelector('.name span')!.append(mark);
   const y = mark.getBoundingClientRect().bottom;
   mark.remove();
   return y;
 }
+
+const today = document.querySelector<HTMLElement>('.today');
+if (today) initToday(today);
 
 const opening = mountStage({
   section: hero,

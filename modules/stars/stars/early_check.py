@@ -21,6 +21,8 @@ CASES = {
     "1985L": {"plate": "dnb04736", "later": None, "show": ["dnb04041", "dnb04736", "dnb04753", "dnb04777"], "night": ("dnb04737", 235.7, 13.2)},
     "1983U": {"plate": "dnb03813", "later": "dnb03839", "show": ["dnb03038", "dnb03813", "dnb03839", "dnb03850"], "night": None},
     "1982R": {"plate": "dsb00973", "later": None, "show": ["dsb00640", "dsb00812", "dsb00973", "dsb00976"], "night": None},
+    # The dot is 17 arcseconds from the place of the rule, outside its circle of 15. "dot" says where to look, in arcseconds.
+    "1981A": {"plate": "dsb00676", "later": "dsb00687", "show": ["dsb00429", "dsb00642", "dsb00676", "dsb00687"], "night": None, "dot": (17, 0)},
 }
 
 
@@ -123,13 +125,13 @@ def main() -> None:
     sn = next(s for s in listed() if s.name == name)
     sn.ra, sn.dec = round(ra, 5), round(dec, 5)
     todo = {j[2]["plate"]: j for j in jobs(sn, 30, exact)}
-    shown = {}
+    shown, dot = {}, np.array(case.get("dot", (0, 0))) / before.PIXEL
     for number in filter(None, (case["plate"], case["later"])):
         _, _, plate, others, _, reach, _ = todo[number]
         r = before.compare(plate, others, sn.ra, sn.dec, reach, sn.mag)
-        where, wide = centre(r["map"], *(MIDDLE + r["place"]))
+        where, wide = centre(r["map"], *(MIDDLE + r["place"] + dot))
         shown[number] = (r["picture"], where)
-        mag, spread = brightness(sn, plate, others, reach)
+        mag, spread = brightness(sn, plate, others, reach + np.hypot(*dot) * before.PIXEL / 2)
         print(number, Time(plate["jd"], format="jd").isot[:16], "widths", np.round(wide, 1), f"as high as stars of B {mag:.1f} (they differ by {spread:.1f})")
     if case["later"]:
         (a, ca), (b, cb) = shown[case["plate"]], shown[case["later"]]
@@ -145,7 +147,7 @@ def main() -> None:
     for i, number in enumerate(case["show"]):
         plate = todo[number][2]
         a = before.cutout(plate, sn.ra, sn.dec)
-        x, y = np.round(MIDDLE + before.anchor(a, plate, sn.ra, sn.dec)[0]).astype(int)
+        x, y = np.round(MIDDLE + before.anchor(a, plate, sn.ra, sn.dec)[0] + dot).astype(int)
         low, high = np.percentile(a, [20, 99.7])
         tile = a[y - half: y + half, x - half: x + half][::-1]
         tile = Image.fromarray(np.uint8(255 - np.clip((tile - low) / (high - low), 0, 1) * 235)).resize((396, 396), Image.BICUBIC)

@@ -1,0 +1,399 @@
+sn,kind,plate,days,depth,same_camera,tied,moved,used,score,off,peak,neighbours,higher,false5,part,part_peak,grew,past,answer
+1989M,window,dnb06617,-23.9,12.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,window,dsb02819,-23.7,14.8,True,6,1.5,2,0.5,7.8,False,400,190,0,0.056,False,,4,nothing
+1989M,window,dsb02822,-23.6,14.7,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,older,dnb01013,-5188.8,14.5,True,7,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989M,older,dnb02552,-3339.9,13.5,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,older,dnb02771,-3000.8,14.7,True,7,2.7,3,1.0,7.0,False,400,163,0,0.142,False,,3,nothing
+1989M,older,dsb00741,-2977.5,14.8,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989M,older,dsb00890,-2572.6,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,older,dnb03604,-2208.9,14.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,older,dsb01356,-1833.6,13.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989M,older,dnb04614,-1565.8,14.9,True,6,2.7,5,0.7,7.3,False,400,184,0,0.092,False,,3,nothing
+1989M,older,dnb04640,-1559.7,14.8,True,6,2.6,5,-0.0,7.6,False,400,305,0,-0.002,False,,3,nothing
+1989M,older,dnb05233,-1155.8,14.9,True,6,2.1,5,0.9,7.8,False,400,143,0,0.114,False,,3,nothing
+1989B,window,dnb06525,-15.7,14.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,window,dnb06526,-15.7,14.5,True,7,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989B,after,dsb02778,13.6,14.0,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,after,dnb06549,14.3,14.5,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,after,dnb06550,14.3,14.4,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,after,dsb02787,33.5,14.0,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,after,dsb02789,33.6,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,older,dnb00910,-5131.7,15.3,True,7,7.2,3,0.4,7.9,False,400,258,0,0.072,False,,1,nothing
+1989B,older,dnb01997,-3982.8,14.7,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,older,dnb02540,-3208.9,14.1,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,older,dnb02731,-2892.8,15.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,older,dnb03403,-2212.6,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1989B,older,dnb03425,-2207.7,14.6,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989B,older,dnb03935,-1847.7,15.1,True,7,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989B,older,dnb04071,-1771.8,14.9,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1989B,older,dnb04639,-1410.7,14.9,True,6,3.0,2,0.5,7.1,False,400,224,0,0.105,False,,1,nothing
+1989B,older,dnb05758,-618.9,14.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987N,window,dsb02431,-23.6,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987N,older,dsb00791,-2295.4,15.4,True,10,1.6,5,0.7,7.6,False,400,219,0,0.147,False,,4,nothing
+1987N,older,dsb00949,-1945.4,15.4,True,11,6.5,5,0.3,4.8,True,400,310,0,0.07,True,,4,nothing
+1987N,older,dsb00959,-1914.5,14.5,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1987N,older,dsb00960,-1914.5,15.4,True,10,6.0,5,0.5,7.9,False,400,270,0,0.09,False,,4,nothing
+1987N,older,dsb01469,-1179.5,14.4,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987N,older,dsb01744,-852.4,14.9,True,8,4.6,5,0.0,7.9,False,400,339,0,0.013,False,,4,nothing
+1987N,older,dsb01762,-843.4,15.2,True,7,3.2,5,0.2,7.7,False,400,300,0,0.053,False,,4,nothing
+1987N,older,dsb01803,-796.6,14.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987N,older,dsb02028,-474.5,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987N,older,dsb02040,-473.4,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,window,dnb05698,-26.8,14.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,window,dsb02204,-26.5,14.6,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,after,dnb05724,2.2,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,after,dsb02231,41.4,14.4,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,after,dsb02251,58.3,14.8,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dnb00959,-4441.7,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dnb01013,-4388.8,14.9,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1987D,older,dnb01333,-4044.8,14.9,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dsb00603,-2882.9,15.4,True,7,8.9,3,2.9,6.7,True,400,3,0,0.479,False,,2,nothing
+1987D,older,dsb01015,-1517.4,14.9,True,6,3.7,2,0.5,8.0,False,400,215,0,0.102,False,,2,nothing
+1987D,older,dnb03581,-1432.9,14.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dnb04073,-1120.8,14.7,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dsb01546,-792.4,15.0,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dnb04700,-704.9,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987D,older,dsb01682,-680.6,15.3,True,7,1.4,4,1.6,7.1,False,400,60,0,0.349,False,,2,nothing
+1987A,window,dsb02140,-28.6,13.6,True,15,9.8,4,0.8,7.8,False,400,198,0,0.082,False,2.2,7,nothing
+1987A,window,dsb02141,-28.5,14.3,True,15,3.1,4,0.3,7.6,False,400,315,0,0.032,False,-0.2,7,nothing
+1987A,after,dsb02159,0.4,14.1,True,11,15.7,5,3.2,7.8,False,400,5,2,0.386,False,17.5,7,nothing
+1987A,after,dsb02163,0.5,13.8,True,18,9.7,5,5.1,7.5,False,400,2,2,0.698,False,33.0,7,nothing
+1987A,after,dsb02180,9.5,14.2,True,26,22.6,5,5.9,8.0,False,400,3,3,0.63,False,29.6,7,nothing
+1987A,after,dsb02181,10.4,14.1,True,6,5.4,3,2.9,7.9,False,400,5,0,0.421,False,19.2,7,nothing
+1987A,after,dsb02197,28.4,14.3,True,25,5.0,5,4.1,7.6,False,400,0,0,0.484,False,22.4,7,nothing
+1987A,older,dsb00810,-1953.5,14.9,True,18,5.6,5,0.3,7.8,False,400,325,0,0.034,False,-0.4,6,nothing
+1987A,older,dsb00838,-1885.5,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987A,older,dsb00840,-1885.5,14.2,True,8,11.8,4,0.7,7.5,False,400,205,1,0.093,False,2.8,6,nothing
+1987A,older,dsb01160,-1151.5,14.4,True,9,7.6,4,0.3,6.7,False,400,319,0,0.049,False,0.6,6,nothing
+1987A,older,dsb01308,-1023.7,14.3,True,12,4.2,4,0.4,7.4,False,400,282,0,0.037,False,-0.3,6,nothing
+1987A,older,dsb01364,-977.7,14.0,True,23,8.1,2,0.5,7.8,False,400,276,0,0.055,False,0.9,6,nothing
+1987A,older,dsb01560,-733.6,14.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1987A,older,dsb01833,-494.3,14.7,True,28,6.4,4,0.4,7.3,False,400,300,0,0.035,False,-0.4,6,nothing
+1987A,older,dsb01854,-441.5,14.8,True,20,6.5,5,0.2,7.9,False,400,334,0,0.022,False,-1.0,6,nothing
+1987A,older,dsb01874,-384.6,14.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986L,window,dsb02056,-27.3,14.6,True,9,3.5,3,0.4,2.5,True,400,275,0,0.103,True,-0.2,10,nothing
+1986L,after,dsb02095,23.5,14.7,True,10,5.3,4,2.1,1.9,True,400,30,0,0.496,True,3.8,10,nothing
+1986L,after,dsb02112,58.6,14.9,True,10,6.1,5,1.0,7.4,False,400,159,0,0.23,False,1.1,10,nothing
+1986L,after,dsb02119,80.6,14.9,True,13,5.6,5,0.3,7.1,False,400,282,0,0.073,False,-0.5,10,nothing
+1986L,after,dsb02124,85.5,14.3,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1986L,after,dsb02135,89.5,14.7,True,8,4.4,4,0.1,7.5,False,400,312,0,0.032,False,-0.9,10,nothing
+1986L,older,dsb00342,-5412.1,15.4,True,18,5.3,5,0.7,7.1,False,400,228,0,0.1,False,-0.5,9,nothing
+1986L,older,dsb00563,-2809.9,15.6,True,14,9.2,2,0.3,7.5,False,400,282,0,0.054,False,-1.2,9,nothing
+1986L,older,dsb00830,-1776.5,15.0,True,15,5.4,5,0.3,7.2,False,400,286,0,0.08,True,-0.9,9,nothing
+1986L,older,dsb00838,-1745.5,15.3,True,16,5.2,5,0.2,7.7,False,400,303,0,0.03,False,-1.6,9,nothing
+1986L,older,dsb00978,-1398.5,15.3,True,18,5.5,5,1.2,7.9,False,400,110,0,0.195,False,0.9,9,nothing
+1986L,older,dsb01116,-1063.6,14.9,True,10,9.1,5,0.8,7.7,False,400,236,0,0.169,False,0.7,9,nothing
+1986L,older,dsb01139,-1036.5,14.7,True,10,7.8,4,0.0,6.8,False,400,340,0,0.005,False,-1.9,9,nothing
+1986L,older,dsb01210,-972.6,15.1,True,13,6.0,5,0.6,8.0,False,400,233,0,0.145,False,0.4,9,nothing
+1986L,older,dsb01454,-765.3,14.6,True,7,8.4,4,0.7,7.2,False,400,211,0,0.186,False,0.8,9,nothing
+1986L,older,dsb01473,-746.4,15.2,True,13,5.5,5,1.2,7.1,False,400,106,0,0.207,False,1.0,9,nothing
+1986A,window,dnb05082,-26.7,14.3,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,window,dnb05093,-21.7,14.8,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,after,dnb05120,0.3,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,after,dnb05154,27.2,14.9,True,6,7.1,2,0.8,7.9,False,400,141,0,0.229,False,-1.3,7,nothing
+1986A,after,dnb05185,54.1,14.5,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,after,dnb05209,60.2,14.1,True,1,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,after,dnb05232,84.1,14.8,True,7,3.0,5,0.2,4.6,True,400,254,0,0.05,True,-3.0,7,nothing
+1986A,older,dnb00889,-4060.7,15.2,True,7,1.9,3,1.2,7.5,False,400,75,0,0.394,True,0.6,6,nothing
+1986A,older,dnb01368,-3575.9,14.8,True,6,10.5,2,1.7,4.6,True,400,55,0,0.37,True,0.4,6,nothing
+1986A,older,dnb02235,-2593.6,15.1,True,6,2.8,3,1.1,7.8,False,400,74,0,0.442,False,1.0,6,nothing
+1986A,older,dnb02273,-2531.8,14.4,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,older,dnb02278,-2510.9,15.0,True,7,4.2,4,-0.1,7.9,False,400,320,0,-0.031,False,-7.1,6,nothing
+1986A,older,dnb02749,-1775.8,14.9,True,8,4.5,5,0.7,1.7,True,400,159,1,0.176,True,-3.5,6,nothing
+1986A,older,dnb03388,-1139.6,14.4,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,older,dnb03527,-1023.8,14.4,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1986A,older,dnb03578,-995.9,14.6,True,6,2.4,4,1.1,7.8,False,400,82,0,0.388,False,0.5,6,nothing
+1986A,older,dnb03935,-756.7,15.2,True,7,3.1,5,-0.1,7.9,False,400,293,0,-0.017,False,-6.8,6,nothing
+1985B,window,dnb04484,-24.7,13.7,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,window,dnb04492,-23.6,13.9,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1985B,after,dnb04562,30.2,14.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,after,dsb01555,33.6,14.3,True,7,6.7,3,2.4,7.2,True,400,8,0,0.376,True,1.5,6,nothing
+1985B,after,dsb01578,62.5,15.3,True,13,5.0,5,1.5,7.5,False,400,78,0,0.169,False,-0.9,6,nothing
+1985B,after,dsb01594,69.5,14.5,True,9,6.4,3,1.2,7.9,False,400,108,0,0.196,False,-0.6,6,nothing
+1985B,after,dsb01602,88.5,15.3,True,12,2.0,5,1.8,5.6,False,400,37,0,0.233,True,-0.2,6,nothing
+1985B,older,dnb00406,-4724.7,13.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,older,dnb00420,-4663.8,14.6,True,7,1.2,5,1.9,7.9,False,400,48,0,0.298,False,0.8,5,nothing
+1985B,older,dnb01016,-3564.8,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,older,dnb01302,-3237.8,14.9,True,9,2.0,4,1.2,7.3,False,400,131,0,0.214,False,-1.5,5,nothing
+1985B,older,dnb01368,-3192.9,14.4,True,7,14.5,4,1.0,7.7,False,400,165,0,0.143,False,-2.9,5,nothing
+1985B,older,dnb01393,-3161.9,14.4,True,8,7.8,2,2.0,7.8,False,400,23,0,0.285,False,0.7,5,nothing
+1985B,older,dnb02469,-1822.7,14.6,True,8,3.9,5,0.8,7.7,False,400,190,0,0.141,False,-2.9,5,nothing
+1985B,older,dnb03033,-1007.9,14.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,older,dnb03508,-652.8,13.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1985B,older,dnb03544,-622.9,14.3,True,7,12.1,3,1.7,7.6,False,400,54,0,0.318,False,1.0,5,nothing
+1983V,window,dsb01108,-24.5,14.7,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,window,dsb01114,-18.5,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,after,dsb01131,9.5,15.1,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,after,dsb01164,39.5,14.8,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,older,dsb00158,-4748.1,15.1,True,10,5.1,2,2.4,7.8,False,400,23,0,0.288,False,,4,nothing
+1983V,older,dsb00162,-4746.1,15.4,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,older,dsb00171,-4714.2,15.3,True,13,4.9,5,1.1,7.8,False,400,159,1,0.168,False,,4,nothing
+1983V,older,dsb00330,-4396.0,15.3,True,10,3.4,4,1.5,7.3,False,400,90,0,0.226,False,,4,nothing
+1983V,older,dsb00338,-4385.1,15.4,True,9,3.5,4,1.7,7.5,True,400,57,0,0.212,True,,4,nothing
+1983V,older,dsb00343,-4364.1,15.1,True,7,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1983V,older,dsb00490,-2049.0,14.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,older,dsb00542,-1969.6,15.4,True,10,7.9,4,-0.5,7.4,False,400,375,0,-0.081,False,,4,nothing
+1983V,older,dsb00687,-999.6,15.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983V,older,dsb00819,-757.5,14.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983N,window,dsb01048,-28.6,15.4,True,22,6.2,5,1.3,5.2,True,400,109,0,0.123,True,2.2,10,nothing
+1983N,window,dsb01056,-20.6,14.5,True,9,7.2,5,1.6,7.5,False,400,60,0,0.256,False,7.8,10,nothing
+1983N,after,dsb01072,2.4,15.5,True,16,6.6,5,6.8,1.4,True,400,0,1,0.718,True,27.3,10,PASS both
+1983N,older,dsb00029,-4782.2,15.8,True,24,1.4,5,1.8,7.2,True,400,59,2,0.151,True,4.3,9,nothing
+1983N,older,dsb00052,-4772.2,15.5,True,22,0.8,5,0.8,6.6,False,400,194,0,0.078,False,0.7,9,nothing
+1983N,older,dsb00216,-4428.1,15.5,True,19,4.9,5,-0.1,7.9,False,400,352,0,-0.013,False,-3.0,9,nothing
+1983N,older,dsb00493,-1904.9,15.5,True,21,2.8,5,0.6,6.5,True,400,221,0,0.052,True,-0.8,9,nothing
+1983N,older,dsb00535,-1824.9,15.0,True,18,4.3,5,2.7,7.7,False,400,4,0,0.253,True,9.4,9,PASS grew
+1983N,older,dsb00753,-768.6,15.6,True,22,7.6,5,0.6,7.5,False,400,219,0,0.056,False,-0.6,9,nothing
+1983N,older,dsb00865,-463.4,15.3,True,18,6.2,5,0.5,7.6,False,400,256,0,0.061,False,-0.4,9,nothing
+1983N,older,dsb00872,-438.5,14.4,True,9,6.3,5,0.5,7.9,False,400,252,0,0.064,False,-0.3,9,nothing
+1983N,older,dsb00888,-385.7,15.2,True,17,6.6,5,0.7,4.4,False,400,195,1,0.076,False,0.6,9,nothing
+1983N,older,dsb00905,-378.6,15.0,True,12,3.8,5,1.4,6.3,False,400,83,0,0.145,False,4.0,9,nothing
+1983G,window,dsb01025,-23.4,14.9,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,window,dnb03487,-20.7,14.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,after,dnb03508,1.2,13.8,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,after,dsb01034,3.5,15.3,True,6,3.5,5,3.4,8.0,True,400,1,0,0.786,True,5.5,5,PASS grew
+1983G,after,dsb01035,13.5,14.9,True,8,2.9,5,2.0,7.5,False,400,32,0,0.48,True,3.0,5,nothing
+1983G,after,dnb03568,38.2,13.7,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,after,dnb03588,55.1,13.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dsb00199,-4363.1,14.4,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dnb00919,-3000.6,14.9,True,6,2.5,5,0.4,6.6,True,400,239,0,0.09,True,,4,nothing
+1983G,older,dnb00973,-2951.7,15.0,True,6,6.6,4,0.5,7.6,False,400,229,0,0.101,False,,4,nothing
+1983G,older,dnb01303,-2583.7,14.9,True,7,0.7,5,0.9,7.9,False,400,130,1,0.202,False,,4,nothing
+1983G,older,dnb01407,-2495.9,14.5,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dnb02315,-1411.9,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dsb00686,-780.4,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dsb00754,-678.6,15.3,True,6,8.3,4,0.0,7.4,False,400,296,0,0.017,False,,4,nothing
+1983G,older,dnb02795,-671.9,14.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1983G,older,dnb02999,-376.7,14.4,True,6,1.2,3,0.8,7.1,False,400,232,0,0.206,True,,4,nothing
+1982B,window,dnb02978,-13.6,14.2,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,window,dnb02979,-13.6,14.3,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,after,dny00427,14.3,14.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,after,dnb03012,43.1,14.3,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1982B,after,dnb03017,45.2,15.0,True,10,2.9,5,1.8,7.1,False,400,60,0,0.428,False,,1,nothing
+1982B,after,dnb03045,66.1,14.6,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,after,dnb03064,71.0,14.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb00231,-4803.0,14.9,True,10,7.0,3,1.1,7.9,False,400,153,2,0.224,False,,0,nothing
+1982B,older,dnb00924,-2581.9,14.4,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb01222,-2232.9,14.4,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1982B,older,dnb01288,-2180.0,14.6,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1982B,older,dnb01544,-1960.7,14.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb01663,-1840.7,14.4,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb01873,-1587.9,14.3,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb02435,-789.9,14.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb02481,-734.0,14.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1982B,older,dnb02700,-401.9,14.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1981C,window,dsb00680,-21.5,14.8,True,14,5.4,5,2.4,5.0,True,400,31,0,0.681,True,4.5,10,nothing
+1981C,after,dsb00698,7.5,15.4,True,27,4.1,5,3.1,10.8,True,400,25,1,0.722,True,5.0,10,nothing
+1981C,after,dsb00716,29.5,15.4,True,26,3.6,5,2.0,9.1,True,400,85,1,0.431,True,0.9,10,nothing
+1981C,after,dsb00740,62.4,15.2,True,26,6.5,5,1.8,14.4,False,400,107,0,0.404,False,0.5,10,nothing
+1981C,after,dsb00753,84.4,15.3,True,30,4.9,5,2.1,12.3,True,400,65,4,0.4,True,0.5,10,nothing
+1981C,older,dsb00029,-3929.2,15.4,True,33,2.5,5,1.4,1.5,True,400,164,0,0.394,True,0.6,9,nothing
+1981C,older,dsb00050,-3920.2,15.0,True,18,2.7,5,2.3,14.0,True,400,57,4,0.655,True,4.0,9,nothing
+1981C,older,dsb00052,-3919.2,15.0,True,24,13.9,5,0.4,14.9,False,400,360,0,0.112,False,-3.0,9,nothing
+1981C,older,dsb00218,-3573.2,14.7,True,11,10.7,5,1.3,14.4,False,400,228,8,0.398,False,0.7,9,nothing
+1981C,older,dsb00493,-1051.9,15.1,True,31,8.7,5,2.1,8.9,True,400,71,1,0.333,True,-0.5,9,nothing
+1981C,older,dsb00503,-1050.8,15.2,True,35,5.9,5,2.1,8.9,True,400,69,2,0.331,True,-0.5,9,nothing
+1981C,older,dsb00505,-1050.7,14.9,True,29,10.6,5,1.3,9.3,True,400,223,2,0.341,True,-0.4,9,nothing
+1981C,older,dsb00577,-646.9,15.4,True,29,8.0,5,4.2,5.6,True,400,7,7,0.662,True,4.1,9,nothing
+1981C,older,dsb00579,-646.8,14.9,True,21,4.8,5,1.1,8.7,True,400,225,1,0.309,True,-0.9,9,nothing
+1981C,older,dsb00582,-645.9,14.9,True,22,7.1,5,2.9,13.5,True,400,17,5,0.801,True,5.9,9,PASS grew
+1981A,window,dsb00676,-15.6,14.9,True,11,7.2,5,7.7,14.1,False,400,1,2,1.018,False,11.2,10,nothing
+1981A,after,dsb00687,4.4,15.1,True,12,2.9,5,5.5,14.7,False,400,2,3,0.71,False,6.7,10,nothing
+1981A,older,dsb00160,-3743.1,15.4,True,11,2.5,5,3.3,10.9,True,400,14,1,0.306,False,1.0,9,nothing
+1981A,older,dsb00162,-3742.1,15.5,True,12,3.1,5,1.8,14.8,False,400,105,3,0.179,False,-1.3,9,nothing
+1981A,older,dsb00165,-3741.1,15.0,True,15,2.4,5,2.6,14.4,False,400,39,3,0.251,False,-0.0,9,nothing
+1981A,older,dsb00168,-3716.2,14.7,True,6,24.4,3,0.3,4.1,True,400,355,6,0.045,True,-3.7,9,nothing
+1981A,older,dsb00330,-3392.0,15.2,True,12,5.7,5,2.1,14.5,False,400,55,4,0.252,False,0.0,9,nothing
+1981A,older,dsb00333,-3391.0,15.2,True,11,9.3,5,1.6,13.6,False,400,157,4,0.214,False,-0.5,9,nothing
+1981A,older,dsb00343,-3360.1,15.0,True,11,5.2,5,2.0,14.8,False,400,66,3,0.263,False,0.1,9,nothing
+1981A,older,dsb00348,-3353.2,14.7,True,12,5.5,5,2.2,15.0,False,400,63,0,0.306,False,1.0,9,nothing
+1981A,older,dsb00429,-3028.0,15.7,True,18,4.4,5,1.9,8.0,True,400,77,0,0.132,True,-2.1,9,nothing
+1981A,older,dsb00642,-495.7,15.1,True,11,9.8,5,2.3,12.5,True,400,28,3,0.285,True,0.4,9,nothing
+1980K,window,dnb02626,-28.9,14.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1980K,window,dnb02631,-26.9,14.4,True,10,8.0,5,0.2,7.9,False,400,284,0,0.015,False,-0.8,10,nothing
+1980K,window,dnb02634,-26.0,14.3,True,9,12.8,5,1.1,6.9,False,400,153,1,0.088,False,0.7,10,nothing
+1980K,window,dnb02649,-17.9,14.5,True,17,2.9,5,0.6,7.8,False,400,250,0,0.042,False,-0.2,10,nothing
+1980K,after,dnb02661,4.0,14.4,True,12,3.5,5,13.5,2.0,True,400,0,0,1.127,True,21.3,10,PASS both
+1980K,older,dnb00197,-4475.8,14.9,True,20,13.8,5,0.1,7.9,False,400,303,5,0.004,False,-1.2,9,nothing
+1980K,older,dnb00473,-2593.9,14.9,True,32,3.5,5,-0.1,7.6,False,400,350,0,-0.006,False,-1.4,9,nothing
+1980K,older,dnb01111,-1880.9,14.7,True,19,41.5,5,0.6,8.0,False,400,195,0,0.04,False,-0.4,9,nothing
+1980K,older,dnb01151,-1848.0,15.0,True,34,4.8,5,0.8,8.0,False,400,195,0,0.05,False,-0.2,9,nothing
+1980K,older,dnb01402,-1616.7,14.6,True,20,13.8,5,1.3,6.4,True,400,130,3,0.059,True,0.1,9,nothing
+1980K,older,dnb01464,-1547.7,14.8,True,19,18.4,5,1.8,7.7,False,400,50,1,0.117,False,1.5,9,nothing
+1980K,older,dnb01782,-1229.8,14.4,True,13,15.5,5,0.3,7.9,False,400,254,2,0.023,False,-0.8,9,nothing
+1980K,older,dnb01816,-1192.8,14.9,True,14,13.6,5,1.1,7.5,False,400,140,1,0.091,False,0.9,9,nothing
+1980K,older,dnb01870,-1116.0,15.0,True,15,12.7,5,1.8,7.8,False,400,53,1,0.125,False,1.6,9,nothing
+1980K,older,dnb02166,-748.8,14.1,True,10,23.5,5,1.3,4.5,True,400,96,0,0.081,True,0.5,9,nothing
+1979C,window,dnb02280,-27.8,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,window,dnb02281,-27.8,15.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,after,mc40124,2.2,17.5,True,47,0.3,5,17.2,3.0,True,400,0,0,0.821,True,,1,PASS new
+1979C,after,dnb02299,3.1,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,after,mc40127,3.1,17.3,True,42,0.2,5,13.8,3.0,True,400,0,0,0.841,True,,1,PASS new
+1979C,after,dnb02313,34.1,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,after,dnb02327,56.1,14.7,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb00181,-4017.9,15.1,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb00363,-2974.7,14.8,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb00364,-2973.7,14.5,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb00632,-1861.7,14.8,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb00972,-1505.7,15.4,True,7,3.2,4,1.5,5.0,True,400,85,0,0.195,True,,0,nothing
+1979C,older,dnb00988,-1494.8,15.7,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb01302,-1137.8,15.0,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb01351,-1109.8,14.8,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb01997,-408.8,14.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1979C,older,dnb02019,-370.8,14.5,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,window,dnb02075,-27.9,14.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,window,dnb02079,-22.9,14.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb00248,-3423.7,14.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb00303,-3090.7,15.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb00929,-1261.6,15.5,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb00953,-1233.8,15.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb00982,-1206.7,14.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb01231,-909.6,14.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb01286,-860.8,15.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb01733,-439.9,15.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb01740,-416.8,15.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1978B,older,dnb01746,-414.9,14.7,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,window,dnb01688,-29.6,14.5,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,after,dnb01740,55.2,15.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,after,dnb01742,55.2,15.1,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,after,dnb01748,58.1,15.0,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,after,dnb01749,58.2,14.7,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,after,dnb01762,66.2,15.1,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb00187,-3218.8,15.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb00307,-2537.7,15.2,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb00358,-2234.6,14.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb00611,-1125.7,15.1,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb00642,-1091.7,15.8,True,8,1.5,4,2.8,12.3,True,400,12,1,0.49,True,,0,nothing
+1977B,older,dnb00981,-734.7,15.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb01010,-704.7,15.6,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1977B,older,dnb01028,-678.8,15.2,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb01049,-657.8,15.0,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1977B,older,dnb01055,-645.9,15.1,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1975G,window,dnb01042,-24.8,14.8,True,9,7.8,4,1.4,14.7,False,400,233,0,0.298,False,-0.2,7,nothing
+1975G,older,dnb00156,-2927.9,14.9,True,11,14.0,5,1.6,14.3,False,400,138,3,0.326,False,-0.0,6,nothing
+1975G,older,dnb00173,-2630.7,15.5,True,14,4.0,3,2.5,14.7,False,400,39,6,0.41,False,0.4,6,nothing
+1975G,older,dnb00254,-2249.8,15.9,True,14,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1975G,older,dnb00257,-2225.8,15.3,True,12,5.6,5,0.1,14.4,False,400,372,3,0.017,False,-1.9,6,nothing
+1975G,older,dnb00413,-1187.7,15.0,True,10,5.4,5,3.7,15.0,False,400,1,0,1.087,False,5.6,6,nothing
+1975G,older,dnb00418,-1156.8,15.4,True,12,5.0,3,2.9,14.9,False,400,8,0,0.727,False,3.1,6,nothing
+1975G,older,dnb00627,-468.7,15.7,True,1,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1975G,older,dnb00645,-444.7,15.7,True,1,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1975G,older,dnb00673,-415.8,15.5,True,12,2.7,3,1.1,12.6,True,400,199,0,0.221,True,-0.4,6,nothing
+1975G,older,dnb00690,-391.8,14.9,True,7,3.8,4,1.3,15.0,False,400,175,0,0.266,False,-0.3,6,nothing
+1974G,window,dnb00647,-25.8,15.0,True,6,3.3,5,0.1,14.1,False,400,345,6,0.051,False,,2,nothing
+1974G,window,ir12746,-24.7,16.4,True,14,0.3,2,1.5,11.8,True,400,336,0,0.077,True,,2,nothing
+1974G,after,dnb00669,0.2,15.0,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1974G,after,dnb00688,25.1,14.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1974G,older,dnb00176,-2210.8,15.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1974G,older,dnb00181,-2192.9,15.2,True,6,4.9,4,0.4,14.7,False,400,321,0,0.089,False,,1,nothing
+1974G,older,dnb00183,-2180.9,15.4,True,7,8.2,5,1.1,14.2,False,400,269,2,0.213,False,,1,nothing
+1974G,older,dnb00363,-1149.7,14.9,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1969C,window,dny00159,-23.7,15.3,False,14,2.0,5,0.5,13.9,False,400,316,0,0.08,False,,0,nothing
+1969C,window,dnr00154,-23.7,14.2,False,7,3.1,2,2.5,8.7,False,400,32,7,0.462,False,,0,nothing
+1969C,window,dnb00241,-23.7,15.4,True,11,7.9,5,0.0,14.9,False,400,292,8,0.004,False,,0,nothing
+1969C,after,dnb00248,7.3,15.4,True,13,4.5,5,1.4,14.7,False,400,156,5,0.327,True,,0,nothing
+1969C,after,dnb00251,62.1,15.9,True,12,13.6,3,0.4,14.8,False,400,297,1,0.068,False,,0,nothing
+1969C,after,dny00165,62.1,14.8,False,9,32.5,4,4.2,14.7,False,400,5,4,0.49,False,,0,nothing
+1969C,after,dnb00253,63.1,15.6,True,11,33.4,5,0.1,14.8,False,400,368,7,0.044,False,,0,nothing
+1969C,after,dny00167,63.1,14.9,False,12,2.4,5,0.8,14.9,False,400,291,0,0.181,False,,0,nothing
+1968E,window,dnb00166,-27.8,15.0,True,13,0.6,5,0.3,15.0,False,400,305,1,0.141,True,,1,nothing
+1968E,window,dny00091,-27.8,14.6,False,14,2.9,5,1.4,14.7,False,400,116,1,0.526,False,,1,nothing
+1968E,older,dnb00123,-1450.9,15.6,True,12,3.6,2,1.4,14.8,False,400,122,3,0.693,False,,0,nothing
+1966B,window,rh16196,-17.6,16.4,True,9,1.3,4,5.7,7.0,True,400,3,3,0.976,True,,2,PASS new
+1966B,window,rh16197,-16.6,16.2,True,9,1.0,5,5.7,10.8,True,400,0,1,0.989,True,,2,PASS new
+1966B,older,rh15592,-5452.7,16.0,True,10,2.2,5,2.3,8.6,True,400,45,0,0.293,True,,1,nothing
+1966B,older,rh15640,-5395.9,16.1,True,15,1.1,5,3.2,14.7,False,400,20,4,0.342,False,,1,nothing
+1954B,window,ai44307,-24.6,12.9,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,window,ai44308,-24.5,13.3,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,after,ai44337,1.4,12.7,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,after,ai44358,5.4,13.1,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,after,fa13568,6.8,12.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,after,ai44378,9.3,12.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,after,ai44398,30.3,12.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai34738,-5439.9,13.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai35494,-5162.7,12.9,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai35510,-5158.7,13.2,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai35586,-5111.8,12.6,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai35598,-5103.8,12.8,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai36364,-4806.7,13.3,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai38848,-3635.9,13.2,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai39359,-3354.6,12.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai39523,-3271.8,13.0,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1954B,older,ai40224,-2916.7,12.9,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937E,window,ac33872,-25.8,15.0,True,8,21.0,4,0.6,14.6,False,400,283,1,0.297,False,,0,nothing
+1937E,after,rb07656,0.0,15.2,True,13,1.4,5,2.8,5.0,True,400,10,1,0.563,True,,0,nothing
+1937E,older,ac32861,-782.7,14.8,True,8,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1937E,older,ac32865,-779.7,14.7,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,window,ai33380,-24.9,11.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,window,fa01112,-17.9,9.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,after,ai33613,98.4,12.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,after,ac33963,114.4,14.0,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1937C,after,ac33983,118.4,14.8,True,7,13.8,2,1.3,7.7,False,400,102,1,0.167,False,,0,nothing
+1937C,after,ir01855,118.4,15.3,True,10,10.1,5,3.3,7.4,False,400,21,12,0.176,False,,0,nothing
+1937C,older,ai23885,-4563.7,10.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai24486,-4250.6,9.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai26073,-3513.6,11.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai28954,-2363.7,10.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai30782,-1604.7,13.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai31603,-1182.8,12.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai31659,-1139.9,13.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai32110,-817.9,13.8,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai32608,-533.7,13.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1937C,older,ai32615,-531.6,12.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1923A,window,b53514,-27.8,14.5,True,23,1.1,5,1.7,7.7,False,400,119,1,0.402,False,2.8,10,nothing
+1923A,window,b53607,-10.8,14.1,True,12,0.7,5,1.8,7.1,False,400,73,8,0.522,False,4.4,10,nothing
+1923A,older,b40155,-5109.9,15.8,True,24,0.6,5,0.8,7.3,False,400,274,1,0.126,False,-1.3,9,nothing
+1923A,older,b43636,-3655.8,14.0,True,9,0.9,5,0.7,7.8,False,400,250,1,0.254,False,1.6,9,nothing
+1923A,older,b43922,-3584.9,15.4,True,21,0.7,5,1.1,7.9,False,400,317,0,0.177,False,-0.4,9,nothing
+1923A,older,b43925,-3584.9,15.3,True,18,0.7,5,1.4,2.3,True,400,219,0,0.21,False,0.4,9,nothing
+1923A,older,b44559,-3250.9,15.9,True,23,0.4,5,1.0,7.7,False,400,295,0,0.166,False,-0.5,9,nothing
+1923A,older,b44603,-3244.0,14.9,True,23,0.6,5,2.1,7.1,True,400,52,9,0.176,True,-0.4,9,nothing
+1923A,older,b44666,-3231.0,15.8,True,45,1.2,5,1.3,7.4,False,400,206,12,0.154,True,-0.9,9,nothing
+1923A,older,b50757,-2167.9,14.0,True,8,0.4,5,2.0,7.5,True,400,66,0,1.072,True,18.3,9,PASS grew
+1923A,older,b52275,-1857.8,14.7,True,12,0.7,5,2.4,7.9,False,400,42,2,0.402,False,4.6,9,nothing
+1923A,older,b52734,-1827.8,13.9,True,15,0.9,5,3.1,2.9,True,400,21,4,0.549,True,7.6,9,nothing
+1921C,window,ai21326,-28.6,11.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,window,ai21343,-23.6,11.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,after,ai21381,2.3,12.0,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,after,ai21416,7.4,11.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,after,mc18301,28.3,16.7,True,28,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1921C,after,i40912,53.3,15.7,True,15,0.8,5,20.5,5.0,True,400,0,8,0.557,True,,0,PASS new
+1921C,after,ai21629,81.2,11.8,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai10561,-3598.7,11.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai10685,-3567.8,11.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai10779,-3543.9,11.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai12503,-2781.0,11.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai14637,-2105.7,11.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai14681,-2093.9,11.2,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai15874,-1713.9,11.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai19236,-706.7,11.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai19334,-689.8,12.9,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1921C,older,ai19473,-657.8,12.7,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21012,-27.6,13.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21013,-27.6,12.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21046,-21.7,12.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21055,-20.6,13.0,True,4,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21100,-15.6,12.3,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,window,ac21105,-13.7,13.3,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,after,ac21219,6.3,12.4,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,after,ac21260,15.2,12.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,after,ac21309,31.2,12.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,after,ac21352,55.1,13.2,True,5,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,after,ac21392,63.2,12.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac04753,-5456.8,12.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac04802,-5437.8,13.4,True,3,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac05950,-5131.7,12.9,True,2,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac06095,-5106.7,13.1,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac08249,-4393.7,13.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac12904,-2570.7,12.7,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac13178,-2444.9,12.5,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac16160,-1457.7,12.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1919A,older,ac16311,-1432.8,13.9,True,6,,,,,,,,,,,,,not tested: fewer than 2 other plates fit
+1919A,older,ac18268,-807.6,12.6,True,0,,,,,,,,,,,,,not tested: the plate cannot be tied to the catalogue
+1917A,window,mc12979,-22.7,15.2,True,71,0.3,5,2.7,8.0,False,400,31,6,0.342,False,,0,nothing
+1917A,after,mc13071,12.1,14.6,True,26,0.4,5,2.3,7.9,False,400,74,9,0.652,False,,0,nothing
+1917A,after,mc13073,12.1,15.0,True,31,0.1,5,2.3,5.8,True,400,59,4,0.686,True,,0,nothing
+1917A,after,mc13074,12.3,15.9,True,99,0.3,5,3.5,7.0,False,400,5,3,0.275,False,,0,nothing
+1917A,after,mc13102,17.2,15.2,True,71,0.4,5,3.4,7.7,True,400,7,1,0.438,True,,0,nothing
+1917A,after,mc13358,54.1,14.8,True,36,0.6,5,1.3,5.2,False,400,223,5,0.319,False,,0,nothing

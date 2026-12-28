@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "from-afar",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1986-03-21",
+   "raw": "https://cdn.eso.org/images/large/comethalley-1986.jpg",
+   "box": [
+    0.1,
+    0.25,
+    0.42,
+    0.8
+   ],
+   "phrase": {
+    "en": "The most famous comet of all came to visit us.",
+    "pt": "O cometa mais famoso de todos veio nos visitar."
+   },
+   "alt": {
+    "en": "A small comet with a long tail among a great many stars",
+    "pt": "Um cometa pequeno, de rabo comprido, no meio de muitas e muitas estrelas"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/comethalley-1986/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "1986",
+   "raw": "https://cdn.eso.org/images/large/halley_gpo_386001-cc.jpg",
+   "box": [
+    0.1,
+    0.1,
+    0.9,
+    0.9
+   ],
+   "phrase": {
+    "en": "Through a telescope, its tail looked like hair in the wind.",
+    "pt": "No telescópio, o rabo parecia cabelo ao vento."
+   },
+   "alt": {
+    "en": "A bright comet standing upright, with a tail of fine threads, on a dark green sky",
+    "pt": "Um cometa brilhante, de pé, com um rabo de fios finos, num céu verde-escuro"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/halley_gpo_386001-cc/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "1991-02",
+   "raw": "https://cdn.eso.org/images/large/eso9103a.jpg",
+   "box": [
+    0.2,
+    0.15,
+    0.8,
+    0.85
+   ],
+   "phrase": {
+    "en": "Five years later it was already very far away, and still let out dust.",
+    "pt": "Cinco anos depois ele já estava muito longe, e ainda soltou poeira."
+   },
+   "alt": {
+    "en": "A pale grainy cloud with a bright dot inside, on a black sky",
+    "pt": "Uma nuvem clara e granulada com um ponto brilhante dentro, num céu preto"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso9103a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  }
+ ],
+ "question": {
+  "en": "When does this comet come back?",
+  "pt": "Quando este cometa volta?"
+ },
+ "how": [
+  {
+   "en": "In 2061. It goes around the Sun and passes near us about every 76 years. How old will you be?",
+   "pt": "Em 2061. Ele dá a volta no Sol e passa perto da gente mais ou menos a cada 76 anos. Quantos anos você vai ter?"
+  },
+  {
+   "en": "The comet is Halley. People have been writing about it for more than 2,000 years. In 1705, Edmond Halley worked out that several old comets were the same one, always coming back.",
+   "pt": "O cometa é o Halley. Faz mais de 2.000 anos que as pessoas escrevem sobre ele. Em 1705, Edmond Halley fez as contas e viu que vários cometas antigos eram um só, que sempre voltava."
+  },
+  {
+   "en": "The photos are from the European Southern Observatory. In the last one, the comet was more than 2 billion kilometres from the Sun, and the astronomers did not expect to see that cloud of dust. We only cut the photos and changed their size.",
+   "pt": "As fotos são do Observatório Europeu do Sul. Na última, o cometa estava a mais de 2 bilhões de quilômetros do Sol, e os astrônomos não esperavam ver aquela nuvem de poeira. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

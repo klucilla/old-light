@@ -56,10 +56,10 @@
    "date": "2019-01-19",
    "raw": "https://www.nasa.gov/wp-content/uploads/2019/03/3_lauretta_bennu_particle_jets_0.jpg",
    "box": [
-    0.2,
-    0.3,
-    0.6,
-    0.98
+    0.08,
+    0.1,
+    0.68,
+    1
    ],
    "phrase": {
     "en": "Two weeks more, and it did it again.",

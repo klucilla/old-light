@@ -1,0 +1,98 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2001-05-17",
+   "raw": "https://images-assets.nasa.gov/image/PIA03490/PIA03490~orig.jpg",
+   "box": [
+    0.1,
+    0.02,
+    0.9,
+    0.98
+   ],
+   "phrase": {
+    "en": "In the middle of the flat ground there is a hole with a raised rim.",
+    "pt": "No meio do chão plano tem um buraco de beirada alta."
+   },
+   "alt": {
+    "en": "Flat land seen at an angle, with a pale crater in the middle and a red winding river",
+    "pt": "Um terreno plano visto de lado, com uma cratera clara no meio e um rio vermelho cheio de curvas"
+   },
+   "source": {
+    "name": "NASA, ASTER",
+    "url": "https://images.nasa.gov/details/PIA03490",
+    "credit": "NASA/GSFC/METI/ERSDAC/JAROS, and U.S./Japan ASTER Science Team"
+   },
+   "drawn": true
+  },
+  {
+   "when": "after",
+   "date": "2014-06-25",
+   "raw": "https://images-assets.nasa.gov/image/iss040e019257/iss040e019257~orig.jpg",
+   "box": [
+    0.42,
+    0.08,
+    0.74,
+    0.68
+   ],
+   "phrase": {
+    "en": "From above, it is almost round.",
+    "pt": "Visto de cima, ele é quase redondo."
+   },
+   "alt": {
+    "en": "A round crater with a pale ring around it, on pinkish ground crossed by thin roads",
+    "pt": "Uma cratera redonda com um anel claro em volta, num chão rosado cortado por estradas finas"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss040e019257",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-01-26",
+   "raw": "https://images-assets.nasa.gov/image/iss074e0208832/iss074e0208832~orig.jpg",
+   "box": [
+    0.49,
+    0.33,
+    0.63,
+    0.57
+   ],
+   "phrase": {
+    "en": "With the Sun low, the shadow shows how deep it is.",
+    "pt": "Com o Sol baixo, a sombra mostra como ele é fundo."
+   },
+   "alt": {
+    "en": "A round crater on dark ground, with a blue shadow on one side of the bottom",
+    "pt": "Uma cratera redonda num chão escuro, com uma sombra azul de um lado do fundo"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss074e0208832",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who dug this hole in the desert?",
+  "pt": "Quem abriu este buraco no deserto?"
+ },
+ "how": [
+  {
+   "en": "A stone that fell from space. It was made of iron, about 50 metres wide, and it hit the ground very fast, about 50 thousand years ago. The blow opened a hole more than a kilometre wide.",
+   "pt": "Uma pedra que caiu do espaço. Ela era de ferro, tinha uns 50 metros e bateu no chão muito depressa, há uns 50 mil anos. A pancada abriu um buraco de mais de um quilômetro."
+  },
+  {
+   "en": "It is Meteor Crater, in Arizona, in the United States. When Europeans first found it, the ground around it had more than 30 tons of pieces of iron.",
+   "pt": "É a Cratera do Meteoro, no Arizona, nos Estados Unidos. Quando os europeus a encontraram, o chão em volta tinha mais de 30 toneladas de pedaços de ferro."
+  },
+  {
+   "en": "The first picture is a satellite photo that a computer laid over the relief of the ground, to show it at an angle. Its colours are not the ones our eyes see. The other two were taken by hand from the International Space Station. We only cut the photos and changed their size.",
+   "pt": "A primeira imagem é uma foto de satélite que o computador pôs em cima do relevo do chão, para mostrar de lado. As cores dela não são as que o olho vê. As outras duas foram tiradas à mão, da Estação Espacial Internacional. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

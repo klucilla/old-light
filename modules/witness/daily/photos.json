@@ -60,7 +60,7 @@
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2211a.jpg", "box": [1685, 1750, 3785, 3850], "ring": [2583, 3430, 70]}
  },
  "three-days-in-one": {
-  "before": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 1255, 5630, 2130]},
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 1255, 5630, 2195]},
   "after": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 2430, 5630, 3420]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 75, 5630, 1090]}
  },

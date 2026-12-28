@@ -41,7 +41,7 @@
   {
    "when": "now",
    "file": "now.webp",
-   "date": "2016-10",
+   "date": "2016",
    "phrase": {
     "en": "It lived here. Ten stars were seen exploding here in a century, but not this one.",
     "pt": "Ela morava aqui. Dez estrelas foram vistas explodindo aqui em um século, menos ela."
@@ -71,8 +71,8 @@
    "pt": "A ideia é que ela caiu para dentro de si mesma e virou um buraco negro, quase em silêncio. Os astrônomos perceberam porque fotografam as mesmas galáxias ano após ano, para ver se falta alguma estrela."
   },
   {
-   "en": "They still argue about it. In 2023, the Webb telescope found something warm and full of dust in that place. One study says that two stars may have joined into one: https://arxiv.org/abs/2309.16121. Another, of 2026, says that the black hole explains it better: https://arxiv.org/abs/2604.05019",
-   "pt": "Eles ainda discutem. Em 2023, o telescópio Webb achou uma coisa quente e cheia de poeira naquele lugar. Um estudo diz que duas estrelas podem ter virado uma só: https://arxiv.org/abs/2309.16121. Outro, de 2026, diz que o buraco negro explica melhor: https://arxiv.org/abs/2604.05019"
+   "en": "They still argue about it. The Webb telescope found something warm and full of dust in that place. A study of 2023 says that it looks like two stars that joined into one, but it does not rule out the black hole: https://arxiv.org/abs/2309.16121. Another, of 2026, says that the black hole explains it better: https://arxiv.org/abs/2604.05019",
+   "pt": "Eles ainda discutem. O telescópio Webb achou uma coisa quente e cheia de poeira naquele lugar. Um estudo de 2023 diz que parece ser o caso de duas estrelas que viraram uma só, mas não descarta o buraco negro: https://arxiv.org/abs/2309.16121. Outro, de 2026, diz que o buraco negro explica melhor: https://arxiv.org/abs/2604.05019"
   },
   {
    "en": "The star is N6946-BH1, in the galaxy NGC 6946, about 22 million light-years away. The circles come from the original picture. The last photo joins images of 2016, made with light that our eyes cannot see. We cut the photos and made them smaller.",

@@ -80,7 +80,7 @@ It tells the first of these that has not been told yet:
 1. A number of our own findings that a catalog has corrected.
 2. A new planet at NASA: a real plate of its star from the 1950s, or later in the far south, the planet beside the Earth, and its orbit beside the Earth's.
 3. A number that changed enough to be seen in a picture. Limits, and numbers that NASA calculates from others, are left out.
-4. One of our possible errors: what the paper says, what the catalog wrote, and what the catalog has today. There are 65, one for each planet that can be drawn. When they are over it ends with code 3, and the robot takes a story from the archive.
+4. One of our possible errors: what the paper says, what the catalog wrote, and what the catalog has today. There are 42, one for each planet that can be drawn. When they are over it ends with code 3, and the robot takes a story from the archive.
 
 It downloads no catalog. The changes and today's values come from the branch `catalogs`, which the catalog diary keeps. If the diary stops for more than two days, the collector says so and tells nothing.
 

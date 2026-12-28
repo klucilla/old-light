@@ -29,8 +29,15 @@ data:
     retrieved: 2026-12-28
     detail: 'Wobble 1.294 thousandths of an arcsecond. The orbit and the distance of the row, 0.0563 au and 9.9 parsecs, give 5.7'
 reproduce: uv run python -m planets.slips
+confirmed_by:
+  - who: Exoplanet.eu
+    url: https://exoplanet.eu/catalog/
+    date: 2026-12-28
+    rows: 17
+    of: 18
+    which: 'The number was taken out of the column angular_distance in the 17 rows that we sent. The column is now empty in them. LHS 1610 b was not sent and did not change'
 could_be_wrong:
-  - '17 of the rows were sent to the catalog on 27 December 2026, with no answer yet. LHS 1610 b was found on 28 December and was not sent.'
+  - '17 of the rows were sent to the catalog on 27 December 2026, and were corrected by the catalog after our notice. Still open: LHS 1610 b, which was found on 28 December and was not sent. It still has 0.001294.'
   - 'For HD 30246 one paper gives both numbers. For the other 17 we worked out the separation from the orbit and the distance in the same row.'
   - 'The catalog may have chosen to store the wobble in this column. Its own readme says otherwise.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

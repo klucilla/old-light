@@ -200,7 +200,7 @@ Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv
 **19 planets with a new possible error**, read again on 28 December 2026 and now in three claims:
 
 - [planets-digits](../../../claims/planets-digits.yaml): six planets with one wrong digit or with the decimal point in the wrong place. Seven after the last 61 rows.
-- [planets-other-line](../../../claims/planets-other-line.yaml): 12 planets with a number of another planet or of another quantity. 17 after the last 61 rows.
+- [planets-other-line](../../../claims/planets-other-line.yaml): 12 planets with a number of another planet or of another quantity. 17 after the last 61 rows, and 19 with two found by hand on 28 December 2026.
 - [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) grew from 17 to 18 rows, with LHS 1610 b.
 
 Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
@@ -233,6 +233,27 @@ Read later on 28 December 2026. One is still closed: FN Lyr b, in a journal that
 - **Did somebody see it before?** ADS by the name of each object, the list of errors in papers of NASA, the errata in Crossref, and the text of the later papers that we could open. Nothing. Laycock et al. 2025 ([review of the planets of pulsars](https://doi.org/10.3847/1538-4357/adb1a8)) counts the rows of Exoplanet.eu and mentions neither of the two pulsars above.
 - **12 new "source not found".** Among them TOI-2048 b, with 0.19 au in two catalogs, where the paper only prints 32.9 radii of the star, about 0.12 au.
 
+### Corrected by the catalog after our notice
+
+Exoplanet.eu was read again on 28 December 2026, at 20:44 and 20:45 (UTC), and compared with the copy of 01:06 in the branch `catalogs` (commit b6ae619). The two downloads are equal. Each row of our tables was compared one by one.
+
+| Claim | Rows | What the catalog has now |
+| --- | --- | --- |
+| [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | 17 of 18 corrected | The wobble is gone from the column of the 17 rows that were sent. LHS 1610 b was not sent |
+| [planets-single-cells](../../../claims/planets-single-cells.yaml) | 4 of 7 corrected | TOI-2379 b 1002.5 m/s, TOI-402 Ab 1006 K, HIP 41378 b 0.232 and V1298 Tau c 0.4505 Jupiter radii |
+| [planets-solar-radii](../../../claims/planets-solar-radii.yaml) | cause confirmed, 0 corrected | The page of each of the seven K2 planets has a note with the cause and the right orbit. The column has the old numbers |
+| [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | 0 of 2 | TIC 65910228 b went from 95.0 to 95.1, still in m/s2. TOI-1422 b is the same |
+| Earth masses, km/s, other companion | 0 of 18 | The same numbers |
+
+- **The entry TOI-2374 with no letter,** which joined two objects, was removed. It was a doubt in our message and is in no claim.
+- **One row changed to another wrong number.** The k of TOI-2374 Bb went from 29.6 to 112.9 m/s, which is the value of TOI-677 b. TOI-677 b still has 0.2, and the mass of TOI-2374 Bb still is 1.194.
+- **HD 99706 c has the period of its neighbor in the table.** The catalog lists 1123 days. In Table 5 of [Bryan et al. 2016](https://arxiv.org/abs/1601.07595) that is HD 102329 c, in the next line, and HD 99706 c has 1278 +151 -198. The errors in the catalog are 151 and 198. NASA has 1278. The errors of k in the same row are 29 and 25 m/s, and the paper has 2.9 and 2.5.
+- **These last two did not come out of the rule.** The owner of the project found them. With a ratio of 1.14, the period of HD 99706 c is also closer to the right one than any other row of the table. Both are in [planets-other-line](../../../claims/planets-other-line.yaml).
+- **Did somebody see them before?** ADS has 6 papers since 2016 with the name HD 99706, and none with TOI-2374 and 112.9 together. NASA's list of errors in papers has neither. [Luhn et al. 2020](https://arxiv.org/abs/2004.13734) say that more data do not fit the two planets of Bryan et al., and do not mention the catalog. The two papers of Teng et al. (2022 and 2023) were not opened.
+- **HD 118203 c changed on the same day.** It is in none of our tables or messages, so it does not count.
+
+The dates show that the corrections came after our notice. The pages that we read do not mention this project.
+
 ### An old distance at NASA
 
 **Gl 725 B, one of the nearest stars with a planet.** NASA lists 6.84 parsecs, and the star is at 3.52. We had called this row "already known", like the other distances of the TESS Input Catalog (TIC). It is not the same case: today the TIC has 3.52. On 28 December 2026 we looked for the origin.
@@ -247,7 +268,7 @@ Read later on 28 December 2026. One is still closed: FN Lyr b, in a journal that
 
 **Distances from the TESS Input Catalog (TIC) v8.** 23 planets of 17 stars. Our first text said 29 planets of 22 stars. The [draw](01-sample.md) showed that the distances of Kepler-345, Kepler-1512, Kepler-756 and TCP J05074264+2447555 come from other papers, so they went to "mixed". For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. Gl 725 B was in this group too, and left it on 28 December 2026: see [its own case](#an-old-distance-at-nasa). For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
 
-**Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
+**Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.96, with the period of 1278 days and the eccentricity of 0.411. (This text said 0.97 until 28 December 2026.) [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899), in their note 4, suspect a typo in the mass of HD 33142 c, in the same table, or in the mass of its star. They do not explain it. Nobody that we found names HD 99706 c, but the doubt about the table is known, so the mass is not a find. The period of the same planet in Exoplanet.eu is another matter: see [what changed on 28 December](#corrected-by-the-catalog-after-our-notice). The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
 
 **HD 110113 b.** The Open Exoplanet Catalogue lists 4.55 Jupiters, and the paper has 4.55 Earths. The GitHub user hirokisnd noticed it first and [proposed the correction](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) on 24 December 2026. We had counted it as ours and took it out.
 

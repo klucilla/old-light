@@ -13,7 +13,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from worlds import arrival, daily, photo, picture, place, words
+from worlds import arrival, daily, photo, picture, words
 
 HERE = Path(__file__).parents[1] / "daily"
 
@@ -39,6 +39,8 @@ def build(k: int, one: dict, stops: dict) -> str:
 def main() -> int:
     stops = daily.path()
     for k, one in enumerate(json.loads((HERE / "archive.json").read_text(encoding="utf-8")), 1):
+        if one.get("retired"):  # it left the archive. Its line stays, so that no number moves and no name comes back
+            continue
         if len(sys.argv) < 2 or one["name"] in sys.argv[1:]:
             print(build(k, one, stops), flush=True)
     return 0

@@ -1,0 +1,93 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2012-11-27",
+   "raw": "https://images-assets.nasa.gov/image/PIA14944/PIA14944~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "Winter ended at the north of Saturn. The Sun lit this up.",
+    "pt": "O inverno acabou no norte de Saturno. O Sol iluminou isto aqui."
+   },
+   "alt": {
+    "en": "A dark red swirl, like a rose, surrounded by green",
+    "pt": "Um redemoinho vermelho-escuro, como uma rosa, cercado de verde"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA14944",
+    "credit": "NASA/JPL-Caltech/SSI"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2012-11-27",
+   "raw": "https://images-assets.nasa.gov/image/PIA14945/PIA14945~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "The same day, from farther away, in the colours that our eyes would see.",
+    "pt": "No mesmo dia, de mais longe, nas cores que os nossos olhos veriam."
+   },
+   "alt": {
+    "en": "A pale green and yellow planet with a round spot in the middle",
+    "pt": "Um planeta verde-claro e amarelo com uma mancha redonda no meio"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA14945",
+    "credit": "NASA/JPL-Caltech/SSI"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2016-09-05",
+   "raw": "https://images-assets.nasa.gov/image/PIA20507/PIA20507~orig.jpg",
+   "crop": [
+    0.5,
+    0.62,
+    0.95
+   ],
+   "phrase": {
+    "en": "From much farther: the dark dot on the top of the planet.",
+    "pt": "De bem mais longe: o pontinho escuro no alto do planeta."
+   },
+   "alt": {
+    "en": "The top of Saturn with light and dark bands and a dark dot",
+    "pt": "O alto de Saturno com faixas claras e escuras e um ponto escuro"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA20507",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this a rose or a storm?",
+  "pt": "Isto é uma rosa ou uma tempestade?"
+ },
+ "how": [
+  {
+   "en": "It is a storm, on the top of the planet Saturn. The middle of it alone is about 2,000 km wide, and the clouds there run at more than 500 km per hour.",
+   "pt": "É uma tempestade, no alto do planeta Saturno. Só o miolo dela tem uns 2.000 km de largura, e as nuvens correm ali a mais de 500 km por hora."
+  },
+  {
+   "en": "The colours of the rose are not real. The camera saw kinds of light that our eyes do not see, and NASA painted each one: red for the low clouds, green for the high ones. The drawing of the clouds is real. The second photo shows the natural colours.",
+   "pt": "As cores da rosa não são reais. A câmera viu tipos de luz que os nossos olhos não veem, e a NASA pintou cada um: vermelho para as nuvens baixas, verde para as altas. O desenho das nuvens é de verdade. A segunda foto mostra as cores naturais."
+  },
+  {
+   "en": "Nobody knows when the storm began. When the Cassini probe arrived, in 2004, that part of Saturn was dark, in a winter that lasts for years.",
+   "pt": "Ninguém sabe quando a tempestade começou. Quando a sonda Cassini chegou, em 2004, aquela parte de Saturno estava no escuro, em um inverno que dura anos."
+  }
+ ]
+}

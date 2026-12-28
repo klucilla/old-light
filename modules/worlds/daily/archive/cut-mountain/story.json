@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1980-05-17",
+   "phrase": {
+    "en": "A mountain with its whole peak, under a blue sky.",
+    "pt": "Uma montanha com o pico inteiro, em um dia de céu azul."
+   },
+   "alt": {
+    "en": "A tall mountain with some snow, behind green trees",
+    "pt": "Uma montanha alta com um pouco de neve, atrás de árvores verdes"
+   },
+   "source": {
+    "name": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/media/images/mount-st-helens-may-17-1980-one-day-devastating-er",
+    "credit": "U.S. Geological Survey, Harry Glicken"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1980-05-18",
+   "phrase": {
+    "en": "The next day, it blew up.",
+    "pt": "No dia seguinte, ela explodiu."
+   },
+   "alt": {
+    "en": "A giant column of smoke coming out of the top of the mountain",
+    "pt": "Uma coluna gigante de fumaça saindo do alto da montanha"
+   },
+   "source": {
+    "name": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/media/images/plinian-eruption-column-may-18-1980-mount-st-helens",
+    "credit": "U.S. Geological Survey"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "1980-09-10",
+   "phrase": {
+    "en": "Four months later, from the same hill. The peak and the trees are gone.",
+    "pt": "Quatro meses depois, do mesmo morro. O pico e as árvores sumiram."
+   },
+   "alt": {
+    "en": "The same mountain without its peak, with a hole in the middle, over bare grey ground",
+    "pt": "A mesma montanha sem o pico, com um buraco no meio, sobre um chão cinza e pelado"
+   },
+   "source": {
+    "name": "U.S. Geological Survey",
+    "url": "https://www.usgs.gov/media/images/mount-st-helens-soon-after-may-18-1980-eruption",
+    "credit": "U.S. Geological Survey, Harry Glicken"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who cut off the top of this mountain?",
+  "pt": "Quem cortou o alto desta montanha?"
+ },
+ "how": [
+  {
+   "en": "The mountain itself. It is a volcano, Mount St. Helens, in the United States. On 18 May 1980 the ground shook, one side of it slid down, and what was squeezed inside burst out.",
+   "pt": "A própria montanha. Ela é um vulcão, o Santa Helena, nos Estados Unidos. Em 18 de maio de 1980 o chão tremeu, um lado dela desceu, e o que estava apertado lá dentro estourou."
+  },
+  {
+   "en": "In one morning it became 400 metres lower. The forest around it fell, and 57 people died.",
+   "pt": "Em uma manhã, ela ficou 400 metros mais baixa. A floresta em volta caiu, e 57 pessoas morreram."
+  },
+  {
+   "en": "The first and the last photo were taken from the same hill, about 10 km away. They are real photos on film. The one in the middle, in black and white, was taken from a plane, from the other side.",
+   "pt": "A primeira e a última foto foram tiradas do mesmo morro, a uns 10 km de distância. São fotos de verdade, em filme. A do meio, em preto e branco, foi tirada de um avião, do outro lado."
+  }
+ ]
+}

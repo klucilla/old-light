@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1969-07-20",
+   "phrase": {
+    "en": "An astronaut stepped here and took a photo of the mark.",
+    "pt": "Um astronauta pisou aqui e tirou uma foto da marca."
+   },
+   "alt": {
+    "en": "The mark of a boot, with straight lines, on grey dust",
+    "pt": "A marca de uma bota, com linhas retas, em uma poeira cinza"
+   },
+   "source": {
+    "name": "NASA, Apollo 11",
+    "url": "https://images.nasa.gov/details/as11-40-5877",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1969-07-20",
+   "phrase": {
+    "en": "A little later he stepped again. The dust is as fine as flour.",
+    "pt": "Logo depois, ele pisou de novo. A poeira é fina como farinha."
+   },
+   "alt": {
+    "en": "A white boot on the grey dust of the Moon",
+    "pt": "Uma bota branca na poeira cinza da Lua"
+   },
+   "source": {
+    "name": "NASA, Apollo 11",
+    "url": "https://images.nasa.gov/details/as11-40-5880",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2011-11-05",
+   "phrase": {
+    "en": "From above, 42 years later: the ship's base and the path to a crater.",
+    "pt": "De cima, 42 anos depois: a base da nave e o caminho até uma cratera."
+   },
+   "alt": {
+    "en": "The ground of the Moon from above, with a small bright machine, a thin dark path and a crater",
+    "pt": "O chão da Lua visto de cima, com uma máquina pequena e brilhante, um caminho fino e escuro e uma cratera"
+   },
+   "source": {
+    "name": "LROC",
+    "url": "https://lroc.im-ldi.com/posts/484",
+    "credit": "NASA/GSFC/Arizona State University"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Is this footprint still there?",
+  "pt": "Esta pegada ainda está lá?"
+ },
+ "how": [
+  {
+   "en": "Probably yes. On the Moon there is no wind and no rain to erase it. The thin dark line of the last photo is the path that the astronauts made on foot in 1969, and it was still there 42 years later.",
+   "pt": "Provavelmente sim. Na Lua não tem vento nem chuva para apagar. A linha fina e escura da última foto é o caminho que os astronautas fizeram a pé em 1969, e ele ainda estava lá 42 anos depois."
+  },
+  {
+   "en": "One footprint is too small to be seen from so high. This one was made near the ship, and the engine may have blown dust over it when they left. That is why we say probably.",
+   "pt": "Uma pegada só é pequena demais para ser vista de tão alto. Esta foi feita perto da nave, e o motor pode ter soprado poeira sobre ela na partida. Por isso dizemos provavelmente."
+  },
+  {
+   "en": "The mark is from the boot of Buzz Aldrin, the second person to walk on the Moon. He made it to study the dust. The last photo is a piece of the raw file of the LRO probe, which we lit up and turned so that east is on the right.",
+   "pt": "A marca é da bota de Buzz Aldrin, a segunda pessoa a andar na Lua. Ele a fez para estudar a poeira. A última foto é um pedaço do arquivo bruto da sonda LRO, que nós clareamos e viramos para o leste ficar à direita."
+  }
+ ]
+}

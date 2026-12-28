@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1979-07-09",
+   "phrase": {
+    "en": "A probe came close to a moon of Jupiter. It is full of lines.",
+    "pt": "Uma sonda chegou perto de uma lua de Júpiter. Ela é cheia de riscos."
+   },
+   "alt": {
+    "en": "Part of an orange moon with many dark lines",
+    "pt": "Parte de uma lua alaranjada com muitos riscos escuros"
+   },
+   "source": {
+    "name": "NASA, Voyager 2",
+    "url": "https://images.nasa.gov/details/PIA00459",
+    "credit": "NASA/JPL"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1998",
+   "phrase": {
+    "en": "Another probe came closer. The lines go around the whole moon.",
+    "pt": "Outra sonda chegou mais perto. Os riscos dão a volta na lua toda."
+   },
+   "alt": {
+    "en": "A white and blue moon scratched with long reddish lines",
+    "pt": "Uma lua branca e azulada, riscada por linhas compridas e avermelhadas"
+   },
+   "source": {
+    "name": "NASA, Galileo",
+    "url": "https://images.nasa.gov/details/PIA19048",
+    "credit": "NASA/JPL-Caltech/SETI Institute"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2022-09-29",
+   "phrase": {
+    "en": "A third probe passed by, quickly. The lines are still there.",
+    "pt": "Uma terceira sonda passou por ela, bem rápido. Os riscos continuam lá."
+   },
+   "alt": {
+    "en": "The same moon in pale brown, covered with thin lines",
+    "pt": "A mesma lua em marrom-claro, coberta de riscos finos"
+   },
+   "source": {
+    "name": "NASA, Juno",
+    "url": "https://images.nasa.gov/details/PIA25695",
+    "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS Image processing: Kevin M. Gill CC BY 3.0"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who scratched this ball of ice?",
+  "pt": "Quem riscou esta bola de gelo?"
+ },
+ "how": [
+  {
+   "en": "Jupiter did. It pulls this moon with so much force that the moon stretches and shrinks a little on every turn. The ice on top cracks, like the ice of a lake when somebody steps on it.",
+   "pt": "Foi Júpiter. Ele puxa esta lua com tanta força que ela estica e encolhe um pouco a cada volta. O gelo de cima racha, como o gelo de um lago quando alguém pisa."
+  },
+  {
+   "en": "The moon is called Europa, and it is almost as big as ours. Scientists think that there is a sea of salty water under the ice.",
+   "pt": "A lua se chama Europa e é quase do tamanho da nossa. Os cientistas acham que debaixo do gelo existe um mar de água salgada."
+  },
+  {
+   "en": "The second image is made of photos of 1995 and 1998, with colours close to what our eyes would see. Small holes between the photos were filled with the colour of the ground next to them. In the third one the colours are stronger than in real life. We only cut and shrink the images.",
+   "pt": "A segunda imagem é feita de fotos de 1995 e de 1998, com cores próximas do que os nossos olhos veriam. Pequenos vãos entre as fotos foram preenchidos com a cor do chão ao lado. Na terceira, as cores estão mais fortes do que na vida real. Nós só cortamos e diminuímos as imagens."
+  }
+ ]
+}

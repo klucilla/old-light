@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "look-alike",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2012-02-16",
+   "phrase": {
+    "en": "Something long and pale over the ground of Mars.",
+    "pt": "Uma coisa comprida e clara em cima do chão de Marte."
+   },
+   "alt": {
+    "en": "A pale curved shape like a snake, with its shadow, on orange ground",
+    "pt": "Uma forma clara e curva, como uma cobra, com a sua sombra, em um chão alaranjado"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA15116",
+    "credit": "NASA/JPL-Caltech/Univ. of Arizona"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2012-03-14",
+   "phrase": {
+    "en": "One month later, a much taller one.",
+    "pt": "Um mês depois, uma bem mais alta."
+   },
+   "alt": {
+    "en": "A thick white column seen from above, with a dark shadow",
+    "pt": "Uma coluna branca e grossa vista de cima, com uma sombra escura"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA15545",
+    "credit": "NASA/JPL-Caltech/Univ. of Arizona"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2016-03-31",
+   "phrase": {
+    "en": "A robot saw one standing, far away, at the end of the valley.",
+    "pt": "Um robô viu uma de pé, lá longe, no fundo do vale."
+   },
+   "alt": {
+    "en": "Tracks of wheels on a slope, and a thin pale column in the valley far away",
+    "pt": "Marcas de roda em uma ladeira e uma coluna fina e clara no vale, lá longe"
+   },
+   "source": {
+    "name": "NASA, Opportunity",
+    "url": "https://images.nasa.gov/details/PIA20012",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Is this a snake on Mars?",
+  "pt": "Isto é uma cobra em Marte?"
+ },
+ "how": [
+  {
+   "en": "No, it is wind. The air turns very fast and lifts the dust from the ground, like the whirls of leaves in a yard. From above, bent by the wind, it looks like a snake.",
+   "pt": "Não, é vento. O ar gira bem rápido e levanta a poeira do chão, como aqueles redemoinhos de folhas no quintal. De cima, entortado pelo vento, ele parece uma cobra."
+  },
+  {
+   "en": "But this one is huge. The first was more than 800 metres tall, and the second about 20 km.",
+   "pt": "Só que este é enorme. O primeiro tinha mais de 800 metros de altura, e o segundo, uns 20 km."
+  },
+  {
+   "en": "The first two photos were taken from orbit, with stronger colours than our eyes would see. The last one is a real photo in black and white, from the ground.",
+   "pt": "As duas primeiras fotos foram tiradas da órbita, com cores mais fortes do que os nossos olhos veriam. A última é uma foto de verdade, em preto e branco, tirada do chão."
+  }
+ ]
+}

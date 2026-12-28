@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "other-sky",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2012-03-28",
+   "raw": "https://images-assets.nasa.gov/image/iss030e177670/iss030e177670~orig.jpg",
+   "crop": [
+    0.5,
+    0.45,
+    0.85
+   ],
+   "phrase": {
+    "en": "The sky was waking up, and there was green and purple in it.",
+    "pt": "O céu estava amanhecendo, e tinha verde e roxo nele."
+   },
+   "alt": {
+    "en": "The dark edge of the Earth with green, purple and white light, and orange cities below",
+    "pt": "A beirada escura da Terra com luz verde, roxa e branca, e cidades alaranjadas embaixo"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss030e177670",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2020-04-13",
+   "raw": "https://images-assets.nasa.gov/image/iss062e148363/iss062e148363~orig.jpg",
+   "crop": [
+    0.45,
+    0.7,
+    0.85
+   ],
+   "phrase": {
+    "en": "On the other side of the world, a green line.",
+    "pt": "Do outro lado do mundo, uma linha verde."
+   },
+   "alt": {
+    "en": "A thin green and blue line over the edge of the Earth, under the stars",
+    "pt": "Uma linha fina, verde e azul, na beirada da Terra, debaixo das estrelas"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss062e148363",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2024-11-15",
+   "raw": "https://images-assets.nasa.gov/image/iss072e188141/iss072e188141~orig.jpg",
+   "crop": [
+    0.6,
+    0.6,
+    0.75
+   ],
+   "phrase": {
+    "en": "This one looked like a river of light.",
+    "pt": "Esta parecia um rio de luz."
+   },
+   "alt": {
+    "en": "A bright green ribbon of light above the clouds of the Earth, at night",
+    "pt": "Uma fita de luz verde forte acima das nuvens da Terra, à noite"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss072e188141",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "What green light is this around the Earth?",
+  "pt": "Que luz verde é esta em volta da Terra?"
+ },
+ "how": [
+  {
+   "en": "It is an aurora. The Sun throws tiny grains into space, much smaller than dust. When they hit the air, very high up, the air glows. The green comes from the oxygen, the same that we breathe.",
+   "pt": "É uma aurora. O Sol joga no espaço grãozinhos muito menores do que a poeira. Quando eles batem no ar, bem lá no alto, o ar brilha. O verde vem do oxigênio, o mesmo que a gente respira."
+  },
+  {
+   "en": "It shows up more near the two ends of the Earth, the cold ones, because the Earth is a big magnet and pulls the grains there.",
+   "pt": "Ela aparece mais perto das duas pontas geladas da Terra, porque a Terra é um grande ímã e leva os grãozinhos para lá."
+  },
+  {
+   "en": "The three were taken by astronauts, looking from the side. From the ground, the same light seems a curtain dancing in the sky.",
+   "pt": "As três foram tiradas por astronautas, olhando de lado. Do chão, a mesma luz parece uma cortina dançando no céu."
+  }
+ ]
+}

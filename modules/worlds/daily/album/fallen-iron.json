@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "fallen-from-sky",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2014-05-25",
+   "raw": "https://images-assets.nasa.gov/image/PIA18387/PIA18387~orig.jpg",
+   "crop": [
+    0.55,
+    0.5,
+    0.7
+   ],
+   "phrase": {
+    "en": "Among the dry stones of Mars, one that shines.",
+    "pt": "No meio das pedras secas de Marte, uma que brilha."
+   },
+   "alt": {
+    "en": "A big dark shiny rock with a small one in front, on orange sand",
+    "pt": "Uma pedra grande, escura e brilhante, com uma pequena na frente, em areia alaranjada"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA18387",
+    "credit": "NASA/JPL-Caltech/LANL/CNES/IRAP/LPGNantes/CNRS/IAS/MSSS"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2016-10-30",
+   "raw": "https://images-assets.nasa.gov/image/PIA21134/PIA21134~orig.jpg",
+   "crop": [
+    0.475,
+    0.48,
+    0.7
+   ],
+   "phrase": {
+    "en": "This one is as small as a golf ball.",
+    "pt": "Esta é pequena como uma bola de golfe."
+   },
+   "alt": {
+    "en": "A small dark smooth stone among broken pale stones",
+    "pt": "Uma pedra pequena, escura e lisa entre pedras claras e quebradas"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA21134",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2023-01-28",
+   "raw": "https://images-assets.nasa.gov/image/PIA25737/PIA25737~orig.jpg",
+   "crop": [
+    0.35,
+    0.6,
+    0.31
+   ],
+   "phrase": {
+    "en": "From very close, it seems chewed.",
+    "pt": "Bem de perto, parece mastigada."
+   },
+   "alt": {
+    "en": "A dark metal rock full of dents, with orange dust in them",
+    "pt": "Uma pedra escura de metal cheia de covinhas, com poeira alaranjada dentro"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA25737",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where did this piece of iron come from?",
+  "pt": "De onde veio este pedaço de ferro?"
+ },
+ "how": [
+  {
+   "en": "From the sky. It is a meteorite: a piece of metal that wandered in space and fell on Mars. The same thing falls on the Earth from time to time.",
+   "pt": "Do céu. É um meteorito: um pedaço de metal que andava pelo espaço e caiu em Marte. Na Terra também cai um desses de vez em quando."
+  },
+  {
+   "en": "On Mars the robots found several of them. Iron lasts longer than common stone, so it is still there when the others have already crumbled.",
+   "pt": "Em Marte, os robôs acharam vários. O ferro dura mais do que a pedra comum, e por isso ele ainda está lá quando as outras já viraram pó."
+  },
+  {
+   "en": "The three were found by the Curiosity robot. The first is about 2 metres wide, and the thin lines on it are the edges of the photos that were joined. The last is about 30 cm wide. The colours were adjusted to look like daylight on Earth in the last two.",
+   "pt": "Os três foram achados pelo robô Curiosity. O primeiro tem uns 2 metros de largura, e as linhas finas em cima dele são as bordas das fotos que foram juntadas. O último tem uns 30 cm. Nas duas últimas, as cores foram ajustadas para parecer a luz do dia na Terra."
+  }
+ ]
+}

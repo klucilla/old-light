@@ -47,14 +47,15 @@ def number(value: float, digits: int = 0) -> dict[str, str]:
     return both(text, text.replace(",", " ").replace(".", ",").replace(" ", "."))
 
 
-def before(n: int, year: int, wide: float) -> dict[str, str]:
+def before(n: int, wide: float) -> dict[str, str]:
+    # the screen shows the year in big letters just above, so no phrase says it again
     walk = round(wide / 80)  # on foot, 80 metres a minute
     return [
-        both(f"{year}, from orbit: nobody had ever stood inside that ring.", f"{year}, vista da órbita: ninguém nunca tinha pisado dentro desse anel."),
-        both(f"{year}: on foot, you would cross this whole photo in {walk} minutes.", f"{year}: a pé, você atravessaria esta foto inteira em {walk} minutos."),
-        both(f"{year}: an empty corner of Mars. Remember where the ring is.", f"{year}: um canto vazio de Marte. Guarde bem onde está o anel."),
-        both(f"{year}: from up here, nobody could tell what was inside the ring.", f"{year}: lá de cima, ninguém sabia o que havia dentro do anel."),
-        both(f"{year}: only a photo from space. One day something will stop in that ring.", f"{year}: só uma foto do espaço. Um dia, algo vai parar dentro desse anel."),
+        both("From orbit: nobody had ever stood inside that ring.", "Vista da órbita: ninguém nunca tinha pisado dentro desse anel."),
+        both(f"On foot, you would cross this whole photo in {walk} minutes.", f"A pé, você atravessaria esta foto inteira em {walk} minutos."),
+        both("An empty corner of Mars. Remember where the ring is.", "Um canto vazio de Marte. Guarde bem onde está o anel."),
+        both("From up here, nobody could tell what was inside the ring.", "Lá de cima, ninguém sabia o que havia dentro do anel."),
+        both("Only a photo from space. One day something will stop in that ring.", "Só uma foto do espaço. Um dia, algo vai parar dentro desse anel."),
     ][n % 5]
 
 

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-that-moves",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995",
+   "phrase": {
+    "en": "Something was coming out of two stars.",
+    "pt": "Uma coisa estava saindo de duas estrelas."
+   },
+   "alt": {
+    "en": "An orange and red bubble, like fire, on black. At the bottom left, two bright points.",
+    "pt": "Uma bolha laranja e vermelha, como fogo, no preto. Embaixo, à esquerda, dois pontos brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0032d/",
+    "credit": "NASA, John Krist (Space Telescope Science Institute), Karl Stapelfeldt (Jet Propulsion Laboratory), Jeff Hester (Arizona State University), Chris Burrows (European Space Agency/Space Telescope Science Institute). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1998",
+   "phrase": {
+    "en": "Three years later, it was much bigger.",
+    "pt": "Três anos depois, estava bem maior."
+   },
+   "alt": {
+    "en": "The same bubble of fire, taller and wider.",
+    "pt": "A mesma bolha de fogo, mais alta e mais larga."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0032e/",
+    "credit": "NASA, John Krist (Space Telescope Science Institute), Karl Stapelfeldt (Jet Propulsion Laboratory), Jeff Hester (Arizona State University), Chris Burrows (European Space Agency/Space Telescope Science Institute). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2000",
+   "phrase": {
+    "en": "Two more years, and it was still growing.",
+    "pt": "Mais dois anos, e ela continuava crescendo."
+   },
+   "alt": {
+    "en": "The bubble is even taller, and its top is darker and thinner.",
+    "pt": "A bolha está ainda mais alta, e o topo está mais escuro e mais fino."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0032f/",
+    "credit": "NASA, John Krist (Space Telescope Science Institute), Karl Stapelfeldt (Jet Propulsion Laboratory), Jeff Hester (Arizona State University), Chris Burrows (European Space Agency/Space Telescope Science Institute). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is growing here?",
+  "pt": "O que está crescendo aqui?"
+ },
+ "how": [
+  {
+   "en": "A bubble of hot gas. The two bright points at the bottom are two baby stars, side by side. They pull in the gas around them, but part of it escapes and is thrown out, very fast. It pushes what is in front and swells like a bubble.",
+   "pt": "Uma bolha de gás quente. Os dois pontos brilhantes embaixo são dois bebês estrelas, lado a lado. Eles puxam o gás em volta, mas uma parte escapa e é jogada para fora, muito depressa. Ela empurra o que está na frente e incha como uma bolha."
+  },
+  {
+   "en": "It is not often that something in the sky changes so much in five years. The gas runs at about 540,000 kilometres per hour. When these photos were taken, the bubble was only about 30 years old. The pair is called XZ Tauri and is in the constellation of Taurus, the Bull.",
+   "pt": "Não é sempre que uma coisa no céu muda tanto em cinco anos. O gás corre a cerca de 540 mil quilômetros por hora. Quando estas fotos foram feitas, a bolha tinha só uns 30 anos. A dupla se chama XZ Tauri e fica na constelação de Touro."
+  },
+  {
+   "en": "The three photos are from the Hubble Space Telescope, in 1995, 1998 and 2000. The orange was chosen by the team. The bubble looks tiny from here, so the photos have few details: what looks like grain is the limit of the camera.",
+   "pt": "As três fotos são do telescópio espacial Hubble, em 1995, 1998 e 2000. O laranja foi escolhido pela equipe. Vista daqui, a bolha é minúscula, por isso as fotos têm poucos detalhes: o que parece granulado é o limite da câmera."
+  },
+  {
+   "en": "Read more: https://esahubble.org/images/opo0032b/",
+   "pt": "Para ler mais: https://esahubble.org/images/opo0032b/"
+  }
+ ]
+}

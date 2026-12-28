@@ -70,4 +70,6 @@ planets-other-line,Exoplanet.eu,UScoCTIO 66 b,UScoCTIO 66 b,semi_major_axis,31.7
 planets-other-line,Exoplanet.eu,[DRS2009] 1996 b,[DRS2009] 1996 b,semi_major_axis,232.5,2025-09-01,angle of another star of the table,0.77,arcseconds,66.5,Strampelli et al. 2020,https://arxiv.org/abs/2004.13924
 planets-other-line,Exoplanet.eu,PSR J1810+1744 b,PSR J1810+1744 b,orbital_period,0.070833333,2024-07-02,spin of the pulsar,1.7,ms,0.14817,Breton et al. 2013,https://arxiv.org/abs/1302.1790
 planets-other-line,Exoplanet.eu,KIC 9451096 (AB)b,KIC 9451096 (AB)b,k,167.023,2026-11-02,speed of the small body and not of its stars,167.0229,km/s,1580,Wongsriya et al. 2026,https://doi.org/10.3847/1538-3881/aea3f1
+planets-other-line,Exoplanet.eu,HD 99706 c,HD 99706 c,orbital_period,1123.0,2018-11-16,period of HD 102329 c,1123,"days, HD 102329 c",1278,Bryan et al. 2016,https://arxiv.org/abs/1601.07595
+planets-other-line,Exoplanet.eu,TOI-2374 b,TOI-2374 Bb,k,112.9,2026-12-28,wobble speed of TOI-677 b,112.9,"m/s, TOI-677 b",28.0,Yee et al. 2025,https://arxiv.org/abs/2509.11565
 planets-eu-wobble-angle,Exoplanet.eu,LHS 1610 b,LHS 1610 b,angular_distance,0.001294,2025-03-19,wobble of the star,1.294,mas,0.005687,Fitzmaurice et al. 2023,https://arxiv.org/abs/2310.07827

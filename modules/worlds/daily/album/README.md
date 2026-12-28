@@ -13,7 +13,9 @@ They were all taken by the same robot, so they look alike. The rule allows 8 per
 
 **Retired, 10:** hill, dunes-of-stone, jagged, river-of-stone, castle, white, sharp, far-mountain, view, first-walk. Most of them asked what the visitor would do or feel, so there was no answer to give, or they repeated a landscape that another one shows better. Nobody uses these names again.
 
-With 5 fixed examples, 12 of the rover and the 25 below, 18 are missing for 60. The list has 21, so three can fail.
+With 5 fixed examples, 12 of the rover and the 35 below, 8 are missing for 60. The list has 15.
+
+A photo needs 900 pixels or more of width in the piece we show, because the page of the project shows it on the whole screen. No phrase repeats the year: the page already shows it in big letters.
 
 The word between marks is the `idea` in `story.json`: at most 8 of each, with the fixed examples. Of the fixed examples, apollo-15, mars-ice, mars-star and mcgetchin are `new-crater`, and io is `caught-happening`.
 
@@ -46,6 +48,16 @@ The word between marks is the `idea` in `story.json`: at most 8 of each, with th
 | bitten-sun | `caught-happening` | Que batata é esta na frente do Sol? |
 | shrinking-ice | `changed-earth` | Quem comeu este rio de gelo? |
 | striped-forest | `changed-earth` | Por que esta floresta tem listras? |
+| moon-car | `left-behind` | Tem um carro na Lua? |
+| torn-wheel | `left-behind` | Quem furou esta roda? |
+| lit-flower | `look-alike` | Que flor acesa é esta? |
+| cloud-hole | `caught-happening` | O que está furando as nuvens? |
+| earth-shadow | `caught-happening` | Quem manchou a Terra? |
+| dust-snake | `look-alike` | Isto é uma cobra em Marte? |
+| fallen-iron | `fallen-from-sky` | De onde veio este pedaço de ferro? |
+| night-saturn | `giant-planet` | Onde está o Sol nesta foto? |
+| melon-moon | `strange-moon` | Que lua tem casca de melão? |
+| green-sky | `other-sky` | Que luz verde é esta em volta da Terra? |
 
 The idea of `find-your-home` came from the session of Planets, which had made it with two photos that were already in `tiny-dot`. We made it again with three others.
 
@@ -58,14 +70,10 @@ A giant planet seen whole, from far away, belongs to Stars (`red-spot`, `no-ring
 | **Strange moons**, `strange-moon` | | |
 | two-colour-moon | Por que esta lua tem um lado claro e um escuro? | Iapetus, PIA08384 (2007) and two to find |
 | patched-moon | Quem remendou esta lua? | Miranda, PIA01490 (1986) and two to find |
-| melon-moon | Isto é um melão ou uma lua? | Triton, PIA02234, PIA00317 and PIA01537 (all 1989) |
-| **Giant planets**, `giant-planet` | | |
-| night-saturn | Onde está o Sol nesta foto? | Saturn, PIA14934 and two to find |
 | **Our house from far away**, `home-from-afar` | | |
 | star-home | Qual destas estrelas é a nossa casa? | PIA05547 (2004), PIA17936 (2014) and one more |
 | two-balls | Quem é a bola pequena ao lado da Terra? | PIA00013 or PIA01967 (1977), PIA00342 and PIA10244 (2007) |
 | passing-by | Quem passou na frente da Terra? | DSCOVR (2015) and two to find |
-| earth-shadow | De quem é esta sombra na Terra? | An eclipse seen from the Space Station: iss006e05064 (2002), iss031e041635 (2012), iss070e003785 (2023) |
 | **It looks like something else**, `look-alike` | | |
 | bear | Tem um urso em Marte? | HiRISE ESP_076769_1380 (2022) and two to find |
 | smile | Quem desenhou este sorriso? | Galle crater, PIA01676 and PIA02325 (1999) and one to find |
@@ -74,12 +82,9 @@ A giant planet seen whole, from far away, belongs to Stars (`red-spot`, `no-ring
 | space-berries | Quem espalhou estas bolinhas em Marte? | PIA05564 (2004) and two to find |
 | **What people left there**, `left-behind` | | |
 | falling | O que está caindo de paraquedas? | PIA10705 (2008), Perseverance (2021), and Curiosity (2012), which waits for a sharper copy than the 176 pixels of the library |
-| torn-wheel | Quem furou esta roda? | Curiosity, PIA16134 (2012), PIA21486 (2017), PIA26016 (2023) |
 | **Seen while it happened**, `caught-happening` | | |
-| dust-dancer | O que está dançando em Marte? | PIA15116 and PIA15545 (2012) and one to find |
 | falling-ice | O que está caindo desta montanha? | PIA10245 (2008) and two to find |
 | gone-ice | Para onde foi o branco? | Phoenix, two days of June 2008, and PIA10741 |
 | covered-planet | Quem apagou Marte? | Hubble (2001, 2018), to find |
 | **Found on the way** | | |
 | moon-hole | O que tem dentro deste buraco na Lua? | PIA13518 (2010) and two to find |
-| fallen-iron | De onde veio esta pedra de ferro? | PIA07269 (2005) and two to find |

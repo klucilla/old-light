@@ -61,7 +61,7 @@ NASA Exoplanet Archive,distance,HATS-12 b,1.99,already known,distances of the TE
 NASA Exoplanet Archive,distance,Gl 725 B c,1.95,possible error,planets-nasa-old-distance,https://arxiv.org/abs/2601.22815
 NASA Exoplanet Archive,mass,V1298 Tau e,0.0535,mixed,,
 NASA Exoplanet Archive,mass,V1298 Tau b,0.0663,mixed,,
-NASA Exoplanet Archive,mass,HD 99706 c,5.9,already known,"same table as HD 33142 c, whose mass Trifonov et al. 2022 call a typo. Nobody that we found names this row",https://arxiv.org/abs/1601.07595
+NASA Exoplanet Archive,mass,HD 99706 c,5.9,already known,"same table as HD 33142 c, whose mass Trifonov et al. 2022 suspect to be a typo. Nobody that we found names this row",https://arxiv.org/abs/1601.07595
 NASA Exoplanet Archive,mass,gam Cep b,5.46,mixed,true mass from one paper and wobble from another,
 NASA Exoplanet Archive,mass,HD 142 b,4.88,mixed,true mass from one paper and wobble from another,
 NASA Exoplanet Archive,mass,Kepler-539 b,0.288,possible error,planets-paper-tables,https://arxiv.org/abs/1504.04625

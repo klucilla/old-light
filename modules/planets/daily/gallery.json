@@ -28,5 +28,45 @@
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo9426c.jpg", "of": 1024, "box": [260, -37, 760, 463], "clear": [[0, 0, 1024, 66, 600, 90], [0, 358, 1024, 480, 600, 90]]},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo9434a.jpg", "of": 705, "box": [215, 0, 755, 540]},
   "now": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_impact_closeup_Hs-2009-23-b-full_tif.png", "of": 987, "box": [243, 135, 843, 735]}
+ },
+ "cold-lava": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA04866/PIA04866~orig.jpg", "of": 1024, "box": [0, 0, 1024, 1280]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA21381/PIA21381~orig.jpg", "of": 975, "box": [130, 150, 930, 1150]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA22335/PIA22335~large.jpg", "of": 1280, "box": [150, 330, 774, 1110]}
+ },
+ "saturn-snake": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA14905/PIA14905~orig.jpg", "of": 1280, "box": [6, 48, 378, 420]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA12826/PIA12826~orig.jpg", "of": 1015, "box": [380, 70, 900, 720]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA14905/PIA14905~orig.jpg", "of": 1280, "box": [880, 464, 1262, 846]}
+ },
+ "neptune-spot": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA00052/PIA00052~orig.jpg", "of": 700, "box": [0, 0, 682, 852]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo9509a.jpg", "of": 1280, "box": [30, 46, 630, 646]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo2059a.jpg", "of": 1280, "box": [200, 200, 1070, 1070]}
+ },
+ "under-the-clouds": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA23791/PIA23791~orig.jpg", "of": 2245, "box": [20, 45, 1026, 1051]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA00104/PIA00104~orig.jpg", "of": 1280, "box": [240, 160, 1040, 1160]},
+  "now": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Venus_-_November_27_2018_-_50495187752.png", "of": 1024, "box": [0, 0, 1024, 1024]}
+ },
+ "painted-mercury": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA02418/PIA02418~orig.jpg", "of": 775, "box": [0, 0, 775, 1023]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA11245/PIA11245~orig.jpg", "of": 1024, "box": [110, 0, 1024, 1024]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA16853/PIA16853~orig.jpg", "of": 1920, "box": [610, 100, 1310, 975]}
+ },
+ "ringed-target": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA00032/PIA00032~orig.jpg", "of": 2000, "box": [40, 40, 960, 960]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0405a.jpg", "of": 1280, "box": [-275, 25, 1475, 1775]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2332a.jpg", "of": 1280, "box": [320, 120, 944, 900]}
+ },
+ "record-of-ice": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA01486/PIA01486~orig.jpg", "of": 1098, "box": [400, 0, 1085, 857]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA08389/PIA08389~orig.jpg", "of": 11298, "box": [4200, 100, 5000, 900]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA17474/PIA17474~orig.jpg", "of": 1280, "box": [150, 0, 1110, 960]}
+ },
+ "sewn-sun": {
+  "before": {"url": "https://images-assets.nasa.gov/image/NHQ201605090002/NHQ201605090002~large.jpg", "of": 1920, "box": [80, 0, 1920, 1840]},
+  "after": {"url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000343/GSFC_20171208_Archive_e000343~orig.jpg", "of": 1280, "box": [704, 0, 1280, 720]},
+  "now": {"url": "https://images-assets.nasa.gov/image/NHQ201911110006/NHQ201911110006~large.jpg", "of": 1920, "box": [60, 60, 1860, 1860]}
  }
 }

@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1974-02",
+   "phrase": {
+    "en": "Venus always looks like this: covered with clouds.",
+    "pt": "Vênus é sempre assim: coberto de nuvens."
+   },
+   "alt": {
+    "en": "A white and cream ball, with soft clouds all over it.",
+    "pt": "Uma bola branca e creme, com nuvens suaves por toda parte."
+   },
+   "source": {
+    "name": "NASA Mariner 10",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA23791",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1991",
+   "phrase": {
+    "en": "A radar saw through the clouds. The color was added.",
+    "pt": "Um radar enxergou através das nuvens. A cor foi colocada."
+   },
+   "alt": {
+    "en": "An orange globe with bright cracks and dark plains.",
+    "pt": "Um globo laranja com rachaduras claras e planícies escuras."
+   },
+   "source": {
+    "name": "NASA Magellan",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00104",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2018-11-27",
+   "phrase": {
+    "en": "From outside, it is still all clouds.",
+    "pt": "Por fora, continua tudo coberto."
+   },
+   "alt": {
+    "en": "Venus, white and cream, with bands of clouds.",
+    "pt": "Vênus, branco e creme, com faixas de nuvens."
+   },
+   "source": {
+    "name": "JAXA Akatsuki, Kevin M. Gill",
+    "url": "https://commons.wikimedia.org/wiki/File:Venus_-_November_27_2018_-_50495187752.png",
+    "credit": "JAXA/ISAS/DARTS/Kevin M. Gill"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is hidden under the clouds of Venus?",
+  "pt": "O que está escondido embaixo das nuvens de Vênus?"
+ },
+ "how": [
+  {
+   "en": "Mountains, valleys and thousands of volcanoes. And a heat that melts lead: about 467 degrees. Venus is the hottest planet of the solar system.",
+   "pt": "Montanhas, vales e milhares de vulcões. E um calor que derrete chumbo: cerca de 467 graus. Vênus é o planeta mais quente do sistema solar."
+  },
+  {
+   "en": "The clouds never open. So the Magellan spacecraft used radar: radio waves cross the clouds, hit the ground and come back. That is how the map in the middle was made.",
+   "pt": "As nuvens nunca abrem. Por isso a nave Magellan usou radar: as ondas de rádio atravessam as nuvens, batem no chão e voltam. Foi assim que o mapa do meio foi feito."
+  },
+  {
+   "en": "The one in the middle is not a common photo. It is a radar map placed on a globe by a computer. Small gaps were filled with older data, and the orange was inspired by photos taken on the ground by two Soviet spacecraft. The last photo was made with ultraviolet light, and its red and green were simulated. We cut the photos. License of the last one: CC BY 2.0.",
+   "pt": "A do meio não é uma foto comum. É um mapa de radar colocado em um globo pelo computador. Falhas pequenas foram preenchidas com dados mais antigos, e o laranja foi inspirado em fotos tiradas no chão por duas naves soviéticas. A última foto foi feita com luz ultravioleta, e o vermelho e o verde dela foram simulados. Nós cortamos as fotos. Licença da última: CC BY 2.0."
+  }
+ ]
+}

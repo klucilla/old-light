@@ -80,6 +80,33 @@ The practice half (5 squares, 563 spots) had no false hit in the last hours at a
 
 One warning from the practice half: at the end of the *first* orbit, 10 of the 563 spots pass. We did not look into them. Real variable stars would do that, and so would stray light. It is one more reason to check the neighbors of any hit.
 
+## Result for SN 2020cxd
+
+**The film shows the explosion, more than two days before the first record. It is already known.**
+
+The cut was committed first (71020f1). Then the last hours were opened, once.
+
+- **Hit.** Score 11.5 for a cut of 5. In the same hours, 0 of 112 neighbors pass. In the first orbit the place gives 0.2.
+- **What the light does.** Quiet until 16 February 2020, then up in less than a day and steady near magnitude 17.7 until the film ends, on 18 February at 06:15 UTC. T0 is 19 February at 12:44 UTC. In steps of 6 hours ([table](tess-films-2020cxd-light.csv)), the light leaves its quiet level around 03:00 UTC on 17 February, 57 hours before T0. That last number was read after opening. The rule only asked about the last day of the film.
+- **Where.** With the quiet days subtracted, the new light sits 3 arcseconds from the supernova, a seventh of a pixel, and in the same spot in all four steps of 6 hours. The map of the square was checked against 172 Gaia stars and is good to a tenth of a pixel.
+- **No asteroid** within 10 arcminutes, as seen from TESS.
+- **No photo denies it.** ZTF saw nothing on 16 February at 12:42 UTC (g above 20.4), before the light goes up. Its next photo of the place is the one of T0.
+- **No known variable star.** Gaia marks none of the stars in those pixels as variable, and VSX, asked through VizieR, lists none within 3 arcminutes.
+
+**Who saw it first.** The public project [skydex](https://github.com/macrogrants/skydex) has it, in a table published on 26 December 2026, two days before us: sector 21, 17 February 2020 at 09:17 UTC, "jumps between ZTF's last empty image and the discovery". The credit goes to Josh Ludan, who works with AI agents. We found it by a different road, with our rule committed first, and only then met theirs. The TESS page at MIT has only sector 22, after T0. Yang et al. 2021 and Valerin et al. 2022 do not mention TESS, as the owner had said.
+
+**A small use for it.** The search for gravitational waves from nearby supernovas ([Szczepanczyk et al. 2024](https://arxiv.org/abs/2305.16146)) had to look at 6 days for SN 2020cxd, from 16.53 to 22.53 February, because nobody knew when it exploded. The film shows when the first light came out, so a much shorter window should be possible. How much earlier the core collapsed is for them to say.
+
+SN 2020cxd is also one of the 50 of hunt 1, so it does not add to the scoreboard.
+
+**To keep the rest of the list honest**, we read only this one line of the skydex table. The other names in it stay unread until the cut of the list is committed.
+
+### What was not read
+
+- The erratum check at Crossref shows none for the two papers on SN 2020cxd.
+- The VSX site itself did not answer. We used its copy at VizieR.
+- About 30 papers in ADS name SN 2020cxd. We searched them for "TESS" and read the one that has both words ([Pearson et al. 2023](https://ui.adsabs.harvard.edu/abs/2023ApJ...945..107P/abstract)). It does not use the film of SN 2020cxd.
+
 ## What counts as searched
 
 The film arrived, at least 2 of the last 4 bins are usable, the reference has at least 5 days, and **half of the planted stars of magnitude 18.5 are found.** If not, the sky was too bright or the film too short: that supernova goes in the table as "blind" and does not count. A place whose 5 by 5 pixels leave the detector is blind too. The limit of 18.5 does not move, whatever the practice shows. "Mostly blind" is a possible result, and we would say so.

@@ -64,3 +64,15 @@ Um valor que foge da conta é "possível erro", nunca erro provado: a tabela jun
 Erratas que não chegaram aos catálogos. Para cada artigo da tabela `ps` com correção publicada, ver se a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue ainda mostram o número velho. Comece medindo quantos artigos têm errata. Regra escrita antes, como sempre.
 
 O caso que deu a ideia: a errata de Hedges et al. (2022, AJ 163, 143, doi 10.3847/1538-3881/ac4477) mudou os raios de TOI-2076 e TOI-1807, e o Open Exoplanet Catalogue ainda mostra os antigos.
+
+## Rodada 4 (27/12/2026)
+
+O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mais que este. Os números que ele deu são a conta dele: refaça e diga se bate.
+
+**A caçada: erratas que não chegaram aos catálogos**, como está logo acima. Nesta ordem:
+
+1. Regra com commit.
+2. **Meça quantos artigos da tabela `ps` têm errata** (`updated-by`, no Crossref) e diga o número antes de seguir. Use cache e devagar. Quando o artigo não tem DOI ou o Crossref não responde, conte como "não conferido", nunca como "sem errata".
+3. Só então compare com a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue.
+
+A luz-0-maestro faz o **diário dos catálogos**, um robô que compara os três todo dia. Ele lê os seus achados: mantenha em cada linha de `modules/planets/hunts/01-slips.csv` o catálogo, o nome do planeta como está lá, a coluna e o valor errado.

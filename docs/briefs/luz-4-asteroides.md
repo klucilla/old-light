@@ -30,3 +30,18 @@ Nesta ordem:
 A placa de vídeo é sua nesta rodada. Nada vai ao MPC: o pacote fica em `modules/asteroids/drafts/` e o dono envia.
 
 **Vitrine:** 5 exemplos, cada um abaixo de 1,5 MB. O primeiro já está no ar, mas a pasta de dados tem 3,3 MB: emagreça.
+
+## Rodada 4 (27/12/2026)
+
+O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mais que este. Os números que ele deu são a conta dele: refaça e diga se bate.
+
+Nesta ordem:
+
+1. **Prioridade máxima da rodada: o candidato.** Termine a noite de 19/12/2019 e faça o teste da terceira noite, 30/01/2020, com regra e commit antes de abrir as fotos. Não aparecer também é resposta. **Se o ponto passar, avise a luz-0-maestro na hora**, antes de qualquer outra coisa, e prepare o pacote do MPC em `modules/asteroids/drafts/`. Ninguém envia.
+2. **O tamanho da fila do "Adote":** só pela lista, sem abrir foto, quantos dos 2.309 entram na mesma regra de `hunts/adopt-10.md`? Se der menos de 100, conte também asteroides do cinturão principal. **As fotos da fila ficam fechadas:** quem olha primeiro é o visitante. Confira o programa em asteroides que já foram olhados.
+3. **O "Adote" abrindo no PC.** O plano da página está em `next-phase.md`.
+   - O Worker e o banco D1 ficam em `modules/asteroids/adopt-server/` e rodam só no PC, com `npx wrangler dev`. Não rode `wrangler login` nem `wrangler deploy`: isso é da PARADA 3, com o dono.
+   - O banco guarda só o pedaço, a resposta e a hora. Sem nome, e-mail ou IP, nem no registro de erros.
+   - Com o servidor desligado, a página continua funcionando. Teste assim também.
+   - A página nova precisa de um lugar em `site/pages.ts`. Diga à luz-0-maestro o que precisa, e ela faz.
+4. Os 20 pedaços novos de céu ficam para depois destes três.

@@ -30,8 +30,8 @@
       },
       "text": [
         {
-          "en": "Jupiter is 11 times as wide as the Earth and 318 times as heavy. Four planets in the Open Exoplanet Catalogue show the same slip.",
-          "pt": "Júpiter tem 11 vezes a largura da Terra e 318 vezes o peso. Quatro planetas do Open Exoplanet Catalogue mostram o mesmo escorregão."
+          "en": "Jupiter is 11 times as wide as the Earth and 318 times as heavy. Three planets in the Open Exoplanet Catalogue show the same slip. For TOI-2076 c the catalog has 4.438, the size in Earths before the authors corrected it in 2022.",
+          "pt": "Júpiter tem 11 vezes a largura da Terra e 318 vezes o peso. Três planetas do Open Exoplanet Catalogue mostram o mesmo escorregão. No TOI-2076 c, o catálogo tem 4,438, o tamanho em Terras antes de os autores corrigirem, em 2022."
         }
       ],
       "table": {
@@ -74,8 +74,8 @@
               "pt": "4,438 Júpiteres"
             },
             {
-              "en": "4.438 Earths",
-              "pt": "4,438 Terras"
+              "en": "3.38 Earths",
+              "pt": "3,38 Terras"
             }
           ],
           [
@@ -90,20 +90,6 @@
             {
               "en": "1.36 Earths",
               "pt": "1,36 Terra"
-            }
-          ],
-          [
-            {
-              "en": "HD 110113 b, mass",
-              "pt": "HD 110113 b, massa"
-            },
-            {
-              "en": "4.55 Jupiters",
-              "pt": "4,55 Júpiteres"
-            },
-            {
-              "en": "4.55 Earths",
-              "pt": "4,55 Terras"
             }
           ]
         ]
@@ -140,6 +126,10 @@
   },
   "limits": [
     {
+      "en": "A fourth planet, HD 110113 b, has the same slip. Somebody else noticed it first and proposed the correction on 24 December 2026.",
+      "pt": "Um quarto planeta, o HD 110113 b, tem o mesmo escorregão. Outra pessoa notou primeiro e propôs a correção em 24 de dezembro de 2026."
+    },
+    {
       "en": "The Open Exoplanet Catalogue says it took this planet from Exoplanet.eu, which has the right value today. We cannot tell where the slip happened.",
       "pt": "O Open Exoplanet Catalogue diz que tirou este planeta do Exoplanet.eu, que hoje tem o valor certo. Não sabemos onde foi o escorregão."
     },
@@ -148,8 +138,8 @@
       "pt": "O catálogo tem 4,03 e o artigo 4,07. O número pode vir de outra conta do mesmo artigo."
     },
     {
-      "en": "We searched the astronomy papers in ADS and found no report of this. One broad search had 56 results that we did not open, so somebody may have said it before.",
-      "pt": "Procuramos nos artigos de astronomia do ADS e não achamos nenhum aviso sobre isto. Uma busca mais ampla deu 56 resultados que não abrimos. Então alguém pode já ter avisado."
+      "en": "We searched the astronomy papers in ADS and the corrections proposed to the catalog, and found no report of this. Somebody may have told the catalog in private.",
+      "pt": "Procuramos nos artigos de astronomia do ADS e nas correções propostas ao catálogo, e não achamos nenhum aviso sobre isto. Alguém pode ter avisado o catálogo em particular."
     }
   ],
   "sources": [
@@ -169,10 +159,10 @@
     },
     {
       "label": {
-        "en": "TOI-2076 c, Hedges et al. 2021",
-        "pt": "TOI-2076 c, Hedges et al. 2021"
+        "en": "TOI-2076 c, erratum, Hedges et al. 2022",
+        "pt": "TOI-2076 c, errata, Hedges et al. 2022"
       },
-      "url": "https://arxiv.org/abs/2111.01311"
+      "url": "https://doi.org/10.3847/1538-3881/ac4477"
     },
     {
       "label": {
@@ -183,10 +173,10 @@
     },
     {
       "label": {
-        "en": "HD 110113 b, Osborn et al. 2021",
-        "pt": "HD 110113 b, Osborn et al. 2021"
+        "en": "HD 110113 b, the correction proposed by hirokisnd",
+        "pt": "HD 110113 b, a correção proposta por hirokisnd"
       },
-      "url": "https://arxiv.org/abs/2101.04745"
+      "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8"
     },
     {
       "label": {

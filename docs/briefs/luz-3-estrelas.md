@@ -38,3 +38,17 @@ Leia antes de começar: [docs/research/stars.md](../research/stars.md)
 O limite da API de Harvard é por IP: cache sempre.
 
 **Vitrine:** 5 exemplos. A T Coronae Borealis já é o primeiro.
+
+## Rodada 4 (27/12/2026)
+
+O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mais que este. Os números que ele deu são a conta dele: refaça e diga se bate.
+
+**A caçada: chapas de Harvard de antes da descoberta.** Supernovas antigas que uma chapa pegou antes de alguém notar.
+
+1. A lista antiga é https://www.cbat.eps.harvard.edu/lists/Supernovae.html, até 1989 e até mag 15: 180 supernovas. A conta do dono: 57 com chapa digitalizada e funda o bastante nos 30 dias anteriores, 34 em 10 dias e 18 em 3 dias.
+2. Regra com commit antes de abrir qualquer chapa. **Comece pelas 18.**
+3. Gabarito: SN 1895B.
+4. Alarme falso: as mesmas chapas em lugares vizinhos sem nada e chapas de meses antes, no mesmo lugar.
+5. **Já é conhecido?** Muita chapa foi conferida na época. Procure as circulares (IAUC, Harvard Bulletin, Harvard Announcement Cards) e os artigos de cada uma antes de chamar de candidato. O que ficar sem ler vai para "What was not read".
+
+O recorte vai para o repositório, a chapa inteira não. O limite da API de Harvard é por IP: cache sempre. A luz-2 procura supernova em outros arquivos. Se acharem a mesma, avisem a luz-0-maestro.

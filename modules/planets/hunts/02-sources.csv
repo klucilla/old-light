@@ -1,0 +1,21 @@
+catalog,planet,mass,radius,ratio,seen_before,verdict,why
+EU,Kepler-408 b,0.01573,0.073,3.04,0,explained,"NASA has the same number, from Marcy et al. 2014, as an upper limit. The paper gives 0.48 ± 3.2 Earth masses"
+EU,HIP 41378 b,0.0217,0.054,9.37,1,possible error,Radius 0.054. Howard et al. 2025 has 2.595 Earths = 0.2315 Jupiters. In planets-single-cells
+EU,K2-309 Ac,0.053,0.0428,33.4,1,possible error,Radius 0.0428. The three papers cited have 0.44 to 0.50. In planets-single-cells
+EU,K2-123 b,8.9,0.246,2.34,1,possible error,In planets-eu-other-companion
+EU,K2-153 b,9,0.178,6.2,1,possible error,In planets-eu-other-companion
+EU,K2-174 b,8.6,0.232,2.75,1,possible error,In planets-eu-other-companion
+EU,TOI-139 b,6.6119,0.2192,2.92,1,possible error,In planets-eu-earth-masses
+EU,Kepler-104 Ad,5.54,0.23508,2.19,1,possible error,In planets-eu-earth-masses
+EU,TOI-2374,0.194,0.0596,26.4,1,explained,"Two objects in one entry, already in the notes of hunt 1"
+EU,K2-166 c,6,0.109,22.8,1,source not found,The page cites a paper about a brown dwarf
+EU,Kepler-54 Ac,0.37,0.11,5.94,1,explained,"Steffen et al. 2013, Table 4, largest possible mass"
+EU,Kepler-62 c,0.013,0.048,9.37,1,explained,"NASA has the same number, from Borucki et al. 2013, as an upper limit"
+EU,Kepler-37 c,0.03776,0.067,7.04,1,explained,"NASA has the same number, from Marcy et al. 2014, as an upper limit"
+EU,Kepler-20 Af,0.045,0.08404,3.99,1,explained,"NASA has the same number, from Fressin et al. 2012, as an upper limit"
+EU,ZTF J1406+1222 Ab,50,0.292,2.76,1,not read,"Companion of a neutron star, where the iron limit may not hold"
+EU,4U 1543-62 b,41,0.3,2.36,1,not read,"Companion of a neutron star, where the iron limit may not hold"
+OEC,Kepler-1984 b,0.117,0.072,11.3,0,explained,"A faithful copy of an estimate that NASA makes from the size, and from another size. The label was lost: planets-oec-nasa-labels"
+OEC,K2-416 b,5.2,0.237,2.08,0,explained,"A faithful copy of an upper limit, Incha et al. 2023. The label was lost: planets-oec-nasa-labels"
+OEC,EPIC 22881391 b,0.7,0.079,22.2,1,explained,"K2-137 b. Upper limit of 0.7 in the first version of Smith et al. 2018, 0.5 in the published one. Imported from Exoplanet.eu, not from NASA. The name also lost digits: the star is EPIC 228813918"
+OEC,HD 110113 b,4.55,0.1829,4.28,1,already known,Proposal 8e4d24c of 24 December 2026

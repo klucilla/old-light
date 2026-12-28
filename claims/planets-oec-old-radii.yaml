@@ -1,0 +1,25 @@
+id: planets-oec-old-radii
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'The Open Exoplanet Catalogue still lists TOI-2076 b, TOI-2076 d and TOI-1807 b with the sizes that the authors corrected in February 2022, 31% to 47% too wide.'
+data:
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'Radius in Jupiters of TOI-2076 b (0.2928), TOI-2076 d (0.3693) and TOI-1807 b (0.16496). Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Hedges et al. 2021, TOI-2076 and TOI-1807'
+    url: https://arxiv.org/abs/2111.01311
+    retrieved: 2026-12-27
+    detail: 'The sizes before the correction: 3.282, 4.14 and 1.849 Earth radii, the same as in the catalog'
+  - source: 'Hedges et al. 2022, erratum of the same paper'
+    url: https://doi.org/10.3847/1538-3881/ac4477
+    retrieved: 2026-12-27
+    detail: 'The right sizes: 2.50 ± 0.06, 3.16 ± 0.09 and 1.258 ± 0.040 Earth radii. The first ones were too large by the size of the star'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'This is an old value and not a slip of the catalog. It was right to copy it in July 2021, seven months before the correction.'
+  - 'TOI-2076 c comes from the same paper but has another problem too, the wrong unit. It is in planets-oec-earth-units.'
+  - 'This find did not come out of the rule of hunt 1. The owner of the project found the erratum while checking TOI-2076 c.'
+  - 'We searched ADS by the names of the two stars and read only the titles of the first 20 of 30 results. None is about the catalog.'
+  - 'Issues and pull requests are switched off on the GitHub page of the catalog, but the proposed corrections are still in the data of the repository. We searched all of them on 27 December 2026 and none touches these rows.'

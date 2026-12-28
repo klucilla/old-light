@@ -1,0 +1,34 @@
+id: planets-oec-nasa-labels
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'The Open Exoplanet Catalogue lists, as an ordinary mass, a mass that NASA only estimates from the size of the planet, for 318 planets, and an upper limit for 25 more. NASA labels both, and the copy lost the labels.'
+data:
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'Mass of 343 planets imported from NASA, with no error, no limit mark and no warning in the text. All rows in modules/planets/hunts/02-oec-labels.csv'
+  - source: 'NASA Exoplanet Archive, composite table pscomppars'
+    url: https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html
+    retrieved: 2026-12-27
+    detail: 'The same masses, with the label M-R relationship in pl_bmassprov for 318 and the limit flag 1 in pl_bmassjlim for 25'
+  - source: 'The program that imports the planets into the Open Exoplanet Catalogue'
+    url: https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/b0337fc54924d0200ff2d156afae16b17a79a7df/generate_exoplanetarchive_systems.py#L237
+    retrieved: 2026-12-27
+    detail: 'Line 237 copies pl_bmassj and its errors. The program never reads pl_bmassprov or pl_bmassjlim'
+  - source: 'Valizadegan et al. 2023, 69 new planets'
+    url: https://arxiv.org/abs/2305.02470
+    retrieved: 2026-12-27
+    detail: 'The paper that the catalog cites for Kepler-1984 b has a size, 0.81 Earth radii, and no mass. The listed 0.117 Jupiters is what the estimate gives for another size of the same planet, 6.81 Earth radii'
+  - source: 'Incha et al. 2023, last planets of the K2 mission'
+    url: https://arxiv.org/abs/2305.18516
+    retrieved: 2026-12-27
+    detail: 'Table 3, upper limits. For K2-416 b (EPIC 246191231) the largest is 5.2 Jupiter masses, which the catalog lists as the mass'
+reproduce: uv run python -m planets.labels
+could_be_wrong:
+  - 'This find did not come out of the rule of hunt 2, which does not count a faithful copy of a limit or an estimate. We counted how far the cause goes after we saw two rows of it.'
+  - 'The numbers are the same as at NASA. What is missing is the warning. Most of the estimates are reasonable for a planet of that size.'
+  - 'The people who keep the catalog may know this and find the note about the import enough. It says that the numbers come from NASA, but not that a mass is estimated.'
+  - 'We compared with the NASA table of 27 December 2026. A mass that NASA changed since the import is not in the count, so there may be more.'
+  - 'We read two of the papers. For the other planets the label comes from NASA.'
+  - 'We searched the proposed corrections, the issues of the whole project on GitHub and ADS, and found no report of this. Somebody may have told the catalog in private.'

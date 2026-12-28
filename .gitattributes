@@ -20,5 +20,7 @@ docs/media export-ignore
 site/tests/daily/photos export-ignore
 modules/stars/hunts/**/*.png export-ignore
 modules/planets/daily/**/*.webp export-ignore
+modules/witness/daily/**/*.webp export-ignore
 modules/stars/daily/**/*.webp export-ignore
 modules/asteroids/daily/**/*.webp export-ignore
+modules/worlds/daily/**/*.webp export-ignore

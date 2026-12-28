@@ -25,6 +25,8 @@ export interface Story {
   /** `archive`: nothing new that day, and the page says so. */
   kind: 'new' | 'archive';
   /** `lead`: a machine saw something and nobody has checked it. */
+  /** The photo that opens the page and goes with the link. Without it, the one of the middle. */
+  cover?: Photo['when'];
   label: 'story' | 'lead';
   /** The file in `claims/`, when the story tells one of our findings, and its seal. */
   claim?: string;
@@ -112,7 +114,8 @@ function tags(s: Story, day: string): string {
 
 /** A story as one small link: one photo and the question. It opens the page of its day, at the story. */
 export function storyLink(s: Story, base: string, day: string): string {
-  const p = [s.photos[1], s.photos[2], s.photos[0]].find((x) => !x.gone);
+  const cover = s.photos.find((x) => x.when === (s.cover ?? 'after'));
+  const p = [cover, ...s.photos].find((x) => x && !x.gone);
   const picture = p && `<img src="${base}photos/${p.file}" alt="" width="112" height="112" loading="lazy" decoding="async">${p.drawn ? `<span class="note">${both(DRAWN)}</span>` : ''}`;
   return `<li><a href="/today/#${s.day}/${s.project}"><span class="thumb">${picture || ''}</span><span class="of">${both(PROJECT[s.project])}</span><b>${both(s.question)}</b>${tags(s, day)}</a></li>`;
 }

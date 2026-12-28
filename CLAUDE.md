@@ -2,7 +2,7 @@
 
 "Old light. New discoveries." Um repositório, cinco módulos, uma ideia: achar coisas novas em fotos e dados que já existem.
 
-**O objetivo é achar. O site é a vitrine da caçada, não o contrário.** O texto do dono para a Rodada 4 está em `docs/next-phase.md` e vale mais que qualquer texto mais antigo.
+**O objetivo é achar. O site é a vitrine da caçada, não o contrário.** A ordem mais nova do dono está em `docs/many-people.md` e vale mais que qualquer texto mais antigo. As anteriores estão em `docs/next-phase.md`.
 
 - Site: https://oldlight.refute.science/
 - O texto de cada sessão está em `docs/briefs/<nome da sessão>.md`. O estado de cada módulo está em `docs/status.md`.

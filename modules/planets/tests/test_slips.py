@@ -23,6 +23,11 @@ OWN_FACTOR = {
     "Ross 458 (AB)b": 0.1,
     "WASP-91 b": 1.798581 / 2.798581,
     "TOI-1408 b": 1,  # half a second in 4.4 days, see the test below
+    ("HD 48948 b", "temp_calculated"): 957 / 715,
+    ("HD 48948 c", "temp_calculated"): 553 / 413,
+    ("HD 48948 d", "temp_calculated"): 349 / 261,
+    ("HD 48948 c", "eccentricity"): 0.55 / 0.11,
+    ("HD 48948 d", "eccentricity"): 0.055 / 0.13,
 }
 
 
@@ -42,7 +47,7 @@ def test_each_slip_is_the_one_its_claim_names():
         "planets-oec-star-temperature": 3.6,
     }
     for r in rows():
-        want = OWN_FACTOR.get(r["planet"]) or expected[r["claim"]]
+        want = OWN_FACTOR.get((r["planet"], r["column"])) or OWN_FACTOR.get(r["planet"]) or expected[r["claim"]]
         # Kepler-104 d: the paper rounds 5.54 to 6
         assert abs(times(r) / want - 1) < 0.08, r["planet"]
 
@@ -74,6 +79,13 @@ def test_the_two_numbers_from_before_an_erratum():
     late = float(old["TOI-1408 b"]["published"]) - float(old["TOI-1408 b"]["listed"])
     assert late * 86400 == pytest.approx(0.54, abs=0.01)  # seconds
     assert late / 0.0000016 == pytest.approx(3.9, abs=0.1)  # times the error that the catalogue shows
+
+
+def test_the_paper_of_hd_48948_gives_the_temperatures_of_its_erratum():
+    new = {r["planet"]: float(r["published"]) for r in rows() if r["claim"] == "planets-eu-before-erratum" and r["column"] == "temp_calculated"}
+    for planet, orbit_au in (("HD 48948 b", 0.0652), ("HD 48948 c", 0.1951), ("HD 48948 d", 0.4894)):
+        teq = 4593 * (0.679 * 0.00465047 / (2 * orbit_au)) ** 0.5  # the star and the orbits of the first version
+        assert teq == pytest.approx(new[planet], rel=0.005), planet
 
 
 def smallest_mass(speed: float, days: float, star: float, eccentricity: float = 0) -> float:

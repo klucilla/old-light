@@ -48,6 +48,7 @@ def old_angle(angle: float, orbit: float, distance: float, orbits: list[float]) 
 def by_numbers(check: str, label: str, same: list[str], angle: str) -> tuple[str, str]:
     """Verdict and note from the numbers. `same`: the papers where NASA has this very number."""
     if check == "distance":
+        # Each star was asked at MAST on 28 December 2026. The ones with another source are `sample` in the file.
         return "already known", "the distance of the TESS Input Catalog"
     if check == "angle":
         return ("mixed", angle) if angle else ("not read", "")

@@ -168,9 +168,9 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 | Verdict | Flags |
 | --- | --- |
 | Possible error | 33 |
-| Mixed papers, each one agrees with itself | 35 |
+| Mixed papers, each one agrees with itself | 36 |
 | Explained by a definition, a limit, rounding or another object, or seen before the rule | 29 |
-| Already known | 20 |
+| Already known | 19 |
 | Source of the number not found | 15 |
 | Not read | 1 |
 
@@ -180,18 +180,20 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv` has 492 rows:
 
-| Verdict | Flags | In an older claim | From a paper | From the rows of the catalogs | From the numbers alone |
-| --- | --- | --- | --- | --- | --- |
-| Possible error | 45 | 25 | 20 | 0 | 0 |
-| Mixed papers | 204 | 0 | 4 | 9 | 191 |
-| Explained | 140 | 0 | 38 | 10 | 92 |
-| Already known | 20 | 0 | 1 | 0 | 19 |
-| Source of the number not found | 22 | 0 | 19 | 3 | 0 |
-| Not read | 61 | 0 | 0 | 0 | 0 |
+| Verdict | Flags | In an older claim | From a paper | From the rows of the catalogs | Read because of the draw | From the numbers alone |
+| --- | --- | --- | --- | --- | --- | --- |
+| Possible error | 45 | 25 | 20 | 0 | 0 | 0 |
+| Mixed papers | 208 | 0 | 4 | 9 | 25 | 170 |
+| Explained | 140 | 0 | 38 | 10 | 6 | 86 |
+| Already known | 16 | 0 | 1 | 0 | 1 | 14 |
+| Source of the number not found | 22 | 0 | 19 | 3 | 0 | 0 |
+| Not read | 61 | 0 | 0 | 0 | 0 | 0 |
 
 **Most of these were not read in a paper.** The last column is a program, `planets/verdicts.py`. It says "mixed" when the row joins numbers of different papers, or when an angle fits an older orbit or an older distance of the planet. It says "explained" when the Kepler table fits the orbit apart from the star. A slip could still hide there. The column `read` of each row says where its verdict came from.
 
-**Flags that look like a digit, a decimal point or a unit came first.** 66 of the 629 have that look, and 12 were in the first pass. Of the other 54, 17 were settled with a paper, a claim or the catalogs, and 37 with the numbers alone. All the 37 are orbits in star radii at NASA, or the distance of the TESS catalog.
+**We tested that column with a draw.** 30 of its 302 rows were read in the sources, and [no slip was hidden](01-sample.md). With 30 rows, up to 11.6% could still be. The draw did find five distances with the wrong cause written beside them, and they are corrected.
+
+**Flags that look like a digit, a decimal point or a unit came first.** 66 of the 629 have that look, and 12 were in the first pass. Of the other 54, 17 were settled with a paper, a claim or the catalogs, and 37 with the numbers alone. All the 37 are orbits in star radii, or distances, at NASA.
 
 **One rule for "possible error".** The paper has to show which number of the row is wrong, and we have to know what the listed number is: another quantity, another planet, a digit or a decimal point. When the paper shows another number and we do not know where the listed one came from, it is "source not found". That is the case of PPL 15 b, 2MASS J1839+4424 b, upsilon Andromedae d, HIP 12961 b, HAT-P-34 b and the star of HD 41004 Bb.
 
@@ -213,7 +215,7 @@ Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
 
 ### Already known
 
-**Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
+**Distances from the TESS Input Catalog (TIC) v8.** 24 planets of 18 stars. Our first text said 29 planets of 22 stars. The [draw](01-sample.md) showed that the distances of Kepler-345, Kepler-1512, Kepler-756 and TCP J05074264+2447555 come from other papers, so they went to "mixed". For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
 
 **Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
 

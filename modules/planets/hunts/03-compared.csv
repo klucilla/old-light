@@ -75,16 +75,16 @@ Open Exoplanet Catalogue,Kepler-1704 b,inclination,89.01,89.00,deg,89.010,too fe
 NASA Exoplanet Archive,Kepler-1704 b,eccentricity,0.921,0.920,,0.920000,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
 Exoplanet.eu,Kepler-1704 b,eccentricity,0.921,0.920,,0.92,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
 Open Exoplanet Catalogue,Kepler-1704 b,eccentricity,0.921,0.920,,0.921000,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
-NASA Exoplanet Archive,HD 48948 b,temperature,,715,K,957.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-Exoplanet.eu,HD 48948 b,temperature,,715,K,957.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-NASA Exoplanet Archive,HD 48948 c,temperature,,413,K,553.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-Exoplanet.eu,HD 48948 c,temperature,,413,K,553.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-NASA Exoplanet Archive,HD 48948 d,temperature,,261,K,349.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-Exoplanet.eu,HD 48948 d,temperature,,261,K,349.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-NASA Exoplanet Archive,HD 48948 c,eccentricity,,0.11,,0.550000,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-Exoplanet.eu,HD 48948 c,eccentricity,,0.11,,0.55,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-NASA Exoplanet Archive,HD 48948 d,eccentricity,,0.13,,0.055000,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
-Exoplanet.eu,HD 48948 d,eccentricity,,0.13,,0.055,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 b,temperature,957,715,K,957.00,"old, in a row that NASA replaced by a newer paper",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 b,temperature,957,715,K,957.0,old,2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 c,temperature,553,413,K,553.00,"old, in a row that NASA replaced by a newer paper",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 c,temperature,553,413,K,553.0,old,2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 d,temperature,349,261,K,349.00,"old, in a row that NASA replaced by a newer paper",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 d,temperature,349,261,K,349.0,old,2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 c,eccentricity,0.55,0.11,,0.550000,"old, in a row that NASA replaced by a newer paper",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 c,eccentricity,0.55,0.11,,0.55,old,2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 d,eccentricity,0.055,0.13,,0.055000,"old, in a row that NASA replaced by a newer paper",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 d,eccentricity,0.055,0.13,,0.055,old,2024MNRAS.531.4464D,10.1093/mnras/stae2228
 Open Exoplanet Catalogue,WASP-12 b,inclination,86.0,86.2,deg,86,too few digits to tell,2011AJ....141..179C,10.1088/0004-6256/144/3/90
 Open Exoplanet Catalogue,WASP-12 b,mass,1.404,1.403,Jupiter masses,1.404,"old, small change",2011AJ....141..179C,10.1088/0004-6256/144/3/90
 Open Exoplanet Catalogue,WASP-12 b,radius,1.736,1.732,Jupiter radii,1.736,"old, small change",2011AJ....141..179C,10.1088/0004-6256/144/3/90

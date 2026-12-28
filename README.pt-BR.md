@@ -64,6 +64,7 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | Seis planetas com um dígito errado ou com a vírgula no lugar errado, em dois catálogos. Um deles aparece com um ano de 347 dias, e o artigo tem 547 | **Possível erro.** Ainda não enviado. [Confira](claims/planets-digits.yaml) |
 | 12 planetas, em três catálogos, com um número que é de outra coisa. Um tem a massa do vizinho. Em outro, o tamanho foi parar no lugar da massa | **Possível erro.** Ainda não enviado. [Confira](claims/planets-other-line.yaml) |
 | Dois planetas com um número de antes da correção no Open Exoplanet Catalogue. Um aparece 32% mais longe da estrela do que devia. No outro, o ano está errado em só meio segundo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-before-errata.yaml) |
+| Três planetas da mesma estrela com números de antes da correção no Exoplanet.eu. O mais próximo aparece com 684 °C, e o artigo corrigido diz 442 °C | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-before-erratum.yaml) |
 | 343 planetas em que o peso, no Open Exoplanet Catalogue, é só uma estimativa ou um limite máximo, sem aviso. A NASA avisa, e a cópia perdeu o aviso | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmados por outras pessoas até agora: 0.** Enquanto ninguém de fora do projeto conferir, dizemos "candidato" ou "possível erro", nunca "descoberta".
@@ -143,9 +144,9 @@ uv run pytest
 Tudo aqui começa com alguém que abriu os próprios dados. Obrigado.
 
 - **Planetas:** [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), [Exoplanet.eu](https://exoplanet.eu/catalog/), [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue)
-- **Explosões e asteroides:** [Zwicky Transient Facility](https://irsa.ipac.caltech.edu/Missions/ztf.html), [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), [NASA/JPL](https://ssd.jpl.nasa.gov/), [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues)
-- **Estrelas:** [chapas de vidro de Harvard](https://dasch.cfa.harvard.edu/), [Gaia](https://www.cosmos.esa.int/web/gaia), [Pan-STARRS](https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/), [SkyMapper](https://alasky.cds.unistra.fr/Skymapper/skymapper_color), [Digitized Sky Survey](https://alasky.cds.unistra.fr/DSS/DSSColor), [Hubble](https://esahubble.org/), [VSX](https://vsx.aavso.org/)
-- **A Lua:** [Apollo 15](https://apollo.im-ldi.com/) e [Lunar Reconnaissance Orbiter](https://lroc.im-ldi.com/)
+- **Explosões e asteroides:** [Zwicky Transient Facility](https://irsa.ipac.caltech.edu/Missions/ztf.html), [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), [NASA/JPL](https://ssd.jpl.nasa.gov/), [TESS](https://science.nasa.gov/mission/tess/), [Swift](https://swift.gsfc.nasa.gov/), [Legacy Surveys](https://www.legacysurvey.org/), [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues)
+- **Estrelas:** [chapas de vidro de Harvard](https://dasch.cfa.harvard.edu/), [Gaia](https://www.cosmos.esa.int/web/gaia), [Pan-STARRS](https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/), [SkyMapper](https://alasky.cds.unistra.fr/Skymapper/skymapper_color), [Sloan Digital Sky Survey](https://www.sdss.org/), [Digitized Sky Survey](https://alasky.cds.unistra.fr/DSS/DSSColor), [Hubble](https://esahubble.org/), [VSX](https://vsx.aavso.org/)
+- **A Lua e Marte:** [Apollo 15](https://apollo.im-ldi.com/), [Lunar Reconnaissance Orbiter](https://lroc.im-ldi.com/) e [Mars Reconnaissance Orbiter](https://science.nasa.gov/mission/mars-reconnaissance-orbiter/)
 
 O crédito que cada fonte pede está na página dela no site, em **Como sabemos?**.
 

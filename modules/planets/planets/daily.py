@@ -654,7 +654,7 @@ def new_planets(changes: list[dict], diary: Diary) -> list[dict]:
 
 
 def old_plate(ra: float, dec: float, ask=fetch) -> tuple[Image.Image, str]:
-    """The star on a glass plate, and the month it was taken: two archives give days that differ by one. North is up."""
+    """The star on a glass plate, and the month it was taken. North is up."""
     survey = "poss1_red" if dec > -28 else "poss2ukstu_red"
     ask_for = {"v": survey, "r": f"{ra:.5f}", "d": f"{dec:.5f}", "e": "J2000", "h": 6, "w": 9.6, "f": "fits", "c": "none"}
     body = ask(PLATES + urllib.parse.urlencode(ask_for), tries=2, timeout=90)

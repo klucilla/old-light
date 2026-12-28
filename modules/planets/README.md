@@ -67,7 +67,30 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 | `qatar-3-b` | `twins.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 | `kmt-2023-blg-1431l-b` | `scales.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 
+## The daily story
+
+A robot asks every project for one story a day, with three pictures: before, after and now. The contract is [docs/daily.md](../../docs/daily.md).
+
+```powershell
+uv run --locked python -X utf8 -m planets.daily --day 2026-12-29 --state <folder> --out <empty folder>
+```
+
+It tells the first of these that has not been told yet:
+
+1. A number of our own findings that a catalog has corrected.
+2. A new planet at NASA: a real plate of its star from the 1950s, or later in the far south, the planet beside the Earth, and its orbit beside the Earth's.
+3. A number that changed enough to be seen in a picture. Limits, and numbers that NASA calculates from others, are left out.
+4. One of our possible errors: what the paper says, what the catalog wrote, and what the catalog has today. There are 65, one for each planet that can be drawn. When they are over it ends with code 3, and the robot takes a story from the archive.
+
+It downloads no catalog. The changes and today's values come from the branch `catalogs`, which the catalog diary keeps. If the diary stops for more than two days, the collector says so and tells nothing.
+
+The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
+
+`daily/archive/` has the stories for the days without news: stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
+
 ## What is where
+
+- `planets/daily.py`: the daily story. `scenes.py`: its drawings. `moving.py`: the archive. `places.py`: where the star of each possible error is, and since when the catalog has the number (`daily/places.csv`).
 
 - `planets/rules.py`: the physics. `check.py`: the rules on the whole table. `cause.py`: the likely reasons.
 - `planets/sizes.py`: the size of eight planets, year by year, from the git history of the Open Exoplanet Catalogue (MIT licence).
@@ -91,3 +114,7 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - TESS Input Catalog v8, at MAST, <https://doi.org/10.17909/fwdt-2x66>. Paper: Stassun et al. 2019, <https://doi.org/10.3847/1538-3881/ab3467>. Corrections of versions 8.1 and 8.2: Paegert et al. 2021, <https://arxiv.org/abs/2108.04778>
 - Gaia DR2, <https://gea.esac.esa.int/archive/>. This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
 - Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv) and [hunts/01-other-quantity.csv](hunts/01-other-quantity.csv) and [hunts/01-sample.csv](hunts/01-sample.csv)
+- Digitized Sky Survey, <https://archive.stsci.edu/dss/>, credited as they ask in <https://archive.stsci.edu/dss/acknowledging.html>. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.
+- The colour version of the Digitized Sky Survey (DSS2) made by CDS, ODbL licence, cut with hips2fits, <https://alasky.cds.unistra.fr/hips-image-services/hips2fits>. This research made use of hips2fits, a service provided by CDS.
+- Zwicky Transient Facility, public photos at IRSA, <https://irsa.ipac.caltech.edu/Missions/ztf.html>. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.
+- The map of the Earth in `daily/earth.webp`: Blue Marble 2002, public domain, <https://commons.wikimedia.org/wiki/File:Blue_Marble_2002.png>. NASA Goddard Space Flight Center Image by Reto Stöckli (land surface, shallow water, clouds). Enhancements by Robert Simmon (ocean color, compositing, 3D globes, animation).

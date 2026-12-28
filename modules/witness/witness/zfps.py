@@ -2,17 +2,20 @@
 
     python -X utf8 zfps.py test       # shows what would be sent. It opens no connection
     python -X utf8 zfps.py send       # only the owner runs this one. It asks for the e-mail and the two passwords, hidden
+    python -X utf8 zfps.py check      # right after: did the request really get in? It changes nothing there
     python -X utf8 zfps.py fetch      # when the service says it is ready: brings the files to raw/zfps/
-    uv run --locked python -X utf8 -m witness.zfps compare   # applies the rule. Run it twice
+    uv run --locked python -X utf8 -m witness.zfps compare [folder]   # applies the rule. Run it twice
 
-The first three need nothing but Python. The passwords live only in memory while the program runs: they are never an
+All but the last one need nothing but Python. The passwords live only in memory while the program runs: they are never an
 argument, a file, a variable of the system or a line on the screen. The page of results takes the password in its
-address, so this program never prints an address or the text of an error, only the kind of error.
+address, so this program never prints that address or the text of an error, only the kind of error. What the service answers
+is kept in raw/zfps/, which git ignores, with the e-mail and the passwords taken out.
 """
 import base64
 import csv
 import getpass
 import hashlib
+import html
 import http.client
 import json
 import math
@@ -30,6 +33,7 @@ HOME = Path(__file__).resolve().parents[1]
 RAW, SENT, RESULT = HOME / "raw" / "zfps", HOME / "hunts" / "zfps-three-sent.json", HOME / "hunts" / "zfps-three.csv"
 SITE = "https://ztfweb.ipac.caltech.edu"
 SUBMIT, STATUS = f"{SITE}/cgi-bin/batchfp.py/submit", f"{SITE}/cgi-bin/getBatchForcedPhotometryRequests.cgi"
+NEWS = f"{SITE}/batchfp.html"  # where the service says if it is down, or if the password of the site changed
 SITE_USER = "ztffps"  # the same for everybody, printed in the guide
 WORD, WAIT = "ENVIAR", 90  # the word that confirms, and the days that the guide asks between equal requests
 
@@ -123,6 +127,21 @@ def ask(url: str, site_password: str, fields: dict[str, str] | None = None, wait
     raise NoAnswer(kind)
 
 
+def keep(name: str, body: bytes, secrets: tuple[str, ...]) -> str:
+    """Writes what the service answered without the e-mail and the passwords, in any of the ways a page may write them."""
+    text = body.decode("utf-8", "replace")
+    for s in sorted(secrets, key=len, reverse=True):
+        for way in {s, html.escape(s), urllib.parse.quote(s), urllib.parse.quote(s, safe=""), urllib.parse.quote_plus(s)}:
+            text = re.sub(re.escape(way), "[hidden]", text, flags=re.IGNORECASE)
+    RAW.mkdir(parents=True, exist_ok=True)
+    (RAW / name).write_text(text, encoding="utf-8", newline="\n")
+    return text
+
+
+def complains(text: str) -> bool:
+    return bool(re.search(r"error|invalid|incorrect|denied|not (?:registered|found|recognized|valid)|unknown|fail", re.sub(r"<[^>]+>", " ", text), re.IGNORECASE))
+
+
 def note(state: str) -> None:
     SENT.write_text(json.dumps({"state": state, "when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": int(time.time()), "places": PLACES,
                                 "jdstart": START, "jdend": END}, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -143,18 +162,21 @@ def send() -> None:
     if why := blocked():
         raise SystemExit(why)
     print(summary())
+    print(f"\nAntes de seguir: abra {NEWS} e veja se há aviso de parada ou de senha nova do site.\nE só siga se a luz-0-maestro disse que a busca 3 está pausada.")
     email, site_password, password = who()
     if input(f"\nPara enviar, escreva {WORD} e aperte Enter. Qualquer outra coisa cancela: ").strip() != WORD:
         raise SystemExit("Cancelado. Nada foi enviado.")
     note("unknown: it left, and no answer was written down")
     try:
-        status, _ = ask(SUBMIT, site_password, form(email, password))
+        status, body = ask(SUBMIT, site_password, form(email, password))
     except NoAnswer as error:
         note(f"unknown: no answer ({error})")
         raise SystemExit(f"O serviço não respondeu ({error}). O pedido pode ter chegado: não repita. Espere o e-mail deles e avise a luz-0-maestro.") from None
     if status == 200:
-        note("sent: the service answered 200")
-        print("Enviado. O serviço aceitou a conexão (200) e avisa por e-mail quando terminar. Não envie de novo.")
+        bad = complains(keep("reply.txt", body, (email, site_password, password)))
+        note("unknown: the service answered 200, and the text seems to complain" if bad else "sent: the service answered 200")
+        print("O serviço recebeu a conexão (200)" + (", mas o texto da resposta parece reclamar de algo." if bad else ".") +
+              " Isso ainda não prova que o pedido entrou.\nNão envie de novo. Rode agora o mesmo comando com check no lugar de send.")
     elif 400 <= status < 500 and status != 408:
         note(f"refused: the service answered {status}")
         raise SystemExit(f"O serviço recusou ({status}). " + ("A senha do site não confere. " if status == 401 else "") + "O pedido não entrou. Avise a luz-0-maestro.")
@@ -163,17 +185,35 @@ def send() -> None:
         raise SystemExit(f"O serviço deu uma resposta que não esperávamos ({status}). O pedido pode ter entrado: não repita. Avise a luz-0-maestro.")
 
 
-def fetch() -> None:
+def page(option: str, email: str, site_password: str, password: str) -> str:
     """The guide puts the e-mail and the password in this address. It is built here, used once, and never shown."""
+    query = urllib.parse.urlencode({"email": email, "userpass": password, "option": option, "action": "Query Database"})
+    status, body = ask(f"{STATUS}?{query}", site_password, wait=600)
+    if status != 200:
+        raise SystemExit(f"O serviço respondeu {status}" + (": a senha do site não confere." if status == 401 else ".") + " Nada mudou lá.")
+    return keep(f"{option.split()[0].lower()}.html", body, (email, site_password, password))
+
+
+def check() -> None:
+    """Appendix B of the guide: the list of jobs is the proof that the request got in."""
+    print("Pergunta ao serviço se o pedido entrou. Isto não faz um pedido novo, e pode demorar alguns minutos.")
+    secrets = who()
+    try:
+        texts = {"na fila": page("Pending jobs", *secrets), "recentes": page("All recent jobs", *secrets)}
+    except NoAnswer as error:
+        raise SystemExit(f"O serviço não respondeu ({error}). Pode tentar mais tarde.") from None
+    for where, text in texts.items():
+        seen = [n for n, (ra, _) in PLACES.items() if re.search(rf"{math.floor(ra * 1000) / 1000:.3f}\d*", text)]
+        print(f"  {where}: {', '.join(seen) or 'nenhuma das três'}" + (". O texto parece reclamar de algo" if complains(text) else ""))
+    print("A lista do serviço pode atrasar até uma hora. Se depois disso nada aparecer, avise a luz-0-maestro e não envie de novo.")
+
+
+def fetch() -> None:
     print("Busca o resultado do pedido. Isto não faz um pedido novo, e pode demorar alguns minutos.")
     email, site_password, password = who()
-    query = urllib.parse.urlencode({"email": email, "userpass": password, "option": "All recent jobs", "action": "Query Database"})
     try:
-        status, page = ask(f"{STATUS}?{query}", site_password, wait=600)
-        if status != 200:
-            raise SystemExit(f"O serviço respondeu {status}. Nada foi baixado.")
-        files = sorted(set(re.findall(r"/ztf/ops/[\w./-]+?/(batchfp_req\d+_lc\.txt)\b", page.decode("utf-8", "replace"))))
-        paths = {f: re.search(rf"/ztf/ops/[\w./-]+?/{re.escape(f)}", page.decode("utf-8", "replace"))[0] for f in files}
+        text = page("All recent jobs", email, site_password, password)
+        paths = {m[1]: m[0] for m in re.finditer(r"/ztf/ops/[\w./-]+?/(batchfp_req\d+_lc\.txt)\b", text)}
         if not paths:
             raise SystemExit("Ainda não há arquivo pronto, ou o e-mail e a senha pessoal não conferem. Nada foi baixado.")
         RAW.mkdir(parents=True, exist_ok=True)
@@ -194,11 +234,12 @@ def table(text: str) -> list[dict[str, str]]:
     """The lines of one file. The names of the columns are in the only line that has them all, with or without # and commas."""
     names, rows = None, []
     for line in text.splitlines():
-        cells = [c for c in re.split(r"[,\s]+", line.strip().lstrip("#").strip()) if c]
         if names is None:
+            cells = [c for c in re.split(r"[,\s]+", line.strip().lstrip("#")) if c]
             if {"field", "jd", "zpdiff", "forcediffimflux"} <= set(cells):
                 names = cells
-        elif not line.lstrip().startswith("#") and cells:
+        elif not line.lstrip().startswith("#") and line.strip():
+            cells = line.split()  # only spaces here: one cell can hold several codes, as in 57,58
             if len(cells) != len(names):
                 raise ValueError("a line does not have the same number of columns as the names")
             rows.append(dict(zip(names, cells)))
@@ -298,7 +339,7 @@ def judge(name: str, rows: list[dict]) -> tuple[list[dict], str]:
         lines.append(line(photo, mjd, band, (ours, noise), r, "" if r and r["usable"] else "not checked: " + ("not usable" if r else "missing")))
     said = [x["answer"] for x in lines]
     start = OURS[name][0][1]
-    before = [line("", r["mjd"], r["band"], None, r) for r in sorted(rows, key=lambda r: r["mjd"]) if r["usable"] and FIRST[name] - 30 <= r["mjd"] < start - SAME]
+    before = [line("", r["mjd"], r["band"], None, r) for r in sorted(rows, key=lambda r: r["mjd"]) if r["usable"] and start - 30 <= r["mjd"] < start - SAME]
     return lines + before, verdict(name, said, lines, held)
 
 
@@ -321,11 +362,11 @@ def verdict(name: str, said: list[str], lines: list[dict], held: list[tuple[floa
     return "seen, brightness differs" + alone
 
 
-def compare(read: Callable[[Path], bytes] | None = None) -> None:
+def compare(folder: Path | None = None, read: Callable[[Path], bytes] | None = None) -> None:
     if read is None:
         from witness.disk import disk as read
     everything, verdicts = [], {}
-    for path in sorted(RAW.glob("*_lc.txt")):
+    for path in sorted((folder or RAW).glob("*_lc.txt")):
         body = read(path)
         rows = table(body.decode("utf-8", "replace"))
         # Two of the places share a field, but no two share field, CCD and quadrant: the photos of the claim tell whose file it is.
@@ -352,12 +393,17 @@ def test() -> None:
 
 
 if __name__ == "__main__":
-    steps = {"test": test, "send": send, "fetch": fetch, "compare": compare}
-    if len(sys.argv) != 2 or sys.argv[1] not in steps:
+    steps = {"test": test, "send": send, "check": check, "fetch": fetch, "compare": compare}
+    step, *rest = sys.argv[1:] or [""]
+    if step not in steps or len(rest) > (step == "compare"):
         raise SystemExit(__doc__)
+    if step in ("test", "compare"):
+        steps[step](*map(Path, rest))
+        raise SystemExit
+    again = " Não repita o envio: avise a luz-0-maestro." if step == "send" else " Nada mudou no serviço."
     try:
-        steps[sys.argv[1]]()
-    except Exception as error:  # the text of an error could carry an address with the password in it
-        raise SystemExit(f"O programa parou ({type(error).__name__}). Não repita o envio: avise a luz-0-maestro.") from None
+        steps[step]()
     except KeyboardInterrupt:
-        raise SystemExit("\nInterrompido. Se você já tinha escrito a palavra de confirmação, não repita: avise a luz-0-maestro.") from None
+        raise SystemExit("\nInterrompido." + (" Se você já tinha escrito a palavra de confirmação, não repita: avise a luz-0-maestro." if step == "send" else "")) from None
+    except Exception as error:  # the text of an error could carry an address with the password in it
+        raise SystemExit(f"O programa parou ({type(error).__name__}).{again}") from None

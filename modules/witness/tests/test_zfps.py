@@ -77,8 +77,9 @@ def test_the_test_opens_no_connection_and_asks_nothing(place, monkeypatch, capsy
 
 def test_send_puts_each_password_in_its_place_and_shows_none(place, typed, monkeypatch, capsys):
     seen = []
-    monkeypatch.setattr(zfps, "ask", lambda *a: (seen.append(a), (200, b"ok"))[1])
+    monkeypatch.setattr(zfps, "ask", lambda *a: (seen.append(a), (200, f"thanks {EMAIL} {OWN}".encode()))[1])
     zfps.send()
+    assert (zfps.RAW / "reply.txt").read_text() == "thanks [hidden] [hidden]"
     url, site_password, fields = seen[0]
     assert (url, site_password) == (zfps.SUBMIT, SITE) and "?" not in url
     assert fields["email"] == EMAIL and fields["userpass"] == OWN and SITE not in fields.values()
@@ -106,6 +107,25 @@ def test_without_a_real_window_it_asks_nothing(place):
     code = f"import sys; sys.path.insert(0, {str(zfps.HOME / 'witness')!r}); import zfps; zfps.ask = None; zfps.who()"
     done = subprocess.run([sys.executable, "-X", "utf8", "-c", code], stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding="utf-8", timeout=30)
     assert done.returncode == 1 and "Nada foi enviado" in done.stderr
+
+
+def test_a_200_that_complains_is_not_called_sent_and_still_blocks(place, typed, monkeypatch, capsys):
+    monkeypatch.setattr(zfps, "ask", lambda *a: (200, f"<b>Error</b>: {urllib.parse.quote(EMAIL)} is not registered".encode()))
+    zfps.send()
+    out = capsys.readouterr().out
+    assert "reclamar" in out and "check" in out and json.loads(zfps.SENT.read_text())["state"].startswith("unknown") and zfps.blocked()
+    clean(out, place)
+
+
+def test_check_says_which_places_are_in_the_list(place, typed, monkeypatch, capsys):
+    seen = []
+    pages = {"Pending": f"<td>{EMAIL}</td><td>244.6929770</td><td>187.0121521</td><td>186.694014</td>", "All": "<p>no jobs</p>"}
+    monkeypatch.setattr(zfps, "ask", lambda url, *a, **k: (seen.append(url), (200, pages["Pending" if "Pending" in url else "All"].encode()))[1])
+    zfps.check()
+    out = capsys.readouterr().out
+    assert "na fila: SN 2024ahv, SN 2021qvv, SN 2021smj" in out and "recentes: nenhuma" in out and "http" not in out
+    assert len(seen) == 2 and not any(zfps.SUBMIT in u for u in seen) and not zfps.SENT.exists()
+    clean(out, place)
 
 
 def test_another_word_cancels(place, typed, monkeypatch):
@@ -210,17 +230,25 @@ def test_a_zero_level_is_taken_from_the_signal_and_not_from_the_brightness():
     assert said == "the first photo fails"
 
 
+def test_a_cell_can_hold_two_codes_and_an_empty_value():
+    rows = night(Q, change={FIRST_Q: {"procstatus": "57,58"}, LAST_Q: {"forcediffimfluxunc": "null"}})
+    lines, said = zfps.judge(Q, zfps.table(text(rows)))
+    assert said == "matches" and [x["answer"] for x in lines] == ["matches"] * 3 + ["not checked: not usable"]
+
+
 def test_an_earlier_signal_is_only_a_lead():
     rows = night(Q) + [{k: str(v) for k, v in row(Q, 59386.23323, "i", 272).items()}]
     lines, said = zfps.judge(Q, zfps.table(text(rows)))
     assert said == "matches" and [x["answer"] for x in lines if x["filter"] == "i"] == ["before: a lead"]
+    too_old = rows + [{k: str(v) for k, v in row(Q, zfps.OURS[Q][0][1] - 30.5, "i", 272).items()}]  # the rule: 30 days before the first photo, not before the TNS
+    assert len(zfps.judge(Q, zfps.table(text(too_old)))[0]) == len(lines)
 
 
 def test_compare_knows_whose_file_it_is(place, capsys):
     zfps.RAW.mkdir()
     for i, name in enumerate((S, A, Q)):
         (zfps.RAW / f"batchfp_req{i}_lc.txt").write_text(text(night(name)))
-    zfps.compare(lambda p: p.read_bytes())
+    zfps.compare(read=lambda p: p.read_bytes())
     out = capsys.readouterr().out
     assert all(f"{n}: matches" in out for n in zfps.PLACES)
     assert sum(1 for _ in zfps.RESULT.open()) == 8

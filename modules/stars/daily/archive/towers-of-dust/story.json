@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995-04-01",
+   "phrase": {
+    "en": "There are towers standing in the sky.",
+    "pt": "Tem torres de pé no céu."
+   },
+   "alt": {
+    "en": "Dark brown towers of dust with glowing edges, on a green sky, and a pink star between them.",
+    "pt": "Torres marrons e escuras de poeira, com a borda brilhante, num céu verde, e uma estrela rosa entre elas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo9544a/",
+    "credit": "Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2014-09",
+   "phrase": {
+    "en": "Almost twenty years later, look at them in full.",
+    "pt": "Quase vinte anos depois, olhe as torres inteiras."
+   },
+   "alt": {
+    "en": "Three tall brown towers of dust, side by side, on a blue and green sky with pink stars.",
+    "pt": "Três torres altas e marrons de poeira, lado a lado, num céu azul e verde com estrelas rosa."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1501a/",
+    "credit": "NASA, ESA/Hubble and the Hubble Heritage Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-08-14",
+   "phrase": {
+    "en": "Another telescope sees the stars hidden behind.",
+    "pt": "Outro telescópio vê as estrelas escondidas atrás."
+   },
+   "alt": {
+    "en": "The same three towers, now golden and see-through at the edges, on a dark blue sky full of stars.",
+    "pt": "As mesmas três torres, agora douradas e meio transparentes nas bordas, num céu azul-escuro cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2216b/",
+    "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who built these towers in the sky?",
+  "pt": "Quem construiu estas torres no céu?"
+ },
+ "how": [
+  {
+   "en": "The light of big stars did, by tearing down everything around. These stars are above, outside the photo. Their light and their wind blow the gas away, as the wind does with sand. The towers are what is left, because the dust there is thicker. And they are still wearing away.",
+   "pt": "Foi a luz de estrelas grandes, derrubando tudo em volta. Essas estrelas ficam para cima, fora da foto. A luz e o vento delas levam o gás embora, como o vento faz com a areia. As torres são o que sobrou, porque ali a poeira é mais grossa. E elas continuam se gastando."
+  },
+  {
+   "en": "New stars are being born inside. In the third photo, the red dots near the edges are some of them. The towers are the Pillars of Creation, in the Eagle Nebula, 6,500 light-years away.",
+   "pt": "Dentro delas estão nascendo estrelas novas. Na terceira foto, os pontos vermelhos perto das bordas são algumas. As torres são os Pilares da Criação, na Nebulosa da Águia, a 6.500 anos-luz."
+  },
+  {
+   "en": "The first two photos are from the Hubble Space Telescope, on 1 April 1995 and in September 2014. The third is from the Webb telescope, on 14 August 2022, in infrared light, which our eyes do not see and which goes through part of the dust. The colours were chosen by the teams. We cut the three, and took a black corner out of the first. They are not all turned the same way.",
+   "pt": "As duas primeiras fotos são do telescópio espacial Hubble, em 1º de abril de 1995 e em setembro de 2014. A terceira é do telescópio Webb, em 14 de agosto de 2022, em luz infravermelha, que o nosso olho não vê e que atravessa parte da poeira. As cores foram escolhidas pelas equipes. Nós cortamos as três, e tiramos um canto preto da primeira. Elas não estão todas viradas para o mesmo lado."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1501/ and https://esawebb.org/images/weic2216b/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1501/ e https://esawebb.org/images/weic2216b/"
+  }
+ ]
+}

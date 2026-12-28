@@ -65,7 +65,9 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - There is nothing between 1989 and 2014 here.
 - None of this is new. Schaefer measured this star on the same plates.
 
-**The archive** has two kinds of story. Eight are stars like the ones above, kept from old days. The others come from Hubble, ESO, the Solar Dynamics Observatory and Harvard plates: `stars/shelf.py` downloads, turns and cuts their photos, and the words are written by hand. Each question is asked once, and its answer opens "How do we know?".
+**The questions** of the robot are in `ASKS`, in `stars/daily.py`, each with its answer. One that is in the archive, or was asked on another day, is not asked again. When a kind of star has none left, its stars are passed over, and when no kind has, the collector ends with "nothing new" and the archive gives the story.
+
+**The archive** has two kinds of story. Four are stars like the ones above, kept from old days. The others come from Hubble, Webb, ESO, ALMA, the Solar Dynamics Observatory and Harvard plates: `stars/shelf.py` downloads, turns and cuts their photos, and the words are written by hand. Each question is asked once, and its answer opens "How do we know?".
 
 ## Sources
 
@@ -82,9 +84,24 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - Hubble, V838 Monocerotis in May, September and December 2002, <https://esahubble.org/news/heic0304/>. NASA, European Space Agency, and H.E. Bond (STScI)
 - Hubble, the Horsehead Nebula in 2012, <https://esahubble.org/images/heic1307a/>. NASA, ESA, and the Hubble Heritage Team (AURA/STScI). The dates of the photo are from the [archive of STScI](https://archive.stsci.edu/prepds/heritage/horsehead)
 - Hubble, the Crab Nebula in 1999 and 2024, <https://esahubble.org/news/heic2607/>. NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI)
+- Hubble, the Pillars of Creation on 1 April 1995, <https://esahubble.org/images/opo9544a/>. Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA
+- Hubble, the Pillars of Creation in September 2014, <https://esahubble.org/images/heic1501a/>. NASA, ESA/Hubble and the Hubble Heritage Team. Both dates are from [NASA](https://science.nasa.gov/asset/hubble/hubble-revisits-the-famous-pillars-of-creation-to-celebrate-25th-anniversary/)
+- Hubble, the jet HH 34 in 1994 and 2007, <https://esahubble.org/images/heic1113b/>. NASA, ESA, and P. Hartigan (Rice University)
+- Hubble, HH 34 on 31 January 2019, <https://esahubble.org/images/potw2210a/>. ESA/Hubble & NASA, B. Nisini. The page has no date for the photo: it is from [MAST](https://mast.stsci.edu/), programme 15178, the only photos of HH 34 by Nisini under that name
+- Hubble, the middle of Omega Centauri on 15 July 2009, <https://esahubble.org/images/heic0910g/>. NASA, ESA and the Hubble SM4 ERO Team
+- Hubble and Kitt Peak, the Helix Nebula in November 2002, <https://esahubble.org/images/heic0307a/>. NASA, NOAO, ESA, the Hubble Helix Nebula Team, M. Meixner (STScI), and T.A. Rector (NRAO). The date is of the [Hubble part](https://science.nasa.gov/asset/hubble/close-up-of-the-helix-nebula-3/)
+- Hubble, WR 124 in March 1997, <https://esahubble.org/images/potw1533a/>. ESA/Hubble & NASA Acknowledgement: Judy Schmidt (geckzilla.com). The date is from [NASA](https://science.nasa.gov/asset/hubble/nebula-m1-67-around-star-wr124/), for the first version of the same photos
+- Hubble, Cassiopeia A in 2004, <https://esahubble.org/images/heic0609a/>. NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Robert A. Fesen (Dartmouth College, USA) and James Long (ESA/Hubble). The year is from [ESA/Webb](https://esawebb.org/images/weic2311c/)
+- Webb, the Pillars of Creation on 14 August 2022, <https://esawebb.org/images/weic2216b/>. NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI).
+- Webb, the edge of the Helix Nebula on 24 October 2024, <https://esawebb.org/images/weic2601a/>. NASA, ESA, CSA, STScI, A. Pagan (STScI)
+- Webb, WR 124 on 2 and 10 June 2022, <https://esawebb.org/images/weic2307a/>. NASA, ESA, CSA, STScI, Webb ERO Production Team
+- Webb, Cassiopeia A on 5 November 2022, <https://esawebb.org/images/weic2330a/>. NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent). The days of the four are from NASA: [Pillars](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/), [Helix](https://science.nasa.gov/asset/webb/helix-nebula-nircam/), [WR 124](https://science.nasa.gov/asset/webb/wr-124-nircam-and-miri-composite-image/) and [Cassiopeia A](https://science.nasa.gov/asset/webb/cassiopeia-a-nircam-image/)
+- VLT, Betelgeuse in 2019 and 2020, <https://www.eso.org/public/images/eso2109a/>. ESO/M. Montargès et al.
+- ALMA, R Doradus in July and August 2023, <https://www.eso.org/public/images/eso2412b/>. ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al.
 - VLT, the Horsehead Nebula in 2000, <https://www.eso.org/public/images/eso0202a/>. ESO
 - VLT, the stars around Sagittarius A* in 2021, <https://www.eso.org/public/news/eso2119/>. ESO/GRAVITY collaboration
 - Solar Dynamics Observatory, the Sun on 24, 26 and 28 October 2022, credited as they ask in the [rules for data use](https://sdo.gsfc.nasa.gov/data/rules.php). Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. What the dark places are: <https://svs.gsfc.nasa.gov/5102/>
+- Solar Dynamics Observatory, the Moon in front of the Sun on 25 July 2025, with the same credit. That it was the Moon: [Live Science](https://www.livescience.com/space/the-sun/nasa-spacecraft-snaps-images-of-lunar-transit-and-earth-eclipse-on-the-same-day-see-the-photos), from the notes of the team
 - Williamina Fleming and plate B2312: <https://en.wikipedia.org/wiki/Horsehead_Nebula>. The page of the Harvard plate stacks refused our program, so it was not read. Her work as a maid: <https://en.wikipedia.org/wiki/Williamina_Fleming>
 - Sloan Digital Sky Survey colour picture (SN 1979C), Data Release 9 through the CDS, credited as they ask in the [image use policy](https://www.sdss.org/collaboration/image-use-policy/) and the [SDSS-III acknowledgment](https://www.sdss3.org/collaboration/boiler-plate.php). Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University.
 - Discovery of SN 1979C: IAU Circular 3348, 23 April 1979, <https://www.cbat.eps.harvard.edu/iauc/03300/03348.html>
@@ -109,6 +126,7 @@ Read on 27 December 2026.
 - **Colour photo:** the CDS version is under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with credit to the PS1 Science Consortium and the CDS.
 
 - **Hubble photos:** [CC BY 4.0](https://esahubble.org/copyright/). The credit must stay visible with the picture and unchanged, so the scene draws it on the photo.
+- **Webb photos:** [CC BY 4.0](https://esawebb.org/copyright/), with the full credit, unchanged and in sight. Read on 28 December 2026.
 - **ESO photos:** [CC BY 4.0](https://www.eso.org/public/outreach/copyright/), with the full credit, unchanged and in sight. Read on 28 December 2026.
 - **Solar Dynamics Observatory photos:** [not copyrighted unless noted](https://sdo.gsfc.nasa.gov/data/rules.php), with the credit above. Read on 28 December 2026.
 - **SDSS photo:** [CC BY](https://www.sdss.org/collaboration/image-use-policy/), credited to the Sloan Digital Sky Survey. The CDS version is under ODbL 1.0.

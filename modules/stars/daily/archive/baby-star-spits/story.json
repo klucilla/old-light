@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1994",
+   "phrase": {
+    "en": "Look at the blobs and at the thin white lines.",
+    "pt": "Olhe as bolinhas e as linhas brancas e finas."
+   },
+   "alt": {
+    "en": "A row of glowing orange blobs on black, crossed by thin white upright lines.",
+    "pt": "Uma fila de bolinhas laranja e brilhantes no preto, cortada por linhas brancas finas, em pé."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1113b/",
+    "credit": "NASA, ESA, and P. Hartigan (Rice University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2007",
+   "phrase": {
+    "en": "Years later, every blob had moved to the right.",
+    "pt": "Anos depois, todas as bolinhas andaram para a direita."
+   },
+   "alt": {
+    "en": "The same row of orange blobs. They are now farther to the right of the white lines.",
+    "pt": "A mesma fila de bolinhas laranja. Agora elas estão mais à direita das linhas brancas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1113b/",
+    "credit": "NASA, ESA, and P. Hartigan (Rice University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2019-01-31",
+   "phrase": {
+    "en": "From afar, you see the baby and the whole jet.",
+    "pt": "De longe, dá para ver o bebê e o jato inteiro."
+   },
+   "alt": {
+    "en": "A bright star in a blue and grey cloud. A thin pink jet leaves it and goes down to the left.",
+    "pt": "Uma estrela brilhante numa nuvem azul e cinza. Um jato fino e rosa sai dela e desce para a esquerda."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2210a/",
+    "credit": "ESA/Hubble & NASA, B. Nisini (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this baby star spitting out?",
+  "pt": "O que este bebê estrela está cuspindo?"
+ },
+ "how": [
+  {
+   "en": "Gas. A baby star grows by pulling in the gas around it, but it is messy: part of it is thrown out, very fast, in a thin jet. It does not come out all at once. It comes in puffs, and each blob is one of them.",
+   "pt": "Gás. Um bebê estrela cresce puxando o gás em volta, mas faz bagunça: uma parte é jogada para fora, muito depressa, num jato fino. Ele não sai de uma vez. Sai em sopros, e cada bolinha é um deles."
+  },
+  {
+   "en": "The blobs run at more than 700,000 kilometres per hour. Even so, it took years to see them change places, because they are very far away: about 1,250 light-years. The jet is called HH 34 and is in Orion.",
+   "pt": "As bolinhas correm a mais de 700 mil quilômetros por hora. Mesmo assim, foi preciso esperar anos para ver que mudaram de lugar, porque estão muito longe: a cerca de 1.250 anos-luz. O jato se chama HH 34 e fica em Órion."
+  },
+  {
+   "en": "The three photos are from the Hubble Space Telescope. The first two are the same piece of a picture made by the team to compare the years, and the white lines are theirs: they stay in the same place, so that you see what moved. The third shows the whole place, turned another way. Its date is in the archive of the telescope.",
+   "pt": "As três fotos são do telescópio espacial Hubble. As duas primeiras são o mesmo pedaço de uma imagem que a equipe fez para comparar os anos, e as linhas brancas são dela: ficam no mesmo lugar, para mostrar o que andou. A terceira mostra o lugar todo, virado para outro lado. A data dela está no arquivo do telescópio."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1113/ and https://esahubble.org/images/potw2210a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1113/ e https://esahubble.org/images/potw2210a/"
+  }
+ ]
+}

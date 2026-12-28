@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2019-01",
+   "phrase": {
+    "en": "This is the face of a star, all lit up.",
+    "pt": "Este é o rosto de uma estrela, toda acesa."
+   },
+   "alt": {
+    "en": "A round, blurry, orange ball on black, brighter in the middle.",
+    "pt": "Uma bola laranja, redonda e borrada, no preto, mais clara no meio."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2109a/",
+    "credit": "ESO/M. Montargès et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2019-12",
+   "phrase": {
+    "en": "By the end of the year, its lower half had gone dim.",
+    "pt": "No fim do ano, a metade de baixo estava apagada."
+   },
+   "alt": {
+    "en": "The same ball. The top is bright and the lower half is dim.",
+    "pt": "A mesma bola. A parte de cima está clara e a metade de baixo está apagada."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2109a/",
+    "credit": "ESO/M. Montargès et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2020-03",
+   "phrase": {
+    "en": "Three months later, it was still in the dark.",
+    "pt": "Três meses depois, ela ainda estava no escuro."
+   },
+   "alt": {
+    "en": "The same ball, darker all around, with a bright spot in the middle.",
+    "pt": "A mesma bola, mais escura em volta, com uma mancha clara no meio."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2109a/",
+    "credit": "ESO/M. Montargès et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who switched off half of this star?",
+  "pt": "Quem apagou metade desta estrela?"
+ },
+ "how": [
+  {
+   "en": "The star itself did. It let out a huge bubble of gas. Then a piece of the star cooled down, and the gas turned into dust. The dust stayed in front of the star, like a curtain. A month after the last photo, the star was shining as before.",
+   "pt": "Foi ela mesma. A estrela soltou uma bolha enorme de gás. Depois um pedaço dela esfriou, e o gás virou poeira. A poeira ficou na frente da estrela, como uma cortina. Um mês depois da última foto, ela já brilhava como antes."
+  },
+  {
+   "en": "The star is Betelgeuse, the red shoulder of Orion. It got so dim that people saw the change without a telescope. Some thought that it was about to explode. It was not.",
+   "pt": "A estrela é Betelgeuse, o ombro vermelho de Órion. Ela ficou tão fraca que dava para notar sem telescópio. Teve gente que achou que ela ia explodir. Não ia."
+  },
+  {
+   "en": "The photos are from the VLT, in Chile, with the instrument SPHERE, in January and December 2019 and in March 2020. They are blurry because it is very hard to see the face of a star: almost all of them are only dots, even in big telescopes. We cut one picture of the team into pieces and left out the one of January 2020.",
+   "pt": "As fotos são do VLT, no Chile, com o instrumento SPHERE, em janeiro e dezembro de 2019 e em março de 2020. São borradas porque é muito difícil ver o rosto de uma estrela: quase todas são só pontos, até em telescópio grande. Nós cortamos uma imagem da equipe em pedaços e deixamos de fora a de janeiro de 2020."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/news/eso2109/",
+   "pt": "Para ler mais: https://www.eso.org/public/news/eso2109/"
+  }
+ ]
+}

@@ -256,7 +256,7 @@ SHELF = sorted(f for f in daily.ARCHIVE.glob("*") if f.is_dir())
 
 
 def test_there_are_enough_old_stories():
-    assert len(SHELF) >= 13
+    assert len(SHELF) >= 18
 
 
 @pytest.mark.parametrize("folder", SHELF, ids=lambda f: f.name)

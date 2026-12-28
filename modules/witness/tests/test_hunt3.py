@@ -24,6 +24,13 @@ def test_only_a_first_record_from_another_telescope_is_searched():
     assert hunt3.group([atlas], "2019-05-31 10:00:00") == "outside the dates"
 
 
+def test_a_first_record_from_long_before_the_discovery_is_not_searched():
+    old, new = ("2021-05-22 09:34:05", "report by ATLAS"), ("2022-07-11 04:33:36", "report by ZTF")  # SN 2022oqm
+    assert hunt3.group([old, new], "2022-07-11 04:33:36") == "first record long before the discovery"
+    near = ("2021-10-02 13:01:52", "report by Pan-STARRS")  # SN 2021aess, 43 days
+    assert hunt3.group([near], "2021-11-14 06:33:54") == "searched"
+
+
 def test_two_measurements_that_differ_are_both_thrown_away():
     first = [photo("x", "C", "1", 9)]
     wrong, right = photo("x", "C", "1", 0.1, sum="bb"), photo("x", "C", "1", 0.1, sum="bb")
@@ -118,4 +125,8 @@ def test_the_list_follows_the_rule():
     with (hunt3.HUNTS / "nearby-supernovas-list.csv").open(encoding="utf8") as f:
         assert not names & {r["name"] for r in csv.DictReader(f)}  # none of hunt 1
     assert rows == sorted(rows, key=lambda r: (float(r["redshift"]), r["name"]))
-    assert len(hunt3.supernovas()) == 132 and not any("ZTF" in s["t0_from"] for s in hunt3.supernovas())
+    searched = hunt3.supernovas()
+    assert len(searched) == 123 and not any("ZTF" in s["t0_from"] for s in searched)
+    assert {"2021aess", "2023fyq"} <= {s["name"] for s in searched}
+    early = {r["name"] for r in rows if r["group"] == "first record long before the discovery"}
+    assert early == {"2019wqq", "2022oqm", "2020avf", "2022ngb", "2021do", "2023ldh", "2020aaxs", "2021krf", "2021dsz"}

@@ -80,11 +80,11 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2021eay,ZTF21aamqgid,SN II,0.009,273.533875,64.778722,2021-02-22 10:19:12,2021-02-22 10:19:12,"photometry, P48_ZTF-Cam, r-ZTF, 17.27",ZTF was first
 2021qyy,ZTF20aarenrz,SN II,0.009,176.1235,69.729278,2021-06-26 05:52:42,2021-06-26 05:52:42,report by ZTF,ZTF was first
 2022eyw,ZTF22aadeqxu,SN Iax,0.009,190.999917,62.330083,2022-03-22 11:04:36,2022-03-22 11:04:36,"photometry, PS2_GPC2, i-P1, 19.66",searched
-2022ngb,ZTF22aaotgrc,SN IIb,0.009,284.2145,36.618833,2022-06-21 11:27:52,2020-06-20 12:28:47,"photometry, PS2_GPC2, w-P1, 21.92",searched
+2022ngb,ZTF22aaotgrc,SN IIb,0.009,284.2145,36.618833,2022-06-21 11:27:52,2020-06-20 12:28:47,"photometry, PS2_GPC2, w-P1, 21.92",first record long before the discovery
 2022fuc,ZTF22aadpuwe,SN IIP,0.0091,188.642667,63.518444,2022-04-02 21:05:00,2022-04-02 10:23:31,"photometry, P48_ZTF-Cam, g-ZTF, 19.86",ZTF was first
 2024jz,ZTF24aaarwvd,SN Ia,0.0093,233.270167,-1.625167,2024-01-05 15:23:29,2024-01-05 15:23:29,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 17.728",searched
 2021pkz,ZTF21abfmbix,SN Ia,0.00931,193.821708,2.897306,2021-06-11 05:14:48,2021-06-09 07:32:09,report by Pan-STARRS,searched
-2021do,ZTF21aaaubig,SN Ic,0.00934,154.2355,73.3975,2021-01-02 10:53:45,2018-12-14 15:20:09,report by ATLAS,searched
+2021do,ZTF21aaaubig,SN Ic,0.00934,154.2355,73.3975,2021-01-02 10:53:45,2018-12-14 15:20:09,report by ATLAS,first record long before the discovery
 2021hpr,ZTF21aarqkes,SN Ia,0.00934,154.160917,73.4005,2021-04-02 10:46:28,2021-04-01 06:50:23,"photometry, P48_ZTF-Cam, g-ZTF, 18.59",ZTF was first
 2021fxy,ZTF21aaprfqv,SN Ia,0.0094,198.256542,-19.512528,2021-03-17 17:23:37,2021-03-17 17:23:37,"photometry, Other_Other, Clear-, 16.9",searched
 2025brs,ZTF25aafqepo,SN Ia,0.00952,94.74625,-24.6275,2025-02-16 05:39:04,2025-02-16 02:50:45,"photometry, ATLAS-CHL_ATLAS-04, orange-ATLAS, 17.744",searched
@@ -101,7 +101,7 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2020tjd,ZTF20acjpvyd,SN IIb,0.01,86.52075,-23.566028,2020-09-15 14:34:04,2020-09-15 14:34:04,report by ATLAS,searched
 2020ykz,ZTF20acnrvfm,SN II,0.01,311.344125,30.489944,2020-10-31 07:16:19,2020-10-27 02:47:02,"photometry, P48_ZTF-Cam, r-ZTF, 18.3",ZTF was first
 2020yvu,ZTF20acoyfpk,SN Ia,0.01,345.249417,40.910583,2020-11-04 08:49:55,2020-11-04 03:54:23,"photometry, P48_ZTF-Cam, g-ZTF, 19.25",ZTF was first
-2021dsz,ZTF21aamsiqk,SN Ia,0.01,65.721375,36.621444,2021-02-22 04:59:31,2017-12-27 11:31:12,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 18.609",searched
+2021dsz,ZTF21aamsiqk,SN Ia,0.01,65.721375,36.621444,2021-02-22 04:59:31,2017-12-27 11:31:12,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 18.609",first record long before the discovery
 2022aduz,ZTF22acaexru,SN II,0.01,146.574125,5.710056,2022-12-22 09:06:07,2022-12-22 09:06:07,"photometry, P48_ZTF-Cam, g-ZTF, 18.7161",ZTF was first
 2022btu,ZTF22aaaooyv,SN II,0.01,193.560167,-24.433944,2022-02-10 00:50:10,2022-02-10 00:50:10,"photometry, ATLAS-STH_ATLAS-03, cyan-ATLAS, 18.84",searched
 2022ubg,ZTF22abfzaed,SN Ia,0.01,42.743083,41.062111,2022-09-13 12:55:05,2022-09-13 12:55:05,report by ATLAS,searched
@@ -155,15 +155,15 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2020pub,ZTF20acxkfrm,SN II,0.011,159.398167,-22.705278,2020-07-19 17:33:56,2020-07-19 17:33:56,"photometry, Other_Other, Clear-, 15.4",searched
 2023pbf,ZTF23abaebbd,SN II,0.011,64.234792,-16.368,2023-08-12 00:38:38,2023-08-12 00:38:38,report by ATLAS,searched
 2024uqe,ZTF24abfpdbe,SN IIb,0.011,128.697,22.3385,2024-09-04 12:24:46,2024-09-04 12:24:46,"photometry, P48_ZTF-Cam, r-ZTF, 18.5971",ZTF was first
-2019wqq,ZTF19acxxwvi,SN IIb,0.01123,158.770083,46.560611,2019-12-11 10:17:11,2019-03-28 11:22:33,report by ATLAS,searched
+2019wqq,ZTF19acxxwvi,SN IIb,0.01123,158.770083,46.560611,2019-12-11 10:17:11,2019-03-28 11:22:33,report by ATLAS,first record long before the discovery
 2021qcs,ZTF21abglcxm,SN II,0.01125,232.345083,-12.248444,2021-06-15 05:03:50,2021-06-15 05:03:50,"photometry, P48_ZTF-Cam, r-ZTF, 18.95",ZTF was first
 2023yzv,ZTF23abscvhv,SN II,0.01126,80.339375,-15.541389,2023-12-05 12:03:08,2023-11-23 22:24:15,"photometry, ATLAS-STH_ATLAS-03, orange-ATLAS, 18.153",searched
 2022ec,ZTF22aaaelju,SN II,0.01129,216.279792,-13.164917,2022-01-07 14:51:21,2021-12-29 11:22:33,report by GaiaAlerts,searched
 2019hez,ZTF19aayfaum,SN Ia,0.0113,267.433167,48.459972,2019-06-07 09:50:26,2019-06-07 09:50:26,"photometry, P48_ZTF-Cam, r-ZTF, 20.67",ZTF was first
-2023ldh,ZTF23aamanim,SN IIn,0.01132,227.29,52.533278,2023-05-28 07:43:14,2021-04-29 12:49:28,report by Pan-STARRS,searched
+2023ldh,ZTF23aamanim,SN IIn,0.01132,227.29,52.533278,2023-05-28 07:43:14,2021-04-29 12:49:28,report by Pan-STARRS,first record long before the discovery
 2025oq,ZTF25aaccmjq,SN Ic-BL,0.01133,136.160125,18.466667,2025-01-17 00:35:00,2025-01-17 00:35:00,"photometry, GOTO-N_GOTO-1, L-GOTO, 18.73",searched
 2025adj,ZTF25aadlqhw,SN II,0.01138,224.935292,51.463056,2025-01-24 14:37:35,2025-01-23 12:53:58,"photometry, P48_ZTF-Cam, r-ZTF, 19.4115",ZTF was first
-2020aaxs,ZTF20acqvwzm,SN Ib,0.0115,209.641375,37.453194,2020-11-25 12:11:08,2018-06-13 08:52:48,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 18.005",searched
+2020aaxs,ZTF20acqvwzm,SN Ib,0.0115,209.641375,37.453194,2020-11-25 12:11:08,2018-06-13 08:52:48,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 18.005",first record long before the discovery
 2020abcq,ZTF20acuhren,SN II,0.0115,131.13125,-20.346472,2020-11-28 13:50:52,2020-11-28 13:50:52,report by ATLAS,searched
 2024aeee,ZTF24abyatjx,SN II,0.0116,123.712125,73.578889,2024-12-17 15:29:00,2024-12-17 08:14:06,"photometry, P48_ZTF-Cam, r-ZTF, 17.4164",ZTF was first
 2021yyg,ZTF21acceboj,SN IIP,0.01162,79.087625,-13.47775,2021-09-14 14:13:55,2021-09-14 11:03:50,"photometry, P48_ZTF-Cam, r-ZTF, 18.38",ZTF was first
@@ -179,7 +179,7 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2021soe,ZTF21abkdpnw,SN Ia,0.012,286.250792,34.392278,2021-07-08 07:53:45,2021-07-08 07:53:45,report by ZTF,ZTF was first
 2022dvj,ZTF22aacfkpb,SN Ia,0.012,75.36775,21.654583,2022-03-02 03:59:02,2022-03-02 03:59:02,"photometry, P48_ZTF-Cam, g-ZTF, 18.31",ZTF was first
 2022ffg,ZTF22aadksbz,SN II,0.012,153.450917,18.127306,2022-03-26 07:21:12,2022-03-26 06:12:25,report by Pan-STARRS,searched
-2022oqm,ZTF22aasxgjp,SN Ic-pec,0.012,227.284208,52.53475,2022-07-11 04:33:36,2021-05-22 09:34:05,report by ATLAS,searched
+2022oqm,ZTF22aasxgjp,SN Ic-pec,0.012,227.284208,52.53475,2022-07-11 04:33:36,2021-05-22 09:34:05,report by ATLAS,first record long before the discovery
 2022qdg,ZTF22aaxtias,SN Ib,0.012,280.582083,17.706861,2022-07-30 06:07:12,2022-07-30 06:07:12,"photometry, P48_ZTF-Cam, r-ZTF, 19.06",ZTF was first
 2023crx,ZTF23aacxtsd,SN Ib,0.012,69.1475,-0.149111,2023-03-01 08:42:43,2023-03-01 08:42:43,"photometry, Gaia_Gaia-photometric, G-Gaia, 18.57",searched
 2023lnh,ZTF23aaqixha,SN Ia,0.012,8.509292,-9.703917,2023-06-24 04:06:40,2023-06-24 04:06:40,"photometry, ATLAS-STH_ATLAS-03, orange-ATLAS, 18.06",searched
@@ -214,7 +214,7 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2019gqk,ZTF19aavjzwm,SN IIP,0.013,13.96575,43.49,2019-05-29 14:38:24,2019-05-29 14:38:24,"photometry, ASASSN-1_Brutus, g-Sloan, 17.2",outside the dates
 2019lbi,ZTF19abfwdqv,SN II,0.013,190.087958,1.274,2019-07-12 06:12:57,2019-07-12 04:08:38,"photometry, P48_ZTF-Cam, g-ZTF, 17.07",ZTF was first
 2019ssi,ZTF19acftfav,SN IIP,0.013,352.733833,15.491611,2019-10-18 04:44:20,2019-10-18 04:44:19,"photometry, P48_ZTF-Cam, r-ZTF, 18.42",ZTF was first
-2020avf,ZTF20aaiahra,SN Ib,0.013,165.747583,-16.292167,2020-01-25 07:33:02,2018-06-13 07:24:57,report by ATLAS,searched
+2020avf,ZTF20aaiahra,SN Ib,0.013,165.747583,-16.292167,2020-01-25 07:33:02,2018-06-13 07:24:57,report by ATLAS,first record long before the discovery
 2020dvr,ZTF20aasmdec,SN Ia,0.013,148.646375,-19.887278,2020-03-03 10:19:12,2020-03-03 10:19:12,"photometry, ATLAS-MLO_ATLAS-01, orange-ATLAS, 16.985",searched
 2021tyw,ZTF21abnlhxs,SN II,0.013,346.485208,14.357722,2021-07-24 09:44:38,2021-07-20 19:20:38,"photometry, Gaia_Gaia-photometric, G-Gaia, 19.55",searched
 2021win,ZTF21abuibjs,SN Ia,0.013,76.580625,22.512389,2021-08-18 10:40:48,2021-08-18 10:40:48,"photometry, P48_ZTF-Cam, g-ZTF, 18.84",ZTF was first
@@ -239,7 +239,7 @@ name,ztf_name,type,redshift,ra,dec,discovered,t0,t0_from,group
 2021abqs,ZTF21aciiaio,SN II,0.01337,170.406708,20.150583,2021-10-17 12:43:25,2021-10-17 12:43:25,report by ZTF,ZTF was first
 2021aano,ZTF21acmrbvi,SN II,0.0134,149.317458,-19.133833,2021-10-04 09:07:12,2021-10-04 09:07:12,"photometry, ASASSN-3_Paczynski, g-Sloan, 16",searched
 2022xjk,ZTF22abmsaxp,SN II,0.0134,34.135417,-11.349833,2022-10-12 08:27:25,2022-10-12 08:27:25,report by ZTF,ZTF was first
-2021krf,ZTF21aaxtctv,SN Ic,0.01356,192.822667,0.520694,2021-04-30 05:06:04,2018-06-07 06:51:50,"photometry, PS1_GPC1, w-P1, 22.25",searched
+2021krf,ZTF21aaxtctv,SN Ic,0.01356,192.822667,0.520694,2021-04-30 05:06:04,2018-06-07 06:51:50,"photometry, PS1_GPC1, w-P1, 22.25",first record long before the discovery
 2019uat,ZTF19acjifxp,SN Ia,0.0136,177.113833,12.727222,2019-11-02 14:52:48,2019-11-01 02:03:50,"photometry, Gaia_Gaia-photometric, G-Gaia, 15.33",searched
 2023awp,ZTF23aablgzj,SN IIn,0.0136,232.506375,12.987611,2023-01-27 10:48:00,2023-01-27 10:48:00,"photometry, P48_ZTF-Cam, g-ZTF, 19.58",ZTF was first
 2024mnp,ZTF24aarygdq,SN II,0.01361,32.548917,15.310917,2024-06-23 14:09:14,2024-06-13 11:12:01,"photometry, P48_ZTF-Cam, r-ZTF, 17.1361",ZTF was first

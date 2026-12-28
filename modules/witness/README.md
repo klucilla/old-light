@@ -8,7 +8,7 @@ Who photographed the explosion without knowing? Given an explosion, this module 
 | --- | --- | --- | --- | --- |
 | 1. Public ZTF photos from before the first record | 50 supernovas | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
 | 2. Films of the TESS satellite that end just before the first record | 29 of 113. The other 84 films are blind, because of scattered light. SN 2020cxd was already one of the 50 | 0. The films show 6 supernovas before their first record, all already published | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the false alarms](hunts/tess-films-controls.csv), [the list](hunts/tess-films-list.csv) |
-| 3. Public ZTF photos of supernovas that another telescope recorded first | None yet. The list has 132, out of the next 250 nearest. No photo of them has been opened | Not searched yet | [Rule](hunts/nearby-supernovas-2.md) | [The list](hunts/nearby-supernovas-2-list.csv) |
+| 3. Public ZTF photos of supernovas that another telescope recorded first | None yet. The list has 123, out of the next 250 nearest. No photo of them has been opened | Not searched yet | [Rule](hunts/nearby-supernovas-2.md) | [The list](hunts/nearby-supernovas-2-list.csv) |
 
 Each rule had its own commit before we looked. Searched in all: 78 supernovas. Confirmed by other people so far: 0.
 

@@ -36,6 +36,7 @@ FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 20
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
 BTS, BTS_SUM = tns.HOME / "cache" / "tess" / "bts.csv", "df2891059cd2"
 HOW_MANY, PEAKS = 250, ("2019-06-15", "2025-06-30")
+LONG_BEFORE = 100  # days from the first record to the discovery. Change 1 of the rule
 OUT = {"2023ixf", "2021ok", "2023bry"}
 
 
@@ -65,6 +66,8 @@ def group(found: list[tuple[str, str]], discovered: str) -> str:
     if not tns.FIRST_DAY <= discovered[:10] <= tns.LAST_DAY:
         return "outside the dates"
     t0 = Time(found[0][0]).mjd
+    if Time(discovered).mjd - t0 > LONG_BEFORE:
+        return "first record long before the discovery"
     return "ZTF was first" if any("ZTF" in who for t, who in found if Time(t).mjd - t0 <= 1 / 1440) else "searched"
 
 

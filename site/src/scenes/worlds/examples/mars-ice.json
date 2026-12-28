@@ -1,0 +1,81 @@
+{
+  "phrase": {
+    "en": "What made the ground of Mars shake?",
+    "pt": "O que fez o chão de Marte tremer?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#dadbd7",
+  "clipSeconds": 9,
+  "story": [
+    {
+      "en": "On December 24, 2021, a robot on Mars felt the ground shake. Months later, photos showed why: a space rock had opened a crater 150 meters wide.",
+      "pt": "Em 24 de dezembro de 2021, um robô em Marte sentiu o chão tremer. Meses depois, as fotos mostraram o motivo: uma pedra do espaço tinha aberto uma cratera de 150 metros."
+    },
+    {
+      "en": "The impact dug up blocks of ice, and the debris flew as far as 37 kilometers.",
+      "pt": "A batida desenterrou blocos de gelo, e os pedaços voaram até 37 quilômetros."
+    }
+  ],
+  "real": {
+    "en": "Both photos are real, taken by the same camera, CTX, on Mars Reconnaissance Orbiter, in December 2011 and February 2023. We evened out the light, bent the older photo to fit the newer one, and used the same tones for both. The warm tint of 2023 is ours: this camera sees in black and white. The ice is too small to see here.",
+    "pt": "As duas fotos são reais, da mesma câmera, a CTX, da sonda Mars Reconnaissance Orbiter, de dezembro de 2011 e fevereiro de 2023. Nós igualamos a luz, dobramos a foto mais antiga para encaixar na mais nova e usamos os mesmos tons nas duas. O tom quente de 2023 é nosso: esta câmera vê em preto e branco. O gelo é pequeno demais para aparecer aqui."
+  },
+  "details": [
+    {
+      "title": {
+        "en": "How do we know the day?",
+        "pt": "Como sabemos o dia?"
+      },
+      "text": [
+        {
+          "en": "The InSight lander recorded the shaking on December 24, 2021. The weather camera that photographs Mars every day showed the dark mark appearing at the same time. That work was done by the NASA teams, not by us.",
+          "pt": "A sonda InSight registrou o tremor em 24 de dezembro de 2021. A câmera do tempo, que fotografa Marte todos os dias, mostrou a mancha escura surgindo na mesma época. Esse trabalho foi das equipes da NASA, não nosso."
+        }
+      ]
+    }
+  ],
+  "limits": [
+    {
+      "en": "We did not find this crater. We only lined up two public photos.",
+      "pt": "Não fomos nós que achamos esta cratera. Só encaixamos duas fotos públicas."
+    },
+    {
+      "en": "Eleven years pass between the two photos. By themselves, they do not say when the crater formed.",
+      "pt": "Onze anos separam as duas fotos. Sozinhas, elas não dizem quando a cratera se formou."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "NASA's InSight Lander Detects Stunning Meteoroid Impact on Mars",
+        "pt": "NASA's InSight Lander Detects Stunning Meteoroid Impact on Mars, em inglês"
+      },
+      "url": "https://www.nasa.gov/missions/insight/nasas-insight-lander-detects-stunning-meteoroid-impact-on-mars/"
+    },
+    {
+      "label": {
+        "en": "The same crater, by the CTX team, PIA25584",
+        "pt": "A mesma cratera, da equipe da CTX, PIA25584"
+      },
+      "url": "https://images.nasa.gov/details/PIA25584",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    },
+    {
+      "label": {
+        "en": "2011 photo: CTX, G18_025234_2165",
+        "pt": "Foto de 2011: CTX, G18_025234_2165"
+      },
+      "url": "https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/mrox_1456/data/G18_025234_2165_XN_36N170W.IMG",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    },
+    {
+      "label": {
+        "en": "2023 photo: CTX, U17_077719_2154",
+        "pt": "Foto de 2023: CTX, U17_077719_2154"
+      },
+      "url": "https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/mrox_4645/data/U17_077719_2154_XI_35N170W.IMG",
+      "credit": "NASA/JPL-Caltech/MSSS"
+    }
+  ]
+}

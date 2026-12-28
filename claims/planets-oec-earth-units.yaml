@@ -1,0 +1,32 @@
+id: planets-oec-earth-units
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'The Open Exoplanet Catalogue lists four small planets with the number that the paper gives in Earths written in a Jupiter column, 11 times too wide or 318 times too heavy.'
+data:
+  - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
+    url: https://github.com/OpenExoplanetCatalogue/oec_gzip
+    retrieved: 2026-12-27
+    detail: 'HD 110113 b (mass 4.55), TOI-451 d (radius 4.03), TOI-2076 c (radius 4.438) and TOI-1411 b (radius 1.36, and a mass of 2.5 that looks the same). The files in the main repository had the same values on 27 December 2026. Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Osborn et al. 2021, HD 110113 b'
+    url: https://arxiv.org/abs/2101.04745
+    retrieved: 2026-12-27
+    detail: 'Abstract, 4.55 ± 0.62 Earth masses'
+  - source: 'Newton et al. 2021, TOI-451'
+    url: https://arxiv.org/abs/2102.06049
+    retrieved: 2026-12-27
+    detail: 'Planet d, 4.07 ± 0.15 Earth radii'
+  - source: 'Hedges et al. 2021, TOI-2076'
+    url: https://arxiv.org/abs/2111.01311
+    retrieved: 2026-12-27
+    detail: 'Planet c, 4.438 ± 0.046 Earth radii'
+  - source: 'Giacalone et al. 2022, 13 hot planets'
+    url: https://arxiv.org/abs/2201.12661
+    retrieved: 2026-12-27
+    detail: 'TOI-1411.01, 1.36 ± 0.16 Earth radii'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'Exoplanet.eu, which the files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
+  - 'TOI-451 d is listed with 4.03 and the paper has 4.07, so that number may come from another fit in the same paper.'
+  - 'The project keeps its issue list closed on GitHub, so there is no public place where a report would show.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'

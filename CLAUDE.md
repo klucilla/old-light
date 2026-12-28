@@ -25,8 +25,11 @@ A sua está no fim do seu brief. Vale para todas:
 
 1. **Regra antes de olhar.** Escreva em `modules/<pasta>/hunts/<nome>.md` o que vai procurar, em quê, com qual corte e o que contaria como achado. Faça commit. Só depois olhe os dados. Se a regra mudar no meio, diga isso no mesmo arquivo e comece de novo em dado que ninguém olhou.
 2. **Alarme falso medido** com o mesmo corte: dado embaralhado, lugar sem nada, coisa falsa plantada. O gabarito do módulo continua passando.
-3. **Já é conhecido?** Procure nas listas oficiais e no ADS antes de chamar de candidato. O workflow manual `ads-search` pergunta ao ADS sem mostrar a chave: `gh workflow run ads-search -f q='...'`.
-4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato". **Nada** também é resultado: vai para o placar.
+3. **Já é conhecido?** Procure nas listas oficiais e no ADS antes de chamar de candidato. O workflow manual `ads-search` pergunta ao ADS sem mostrar a chave: `gh workflow run ads-search -f q='...'`. Olhe também:
+   - **O artigo tem errata?** Compare com a cópia da NASA do mesmo artigo (tabela `ps`) e olhe `updated-by` no Crossref (`https://api.crossref.org/works/<doi>`). O que ficar sem olhar vai para "What was not read", no arquivo da caçada.
+   - **O catálogo mora no GitHub?** Procure também nas propostas de correção, mesmo com Issues e pull requests desligados na página: `git fetch origin "+refs/pull/*/head:refs/pr/*"` e depois `git log --all -- "systems/<nome>.xml"`. Quem notou antes recebe o crédito, com o link.
+   - **A lista da NASA** de erros em artigos: https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html
+4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato". **Nada** também é resultado: vai para o placar. Quem criar, mudar ou retirar um arquivo de `claims/` atualiza a tabela de achados no `README.md` e no `README.pt-BR.md` no mesmo PR.
 5. Guarde no repositório a tabela inteira do que foi conferido, leve. Apague o arquivo bruto de cada pedaço já conferido e diga o que saiu.
 6. Candidato pronto vira um pacote no formato do site oficial, em `modules/<pasta>/drafts/`. Avise a luz-0-maestro e pare. O dono envia pelo formulário, com a conta dele.
 
@@ -65,7 +68,7 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 | `site/public/data/<pasta>/<nome>/` | Dados leves do exemplo, até 1,5 MB. Endereço com `dataUrl('<pasta>', '<nome>/arquivo')`, de `shared/modules.ts`. O primeiro exemplo de cada página usa a raiz da pasta | a sessão do módulo |
 | `modules/<pasta>/` | Python com uv. Bruto em `raw/` ou `cache/`, gabarito em `tests/` | a sessão do módulo |
 | `modules/<pasta>/hunts/` | A regra de cada caçada, com commit antes de olhar, e a tabela do que foi conferido | a sessão do módulo |
-| `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml` | a sessão do módulo |
+| `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml`. Cada um tem uma linha nos dois READMEs, e um teste confere | a sessão do módulo |
 | `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
 
 O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`example`, `w`, `h`, `cx`, `wide`, `lang`, `where`, `still`, `host`, `tools`, `repaint`) e devolve:
@@ -110,7 +113,7 @@ Antes do PR, com o `preview` no ar:
 
 - `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura.
 - `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. O cartão da home: `npm run capture -- home`. Abra e olhe.
-- `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR.
+- `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR. Ele transforma fotos e vídeos em WebP de até 500 KB. Não ponha nada nessa branch por outro caminho: nem MP4, nem GIF, nem arquivo maior.
 
 ## Git
 

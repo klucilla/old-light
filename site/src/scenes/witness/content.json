@@ -1,10 +1,25 @@
 {
-  "name": { "en": "Witness", "pt": "Testemunha" },
-  "question": { "en": "Who photographed the explosion without knowing?", "pt": "Quem fotografou a explosão sem saber?" },
-  "examples": ["sn-2023ixf"],
+  "name": {
+    "en": "Witness",
+    "pt": "Testemunha"
+  },
+  "question": {
+    "en": "Who photographed the explosion without knowing?",
+    "pt": "Quem fotografou a explosão sem saber?"
+  },
+  "examples": [
+    "sn-2023ixf",
+    "sn-2008d",
+    "abell-370",
+    "sn-1895b",
+    "sn-1996cr"
+  ],
   "hunt": {
-    "searched": 1,
-    "what": { "en": "explosion", "pt": "explosão" },
-    "record": "modules/witness/README.md"
+    "searched": 0,
+    "what": {
+      "en": "explosions",
+      "pt": "explosões"
+    },
+    "record": "modules/witness/hunts/nearby-supernovas.md"
   }
 }

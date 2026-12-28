@@ -36,20 +36,30 @@ async function unpack(file: string): Promise<Uint8Array> {
   return new Uint8Array(await new Response(answer.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 }
 
+/** Two pixels in a byte, from -7 to 7. In memory each one has its own byte, around 128. */
+async function photos(file: string): Promise<Uint8Array> {
+  const pairs = await unpack(file), out = new Uint8Array(pairs.length * 2);
+  for (let i = 0; i < pairs.length; i++) {
+    out[2 * i] = (pairs[i]! >> 4) + 120;
+    out[2 * i + 1] = (pairs[i]! & 15) + 120;
+  }
+  return out;
+}
+
 let first: Promise<Night> | undefined;
 let rest: Promise<void> | undefined;
 
 /** The first quarter of the photos, enough to start. */
 export function openNight(): Promise<Night> {
   return (first ??= (async () => {
-    const [meta, sky, photos] = await Promise.all([
+    const [meta, sky, start] = await Promise.all([
       fetch(dataUrl('asteroids', 'night.json')).then((r) => r.json() as Promise<Meta>),
       unpack('sky.bin'),
-      unpack('photos-0.bin'),
+      photos('photos-0.bin'),
     ]);
     const size = meta.w * meta.h, levels = new Uint8Array(size * meta.hours.length);
-    levels.set(photos);
-    return { ...meta, levels, ready: photos.length / size, stars: sky.subarray(0, size), photo: sky.subarray(size) };
+    levels.set(start);
+    return { ...meta, levels, ready: start.length / size, stars: sky.subarray(0, size), photo: sky.subarray(size) };
   })().catch((error) => {
     first = undefined;
     throw error;
@@ -59,9 +69,9 @@ export function openNight(): Promise<Night> {
 export function restOfNight(n: Night): Promise<void> {
   return (rest ??= (async () => {
     for (const file of n.files.slice(1)) {
-      const photos = await unpack(file);
-      n.levels.set(photos, n.ready * n.w * n.h);
-      n.ready += photos.length / (n.w * n.h);
+      const more = await photos(file);
+      n.levels.set(more, n.ready * n.w * n.h);
+      n.ready += more.length / (n.w * n.h);
     }
   })().catch((error) => {
     rest = undefined;

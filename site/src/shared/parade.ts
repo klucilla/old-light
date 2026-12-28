@@ -102,6 +102,7 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): void {
       void awake?.release();
       awake = undefined;
     }
+    go(here, true); // the bar left or came back, and every screen has another height
     watchFrom(here);
   };
   for (const b of document.querySelectorAll('[data-action="watch"]')) b.addEventListener('click', () => watch(!watching));

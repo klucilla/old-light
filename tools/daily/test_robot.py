@@ -216,11 +216,13 @@ def ready():
         self.assertFalse(out.exists())
 
     def test_the_night(self):
-        self.assertEqual(self.slot(NOON)["night"], "new")
+        self.assertEqual(self.slot(NIGHT - dt.timedelta(days=1))["night"], "new")
+        self.slot(NOON, seed=2)
         out = self.root / "site"
         robot.for_site(self.state, self.photos, out)
-        shown = json.loads((out / "night.json").read_text(encoding="utf-8"))
-        self.assertEqual((shown["night"], shown["opened"]), ("2026-10-29", "2026-12-28"))  # at noon the night of the 30th is not whole yet
+        self.assertIsNone(json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))["night"])  # at noon the night of the 30th is not whole yet
+        shown = json.loads((out / "2026-12-28.json").read_text(encoding="utf-8"))["night"]  # a night is on the day it opened
+        self.assertEqual((shown["night"], shown["opened"]), ("2026-10-29", "2026-12-28"))
         folder = self.root / "bad"
         folder.mkdir()
         for change, why in (({"night": "2026-10-31"}, "not open yet"), ({"shots": [[180, 0], [120, 0]]}, "order"), ({"shots": [[120, 0], [180, 1]]}, "order"),

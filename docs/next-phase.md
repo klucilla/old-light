@@ -1,5 +1,24 @@
 # Próxima fase
 
+## Página principal nova (28/12/2026)
+
+O texto do dono, sem mudanças. Ele substitui o pedido anterior de abrir o site com "Hoje".
+
+> PÁGINA PRINCIPAL NOVA, antes da PARADA 5
+>
+> A página atual confunde quem chega: não diz o que é o projeto, mistura tudo e esconde os jeitos de ajudar. Isto substitui o pedido anterior de abrir com "Hoje".
+>
+> 1. Em captures/pagina-principal há duas imagens e um patch pronto, feito sobre a 9cbe080. Tipos, 341 testes e build passaram. Os testes e2e não rodaram e precisam ser ajustados. Usem como base, melhorem o código se precisar, mas mantenham a ordem: o que é, novidade de hoje, projetos, como ajudar.
+> 2. O menu do topo (Hoje, Projetos, Ajudar) entra em todas as páginas do site.
+> 3. "A noite que se abriu hoje" sai da principal e continua em /today/. Coloquem uma chamada pequena para ela em "Também hoje".
+> 4. A página diz "todo dia, um robô procura novidade". Só publiquem essa frase quando o robô disparar sozinho pelo relógio. Até lá, digam a data da última coleta.
+> 5. Teste da avó: em 5 segundos, na primeira tela do celular, a pessoa sabe o que é o site e o que pode fazer.
+> 6. Depois de publicar, mandem captures/pagina-principal para a Lixeira.
+>
+> Depois da PARADA 5: "O céu da sua cidade nesta noite", na página Hoje. A pessoa escolhe a cidade em uma lista, e a conta é feita no aparelho dela. Sem pedir localização, sem cadastro e sem chave.
+
+A frase do item 4 mora em `site/pages.ts`, na seção `#today`. Ela troca quando o robô tiver disparado sozinho: uma coleta na branch `daily` acordada por uma rodada do `clock` que a rodada anterior do `clock` chamou. A coleta de 28/12 às 16h05 UTC não vale como prova, porque aquela rodada foi chamada à mão.
+
 ## Depois da queda de energia (28/12/2026)
 
 Texto do dono, copiado sem mudar nada.

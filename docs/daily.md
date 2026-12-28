@@ -110,7 +110,7 @@ Teste da avó: em 3 segundos, sem ler nada, as três fotos dão vontade de pergu
 
 ## O site
 
-`tools/daily/for-site.sh` traz as histórias antes da montagem. Sem elas, o site é montado do mesmo jeito. A página principal mostra a história mais nova de cada projeto, e `/today/#<dia>` mostra os dias guardados.
+`tools/daily/for-site.sh` traz as histórias antes da montagem. Sem elas, o site é montado do mesmo jeito. A página principal conta uma história inteira, a primeira do dia, e mostra as outras pequenas em "Também hoje", com a noite que se abriu por último. `/today/#<dia>` mostra os dias guardados, e `/today/#<dia>/<projeto>` abre direto em uma história.
 
 Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/daily/`: `npm run build:sample`, de dentro de `site/`. Para as fotos do PR, com as histórias no lugar: `npm run capture -- today`.
 

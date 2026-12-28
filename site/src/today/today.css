@@ -1,7 +1,6 @@
 /* One story is a strip of time: glass on the left, print in the middle, night on the right. On a phone, time runs down. */
 .today{background:var(--night)}
 .day-head{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 20px;padding:18px max(5vw,20px) 14px;background:var(--glass);color:var(--silver)}
-.day-head .brand{position:static;grid-column:1/3;font-family:var(--antique);font-weight:700;font-size:24px}
 .day-head h1{font-family:var(--antique);font-weight:700;font-size:clamp(34px,4.4vw,62px);line-height:1.02;letter-spacing:-.015em}
 .is-today{display:none}
 .is-now .is-today{display:inline}
@@ -51,7 +50,6 @@
 /* a phone: before and after side by side, and now in the whole width */
 @media(max-width:759px){
  .day-head{padding:16px 20px 10px}
- .day-head .brand{padding-bottom:9px}
  .day-head h1{font-size:33px}
  .day-head .collected{grid-column:1/3;margin-top:3px}
  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -72,11 +70,9 @@
  .tags{margin-top:8px}
 }
 @media(min-width:760px){
- .day-head{grid-template-columns:auto 1fr auto;padding:20px max(5vw,28px) 16px;padding-right:180px}
- .day-head .brand{grid-column:auto;margin-right:24px}
- .collected{text-align:right}
+ .day-head{padding:20px max(5vw,28px) 16px}
  .strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr)}
- .frame{height:clamp(300px,56svh,660px)}
+ .frame{height:clamp(270px,calc(56svh - var(--top)),620px)}
  .strip figcaption{padding:14px max(1.6vw,18px) 18px;font-size:clamp(17px,1.4vw,22px)}
  .before figcaption{padding-left:max(5vw,28px)}
  .strip b{font-size:clamp(40px,4.4vw,68px)}

@@ -60,7 +60,7 @@ test('adopt opens with three rocks and one name of the site', async ({ page }) =
   const { errors, asked } = await visit(page);
   await step(page, 'choose');
   await expect(page.locator('.rock')).toHaveCount(3);
-  await expect(page.locator('.bar a, .brand').filter({ hasText: 'Old Light' })).toHaveCount(1);
+  await expect(page.locator('.brand')).toHaveCount(1);
   const drawn = await page.locator('.rock canvas').evaluateAll((all) => all.map((c) => {
     const { width, height } = c as HTMLCanvasElement;
     return (c as HTMLCanvasElement).getContext('2d')!.getImageData(0, 0, width, height).data.some((v) => v > 0);

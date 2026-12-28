@@ -46,7 +46,7 @@ export interface DailyIndex {
   days: string[];
 }
 
-const PROJECT = {
+export const PROJECT = {
   planets: { en: 'Planets', pt: 'Planetas' },
   witness: { en: 'Witness', pt: 'Testemunha' },
   stars: { en: 'Stars', pt: 'Estrelas' },
@@ -58,6 +58,8 @@ export const PROJECTS = Object.keys(PROJECT) as Project[];
 
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
+/** Words that hold only on the day itself, and the ones for later. The element around them carries the day in `data-day`. */
+export const dated = (today: Text, later: Text) => `<span class="is-today">${both(today)}</span><span class="not-today">${both(later)}</span>`;
 
 const LOCALE = { en: 'en-US', pt: 'pt-BR' } as const;
 const say = (date: string, how: Intl.DateTimeFormatOptions): Text => {
@@ -78,6 +80,8 @@ const SEAL: Record<'archive' | 'lead' | 'candidate' | 'possible-error', Text> = 
   'possible-error': { en: 'possible error', pt: 'possível erro' },
 };
 
+const DRAWN: Text = { en: 'A drawing', pt: 'Desenho' };
+
 export interface Options {
   /** Where the files are: `/daily/`. */
   base: string;
@@ -93,20 +97,33 @@ function photo(p: Photo, i: number, { base, first }: Options): string {
     ? `<a class="gone" href="${esc(p.source.url)}">${both({ en: 'This photo is no longer kept here. See it at the source.', pt: 'Esta foto não fica mais guardada aqui. Veja na fonte.' })}</a>`
     : `<button class="shot" type="button" data-action="look" data-i="${i}"><img src="${base}photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.alt.en)}" data-pt="${esc(p.alt.pt)}"${first ? (i ? '' : ' fetchpriority="high"') : ' loading="lazy"'} decoding="async"></button>`;
   return `<figure class="${p.when}${p.plate ? ' plate' : ''}">
-      <div class="frame">${picture}${p.drawn ? `<p class="note">${both({ en: 'A drawing', pt: 'Desenho' })}</p>` : ''}</div>
+      <div class="frame">${picture}${p.drawn ? `<p class="note">${both(DRAWN)}</p>` : ''}</div>
       <figcaption><time datetime="${p.date}"><b>${p.date.slice(0, 4)}</b>${beside ? ` <span>${both(beside)}</span>` : ''}</time><p>${both(p.phrase)}</p></figcaption>
     </figure>`;
 }
 
+/** What a story has to say about itself: that it is old, that nobody checked it, or which finding of ours it tells. */
+function tags(s: Story, day: string): string {
+  const seals = [s.kind === 'archive' && SEAL.archive, s.label === 'lead' && SEAL.lead, s.seal && SEAL[s.seal]].filter((x): x is Text => !!x);
+  const other = s.day !== day && dayName(s.day);
+  if (other) seals.push({ en: `story of ${other.en}`, pt: `história de ${other.pt}` });
+  return seals.map((x) => `<span class="tag">${both(x)}</span>`).join('');
+}
+
+/** A story as one small link: one photo and the question. It opens the page of its day, at the story. */
+export function storyLink(s: Story, base: string, day: string): string {
+  const p = [s.photos[1], s.photos[2], s.photos[0]].find((x) => !x.gone);
+  const picture = p && `<img src="${base}photos/${p.file}" alt="" width="112" height="112" loading="lazy" decoding="async">${p.drawn ? `<span class="note">${both(DRAWN)}</span>` : ''}`;
+  return `<li><a href="/today/#${s.day}/${s.project}"><span class="thumb">${picture || ''}</span><span class="of">${both(PROJECT[s.project])}</span><b>${both(s.question)}</b>${tags(s, day)}</a></li>`;
+}
+
 export function storyHtml(s: Story, o: Options): string {
   const id = `today-${s.project}`;
-  const seals = [s.kind === 'archive' && SEAL.archive, s.label === 'lead' && SEAL.lead, s.seal && SEAL[s.seal]].filter((x): x is Text => !!x);
-  const other = s.day !== o.day && dayName(s.day);
   return `<article class="day-story" id="${id}" aria-labelledby="${id}-q">
     <div class="strip">${s.photos.map((p, i) => photo(p, i, o)).join('\n    ')}</div>
     <div class="ask">
       <h2 id="${id}-q">${both(s.question)}</h2>
-      <p class="tags"><a href="/${s.project}/">${both(PROJECT[s.project])}</a>${seals.map((x) => `<span class="tag">${both(x)}</span>`).join('')}${other ? `<span class="tag">${both({ en: `story of ${other.en}`, pt: `história de ${other.pt}` })}</span>` : ''}<button class="pill" type="button" data-action="how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</button></p>
+      <p class="tags"><a href="/${s.project}/">${both(PROJECT[s.project])}</a>${tags(s, o.day)}<button class="pill" type="button" data-action="how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</button></p>
     </div>
     <dialog class="how" aria-labelledby="${id}-how"><div class="sheet">
       <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
@@ -132,9 +149,12 @@ export function inOrder(stories: Story[]): Story[] {
 export const daysHtml = (days: { day: string; file?: string }[], base: string, title: Text): string => !days.length ? '' : `<nav class="days"><h2>${both(title)}</h2>
   <ul>${days.map(({ day, file }) => `<li><a href="/today/#${day}">${file ? `<img src="${base}photos/${file}" alt="" width="300" height="225" loading="lazy" decoding="async">` : ''}${both(dayName(day))}</a></li>`).join('')}</ul></nav>`;
 
-/** The line above the stories: which day this is, and when the robot last worked. The browser adds "Today" when it is true. */
+/** When the robot last worked. The browser says it in the clock of the visitor, and warns when the robot stops. */
+export const collectedHtml = (last: string | null): string =>
+  `<p class="collected" data-last="${last ?? ''}">${last ? both({ en: `Last collected on ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC`, pt: `Última coleta em ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC` }) : ''}</p>`;
+
+/** The line above the stories of a day. The browser adds "Today" when it is true. */
 export const headHtml = (day: string, last: string | null): string => `<header class="day-head">
-    <a class="brand" href="/">Old Light</a>
     <h1 data-day="${day}"><span class="is-today">${both({ en: 'Today, ', pt: 'Hoje, ' })}</span>${both(dayName(day))}</h1>
-    <p class="collected" data-last="${last ?? ''}">${last ? both({ en: `Last collected on ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC`, pt: `Última coleta em ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC` }) : ''}</p>
+    ${collectedHtml(last)}
   </header>`;

@@ -42,7 +42,9 @@ async function hero(lang, frames) {
     await page.clock.install();
     await page.goto(`http://localhost:${values.port}/?lang=${lang}`);
     await page.waitForSelector('.hero[data-ready="true"]');
-    await page.addStyleTag({ content: '.lang{visibility:hidden}' });
+    // A film has no buttons to press. Without them the sentence stands alone under the name
+    await page.addStyleTag({ content: ':root{--top:0px}.top,.grip,.do{display:none!important}.hero{--h:630px}.say{bottom:56px}' });
+    await page.waitForTimeout(400);
     await page.clock.runFor(4500);
     const where = (k) => size.width * (0.5 + 0.34 * Math.sin((k / (FPS * SECONDS)) * Math.PI * 2));
     await page.mouse.move(where(0), 300);
@@ -81,7 +83,8 @@ async function help(lang, frames) {
     await page.goto(`http://localhost:${values.port}/asteroids/?lang=${lang}`);
     await page.waitForSelector('.ex[data-ready="true"]');
     await page.addStyleTag({
-      content: `.bar,.dots,.grip,.dial,.ex .txt,.ex .brand,.help-stop{display:none!important}
+      content: `:root{--top:0px!important}
+        .top,.bar,.dots,.grip,.dial,.ex .txt,.help-stop{display:none!important}
         .ex{grid-template-rows:128px minmax(0,1fr) 84px!important}
         .film{position:absolute;inset:0;pointer-events:none;color:var(--silver);clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
         .film.now{color:var(--white);clip-path:inset(0 0 0 calc(var(--p)*1%))}

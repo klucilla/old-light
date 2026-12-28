@@ -1,6 +1,6 @@
 /** "The night that opened today": the sky as a glass plate, and each photo of that night opens a window in it, in the order the telescope took them. */
 import type { Text } from '../shared/types';
-import { both, dayName, dayFull, esc } from './story.ts';
+import { both, dated, dayName, dayFull, esc } from './story.ts';
 
 export interface Night {
   /** The day the photos opened to everybody, 60 days after the night. */
@@ -19,18 +19,30 @@ export interface Night {
 const ZTF = 'Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.';
 const TWOMASS = 'This publication makes use of data products from the Two Micron All Sky Survey, which is a joint project of the University of Massachusetts and the Infrared Processing and Analysis Center/California Institute of Technology, funded by the National Aeronautics and Space Administration and the National Science Foundation.';
 
+/** The browser shows one of the two: the day that the photos opened is only sometimes today. */
+function title(n: Night): string {
+  const opened = dayName(n.opened);
+  return dated({ en: 'The night that opened today', pt: 'A noite que se abriu hoje' }, { en: `The night that opened on ${opened.en}`, pt: `A noite que se abriu em ${opened.pt}` });
+}
+
+/** The night as one small link: the same round glass, with its windows open. */
+export function nightLink(n: Night): string {
+  const xy = ([x, y]: [number, number]) => `${x.toFixed(3)} ${y.toFixed(3)}`;
+  return `<li><a href="/today/#${n.opened}/night"><span class="thumb"><svg viewBox="-1 -1 2 2" aria-hidden="true"><circle r=".985"/><path d="${n.windows.map((w) => `M${w.map(xy).join('L')}Z`).join('')}"/>${n.later.map((s) => `<circle class="lit" cx="${s.at[0].toFixed(3)}" cy="${s.at[1].toFixed(3)}" r=".034"/>`).join('')}</svg></span><span class="of" data-day="${n.opened}">${title(n)}</span><b>${both({ en: `${n.photos} photos of the sky stayed closed for 60 days. What is in them?`, pt: `${n.photos} fotos do céu ficaram 60 dias fechadas. O que existe nelas?` })}</b></a></li>`;
+}
+
 export function nightHtml(n: Night): string {
-  const opened = dayName(n.opened), night = dayName(n.night), full = dayFull(n.night);
+  const night = dayName(n.night), full = dayFull(n.night);
   const many = n.later.length;
   const days = n.later.map((s) => s.days);
   const stars: Text = many
     ? { en: `At the ${many} lit points a star exploded. This telescope only noticed days later.`, pt: `Nos ${many} pontos acesos uma estrela explodiu. Este telescópio só notou dias depois.` }
     : { en: 'No star that exploded later is in these photos, as far as the lists say.', pt: 'Pelas listas, nenhuma estrela que explodiu depois está nestas fotos.' };
-  return `<section class="open-night" aria-labelledby="night-title">
+  return `<section class="open-night" id="today-night" aria-labelledby="night-title">
   <div class="map"><canvas role="img" data-en="${esc(`The round sky as a glass plate, with ${n.windows.length} dark windows where the telescope took photos on the night of ${night.en}.`)}" data-pt="${esc(`O céu redondo como uma chapa de vidro, com ${n.windows.length} janelas escuras onde o telescópio fotografou na noite de ${night.pt}.`)}"></canvas>
     <p class="clock" aria-hidden="true"></p></div>
   <div class="words">
-    <h2 id="night-title" data-day="${n.opened}"><span class="is-today">${both({ en: 'The night that opened today', pt: 'A noite que se abriu hoje' })}</span><span class="not-today">${both({ en: `The night that opened on ${opened.en}`, pt: `A noite que se abriu em ${opened.pt}` })}</span></h2>
+    <h2 id="night-title" data-day="${n.opened}">${title(n)}</h2>
     <p>${both({ en: `On ${night.en}, a telescope in California took ${n.photos} photos. They stayed closed for 60 days.`, pt: `Em ${night.pt}, um telescópio na Califórnia tirou ${n.photos} fotos. Elas ficaram 60 dias fechadas.` })}</p>
     <p>${both(stars)}</p>
     <p class="q">${both(many ? { en: 'Which one was already shining that night?', pt: 'Qual delas já brilhava naquela noite?' } : { en: 'What else is in them?', pt: 'O que mais existe nelas?' })}</p>

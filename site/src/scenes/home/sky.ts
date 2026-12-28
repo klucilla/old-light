@@ -1,7 +1,7 @@
-/** The Southern Cross. The five stars are at their real positions, the rest is drawn. */
-import { bake, dot, fbm, glow, grain, inkRing, lay, mix, noise, pixels, rng, smooth, TAU } from '../../shared/paint';
+/** The Southern Cross. The five stars keep the shape of the real cross, the rest is drawn. */
+import { bake, dot, fbm, glow, grain, lay, mix, noise, pixels, rng, smooth, TAU } from '../../shared/paint';
 import { SILVER } from '../../shared/theme';
-import type { SceneInstance, Stage } from '../../shared/types';
+import type { SceneFactory, SceneInstance, Stage } from '../../shared/types';
 
 /** Right ascension, declination (degrees), size on screen, colour. */
 const CRUX = [
@@ -12,18 +12,16 @@ const CRUX = [
   [186.65, -63.1, 11, '190,212,255'],
 ] as const;
 
-export interface Sky extends SceneInstance {
-  stars: { x: number; y: number; r: number; color: string }[];
-}
+/** `room` says where the name of the page ends and where the sentence begins. */
+export const sky = (room: () => [above: number, below: number]): SceneFactory => (s) => draw(s, ...room());
 
-export function sky(s: Stage): Sky {
+function draw(s: Stage, above: number, below: number): SceneInstance {
   const { w, h } = s;
   const k = Math.min((h * 0.46) / 6, w * 0.118), cy = h * 0.325;
   const at = (ra: number, de: number) => [w / 2 - (ra - 187.5) * 0.5 * k, cy - (de + 60.1) * k] as const;
-  const stars = CRUX.map(([ra, de, r, color]) => {
-    const [x, y] = at(ra, de);
-    return { x, y, r, color };
-  });
+  // The cross hangs from the name down to the sentence, so that no big star touches a dark letter
+  const u = Math.max(20, Math.min((below - above - 30) / 3.4, w * 0.118)), middle = above + 30 + 0.41 * u;
+  const stars = CRUX.map(([ra, de, r, color]) => ({ x: w / 2 - (ra - 187.5) * 0.5 * u, y: middle - (de + 60.1) * u, r, color }));
   const [sx, sy] = at(192.6, -62.5), by = at(187.5, -61.9)[1], [cx, cn] = at(161.3, -59.9);
   const band = (x: number, y: number) => Math.exp(-(((y - by - (x - w / 2) * 0.12) / (4.6 * k)) ** 2));
   const sack = (x: number, y: number) =>
@@ -54,10 +52,9 @@ export function sky(s: Stage): Sky {
       dot(g, x, y, 0.4 + 0.5 * u + 2.6 * u ** 16, SILVER);
     }
     g.globalAlpha = 1;
-    stars.forEach((q, i) => {
+    stars.forEach((q) => {
       glow(g, q.x, q.y, q.r * 3.4, '23,24,27', 0.7);
       dot(g, q.x, q.y, q.r * 0.86, SILVER);
-      inkRing(g, q.x, q.y, q.r + 13, i * 1.3);
     });
     // scratches on the glass
     const v = rng(5);
@@ -99,16 +96,10 @@ export function sky(s: Stage): Sky {
         g.lineTo(q.x + a * q.r * 4, q.y + b * q.r * 4);
         g.stroke();
       }
-      g.strokeStyle = 'rgba(255,246,230,.75)';
-      g.lineWidth = 1.2;
-      g.beginPath();
-      g.arc(q.x, q.y, q.r + 13, 0, TAU);
-      g.stroke();
     }
   });
 
   return {
-    stars,
     rest: 0.5,
     // opens on the glass plate, then the light walks in and stops in the middle
     path: (t) => (t < 0.7 ? 1.02 : mix(1.02, 0.5, smooth(0, 1, (t - 0.7) / 2.6))),

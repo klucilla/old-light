@@ -376,8 +376,6 @@ def for_site(state: Path, photos: Path, out: Path) -> int:
             print(f"::warning::{file.name}: {type(e).__name__} {e}")
     for day, stories in days.items():
         save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories], "night": nights.get(day)})
-    if days and nights:
-        save(out / "night.json", nights[max(nights)])
     if days:
         index = load(state / "index.json", {})
         save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True)})

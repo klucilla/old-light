@@ -2,6 +2,8 @@
 
 Measured on 28 December 2026, before building anything. The question is the owner's: the button that searches for asteroids on the visitor's graphics card, with a piece of sky for each visitor and none repeated.
 
+**Decided on the same day:** the page Today comes first. The button waits until it is on air with its five stories.
+
 **Short answer.** It fits. What limits it is the room for the photos, not the server. But the visitor's card would add almost no computing power, because the slow part is the download of the photos, and that stays with us.
 
 ## What one search weighs

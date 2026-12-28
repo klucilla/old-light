@@ -2,6 +2,8 @@
 
 import csv
 
+from pytest import approx
+
 from planets.archive import ROOT
 from planets.sample import drawn
 
@@ -40,3 +42,5 @@ def test_no_slip_in_30_still_leaves_room_for_some() -> None:
     most = 1 - 0.025 ** (1 / 30)  # Clopper and Pearson, 95%, none in 30
     assert round(most, 3) == 0.116
     assert round(most * 302) == 35
+    # With one in 30, the chance of one or none has to be 2.5%.
+    assert 0.828**30 + 30 * 0.172 * 0.828**29 == approx(0.025, abs=0.0005)

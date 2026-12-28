@@ -108,7 +108,7 @@ order,catalog,check,planet,column,listed,source,in_source,place,url,result,note
 27,NASA Exoplanet Archive,orbit-in-stars,Kepler-245 c,pl_orbper,17.46081200000,Rowe et al. 2014,17.460812,"Table 3, page 88, KOI 869.03",https://arxiv.org/abs/1402.6534,fits,
 28,NASA Exoplanet Archive,distance,Kepler-1512 b,sy_dist,162.00000000,Morton et al. 2016,162,"table of the stars, K03497.01",https://arxiv.org/abs/1605.02825,fits,
 28,NASA Exoplanet Archive,distance,Kepler-1512 b,sy_plx,3.1718277,Gaia DR2,3.171827652831739,Gaia DR2 2127115783511206016,https://gea.esac.esa.int/archive/,fits,
-29,Exoplanet.eu,angle,CoRoT-2 Ab,angular_distance,9.4e-05,none cited,,,https://exoplanet.eu/catalog/corot_2_ab--415/,not read,"the page cites no paper for the angle; with the orbit of the row it is 299 parsecs, and none of the 8 papers that we opened prints a distance near 300"
+29,Exoplanet.eu,angle,CoRoT-2 Ab,angular_distance,9.4e-05,none cited,,,https://exoplanet.eu/catalog/corot_2_ab--415/,not read,"the page cites no paper for the angle; with the orbit of the row it is 299 parsecs, and none of the 8 papers that we opened, of about 127 on the page, prints a distance near 300"
 29,Exoplanet.eu,angle,CoRoT-2 Ab,semi_major_axis,0.0281,"Alonso et al. 2008, as printed by Gillon et al. 2010",0.0281,page 8,https://arxiv.org/abs/0911.5087,fits,
 29,Exoplanet.eu,angle,CoRoT-2 Ab,star_distance,213.283,TICv8,213.283,TIC 391958006 at MAST,https://doi.org/10.17909/fwdt-2x66,fits,
 30,NASA Exoplanet Archive,orbit-in-stars,Kepler-1868 b,pl_ratdor,104.700000,Q1-Q8 KOI Table,104.7,"q1_q8_koi, K02686.01, koi_dor",https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html,fits,

@@ -143,7 +143,7 @@ def tell(item: dict, m: dict, stops: dict, told: list[dict], among: int, out: Pa
         "photos": [
             {
                 "when": "before", "file": "before.webp", "date": ground["date"],
-                "phrase": words.before(n, int(ground["date"][:4]), ground["wide"]),
+                "phrase": words.before(n, ground["wide"]),
                 "alt": words.both("The ground of Mars seen from orbit, with a small ring and a beam of light", "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"),
                 "source": {"name": "HiRISE, USGS Astrogeology", "url": ground["url"], "credit": place.CREDIT},
             },

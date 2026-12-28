@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "strange-moon",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1989-08-24",
+   "phrase": {
+    "en": "A probe was arriving near a very far moon.",
+    "pt": "Uma sonda estava chegando perto de uma lua muito distante."
+   },
+   "alt": {
+    "en": "A grey moon with spots, half in the dark",
+    "pt": "Uma lua cinza com manchas, com um lado no escuro"
+   },
+   "source": {
+    "name": "NASA, Voyager 2",
+    "url": "https://images.nasa.gov/details/PIA02234",
+    "credit": "NASA/JPL"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1989-08-25",
+   "phrase": {
+    "en": "The next day, from close: the ground is all wrinkled.",
+    "pt": "No dia seguinte, de perto: o chão é todo enrugado."
+   },
+   "alt": {
+    "en": "Grey ground covered with wrinkles and two long lines",
+    "pt": "Um chão cinza coberto de rugas, com duas linhas compridas"
+   },
+   "source": {
+    "name": "NASA, Voyager 2",
+    "url": "https://images.nasa.gov/details/PIA01537",
+    "credit": "NASA/JPL"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "1989-08-25",
+   "phrase": {
+    "en": "In colour, it looks like the skin of a fruit.",
+    "pt": "Em cores, parece a casca de uma fruta."
+   },
+   "alt": {
+    "en": "A brownish and white surface covered with small bumps",
+    "pt": "Um chão marrom e branco, coberto de bolinhas"
+   },
+   "source": {
+    "name": "NASA, Voyager 2",
+    "url": "https://images.nasa.gov/details/PIA00317",
+    "credit": "NASA/JPL/USGS"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Which moon has the skin of a melon?",
+  "pt": "Que lua tem casca de melão?"
+ },
+ "how": [
+  {
+   "en": "Triton, the biggest moon of Neptune. Scientists themselves call this ground the land of the melon, and nobody knows for sure what wrinkled it.",
+   "pt": "Tritão, a maior lua de Netuno. Os próprios cientistas chamam esse chão de terra do melão, e ninguém sabe ao certo o que o enrugou."
+  },
+  {
+   "en": "It is one of the coldest places we know: about 235 degrees below zero. The air itself freezes and becomes ice on the ground.",
+   "pt": "É um dos lugares mais frios que conhecemos: uns 235 graus abaixo de zero. Lá, o próprio ar congela e vira gelo no chão."
+  },
+  {
+   "en": "Only one probe has passed by, in 1989. The colour image joins several photos, taken with filters that see a little beyond our eyes, so the colours are not exactly the real ones.",
+   "pt": "Só uma sonda passou por lá, em 1989. A imagem em cores junta várias fotos, feitas com filtros que veem um pouco além dos nossos olhos, então as cores não são exatamente as de verdade."
+  }
+ ]
+}

@@ -83,5 +83,35 @@
   "before": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2519a.jpg", "box": [900, 0, 5000, 3479]},
   "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2643a.jpg", "box": [0, 0, 2900, 2131]},
   "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2643c.jpg", "box": [200, 50, 2400, 2252]}
+ },
+ "one-star-too-many": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/gemini0607a.jpg", "box": [419, 395, 2182, 2158], "turn": -141.9},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1335a.jpg", "box": [20, 22, 960, 962]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2208a.jpg", "box": [380, 0, 1510, 1130]}
+ },
+ "one-of-these-dots": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/potw1341a.jpg", "box": [100, 0, 4035, 3889]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/potw1341a.jpg", "box": [1205, 624, 2405, 1824], "turn": 69, "ring": [1804.7, 1223.8, 60]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2520b.jpg", "box": [360, 0, 1307, 947]}
+ },
+ "blue-goodbye": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2520a.jpg", "box": [2250, 440, 3450, 1640]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2520a.jpg", "box": [4296, 440, 5496, 1640]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2520a.jpg", "box": [6325, 440, 7525, 1640]}
+ },
+ "three-weeks-of-glow": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1329a.jpg", "box": [90, 90, 1950, 1950]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1329a.jpg", "box": [2005, 90, 2905, 890]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo1329a.jpg", "box": [2005, 1045, 2905, 1845]}
+ },
+ "flash-that-came-back": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso2514c.jpg", "box": [60, 60, 1290, 900]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso2514c.jpg", "box": [1330, 1220, 2560, 2060]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2514c.jpg", "box": [2600, 1220, 3830, 2060]}
+ },
+ "strongest-flash": {
+  "before": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [69, 40, 479, 450]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [588, 40, 998, 450]},
+  "now": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [1106, 40, 1516, 450]}
  }
 }

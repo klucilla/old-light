@@ -1,0 +1,36 @@
+/** The days before: `/today/#2026-12-28`. The newest day when the address says none. */
+import { initLang } from '../shared/i18n';
+import { nightHtml } from './night';
+import { daysHtml, headHtml, inOrder, storyHtml, type DailyIndex, type Day } from './story';
+import { initStories, initToday } from './today';
+
+const main = document.querySelector<HTMLElement>('#day')!;
+const base = `${import.meta.env.BASE_URL}daily/`;
+const get = async <T>(file: string): Promise<T> => {
+  const answer = await fetch(base + file);
+  if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
+  return (await answer.json()) as T;
+};
+
+async function show(index: DailyIndex): Promise<void> {
+  const asked = location.hash.slice(1);
+  const day = index.days.includes(asked) ? asked : index.days[0]!;
+  const { stories, night } = await get<Day>(`${day}.json`);
+  main.innerHTML = headHtml(day, index.last)
+    + inOrder(stories).map((s, i) => storyHtml(s, { base, day, first: !i })).join('')
+    + (night ? nightHtml(night) : '')
+    + daysHtml(index.days.filter((d) => d !== day).map((d) => ({ day: d })), base, { en: 'Other days', pt: 'Outros dias' });
+  initStories(main);
+  scrollTo(0, 0);
+}
+
+initToday(main);
+initLang();
+try {
+  const index = await get<DailyIndex>('index.json');
+  await show(index);
+  addEventListener('hashchange', () => void show(index));
+} catch {
+  main.innerHTML = `<header class="day-head"><a class="brand" href="/">Old Light</a><h1><span data-l="en">No stories here yet</span><span data-l="pt" lang="pt-BR">Ainda não há histórias aqui</span></h1>
+  <p><a href="/"><span data-l="en">See the five projects</span><span data-l="pt" lang="pt-BR">Veja os cinco projetos</span></a></p></header>`;
+}

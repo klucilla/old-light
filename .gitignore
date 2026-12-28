@@ -28,3 +28,5 @@ Thumbs.db
 *.log
 .env
 .env.*
+site/public/daily/
+site/.daily/

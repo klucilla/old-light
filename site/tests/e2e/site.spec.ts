@@ -3,6 +3,12 @@ import { expect, test, type Page } from '@playwright/test';
 const PAGES = ['', 'planets/', 'witness/', 'stars/', 'asteroids/', 'worlds/'];
 const SCENE = '.hero[data-ready="true"], .ex[data-ready="true"]';
 
+/** The daily stories come first on the home page. What these tests look at is the sky, below them. */
+const open = async (page: Page, path: string) => {
+  await page.goto(path);
+  await page.waitForSelector(SCENE);
+  if (!path) await page.locator('.hero').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
+};
 const position = (page: Page) => page.locator('.grip').first().getAttribute('aria-valuenow').then(Number);
 /** A cheap fingerprint of what the first canvas shows. */
 const picture = (page: Page) =>
@@ -25,8 +31,9 @@ for (const path of PAGES) {
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     const begin = Date.now();
     await page.goto(path);
-    await page.waitForSelector(SCENE);
+    await page.waitForSelector(path ? SCENE : '.day-story'); // what a visitor sees first
     expect(Date.now() - begin).toBeLessThan(process.env.CI ? 8000 : 3000); // CI has no graphics card
+    if (!path) await open(page, path);
     const before = await picture(page);
     expect(Math.max(...before) - Math.min(...before)).toBeGreaterThan(60); // not a blank canvas
     await expect.poll(async () => difference(before, await picture(page)), { timeout: 8000 }).toBeGreaterThan(0.5);
@@ -34,8 +41,7 @@ for (const path of PAGES) {
   });
 
   test(`${name} answers the keyboard and the finger`, async ({ page }) => {
-    await page.goto(path);
-    await page.waitForSelector(SCENE);
+    await open(page, path);
     const grip = page.locator('.grip').first();
     await grip.focus();
     await page.keyboard.press('End');
@@ -53,8 +59,7 @@ for (const path of PAGES) {
 
   test(`${name} stays still when motion is reduced`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(path);
-    await page.waitForSelector(SCENE);
+    await open(page, path);
     const before = await picture(page);
     await page.waitForTimeout(700);
     expect(difference(before, await picture(page))).toBe(0);
@@ -222,8 +227,7 @@ for (const [width, height] of [[1440, 900], [1366, 650], [1280, 600], [1024, 768
   test(`home labels stay clear of the title at ${width}x${height}`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'the sizes are set here');
     await page.setViewportSize({ width, height });
-    await page.goto('');
-    await page.waitForSelector(SCENE);
+    await open(page, '');
     const covered = await page.evaluate(() => {
       const text = (el: Element) => {
         const range = document.createRange();
@@ -232,7 +236,7 @@ for (const [width, height] of [[1440, 900], [1366, 650], [1280, 600], [1024, 768
       };
       return [...document.querySelectorAll('.hero .layer')].flatMap((layer) => {
         // The box of a font starts well above its tallest letter
-        const title = [...layer.querySelectorAll('h1 span')].flatMap(text).map((r) => ({ left: r.left, right: r.right, bottom: r.bottom, top: r.top + r.height * 0.2 }));
+        const title = [...layer.querySelectorAll('.name span')].flatMap(text).map((r) => ({ left: r.left, right: r.right, bottom: r.bottom, top: r.top + r.height * 0.2 }));
         return [...layer.querySelectorAll('.star')]
           .filter((star) => text(star).some((a) => title.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)))
           .map((star) => star.textContent);

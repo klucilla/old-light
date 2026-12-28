@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2019",
+   "phrase": {
+    "en": "Hundreds of galaxies. The farthest star may be hiding in here.",
+    "pt": "Centenas de galáxias. A estrela mais distante pode estar escondida aqui."
+   },
+   "alt": {
+    "en": "A black sky full of small galaxies, with one very bright star that has long spikes.",
+    "pt": "Um céu preto cheio de galáxias pequenas, com uma estrela muito brilhante, de pontas compridas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2203a/",
+    "credit": "NASA, ESA, B. Welch (JHU), D. Coe (STScI), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2019",
+   "phrase": {
+    "en": "A corner of the same photo. The arrow shows it, on a thin red line.",
+    "pt": "Um canto da mesma foto. A seta mostra: é ela, num fio vermelho."
+   },
+   "alt": {
+    "en": "A thin curved red line between bright galaxies. A white arrow points to a tiny dot on it.",
+    "pt": "Uma linha vermelha fina e curva entre galáxias brilhantes. Uma seta branca aponta para um pontinho nela."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2203b/",
+    "credit": "NASA, ESA, B. Welch (JHU), D. Coe (STScI), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07",
+   "phrase": {
+    "en": "Webb looked again, and it was still there.",
+    "pt": "O Webb olhou de novo, e ela continuava ali."
+   },
+   "alt": {
+    "en": "The red line again, much sharper, full of small dots. One of them has the name Earendel written beside it.",
+    "pt": "A linha vermelha de novo, bem mais nítida, cheia de pontinhos. Um deles tem o nome Earendel escrito ao lado."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/sunrisearc2/",
+    "credit": "NASA, ESA, CSA, D. Coe (AURA/STScI for ESA), Z. Levay (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can we see one single star on the other side of the universe?",
+  "pt": "Dá para ver uma estrela sozinha do outro lado do universo?"
+ },
+ "how": [
+  {
+   "en": "Only with help. A giant group of galaxies stands in front of it, and is so heavy that it bends the light like a lens. The thin red line is a whole galaxy, stretched by that lens. The star is on it, at the very point where the lens is strongest.",
+   "pt": "Só com ajuda. Um grupo gigante de galáxias fica na frente dela, e é tão pesado que entorta a luz como uma lente. O fio vermelho é uma galáxia inteira, esticada por essa lente. A estrela está nele, bem no ponto em que a lente é mais forte."
+  },
+  {
+   "en": "Hubble had it in photos since 2016, and at first nobody knew what it was. The news came out only in 2022. The astronomers called it Earendel. Its light left when the universe was less than a billion years old.",
+   "pt": "O Hubble já tinha fotos dela desde 2016, e no começo ninguém sabia o que era. A notícia só saiu em 2022. Os astrônomos a chamaram de Earendel. A luz dela saiu quando o universo tinha menos de um bilhão de anos."
+  },
+  {
+   "en": "Is it really one star? The first studies say yes, or a pair. Two studies of 2025 doubt it: it may be a small group of many stars, very close together. The question is still open: https://arxiv.org/abs/2504.08879 and https://arxiv.org/abs/2507.05483",
+   "pt": "É mesmo uma estrela só? Os primeiros estudos dizem que sim, ou um par. Dois estudos de 2025 duvidam: pode ser um grupinho de muitas estrelas, bem juntas. A pergunta continua aberta: https://arxiv.org/abs/2504.08879 e https://arxiv.org/abs/2507.05483"
+  },
+  {
+   "en": "The first two are pieces of one picture, which joins images of 2016 and 2019. The arrow and the name come from the original pictures. The day of the Webb photo is not on its page: the first images of this place in its archive are from 30 July 2022. We cut the photos and made them smaller.",
+   "pt": "As duas primeiras são pedaços de uma imagem só, que junta fotos de 2016 e 2019. A seta e o nome já vêm nas imagens originais. O dia da foto do Webb não está na página: no arquivo dele, as primeiras imagens deste lugar são de 30 de julho de 2022. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

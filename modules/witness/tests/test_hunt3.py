@@ -96,3 +96,15 @@ def test_the_cut_cannot_be_chosen_after_the_hunt_is_open(tmp_path, monkeypatch):
 
 def test_the_loose_ends_are_the_two_of_hunt_2():
     assert {s["name"] for s in hunt3.loose_ends()} == {"2021wlw", "2020cyj"}
+
+
+def test_what_the_photos_say_about_the_film_of_2021wlw():
+    def shot(utc: str, hit: bool, could_see: float) -> dict:
+        return {"utc": utc, "hit": hit, "could_see": could_see}
+
+    early, late = "2021-08-18 13:44", "2021-08-19 06:00"
+    assert hunt3.film_verdict([shot(late, True, 19.0)]) == "the light in the film is real"
+    assert hunt3.film_verdict([shot(late, False, 20.1)]) == "the light in the film is not the supernova"
+    assert hunt3.film_verdict([shot(late, False, 20.0)]) == "not settled"
+    assert hunt3.film_verdict([shot(early, True, 21.0)]) == "not settled"  # outside the hours of the film's light
+    assert hunt3.film_verdict([]) == "not settled"

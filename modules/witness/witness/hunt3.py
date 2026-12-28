@@ -32,6 +32,7 @@ RULE, LIST = HUNTS / "nearby-supernovas-2.md", HUNTS / "nearby-supernovas-2-list
 PHOTOS, AGAIN = HUNTS / "nearby-supernovas-2-photos.csv", HUNTS / "nearby-supernovas-2-again.csv"
 CUT, RESULTS, LOOSE_ENDS = HUNTS / "nearby-supernovas-2-cut.json", HUNTS / "nearby-supernovas-2-results.csv", HUNTS / "nearby-supernovas-2-loose-ends.csv"
 FIELDS, TWICE = [*hunt.FIELDS, "sum"], ["turn", *hunt.FIELDS, "sum"]
+FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 2021wlw: when the film has light, and what a ZTF photo must see to deny it
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
 BTS, BTS_SUM = tns.HOME / "cache" / "tess" / "bts.csv", "df2891059cd2"
 HOW_MANY, PEAKS = 250, ("2019-06-15", "2025-06-30")
@@ -226,10 +227,23 @@ def choose_cut() -> None:
 
 
 def write(path: Path, table: list[dict]) -> None:
+    if not table:
+        print("nothing to write in", path.name)
+        return
     with path.open("w", encoding="utf8", newline="") as f:
         out = csv.DictWriter(f, table[0], lineterminator="\n")
         out.writeheader()
         out.writerows(table)
+
+
+def film_verdict(photos: list[dict]) -> str:
+    """The table of the rule for SN 2021wlw. Each photo has `utc`, `hit` and `could_see`."""
+    inside = [p for p in photos if FILM_LIGHT[0] <= p["utc"] <= FILM_LIGHT[1]]
+    if any(p["hit"] for p in inside):
+        return "the light in the film is real"
+    if any(p["could_see"] >= FILM_LIMIT for p in inside):
+        return "the light in the film is not the supernova"
+    return "not settled"
 
 
 def judge() -> None:
@@ -245,11 +259,16 @@ def judge() -> None:
     print(dict(Counter(r["verdict"] for r in table)))
     ends = [s["name"] for s in loose_ends()]
     marked = hunt.signals([dict(r) for r in good if r["name"] in ends])
-    write(LOOSE_ENDS, [{"name": r["name"], "utc": Time(float(r["mjd"]), format="mjd").iso[:16], "days": r["days"], "band": r["band"], "exposure": r["exposure"], "signal": round(r["snr"], 1), "away": r["away"],
-                        "could_see": round(float(hunt.ZERO - 2.5 * np.log10(5 * float(r["noise"]) * r["restless"])), 1)} for r in sorted(marked, key=lambda r: (r["name"], float(r["mjd"]))) if r["window"] == "hunt"])
-    shaky = {r["name"] for r in hunt.hits(marked, "B", FIRST_CUT)}
+    before = {key_of(r) for r in hunt.hits(marked, "hunt", cut)}
+    photos = [{"name": r["name"], "utc": Time(float(r["mjd"]), format="mjd").iso[:16], "days": r["days"], "band": r["band"], "exposure": r["exposure"], "signal": round(r["snr"], 1), "away": r["away"], "hit": key_of(r) in before,
+               "could_see": round(float(hunt.ZERO - 2.5 * np.log10(5 * float(r["noise"]) * r["restless"])), 1)} for r in sorted(marked, key=lambda r: (r["name"], float(r["mjd"]))) if r["window"] == "hunt"]
+    write(LOOSE_ENDS, photos)
+    shaky, lacking = {r["name"] for r in hunt.hits(marked, "B", FIRST_CUT)}, missing(loose_ends(), windows)
     for line in hunt.judged(loose_ends(), good, cut, windows):
-        print(line, "RESTLESS SPOT" if line["name"] in shaky else "", "NOT COMPLETE" if line["name"] in missing(loose_ends(), windows) else "")
+        name = line["name"]
+        print(line, "RESTLESS SPOT" if name in shaky else "", "NOT COMPLETE" if name in lacking else "")
+        if name == "2021wlw":
+            print("SN 2021wlw:", film_verdict([p for p in photos if p["name"] == name]))
 
 
 def progress() -> None:

@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2005-09-26",
+   "phrase": {
+    "en": "Full of holes, like a sponge. But it is a moon of Saturn.",
+    "pt": "Cheia de buracos, como uma esponja. Mas é uma lua de Saturno."
+   },
+   "alt": {
+    "en": "A moon in the shape of a potato, covered with deep holes",
+    "pt": "Uma lua em forma de batata, coberta de buracos fundos"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA07740",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2010-11-28",
+   "phrase": {
+    "en": "Five years later, seen from the side, with the Sun on one edge only.",
+    "pt": "Cinco anos depois, vista de lado, com o Sol só em uma beirada."
+   },
+   "alt": {
+    "en": "A thin lit slice of the same moon, with a rough edge",
+    "pt": "Uma fatia iluminada da mesma lua, com a borda toda áspera"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA12748",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2015-05-31",
+   "phrase": {
+    "en": "The goodbye: the last time the probe passed close to it.",
+    "pt": "A despedida: a última vez que a sonda passou perto dela."
+   },
+   "alt": {
+    "en": "The whole moon, grey, long and full of holes",
+    "pt": "A lua inteira, cinza, comprida e cheia de buracos"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA17193",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Is this a sponge or a moon?",
+  "pt": "Isto é uma esponja ou uma lua?"
+ },
+ "how": [
+  {
+   "en": "It is a moon. It is called Hyperion, it goes around Saturn, and it is about 360 km long. It is so light for its size that a good part of the inside must be empty.",
+   "pt": "É uma lua. Ela se chama Hipérion, gira em volta de Saturno e tem uns 360 km de comprimento. É tão leve para o tamanho que tem que boa parte por dentro deve ser vazia."
+  },
+  {
+   "en": "The holes are craters, made by rocks that fell there. On a hard moon, a hit throws rock and dust all around and covers the old holes. On this one, the ground sinks like foam, and the little that jumps escapes to space. So the holes stay deep and clean.",
+   "pt": "Os buracos são crateras, feitas por pedras que caíram ali. Em uma lua dura, a batida joga pedra e poeira em volta e cobre os buracos antigos. Nesta, o chão afunda como espuma, e o pouco que pula escapa para o espaço. Por isso os buracos ficam fundos e limpos."
+  },
+  {
+   "en": "In the first photo the colours are stronger than in real life, to show differences in the ground. The other two are in black and white. The three are from the Cassini probe.",
+   "pt": "Na primeira foto as cores estão mais fortes do que na vida real, para mostrar diferenças no chão. As outras duas são em preto e branco. As três são da sonda Cassini."
+  }
+ ]
+}

@@ -1,9 +1,11 @@
 /** Writes the words into the HTML at build time, so every page reads before any script runs. */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { parse } from 'yaml';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
+import { nightLink, type Night } from './src/today/night.ts';
+import { both, collectedHtml, dated, dayName, esc, inOrder, PROJECT, storyHtml, storyLink, type DailyIndex, type Day, type Story } from './src/today/story.ts';
 
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
 type Id = (typeof MODULES)[number];
@@ -38,9 +40,21 @@ export function score(id: Id, claims = readClaims()): Score {
   return { searched: readContent(id).hunt.searched, candidates: ours.length, confirmed: ours.filter((c) => c.confirmed_by?.length).length };
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
-const LANG = `<button class="pill lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">Português</span><span data-l="pt" lang="en">English</span></button>`;
+const DAILY = 'public/daily';
+/** The latest story of each project. Null when the robot has brought nothing: then the home page goes from the first screen to the projects. */
+export function readToday(): { day: string; last: string | null; stories: Story[]; night: Night | null } | null {
+  if (!existsSync(resolve(root, DAILY, 'index.json'))) return null;
+  const { days, last } = JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex;
+  const all = days.slice(0, 13).map((day) => JSON.parse(read(`${DAILY}/${day}.json`)) as Day);
+  if (!all.length) return null;
+  const stories = MODULES.flatMap((id) => all.flatMap((d) => d.stories).find((s) => s.project === id) ?? []);
+  return { day: days[0]!, last, night: all.find((d) => d.night)?.night ?? null, stories: inOrder(stories) };
+}
+
+/** The bar of every page: where things are, and the way to help always in sight. The home page has all three, so there the words only move the page. */
+const topBar = (home = false, today = '/today/') => `<nav class="top"><a class="brand" href="/">Old Light</a>
+  <a href="${today}">${both({ en: 'Today', pt: 'Hoje' })}</a><a href="${home ? '' : '/'}#projects">${both({ en: 'Projects', pt: 'Projetos' })}</a><a class="join" href="${home ? '' : '/'}#help">${both({ en: 'Help', pt: 'Ajudar' })}</a>
+  <button class="lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">PT<span class="vh"> Português</span></span><span data-l="pt" lang="en">EN<span class="vh"> English</span></span></button></nav>`;
 
 function head(title: Text, description: string, path: string): string {
   return `<meta charset="utf-8">
@@ -56,8 +70,8 @@ function head(title: Text, description: string, path: string): string {
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
-<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q;try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang")}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
-<link rel="stylesheet" href="/src/shared/site.css">`;
+<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q=new URLSearchParams(location.search).get("lang"),k="old-light-lang";try{q?localStorage.setItem(k,/^pt/i.test(q)?"pt":"en"):q=localStorage.getItem(k)}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
+<link rel="stylesheet" href="/src/shared/site.css">${path && path !== 'today/' ? '' : '\n<link rel="stylesheet" href="/src/today/today.css">'}${path ? '' : '\n<link rel="stylesheet" href="/src/pages/home.css">'}`;
 }
 
 /** What each page counts, for the sum on the home page. */
@@ -70,16 +84,6 @@ const MANY: Record<Id, Text> = {
 };
 const list = (all: string[], and: string) => (all.length > 1 ? `${all.slice(0, -1).join(', ')} ${and} ${all.at(-1)}` : (all[0] ?? ''));
 
-/** Star labels in the hero: which star of the Southern Cross opens which module. */
-const STARS: { id: Id; left?: true; text: Text }[] = [
-  { id: 'stars', left: true, text: { en: '130-year star', pt: 'Estrela de 130 anos' } },
-  { id: 'witness', left: true, text: { en: 'The witness', pt: 'Testemunha' } },
-  { id: 'planets', text: { en: 'Planet in doubt', pt: 'Planeta em dúvida' } },
-  { id: 'asteroids', text: { en: 'Hidden asteroid', pt: 'Asteroide escondido' } },
-  { id: 'worlds', text: { en: 'New crater', pt: 'Cratera nova' } },
-];
-
-const BRAND = '<a class="brand" href="/">Old Light</a>';
 const canvas = '<canvas aria-hidden="true"></canvas>';
 const SEALS: Record<Seal, Text> = {
   known: { en: 'already known', pt: 'já conhecido' },
@@ -87,24 +91,55 @@ const SEALS: Record<Seal, Text> = {
   'possible-error': { en: 'possible error', pt: 'possível erro' },
 };
 
-/** A card is one big link: the picture that moves, and the question. */
-function card(id: Id): string {
-  const c = readContent(id), example = c.examples[0]!;
+/** What each project does, in one sentence that needs no astronomy. */
+const DOES: Record<Id, Text> = {
+  planets: { en: 'We read the lists of known planets, and point to numbers that cannot be right.', pt: 'Lemos as listas de planetas conhecidos e apontamos números que não podem estar certos.' },
+  witness: { en: 'We look for stars that were already exploding in a photo before anybody noticed.', pt: 'Procuramos estrelas que já explodiam em uma foto antes de alguém notar.' },
+  stars: { en: 'We follow stars for 130 years, from glass plates to the photos of today.', pt: 'Seguimos estrelas por 130 anos, das chapas de vidro às fotos de hoje.' },
+  asteroids: { en: 'We add up old photos until a rock too faint for one photo shows up.', pt: 'Somamos fotos antigas até surgir uma pedra apagada demais para uma foto só.' },
+  worlds: { en: 'We compare photos of the same place on the Moon, years apart, and mark what changed.', pt: 'Comparamos fotos do mesmo lugar da Lua, com anos de distância, e marcamos o que mudou.' },
+};
+/** One project: the picture that moves, and its words. The whole card is one link. */
+function card(id: Id, words: string): string {
+  const example = readContent(id).examples[0]!;
   return `<a class="s card" id="${id}" href="/${id}/" data-scene="${id}" data-example="${example}" style="--glass:${readExample(id, example).glass}">
   <div class="stage">${canvas}</div>
-  <h2 class="txt">${both(c.question)}</h2>
+  ${words}
 </a>`;
 }
+/** On the home page: the name of the project, what it does and how far it got. */
+function project(id: Id, n: Score): string {
+  const { what } = readContent(id).hunt, found = foundIn(id);
+  const far: Text = {
+    en: `Looked at ${number(n.searched).en} ${what.en} so far. ${found.en}:\u00a0${n.candidates}`,
+    pt: `Já olhamos ${number(n.searched).pt} ${what.pt}. ${found.pt}:\u00a0${n.candidates}`,
+  };
+  return card(id, `<div class="txt"><h3>${both(PROJECT[id])}</h3><p>${both(DOES[id])}</p><p class="far">${both(far)}</p></div>`);
+}
 
-/** The door to "Adopt an asteroid". It is not a module, so it has no example of its own: the card shows the known one. */
-const adoptCard = () => `<a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
-  <div class="stage">${canvas}</div>
-  <h2 class="txt">${both({ en: 'Want to look for an asteroid with us?', pt: 'Quer procurar um asteroide com a gente?' })}</h2>
-</a>`;
+const TRY = `${REPO}/issues/new?template=`;
+/** Every way to help that exists today, and what each one asks from the person. */
+const ways = (confirmed: number): { what: Text; how: Text; url: string }[] => [
+  { what: { en: 'Suggest an old photo', pt: 'Sugira uma foto antiga' }, how: { en: 'Is there a place, a night or a photo that we should look at?', pt: 'Tem um lugar, uma noite ou uma foto que devemos olhar?' }, url: `${TRY}idea.yml` },
+  { what: { en: 'Try to knock a finding down', pt: 'Tente derrubar um achado' }, how: { en: `For people who know some astronomy.${confirmed ? '' : ' Nobody outside has checked them yet.'}`, pt: `Para quem entende um pouco de astronomia.${confirmed ? '' : ' Ninguém de fora conferiu ainda.'}` }, url: `${TRY}check-a-finding.yml` },
+  { what: { en: 'Tell us what is wrong or hard to follow', pt: 'Avise o que está errado ou confuso' }, how: { en: 'A picture that says nothing to you also counts.', pt: 'Imagem que não diz nada para você também conta.' }, url: `${TRY}something-wrong.yml` },
+  { what: { en: 'Work on the code', pt: 'Mexa no código' }, how: { en: 'Everything is open, with a guide for the first step.', pt: 'Tudo é aberto, com um guia para o primeiro passo.' }, url: `${REPO}/blob/main/.github/CONTRIBUTING.md` },
+];
+const helpHtml = (confirmed: number) => `<section class="help" id="help">
+  <div class="intro"><h2>${both({ en: 'Help us search', pt: 'Ajude a procurar' })}</h2><p>${both({ en: 'The easiest way takes less than a minute and asks for no account.', pt: 'O jeito mais fácil leva menos de um minuto e não pede cadastro.' })}</p></div>
+  <a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
+    <div class="stage">${canvas}</div>
+    <div class="txt"><h3>${both({ en: 'Look for an asteroid', pt: 'Procure um asteroide' })}</h3><p>${both({ en: 'Watch old photos add up and say if you see a dot. As far as we know, nobody has looked there before.', pt: 'Veja fotos antigas se somando e diga se aparece um ponto. Até onde sabemos, ninguém olhou ali antes.' })}</p><span class="pill big-go">${both({ en: 'Start', pt: 'Começar' })}</span></div>
+  </a>
+  <div class="ways"><h3>${both({ en: 'Other ways, on GitHub', pt: 'Outros jeitos, pelo GitHub' })}</h3><p>${both({ en: 'These ask for a free GitHub account.', pt: 'Estes pedem uma conta gratuita no GitHub.' })}</p>
+  <ul>${ways(confirmed).map((x) => `<li><a href="${esc(x.url)}"><b>${both(x.what)}</b><span>${both(x.how)}</span></a></li>`).join('')}</ul></div>
+</section>`;
 
 const number = (n: number): Text => ({ en: n.toLocaleString('en-US'), pt: n.toLocaleString('pt-BR') });
 const ERRORS: Text = { en: 'Possible errors', pt: 'Possíveis erros' };
 const CANDIDATES: Text = { en: 'Candidates', pt: 'Candidatos' };
+/** In Planets, "candidate" already means a planet nobody confirmed. */
+const foundIn = (id: Id) => (id === 'planets' ? ERRORS : CANDIDATES);
 const scoreboard = (n: Score, what: Text, found: Text): Text[] => [
   { en: `We searched ${number(n.searched).en} ${what.en}.`, pt: `Procuramos em ${number(n.searched).pt} ${what.pt}.` },
   { en: `${found.en}:\u00a0${number(n.candidates).en}.`, pt: `${found.pt}:\u00a0${number(n.candidates).pt}.` },
@@ -115,8 +150,8 @@ const link = (label: Text, url: string, credit?: string) =>
   `<li><a href="${esc(url)}">${both(label)}</a>${credit ? `<p class="credit" lang="en">${esc(credit)}</p>` : ''}</li>`;
 
 function home(): string {
-  const claims = readClaims();
-  const sum = MODULES.map((id) => score(id, claims)).reduce((x, y) => ({
+  const claims = readClaims(), scores = Object.fromEntries(MODULES.map((id) => [id, score(id, claims)])) as Record<Id, Score>;
+  const sum = Object.values(scores).reduce((x, y) => ({
     searched: x.searched + y.searched, candidates: x.candidates + y.candidates, confirmed: x.confirmed + y.confirmed,
   }));
   // Only what has been searched so far
@@ -130,23 +165,37 @@ function home(): string {
     en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. The button "How do we know?" tells where the data comes from and how it could be wrong.',
     pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. O botão "Como sabemos?" conta de onde vêm os dados e como eles podem estar errados.',
   };
-  return `<header class="s hero" id="top" data-scene="home">
+  const today = readToday();
+  const [first, ...others] = today?.stories ?? [];
+  const also = !today ? [] : [...others.map((x) => storyLink(x, '/daily/', today.day)), ...(today.night ? [nightLink(today.night)] : [])];
+  const stories = !today || !first ? '' : `<section class="today" id="today">
+  <header class="intro"><h2 data-day="${today.day}"><span class="is-today">${both({ en: 'Today, ', pt: 'Hoje, ' })}</span>${both(dayName(today.day))}</h2>
+  <p>${both({ en: 'Every day a robot looks for news in the archives of the telescopes, and tells it in three photos: before, after and now.', pt: 'Todo dia, um robô procura novidade nos arquivos dos telescópios e conta em três fotos: antes, depois e agora.' })}</p>
+  ${collectedHtml(today.last)}</header>
+  ${storyHtml(first, { base: '/daily/', day: today.day })}
+  ${also.length ? `<div class="more-today"><h3 data-day="${today.day}">${dated({ en: 'Also today', pt: 'Também hoje' }, { en: 'More stories', pt: 'Mais histórias' })}</h3><ul>${also.join('')}</ul></div>` : ''}
+</section>
+`;
+  const news = stories ? '#today' : '/today/';
+  return `${topBar(true, news)}<header class="s hero" id="top" data-scene="home">
   <div class="layer old">
-    <p class="where">${both({ en: 'Southern Cross. A drawing, with the real star positions', pt: 'Cruzeiro do Sul. Desenho, com as posições reais das estrelas' })}</p>
-    ${STARS.map((s, i) => `<a class="star${s.left ? ' l' : ''}" data-i="${i}" href="/${s.id}/">${both(s.text)}</a>`).join('\n    ')}
-    <h1 class="pair"><span>Old</span> <span>Light</span></h1>
-    <p class="pair line"><span>${both({ en: 'The light is old.', pt: 'A luz é antiga.' })}</span> <span>${both({ en: 'The discovery is new.', pt: 'A descoberta é nova.' })}</span></p>
-    <p class="pair hint"><span>${both({ en: 'Drag', pt: 'Arraste' })}</span> <span>${both({ en: 'the light', pt: 'a luz' })}</span></p>
+    <p class="pair name"><span>Old</span> <span>Light</span></p>
+    <div class="say"><h1>${both({ en: 'We look for new things in old photos of space.', pt: 'Procuramos coisas novas em fotos antigas do espaço.' })}</h1>
+    <p>${both({ en: 'Telescopes have taken millions of photos, and nobody has looked for everything in them. You can help.', pt: 'Os telescópios já tiraram milhões de fotos, e ninguém procurou tudo o que há nelas. Você pode ajudar.' })}</p>
+    <p class="do"><a class="pill main" href="/adopt/">${both({ en: 'Look for an asteroid', pt: 'Procurar um asteroide' })}</a><a class="pill" href="${news}" data-day="${today?.day ?? ''}">${dated({ en: 'See what is new today', pt: 'Ver a novidade de hoje' }, { en: 'See the latest news', pt: 'Ver as novidades' })}</a></p></div>
+    <p class="drawn">${both({ en: 'The Southern Cross, in a drawing', pt: 'O Cruzeiro do Sul, em desenho' })}</p>
   </div>
   <div class="stage">${canvas}</div>
-  <div class="bar">${LANG}</div>
 </header>
 <main>
+${stories}<section class="projects" id="projects">
+<div class="intro"><h2>${both({ en: 'What we are looking for', pt: 'O que estamos procurando' })}</h2><p>${both({ en: 'Five projects, one idea: the photo already exists, and somebody has to look at it again. Open one to see it move.', pt: 'Cinco projetos, uma ideia: a foto já existe, e alguém precisa olhar de novo. Abra um para ver as fotos se mexendo.' })}</p></div>
 <div class="cards">
-${MODULES.map(card).join('\n')}
-${adoptCard()}
+${MODULES.map((id) => project(id, scores[id])).join('\n')}
 </div>
-<p class="total">${total.map(both).join(' ')}</p>
+<p class="total">${total.map(both).join(' ')} <a data-l="en" href="${REPO}#what-we-have-found-so-far">See all of them</a><a data-l="pt" lang="pt-BR" href="${REPO}/blob/main/README.pt-BR.md#o-que-já-achamos">Ver todos</a></p>
+</section>
+${helpHtml(sum.confirmed)}
 </main>
 <footer>
   <div>
@@ -156,6 +205,8 @@ ${adoptCard()}
   </div>
   <ul>
     ${link({ en: 'Code and data on GitHub', pt: 'Código e dados no GitHub' }, REPO)}
+    ${link({ en: 'Where the photos and data come from', pt: 'De onde vêm as fotos e os dados' }, `${REPO}/blob/main/DATA.md`)}
+    ${link({ en: 'The stories of other days', pt: 'As histórias de outros dias' }, '/today/')}
   </ul>
 </footer>`;
 }
@@ -184,7 +235,7 @@ const HOW: Text = { en: 'How do we know?', pt: 'Como sabemos?' };
 function example(id: Id, name: string, i: number): string {
   const x = readExample(id, name), h = i ? 'h2' : 'h1';
   return `<section class="s ex" id="${name}" data-scene="${id}" data-example="${name}" data-seconds="${x.clipSeconds}" style="--glass:${x.glass}">
-  <div class="layer old">${BRAND}<div class="txt">
+  <div class="layer old"><div class="txt">
     <${h}>${both(x.phrase)}</${h}>
     <div class="go"><span class="seal ${x.seal}">${both(SEALS[x.seal])}</span><button class="pill" type="button" data-action="how">${both(HOW)}</button></div>
     ${NEXT}
@@ -196,11 +247,10 @@ function example(id: Id, name: string, i: number): string {
 
 function modulePage(id: Id): string {
   const c = readContent(id), next = MODULES[(MODULES.indexOf(id) + 1) % MODULES.length]!;
-  const found = id === 'planets' ? ERRORS : CANDIDATES; // there, "candidate" already means a planet nobody confirmed
   const nth = (i: number): Text => ({ en: `Example ${i + 1}`, pt: `Exemplo ${i + 1}` });
-  return `<div class="bar">
+  return `${topBar()}
+<div class="bar">
   <button class="pill watch" type="button" data-action="watch" aria-pressed="false"><span class="off">${both({ en: 'Just watch', pt: 'Contemplar' })}</span><span class="on">${both({ en: 'Stop', pt: 'Parar' })}</span></button>
-  ${LANG}
 </div>
 <nav class="dots">
   ${[...c.examples.map((name, i) => [name, nth(i)] as const), ['end', { en: 'Scoreboard', pt: 'Placar' }] as const].map(([name, t]) => `<a href="#${name}"><span class="vh">${both(t)}</span></a>`).join('')}
@@ -209,19 +259,21 @@ function modulePage(id: Id): string {
 <main class="parade">
 ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 <section class="end" id="end">
-  ${BRAND}
   <div class="score">
-    ${scoreboard(score(id), c.hunt.what, found).map((t) => `<p>${both(t)}</p>`).join('\n    ')}
+    ${scoreboard(score(id), c.hunt.what, foundIn(id)).map((t) => `<p>${both(t)}</p>`).join('\n    ')}
     <p class="more"><a href="${REPO}/blob/main/${c.hunt.record}">${both({ en: 'Everything we searched', pt: 'Tudo o que procuramos' })}</a> <a href="${REPO}">${both({ en: 'Code and data', pt: 'Código e dados' })}</a></p>
   </div>
-  ${card(next)}
+  ${card(next, `<h2 class="txt">${both(readContent(next).question)}</h2>`)}
 </section>
 </main>`;
 }
 
+/** The days before. The browser writes the stories, from the files that the robot left. */
+const daysPage = () => `${topBar()}
+<main class="today" id="day"></main>`;
+
 /** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
-const adoptPage = () => `<div class="bar">${LANG}</div>
-${BRAND}
+const adoptPage = () => `${topBar()}
 <main class="adopt"></main>`;
 
 export function pages(): Plugin {
@@ -246,12 +298,15 @@ export function pages(): Plugin {
           const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
           return place('adopt/', words.title, words.description.en, adoptPage());
         }
+        if (basename(dirname(filename)) === 'today') {
+          return place('today/', { en: 'Before, after, now | Old Light', pt: 'Antes, depois, agora | Old Light' }, 'The stories of each day in three photos: before, after, now.', daysPage());
+        }
         const id = MODULES.includes(dir) ? dir : null;
         const c = id && readContent(id);
         const title: Text = c
           ? { en: `${c.question.en} | Old Light`, pt: `${c.question.pt} | Old Light` }
           : { en: 'Old Light. New discoveries.', pt: 'Old Light. Luz antiga, descobertas novas.' };
-        const description = c ? readExample(id, c.examples[0]!).story[0]!.en : 'Five scenes that look for new things in photos and data that already exist. Drag the light: old on the left, new on the right.';
+        const description = c ? readExample(id, c.examples[0]!).story[0]!.en : 'We look for new things in old photos of space. Telescopes have taken millions of photos, and nobody has looked for everything in them. You can help.';
         return place(id ? `${id}/` : '', title, description, id ? modulePage(id) : home());
       },
     },

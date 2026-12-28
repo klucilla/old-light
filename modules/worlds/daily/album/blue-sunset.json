@@ -1,0 +1,93 @@
+{
+ "label": "story",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1997-07",
+   "raw": "https://images-assets.nasa.gov/image/PIA01547/PIA01547~orig.jpg",
+   "crop": [
+    0.815,
+    0.5,
+    0.36
+   ],
+   "phrase": {
+    "en": "The Sun goes down on Mars, seen by a probe on the ground. The sky is brown, and then blue.",
+    "pt": "O Sol se põe em Marte, visto por uma sonda no chão. O céu é marrom, e ali fica azul."
+   },
+   "alt": {
+    "en": "A small bright Sun near dark hills, with a pale blue glow in a brown sky",
+    "pt": "Um Sol pequeno e brilhante perto de morros escuros, com um clarão azul-claro no céu marrom"
+   },
+   "source": {
+    "name": "NASA, Mars Pathfinder",
+    "url": "https://images.nasa.gov/details/PIA01547",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2005-05-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA07997/PIA07997~orig.jpg",
+   "crop": [
+    0.57,
+    0.62,
+    0.82
+   ],
+   "phrase": {
+    "en": "Years later, a robot on wheels, in another place. Around the Sun, blue again.",
+    "pt": "Anos depois, um robô de rodas, em outro lugar. Em volta do Sol, azul de novo."
+   },
+   "alt": {
+    "en": "A small white Sun over a dark horizon, with a wide blue glow in a brown sky",
+    "pt": "Um Sol pequeno e branco sobre o horizonte escuro, com um clarão azul no céu marrom"
+   },
+   "source": {
+    "name": "NASA, Spirit",
+    "url": "https://images.nasa.gov/details/PIA07997",
+    "credit": "NASA/JPL/Texas A&M/Cornell"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2015-04-15",
+   "raw": "https://images-assets.nasa.gov/image/PIA19400/PIA19400~orig.jpg",
+   "crop": [
+    0.45,
+    0.52,
+    0.95
+   ],
+   "phrase": {
+    "en": "Ten years later, another robot. Blue once more.",
+    "pt": "Dez anos depois, outro robô. Azul outra vez."
+   },
+   "alt": {
+    "en": "The white Sun touching a hill, in a blue and grey sky",
+    "pt": "O Sol branco encostando em um morro, em um céu azul e cinza"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA19400",
+    "credit": "NASA/JPL-Caltech/MSSS/Texas A&M Univ."
+   }
+  }
+ ],
+ "question": {
+  "en": "Why is the sunset blue on Mars?",
+  "pt": "Por que o pôr do sol é azul em Marte?"
+ },
+ "how": [
+  {
+   "en": "The air of Mars is full of very fine dust. This dust lets the blue light pass almost straight, and spreads the red and the yellow all over the sky. So the blue stays close to the Sun. It is the opposite of the Earth, where the sunset is red and the sky is blue.",
+   "pt": "O ar de Marte é cheio de uma poeira muito fina. Essa poeira deixa a luz azul passar quase reta e espalha o vermelho e o amarelo pelo céu todo. Por isso o azul fica perto do Sol. É o contrário da Terra, onde o pôr do sol é vermelho e o céu é azul."
+  },
+  {
+   "en": "The three are real photos, from three missions: Pathfinder in 1997, Spirit in 2005 and Curiosity in 2015. The blue would be there for our eyes too. In the second one, the colours are a little stronger than in real life, so do not compare the exact shades.",
+   "pt": "As três são fotos de verdade, de três missões: Pathfinder em 1997, Spirit em 2005 e Curiosity em 2015. O azul também estaria lá para os nossos olhos. Na segunda, as cores estão um pouco mais fortes do que na vida real, então não compare os tons exatos."
+  },
+  {
+   "en": "The first photo is made of four pieces put side by side, and we show one part of it. It was taken on the probe's day 24 on Mars, at the end of July 1997.",
+   "pt": "A primeira foto é feita de quatro pedaços lado a lado, e mostramos uma parte dela. Foi tirada no dia 24 da sonda em Marte, no fim de julho de 1997."
+  }
+ ]
+}

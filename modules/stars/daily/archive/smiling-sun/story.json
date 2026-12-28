@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022-10-24",
+   "phrase": {
+    "en": "Two days before, the Sun had no face.",
+    "pt": "Dois dias antes, o Sol não tinha rosto."
+   },
+   "alt": {
+    "en": "The whole Sun, orange, with a bright rim. Some dark patches on the left, with no clear shape.",
+    "pt": "O Sol inteiro, laranja, com a borda brilhante. Algumas manchas escuras à esquerda, sem forma clara."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2022/10/24/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-10-26",
+   "phrase": {
+    "en": "Then two eyes and a smile showed up.",
+    "pt": "Aí apareceram dois olhos e um sorriso."
+   },
+   "alt": {
+    "en": "The whole Sun, orange, with a bright rim. Three dark patches make two eyes and a smiling mouth.",
+    "pt": "O Sol inteiro, laranja, com a borda brilhante. Três manchas escuras formam dois olhos e uma boca sorrindo."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2022/10/26/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-10-28",
+   "phrase": {
+    "en": "Two days later, the smile was turning away.",
+    "pt": "Dois dias depois, o sorriso já ia virando de lado."
+   },
+   "alt": {
+    "en": "The whole Sun, orange, with a bright rim. The dark mouth moved to the right.",
+    "pt": "O Sol inteiro, laranja, com a borda brilhante. A boca escura foi para a direita."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2022/10/28/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "Why is the Sun smiling?",
+  "pt": "Por que o Sol está sorrindo?"
+ },
+ "how": [
+  {
+   "en": "The Sun is not smiling: our head is very good at finding faces, even in clouds and in power sockets. The eyes and the mouth are three dark places where the Sun's very hot air is thinner and cooler, and lets wind escape into space. By luck, they lined up like a face.",
+   "pt": "O Sol não está sorrindo: a nossa cabeça é que é ótima em achar rostos, até em nuvem e em tomada. Os olhos e a boca são três lugares escuros, onde o ar muito quente do Sol é mais ralo e mais frio, e deixa escapar vento para o espaço. Por sorte, eles se arrumaram como um rosto."
+  },
+  {
+   "en": "The smile moved because the Sun spins: it takes about four weeks to go around once. The dark places are called coronal holes. The wind that leaves them can reach the Earth and light up auroras.",
+   "pt": "O sorriso andou porque o Sol gira: ele leva umas quatro semanas para dar uma volta. Os lugares escuros se chamam buracos coronais. O vento que sai deles pode chegar à Terra e acender auroras."
+  },
+  {
+   "en": "The photos are from the Solar Dynamics Observatory, a NASA satellite, on 24, 26 and 28 October 2022, always a little after noon, universal time. They show ultraviolet light, which our eyes do not see, and NASA painted it orange. We cut the edges. Never look straight at the Sun.",
+   "pt": "As fotos são do Solar Dynamics Observatory, um satélite da NASA, em 24, 26 e 28 de outubro de 2022, sempre pouco depois do meio-dia, no horário universal. Elas mostram luz ultravioleta, que o nosso olho não vê, e a NASA pintou de laranja. Nós cortamos as bordas. Nunca olhe direto para o Sol."
+  },
+  {
+   "en": "Read more: https://svs.gsfc.nasa.gov/5102/",
+   "pt": "Para ler mais: https://svs.gsfc.nasa.gov/5102/"
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "moving-stars",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1951-11",
+   "phrase": {
+    "en": "Nobody knew that this star had a planet.",
+    "pt": "Ninguém sabia que esta estrela tinha um planeta."
+   },
+   "alt": {
+    "en": "Black stars on a light glass plate, with a ring around one of them.",
+    "pt": "Estrelas pretas em uma chapa de vidro clara, com um anel em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1989-10",
+   "phrase": {
+    "en": "38 years later, the star is no longer in its place.",
+    "pt": "38 anos depois, a estrela já saiu do lugar."
+   },
+   "alt": {
+    "en": "The same stars on a later plate. Only the one in the ring has moved. A dashed ring marks where it was.",
+    "pt": "As mesmas estrelas em uma chapa mais nova. Só a do anel andou. Um anel tracejado marca onde ela estava."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-01-19",
+   "phrase": {
+    "en": "The same sky, without the plate. The dashed ring is where it was.",
+    "pt": "O mesmo céu, sem a chapa. O anel tracejado é onde ela estava."
+   },
+   "alt": {
+    "en": "The same piece of sky in a recent photo, with light stars on a dark sky. The star in the ring moved even further.",
+    "pt": "O mesmo pedaço de céu em uma foto recente, com estrelas claras no céu escuro. A estrela do anel andou ainda mais."
+   },
+   "source": {
+    "name": "Zwicky Transient Facility, IRSA",
+    "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW. This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program."
+   }
+  }
+ ],
+ "question": {
+  "en": "Where will it be in another 70 years?",
+  "pt": "Onde ela vai estar daqui a mais 70 anos?"
+ },
+ "how": [
+  {
+   "en": "The star is GJ 1289, 27 light years from us. One planet is known there, found in 2024. GJ 1289 b goes around the star in 112 days.",
+   "pt": "A estrela é GJ 1289, a 27 anos-luz de nós. Conhecemos um planeta ali, achado em 2024. GJ 1289 b dá uma volta na estrela em 112 dias."
+  },
+  {
+   "en": "In the 74 years between the first photo and the last, it moved 71 arcseconds on the sky. The full Moon is 26 times as wide as that. The other stars move too, but they are much farther away and we do not notice it.",
+   "pt": "Nos 74 anos entre a primeira foto e a última, ela andou 71 segundos de arco no céu. A Lua cheia tem 26 vezes essa largura. As outras estrelas também andam, mas estão muito mais longe e a gente não nota."
+  },
+  {
+   "en": "The three photos are real and show the same piece of sky, with north up. The first two are glass plates, where the stars are black. We added the rings, at the place that the catalog of NASA gives for each date.",
+   "pt": "As três fotos são reais e mostram o mesmo pedaço de céu, com o norte para cima. As duas primeiras são chapas de vidro, em que as estrelas são pretas. Os anéis são nossos, no lugar que o catálogo da NASA dá para cada data."
+  },
+  {
+   "en": "The planets cannot be seen in any of them. They were found by what they do to the light of the star. That this star moves has been known for a long time: this is not a find of ours.",
+   "pt": "Os planetas não aparecem em nenhuma delas. Foram achados pelo que fazem com a luz da estrela. Que esta estrela anda já se sabe há muito tempo: não é um achado nosso."
+  }
+ ]
+}

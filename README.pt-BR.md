@@ -58,14 +58,14 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | Dois planetas com a unidade de gravidade trocada no mesmo catálogo. Um deles puxaria com uma força maior que tudo o que existe na natureza | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-eu-gravity-units.yaml) |
 | Nove planetas com a órbita, na tabela da NASA, em raios do Sol, em uma coluna que conta raios da própria estrela. Em sete deles o escorregão já está no artigo | **Possível erro.** Enviado em parte em 27 de dezembro de 2026. A mensagem à NASA espera a resposta da primeira. [Confira](claims/planets-solar-radii.yaml) |
 | Sete números soltos, em dois catálogos, que não são os do artigo | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-single-cells.yaml) |
-| Quatro artigos com um número que não combina com o resto da própria tabela, repetido por um catálogo | **Possível erro.** Enviado em parte em 27 de dezembro de 2026. A mensagem à NASA espera a resposta da primeira. [Confira](claims/planets-paper-tables.yaml) |
+| Cinco artigos com um número que não combina com o resto da própria tabela, repetido por um catálogo | **Possível erro.** Enviado em parte em 27 de dezembro de 2026. A mensagem à NASA espera a resposta da primeira. [Confira](claims/planets-paper-tables.yaml) |
 | Quatro planetas pequenos que o Exoplanet.eu mostra com 8 a 9 vezes a massa de Júpiter. O artigo dá essa massa a outro companheiro, muito mais longe de cada estrela | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-eu-other-companion.yaml) |
 | Três planetas com o tamanho antigo no Open Exoplanet Catalogue. Os autores corrigiram em 2022, e a correção nunca chegou lá | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-old-radii.yaml) |
-| Seis planetas com um dígito errado ou com a vírgula no lugar errado, em dois catálogos. Um deles aparece com um ano de 347 dias, e o artigo tem 547 | **Possível erro.** Ainda não enviado. [Confira](claims/planets-digits.yaml) |
-| 12 planetas, em três catálogos, com um número que é de outra coisa. Um tem a massa do vizinho. Em outro, o tamanho foi parar no lugar da massa | **Possível erro.** Ainda não enviado. [Confira](claims/planets-other-line.yaml) |
+| Sete planetas com um dígito errado ou com a vírgula no lugar errado, em dois catálogos. Um deles aparece com um ano de 347 dias, e o artigo tem 547 | **Possível erro.** Ainda não enviado. [Confira](claims/planets-digits.yaml) |
+| 17 planetas, em três catálogos, com um número que é de outra coisa. Um tem a massa do vizinho. Em outro, o tamanho foi parar no lugar da massa. Em um terceiro, o giro de uma estrela morta virou o ano da companheira | **Possível erro.** Ainda não enviado. [Confira](claims/planets-other-line.yaml) |
 | Dois planetas com um número de antes da correção no Open Exoplanet Catalogue. Um aparece 32% mais longe da estrela do que devia. No outro, o ano está errado em só meio segundo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-before-errata.yaml) |
 | Três planetas da mesma estrela com números de antes da correção no Exoplanet.eu. O mais próximo aparece com 684 °C, e o artigo corrigido diz 442 °C | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-before-erratum.yaml) |
-| Uma estrela vizinha, com planeta, que a NASA lista a 22 anos-luz. Ela está a 11,5. O catálogo de onde o número veio já corrigiu, e a cópia da NASA ainda tem o antigo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-nasa-old-distance.yaml) |
+| Uma estrela vizinha, com planeta, que a NASA lista a 22 anos-luz. Ela está a 11,5. O catálogo de onde o número veio já corrigiu, e a cópia da NASA ainda tem o antigo. O mesmo aconteceu com duas estrelas distantes | **Possível erro.** Ainda não enviado. [Confira](claims/planets-nasa-old-distance.yaml) |
 | 343 planetas em que o peso, no Open Exoplanet Catalogue, é só uma estimativa ou um limite máximo, sem aviso. A NASA avisa, e a cópia perdeu o aviso | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmados por outras pessoas até agora: 0.** Enquanto ninguém de fora do projeto conferir, dizemos "candidato" ou "possível erro", nunca "descoberta".
@@ -79,7 +79,7 @@ Não precisa entender de astronomia. Escreva em português ou em inglês, como p
 | Se você tem | Você pode |
 | --- | --- |
 | Dois minutos | Abrir o site. Se uma imagem não der vontade de perguntar "o que é isso?", [conte qual foi](https://github.com/klucilla/old-light/issues/new?template=something-wrong.yml) |
-| Dois minutos e bons olhos | [Adotar um asteroide](https://oldlight.refute.science/adopt/?lang=pt): ver fotos antigas se somando e dizer se aparece um ponto. Até onde sabemos, ninguém procurou por ele ali antes. Guardamos só o asteroide, a sua resposta e a hora |
+| Menos de um minuto e bons olhos | [Adotar um asteroide](https://oldlight.refute.science/adopt/?lang=pt): ver fotos antigas se somando e dizer se aparece um ponto. Até onde sabemos, ninguém procurou por ele ali antes. Guardamos só o asteroide, a sua resposta e a hora |
 | Uma placa de vídeo | Na [página dos asteroides](https://oldlight.refute.science/asteroids/?lang=pt), abrir **Como sabemos?** e tocar em **Ajudar a procurar**. Por enquanto ela repete a nossa busca e confere. Nada sai do seu aparelho |
 | Uma foto antiga na cabeça | [Contar o que devemos olhar](https://github.com/klucilla/old-light/issues/new?template=idea.yml) |
 | Alguma astronomia | Escolher um achado acima e tentar derrubar. [Conte o que viu](https://github.com/klucilla/old-light/issues/new?template=check-a-finding.yml) |
@@ -157,4 +157,4 @@ No computador, use **Cite this repository**, no lado direito da página do proje
 
 ## Licença
 
-[Apache 2.0](LICENSE) para o código. Fotos e dados seguem a licença da fonte, com link em cada página do site.
+[Apache 2.0](LICENSE) para o código, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) para as nossas tabelas e textos. Fotos e dados seguem a licença da fonte. [O que é de quem](DATA.md), em inglês.

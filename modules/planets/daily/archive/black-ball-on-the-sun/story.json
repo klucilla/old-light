@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "crossings",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1882-12-06",
+   "phrase": {
+    "en": "On a glass plate of 1882, a black ball on the Sun.",
+    "pt": "Em uma chapa de vidro de 1882, uma bola preta no Sol."
+   },
+   "alt": {
+    "en": "An old photo of the Sun, all white, with a small black ball near the edge.",
+    "pt": "Uma foto antiga do Sol, todo branco, com uma bolinha preta perto da borda."
+   },
+   "source": {
+    "name": "U.S. Naval Observatory",
+    "url": "https://commons.wikimedia.org/wiki/File:1882_transit_of_venus.jpg",
+    "credit": "U.S. Naval Observatory"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004-06-08",
+   "phrase": {
+    "en": "It took 122 years to come back.",
+    "pt": "Ela levou 122 anos para voltar."
+   },
+   "alt": {
+    "en": "A round black ball in front of the red and grainy face of the Sun.",
+    "pt": "Uma bola preta e redonda na frente do Sol, vermelho e granulado."
+   },
+   "source": {
+    "name": "NASA, TRACE",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001750",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2012-06-05",
+   "phrase": {
+    "en": "In 2012 it passed again. The next time is in 2117.",
+    "pt": "Em 2012 ela passou de novo. A próxima vez é em 2117."
+   },
+   "alt": {
+    "en": "The black ball enters the orange edge of the Sun.",
+    "pt": "A bola preta entra pela borda laranja do Sol."
+   },
+   "source": {
+    "name": "NASA, SDO",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001744",
+    "credit": "NASA/SDO, HMI"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this black ball in front of the Sun?",
+  "pt": "Que bola preta é essa na frente do Sol?"
+ },
+ "how": [
+  {
+   "en": "It is a whole planet: Venus, almost as large as the Earth. It passed between us and the Sun, and we saw its dark side. The Sun is that much larger.",
+   "pt": "É um planeta inteiro: Vênus, quase do tamanho da Terra. Ele passou entre nós e o Sol, e vimos o lado escuro dele. O Sol é maior assim."
+  },
+  {
+   "en": "It is one of the rarest things that we can put on a calendar. It comes twice, eight years apart, and then takes more than 100 years. After 1882, only in 2004 and 2012. The next one is in 2117.",
+   "pt": "É uma das coisas mais raras que dá para marcar no calendário. Vem duas vezes, com oito anos entre elas, e depois demora mais de 100 anos. Depois de 1882, só em 2004 e 2012. A próxima é em 2117."
+  },
+  {
+   "en": "The three photos are real. The first is a glass plate of the U.S. Naval Observatory, and its thin lines are part of the plate. The other two are from spacecraft, and their colors were chosen afterwards. We only cut a piece of each one.",
+   "pt": "As três fotos são reais. A primeira é uma chapa de vidro do Observatório Naval dos Estados Unidos, e as linhas finas são da chapa. As outras duas são de naves, com cores escolhidas depois. Nós só cortamos um pedaço de cada uma."
+  }
+ ]
+}

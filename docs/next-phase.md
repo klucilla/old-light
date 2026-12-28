@@ -1,5 +1,104 @@
 # Próxima fase
 
+## Página principal nova (28/12/2026)
+
+O texto do dono, sem mudanças. Ele substitui o pedido anterior de abrir o site com "Hoje".
+
+> PÁGINA PRINCIPAL NOVA, antes da PARADA 5
+>
+> A página atual confunde quem chega: não diz o que é o projeto, mistura tudo e esconde os jeitos de ajudar. Isto substitui o pedido anterior de abrir com "Hoje".
+>
+> 1. Em captures/pagina-principal há duas imagens e um patch pronto, feito sobre a 9cbe080. Tipos, 341 testes e build passaram. Os testes e2e não rodaram e precisam ser ajustados. Usem como base, melhorem o código se precisar, mas mantenham a ordem: o que é, novidade de hoje, projetos, como ajudar.
+> 2. O menu do topo (Hoje, Projetos, Ajudar) entra em todas as páginas do site.
+> 3. "A noite que se abriu hoje" sai da principal e continua em /today/. Coloquem uma chamada pequena para ela em "Também hoje".
+> 4. A página diz "todo dia, um robô procura novidade". Só publiquem essa frase quando o robô disparar sozinho pelo relógio. Até lá, digam a data da última coleta.
+> 5. Teste da avó: em 5 segundos, na primeira tela do celular, a pessoa sabe o que é o site e o que pode fazer.
+> 6. Depois de publicar, mandem captures/pagina-principal para a Lixeira.
+>
+> Depois da PARADA 5: "O céu da sua cidade nesta noite", na página Hoje. A pessoa escolhe a cidade em uma lista, e a conta é feita no aparelho dela. Sem pedir localização, sem cadastro e sem chave.
+
+A frase do item 4 mora em `site/pages.ts`, na seção `#today`. Ela entrou depois da primeira coleta marcada "woken by clock" na branch `daily`: o relógio esperou as três horas dele e chamou o robô, sem ninguém. As coletas marcadas "woken by workflow_run" vieram de uma atualização do site, e não valem como prova.
+
+## Depois da queda de energia (28/12/2026)
+
+Texto do dono, copiado sem mudar nada.
+
+> A energia caiu por volta das 12h06 e o PC religou às 12h10. Conferi git, arquivos e tabelas, e não achei nada estragado.
+>
+> 1. Cada sessão confirma que retomou de onde parou. Foto baixada entre 11h55 e 12h06 é baixada de novo antes de virar número.
+> 2. luz-1: confirme que apagar g-261-6, lhs-1478 e lhs-3154 do acervo foi de propósito. Se não foi, recupere do git.
+> 3. Sim, podem apagar captures/mpc, os três arquivos. Mandem para a Lixeira do Windows, sem apagar de vez.
+> 4. O pedido ao MPC está encerrado. A terceira prova fica publicada como está, com o motivo.
+> 5. O robô diário ainda não disparou nenhuma vez pelo relógio. Resolvam antes da PARADA 5.
+>
+> Sigam para a PARADA 5.
+
+O relógio próprio do robô está em [daily.md](daily.md), em "O relógio".
+
+## Respostas do dono (28/12/2026)
+
+Texto do dono, copiado sem mudar nada.
+
+> 1. Servidor do "Adote": SIM. Podem publicar a versão nova do Worker old-light-adopt na minha conta da Cloudflare. Só esse Worker, sem mexer no banco nem em mais nada da conta. Depois confiram /done e a página no celular, sem deixar resposta de teste no banco de verdade. Se algo falhar, voltem para a versão anterior e me contem.
+>
+> 2. luz-4: SIM às três diferenças propostas em 2025-dd1.md: as primeiras 30 fotos, o período de março de 2018 a fevereiro de 2025 sem o limite das 60 melhores, e só fotos em que a etapa 4 tem com o que comparar. O filtro de estrelas fica fora. Os limites para passar não mudam. Registrem o meu sim e enviem a regra antes do sorteio.
+>
+> 3. luz-4, mais uma regra, escrita também antes do sorteio: se a prova passar, o pedido ao MPC só segue com pelo menos 2 posições do 2025 DD1, em noites diferentes, confirmadas pelas duas medidas. Só as confirmadas entram no texto e na tabela. Eu leio o texto de novo antes de enviar.
+>
+> 4. IRSA fora do ar: esperem, com pausas cada vez maiores, e retomem de onde pararam. Nada de consulta pesada lá. A luz-4 e a luz-2 não usam o IRSA ao mesmo tempo.
+>
+> 5. A página "Hoje" vem primeiro. A noite diferente por visitante, na placa de vídeo, fica para depois da PARADA 5: a medição de vocês mostrou que ela quase não ajuda na conta.
+>
+> PARADA 4 e PARADA 5 continuam iguais.
+
+## Vitrine diária (28/12/2026)
+
+Texto do dono, copiado sem mudar nada. O contrato do robô com cada módulo está em [daily.md](daily.md).
+
+> Objetivo: os cinco projetos coletam sozinhos, todo dia, e o site conta uma história nova de cada um: ANTES, DEPOIS, AGORA. O visitante precisa querer voltar amanhã. Vale o teste da avó.
+>
+> A PARADA 4 e a ordem de prioridade de hoje continuam valendo. Começam agora só luz-0 e luz-5, sem conta pesada. As outras entram quando fecharem a busca atual.
+>
+> 1. O ROBÔ
+> - Um workflow diário no GitHub Actions. Só código, sem IA, custo zero e nenhuma chave nova.
+> - O catalog-diary das 09:23 UTC de hoje não tinha rodado até 11:58 UTC. Descubram por quê. O robô novo tenta mais de uma vez por dia, sem repetir trabalho, e o site mostra a data da última coleta. Mais de 36 horas sem coleta vira aviso.
+> - Cada projeto roda separado: se uma fonte cair, as outras quatro saem.
+> - Antes de construir, provem que cada fonte responde de dentro do GitHub. Eu só sei que respondem deste PC. Se alguma não responder, me contem. Não criem tarefa no Windows sem o meu sim.
+> - No máximo 2 conexões por site. Respeitem as regras de cada fonte e deem o crédito.
+> - O repositório já tem 273 MB. As fotos do dia não entram no histórico da main. Sugestão: um branch só delas, com um commit reescrito, e as tabelas guardadas à parte. O site publicado fica bem abaixo de 1 GB.
+>
+> 2. AS CINCO HISTÓRIAS
+> - Planetas: o que mudou nos três catálogos e um possível erro nosso por dia. Agora = o valor de hoje.
+> - Testemunha: as fotos públicas do ZTF abrem 60 dias depois de tiradas (campo ipac_pub_date no IRSA). Todo dia, cruzem a noite que abriu com as supernovas registradas depois dela. Agora = alerta mais recente do ZTF ou do Rubin, pelo ALeRCE.
+> - Estrelas: peguem nos alertas uma estrela que mudou de brilho nesta semana e vejam o que ela fez nas placas de Harvard. Se não houver placa dela, digam.
+> - Asteroides: descoberto ontem ainda não tem órbita boa para procurar em foto antiga. Então revejam todo dia os descobertos nos últimos 6 meses e procurem os que passarem a caber na regra. Fonte: API da NASA/JPL. Agora = onde ele está hoje.
+> - Asteroides, fila do "Adote": quem entra nela não é aberto por nós. O primeiro olhar é do visitante.
+> - Mundos: foto nova do Perseverance, o mesmo lugar visto da órbita e a chegada do robô. A Lua entra quando sair lote novo da LROC, mais ou menos uma vez por mês.
+>
+> 3. O SITE
+> - Página "Hoje", a primeira coisa que se vê: as cinco histórias do dia. Cada uma tem três fotos com data, uma frase por foto e uma pergunta no fim.
+> - "A noite que se abriu hoje": o céu daquela noite, com o que achamos e o que ninguém olhou ainda.
+> - Os dias anteriores ficam guardados, para a pessoa continuar olhando.
+> - "Adote": mostrar "Você é a primeira pessoa a olhar" ou "2 de 5 já olharam". Só quando o servidor confirmar.
+> - Botão da placa de vídeo: uma noite diferente para cada visitante, sem repetir as já feitas. Primeiro meçam se cabe no plano grátis.
+> - Nunca chamem de novo o que é velho. Sem novidade, a página diz isso e mostra uma do acervo, com a etiqueta "do acervo".
+>
+> 4. O QUE O ROBÔ PODE DIZER
+> - Sozinho, ele publica a história e, no máximo, "pista automática, ainda não conferida".
+> - "Candidato" ou "possível erro" só depois dos quatro testes de docs/next-phase.md.
+> - Nada vai para MPC, TNS, VSX, NASA ou outra equipe sem o meu sim.
+>
+> 5. PARA OS CIENTISTAS
+> - Preparem o primeiro release: tabelas, regras, resultados, buscas que não acharam nada e o que é de quem. Confiram o CITATION.cff e a ligação com o Zenodo. Deixem em rascunho: eu leio e clico em Publish. Depois, um por mês.
+> - Façam o rascunho de uma Research Note da AAS com as buscas já fechadas. Confiram antes as regras atuais, inclusive sobre uso de IA. Não enviem.
+>
+> 6. ZTF
+> - A fase atual do ZTF vai até 31/12/2026. Procurem o que vem depois. Escrevam as coletas de modo que o Rubin possa entrar no lugar.
+>
+> Valem as regras do CLAUDE.md, com pesquisa livre em internet, artigos, GitHub e fóruns.
+>
+> PARADA 5: quando a página "Hoje" estiver no ar com as cinco histórias feitas pelo robô. Mostrem no celular e no PC, com o rascunho do release, e parem. Depois disso, o robô precisa rodar 3 dias seguidos sozinho antes de vocês dizerem que está pronto.
+
 ## Rodada 4: mais caçadas e o "Adote"
 
 Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer texto mais antigo, aqui e no `CLAUDE.md`.** O item A foi feito no mesmo dia.
@@ -55,6 +154,8 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
   - três asteroides novos, com órbita de código 0, sorteados só entre os que estavam de 5 a 10 graus da linha da Via Láctea nas fotos, com no máximo duas fotos por noite.
 
   Cada um precisa de pelo menos 5 posições aprovadas nos quatro passos. Os outros limites não mudam. Se não passar, para de vez: o pedido ao MPC não sai, e `hunts/2025-dd1.md` conta por quê.
+
+  **Encerrado em 28/12/2026: a terceira prova não passou.** Dois dos três asteroides passaram. O 45655 teve duas posições além de 3 erros, e o limite era uma. O 2025 DD1 não foi medido, e o pedido ao MPC não sai. [A história inteira](../modules/asteroids/hunts/2025-dd1.md).
 - **Pesquisa liberada para todas as sessões.** As regras estão no `CLAUDE.md`, em "Regras comuns".
 - **luz-5** pode ficar parada. A mancha nova 20-5 da Lua fica só no registro, porque nenhum dos três selos é honesto para ela.
 - Depois, a Rodada 4 segue.

@@ -9,3 +9,18 @@
 *.bin binary
 *.fits binary
 *.ps1 text eol=crlf
+
+# Left out of the release file, which Zenodo keeps for good: pictures with terms of their own. See DATA.md.
+site/public/data/adopt export-ignore
+site/public/data/stars/**/*.webp export-ignore
+site/public/data/witness/**/*.webp export-ignore
+site/public/data/witness/sky.json export-ignore
+site/public/today export-ignore
+docs/media export-ignore
+site/tests/daily/photos export-ignore
+modules/stars/hunts/**/*.png export-ignore
+modules/planets/daily/**/*.webp export-ignore
+modules/witness/daily/**/*.webp export-ignore
+modules/stars/daily/**/*.webp export-ignore
+modules/asteroids/daily/**/*.webp export-ignore
+modules/worlds/daily/**/*.webp export-ignore

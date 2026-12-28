@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2020-07-11",
+   "phrase": {
+    "en": "2020: on foot, you would cross this whole photo in 15 minutes.",
+    "pt": "2020: a pé, você atravessaria esta foto inteira em 15 minutos."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_065431_1985_RED/ESP_065431_1985_RED.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-02-18",
+   "phrase": {
+    "en": "The Sun, the parachute, and a robot falling below them.",
+    "pt": "O Sol, o paraquedas e um robô caindo embaixo deles."
+   },
+   "alt": {
+    "en": "A striped parachute beside the glare of the Sun",
+    "pt": "Um paraquedas listrado ao lado do brilho do Sol"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/EAE_0501_0711407145_376ECM_N0261004EDLC00500_0030LUJ",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2021-12-11",
+   "phrase": {
+    "en": "Small waves of sand in front, and pale stones behind.",
+    "pt": "Ondinhas de areia na frente, e pedras claras atrás."
+   },
+   "alt": {
+    "en": "Ripples of sand and a pile of pale rocks",
+    "pt": "Ondas de areia e um monte de rochas claras"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_0288_0692488133_415ECM_N0090000ZCAM08312_1100LMJ",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which wind drew these waves?",
+  "pt": "Que vento desenhou essas ondas?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 11 July 2020. It shows 1,200 metres of ground from side to side. It was taken in black and white. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. The survey's position for this photo is off by 205 metres here, so we fitted it to the map that guided the landing. We tested this in nine photos taken after the landing: the robot showed up within 12 metres of our ring. Count on an error of up to 30 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 11 de julho de 2020. Ela mostra 1.200 metros de chão, de um lado ao outro. Ela foi tirada em preto e branco. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. A posição que veio com a foto erra por 205 metros aqui, então a encaixamos no mapa que guiou o pouso. Testamos isso em nove fotos tiradas depois do pouso: o robô apareceu a até 12 metros do nosso anel. Conte com um erro de até 30 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 2. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 2. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 11 December 2021, at 07:17 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. This one was chosen by eye.",
+   "pt": "Agora: foto de 11 de dezembro de 2021, às 07:17 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Esta foi escolhida a olho."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 2.81 km since it landed. The photo from orbit is 1 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 2,81 km desde o pouso. A foto da órbita é 1 anos mais velha do que a última."
+  }
+ ]
+}

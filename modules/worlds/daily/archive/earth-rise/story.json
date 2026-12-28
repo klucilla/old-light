@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1968-12-24",
+   "phrase": {
+    "en": "The first people to go around the Moon looked out of the window.",
+    "pt": "As primeiras pessoas que deram a volta na Lua olharam pela janela."
+   },
+   "alt": {
+    "en": "The blue Earth, half lit, above the grey ground of the Moon",
+    "pt": "A Terra azul, metade iluminada, acima do chão cinza da Lua"
+   },
+   "source": {
+    "name": "NASA, Apollo 8",
+    "url": "https://images.nasa.gov/details/as08-14-2383",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2015-10-12",
+   "phrase": {
+    "en": "Now without anybody on board: a probe took this one.",
+    "pt": "Desta vez sem ninguém a bordo: quem tirou foi uma sonda."
+   },
+   "alt": {
+    "en": "The whole blue Earth behind the dark hills of the Moon",
+    "pt": "A Terra azul inteira atrás dos morros escuros da Lua"
+   },
+   "source": {
+    "name": "NASA, Lunar Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000496",
+    "credit": "NASA/GSFC/Arizona State University"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2026-04-06",
+   "phrase": {
+    "en": "People went back there. The Earth was a thin slice, behind the dark Moon.",
+    "pt": "Pessoas voltaram lá. A Terra era uma fatia fina, atrás da Lua escura."
+   },
+   "alt": {
+    "en": "A thin blue and white slice of the Earth, cut on the right by the dark edge of the Moon",
+    "pt": "Uma fatia fina da Terra, azul e branca, cortada à direita pela borda escura da Lua"
+   },
+   "source": {
+    "name": "NASA, Artemis II",
+    "url": "https://images.nasa.gov/details/art002e009280b",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is rising behind the Moon?",
+  "pt": "O que está nascendo atrás da Lua?"
+ },
+ "how": [
+  {
+   "en": "Our house: the Earth. The ground below is the Moon, and the photo was taken by the astronauts of Apollo 8, on Christmas Eve of 1968.",
+   "pt": "A nossa casa: a Terra. O chão embaixo é a Lua, e quem tirou a foto foram os astronautas da Apollo 8, na véspera do Natal de 1968."
+  },
+  {
+   "en": "It was the ship that moved. It came out from behind the Moon, and the Earth appeared. For somebody standing on the Moon, the Earth stays almost still in the sky.",
+   "pt": "Quem andava era a nave. Ela saiu de trás da Lua, e a Terra apareceu. Para quem fica parado na Lua, a Terra quase não sai do lugar no céu."
+  },
+  {
+   "en": "The second image joins two photos taken by the same probe within minutes, one in colour for the Earth and one in black and white for the Moon. The third was taken by the crew of Artemis II.",
+   "pt": "A segunda imagem junta duas fotos da mesma sonda, tiradas com poucos minutos de diferença: uma colorida, para a Terra, e uma em preto e branco, para a Lua. A terceira foi tirada pela tripulação da Artemis II."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016-05-19",
+   "phrase": {
+    "en": "2016: on foot, you would cross this whole photo in 8 minutes.",
+    "pt": "2016: a pé, você atravessaria esta foto inteira em 8 minutos."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_045994_1985_RED/ESP_045994_1985_RED.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-02-18",
+   "phrase": {
+    "en": "Hanging from three cables, a few metres above another world.",
+    "pt": "Pendurado em três cabos, a poucos metros de outro mundo."
+   },
+   "alt": {
+    "en": "The rover hanging from cables over dusty ground",
+    "pt": "O robô pendurado em cabos sobre um chão de poeira"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ESE_0293_0692946267_346ECM_N0090000EDLC00293_0020LUJ",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2021-06-07",
+   "phrase": {
+    "en": "Did somebody pile up these stones? No. Nobody has ever been here.",
+    "pt": "Alguém empilhou essas pedras? Não. Ninguém nunca esteve aqui."
+   },
+   "alt": {
+    "en": "Large rounded boulders on a slope under a pale sky",
+    "pt": "Pedras grandes e redondas numa encosta, sob um céu claro"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_0106_0676351381_534ECM_N0040592ZCAM08072_110085J",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "What could have brought these stones here?",
+  "pt": "O que será que trouxe essas pedras até aqui?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 19 May 2016. It shows 600 metres of ground from side to side. It was taken in black and white. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. The survey's position for this photo is off by 138 metres here, so we fitted it to the map that guided the landing. We tested this in nine photos taken after the landing: the robot showed up within 12 metres of our ring. Count on an error of up to 30 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 19 de maio de 2016. Ela mostra 600 metros de chão, de um lado ao outro. Ela foi tirada em preto e branco. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. A posição que veio com a foto erra por 138 metros aqui, então a encaixamos no mapa que guiou o pouso. Testamos isso em nove fotos tiradas depois do pouso: o robô apareceu a até 12 metros do nosso anel. Conte com um erro de até 30 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 17. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 17. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 7 June 2021, at 12:44 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. This one was chosen by eye.",
+   "pt": "Agora: foto de 7 de junho de 2021, às 12:44 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Esta foi escolhida a olho."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 0.52 km since it landed. The photo from orbit is 5 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 0,52 km desde o pouso. A foto da órbita é 5 anos mais velha do que a última."
+  }
+ ]
+}

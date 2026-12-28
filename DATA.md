@@ -1,0 +1,43 @@
+# What belongs to whom
+
+This project makes very little of what it shows. It reads photos and tables that other people made and shared. This page says who owns each thing in this repository, and on what terms you can use it.
+
+## Ours
+
+| What | Where | Terms |
+| --- | --- | --- |
+| The code | `site/src/`, `tools/`, `.github/`, the Python in `modules/` | [Apache 2.0](LICENSE) |
+| The rules, the results and the texts | `docs/`, `claims/`, the `.md` files in `modules/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Our own columns in the tables: what was searched, the measurements and the verdicts | `modules/*/hunts/` | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+To cite us, use [`CITATION.cff`](CITATION.cff). Please cite the source of the data too: without it there is nothing here.
+
+## Not ours
+
+Our license does not cover any of this. The exact credit sentence of each source is in the `Sources` section of the module's README, and in **How do we know?** on the site.
+
+| What | Where | Whose | Terms we found |
+| --- | --- | --- | --- |
+| Values from three planet catalogs | `modules/planets/snapshot/`, `modules/planets/hunts/` | NASA Exoplanet Archive and ExoFOP. The Extrasolar Planets Encyclopaedia. Open Exoplanet Catalogue | The first two ask for a sentence of credit. Exoplanet.eu is CC BY 4.0. The Open Exoplanet Catalogue is under the MIT license |
+| Names, places and dates of supernovae | `modules/witness/hunts/` | [Transient Name Server](https://www.wis-tns.org/) and the [ZTF Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php), Fremling et al. 2020, Perley et al. 2020, Rehemtulla et al. 2024 | We found no license and no fixed sentence on the pages we read |
+| Small pieces of ZTF photos | `site/public/data/asteroids/`, `modules/witness/tests/` | Zwicky Transient Facility, kept by IRSA | The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) allows any use, with credit |
+| Photos of the Moon and Mars | `site/public/data/worlds/`, `modules/worlds/tests/photos/`, `modules/worlds/daily/` | NASA, and the teams of each camera. Mars from orbit, in the daily stories: the copies of the USGS | Public domain, or CC0, with credit |
+| Measurements from glass plates | `modules/stars/tests/data/`, `modules/stars/hunts/`, `site/public/data/stars/` | DASCH, Harvard | [Credit and citation](https://dasch.cfa.harvard.edu/citing/) |
+| Light and X-rays of two supernovas, in numbers | `site/public/data/witness/`, `modules/witness/hunts/` | TESS, by way of MAST. Swift, by way of HEASARC | NASA asks for a sentence of credit |
+| Known variable stars | `modules/stars/hunts/`, a name and a kind next to each star | VSX, by the AAVSO: Watson, Henden and Price 2006, read in the copy at VizieR | The site of VSX did not answer us in December 2026, so we did not read its terms |
+
+## On GitHub and on the site, but not in the releases
+
+A release goes to Zenodo and stays there for good. So the pictures below, which have terms of their own, are left out of the release file. They stay in the repository and on the site, with their credit. [`.gitattributes`](.gitattributes) has the list, and `python tools/release.py` checks it.
+
+| What | Where | Why it stays out |
+| --- | --- | --- |
+| Stars on the globe | `site/public/data/witness/sky.json` | Hipparcos catalogue, ESA, [CC BY-NC 3.0 IGO](https://creativecommons.org/licenses/by-nc/3.0/igo/deed.en): not for commercial use |
+| Pictures of the glass plates | in `site/public/data/stars/`, `site/public/data/witness/` and `modules/stars/hunts/` | Harvard asks for credit. We found no written license that names the newer plates |
+| Colour photos of the sky | in the same folders of the site | Pan-STARRS, SDSS, SkyMapper and DSS by way of the CDS, under ODbL 1.0. Hubble and Legacy Surveys, under CC BY 4.0, with the credit on the picture |
+| The queue of "Adopt an asteroid" | `site/public/data/adopt/` | The first look belongs to the visitors |
+| The photos of the stories of the five projects, kept ready for the site | `modules/planets/daily/`, `modules/witness/daily/`, `modules/stars/daily/`, `modules/asteroids/daily/`, `modules/worlds/daily/` | Made from the glass plates of Harvard, the Digitized Sky Survey, whose plates [belong to the observatories](https://archive.stsci.edu/dss/copyright.html), and ZTF. The asteroids from close by are pictures of NASA/JPL-Caltech and its partners, [free to use with their credit](https://www.jpl.nasa.gov/jpl-image-use-policy/), and stay out with the plate of the same story. Photos of the Hubble and of ESO are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), the ones of the Solar Dynamics Observatory and of other NASA missions are free to use with their credit, and each story shows it. The texts, the dates and the credits of the stories do go in the release |
+| The map of the sky behind "The night that opened" | `site/public/today/` | 2MASS, by way of the CDS |
+| The pictures of the README, and small ones for the tests of the page | `docs/media/`, `site/tests/daily/photos/` | Made from the ones above |
+
+If something of yours is here and should not be, [tell us](https://github.com/klucilla/old-light/issues/new) and we take it down.

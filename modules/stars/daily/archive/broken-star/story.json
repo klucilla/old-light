@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-that-explodes",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1937-10-08",
+   "phrase": {
+    "en": "Nobody knew what was hiding in this piece of sky.",
+    "pt": "Ninguém sabia o que se escondia neste pedaço de céu."
+   },
+   "alt": {
+    "en": "An old photo in black and white with white dots and nothing special in the middle.",
+    "pt": "Uma foto antiga em preto e branco com pontos brancos e nada de especial no meio."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc29126",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004",
+   "phrase": {
+    "en": "From space, a ring of splinters showed up.",
+    "pt": "Do espaço, apareceu um anel de estilhaços."
+   },
+   "alt": {
+    "en": "A broken ring of thin threads, pink, green and white, among stars, on black.",
+    "pt": "Um anel quebrado de fios finos, rosa, verdes e brancos, entre estrelas, no preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0609a/",
+    "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Robert A. Fesen (Dartmouth College, USA) and James Long (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-11-05",
+   "phrase": {
+    "en": "With another telescope, it looks like a glass ball.",
+    "pt": "Com outro telescópio, parece uma bola de vidro."
+   },
+   "alt": {
+    "en": "A round shell of pink and orange threads and grey smoke, like a glass ball, on a sky full of stars.",
+    "pt": "Uma casca redonda de fios rosa e laranja e fumaça cinza, como uma bola de vidro, num céu cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2330a/",
+    "credit": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where do the pieces of a star fly to?",
+  "pt": "Para onde voam os pedaços de uma estrela?"
+ },
+ "how": [
+  {
+   "en": "To all sides at once. That is why they make a ball. A big star exploded there, and its pieces are still flying today. In them there is oxygen, like the one that we breathe.",
+   "pt": "Para todos os lados ao mesmo tempo. Por isso eles formam uma bola. Uma estrela grande explodiu ali, e os pedaços dela continuam voando. Neles há oxigênio, como o que a gente respira."
+  },
+  {
+   "en": "The light of the explosion reached the Earth in the 1600s. Some pieces go at up to 50 million kilometres per hour: at that speed, the trip from the Earth to the Moon would take about 30 seconds. This is Cassiopeia A, about 11,000 light-years away, and the ball is 10 light-years wide.",
+   "pt": "A luz da explosão chegou à Terra nos anos 1600. Alguns pedaços vão a até 50 milhões de quilômetros por hora: nessa velocidade, a viagem da Terra à Lua levaria uns 30 segundos. Esta é Cassiopeia A, a cerca de 11 mil anos-luz, e a bola tem 10 anos-luz de largura."
+  },
+  {
+   "en": "The first photo is a glass plate of Harvard, MC29126, of 8 October 1937, of the same place: the pieces are too faint for it. The second is from the Hubble Space Telescope, in 2004. The third is from the Webb telescope, on 5 November 2022, in infrared light, which our eyes do not see. The colours were chosen by the teams.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, a MC29126, de 8 de outubro de 1937, do mesmo lugar: os pedaços são fracos demais para ela. A segunda é do telescópio espacial Hubble, em 2004. A terceira é do telescópio Webb, em 5 de novembro de 2022, em luz infravermelha, que o nosso olho não vê. As cores foram escolhidas pelas equipes."
+  },
+  {
+   "en": "Read more: https://esawebb.org/news/weic2330/ and https://esahubble.org/news/heic0609/",
+   "pt": "Para ler mais: https://esawebb.org/news/weic2330/ e https://esahubble.org/news/heic0609/"
+  }
+ ]
+}

@@ -1,5 +1,16 @@
 # luz-5-mundos (pasta worlds)
 
+## Agora: o acervo de 60 histórias (28/12/2026)
+
+A ordem do dono e a regra do acervo estão em [many-people.md](../many-people.md). Leiam inteiro antes de começar: vale mais que o resto deste arquivo. O que é só de vocês:
+
+- Vocês voltam a trabalhar: faltam 33.
+- As 22 de hoje são todas do mesmo robô em Marte. Elas precisam de `cover: "now"`, porque a pergunta fala da terceira foto, e ficam em no máximo 8 por ideia, então agrupem por ideia: pedra estranha, paisagem, marcas do vento.
+- Ideias para puxar: crateras novas na Lua e em Marte, antes e depois; avalanches e redemoinhos de Marte; dunas que andam; o gelo que some e volta; os vulcões de Io; Titã, Europa e Encélado; os lugares de pouso na Lua, com as pegadas vistas de cima; os rastros dos robôs; a Terra vista de longe em épocas diferentes.
+- A quota do IRSA não é com vocês. Usem os arquivos da NASA, da ESA e da JAXA, lendo a licença de cada um.
+
+---
+
 Pergunta: o que mudou aqui enquanto ninguém olhava?
 
 Cena: a Lua gira, a câmera mergulha num ponto e a faixa de luz troca a foto de 1971 pela de 2009. A cratera nova aparece.

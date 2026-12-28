@@ -11,7 +11,7 @@ Exoplanet.eu,angle,TYC 4998-437-1 b,0.041,possible error,planets-eu-wobble-angle
 Exoplanet.eu,angle,2MASS J0323-4542 b,0.0528,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
 Exoplanet.eu,gravity,TIC 65910228 b,1.05e+91,possible error,planets-eu-gravity-units,https://arxiv.org/abs/2602.13125
 Exoplanet.eu,gravity,TOI-1422 b,3.69e+03,possible error,planets-eu-gravity-units,https://arxiv.org/abs/2511.11492
-Exoplanet.eu,gravity,GJ 504  b,0.108,not read,the page of the catalog did not open,
+Exoplanet.eu,gravity,GJ 504  b,0.108,source not found,"log g of 3.9 listed. The paper with the spectrum does not print it, and says only a gravity below 600 m/s2",https://arxiv.org/abs/1511.09183
 Exoplanet.eu,gravity,51 Eri Ab,0.231,mixed,"mass, size and gravity from different papers, on the page of the catalog",
 Exoplanet.eu,gravity,2M1207 A,0.248,mixed,"mass, size and gravity from different papers, on the page of the catalog",
 Exoplanet.eu,gravity,E-592049,2.46,explained,"gravity from the light and mass from a model of how brown dwarfs cool, in one paper",https://arxiv.org/abs/2611.34388
@@ -34,7 +34,7 @@ Exoplanet.eu,orbit,IGR J00291+5934 b,0.432,source not found,companions of pulsar
 Exoplanet.eu,orbit,HD 97334 C,0.446,explained,two brown dwarfs around each other. The star mass in the row belongs to the star they both go around,https://arxiv.org/abs/1406.1184
 Exoplanet.eu,orbit,CD-35 2722 b I,0.451,explained,a companion around the brown dwarf and not around the star,
 Exoplanet.eu,orbit,SWIFT J1756-2508 b,0.459,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
-Exoplanet.eu,orbit,PSR B1802-07 b,2.16,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,PSR B1802-07 b,2.16,possible error,planets-paper-tables,https://arxiv.org/abs/0906.2163
 Exoplanet.eu,orbit,HD 125390 b,0.491,source not found,1.55 au listed with Luhn et al. 2019. The table with the orbits could not be read well enough,https://arxiv.org/abs/1811.03043
 Exoplanet.eu,temperature,RIK 72 b,9.66,explained,2722 K is the heat of the brown dwarf itself,https://arxiv.org/abs/1901.05532
 Exoplanet.eu,temperature,Kepler-2003 b,0.131,source not found,253 K is not in the paper,https://arxiv.org/abs/2312.17382
@@ -82,7 +82,7 @@ NASA Exoplanet Archive,orbit,HIP 41378 e,0.606,mixed,,
 NASA Exoplanet Archive,orbit,K2-285 e,1.63,explained,orbit measured from the shape of the shadow,
 NASA Exoplanet Archive,orbit,TOI-2285 b,1.59,mixed,,
 NASA Exoplanet Archive,orbit,Kepler-1802 b,0.63,mixed,,
-NASA Exoplanet Archive,orbit,TOI-2274 b,1.56,source not found,"the orbit is only in the table of the journal, not opened",https://arxiv.org/abs/2409.07400
+NASA Exoplanet Archive,orbit,TOI-2274 b,1.56,explained,"0.05 au is 16.91 times the size of the star. The row has the three numbers from the same paper, whose table we did not open",https://arxiv.org/abs/2409.07400
 NASA Exoplanet Archive,orbit,XO-6 b,1.51,explained,orbit measured from the shape of the shadow,
 NASA Exoplanet Archive,orbit-in-stars,ZTF J1230-2655 b,0.0124,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333
 NASA Exoplanet Archive,orbit-in-stars,ZTF J1828+2308 b,0.0132,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333

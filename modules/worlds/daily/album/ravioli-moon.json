@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2006-10-27",
+   "raw": "https://images-assets.nasa.gov/image/PIA08317/PIA08317~orig.jpg",
+   "crop": [
+    0.5,
+    0.43,
+    0.6
+   ],
+   "phrase": {
+    "en": "A bright dot runs along a gap in the rings of Saturn. It is a tiny moon.",
+    "pt": "Um pontinho corre por um vão dos anéis de Saturno. É uma lua bem pequena."
+   },
+   "alt": {
+    "en": "A white dot in a dark gap between grey rings",
+    "pt": "Um ponto branco em um vão escuro entre anéis cinza"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA08317",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2009-05-24",
+   "raw": "https://images-assets.nasa.gov/image/PIA11529/PIA11529~orig.jpg",
+   "crop": [
+    0.6,
+    0.53,
+    0.6
+   ],
+   "phrase": {
+    "en": "The Sun was low, and the little moon drew a long shadow on the rings.",
+    "pt": "O Sol estava baixo, e a luazinha fez uma sombra comprida nos anéis."
+   },
+   "alt": {
+    "en": "A dot in the gap of the rings, with a thin dark shadow",
+    "pt": "Um ponto no vão dos anéis, com uma sombra fina e escura"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA11529",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2017-03-07",
+   "raw": "https://images-assets.nasa.gov/image/PIA21436/PIA21436~orig.jpg",
+   "crop": [
+    0.5,
+    0.51,
+    1
+   ],
+   "alone": [
+    0,
+    0.53
+   ],
+   "phrase": {
+    "en": "The probe passed very close, and we saw its shape at last.",
+    "pt": "A sonda passou bem perto, e enfim vimos a forma dela."
+   },
+   "alt": {
+    "en": "A small moon with a flat edge all around, like a filled pasta",
+    "pt": "Uma lua pequena com uma aba em volta, como uma massa recheada"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA21436",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this a ravioli or a moon?",
+  "pt": "Isto é um pastel ou uma lua?"
+ },
+ "how": [
+  {
+   "en": "It is a moon. It is called Pan, it is about 28 km across, and it lives in a gap in the rings of Saturn.",
+   "pt": "É uma lua. Ela se chama Pã, tem uns 28 km de largura e mora em um vão dos anéis de Saturno."
+  },
+  {
+   "en": "The edge is made of dust and ice from the rings. Scientists think that it rained slowly on the middle of the moon and piled up there. On a bigger moon, the edge would fall under its own weight. This one is so light that the edge stays up.",
+   "pt": "A aba é feita de poeira e gelo dos anéis. Os cientistas acham que esse material caiu devagar no meio da lua e foi se juntando ali. Em uma lua maior, a aba desabaria com o próprio peso. Esta é tão leve que a aba fica de pé."
+  },
+  {
+   "en": "The three are real photos from the Cassini probe, in black and white. The last one comes from a picture with two photos of Pan. We kept one, put more black sky around it and made it bigger, so it is a little soft.",
+   "pt": "As três são fotos de verdade da sonda Cassini, em preto e branco. A última vem de uma imagem com duas fotos de Pã. Nós ficamos com uma, pusemos mais céu preto em volta e a aumentamos, por isso ela está um pouco borrada."
+  }
+ ]
+}

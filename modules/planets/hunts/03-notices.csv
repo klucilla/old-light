@@ -31,9 +31,9 @@ paper,name,notice,published,planets,read,result,note
 2013ApJ...772L..15R,Rameau et al. 2013,10.1088/2041-8205/776/1/l17,2013-9-30,HD 95086 b,page,no number changed,authors were missing
 2023MNRAS.526L.111G,Galazutdinov et al. 2023,10.1093/mnrasl/slae027,2024-3-29,TOI-1408 b,page,changed,"all the numbers of TOI-1408 b, by little"
 2011AJ....141..179C,Chan et al. 2011,10.1088/0004-6256/144/3/90,2012-8-16,HAT-P-3 b,page,changed,"numbers of WASP-12 b, by a tenth of the error or less; NASA cites the paper for HAT-P-3 b"
-2019NatAs...3.1099G,Günther et al. 2019,10.1038/s41550-019-0889-6,2019-8-15,TOI-270 b; TOI-270 c; TOI-270 d,,not read,"the site of Nature was off the air, error 503"
-2020NatAs...4.1148J,Jenkins et al. 2020,10.1038/s41550-020-01252-5,2020-10-13,LTT 9779 b,,not read,"the site of Nature was off the air, error 503"
-2020Natur.582..497P,Plavchan et al. 2020,10.1038/s41586-020-2516-1,2020-7-15,AU Mic b,,not read,"the site of Nature was off the air, error 503"
+2019NatAs...3.1099G,Günther et al. 2019,10.1038/s41550-019-0889-6,2019-8-15,TOI-270 b; TOI-270 c; TOI-270 d,page,no number changed,"points of a figure moved, and the mass and size of the Sun were defined as the ones of the Earth. Read in the open copy at zenodo.org/records/14345680"
+2020NatAs...4.1148J,Jenkins et al. 2020,10.1038/s41550-020-01252-5,2020-10-13,LTT 9779 b,page,no number changed,the address of an author. Read in the open copy at zenodo.org/records/14458524
+2020Natur.582..497P,Plavchan et al. 2020,10.1038/s41586-020-2516-1,2020-7-15,AU Mic b,page,no number changed,labels of a figure. Read in the open copy at zenodo.org/records/14400234
 2021AJ....162...54H,Hedges et al. 2021,10.3847/1538-3881/ac2d32,2021-11-17,TOI-1807 b; TOI-2076 b; TOI-2076 c; TOI-2076 d,page,no number changed,authors were missing
 2021AJ....162...54H,Hedges et al. 2021,10.3847/1538-3881/ac4477,2022-2-23,TOI-1807 b; TOI-2076 b; TOI-2076 c; TOI-2076 d,page,changed,sizes of TOI-2076 and TOI-1807: the answer key
 2022A&A...657A..52B,Barros et al. 2022,10.1051/0004-6361/202142196e,2022-1-27,WASP-103 b,page,no number changed,an author was missing

@@ -1,40 +1,38 @@
 """One position a photo: where a known asteroid is in each old photo, with nothing added up.
 
-    uv run --group build python -m asteroids.alone "2019 BJ5"     # the proof, first and alone
-    uv run --group build python -m asteroids.alone second         # the second proof: draws three numbered asteroids and measures them
-    uv run --group build python -m asteroids.alone "2025 DD1"     # only if the proof passes
-
-The rule is in hunts/2025-dd1.md. Writes hunts/<name>-positions.csv.
+This does one run. `asteroids/twice.py` does the two that count, and `asteroids/draw.py` draws the asteroids of the third proof.
+The rule is in hunts/2025-dd1.md. The first two proofs were measured with the program of commit 89b25c5, with a circle of 5 arcseconds.
 """
 
 import csv
 import datetime
+import io
 import json
-import random
-import sys
 
 import numpy as np
 from astropy.io import fits
 
-from .adopt import BAD, HUNTS, SHIFTS, WORK, Cut, ask, body, centres, cut, horizons, offsets, patient, photos_of, shifted
+from .adopt import BAD, CUTS, HUNTS, SHIFTS, WORK, Cut, body, cut, horizons, keep, offsets, patient, shifted
+from .disk import disk
 from .exposures import FILTERS, table
 from .fetch import IBE
 
-CIRCLE, LEAST, ABSENT, SLIDE, BOX = 5.0, 5.0, 3.0, 1.5, 4  # arcseconds, signal, signal, pixels, pixels
+CIRCLE, LEAST, ABSENT, SLIDE, BOX = 2.5, 5.0, 3.0, 1.5, 4  # arcseconds (5 in the first two proofs), signal, signal, pixels, pixels
 AWAY, DAY, WITHIN, SIDE = 10.0, 1.0, 60.0, 120  # arcseconds, days, days, arcseconds
 PIXEL = 1.0125
 
 
 def plain(x: dict, ra: float, dec: float):
     """The same square of the photo itself, with nothing subtracted, or None."""
-    file = WORK / "cuts" / f"plain-{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{SIDE}.fits"
+    file = CUTS / f"plain-{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{SIDE}.fits"
     if not file.exists():
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_o_q{x['qid']}_sciimg.fits"
-        file.write_bytes(patient(f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={SIDE}arcsec&gzip=false"))
-    if not file.stat().st_size:
+        keep(file, patient(f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={SIDE}arcsec&gzip=false"))
+    data = disk(file)
+    if not data:
         return None
-    with fits.open(file) as hdus:
+    with fits.open(io.BytesIO(data)) as hdus:
         hdu = next(h for h in hdus if h.data is not None)
         return np.asarray(hdu.data, float), hdu.header.copy()
 
@@ -157,35 +155,15 @@ COLUMNS = ("asteroid file field filter ccd quadrant utc_middle list_minus_shutte
            "exposure coverage plain_signal signal_ok other_file other_days other_signal moving result").split()  # fmt: skip
 
 
-def second() -> None:
-    """Three numbered asteroids by lot, chosen from lists only, then measured like the others."""
-    file = WORK / "proof.json"
-    if not file.exists():
-        d = json.loads(ask("https://ssd-api.jpl.nasa.gov/sbdb_query.api", {"fields": "pdes,H,condition_code", "sb-ns": "n", "sb-kind": "a", "sb-class": "MBA",
-                           "sb-cdata": json.dumps({"AND": ["H|RG|15|16", "condition_code|EQ|0"]})}))  # fmt: skip
-        names = sorted((row[0] for row in d["data"]), key=int)
-        random.Random(1802).shuffle(names)
-        t, kept = table(), []
-        middle = centres(t)
-        for n, name in enumerate(names, 1):
-            photos = [x for x in photos_of({"pdes": name, "first_obs": "2019-03-01"}, t, middle) if 5 <= x["expected"] <= 15]
-            if photos:
-                error = horizons(np.array([x["jd"] for x in photos]), COMMAND=body(name))[:, 5]
-                photos = [x for x, e in zip(photos, error) if e <= 0.03]
-            print(n, "of", len(names), name, len(photos), "photos", flush=True)
-            if len(photos) >= 12:
-                kept.append({"pdes": name, "photos": sorted(photos, key=lambda x: x["jd"])[:12]})
-            if len(kept) == 3:
-                break
-        file.write_text(json.dumps(kept), "utf8")
-    for r in json.loads(file.read_text("utf8")):
-        main(r["pdes"])
+def slug(name: str) -> str:
+    return name.replace(" ", "-").lower()
 
 
-def main(name: str) -> None:
+def main(name: str, folder=HUNTS) -> None:
     lists = json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]
-    if (WORK / "proof.json").exists():
-        lists += json.loads((WORK / "proof.json").read_text("utf8"))
+    for more in ("proof.json", "third-proof.json"):
+        if (WORK / more).exists():
+            lists += json.loads((WORK / more).read_text("utf8"))
     r = next(r for r in lists if r["pdes"] == name)
     t, rows, loud, places = table(), [], 0, 0
     for x in r["photos"]:
@@ -193,21 +171,25 @@ def main(name: str) -> None:
         rows.append(row)
         loud, places = loud + a, places + b
         print({k: row.get(k) for k in ("file", "filter", "signal", "from_jpl_east", "from_jpl_north", "error_east", "plain_signal", "other_signal", "result")}, flush=True)
-    with (HUNTS / f"{name.replace(' ', '-').lower()}-positions.csv").open("w", newline="", encoding="utf8") as out:
+    with (folder / f"{slug(name)}-positions.csv").open("w", newline="", encoding="utf8") as out:
         w = csv.DictWriter(out, COLUMNS, restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
-    has = [r for r in rows if "ra" in r]
-    d = np.array([[r["from_jpl_east"], r["from_jpl_north"]] for r in has]).reshape(-1, 2)
-    e = np.array([[r["error_east"], r["error_north"]] for r in has]).reshape(-1, 2)
-    far = int((np.abs(d) > 3 * e).any(1).sum())
-    print(f"{name}: {len(has)} of {len(rows)} photos have a position, {sum(r['result'] == 'good' for r in rows)} good; mean from JPL {d.mean(0).round(3)}, median {np.median(d, 0).round(3)}; {far} beyond 3 errors")
+    good = [r for r in rows if r["result"] == "good"]
+    far, mean = judge(good)
+    print(f"{name}: {len(rows)} photos, {sum('ra' in r for r in rows)} have a position, {len(good)} good; their mean from JPL {mean.round(3)}; {far} beyond 3 errors")
     print(f"empty places with a peak of 5: {loud} of {places}")
-    if len(has) >= 5 and (np.abs(d.mean(0)) < 0.15).all() and far <= 1:
-        print("the proof would pass")
-    else:
-        print("the proof would not pass")
+    if name != "2025 DD1":
+        print("passes the limits of the third proof" if passes(good) else "does not pass the limits of the third proof")
 
 
-if __name__ == "__main__":
-    second() if sys.argv[1] == "second" else main(sys.argv[1])
+def judge(good: list[dict]) -> tuple[int, np.ndarray]:
+    """How many are beyond 3 of their own errors, and the average distance to JPL's place, of the positions that passed the four steps."""
+    d = np.array([[r["from_jpl_east"], r["from_jpl_north"]] for r in good]).reshape(-1, 2)
+    e = np.array([[r["error_east"], r["error_north"]] for r in good]).reshape(-1, 2)
+    return int((np.abs(d) > 3 * e).any(1).sum()), d.mean(0) if len(d) else np.full(2, np.inf)
+
+
+def passes(good: list[dict]) -> bool:
+    far, mean = judge(good)
+    return len(good) >= 5 and bool((np.abs(mean) < 0.15).all()) and far <= 1

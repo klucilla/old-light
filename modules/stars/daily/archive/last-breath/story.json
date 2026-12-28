@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1902-09-26",
+   "phrase": {
+    "en": "In an old photo, there is a ring of smoke.",
+    "pt": "Numa foto antiga, há um anel de fumaça."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a pale ring, like smoke, with white stars around it.",
+    "pt": "Uma foto antiga em preto e branco: um anel claro, como fumaça, com estrelas brancas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate b30687",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-11",
+   "phrase": {
+    "en": "In colour, it seems to be looking at us.",
+    "pt": "Em cores, ele parece olhar para a gente."
+   },
+   "alt": {
+    "en": "A huge ring in the sky, orange outside and blue inside, that looks like an eye.",
+    "pt": "Um anel enorme no céu, laranja por fora e azul por dentro, que parece um olho."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0307a/",
+    "credit": "NASA, NOAO, ESA, the Hubble Helix Nebula Team, M. Meixner (STScI), and T.A. Rector (NRAO). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-10-24",
+   "phrase": {
+    "en": "Up close, the edge is made of thousands of drops.",
+    "pt": "De pertinho, a borda é feita de milhares de gotas."
+   },
+   "alt": {
+    "en": "Thousands of small golden and orange drops with tails, on a dark blue sky with a few bright stars.",
+    "pt": "Milhares de gotinhas douradas e laranja, com cauda, num céu azul-escuro com algumas estrelas fortes."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2601a/",
+    "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What will our Sun turn into one day?",
+  "pt": "O que o nosso Sol vai virar um dia?"
+ },
+ "how": [
+  {
+   "en": "Something like this. When a star like the Sun gets old, it blows its outside away, little by little, and the gas glows around it. Only a small hot core is left, in the middle of the ring. For the Sun, this is still billions of years away.",
+   "pt": "Algo assim. Quando uma estrela como o Sol fica velha, ela sopra a parte de fora para longe, aos poucos, e o gás brilha em volta. Só sobra um caroço pequeno e quente, no meio do anel. Para o Sol, ainda faltam bilhões de anos."
+  },
+  {
+   "en": "This is the Helix Nebula, about 650 light-years away. The ring is almost 3 light-years wide. The gas that it lets go can become part of new stars and new planets.",
+   "pt": "Esta é a Nebulosa da Hélice, a cerca de 650 anos-luz. O anel tem quase 3 anos-luz de largura. O gás que ela solta pode virar parte de estrelas novas e de planetas novos."
+  },
+  {
+   "en": "The first photo is a glass plate of Harvard, B30687, of 26 September 1902, and we softened its grain. The second joins photos of the Hubble Space Telescope, of November 2002, and of a telescope on the ground, in Arizona. The third is a small piece of the edge, from the Webb telescope, on 24 October 2024, in infrared light, which our eyes do not see. The colours were chosen by the teams.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, a B30687, de 26 de setembro de 1902, e nós suavizamos o grão. A segunda junta fotos do telescópio espacial Hubble, de novembro de 2002, e de um telescópio no chão, no Arizona. A terceira é um pedacinho da borda, do telescópio Webb, em 24 de outubro de 2024, em luz infravermelha, que o nosso olho não vê. As cores foram escolhidas pelas equipes."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic0307/ and https://esawebb.org/news/weic2601/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic0307/ e https://esawebb.org/news/weic2601/"
+  }
+ ]
+}

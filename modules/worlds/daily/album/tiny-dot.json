@@ -1,0 +1,93 @@
+{
+ "label": "story",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1990-02-14",
+   "raw": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg",
+   "crop": [
+    0.595,
+    0.52,
+    0.42
+   ],
+   "phrase": {
+    "en": "Before turning off the camera, a probe looked back one last time.",
+    "pt": "Antes de desligar a câmera, uma sonda olhou para trás uma última vez."
+   },
+   "alt": {
+    "en": "A pale dot inside a soft ray of light",
+    "pt": "Um ponto claro dentro de um raio de luz suave"
+   },
+   "source": {
+    "name": "NASA, Voyager 1",
+    "url": "https://images.nasa.gov/details/PIA23645",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2013-07-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA17171/PIA17171~orig.jpg",
+   "crop": [
+    0.62,
+    0.38,
+    0.76
+   ],
+   "phrase": {
+    "en": "Another probe, behind Saturn. That blue dot below the rings is not a star.",
+    "pt": "Outra sonda, atrás de Saturno. Aquele ponto azul abaixo dos anéis não é estrela."
+   },
+   "alt": {
+    "en": "The rings of Saturn above a dark sky with a small blue dot",
+    "pt": "Os anéis de Saturno acima de um céu escuro com um pontinho azul"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA17171",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2017-04",
+   "raw": "https://images-assets.nasa.gov/image/PIA21445/PIA21445~orig.jpg",
+   "crop": [
+    0.42,
+    0.6,
+    0.84
+   ],
+   "phrase": {
+    "en": "The same dot again, between two rings. The probe's trip was near its end.",
+    "pt": "O mesmo ponto de novo, entre dois anéis. A viagem da sonda estava no fim."
+   },
+   "alt": {
+    "en": "A small bright dot between the dark rings of Saturn",
+    "pt": "Um pontinho brilhante entre os anéis escuros de Saturno"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA21445",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where are you in this picture?",
+  "pt": "Onde você está nesta foto?"
+ },
+ "how": [
+  {
+   "en": "In the blue dot, on the right, below the rings. It is the Earth, with everybody who lived on that day.",
+   "pt": "No pontinho azul, à direita, abaixo dos anéis. É a Terra, com todo mundo que vivia naquele dia."
+  },
+  {
+   "en": "In the first photo, the Earth is the dot inside the ray of light. The ray is only sunlight in the camera. The probe was about 6 billion km away. In the other two it was next to Saturn, about 1.4 billion km from here.",
+   "pt": "Na primeira foto, a Terra é o ponto dentro do raio de luz. O raio é só a luz do Sol dentro da câmera. A sonda estava a uns 6 bilhões de quilômetros. Nas outras duas, ela estava ao lado de Saturno, a mais ou menos 1,4 bilhão de quilômetros daqui."
+  },
+  {
+   "en": "The first image was prepared again by NASA in 2020, from the photo of 1990. In the second, NASA made the faint rings brighter. The band of blue light in it is one of those rings.",
+   "pt": "A primeira imagem foi preparada de novo pela NASA em 2020, a partir da foto de 1990. Na segunda, a NASA clareou os anéis fracos. A faixa de luz azul dela é um desses anéis."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2018-12-06",
+   "phrase": {
+    "en": "Just arrived on Mars, a robot takes a photo of itself. It is clean.",
+    "pt": "Recém-chegado a Marte, um robô tira uma foto de si mesmo. Está limpinho."
+   },
+   "alt": {
+    "en": "A robot with two round dark panels on red ground",
+    "pt": "Um robô com dois painéis redondos e escuros no chão vermelho"
+   },
+   "source": {
+    "name": "NASA, InSight",
+    "url": "https://images.nasa.gov/details/PIA22876",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2019-04",
+   "phrase": {
+    "en": "Four months later, the panels are already a little brown.",
+    "pt": "Quatro meses depois, os painéis já estão um pouco marrons."
+   },
+   "alt": {
+    "en": "The same robot with a thin layer of dust",
+    "pt": "O mesmo robô com uma camada fina de poeira"
+   },
+   "source": {
+    "name": "NASA, InSight",
+    "url": "https://images.nasa.gov/details/PIA23203",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2022-04-24",
+   "phrase": {
+    "en": "The last photo it took of itself. It almost disappears on the ground.",
+    "pt": "A última foto que ele tirou de si mesmo. Quase some no chão."
+   },
+   "alt": {
+    "en": "The same robot covered with red dust, the colour of the ground",
+    "pt": "O mesmo robô coberto de poeira vermelha, da cor do chão"
+   },
+   "source": {
+    "name": "NASA, InSight",
+    "url": "https://images.nasa.gov/details/PIA25287",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who made this robot so dirty?",
+  "pt": "Quem sujou este robô?"
+ },
+ "how": [
+  {
+   "en": "The wind of Mars. The air there is full of red dust, which falls a little every day. In more than three years, nobody came to clean it.",
+   "pt": "O vento de Marte. O ar de lá é cheio de poeira vermelha, que cai um pouco por dia. Em mais de três anos, ninguém apareceu para limpar."
+  },
+  {
+   "en": "The round panels make electricity from sunlight, as the ones on roofs do. With so much dust, the light did not get through. The robot, called InSight, went silent at the end of 2022.",
+   "pt": "Os painéis redondos fazem eletricidade com a luz do Sol, como os dos telhados. Com tanta poeira, a luz não passava. O robô, chamado InSight, ficou em silêncio no fim de 2022."
+  },
+  {
+   "en": "Each photo is made of many small ones, taken by the camera on the robot's own arm. That is why the arm does not show whole. The photos of the second one are from March and April 2019.",
+   "pt": "Cada foto é feita de muitas fotos pequenas, tiradas pela câmera do braço do próprio robô. Por isso o braço não aparece inteiro. As da segunda são de março e de abril de 2019."
+  }
+ ]
+}

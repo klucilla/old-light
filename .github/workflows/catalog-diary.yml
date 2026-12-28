@@ -4,9 +4,22 @@
 name: catalog-diary
 
 on:
+  # GitHub may start a schedule hours late or drop it. So: five tries a day, one more after each update of the site, and clock.yml.
+  # The first one that reads the three catalogs closes the day, and the others stop in seconds.
   schedule:
     - cron: '23 9 * * *' # after the nightly update of the Open Exoplanet Catalogue, at 07:01 UTC
+    - cron: '47 11 * * *'
+    - cron: '13 14 * * *'
+    - cron: '37 17 * * *'
+    - cron: '52 20 * * *'
+  workflow_run:
+    workflows: [site]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
+    inputs:
+      by:
+        description: Who asks. The clock says "clock", and a person leaves it empty
 
 permissions: {}
 
@@ -38,9 +51,28 @@ jobs:
             2) git worktree add --orphan -b catalogs ../state ;; # the first run
             *) exit $code ;;
           esac
+      - name: Is today already done?
+        id: today
+        env:
+          BY: ${{ inputs.by }}
+        run: |
+          left=$(python3 - <<'PY'
+          import datetime, json, pathlib
+          now = datetime.datetime.now(datetime.UTC)
+          file = pathlib.Path("../state/last-read.json")
+          days = list(json.loads(file.read_text()).values()) if file.exists() else []
+          done = len(days) == 3 and set(days) == {str(now.date())}
+          print("no" if done or now.hour < 8 else "yes")
+          PY
+          )
+          [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$BY" != clock ] && left=yes # a person always gets a new reading
+          echo "left=$left" >> "$GITHUB_OUTPUT"
+          echo "Something left to read today: $left" >> "$GITHUB_STEP_SUMMARY"
       - name: Tests with planted fixes
+        if: steps.today.outputs.left == 'yes'
         run: python3 -m unittest discover tools/diary
       - name: Compare
+        if: steps.today.outputs.left == 'yes'
         id: compare
         run: |
           code=0
@@ -48,12 +80,14 @@ jobs:
           [ $code = 0 ] || [ $code = 3 ] || exit $code # 3: a catalog has not been read for a week. Said at the end
           echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Keep what changed
+        if: steps.today.outputs.left == 'yes'
         run: |
           cp tools/diary/branch-readme.md ../state/README.md
           cd ../state
           git add -A
           git diff --cached --quiet || { git commit -q -m "Catalogs of $(date -u +%F)"; git push -q origin HEAD:refs/heads/catalogs; }
       - name: Ask the maestro to check a fixed row
+        if: steps.today.outputs.left == 'yes'
         run: |
           [ -f ../pull-request.md ] || exit 0
           branch=robot/catalog-corrections

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-that-moves",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2021-03",
+   "phrase": {
+    "en": "Look at the dot in the middle. It stays still.",
+    "pt": "Olhe o ponto do meio. Ele fica parado."
+   },
+   "alt": {
+    "en": "Five orange dots on black. One is in the middle, a bright one is far to the left and another is to the right.",
+    "pt": "Cinco pontos laranja no preto. Um está no meio, um forte está bem à esquerda e outro à direita."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2119b/",
+    "credit": "ESO/GRAVITY collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut in the middle)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-05",
+   "phrase": {
+    "en": "Two months later, the others have changed places.",
+    "pt": "Dois meses depois, os outros mudaram de lugar."
+   },
+   "alt": {
+    "en": "The dot in the middle is in the same place. A bright one is now right under it.",
+    "pt": "O ponto do meio está no mesmo lugar. Um ponto forte agora está logo abaixo dele."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2119c/",
+    "credit": "ESO/GRAVITY collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut in the middle)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2021-07",
+   "phrase": {
+    "en": "Two more months, and they were still running.",
+    "pt": "Mais dois meses, e eles continuavam correndo."
+   },
+   "alt": {
+    "en": "The dot in the middle is in the same place. The two bright ones are now up and to the left.",
+    "pt": "O ponto do meio está no mesmo lugar. Os dois mais fortes agora estão acima e à esquerda."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2119e/",
+    "credit": "ESO/GRAVITY collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut in the middle)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What are these stars racing around?",
+  "pt": "Em volta de que estas estrelas estão correndo?"
+ },
+ "how": [
+  {
+   "en": "Around a black hole, the giant one in the middle of our galaxy. It pulls so hard that not even light gets out of it. The dot in the middle is not the hole: it is the hot gas around it, which shines. The other dots are stars.",
+   "pt": "Em volta de um buraco negro, o gigante que fica no meio da nossa galáxia. Ele puxa com tanta força que nem a luz sai dele. O ponto do meio não é o buraco: é o gás quente em volta, que brilha. Os outros pontos são estrelas."
+  },
+  {
+   "en": "The fastest one here is the star S29. In late May 2021 it passed close to the black hole at 8,740 kilometres per second. At that speed, going around the Earth would take less than 5 seconds. The black hole is Sagittarius A*, 27,000 light-years away.",
+   "pt": "A mais rápida aqui é a estrela S29. No fim de maio de 2021 ela passou perto do buraco negro a 8.740 quilômetros por segundo. Nessa velocidade, dar a volta na Terra levaria menos de 5 segundos. O buraco negro é Sagittarius A*, a 27 mil anos-luz."
+  },
+  {
+   "en": "The pictures join the light of four telescopes of the VLT, in Chile, in the instrument GRAVITY, at the end of March, May and July 2021. They are not a simple click: a computer puts the picture together from the measurements, and the orange was chosen by the team. We cut the three in the same way.",
+   "pt": "As imagens juntam a luz de quatro telescópios do VLT, no Chile, no instrumento GRAVITY, no fim de março, de maio e de julho de 2021. Não são um clique simples: um computador monta a imagem a partir das medidas, e o laranja foi escolhido pela equipe. Nós cortamos as três do mesmo jeito."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/news/eso2119/",
+   "pt": "Para ler mais: https://www.eso.org/public/news/eso2119/"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "trick-of-light",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2002-05-20",
+   "phrase": {
+    "en": "A red star gave a flash of light.",
+    "pt": "Uma estrela vermelha deu um clarão."
+   },
+   "alt": {
+    "en": "A red star in the middle of a small round cloud, white and lilac, on a black sky with blue stars.",
+    "pt": "Uma estrela vermelha no meio de uma nuvem redonda e pequena, branca e lilás, num céu preto com estrelas azuis."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0304b/",
+    "credit": "NASA, European Space Agency, and H.E. Bond (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-09-02",
+   "phrase": {
+    "en": "Three months later, the cloud looks much bigger.",
+    "pt": "Três meses depois, a nuvem parece bem maior."
+   },
+   "alt": {
+    "en": "The same red star. The cloud around it is now much larger, with dark holes and layers.",
+    "pt": "A mesma estrela vermelha. A nuvem em volta agora é bem maior, com buracos escuros e camadas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0304c/",
+    "credit": "NASA, European Space Agency, and H.E. Bond (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2002-12-17",
+   "phrase": {
+    "en": "By the end of the year, it almost fills the photo.",
+    "pt": "No fim do ano, ela quase enche a foto."
+   },
+   "alt": {
+    "en": "The same red star, inside a huge cloud with rings and folds that almost fills the photo.",
+    "pt": "A mesma estrela vermelha, dentro de uma nuvem enorme, com anéis e dobras, que quase enche a foto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0304e/",
+    "credit": "NASA, European Space Agency, and H.E. Bond (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this cloud growing, or is it a trick?",
+  "pt": "Esta nuvem está crescendo, ou é um truque?"
+ },
+ "how": [
+  {
+   "en": "It is a trick of light. The dust was already there, in the dark. The star gave a flash, and the light went out in all directions, like a lamp being lit in a cave. Each month it reached dust that was farther away, and that dust lit up. What grows in the photos is the part that is lit.",
+   "pt": "É um truque da luz. A poeira já estava lá, no escuro. A estrela deu um clarão, e a luz saiu para todos os lados, como uma lanterna que se acende numa caverna. A cada mês ela chegava a uma poeira mais distante, e essa poeira se acendia. O que cresce nas fotos é a parte iluminada."
+  },
+  {
+   "en": "The star is V838 Monocerotis, about 20,000 light-years away. In January 2002 it became, for a short time, one of the brightest stars of our galaxy. Astronomers call this a light echo: like the echo of a shout, the light arrives later because it took a longer way.",
+   "pt": "A estrela é V838 Monocerotis, a cerca de 20 mil anos-luz. Em janeiro de 2002 ela virou, por pouco tempo, uma das estrelas mais brilhantes da nossa galáxia. Os astrônomos chamam isso de eco de luz: como o eco de um grito, a luz chega depois porque fez um caminho mais longo."
+  },
+  {
+   "en": "The three photos are from the Hubble Space Telescope, on 20 May, 2 September and 17 December 2002, with the same camera and almost the same frame. The colours come from three photos, taken through blue, green and infrared filters. We only made them smaller.",
+   "pt": "As três fotos são do telescópio espacial Hubble, em 20 de maio, 2 de setembro e 17 de dezembro de 2002, com a mesma câmera e quase o mesmo enquadramento. As cores vêm de três fotos, feitas com filtros azul, verde e infravermelho. Nós só diminuímos o tamanho."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic0304/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic0304/"
+  }
+ ]
+}

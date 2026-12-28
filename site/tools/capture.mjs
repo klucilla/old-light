@@ -3,8 +3,9 @@
  *
  *   npm run capture -- planets                    one page: every example, "How do we know?" and the last screen
  *   npm run capture -- planets --example kepler   one example only
- *   npm run capture -- today                      the daily stories and the night. Build with them first
- *   npm run capture -- home worlds --no-clip      pictures only (`--no-pictures`: videos only)
+ *   npm run capture -- home                       the first screen, the news, the projects and how to help
+ *   npm run capture -- today                      the stories of the day, and the night. Build with them first
+ *   npm run capture -- worlds --no-clip           pictures only (`--no-pictures`: videos only)
  *   npm run capture -- --live                     everything, from the published site
  *   npm run capture -- stars --lang pt            in Portuguese, in files of their own (`-pt`)
  *
@@ -78,16 +79,17 @@ const jobs = [];
 const to = (selector) => (page) => page.locator(selector).evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
 for (const id of ids) {
   if (id === 'today') {
-    jobs.push(...both('today', '', '.day-story'), ...both('today-night', '', '.open-night', to('.open-night')), ...both('today-before', 'today/', '.day-story'));
+    // The night is on the page of the day it opened, and only the home page knows which one that is
+    const night = async (page) => {
+      await page.locator('.more-today a[href$="/night"]').click();
+      await page.waitForSelector('.open-night');
+    };
+    jobs.push(...both('today', 'today/', '.day-story'), ...both('today-night', '', '.more-today', night));
     continue;
   }
   if (id === 'home') {
-    jobs.push(...both('home', '', '.hero[data-ready="true"]', to('.hero')));
-    const cards = async (page) => {
-      await page.locator('.cards').evaluate((e) => scrollTo({ top: e.offsetTop, behavior: 'instant' }));
-      await page.waitForFunction(() => document.querySelectorAll('.card[data-ready="true"]').length > 2);
-    };
-    jobs.push(...both('home-cards', '', '.hero[data-ready="true"]', cards));
+    const ready = '.hero[data-ready="true"]';
+    jobs.push(...both('home', '', ready), ...both('home-today', '', ready, to('#today')), ...both('home-projects', '', ready, to('#projects')), ...both('home-help', '', ready, to('#help')));
     continue;
   }
   const all = await examplesOf(id);

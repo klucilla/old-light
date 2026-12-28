@@ -1,14 +1,12 @@
 /* Adopt an asteroid. It uses the glass, the ink and the buttons of the rest of the site */
-body:has(.adopt) :is(.bar,.brand){position:absolute;z-index:6}
-body:has(.adopt) .brand{font-family:var(--antique);font-weight:700;color:var(--silver)}
-.adopt{position:relative;min-height:100vh;min-height:100dvh;background:var(--glass)}
-.adopt .ex{height:100vh;height:100dvh}
+.adopt{position:relative;min-height:calc(100vh - var(--top));min-height:calc(100dvh - var(--top));background:var(--glass)}
+.adopt .ex{height:calc(100vh - var(--top));height:calc(100dvh - var(--top))}
 .adopt h1{font-family:var(--antique);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
 .adopt h1:focus-visible{outline:0}
 .adopt .big{min-width:112px;min-height:56px;border-radius:28px;font-size:20px}
 .adopt .layer.new .big{background:var(--white)}
 
-.adopt[data-step="choose"]{display:grid;grid-template-rows:auto minmax(390px,1fr) auto;gap:14px;padding:78px max(5vw,20px) 20px}
+.adopt[data-step="choose"]{display:grid;grid-template-rows:auto minmax(390px,1fr) auto;gap:14px;padding:24px max(5vw,20px) 20px}
 .adopt[data-step="choose"] h1{font-size:clamp(28px,4.4vw,64px)}
 .rocks{display:grid;gap:12px;grid-auto-rows:minmax(0,1fr)}
 .rock{display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,1fr);padding:0 14px 12px;border:1.5px solid var(--ink);border-radius:3px;background:rgba(255,246,230,.45);color:var(--silver);text-align:left}
@@ -25,11 +23,11 @@ body:has(.adopt) .brand{font-family:var(--antique);font-weight:700;color:var(--s
 .foot p{margin:0;font-size:15px;line-height:1.4;max-width:60ch}
 .foot div{display:flex;flex-wrap:wrap;gap:10px}
 
-.adopt[data-step="wait"]{display:grid;align-content:center;padding:80px max(5vw,20px)}
+.adopt[data-step="wait"]{display:grid;align-content:center;padding:40px max(5vw,20px)}
 .adopt[data-step="wait"] h1{font-size:clamp(34px,5vw,72px)}
 .adopt[data-step="wait"] p{margin-top:20px}
 
-.adopt[data-step="paper"]{display:grid;gap:22px;padding:78px max(5vw,20px) 32px;align-content:start}
+.adopt[data-step="paper"]{display:grid;gap:22px;padding:24px max(5vw,20px) 32px;align-content:start}
 .sheetlike canvas{display:block;width:100%;height:auto;max-width:420px;margin-inline:auto;box-shadow:0 10px 34px rgba(19,14,22,.28)}
 .side h1{font-size:clamp(28px,3.6vw,54px)}
 .side label{display:block;margin-top:22px;max-width:34ch}
@@ -40,12 +38,11 @@ body:has(.adopt) .brand{font-family:var(--antique);font-weight:700;color:var(--s
  .rocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
  .rock{padding:0 20px 18px}
  .adopt .note{top:auto;bottom:12px}
- .adopt[data-step="choose"]{padding-top:84px;padding-bottom:28px}
- .adopt[data-step="paper"]{grid-template-columns:auto minmax(0,1fr);gap:5vw;align-content:center;padding-block:84px 32px}
- .sheetlike canvas{height:min(calc(100dvh - 116px),820px);width:auto;max-width:44vw;object-fit:contain}
+ .adopt[data-step="choose"]{padding-block:32px 28px}
+ .adopt[data-step="paper"]{grid-template-columns:auto minmax(0,1fr);gap:5vw;align-content:center;padding-block:32px}
+ .sheetlike canvas{height:min(calc(100dvh - var(--top) - 64px),820px);width:auto;max-width:44vw;object-fit:contain}
 }
 @media(max-width:759px){
- body:has(.adopt) .brand{top:18px;left:20px}
  .rock{grid-template:auto auto/42% minmax(0,1fr);column-gap:14px;padding:8px 12px 8px 0;align-content:center}
  .rock canvas{grid-row:1/3}
  .rock strong{align-self:end}

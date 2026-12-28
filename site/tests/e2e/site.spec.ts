@@ -3,11 +3,9 @@ import { expect, test, type Page } from '@playwright/test';
 const PAGES = ['', 'planets/', 'witness/', 'stars/', 'asteroids/', 'worlds/'];
 const SCENE = '.hero[data-ready="true"], .ex[data-ready="true"]';
 
-/** The daily stories come first on the home page. What these tests look at is the sky, below them. */
 const open = async (page: Page, path: string) => {
   await page.goto(path);
   await page.waitForSelector(SCENE);
-  if (!path) await page.locator('.hero').evaluate((e) => e.scrollIntoView({ behavior: 'instant' }));
 };
 const position = (page: Page) => page.locator('.grip').first().getAttribute('aria-valuenow').then(Number);
 /** A cheap fingerprint of what the first canvas shows. */
@@ -30,10 +28,8 @@ for (const path of PAGES) {
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     const begin = Date.now();
-    await page.goto(path);
-    await page.waitForSelector(path ? SCENE : '.day-story'); // what a visitor sees first
+    await open(page, path);
     expect(Date.now() - begin).toBeLessThan(process.env.CI ? 8000 : 3000); // CI has no graphics card
-    if (!path) await open(page, path);
     const before = await picture(page);
     expect(Math.max(...before) - Math.min(...before)).toBeGreaterThan(60); // not a blank canvas
     await expect.poll(async () => difference(before, await picture(page)), { timeout: 8000 }).toBeGreaterThan(0.5);
@@ -49,7 +45,7 @@ for (const path of PAGES) {
     await page.keyboard.press('Home');
     expect(await position(page)).toBe(2);
     const box = (await page.locator('.stage').first().boundingBox())!;
-    const y = box.y + box.height * (path ? 0.25 : 0.6); // clear of the buttons under the sentence, and of the stars of the home page
+    const y = box.y + box.height * 0.25; // clear of the buttons under the sentence
     await page.mouse.move(box.x + box.width * 0.3, y);
     await page.mouse.down();
     await page.mouse.move(box.x + box.width * 0.7, y, { steps: 4 });
@@ -76,7 +72,7 @@ for (const path of PAGES) {
     const english = await page.locator('h1').first().innerText();
     await page.locator('[data-action="lang"]').click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
-    if (path) expect(await page.locator('h1').first().innerText()).not.toBe(english);
+    expect(await page.locator('h1').first().innerText()).not.toBe(english);
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   });
@@ -104,13 +100,13 @@ test('the site opens in the language of the device, and the button wins', async 
   await page.context().close();
 });
 
-test('six cards on the home page: one screen on a computer, under two and a half on a phone', async ({ page }, info) => {
+test('the home page goes in order: what this is, the news, the projects, how to help', async ({ page }) => {
   await page.goto('');
+  const tops = await page.evaluate(() => ['.hero', '#today', '#projects', '#help', 'footer'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+  expect(tops).toEqual([...tops].sort((a, b) => a - b));
+  await expect(page.locator('.open-night')).toHaveCount(0); // it lives on the page of its day
   const cards = page.locator('.card');
   await expect(cards).toHaveCount(6);
-  const { screens, narrow } = await page.locator('.cards').evaluate((e) => ({ screens: e.clientHeight / innerHeight, narrow: e.scrollWidth - e.clientWidth }));
-  expect(screens).toBeLessThanOrEqual(info.project.name === 'phone' ? 2.41 : 1.01);
-  expect(narrow).toBe(0);
   for (const card of await cards.all()) {
     await card.scrollIntoViewIfNeeded();
     await expect(card).toHaveAttribute('data-ready', 'true');
@@ -123,20 +119,52 @@ test('six cards on the home page: one screen on a computer, under two and a half
   await expect(page).toHaveURL(/\/adopt\/$/);
 });
 
-test('the name and the buttons share the top of the narrowest phone', async ({ page }, info) => {
-  test.skip(info.project.name !== 'phone', 'same page on both');
-  await page.setViewportSize({ width: 320, height: 568 });
-  for (const lang of ['en', 'pt']) {
-    await page.goto(`planets/?lang=${lang}`);
-    await page.waitForSelector(SCENE);
-    const name = (await page.locator('.ex .old .brand').first().boundingBox())!, bar = (await page.locator('.bar').boundingBox())!;
-    expect(name.x + name.width).toBeLessThanOrEqual(bar.x);
+/** Everything a person can press or read in the bar, from left to right. */
+const bar = (page: Page) => page.locator('.top').evaluate((nav) => [...nav.children].map((e) => e.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, top: r.top, height: r.height })));
+
+for (const path of [...PAGES, 'today/', 'adopt/'])
+  test(`${path || 'home'} has the bar, and it fits the narrowest phone`, async ({ page }, info) => {
+    if (info.project.name === 'phone') await page.setViewportSize({ width: 320, height: 568 });
+    for (const lang of ['en', 'pt']) {
+      await page.goto(`${path}?lang=${lang}`);
+      await expect(page.locator('.top')).toHaveCount(1);
+      await expect(page.locator('.top>:not(button)')).toHaveText(['Old Light', ...(lang === 'en' ? ['Today', 'Projects', 'Help'] : ['Hoje', 'Projetos', 'Ajudar'])], { useInnerText: true });
+      const all = await bar(page);
+      all.forEach((x, i) => {
+        expect(x.height).toBeGreaterThanOrEqual(36);
+        if (i) expect(x.left).toBeGreaterThan(all[i - 1]!.right);
+      });
+      expect(all.at(-1)!.right).toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
+      expect(new Set(all.map((x) => Math.round(x.top + x.height / 2))).size).toBe(1); // one line
+    }
+  });
+
+test('the bar leads to the three places, from any page', async ({ page }) => {
+  /** The place is right under the bar, and not behind it. */
+  const arrived = (id: string) => expect.poll(() => page.locator(id).evaluate((e) => Math.abs(e.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().bottom))).toBeLessThan(1);
+  for (const from of ['worlds/', '']) {
+    await page.goto(from);
+    await page.locator('.top a').nth(2).click();
+    await expect(page).toHaveURL(/\/#projects$/);
+    await arrived('#projects');
+    await page.goto(from);
+    await page.locator('.top a').nth(3).click();
+    await expect(page).toHaveURL(/\/#help$/);
+    await arrived('#help');
   }
+  await page.locator('.top a').nth(1).click();
+  await arrived('#today');
+  await page.goto('worlds/');
+  await page.locator('.top a').nth(1).click();
+  await expect(page).toHaveURL(/\/today\/$/);
 });
 
 /** Which screen of the parade fills the window. */
 const onScreen = (page: Page) =>
-  page.evaluate(() => [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top) < 2)?.id ?? 'between');
+  page.evaluate(() => {
+    const { top } = document.querySelector('.parade')!.getBoundingClientRect(); // the bar is above it
+    return [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top - top) < 2)?.id ?? 'between';
+  });
 
 for (const path of PAGES.slice(1)) {
   test(`${path} is a parade: down brings the next example, up brings it back`, async ({ page }) => {
@@ -206,11 +234,15 @@ test('"just watch" hides the controls and stops when asked', async ({ page }) =>
   const button = page.locator('[data-action="watch"]');
   await button.click();
   await expect(button).toHaveText('Stop', { useInnerText: true });
-  await expect(page.locator('.lang')).toBeHidden();
+  await expect(page.locator('.top')).toBeHidden();
   await expect(button).toBeInViewport();
+  const filled = () => page.evaluate(() => document.querySelector('.parade')!.clientHeight / innerHeight);
+  expect(await filled()).toBeCloseTo(1, 2); // the picture takes the whole screen
   await button.click();
   await expect(button).toHaveText('Just watch', { useInnerText: true });
   await expect(page.locator('.lang')).toBeVisible();
+  expect(await filled()).toBeLessThan(1);
+  await expect.poll(() => onScreen(page)).not.toBe('between');
 });
 
 test('every internal link leads somewhere', async ({ page, request }) => {
@@ -223,26 +255,30 @@ test('every internal link leads somewhere', async ({ page, request }) => {
   }
 });
 
-for (const [width, height] of [[1440, 900], [1366, 650], [1280, 600], [1024, 768], [390, 664], [320, 568]] as const)
-  test(`home labels stay clear of the title at ${width}x${height}`, async ({ page }, info) => {
+for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 650], [1280, 600], [1024, 768], [768, 1024], [412, 760], [390, 664], [360, 640], [320, 568]] as const)
+  test(`the first screen says what this is and what to do at ${width}x${height}`, async ({ page }, info) => {
     test.skip(info.project.name === 'phone', 'the sizes are set here');
     await page.setViewportSize({ width, height });
-    await open(page, '');
-    const covered = await page.evaluate(() => {
-      const text = (el: Element) => {
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        return [...range.getClientRects()].filter((r) => r.width > 0);
-      };
-      return [...document.querySelectorAll('.hero .layer')].flatMap((layer) => {
-        // The box of a font starts well above its tallest letter
-        const title = [...layer.querySelectorAll('.name span')].flatMap(text).map((r) => ({ left: r.left, right: r.right, bottom: r.bottom, top: r.top + r.height * 0.2 }));
-        return [...layer.querySelectorAll('.star')]
-          .filter((star) => text(star).some((a) => title.some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)))
-          .map((star) => star.textContent);
+    for (const lang of ['en', 'pt']) {
+      await page.goto(`?lang=${lang}`);
+      await page.waitForSelector(SCENE);
+      const boxes = await page.evaluate(() => {
+        const box = (el: Element) => {
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const all = [...range.getClientRects()].filter((r) => r.width > 0);
+          return { what: el.textContent!.trim(), left: Math.min(...all.map((r) => r.left)), right: Math.max(...all.map((r) => r.right)), top: Math.min(...all.map((r) => r.top)), bottom: Math.max(...all.map((r) => r.bottom)) };
+        };
+        return [...document.querySelectorAll('.layer.old :is(.name,h1,.say>p:not(.do),.do a)')].map(box);
       });
-    });
-    expect(covered).toEqual([]);
+      expect(boxes).toHaveLength(5);
+      for (const [i, a] of boxes.entries()) {
+        expect(a.left, a.what).toBeGreaterThanOrEqual(0);
+        expect(a.right, a.what).toBeLessThanOrEqual(width);
+        expect(a.bottom, a.what).toBeLessThanOrEqual(height);
+        for (const b of boxes.slice(i + 1)) expect(a.left < b.right && b.left < a.right && a.top + 1 < b.bottom && b.top + 1 < a.bottom, `${a.what} / ${b.what}`).toBe(false);
+      }
+    }
   });
 
 for (const gpu of ['webgl', 'none'])

@@ -1,27 +1,23 @@
 import { initLang } from '../shared/i18n';
 import { isModule, loadScene } from '../shared/modules';
 import { mountStage, twinText, type Mounted } from '../shared/stage';
-import type { Stage } from '../shared/types';
-import { sky, type Sky } from '../scenes/home/sky';
+import { sky } from '../scenes/home/sky';
 import { initToday } from '../today/today';
 
 const hero = document.querySelector<HTMLElement>('.hero')!;
 const layers = [hero.querySelector<HTMLElement>('.layer.old')!, twinText(hero)] as const;
 
-/** Puts each label next to its star, and both versions of the name on the same line. */
-function placeLabels(stage: Stage, { stars }: Sky): void {
-  for (const layer of layers)
-    for (const a of layer.querySelectorAll<HTMLElement>('.star')) {
-      const { x, y, r } = stars[Number(a.dataset.i)]!;
-      const under = stage.w < 480 && a.dataset.i === '1'; // no room beside this star on a phone
-      a.classList.toggle('u', under);
-      a.style.left = `${under ? x : a.classList.contains('l') ? x - r - 16 : x + r + 16}px`;
-      a.style.top = `${under ? y + r + 16 : y}px`;
-    }
+/** Both versions of the name stand on the same line. */
+function alignName(): void {
   const [old, fresh] = layers;
   const title = fresh.querySelector<HTMLElement>('.name')!;
   title.style.translate = '';
   title.style.translate = `0 ${baseline(old) - baseline(fresh)}px`;
+}
+/** Down from the top of the first screen: the line where the name stands, and the first line of the sentence. */
+function room(): [number, number] {
+  const { top } = hero.getBoundingClientRect();
+  return [baseline(layers[0]) - top, layers[0].querySelector('h1')!.getBoundingClientRect().top - top];
 }
 function baseline(layer: HTMLElement): number {
   const mark = document.createElement('i');
@@ -40,8 +36,8 @@ const opening = mountStage({
   where: 'home',
   example: '',
   hero: true,
-  load: async () => sky,
-  onReady: (stage, scene) => placeLabels(stage, scene as Sky),
+  load: async () => sky(room),
+  onReady: alignName,
 }).wake();
 
 /** The cards come one at a time, after the sky, so that none of them slows the first screen. */

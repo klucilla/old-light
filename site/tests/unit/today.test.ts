@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
-import { inside, nightHtml, openAt, type Night } from '../../src/today/night.ts';
+import { inside, nightHtml, openAt } from '../../src/today/night.ts';
 import { dayName, daysHtml, inOrder, storyHtml, type Day, type Story } from '../../src/today/story.ts';
 
 vi.stubGlobal('matchMedia', () => ({ matches: false }));
@@ -57,7 +57,7 @@ describe('the clock of the robot', () => {
 });
 
 describe('the night that opened', () => {
-  const n = read<Night>('night');
+  const n = read<Day>('2026-12-28').night!;
   it('opens the windows in the order of the telescope', () => {
     expect([0, 0.2, 0.7, 1, 1.4].map((part) => openAt(n.shots, part))).toEqual([1, 2, 3, 4, 4]);
   });

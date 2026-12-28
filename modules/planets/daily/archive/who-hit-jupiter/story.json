@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "crashes",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1994-05-17",
+   "phrase": {
+    "en": "A comet broke into pieces. They were on their way to Jupiter.",
+    "pt": "Um cometa se partiu em pedaços. Eles iam na direção de Júpiter."
+   },
+   "alt": {
+    "en": "A line of small red lights with tails, in the dark.",
+    "pt": "Uma fila de luzinhas vermelhas com cauda, no escuro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9426c/",
+    "credit": "HA. Weaver, T. ESmith (Space Telescope Science Institute), and NASA/ESA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1994-07",
+   "phrase": {
+    "en": "Two months later, Jupiter was full of dark marks.",
+    "pt": "Dois meses depois, Júpiter estava cheio de marcas escuras."
+   },
+   "alt": {
+    "en": "The edge of Jupiter with a row of dark stains, like bruises.",
+    "pt": "A borda de Júpiter com uma fila de manchas escuras, como machucados."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9434a/",
+    "credit": "Hubble Space Telescope Comet Team and NASA/ESA"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-07-23",
+   "phrase": {
+    "en": "The marks went away. Then came another one, with no warning.",
+    "pt": "As marcas sumiram. Aí veio outra, sem ninguém esperar."
+   },
+   "alt": {
+    "en": "Light clouds of Jupiter with one dark stain in the middle.",
+    "pt": "Nuvens claras de Júpiter com uma mancha escura no meio."
+   },
+   "source": {
+    "name": "NASA Hubble",
+    "url": "https://commons.wikimedia.org/wiki/File:Jupiter_impact_closeup_Hs-2009-23-b-full_tif.png",
+    "credit": "NASA, ESA, H. Hammel (Space Science Institute, Boulder, Colo.), and the Jupiter Impact Team"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who hit Jupiter?",
+  "pt": "Quem bateu em Júpiter?"
+ },
+ "how": [
+  {
+   "en": "A comet. It had broken into 21 pieces, and in July 1994 they fell on Jupiter one after the other. Each dark mark is the place of a hit. People knew that it was coming. For the first time, telescopes and spacecraft were ready to watch a crash like this.",
+   "pt": "Um cometa. Ele tinha se partido em 21 pedaços, e em julho de 1994 eles caíram em Júpiter um depois do outro. Cada marca escura é o lugar de uma batida. As pessoas sabiam que ia acontecer. Pela primeira vez, telescópios e naves estavam prontos para assistir a uma batida assim."
+  },
+  {
+   "en": "In 2009 nobody was waiting. Anthony Wesley, an amateur astronomer from Australia, was the first to see a new mark on Jupiter. Something had fallen there: a comet or an asteroid.",
+   "pt": "Em 2009 ninguém esperava. Anthony Wesley, um astrônomo amador da Austrália, foi o primeiro a ver uma marca nova em Júpiter. Alguma coisa tinha caído ali: um cometa ou um asteroide."
+  },
+  {
+   "en": "The three photos are real, from the Hubble telescope. The first one was taken in red light only. We cut the photos and covered the letters of the first one. License of the first two: CC BY 4.0.",
+   "pt": "As três fotos são reais, do telescópio Hubble. A primeira foi tirada só em luz vermelha. Nós cortamos as fotos e cobrimos as letras da primeira. Licença das duas primeiras: CC BY 4.0."
+  }
+ ]
+}

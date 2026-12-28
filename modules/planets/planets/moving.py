@@ -1,7 +1,7 @@
 """Builds the stories that wait in daily/archive/: stars with planets that moved across the sky in 70 years. Run on the PC, by hand.
 
     uv run --with astropy python -X utf8 -m planets.moving            every star that has no story yet
-    uv run --with astropy python -X utf8 -m planets.moving gj-1214    one of them again
+    uv run --with astropy python -X utf8 -m planets.moving gj-1151    one of them again
 
 Three real photos of the same piece of sky, with north up: a plate of the 1950s and one of the 1990s, both from Palomar, and the newest
 public photo of the Zwicky Transient Facility from a night that is not in the queue of "Adopt an asteroid". Only the rings are ours.
@@ -38,25 +38,19 @@ R = 46  # pixels: the ring
 
 # Far from the path of the Sun, where the asteroids of "Adopt an asteroid" are rare. `clear_of_the_queue` looks at the nights as well.
 STARS = {
-    "gj-1214": ("GJ 1214", pick("If the stars move, will the sky always look the same?", "Se as estrelas andam, o céu vai ser sempre igual?")),
     "gj-1151": ("GJ 1151", pick("How far will this star go in your lifetime?", "Até onde esta estrela vai durante a sua vida?")),
     "gj-687": ("GJ 687", pick("Can you find the only star that left its place?", "Você acha a única estrela que saiu do lugar?")),
-    "gj-3512": ("GJ 3512", pick("Why does only one star here move?", "Por que só uma estrela aqui se mexe?")),
     "gl-725-a": ("Gl 725 A", pick("Can two stars travel together?", "Duas estrelas podem viajar juntas?")),
     "ross-508": ("Ross 508", pick("Do the planets travel along with the star?", "Os planetas viajam junto com a estrela?")),
     "gj-436": ("GJ 436", pick("Where was this star when your grandparents were born?", "Onde estava esta estrela quando seus avós nasceram?")),
-    "gl-686": ("Gl 686", pick("Who noticed first that the stars are not fixed?", "Quem notou primeiro que as estrelas não são fixas?")),
-    "gj-3779": ("GJ 3779", pick("Is anybody on that planet watching our Sun move?", "Alguém naquele planeta vê o nosso Sol andar?")),
     "gj-1289": ("GJ 1289", pick("Where will it be in another 70 years?", "Onde ela vai estar daqui a mais 70 anos?")),
-    "gj-3378": ("GJ 3378", pick("How do we know it is the same star?", "Como sabemos que é a mesma estrela?")),
-    "g-192-15": ("G 192-15", pick("Is it the star that moves, or are we the ones moving?", "É a estrela que anda ou somos nós?")),
-    "lhs-1478": ("LHS 1478", pick("What else changed in the sky while nobody was looking?", "O que mais mudou no céu enquanto ninguém olhava?")),
     "lhs-3154": ("LHS 3154", pick("Could a star ever come close to us?", "Uma estrela pode chegar perto de nós um dia?")),
-    "g-261-6": ("G 261-6", pick("How many stars here have planets we have not found?", "Quantas estrelas aqui têm planetas que não achamos?")),
     "gj-3988": ("GJ 3988", pick("Would the shapes of the constellations last forever?", "O desenho das constelações dura para sempre?")),
 }  # fmt: skip
+# No more than eight stories of the same idea. These eight left on 28 December 2026, and their names are never used again.
+LEFT = {"g-192-15", "g-261-6", "gj-1214", "gj-3378", "gj-3512", "gj-3779", "gl-686", "lhs-1478"}
 
-BRIGHT = {"gj-687", "gl-725-a", "gl-686"}  # they fill the pixels of the camera, and the light runs along the column
+BRIGHT = {"gj-687", "gl-725-a"}  # they fill the pixels of the camera, and the light runs along the column
 
 
 def kept(name: str, url: str) -> bytes:
@@ -217,6 +211,7 @@ def build(slug: str) -> None:
     seen = "found" if count == 1 else "the first one found"
     story = {
         "label": "story",
+        "idea": "moving-stars",
         "photos": [{"when": w, "file": f"{w}.webp", "date": days[w] if w == "now" else days[w][:7], "phrase": phrases[w], "alt": alts[w], "source": ztf if w == "now" else plates} for w in days],
         "question": question,
         "how": [

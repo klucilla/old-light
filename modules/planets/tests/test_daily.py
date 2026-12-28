@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from planets import daily, scenes
+from planets import daily, moving, scenes
 from planets.archive import ROOT
 from planets.daily import EU, NASA, OEC
 
@@ -258,6 +258,7 @@ def test_the_archive_is_ready_to_be_shown():
         pytest.skip("the file of a release has no photos: see DATA.md")
     stories = [robot.check(p) for p in shelf]
     assert len({s["question"]["en"] for s in stories}) == len(stories)
+    assert all(json.loads((p / "story.json").read_text(encoding="utf-8")).get("idea") for p in shelf) and not moving.LEFT & {p.name for p in shelf}
     assert not any(p.get("drawn") for s in stories for p in s["photos"]) and not any(s.get("claim") for s in stories)
 
 

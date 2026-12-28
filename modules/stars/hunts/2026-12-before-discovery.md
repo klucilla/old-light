@@ -201,7 +201,7 @@ Robert Evans found this supernova by eye on [24 February 1981](https://www.cbat.
 
 **Why it fails.** The dot is 17 arcseconds from the place we searched, and the circle was 15. Both plates that show it, before and after the date, fail for this reason only.
 
-**Why we think the place was wrong, not the dot.** The Asiago catalogue rounds the galaxy to a whole second of time, and that alone moves our place 8.6 arcseconds to the east. The rest comes from the circular, which puts the supernova 70 arcseconds east and 15 north of the middle of the galaxy, by eye. We measure the dot at 62 east and 14 north.
+**Why the place may be wrong, and not the dot.** The Asiago catalogue rounds the galaxy to a whole second of time, and that alone moves our place 8.6 arcseconds to the east. The rest comes from the circular, which puts the supernova 70 arcseconds east and 15 north of the middle of the galaxy, by eye. We measure the dot at 62 east and 14 north.
 
 What speaks for it:
 
@@ -211,11 +211,17 @@ What speaks for it:
 - **The later dot is the supernova, as far as brightness can tell.** It stands as high as stars of B 14.7 on 28 February. The [circular of 9 March](https://www.cbat.eps.harvard.edu/iauc/03500/03580.html) gives 13.4 in red and 1.07 of colour for 3 March, which is about 14.5 in blue.
 - **It was brighter in blue on 8 February,** about 13.7. A supernova of this type fades in blue first, and on 9 March the [spectrum](https://www.cbat.eps.harvard.edu/iauc/03500/03585.html) said "a few weeks past maximum light".
 
+What speaks against it, or is not settled:
+
+- **By eye, it was getting brighter.** The first circular has Tom Cragg's estimates of 14.5 on 24 February and 13.0 on 28 February. A supernova on the rise at the end of February should not be brighter in blue on the 8th. The spectrum and the colour say it was already fading. We cannot reconcile the two.
+- **The dot is west of every published place:** by 8 arcseconds of one, by 17 and 21 of the other two. The rounding explains only part of it.
+- **We did not check the date of the plate,** and everything depends on it. Harvard's archive has a photo of the glass, with the number and no date, and none of the paper envelope.
+
 What is missing: a better position of the supernova, from somebody else's photo, and a new test with a rule written before it. The sources we read have no earlier image, but the list of papers was not read. Nothing was drafted or sent.
 
 ### The known one: SN 1966B in NGC 4688
 
-It passes on rh16196 and rh16197, of 25 and 26 January 1966, 17.6 and 16.6 days before the date in the list. The first discoverer had it by then: H. S. Gates found it on a film taken at Palomar on 25 January, took it for a possible asteroid, and waited for a second photo. In the meantime Yakimov found it too, and the list has his date ([Gates et al. 1967](https://ui.adsabs.harvard.edu/abs/1967AJ.....72..912G)). Harvard's first plate is 2.3 hours older than that film. We count the same night as known, and the credit is theirs. The place agrees with the paper within 3 arcseconds.
+It passes on rh16196 and rh16197, of 25 and 26 January 1966, 17.6 and 16.6 days before the date in the list. The first discoverer had it by then: H. S. Gates found it on a film taken at Palomar on 25 January, took it for a possible asteroid, and waited for a second photo. In the meantime Yakimov found it too, and the list has his date ([Gates et al. 1967](https://ui.adsabs.harvard.edu/abs/1967AJ.....72..912G)). Harvard's first plate is 2.3 hours older than that film. We count the same night as known, and the credit is theirs. The place agrees with the paper within 3 arcseconds on the first plate and 5 on the second.
 
 ### Not there yet
 
@@ -238,9 +244,9 @@ The circle of 15 arcseconds is too small for a place that comes from a rounded g
 | Neighbours on the tested plates (159, 202 and 185), only the first cut of 5 times the noise | 340 of 63,600 (0.5%) | 600 of 80,800 (0.7%) | 254 of 74,000 (0.3%) |
 | Plates of the window that pass the numbers and fail the eye | 1 of 9: dnb04706 | 1 of 5: dsb00973, SN 1982R | 0 of 2 |
 
-**The last group has the first false images on old plates:** dsb00535 (SN 1983N), dsb00582 (SN 1981C) and b50757 (SN 1923A). There was no supernova on any of them, and the pictures show nothing at the place. In all, 3 of 327 old plates pass, about 1 in 100.
+**The last group has the first false images on old plates:** dsb00535 (SN 1983N), dsb00582 (SN 1981C) and b50757 (SN 1923A). There was no supernova on any of them. The pictures show nothing new at the place. On dsb00582 there is a faint patch 13 arcseconds away, but it is part of the galaxy, and other plates have it too. In all, 3 of 327 old plates pass, about 1 in 100.
 
-All three passed only by the second way, "grew", **the same way by which our candidate, SN 1986G, passes**. So passing by "grew" alone is weak proof. SN 1986G differs in two things: no other place of its plate is as high, when 4, 17 and 66 are on these three, and the eye sees a smudge there. It stays weak.
+All three passed only by the second way, "grew", **the same way by which our candidate, SN 1986G, passes**. So passing by "grew" alone is weak proof. The three groups tested 97 plates in the window, and 3 pass by "grew" alone: SN 1986G, SN 1983U, and one plate of SN 1985L that the eye threw out. **At 1 in 100, about one of them should be false by chance.** SN 1986G differs in two things: no other place of its plate is as high, when 4, 17 and 66 are on these three, and the eye sees a smudge there. It stays weak.
 
 Of the 9 plates of the first group that pass, the eye threw out one: dnb04706, 27.9 days before SN 1985L, where the picture shows nothing at the place. It is the alarm we expected from a plate a month early. It passed by the second way, "grew", the same way by which 1986G passes. So the later checks of 1986G matter more than the zero.
 

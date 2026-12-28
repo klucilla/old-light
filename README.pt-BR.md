@@ -145,9 +145,9 @@ uv run pytest
 Tudo aqui começa com alguém que abriu os próprios dados. Obrigado.
 
 - **Planetas:** [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/), [ExoFOP](https://exofop.ipac.caltech.edu/tess/), [Exoplanet.eu](https://exoplanet.eu/catalog/), [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue)
-- **Explosões e asteroides:** [Zwicky Transient Facility](https://irsa.ipac.caltech.edu/Missions/ztf.html), [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), [NASA/JPL](https://ssd.jpl.nasa.gov/), [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues)
-- **Estrelas:** [chapas de vidro de Harvard](https://dasch.cfa.harvard.edu/), [Gaia](https://www.cosmos.esa.int/web/gaia), [Pan-STARRS](https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/), [SkyMapper](https://alasky.cds.unistra.fr/Skymapper/skymapper_color), [Digitized Sky Survey](https://alasky.cds.unistra.fr/DSS/DSSColor), [Hubble](https://esahubble.org/), [VSX](https://vsx.aavso.org/)
-- **A Lua:** [Apollo 15](https://apollo.im-ldi.com/) e [Lunar Reconnaissance Orbiter](https://lroc.im-ldi.com/)
+- **Explosões e asteroides:** [Zwicky Transient Facility](https://irsa.ipac.caltech.edu/Missions/ztf.html), [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), [NASA/JPL](https://ssd.jpl.nasa.gov/), [TESS](https://science.nasa.gov/mission/tess/), [Swift](https://swift.gsfc.nasa.gov/), [Legacy Surveys](https://www.legacysurvey.org/), [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues)
+- **Estrelas:** [chapas de vidro de Harvard](https://dasch.cfa.harvard.edu/), [Gaia](https://www.cosmos.esa.int/web/gaia), [Pan-STARRS](https://alasky.cds.unistra.fr/Pan-STARRS/DR1/color-i-r-g/), [SkyMapper](https://alasky.cds.unistra.fr/Skymapper/skymapper_color), [Sloan Digital Sky Survey](https://www.sdss.org/), [Digitized Sky Survey](https://alasky.cds.unistra.fr/DSS/DSSColor), [Hubble](https://esahubble.org/), [VSX](https://vsx.aavso.org/)
+- **A Lua e Marte:** [Apollo 15](https://apollo.im-ldi.com/), [Lunar Reconnaissance Orbiter](https://lroc.im-ldi.com/) e [Mars Reconnaissance Orbiter](https://science.nasa.gov/mission/mars-reconnaissance-orbiter/)
 
 O crédito que cada fonte pede está na página dela no site, em **Como sabemos?**.
 

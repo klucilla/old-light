@@ -8,6 +8,7 @@ Who photographed the explosion without knowing? Given an explosion, this module 
 | --- | --- | --- | --- | --- |
 | 1. Public ZTF photos from before the first record | 50 supernovas | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
 | 2. Films of the TESS satellite that end just before the first record | 29 of 113. The other 84 films are blind, because of scattered light. SN 2020cxd was already one of the 50 | 0. The films show 6 supernovas before their first record, all already published | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the false alarms](hunts/tess-films-controls.csv), [the list](hunts/tess-films-list.csv) |
+| 3. Public ZTF photos of supernovas that another telescope recorded first | None yet. The list has 123, out of the next 250 nearest. No photo of them has been opened | Not searched yet | [Rule](hunts/nearby-supernovas-2.md) | [The list](hunts/nearby-supernovas-2-list.csv) |
 
 Each rule had its own commit before we looked. Searched in all: 78 supernovas. Confirmed by other people so far: 0.
 
@@ -48,6 +49,7 @@ uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of th
 uv run python -X utf8 -m witness.examples   # the five other known cases of the parade
 uv run python -X utf8 -m witness.hunt judge # hunt 1. The other steps are at the top of witness/hunt.py
 uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
+uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of them can be stopped and started again
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -64,6 +66,7 @@ uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 | `witness/examples.py` | Measures and draws SN 1895B, Abell 370, SN 2008D, SN 1996cr and SN 2020cxd |
 | `witness/tns.py`, `witness/hunt.py` | Hunt 1: reads the TNS as a guest, and measures the ZTF photos |
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
+| `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 

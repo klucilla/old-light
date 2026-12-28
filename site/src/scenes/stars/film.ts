@@ -24,6 +24,8 @@ interface Look {
   light?: string;
   /** The magnitude at which the drawn light is as big as an ordinary star of the photo. */
   faint?: number;
+  /** The width of a plate, in heights and widths of the screen, for a galaxy that has to fit whole: [wide h, wide w, phone w]. */
+  fit?: readonly [number, number, number];
   /** Where the band goes, in steps of [second, distance from the star]. The distance is a fraction of the width. */
   band: readonly (readonly [number, number])[];
 }
@@ -32,6 +34,10 @@ const LOOKS: Record<string, Look> = {
   'supernova-1987a': {
     pace: 0.42, hold: { dsb2141: 0.9, dsb2159: 1.3, dsb2895: 9 }, key: 'dsb2159',
     band: [[0, 0.2], [5.6, 0.2], [7.4, -0.2], [13.2, -0.2], [14.4, 0.2]],
+  },
+  'supernova-1979c': {
+    pace: 1.2, hold: { mc40124: 4.2, mc40555: 6.2 }, key: 'mc40124', fit: [1.15, 0.65, 1.9],
+    band: [[0, 0.21], [8.4, 0.21], [10, -0.2], [11.6, -0.2], [12.8, 0.21]],
   },
   'su-tauri': {
     pace: 0.5, hold: { b53910: 0.7, mf14801: 0.7, mf16492: 1.4 }, key: 'mf15040', light: '255,214,140', faint: 13.5,
@@ -137,7 +143,8 @@ const film: SceneFactory = async (s) => {
   };
 
   const sx = w * s.cx, sy = h * (wide ? 0.46 : 0.4);
-  const S = Math.max(h * 1.3, w * 0.86), k = S / data.view; // pixels across a plate, and in one arcminute
+  const [tall, broad, narrow] = look.fit ?? [1.3, 0.86, 0];
+  const S = look.fit && !wide ? w * narrow : Math.max(h * tall, w * broad), k = S / data.view; // pixels across a plate, and in one arcminute
 
   const glass = bake(s, (g) => {
     const [R, G, B] = s.glass;
@@ -255,7 +262,7 @@ const film: SceneFactory = async (s) => {
       }
     },
     drawOver: (g, { t, x }) => {
-      const text = days[at(t)]!, z = clamp(w * 0.034, 24, 40), y = h * 0.16 + z * 0.35;
+      const text = days[at(t)]!, z = clamp(w * 0.034, 24, 40), y = h * (look.fit ? 0.8 : 0.16) + z * 0.35; // under a galaxy, over a star
       g.font = `700 ${z}px ${ANTIQUE}`;
       const room = g.measureText(text).width + 30;
       // The date goes with the plate. Where the light follows the plates, both sides share it

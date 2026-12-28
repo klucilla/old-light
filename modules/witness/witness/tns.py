@@ -31,7 +31,9 @@ def page(name: str, url: str) -> str:
             time.sleep(PAUSE)
             try:
                 with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=60) as r:
-                    path.write_bytes(r.read())
+                    part = path.with_suffix(".part")  # a page cut in the middle never passes for a whole one
+                    part.write_bytes(r.read())
+                    part.replace(path)
                     break
             except urllib.error.HTTPError as error:
                 if error.code != 429 or wait is None:

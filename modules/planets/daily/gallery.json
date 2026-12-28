@@ -68,5 +68,35 @@
   "before": {"url": "https://images-assets.nasa.gov/image/NHQ201605090002/NHQ201605090002~large.jpg", "of": 1920, "box": [80, 0, 1920, 1840]},
   "after": {"url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000343/GSFC_20171208_Archive_e000343~orig.jpg", "of": 1280, "box": [704, 0, 1280, 720]},
   "now": {"url": "https://images-assets.nasa.gov/image/NHQ201911110006/NHQ201911110006~large.jpg", "of": 1920, "box": [60, 60, 1860, 1860]}
+ },
+ "second-red-spot": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA00700/PIA00700~orig.jpg", "of": 1700, "box": [590, 130, 1470, 680]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0619a.jpg", "of": 3000, "box": [80, 560, 1480, 1435]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2404b.jpg", "of": 1312, "box": [230, 500, 1130, 1062], "ring": [844, 950, 36]}
+ },
+ "fire-on-jupiter": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo9804a.jpg", "of": 2240, "box": [0, 0, 2240, 1370]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/jupiter-auroras1.jpg", "of": 1646, "box": [60, 40, 1586, 1000]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2510a.jpg", "of": 4000, "box": [1366, 36, 2636, 1300]}
+ },
+ "hoop-of-neptune": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA01997/PIA01997~orig.jpg", "of": 700, "box": [0, 60, 700, 498]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic2113e.jpg", "of": 650, "box": [50, 110, 600, 455]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2214c.jpg", "of": 1680, "box": [340, 170, 1340, 970]}
+ },
+ "planet-of-dust": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0821c.jpg", "of": 2544, "box": [700, 350, 2300, 1350], "ring": [1900, 1082, 38]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2312a.jpg", "of": 1092, "box": [100, 60, 1000, 900]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2512b.jpg", "of": 1887, "box": [240, 60, 1680, 1060], "ring": [1209, 580, 34]}
+ },
+ "tail-of-a-star": {
+  "before": {"plate": [86.8212, -51.06651], "taken": "1993-12"},
+  "after": {"url": "https://cdn.eso.org/images/large/eso1024a.jpg", "of": 3000, "box": [150, 270, 2850, 1660]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2401a.jpg", "of": 982, "box": [30, 20, 952, 601]}
+ },
+ "scratched-disc": {
+  "before": {"plate": [67.91016, 18.23268], "taken": "1955-12", "ring": 26},
+  "after": {"url": "https://cdn.eso.org/images/large/eso1436a.jpg", "of": 1800, "box": [200, 130, 1660, 1590]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2404a.jpg", "of": 1800, "box": [80, 80, 1720, 1720]}
  }
 }

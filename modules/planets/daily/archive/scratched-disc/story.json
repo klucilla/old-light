@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1955-12",
+   "phrase": {
+    "en": "On an old glass plate, a small star inside our ring.",
+    "pt": "Em uma chapa de vidro antiga, uma estrela pequena no nosso anel."
+   },
+   "alt": {
+    "en": "Small black stars on a light glass plate, with a red ring around one of them.",
+    "pt": "Estrelas pretas pequenas em uma chapa de vidro clara, com um anel vermelho em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2014-11-06",
+   "phrase": {
+    "en": "Much closer: a disk of dust full of dark grooves.",
+    "pt": "Muito mais de perto: um disco de poeira cheio de riscos escuros."
+   },
+   "alt": {
+    "en": "A golden and red disk with dark rings, like a glowing record.",
+    "pt": "Um disco dourado e vermelho com anéis escuros, que brilha."
+   },
+   "source": {
+    "name": "ALMA",
+    "url": "https://www.eso.org/public/images/eso1436a/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-02-29",
+   "phrase": {
+    "en": "In blue, the steam of water in the middle of the disk.",
+    "pt": "Em azul, o vapor de água no meio do disco."
+   },
+   "alt": {
+    "en": "The same disk, with a big blue glow in the middle.",
+    "pt": "O mesmo disco, com um grande brilho azul no meio."
+   },
+   "source": {
+    "name": "ALMA",
+    "url": "https://www.eso.org/public/images/eso2404a/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/S. Facchini et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who scratched this disk?",
+  "pt": "Quem riscou este disco?"
+ },
+ "how": [
+  {
+   "en": "Maybe baby planets. The star, HL Tauri, is very young, and planets are made of the dust around stars like this. A planet that is growing can sweep its path clean, and leave a dark groove. Other things can make grooves too, so this is a good idea, and not a certainty.",
+   "pt": "Talvez planetas bebês. A estrela, HL Tauri, é muito nova, e os planetas se formam da poeira em volta de estrelas assim. Um planeta que está crescendo pode limpar o caminho por onde passa e deixar um risco escuro. Outras coisas também podem fazer riscos, então é uma boa ideia, e não uma certeza."
+  },
+  {
+   "en": "There is water there: at least three times all the oceans of the Earth, as steam.",
+   "pt": "Lá tem água: pelo menos três vezes todos os oceanos da Terra, em forma de vapor."
+  },
+  {
+   "en": "The photos are real. The last two were taken by many antennas together, in a light that our eyes do not see, and the colors were chosen. Their dates are the days they were shown. The last one puts the new blue photo of the water over the older red photo of the dust. We only cut them, and drew the ring on the plate. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas foram feitas por muitas antenas juntas, em uma luz que os nossos olhos não veem, e as cores foram escolhidas. As datas delas são os dias em que foram mostradas. A última põe a foto nova da água, em azul, por cima da foto mais antiga da poeira, em vermelho. Nós só cortamos, e desenhamos o anel na chapa. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

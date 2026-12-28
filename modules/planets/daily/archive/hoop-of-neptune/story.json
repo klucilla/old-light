@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1989-08-26",
+   "phrase": {
+    "en": "A spacecraft passed by and saw thin rings. The black strip hides Neptune.",
+    "pt": "Uma nave passou por lá e viu anéis finos. A faixa preta esconde Netuno."
+   },
+   "alt": {
+    "en": "Thin rings on a gray sky with stars, with a black strip in the middle.",
+    "pt": "Anéis finos em um céu cinza com estrelas, com uma faixa preta no meio."
+   },
+   "source": {
+    "name": "NASA Voyager 2",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA01997",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-09-07",
+   "phrase": {
+    "en": "In the light that we see, the rings do not show up.",
+    "pt": "Na luz que a gente vê, os anéis não aparecem."
+   },
+   "alt": {
+    "en": "Neptune as a blue ball, alone in the dark.",
+    "pt": "Netuno como uma bola azul, sozinha no escuro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic2113e/",
+    "credit": "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley) and the OPAL team"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07-12",
+   "phrase": {
+    "en": "In another light, the Webb telescope saw them clearly again.",
+    "pt": "Em outra luz, o telescópio Webb viu todos de novo, bem nítidos."
+   },
+   "alt": {
+    "en": "Neptune shining white inside thin bright rings.",
+    "pt": "Netuno branco e brilhante dentro de anéis finos e claros."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2214c/",
+    "credit": "NASA, ESA, CSA, and STScI"
+   }
+  }
+ ],
+ "question": {
+  "en": "What hoop is this around Neptune?",
+  "pt": "Que argola é esta em volta de Netuno?"
+ },
+ "how": [
+  {
+   "en": "They are rings, like the ones of Saturn, but thin and dark. After the visit of the Voyager 2 spacecraft, in 1989, more than 30 years passed until somebody saw them so clearly.",
+   "pt": "São anéis, como os de Saturno, mas finos e escuros. Depois da visita da nave Voyager 2, em 1989, passaram mais de 30 anos até alguém ver esses anéis tão bem."
+  },
+  {
+   "en": "Why is Neptune blue in one photo and white in the other? The Webb telescope sees infrared, a light that our eyes do not see. In this light the planet gets dark, its high clouds shine, and the rings show up.",
+   "pt": "Por que Netuno é azul em uma foto e branco na outra? O telescópio Webb vê o infravermelho, uma luz que os nossos olhos não veem. Nessa luz o planeta escurece, as nuvens altas brilham e os anéis aparecem."
+  },
+  {
+   "en": "The photos are real. The first one is made of two long photos, side by side. In the last one, the colors were chosen, and the small dots are moons. We only cut them. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. A primeira é feita de duas fotos demoradas, lado a lado. Na última, as cores foram escolhidas, e os pontinhos são luas. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

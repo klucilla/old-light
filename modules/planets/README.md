@@ -86,7 +86,7 @@ It downloads no catalog. The changes and today's values come from the branch `ca
 
 The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
 
-`daily/archive/` has the stories for the days without news. Fourteen of them show whole planets, seen from far away. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
+`daily/archive/` has the stories for the days without news. Twenty of them show planets, or the dust where planets are born, in photos of telescopes and spacecraft. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
 
 The other 8 are stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
 
@@ -121,7 +121,7 @@ The other 8 are stars with planets that moved across the sky in 70 years, with t
 - Zwicky Transient Facility, public photos at IRSA, <https://irsa.ipac.caltech.edu/Missions/ztf.html>. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.
 - Photos of the stories in `daily/archive/`, with the credit of each one in its `story.json`:
   - NASA, <https://images.nasa.gov/>, free to use with credit: <https://www.nasa.gov/nasa-brand-center/images-and-media/>
-  - NASA Photojournal, for the photos of Voyager, Mariner 10, Magellan, Cassini, Juno and MESSENGER: <https://photojournal.jpl.nasa.gov/>, with the credit of each page, under the same rules of NASA. The south pole of Jupiter was enhanced by Roman Tkachenko, CC BY
+  - NASA Photojournal, for the photos of Voyager, Mariner 10, Magellan, Galileo, Cassini, Juno and MESSENGER: <https://photojournal.jpl.nasa.gov/>, with the credit of each page, under the same rules of NASA. The south pole of Jupiter was enhanced by Roman Tkachenko, CC BY
   - ESA/Hubble and ESA/Webb, CC BY 4.0: <https://esahubble.org/copyright/> and <https://esawebb.org/copyright/>
   - Venus in 2018: Akatsuki, JAXA/ISAS/DARTS/Kevin M. Gill, CC BY 2.0: <https://commons.wikimedia.org/wiki/File:Venus_-_November_27_2018_-_50495187752.png>
   - ESO, and ALMA by way of ESO, CC BY 4.0: <https://www.eso.org/public/copyright/>

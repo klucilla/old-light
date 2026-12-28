@@ -34,6 +34,7 @@ The rule is the same, but it was hardly tested on photos this sharp. In the firs
 | Craters | the first 12 of the 33 craters kept closed that have a pair of sharp photos, one from before and one from after (`known2.csv`) | **found 9 or more of 12**, an event within 700 m |
 | Quiet ground | the middle piece of 12 sharp pairs taken at most 200 days apart (`still2.csv`) | **2 events or fewer**, and at most 2 pieces refused |
 
+- **Changed before any crater was looked at.** The first list of 12 (commit `deb6935`) was wrong: in 9 of its pairs at least one photo does not show the place for sure, and in one the photo ends before it. The run stopped on that photo while downloading, before the search opened any of them. Now both photos must show the published place at least 300 m from their edges, by the archive's tables. That leaves **11 craters**, not 12. The number to reach stays at 9, so the test got harder, not easier. No sharp crater is left closed for a third test.
 - It runs once. `worlds.hunt` checks the two tables and does not start if one of them fails.
 - Reported, and does not decide: in how many of the craters found we can see the hole. That says how often a real crater would get the word `crater`.
 

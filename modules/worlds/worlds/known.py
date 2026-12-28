@@ -23,13 +23,14 @@ from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 import numpy as np
 
-from .pairs import HERE, MOON, Pair, ask, brief, look, lookup, turn_between
+from .pairs import HERE, MOON, Pair, Photo, ask, brief, look, lookup, turn_between
 from .change import is_event
 
 LIST = "https://pds.lroc.im-ldi.com/data/LRO-L-LROC-5-RDR-V1.0/LROLRC_2001/EXTRAS/SHAPEFILE/GLOBAL_NEW_CRATERS/GLOBAL_NEW_CRATERS_180.ZIP"
 SMALLEST = 5.0  # metres: below this a crater is about 3 pixels wide in most photos
 SEED = 20261227
 NEAR = 700.0  # metres: how far a hit may be from the published place, since the archive rounds the corners
+INSIDE = 300.0  # metres: a photo shows a place for sure only this far from its edges, since the archive rounds the corners
 SHARES = {"develop": 3, "blind": 12, "develop2": 9}
 
 
@@ -90,6 +91,15 @@ def plan() -> dict[str, list[dict]]:
     return parts | {"closed": fit[at:]}
 
 
+def shows(photo: Photo, lon: float, lat: float) -> bool:
+    """Whether the place is in the photo, at least INSIDE metres from its edges."""
+    about = photo.middle
+    spot = np.array([((lon - about[0] + 180) % 360 - 180) * MOON * np.cos(np.radians(about[1])), (lat - about[1]) * MOON, 1])
+    column, line, _ = np.linalg.inv(photo.ground(about)) @ spot
+    side, end = INSIDE / photo.across, INSIDE / photo.down
+    return bool(side <= column <= photo.samples - side and end <= line <= photo.lines - end)
+
+
 def second() -> list[dict]:
     """The first 12 closed craters that sharp photos show before and after, each with the pair the second hunt would take."""
     from .choose import days, photos_at, sharp
@@ -97,7 +107,7 @@ def second() -> list[dict]:
     out = []
     for r in plan()["closed"]:
         listed = lookup(r["before_img"]).date, lookup(r["after_img"]).date
-        photos, pairs = sharp(photos_at(r["lon"], r["lat"])), []
+        photos, pairs = [p for p in sharp(photos_at(r["lon"], r["lat"])) if shows(p, r["lon"], r["lat"])], []
         for a in (p for p in photos if p.date <= listed[0]):
             for b in (p for p in photos if p.date >= listed[1]):
                 pair = Pair(a, b)

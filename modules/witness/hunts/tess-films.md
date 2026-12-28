@@ -74,10 +74,19 @@ SN 2023bee, in sector 61, which papers already show in TESS from its first hours
 - **Already known** if one of these shows it at that time or before: the TNS page, the public ZTF alerts, the TESS Transients page at MIT, papers in ADS and on arXiv, with the large samples first ([Fausnaugh et al. 2021](https://ui.adsabs.harvard.edu/abs/2021ApJ...908...51F/abstract) and [2023](https://arxiv.org/abs/2307.11815)), catalogs on GitHub with their proposed fixes. Whoever noticed first gets the credit, with the link.
 - **Candidate** only if none of them does. We also check for errata, and list what we could not read.
 
+## The cut for SN 2020cxd
+
+The practice half (5 squares, 563 spots) had no false hit in the last hours at a cut of 5, and the method did not change. The judging half was then measured once: 2 of 451 spots pass, 0.4%. The rule asks for less than 1%, so **the cut is 5** ([tess-films-first-cut.json](tess-films-first-cut.json)). At the place of the supernova itself, the first orbit gives 0.2.
+
+One warning from the practice half: at the end of the *first* orbit, 10 of the 563 spots pass. We did not look into them. Real variable stars would do that, and so would stray light. It is one more reason to check the neighbors of any hit.
+
 ## What counts as searched
 
 The film arrived, at least 2 of the last 4 bins are usable, the reference has at least 5 days, and **half of the planted stars of magnitude 18.5 are found.** If not, the sky was too bright or the film too short: that supernova goes in the table as "blind" and does not count. A place whose 5 by 5 pixels leave the detector is blind too. The limit of 18.5 does not move, whatever the practice shows. "Mostly blind" is a possible result, and we would say so.
 
 ## Changes
 
-None so far.
+All made before the last hours of any supernova of the list were opened.
+
+1. **The answer key does not pass to the letter, on 28 December 2026.** The rule asked for SN 2023bee 1 hour before its T0 or 1 day after its first light. The papers put the first light between MJD 59975.0 and 59975.3 ([Wang et al. 2024](https://arxiv.org/abs/2305.03779), [Hosseinzadeh et al. 2023](https://arxiv.org/abs/2305.03071)). With the film cut at 59976.12, 59976.18 or 59976.30, the program finds nothing. At 59976.40 it finds the star, with a score of 5.3, then 9.5 at 59976.50 and 17.4 at 59976.60. Nothing shows at the end of the first orbit (0.5). Wang et al. say why: scattered light spoils these films from 59974.5 to 59976.3. So the method finds a real supernova as soon as the sky clears, and **is blind while the scattered light is strong**. That is the trap of this hunt, and it is what the planted stars measure in each film. We keep the method and go on, with this written down.
+

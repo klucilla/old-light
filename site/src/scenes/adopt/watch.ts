@@ -43,7 +43,7 @@ export function disc(g: Ctx, image: CanvasImageSource, x: number, y: number, r: 
 /** `seconds` is how long the sum takes. `ended` tells the page that it is time for the question. */
 export const watch = (l: Loaded, seconds: number, ended: () => void): SceneFactory => (s) => {
   const { w, h, wide } = s, last = l.photos.length - 1, x = s.cx * w;
-  const above = s.where === 'clip' ? 12 : wide ? 52 : 48, below = wide ? 88 : 50, r = Math.min(wide ? w * 0.25 : w * 0.46, (h - above - below) / 2), y = (h + above - below) / 2;
+  const above = s.where !== 'page' ? 12 : wide ? 52 : 48, below = wide ? 88 : 50, r = Math.min(wide ? w * 0.25 : w * 0.46, (h - above - below) / 2), y = (h + above - below) / 2;
   const ring = (CIRCLE / l.side) * 2 * r, end = START + seconds;
   // No stars around it: the only dots on this screen are the ones in the photos
   const glass = clear(s, (g) => {
@@ -85,7 +85,11 @@ export const watch = (l: Loaded, seconds: number, ended: () => void): SceneFacto
     g.fillStyle = color;
     g.textAlign = 'center';
     const half = g.measureText(text).width / 2, free = band + to * (half + 38);
-    g.fillText(text, to > 0 ? Math.max(x, free) : Math.min(x, free), y + r + (wide ? 38 : 34));
+    const at = to > 0 ? Math.max(x, free) : Math.min(x, free);
+    // Where the band leaves no room, the words fade instead of being cut by the edge
+    g.globalAlpha = clamp((Math.min(at, w - at) - half) / 16);
+    g.fillText(text, at, y + r + (wide ? 38 : 34));
+    g.globalAlpha = 1;
   };
   const size = wide ? 22 : 18;
   return {

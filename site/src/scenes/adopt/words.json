@@ -29,8 +29,8 @@
   ],
   "kept": [
     {
-      "en": "Our server keeps three things: which asteroid, yes or no, and the time. No name, no e-mail, no address of your device.",
-      "pt": "Nosso servidor guarda três coisas: qual asteroide, sim ou não, e a hora. Sem nome, sem e-mail, sem o endereço do seu aparelho."
+      "en": "Our server keeps three things: which asteroid, yes or no, and the time. No name, no e-mail, no address of your device. It runs at Cloudflare, which sees that address while it answers you, like any site you open.",
+      "pt": "Nosso servidor guarda três coisas: qual asteroide, sim ou não, e a hora. Sem nome, sem e-mail, sem o endereço do seu aparelho. Ele roda na Cloudflare, que vê esse endereço enquanto responde, como qualquer site que você abre."
     },
     {
       "en": "The name on the certificate never leaves this device. The page also works when the server is off: your answer waits here and goes on your next visit.",

@@ -126,6 +126,46 @@ SN 2020cxd is also one of the 50 of hunt 1, so it does not add to the scoreboard
 - The VSX site itself did not answer. We used its copy at VizieR.
 - About 30 papers in ADS name SN 2020cxd. We searched them for "TESS" and read the one that has both words ([Pearson et al. 2023](https://ui.adsabs.harvard.edu/abs/2023ApJ...945..107P/abstract)). It does not use the film of SN 2020cxd.
 
+## Result for the other 112
+
+**No candidate. The films show five more supernovas before their first record, and all five were already published.**
+
+The cut was committed first (4f6d057). Then the 45 up to magnitude 18 were opened, and then the other 67. Each was measured twice, with the same result. [One line per supernova](tess-films-results.csv).
+
+| | |
+| --- | --- |
+| Opened | 112 |
+| Searched, by the rule | 28 |
+| Blind | 84 |
+| Hits | 8, when chance would give about 0.7 |
+| Already known | 5 |
+| Not the supernova | 1 |
+| Not settled | 2 |
+| Candidates | 0 |
+
+| Supernova | Film ends before the first record | Brightness at the end | Standing |
+| --- | --- | --- | --- |
+| SN 2019cew | 6 hours | 18.7 | Known: [Fausnaugh et al. 2023](https://doi.org/10.3847/1538-4357/aceaef), in the table of light curves |
+| SN 2020hgw | 1 hour | 18.1 | Known: [TESS Transients page at MIT](https://tess.mit.edu/public/tesstransients/light_curves/lc_2020hgw_cleaned) |
+| SN 2023zjz | 2.3 days | 18.0 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2023zjz_cleaned). Blind film |
+| SN 2024afns | 1.2 days | 19.1 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2024afns_cleaned). Blind film |
+| SN 2024ox | 3.4 days | 18.2 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2024ox_cleaned), and [skydex](https://github.com/macrogrants/skydex/blob/1947ae0e7b/findings/seven-supernovae-rising-in-tess.md) says that TESS saw it before the discovery. Blind film |
+| SN 2022tmz | 3.5 days | 14.6 | **Not the supernova.** ZTF saw nothing there 10 hours before the end of the film (g above 21.0). A star that Gaia marks as variable is 9 arcseconds away |
+| SN 2021wlw | 5 hours | 18.6 | **Not settled.** ZTF saw it at 18.9 five hours after the film, so some of this light must be real. But the film is blind, the light goes up just when the scattered light goes down, and it falls 1 pixel to the side |
+| SN 2020cyj | 1.0 day | 20.4 | **Not settled.** See below |
+
+**The method agrees with the published curves.** In the last nine days before the first record, our steps of 6 hours follow the published curves of SN 2019cew, SN 2020hgw, SN 2023zjz and SN 2024ox, with correlations from 0.97 to 0.99, after one scale and one level for each. Both come from the same photos, so this checks the measurement and not the sky.
+
+**SN 2020cyj passes the letter of the rule and we still do not call it a candidate.** Its score is 5.1 for a cut of 5, and one hit of that kind is expected by chance. After opening we made one more test, which can only take a hit away: does the light have the shape of a star at that place? It does not, clearly: 3 times the noise at the place, and a better fit 0.8 pixel to the side. ZTF photos of 16 February 2020 have a weak signal there, 4 times the noise in each of two colors. That is worth a look with better photos, and nothing more.
+
+**What a "blind" film means.** We could not have seen a star of magnitude 18.5 in most of it. Five of the eight hits come from blind films: a light that is strong enough, or that builds up for days, can still show. A blind film without a hit says nothing.
+
+### What was not read
+
+- The VSX site did not answer. We asked its copies at VizieR for SN 2021wlw and SN 2020cyj: nothing inside the 3 by 3 pixels. For the other hits VSX was not asked again, because they were already known or already denied.
+- The ZTF photo archive did not answer for SN 2021wlw. For it we used the non-detections of the public alerts and of the TNS.
+- Papers were searched in ADS by name together with "TESS", with no result for the seven names left. Papers that use another name for the same supernova could be missing.
+
 ## What counts as searched
 
 The film arrived, at least 2 of the last 4 bins are usable, the reference has at least 5 days, and **half of the planted stars of magnitude 18.5 are found.** If not, the sky was too bright or the film too short: that supernova goes in the table as "blind" and does not count. A place whose 5 by 5 pixels leave the detector is blind too. The limit of 18.5 does not move, whatever the practice shows. "Mostly blind" is a possible result, and we would say so.

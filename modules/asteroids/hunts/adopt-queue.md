@@ -15,4 +15,10 @@ more in the sum.
 
 ## What came out
 
-Nothing yet.
+**103 of the 2,309 near-Earth asteroids fit the rule.** 397 have at least one photo that counts. The ten of `hunts/adopt-10.md` are among the 103, as they should be. We have looked at those ten, so **93 are left for visitors**.
+They have 5 to 60 photos each, 18 in the middle, and a predicted signal of 10 to 56.
+
+**Main belt.** By point 2 this count is not needed, because 103 is not fewer than 100. We decided to do it anyway after seeing that only 93 are left, and nothing else in the rule changed.
+Of 500 drawn by lot from a list of 41,348, **42 fit the rule**, or 8.4%. For the whole list that means about 3,500, with a 95% range of 2,600 to 4,600. This part is an estimate from the draw, not a count.
+
+The whole table, also with the asteroids that do not fit, is in `hunts/adopt-queue.csv`.

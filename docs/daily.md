@@ -92,6 +92,19 @@ Teste da avó: em 3 segundos, sem ler nada, as três fotos dão vontade de pergu
 
 Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/daily/`: `npm run build:sample`, de dentro de `site/`. Para as fotos do PR, com as histórias no lugar: `npm run capture -- today`.
 
+## Depois do ZTF
+
+Conferido em 28/12/2026, nas páginas oficiais:
+
+- **ZTF:** a fase atual vai [até 31/12/2026](https://www.ztf.caltech.edu/ztf-public-releases.html), com verba para [2025 e 2026](https://www.ztf.caltech.edu/new/nsf-funds-ztf-to-work-with-vera-rubin.html). Um [parceiro novo](https://www.ztf.caltech.edu/new/dza-joins-ztf.html) entrou em abril de 2026. Não achamos nenhum texto oficial sobre 2027. Mesmo que o telescópio pare, as noites já fotografadas continuam se abrindo até 1º de março de 2027.
+- **Rubin:** os alertas são públicos, com o recorte em volta de cada um. [As fotos inteiras ficam fechadas por dois anos](https://rubinobservatory.org/for-scientists/data-policy), e o Rubin não dá acesso a quem não tem direito aos dados, nem depois disso.
+
+| O que usa o ZTF hoje | O Rubin pode entrar no lugar? |
+| --- | --- |
+| Testemunha e Estrelas, a foto de "agora" | Sim, pelos alertas. A fonte já está provada |
+| A noite que se abriu, e a busca da Testemunha nas fotos inteiras | Não. Vai precisar de outro arquivo aberto, ainda não escolhido |
+| Asteroides, a busca nas fotos antigas | Não precisa: o que o ZTF já abriu continua aberto |
+
 ## O acervo
 
 Cada módulo guarda pelo menos 14 histórias prontas em `modules/<pasta>/daily/archive/<nome>/`, cada uma com `story.json`, no mesmo formato e sem `day`, e as três fotos. O robô usa em ordem alfabética, sem repetir até acabar a lista.

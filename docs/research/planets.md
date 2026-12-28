@@ -74,7 +74,7 @@ The [Open Exoplanet Catalogue](https://github.com/OpenExoplanetCatalogue/open_ex
 - 952 planets had a mass or radius on 1 January 2014 and still have one. 29% changed by more than 1%, 11% by more than 1.2x, 3% by more than 2x.
 - The five biggest changes are all masses, 10 to 27 times. They look like first estimates that better measurements replaced. Don't call them mistakes.
 - The planet files stopped changing on 15 October 2023. Later commits only update statistics. From there on, use NASA's table.
-- It has odd rows too: 12 of 2,519 orbits are more than 2x off Kepler's third law. The worst is HD 39392 b, listed at 0.11 au, expected at 1.08 au. Possible error.
+- It has odd rows too: 12 of 2,519 orbits are more than 2x off Kepler's third law. The worst is HD 39392 b, listed at 0.11 au, expected at 1.08 au. Already known: [proposed](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) by hirokisnd on 24 December 2026.
 
 ## Later: a diary for other lists
 

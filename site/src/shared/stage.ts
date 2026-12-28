@@ -97,25 +97,35 @@ export function mountStage({ section, where, example, load, hero = false, onRead
   const band = new LightBand(area, section, paint, !card);
   band.label(pick(BAND_LABEL));
 
-  const make = async () => {
-    const w = area.clientWidth, h = area.clientHeight;
-    if (!awake || !w || !h) return;
+  /** The newest build. An older one that finds itself replaced waits for it, so that `wake` ends with the scene on the screen. */
+  let latest: Promise<void> = Promise.resolve();
+  const make = () => (latest = construct());
+  const construct = async (): Promise<void> => {
+    if (!awake || !area.clientWidth || !area.clientHeight) return;
     const mine = ++build;
-    const wide = !card && w >= 760; // a card has its words below, so the whole picture is free
-    const next: Stage = {
-      w, h, wide, glass, where, example,
-      dpr: Math.min(devicePixelRatio || 1, 2),
-      cx: hero ? 0.5 : wide ? 0.705 : 0.5,
-      lang: getLang(),
-      still: reduced.matches,
-      host: card ? null : area,
-      tools: card ? null : section.querySelector<HTMLElement>('.tools'),
-      repaint: () => paint(),
-    };
+    const replaced = () => (awake ? latest : undefined);
     try {
       factory ??= (await Promise.all([load(), fontsReady()]))[0];
+      if (mine !== build) return replaced();
+      // Measured only now: when the fonts arrive the words change height, and the picture takes what is left
+      const w = area.clientWidth, h = area.clientHeight;
+      if (!w || !h) return;
+      const wide = !card && w >= 760; // a card has its words below, so the whole picture is free
+      const next: Stage = {
+        w, h, wide, glass, where, example,
+        dpr: Math.min(devicePixelRatio || 1, 2),
+        cx: hero ? 0.5 : wide ? 0.705 : 0.5,
+        lang: getLang(),
+        still: reduced.matches,
+        host: card ? null : area,
+        tools: card ? null : section.querySelector<HTMLElement>('.tools'),
+        repaint: () => paint(),
+      };
       const made = await factory(next);
-      if (mine !== build) return made.dispose?.(); // a newer build is on its way, or the scene went to sleep
+      if (mine !== build) { // a newer build is on its way, or the scene went to sleep
+        made.dispose?.();
+        return replaced();
+      }
       scene?.dispose?.();
       const first = !scene;
       scene = made;
@@ -163,7 +173,10 @@ export function mountStage({ section, where, example, load, hero = false, onRead
     if (scene) wait = setTimeout(make, 120);
     else void make();
   };
-  new ResizeObserver(remake).observe(area);
+  // The observer also speaks once at the start, when the scene may already be there with the right size
+  new ResizeObserver(() => {
+    if (!stage || area.clientWidth !== stage.w || area.clientHeight !== stage.h) remake();
+  }).observe(area);
   reduced.addEventListener('change', remake);
   onLang(() => {
     band.label(pick(BAND_LABEL));

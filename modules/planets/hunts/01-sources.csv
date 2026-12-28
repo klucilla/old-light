@@ -114,7 +114,7 @@ NASA Exoplanet Archive,temperature,Kepler-913 b,1.8,mixed,,
 NASA Exoplanet Archive,temperature,TOI-7041 b,0.58,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
 NASA Exoplanet Archive,temperature,K2-133 d,1.69,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
 NASA Exoplanet Archive,temperature,Kepler-770 c,1.67,mixed,,
-Open Exoplanet Catalogue,orbit,HD 39392 b,0.102,explained,"seen before the rule, so not a find of this hunt. 0.11 au listed, about 1.08 expected",
+Open Exoplanet Catalogue,orbit,HD 39392 b,0.102,already known,"noticed first by the GitHub user hirokisnd, who proposed 1.08 on 24 December 2026. 0.11 au listed. We had also seen it before the rule",https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8
 Open Exoplanet Catalogue,orbit,Kepler-445 d,4.47,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
 Open Exoplanet Catalogue,orbit,Kepler-445 b,4.45,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
 Open Exoplanet Catalogue,orbit,Kepler-445 c,4.44,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305

@@ -1,0 +1,197 @@
+{
+  "phrase": {
+    "en": "Can you catch the moment this star explodes?",
+    "pt": "Consegue pegar o momento em que esta estrela explode?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "note": {
+    "en": "Real film, 40 thousand times faster",
+    "pt": "Filme real, 40 mil vezes mais rápido"
+  },
+  "glass": "#d3d0c6",
+  "clipSeconds": 16,
+  "story": [
+    {
+      "en": "In February 2020, the TESS satellite was filming this piece of sky to look for planets. On February 17, a star in this galaxy blew up in front of it.",
+      "pt": "Em fevereiro de 2020, o satélite TESS filmava este pedaço do céu para procurar planetas. No dia 17, uma estrela desta galáxia explodiu na frente dele."
+    },
+    {
+      "en": "The first record came from the ground, on February 19, more than two days after the star lit up. The film has the beginning.",
+      "pt": "O primeiro registro veio do chão, em 19 de fevereiro, mais de dois dias depois de a estrela acender. O filme tem o começo."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "Who saw it first in the film",
+        "pt": "Quem viu primeiro no filme"
+      },
+      "text": [
+        {
+          "en": "Josh Ludan, in the public project skydex, made with AI agents. Their table of December 26, 2026 already has this explosion in the TESS film. We found it two days later by another road, and only then met theirs.",
+          "pt": "Josh Ludan, no projeto público skydex, feito com agentes de IA. A tabela de 26 de dezembro de 2026 já tem esta explosão no filme do TESS. Nós a achamos dois dias depois, por outro caminho, e só então vimos a deles."
+        }
+      ]
+    },
+    {
+      "title": {
+        "en": "Measuring the light",
+        "pt": "Medindo a luz"
+      },
+      "text": [
+        {
+          "en": "We took the quiet days, February 13 to 16, away from the film. What is left is only what changed. The table adds up the 3 by 3 pixels around the star, in steps of 3 hours.",
+          "pt": "Tiramos do filme os dias calmos, de 13 a 16 de fevereiro. Sobra só o que mudou. A tabela soma os 3 por 3 pixels em volta da estrela, em passos de 3 horas."
+        },
+        {
+          "en": "With a cut written before we looked, the last day of the film gives a score of 11.5, and the cut is 5. None of 112 other spots in the same film passes.",
+          "pt": "Com um corte escrito antes de olhar, o último dia do filme dá nota 11,5, e o corte é 5. Nenhum de 112 outros pontos do mesmo filme passa."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "February 2020, UTC",
+            "pt": "Fevereiro de 2020, UTC"
+          },
+          {
+            "en": "New light, electrons per second",
+            "pt": "Luz nova, elétrons por segundo"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "16, 13:45",
+              "pt": "16, 13:45"
+            },
+            {
+              "en": "-0.2",
+              "pt": "-0,2"
+            }
+          ],
+          [
+            {
+              "en": "16, 22:45",
+              "pt": "16, 22:45"
+            },
+            {
+              "en": "0.9",
+              "pt": "0,9"
+            }
+          ],
+          [
+            {
+              "en": "17, 01:45",
+              "pt": "17, 01:45"
+            },
+            {
+              "en": "2.5",
+              "pt": "2,5"
+            }
+          ],
+          [
+            {
+              "en": "17, 04:45",
+              "pt": "17, 04:45"
+            },
+            {
+              "en": "6.9",
+              "pt": "6,9"
+            }
+          ],
+          [
+            {
+              "en": "17, 07:45",
+              "pt": "17, 07:45"
+            },
+            {
+              "en": "9.4",
+              "pt": "9,4"
+            }
+          ],
+          [
+            {
+              "en": "18, 04:45",
+              "pt": "18, 04:45"
+            },
+            {
+              "en": "10.6",
+              "pt": "10,6"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "en": "Each square is one real pixel of TESS, 21 arcseconds wide, in its true place. It glows by how much light it gained since the quiet days, compared with its own noise. Pixels that lost light, or gained less than 1.5 times the noise, stay dark. Next to bright stars the noise is larger, because the satellite shakes a little, and some of them still glow a bit. Only the group in the circle is at the place of the new star. The orange color is our choice: TESS films in one color. The film goes from February 13 to 18 in steps of 3 hours, and one step fades into the next. The galaxy behind is a real photo from another telescope, darker here than the original. The plate is a real scan of 1935, on a drawn sheet of glass. The circles and the words are drawn.",
+    "pt": "Cada quadrado é um pixel real do TESS, com 21 segundos de arco de lado, no lugar certo. Ele brilha conforme a luz que ganhou desde os dias calmos, comparada com o próprio ruído. Pixels que perderam luz, ou ganharam menos de 1,5 vez o ruído, ficam escuros. Perto de estrelas fortes o ruído é maior, porque o satélite treme um pouco, e alguns ainda brilham um pouco. Só o grupo do círculo está no lugar da estrela nova. A cor laranja é escolha nossa: o TESS filma em uma cor só. O filme vai de 13 a 18 de fevereiro em passos de 3 horas, e um passo se mistura com o próximo. A galáxia ao fundo é uma foto real de outro telescópio, aqui mais escura que a original. A chapa é uma cópia digital real de 1935, sobre um vidro desenhado. Os círculos e as palavras são desenho."
+  },
+  "limits": [
+    {
+      "en": "This is not our discovery. The explosion, SN 2020cxd, was found in 2020, and skydex saw it in the TESS film before us.",
+      "pt": "Não é descoberta nossa. A explosão, SN 2020cxd, foi achada em 2020, e o skydex a viu no filme do TESS antes de nós."
+    },
+    {
+      "en": "The film shows when the light came out. The heart of the star collapsed before that, and the film does not say how long before.",
+      "pt": "O filme mostra quando a luz saiu. O coração da estrela desabou antes disso, e o filme não diz quanto tempo antes."
+    },
+    {
+      "en": "The film ends on February 18 at 06:15 UTC, so the day of the discovery is not in it.",
+      "pt": "O filme acaba em 18 de fevereiro às 06:15 UTC, então o dia da descoberta não está nele."
+    },
+    {
+      "en": "One pixel of TESS is so big that the whole galaxy is about seven of them long. The film alone cannot tell which star it was.",
+      "pt": "Um pixel do TESS é tão grande que a galáxia tem só uns sete de comprimento. Só com o filme não dá para saber qual estrela foi."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "skydex, by Josh Ludan: the table that has this explosion",
+        "pt": "skydex, de Josh Ludan: a tabela que tem esta explosão"
+      },
+      "url": "https://github.com/macrogrants/skydex/blob/c29daf0ccd9464ae7a5031c7039b2269390eeb96/findings/code/tess-69-sector-kilonova-search-null/followed_up.csv"
+    },
+    {
+      "label": {
+        "en": "TESS: the film, sector 21, cut by TESScut at MAST",
+        "pt": "TESS: o filme, setor 21, recortado pelo TESScut, no MAST"
+      },
+      "url": "https://mast.stsci.edu/tesscut/",
+      "credit": "This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555."
+    },
+    {
+      "label": {
+        "en": "DASCH, Harvard: the glass plate of 1935, mc27797",
+        "pt": "DASCH, Harvard: a chapa de vidro de 1935, mc27797"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "Legacy Surveys: the color photo, CC BY 4.0",
+        "pt": "Legacy Surveys: a foto colorida, CC BY 4.0"
+      },
+      "url": "https://www.legacysurvey.org/acknowledgment/",
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)"
+    },
+    {
+      "label": {
+        "en": "Yang et al. 2021: the study of SN 2020cxd",
+        "pt": "Yang et al. 2021: o estudo da SN 2020cxd"
+      },
+      "url": "https://doi.org/10.1051/0004-6361/202141244"
+    },
+    {
+      "label": {
+        "en": "Our rule, the cut and the whole table",
+        "pt": "A nossa regra, o corte e a tabela inteira"
+      },
+      "url": "https://github.com/klucilla/old-light/blob/main/modules/witness/hunts/tess-films.md"
+    }
+  ]
+}

@@ -29,7 +29,7 @@ def build(k: int, one: dict, stops: dict) -> str:
     out.mkdir(parents=True)
     told = [{"site": -1, "drive": -1, "driven": 0}] * chapter
     story, kept = daily.tell(item, m, stops, told, 0, out, wide=one["wide"])
-    story["photos"][0]["phrase"] = words.before(k, int(story["photos"][0]["date"][:4]), kept["wide"])
+    story["photos"][0]["phrase"] = words.before(k, kept["wide"])
     story["photos"][2] |= {"phrase": one["phrase"], "alt": one["alt"]}
     story["question"] = one["question"]
     story = {"label": story["label"], "idea": one["idea"]} | story

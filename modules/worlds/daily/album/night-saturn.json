@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "giant-planet",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2006-09-15",
+   "raw": "https://images-assets.nasa.gov/image/PIA08329/PIA08329~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    0.74
+   ],
+   "phrase": {
+    "en": "Saturn is dark, but its rings are lit.",
+    "pt": "Saturno está escuro, mas os anéis estão acesos."
+   },
+   "alt": {
+    "en": "A dark planet with bright thin rings around it",
+    "pt": "Um planeta escuro com anéis finos e brilhantes em volta"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA08329",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2009-11-01",
+   "raw": "https://images-assets.nasa.gov/image/PIA17144/PIA17144~orig.jpg",
+   "crop": [
+    0.5,
+    0.42,
+    0.98
+   ],
+   "phrase": {
+    "en": "A small moon passed in front of the rings. It was dark too.",
+    "pt": "Uma lua pequena passou na frente dos anéis. Ela também estava escura."
+   },
+   "alt": {
+    "en": "A black ball in front of bright thin lines",
+    "pt": "Uma bola preta na frente de linhas finas e brilhantes"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA17144",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2012-10-17",
+   "raw": "https://images-assets.nasa.gov/image/PIA14934/PIA14934~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    0.69
+   ],
+   "phrase": {
+    "en": "The probe came back to the shadow, and the edge of the planet shone.",
+    "pt": "A sonda voltou para a sombra, e a beirada do planeta brilhou."
+   },
+   "alt": {
+    "en": "A dark green planet with a thin line of light on its edge, and wide rings",
+    "pt": "Um planeta verde-escuro com uma linha fina de luz na beirada e anéis largos"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA14934",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where is the Sun in this photo?",
+  "pt": "Onde está o Sol nesta foto?"
+ },
+ "how": [
+  {
+   "en": "Behind the planet. The probe hid in the shadow of Saturn and looked back. The light came from behind, went through the rings, and lit them.",
+   "pt": "Atrás do planeta. A sonda se escondeu na sombra de Saturno e olhou para trás. A luz vinha de trás, passava pelos anéis e acendia tudo."
+  },
+  {
+   "en": "It is what you see when somebody stands in front of a lamp: the person is dark, and the hair shines around the head.",
+   "pt": "É o que acontece quando alguém fica na frente de uma lâmpada: a pessoa fica escura, e o cabelo brilha em volta da cabeça."
+  },
+  {
+   "en": "The first image joins 165 photos taken in almost three hours, with colours close to the real ones. The last one has other colours on purpose, to show details that the eye does not see. The moon in the middle is Enceladus.",
+   "pt": "A primeira imagem junta 165 fotos tiradas em quase três horas, com cores parecidas com as de verdade. A última tem outras cores de propósito, para mostrar detalhes que o olho não vê. A lua do meio é Encélado."
+  }
+ ]
+}

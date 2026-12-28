@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "left-behind",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1971-08",
+   "raw": "https://images-assets.nasa.gov/image/as15-88-11901/as15-88-11901~orig.jpg",
+   "crop": [
+    0.62,
+    0.45,
+    0.85
+   ],
+   "phrase": {
+    "en": "Alone on the Moon, with nobody inside.",
+    "pt": "Sozinho na Lua, sem ninguém dentro."
+   },
+   "alt": {
+    "en": "A small open car with four wheels on grey ground, under a black sky",
+    "pt": "Um carrinho aberto de quatro rodas em um chão cinza, debaixo de um céu preto"
+   },
+   "source": {
+    "name": "NASA, Apollo 15",
+    "url": "https://images.nasa.gov/details/as15-88-11901",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "1972-04-23",
+   "raw": "https://images-assets.nasa.gov/image/as16-115-18559/as16-115-18559~orig.jpg",
+   "crop": [
+    0.53,
+    0.53,
+    0.28
+   ],
+   "phrase": {
+    "en": "Another one, far away, going to the place where it stopped for good.",
+    "pt": "Outro, lá longe, indo para o lugar onde parou de vez."
+   },
+   "alt": {
+    "en": "A tiny car on the white horizon of the Moon",
+    "pt": "Um carro pequenino no horizonte branco da Lua"
+   },
+   "source": {
+    "name": "NASA, Apollo 16",
+    "url": "https://images.nasa.gov/details/as16-115-18559",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "1972-12-11",
+   "raw": "https://images-assets.nasa.gov/image/as17-147-22526/as17-147-22526~orig.jpg",
+   "crop": [
+    0.475,
+    0.42,
+    0.95
+   ],
+   "phrase": {
+    "en": "The third one, on its first ride. The wheel throws up dust.",
+    "pt": "O terceiro, no primeiro passeio. A roda levanta poeira."
+   },
+   "alt": {
+    "en": "An astronaut driving an open car on the Moon",
+    "pt": "Um astronauta dirigindo um carro aberto na Lua"
+   },
+   "source": {
+    "name": "NASA, Apollo 17",
+    "url": "https://images.nasa.gov/details/as17-147-22526",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is there a car on the Moon?",
+  "pt": "Tem um carro na Lua?"
+ },
+ "how": [
+  {
+   "en": "There are three. Astronauts took them to go farther from the ship, and there was no room to bring them back. They are still there, each one where it stopped.",
+   "pt": "Tem três. Os astronautas levaram os carros para ir mais longe da nave, e não havia lugar para trazer de volta. Eles continuam lá, cada um onde parou."
+  },
+  {
+   "en": "They ran on batteries. The tyres are not rubber: they are a net of metal wire.",
+   "pt": "Eles andavam com baterias. O pneu não é de borracha: é uma rede de fios de metal."
+  },
+  {
+   "en": "They are real photos, taken by the astronauts. The first one is from the days between 31 July and 2 August 1971. We cut the three to show the cars from closer.",
+   "pt": "São fotos de verdade, tiradas pelos astronautas. A primeira é dos dias entre 31 de julho e 2 de agosto de 1971. Nós cortamos as três para mostrar os carros mais de perto."
+  }
+ ]
+}

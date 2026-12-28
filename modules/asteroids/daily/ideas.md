@@ -1,0 +1,127 @@
+# The 60 stories of Asteroids
+
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 49, so 10 can fail.
+
+- The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
+- A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
+- Ours: asteroids and comets, and who visited them. The comet that hit Jupiter belongs to Planets (`who-hit-jupiter`). Stars has a comet on its list, `comet-that-came-back`, seen by the telescopes that watch the Sun: we do not use those photos.
+- **To confirm** marks a line that touches the ground of another session.
+- No idea has more than 8, with the fixed examples in the count.
+- Ready on 28 December 2026: 31 of the 60. The ones that came from the list have their name at the end of the line.
+- Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
+
+| Idea | Ready before | New in the list | Total |
+| --- | --- | --- | --- |
+| `looks-like` | 6 | 2 | 8 |
+| `how-it-turns` | 3 | 0 | 3 |
+| `first-look` | 3 | 0 | 3 |
+| `moon-of-a-rock` | 2 | 1 | 3 |
+| `hit` | 2 | 4 | 6 |
+| `moving-dot` | 3, all fixed examples | 2 | 5 |
+| `tail` | 1, a fixed example | 7 | 8 |
+| `from-afar` | 1, a fixed example | 2 | 3 |
+| `strange-ground` | 0 | 7 | 7 |
+| `comet-up-close` | 0 | 8 | 8 |
+| `falling-apart` | 0 | 4 | 4 |
+| `scar-on-earth` | 0 | 4 | 4 |
+| `brought-home` | 0 | 3 | 3 |
+| `falling-stone` | 0 | 5 | 5 |
+| All | 21 | 49 | 70 |
+
+## Ready before
+
+| Idea | Names |
+| --- | --- |
+| `looks-like` | dog-bone, eros, halloween, peanut, pluto, vesta |
+| `how-it-turns` | fast-spin, slow-day, toutatis |
+| `first-look` | ceres, corners, diary |
+| `moon-of-a-rock` | ida, rock-with-moon |
+| `hit` | gaspra, mathilde |
+| `moving-dot` | three-in-the-noise, close-call and all-the-same-way, fixed examples |
+| `tail` | two-tails, a fixed example |
+| `from-afar` | from-another-star, a fixed example |
+
+## strange-ground
+
+1. The bright salt of Ceres: "Quem deixou a luz acesa aqui?" **Ready: `light-left-on`**
+2. Bennu throwing pebbles into space, 2019: "Por que esta pedra cospe pedrinhas?" **Ready: `spitting-stone`**
+3. The mountain at the south pole of Vesta, more than twice as high as Everest: "Que montanha é esta?"
+4. The lonely mountain of Ceres, Ahuna Mons: "Quem fez este monte sozinho?"
+5. The long grooves around Vesta: "Quem passou o arado nesta pedra?"
+6. The boulders of Bennu: "Quantas pedras cabem em cima de uma pedra?"
+7. The flat ponds of Eros, made of dust: "Tem um lago nesta pedra?"
+
+## comet-up-close
+
+8. Hartley 2 and its jets, 2010: "Por que esta pedra solta fumaça?" **Ready: `smoking-stone`**
+9. Wild 2 with its light around it, 2004, and the grains that came home: "Esta pedra está pegando fogo?" **Ready: `stone-on-fire`**
+10. Comet 67P: "Isto é um pato ou um cometa?" *The photos of ESA have a license of their own: ask the maestro first.*
+11. The cliff of 67P: "O que tem no alto deste paredão?" *The same license.*
+12. The dust that looks like snow on 67P: "Está nevando neste cometa?" *The same license.*
+13. The little robot Philae, lost and found: "Cadê o robozinho?" *The same license.*
+14. The heart of comet Halley, 1986: "O que tem dentro da luz de um cometa?" *Camera of another team: read its license.*
+15. Borrelly, 2001, one of the darkest things ever seen: "Quem pintou este cometa de preto?"
+
+## tail
+
+16. Comet Lovejoy seen from the Space Station, 2011: "Isto é um foguete ou um cometa?" **Ready: `rocket-or-comet`**
+17. Comet McNaught over the Pacific, 2007: "Isto é uma pena ou um cometa?" **Ready: `feather-in-the-sky`**
+18. Hale-Bopp, one tail blue and one white, 1997: "Por que este cometa tem um rabo azul e outro branco?"
+19. The green comet, 2014 and 2015: "Por que este cometa é verde?"
+20. NEOWISE over a city, 2020: "Dá para ver um cometa da janela?"
+21. The asteroid with six tails, 2013: "Quantos rabos você conta?"
+22. Halley in 1910 and in 1986: "Seu bisavô viu este mesmo cometa?"
+
+## hit
+
+23. The machine that hit Tempel 1, 2005: "Que clarão é este no cometa?" **Ready: `flash-on-a-comet`**
+24. DART and Dimorphos, 2022: "Por que jogaram uma nave nesta pedra?" **Ready: `bumped-stone`**
+25. The X left by a crash between two rocks, 2010: "Quem desenhou um X no céu?"
+26. The hole that Hayabusa2 made on Ryugu, 2019: "Quem fez este buraco?" *Read the terms of JAXA.*
+
+## falling-apart
+
+27. An asteroid in pieces, 2013: "Quem quebrou esta pedra?"
+28. The comet that became a necklace of pieces, 2006: "Um cometa pode virar muitos?"
+29. ISON, which went too close to the Sun, 2013: "O que o Sol fez com este cometa?" *SOHO allows public education without profit: ask the maestro first.*
+30. ATLAS, which broke in April 2020: "Quantos pedaços sobraram?"
+
+## scar-on-earth
+
+31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?" **Ready: `ring-lake`**
+32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?"
+33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
+34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?"
+
+## brought-home
+
+35. The capsule with pieces of Bennu, 2023: "O que caiu do céu neste deserto?" **Ready: `what-fell-here`**
+36. The first grains of an asteroid, Itokawa, 2010: "Cabe um asteroide na ponta do dedo?" *Read the terms of JAXA.*
+37. The black pebbles of Ryugu, 2020: "Isto é carvão?" *Read the terms of JAXA.*
+
+## falling-stone
+
+38. A fireball over the antennas of ALMA: "Que luz verde é esta caindo?"
+39. The rain of meteors of August: "Por que chove estrela todo ano?"
+40. The trail over Chelyabinsk, 2013: "Quem riscou o céu desta cidade?" *The two photos in the Photojournal have a copyright: only with another source.*
+41. A stone of iron on Mars: "De onde veio esta pedra brilhante?" *To confirm.*
+42. The pattern inside a stone of iron: "Quem desenhou dentro desta pedra?"
+
+## looks-like
+
+43. Arrokoth, the farthest world ever visited, 2019: "Quem colou estas duas panquecas?"
+44. Itokawa, 2005: "Cadê os buracos desta pedra?" *Read the terms of JAXA.*
+
+## from-afar
+
+45. The second visitor, comet Borisov, 2019: "De que estrela veio este cometa?"
+46. The third visitor, 3I/ATLAS, 2025: "Para onde ele vai agora?"
+
+## moon-of-a-rock
+
+47. Dinkinesh and its double moon, 2023: "Quantas pedras tem aqui?"
+
+## moving-dot
+
+48. An asteroid that crossed a photo of a galaxy: "Quem riscou esta galáxia?"
+49. Halley very far away, 2003: "Você acha o cometa neste chuvisco?"

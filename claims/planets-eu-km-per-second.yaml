@@ -38,6 +38,6 @@ data:
     detail: 'Table 1, K of Gaia-15 B b, 3.03 ± 0.15 km/s. Submitted and not yet accepted'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'Sent to the catalog on 27 December 2026, no answer yet. HD 30774 b, Kepler-2002 b and Gaia-15 B b went as hints, because their papers had not been read for that message.'
+  - 'Sent to the catalog on 27 December 2026. On 28 December 2026 the nine rows were still the same. HD 30774 b, Kepler-2002 b and Gaia-15 B b went as hints, because their papers had not been read for that message.'
   - 'The csv file does not name the unit of k. We took m/s from the planet pages and from the other rows.'
   - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

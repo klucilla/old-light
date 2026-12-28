@@ -2,12 +2,12 @@ id: planets-other-line
 module: planets
 status: possible-error
 date: 2026-12-28
-claim: 'For 17 planets, a catalog has a number that belongs to something else: another planet or another quantity of the same paper. Fourteen are in Exoplanet.eu, two in the Open Exoplanet Catalogue and one at NASA.'
+claim: 'For 19 planets, a catalog has a number that belongs to something else: another planet, or another quantity of the same paper. Sixteen are in Exoplanet.eu, two in the Open Exoplanet Catalogue and one at NASA.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-28
-    detail: 'HD 164922 d (semi_major_axis 0.12292, mass_sini 0.0331), TOI-2537 c (mass_sini 1.3), HD 219134 c (mass_sini 0.004754), TOI-5734 b (k 20.2), TOI-2796 b (semi_major_axis 0.04089), WASP-13 b (k 137.7), PSR J1555-2908 b (k 397.0), G 123-45 b (k 209.03), HD 89839 b (star_distance 17.65), HD 167665 b (mass 20.5, semi_major_axis 2.929, orbital_period 1757.986, eccentricity 0.2131, inclination 117.3), UScoCTIO 66 b (semi_major_axis 31.7), [DRS2009] 1996 b (semi_major_axis 232.5), PSR J1810+1744 b (orbital_period 0.070833333) and KIC 9451096 (AB)b (k 167.023). Exact rows in modules/planets/hunts/01-other-quantity.csv'
+    detail: 'HD 164922 d (semi_major_axis 0.12292, mass_sini 0.0331), TOI-2537 c (mass_sini 1.3), HD 219134 c (mass_sini 0.004754), TOI-5734 b (k 20.2), TOI-2796 b (semi_major_axis 0.04089), WASP-13 b (k 137.7), PSR J1555-2908 b (k 397.0), G 123-45 b (k 209.03), HD 89839 b (star_distance 17.65), HD 167665 b (mass 20.5, semi_major_axis 2.929, orbital_period 1757.986, eccentricity 0.2131, inclination 117.3), UScoCTIO 66 b (semi_major_axis 31.7), [DRS2009] 1996 b (semi_major_axis 232.5), PSR J1810+1744 b (orbital_period 0.070833333), KIC 9451096 (AB)b (k 167.023), HD 99706 c (orbital_period 1123) and TOI-2374 Bb (k 112.9). Exact rows in modules/planets/hunts/01-other-quantity.csv'
   - source: 'Open Exoplanet Catalogue, its files on GitHub'
     url: https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue
     retrieved: 2026-12-28
@@ -88,10 +88,25 @@ data:
     url: https://doi.org/10.3847/1538-3881/aea3f1
     retrieved: 2026-12-28
     detail: 'Table 2, K3 of 167.0229 ± 0.158 km/s, the speed of the small body itself. The mass, the period and the stars of the same row give about 1.6 km/s for the wobble of the two stars, and that is our sum'
+  - source: 'Bryan et al. 2016, HD 99706 and HD 102329'
+    url: https://arxiv.org/abs/1601.07595
+    retrieved: 2026-12-28
+    detail: 'Table 5. HD 99706 c has a period of 1278 +151 -198 days. The next line, HD 102329 c, has 1123 +79 -53. The catalog has 1123 with the errors 151 and 198, which are the ones of HD 99706 c. The copy of the table at NASA has 1278'
+  - source: 'Yee et al. 2025, TOI-2374 b'
+    url: https://arxiv.org/abs/2509.11565
+    retrieved: 2026-12-28
+    detail: 'Wobble speed 28.0 +1.9 -2.0 m/s'
+  - source: 'Hu et al. 2024, TOI-677 b'
+    url: https://arxiv.org/abs/2402.07346
+    retrieved: 2026-12-28
+    detail: 'Wobble speed 112.9 +4.0 -4.1 m/s, the number that the catalog now has for TOI-2374 Bb'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'Not sent to the catalogs yet.'
-  - 'These are 17 separate slips with the same shape. We count them as one find, to be careful.'
+  - 'The 17 planets from the hunt were not sent to the catalogs yet.'
+  - 'These are 19 separate slips with the same shape. We count them as one find, to be careful.'
+  - 'HD 99706 c and TOI-2374 Bb did not come out of the rule of the hunt. The owner of the project found them on 28 December 2026, while reading the papers and the catalog again.'
+  - 'HD 99706 c: a later paper with more data does not find the two planets of Bryan et al. 2016 (Luhn et al. 2020, https://arxiv.org/abs/2004.13734). The claim is only that the catalog does not have the period of the paper that it cites.'
+  - 'TOI-2374 Bb: until 27 December 2026 the catalog had 29.6 m/s. The new number came on the same day as the corrections of other rows, so it may be a work in progress.'
   - 'HD 167665 b: only the five numbers above are in the claim. We did not check the angle and the time of closest approach.'
   - 'KIC 9451096 b: the 167 km/s do not fit the rest of the paper either. Its orbit and period give about 60 km/s for the small body.'
   - '[DRS2009] 1996 b: 0.77 is also the largest separation of the whole sample, so it may not have come from the line of the other star.'

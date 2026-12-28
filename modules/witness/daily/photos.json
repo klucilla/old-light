@@ -109,7 +109,7 @@
   "after": {"url": "https://cdn.eso.org/images/large/eso2514c.jpg", "box": [1330, 1220, 2560, 2060]},
   "now": {"url": "https://cdn.eso.org/images/large/eso2514c.jpg", "box": [2600, 1220, 3830, 2060]}
  },
- "strongest-flash": {
+ "brightest-flash": {
   "before": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [69, 40, 479, 450]},
   "after": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [588, 40, 998, 450]},
   "now": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [1106, 40, 1516, 450]}

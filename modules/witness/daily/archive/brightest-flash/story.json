@@ -8,8 +8,8 @@
    "file": "before.webp",
    "date": "2022-10-10",
    "phrase": {
-    "en": "In the circle, what was left of the strongest flash ever seen.",
-    "pt": "No círculo, o que sobrou do clarão mais forte já visto."
+    "en": "In the circle, what was left of the brightest flash ever seen from Earth.",
+    "pt": "No círculo, o que sobrou do clarão mais brilhante já visto da Terra."
    },
    "alt": {
     "en": "White dots on a dark sky. A thin blue circle marks a bright one in the middle.",
@@ -59,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "How long does the strongest flash of all take to go out?",
-  "pt": "Quanto tempo o clarão mais forte de todos leva para se apagar?"
+  "en": "How long does the brightest flash of all take to go out?",
+  "pt": "Quanto tempo o clarão mais brilhante de todos leva para se apagar?"
  },
  "how": [
   {
@@ -68,12 +68,12 @@
    "pt": "O clarão mesmo durou umas dez horas. O que ele deixou levou semanas para sumir, e é isso que as fotos mostram. Foi o mais brilhante já visto da Terra desde que os primeiros satélites desse tipo subiram, 55 anos antes."
   },
   {
-   "en": "Our eyes would not have seen it: it was made of gamma rays, which only some telescopes in space can catch. One team estimates that a flash so strong and so near happens about once in 1,000 years.",
-   "pt": "Os nossos olhos não veriam nada: ele era feito de raios gama, que só alguns telescópios no espaço conseguem pegar. Uma equipe calcula que um clarão tão forte e tão perto aconteça mais ou menos uma vez a cada mil anos."
+   "en": "The flash was made of gamma rays, which our eyes cannot see. It was telescopes in space that caught it. One team estimates that a flash so strong and so near happens about once in 1,000 years.",
+   "pt": "O clarão era feito de raios gama, que os nossos olhos não veem. Quem o pegou foram telescópios no espaço. Uma equipe calcula que um clarão tão forte e tão perto aconteça mais ou menos uma vez a cada mil anos."
   },
   {
-   "en": "Near is a way of speaking. Its light traveled for about 2.4 billion years to get here. The flash is GRB 221009A, of 9 October 2022.",
-   "pt": "Perto é modo de dizer. A luz dele viajou uns 2,4 bilhões de anos para chegar aqui. O clarão é o GRB 221009A, de 9 de outubro de 2022."
+   "en": "Near is a way of speaking. It happened about 2.4 billion light-years away. The flash is GRB 221009A, of 9 October 2022.",
+   "pt": "Perto é modo de dizer. Ele aconteceu a uns 2,4 bilhões de anos-luz. O clarão é o GRB 221009A, de 9 de outubro de 2022."
   },
   {
    "en": "The three photos were made on purpose, by the VLT, in Chile. The circles come from the original picture. The pieces are small in the original, so we made them a little larger.",

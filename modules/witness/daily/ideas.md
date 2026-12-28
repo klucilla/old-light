@@ -35,7 +35,7 @@ The archive needs 60: 6 fixed examples, 23 stories ready and the 33 below. No id
 | blue-goodbye | caught-in-the-act | Quem apagou esta luz azul? |
 | three-weeks-of-glow | crash-of-stars | O que era este brilho que durou tão pouco? |
 | flash-that-came-back | caught-in-the-act | O que é que explode mais de uma vez no mesmo dia? |
-| strongest-flash | caught-in-the-act | Quanto tempo o clarão mais forte de todos leva para se apagar? |
+| brightest-flash | caught-in-the-act | Quanto tempo o clarão mais brilhante de todos leva para se apagar? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 

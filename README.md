@@ -79,7 +79,7 @@ You don't need to know astronomy. Write in English or Portuguese, as you like.
 | If you have | You can |
 | --- | --- |
 | Two minutes | Open the site. If a picture does not make you ask "what is that?", [tell us which one](https://github.com/klucilla/old-light/issues/new?template=something-wrong.yml) |
-| Two minutes, and good eyes | [Adopt an asteroid](https://oldlight.refute.science/adopt/): watch old photos add up and say if you see a dot. As far as we know, nobody has looked for it there before. We keep only the asteroid, your answer and the time |
+| Less than a minute, and good eyes | [Adopt an asteroid](https://oldlight.refute.science/adopt/): watch old photos add up and say if you see a dot. As far as we know, nobody has looked for it there before. We keep only the asteroid, your answer and the time |
 | A graphics card | On the [asteroids page](https://oldlight.refute.science/asteroids/), open **How do we know?** and press **Help search**. For now it repeats our search and checks it. Nothing leaves your device |
 | An old photo in mind | [Tell us what to look at](https://github.com/klucilla/old-light/issues/new?template=idea.yml) |
 | Some astronomy | Pick a finding above and try to knock it down. [Tell us what you saw](https://github.com/klucilla/old-light/issues/new?template=check-a-finding.yml) |

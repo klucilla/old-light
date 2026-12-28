@@ -1,4 +1,4 @@
-"""The answer key: a crater the LROC team published in 2024, and a patch of ground where nothing changed.
+"""The answer key: a crater the LROC team published in 2010, and a patch of ground where nothing changed.
 
 The photos are cut straight from the originals (`python -m worlds.build --fixtures`), so the old one is
 still turned, mirrored and on a different scale. Nothing here tells the code where the crater is.

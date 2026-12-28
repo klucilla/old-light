@@ -13,6 +13,10 @@ from . import api, gaia, hunt
 from .sweep import EMPTY, HERE, plates, stars, year
 
 
+# The curves of these three were on the screen before the rule was written, for the first scene. They do not count as found by the hunt
+SEEN = {"APASS_J155930.2+255513": "T CrB", "APASS_J160141.0+664810": "AG Dra", "T364520661": "Z And"}
+
+
 def number(rows: list[dict[str, str]], key: str) -> np.ndarray:
     return np.array([float(r[key] or "nan") for r in rows])
 
@@ -48,7 +52,7 @@ def main() -> None:
     table, found = [], []
     for s in chosen:
         name = s["star"]["ref_text"]
-        row = {"gaia_dr4": s["gaia"], "harvard": name, "ra": s["star"]["ra_deg"], "dec": s["star"]["dec_deg"], "class": s["class"], "bp": s["bp"], "rp": s["rp"]}
+        row = {"gaia_dr4": s["gaia"], "harvard": name, "ra": s["star"]["ra_deg"], "dec": s["star"]["dec_deg"], "class": s["class"], "bp": s["bp"], "rp": s["rp"], "seen_before": SEEN.get(name, "")}
         p = try_plates(s["star"])
         if p is not None:
             mid, step = hunt.normal(p)
@@ -136,8 +140,9 @@ def main() -> None:
             w = csv.DictWriter(f, names, lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
-    (HERE / "numbers.json").write_text(json.dumps(numbers, indent=2) + "\n", "utf8")
-    print(json.dumps(numbers, indent=2))
+    text = json.dumps(numbers, indent=2, default=int)  # NumPy counts are not plain numbers
+    (HERE / "numbers.json").write_text(text + "\n", "utf8")
+    print(text)
 
 
 if __name__ == "__main__":

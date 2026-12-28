@@ -1,35 +1,27 @@
-# Draft: request to AstroBin
+# Request to AstroBin
 
-**Not sent.** Only the project owner sends it, after reading and changing whatever they want. Contact: the form on the AstroBin site.
+**Sent on 27 December 2026** by the owner of the project, with the contact form of the AstroBin site (business inquiry, partnership and collaboration). Ticket #14180. No answer yet.
+
+Meanwhile the search goes on in archives that need no permission: the TESS satellite and the glass plates of Harvard.
 
 ---
 
-Subject: Photos that caught a supernova before anyone knew
+**Subject:** Photos on AstroBin that caught a supernova before its discovery
 
-Hello,
+Hello Salvatore,
 
-Old Light is a free, open project that looks for new things in photos that already exist: https://oldlight.refute.science/
+Two photos on AstroBin caught SN 2023ixf, in M101, hours before its discovery: one by Bronco Oostermeyer (https://app.astrobin.com/i/oddwjt) and one by Ben Koltenbah (https://app.astrobin.com/i/tmug9r). The first was reported because a researcher in Berkeley found it. There are probably more like these, and their authors don't know.
 
-One of its scenes is about supernovas. When a star explodes, somebody has often photographed that spot hours earlier without knowing. For SN 2023ixf, in M101, several of the earliest photos came from amateur astronomers, and they helped to time the explosion. Many more may be sitting in galleries like yours.
+I run Old Light, a free and open project that looks for new things in photos that already exist: https://oldlight.refute.science/. I would like to find those photos, and I am asking before doing anything.
 
-We would like to ask AstroBin a narrow question, only with your permission: **for a list of known supernovas, which public images cover that position and were acquired in the days before the discovery?**
+I read that the public API is closed and that you can't take on its upkeep, so this is a small request: would you be willing to run one query for us? I would send a list of 50 nearby supernovas, with positions and dates. All we need back are links to the public images that cover each spot and were taken in the days before the discovery.
 
-What we would need for each match:
+We would not copy, show or store any image, and none would be used to train AI. If a match looks real, its author hears first and gets the credit.
 
-- the link to the image page
-- the acquisition date and time, if the author gave one
-- the position and size of the field, from your plate solving
+A test with SN 2023ixf alone would already show whether it works. If you prefer another way, or this is not a good time, please tell me.
 
-What we would not do:
-
-- copy, store or show any image. We would only link to the author's page
-- collect anything without your permission, or go around the limits of the site
-- publish an author's name or a match before the author agrees
-
-You could run the query yourselves and send us only the matches, or tell us which access would be right. If a match looks real, the author hears about it first, and the credit is theirs.
-
-Would you be open to this? A first test with a single supernova, SN 2023ixf, would be enough to see if it works.
+The project is built with the help of an AI assistant (Claude).
 
 Thank you,
-
-[name of the sender]
+Klauber Lucilla
+https://github.com/klucilla/old-light

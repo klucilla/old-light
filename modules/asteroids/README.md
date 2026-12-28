@@ -60,6 +60,23 @@ uv run --group build python -m asteroids.build   # writes site/public/data/aster
 
 The archive refuses more than a few connections per address, so the download uses two.
 
+## Do 10 named asteroids show up in old photos?
+
+Yes, 10 of 10, with 0 false alarms in 480 empty places and 240 of 240 fakes recovered. An asteroid with a badly known orbit, 2021 DG1, was not found. The rule, written before, and the result are in [`hunts/adopt-10.md`](hunts/adopt-10.md).
+
+## The other examples of the page
+
+All of them are known objects in public ZTF photos. `asteroids/examples.py` downloads the photos and writes the small files of the site:
+
+```powershell
+uv run --group build python -m asteroids.examples two-tails          # asteroid Gault, 38 photos of 8 February 2019
+uv run --group build python -m asteroids.examples close-call         # 2020 QG, 5 photos of 16 August 2020
+uv run --group build python -m asteroids.examples from-another-star  # 3I/ATLAS, 2 photos of 28 June 2025
+uv run --group build python -m asteroids.examples all-the-same-way   # one square of the camera, 49 photos of 9 February 2019, about 350 MB
+```
+
+In the last one the list of known asteroids has 39 brighter than magnitude 23.5 in the square. Adding up the 49 photos along each path, 38 reach a signal of 7. The one that does not is the faintest, of magnitude 22.8. Only the 38 are drawn.
+
 ## Sources
 
 The sentences are the official ones, copied unchanged on 27 December 2026 from the page linked before each one.
@@ -70,4 +87,8 @@ The sentences are the official ones, copied unchanged on 27 December 2026 from t
   - They also ask for the DOI of the data: Zwicky Transient Facility Image Service, <https://doi.org/10.26131/IRSA539>
 - **Known asteroids:** SkyBoT, IMCCE, credited as asked in <https://ssp.imcce.fr/webservices/skybot/>. This research has made use of LTE SkyBoT VO tool
 - **Second list of known asteroids:** Small-Body Identification, <https://ssd-api.jpl.nasa.gov/doc/sb_ident.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body Identification API. https://ssd.jpl.nasa.gov
+- **Where the objects of the examples were:** Horizons, <https://ssd.jpl.nasa.gov/horizons/>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov
+- **First reports of the ten in `hunts/adopt-10.md`:** Observations API, Minor Planet Center, <https://docs.minorplanetcenter.net/mpc-ops-docs/apis/get-obs/>. Its [FAQ](https://docs.minorplanetcenter.net/mpc-ops-docs/faqs/) answers the question of how to credit it with: Data from the MPC's database is made freely available to the public. Funding for this data and the MPC's operations comes from a NASA PDCO grant (80NSSC22M0024), administered via a University of Maryland - SAO subaward (106075-Z6415201). The MPC's computing equipment is funded in part by the above award, and in part by funding from the Tamkin Foundation.
+- **Orbits of the ten and their errors:** Small-Body Database, <https://ssd-api.jpl.nasa.gov/doc/sbdb.html>, credited as asked in <https://ssd.jpl.nasa.gov/about/>, with the date and the title filled in. NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Small-Body DataBase API. https://ssd.jpl.nasa.gov
+- **Answer key of `hunts/adopt-10.md`:** Li, Geringer-Sameth and Golovich, <https://arxiv.org/abs/2510.07588>
 - **Method, no data used:** [KBMOD](https://github.com/dirac-institute/kbmod), whose README asks for no sentence, and Zhai et al. 2019, <https://arxiv.org/abs/1907.11299>

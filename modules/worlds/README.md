@@ -38,6 +38,17 @@ In reverse every hit is an error, because craters do not go away.
 - Two pieces at the south end of the first strip lie outside the film we downloaded and are refused.
 - The tests also paste the crater on quiet ground at ten random places and ask for at least eight finds.
 
+## The hunt
+
+A second rule compares LRO photos with later LRO photos under the same light. It was frozen, passed a blind test (10 of 12 published craters, no false alarm in 176 km2) and then searched ten strips of the Moon, 1,266 km2. **It found 19 places where the ground changed and no new crater that we can stand behind.** Ten more events were false alarms. The rule, the test and every event are in [hunts/lro-pairs.md](hunts/lro-pairs.md).
+
+```powershell
+uv run python -m worlds.known run blind     # the blind test again, about 1 GB
+uv run python -m worlds.hunt                # the ten strips, about 7 GB. Erases each pair when it is done
+uv run python -m worlds.third 5-6           # one event in photos of other dates
+uv run python -m worlds.showcase            # the pictures of the other four examples
+```
+
 ## Sources
 
 Read on 27 December 2026. The credit lines are copied from the pages that ask for them.

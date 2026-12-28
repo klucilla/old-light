@@ -30,3 +30,17 @@ Leia antes de começar: [docs/research/witness.md](../research/witness.md)
 Foto de amador tem dono: data, posição e link, nunca a imagem. Não raspe o AstroBin.
 
 **Vitrine:** 5 exemplos, só com fotos cuja licença deixa mostrar. A SN 2023ixf já é o primeiro.
+
+## Rodada 4 (27/12/2026)
+
+O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mais que este. Os números que ele deu são a conta dele: refaça e diga se bate.
+
+1. **Termine as 50 supernovas.** Isto fecha uma das três condições da PARADA 3.
+2. **O filme do TESS**, em outra caçada, com outra regra e outro commit antes de abrir qualquer filme:
+   - Primeiro a **SN 2020cxd**. O filme do setor 21 acaba 30 horas antes do primeiro registro.
+   - Depois a lista pública do ZTF (BTS). A conta do dono: 82 com filme que acaba até 5 dias antes do primeiro registro, 28 com pico até mag 18.
+   - Já é conhecido? A página TESS Transients, do MIT, só mostra o que foi descoberto durante o filme. Olhe também os artigos de cada uma.
+   - **A armadilha é a luz espalhada**, que cresce no fim da órbita, nas horas que interessam. O alarme falso sai das mesmas horas, em lugares vizinhos.
+   - Baixe só o recorte de cada lugar, nunca a foto inteira do satélite.
+
+O pedido ao AstroBin foi enviado pelo dono em 27/12/2026. Não faça mais nada com o AstroBin nesta rodada.

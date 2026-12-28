@@ -2,12 +2,12 @@ id: planets-eu-earth-masses
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Exoplanet.eu lists the mass of at least three planets in Jupiters with the number that the paper gives in Earths, which makes them 318 times too heavy.'
+claim: 'Exoplanet.eu mixes up Earth masses and Jupiter masses in at least five planets. Four are 318 times too heavy, and 55 Cnc d is 318 times too light.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'Columns mass and mass_sini of KMT-2023-BLG-1431L b (13.5), TOI-1444 c (11.8) and Kepler-104 Ad (5.54). Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'Columns mass and mass_sini of KMT-2023-BLG-1431L b (13.5), TOI-1444 c (11.8), Kepler-104 Ad (5.54), TOI-139 b (6.6119) and 55 Cnc Ad (0.01202). Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Bell et al. 2024, KMT-2023-BLG-1431Lb'
     url: https://arxiv.org/abs/2311.13097
     retrieved: 2026-12-27
@@ -19,10 +19,19 @@ data:
   - source: 'Weiss et al. 2024, Kepler Giant Planet Survey'
     url: https://arxiv.org/abs/2304.00071
     retrieved: 2026-12-27
-    detail: 'Kepler-104 d, 5.54 Earth masses. Read in NASA''s copy of the paper, table ps, and not in the paper itself'
+    detail: 'Table 5, minimum mass of Kepler-104 d, 6 ± 5 Earth masses. NASA''s copy of the paper has 5.54'
+  - source: 'Mistry et al. 2023, VaTEST II'
+    url: https://arxiv.org/abs/2301.09865
+    retrieved: 2026-12-27
+    detail: 'TOI-139 b, 6.8 ± 3.0 Earth masses, predicted from the size and not measured'
+  - source: 'Moutou et al. 2026, 55 Cnc'
+    url: https://arxiv.org/abs/2510.11523
+    retrieved: 2026-12-27
+    detail: 'Minimum mass of planet d, 3.82 ± 0.13 Jupiter masses, with a wobble of 45.63 m/s. Divided by 317.8 it gives 0.01202'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'The catalog may use a mass from another paper that we did not find. For TOI-1444 c and Kepler-104 d its own wobble speed, 3.12 and 1.09 m/s, gives a mass near the one in Earths.'
   - 'The row of Kepler-104 Ad changed on 24 December 2026, three days before our copy. Somebody may still be working on it.'
-  - 'TOI-139 b shows the same pattern, and we did not read its source, so it is not counted.'
-  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'
+  - 'TOI-139 b is listed with 6.6119 and the paper has 6.8, so that number may come from another version of the prediction. Its row also changed on 24 December 2026.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

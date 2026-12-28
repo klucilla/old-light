@@ -1,0 +1,97 @@
+{
+  "stars": 500,
+  "with_plates": 496,
+  "with_gaia": 500,
+  "events": {
+    "plates explosion": 97,
+    "plates disappearance": 243,
+    "plates disappearance (plates at fault)": 60,
+    "plates weak (plates at fault)": 33,
+    "plates weak": 390,
+    "gaia disappearance": 17,
+    "gaia explosion": 3,
+    "plates explosion (plates at fault)": 2
+  },
+  "stars_with_events": 52,
+  "ordinary_stars": 416,
+  "ordinary_with_false_events": 28,
+  "ordinary_events_thrown_out_by_neighbours": 38,
+  "ordinary_weak_over_2_mag": 167,
+  "empty_places": 100,
+  "empty_plates": 312694,
+  "empty_plates_with_something": 55,
+  "empty_false_explosions": 0,
+  "planted_found": {
+    "-1.5 mag, 60 days": [
+      123,
+      600
+    ],
+    "-3 mag, 60 days": [
+      140,
+      600
+    ],
+    "-3 mag, 365 days": [
+      273,
+      600
+    ],
+    "+1.5 mag, 365 days": [
+      229,
+      600
+    ],
+    "+3 mag, 365 days": [
+      260,
+      600
+    ],
+    "+3 mag, 1825 days": [
+      374,
+      600
+    ]
+  },
+  "against_gaia_cut": 1.0,
+  "searched": 477,
+  "in_vsx": 366,
+  "wrong_pairs": 16,
+  "looked_at": 48,
+  "known_explosions_found_again": [
+    "AG Peg",
+    "GQ Lup",
+    "R CrB",
+    "RR Tel",
+    "RS Oph",
+    "TX CVn",
+    "UV Aur",
+    "V0399 Pav",
+    "V0426 Oph",
+    "V0854 Cen",
+    "V3804 Sgr",
+    "VW Hyi",
+    "YY Her",
+    "ZZ CMi"
+  ],
+  "open": [],
+  "candidates": 0,
+  "undecided": [
+    "3113128055770377216",
+    "3017406531985637760",
+    "1961600353949056896",
+    "3217318941547969280",
+    "6036188926632560256",
+    "3220858681792923264",
+    "3328427963087254272",
+    "3370549699492569984",
+    "3217495962918511872",
+    "459038446681849600",
+    "3309768116889800064",
+    "6042418862581174016",
+    "3217177452440729728",
+    "304868564061459968",
+    "1866815304813213952",
+    "5338086763441713152",
+    "3060763264739947648",
+    "3216969846604549376",
+    "2194232928208578176",
+    "3210955827238803072",
+    "3016958240448050688",
+    "2165265332314247296"
+  ]
+}

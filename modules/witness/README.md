@@ -51,7 +51,7 @@ uv run python -X utf8 -m witness.examples   # the four other known cases of the 
 | `witness/archives.py` | Asks every ObsTAP archive. The answers are in `archives.json` |
 | `witness/examples.py` | Measures and draws SN 1895B, Abell 370, SN 2008D and SN 1996cr |
 | `witness/record.py` | Records the small files that the tests use |
-| `partnership-astrobin.md` | Draft of a request to AstroBin. Not sent |
+| `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 
 ## Sources
 

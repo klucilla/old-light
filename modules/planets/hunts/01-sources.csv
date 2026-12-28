@@ -1,0 +1,134 @@
+catalog,check,planet,ratio,verdict,note,source
+Exoplanet.eu,angle,HD 43920 Bb,0.00653,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,angle,UCAC4 042-004661 b,0.00697,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,angle,2MASS J1653-5741 b,0.00786,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,angle,L 83-26 b,0.00791,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,angle,G 145-23 b,0.0123,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,angle,HIP 105707 b,0.0342,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2606.29001
+Exoplanet.eu,angle,HD 30246 b,0.0391,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2609.08590
+Exoplanet.eu,angle,KPNO-Tau 9,25.3,source not found,108.51 arcsec listed. The paper that we opened does not show it,https://arxiv.org/abs/1612.02098
+Exoplanet.eu,angle,TYC 4998-437-1 b,0.041,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2606.29001
+Exoplanet.eu,angle,2MASS J0323-4542 b,0.0528,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2611.41859
+Exoplanet.eu,gravity,TIC 65910228 b,1.05e+91,possible error,planets-eu-gravity-units,https://arxiv.org/abs/2602.13125
+Exoplanet.eu,gravity,TOI-1422 b,3.69e+03,possible error,planets-eu-gravity-units,https://arxiv.org/abs/2511.11492
+Exoplanet.eu,gravity,GJ 504  b,0.108,not read,the page of the catalog did not open,
+Exoplanet.eu,gravity,51 Eri Ab,0.231,mixed,"mass, size and gravity from different papers, on the page of the catalog",
+Exoplanet.eu,gravity,2M1207 A,0.248,mixed,"mass, size and gravity from different papers, on the page of the catalog",
+Exoplanet.eu,gravity,E-592049,2.46,explained,"gravity from the light and mass from a model of how brown dwarfs cool, in one paper",https://arxiv.org/abs/2611.34388
+Exoplanet.eu,gravity,GU Psc b,2.11,explained,"gravity from the light and mass from a model of how planets cool, in one paper",https://arxiv.org/abs/1405.2932
+Exoplanet.eu,mass,TIC 13344668 b,1.05e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2602.02836
+Exoplanet.eu,mass,TOI-2530 b,1.02e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2602.02836
+Exoplanet.eu,mass,TOI-4701 b,1.02e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2602.02836
+Exoplanet.eu,mass,BD-14 3065 Ab,1.01e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2403.12311
+Exoplanet.eu,mass,WASP-59 Ab,1.01e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/1704.00373
+Exoplanet.eu,mass,CoRoT-15 b,1e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/1010.0179
+Exoplanet.eu,mass,CoRoT-15 b,1e+03,possible error,planets-eu-km-per-second,https://arxiv.org/abs/1010.0179
+Exoplanet.eu,mass,Kepler-2002 b,995,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2302.07713
+Exoplanet.eu,mass,HD 30774 b,968,possible error,planets-eu-km-per-second,https://arxiv.org/abs/2303.16717
+Exoplanet.eu,mass,TOI-677 b,563,possible error,planets-single-cells,https://arxiv.org/abs/2402.07346
+Exoplanet.eu,orbit,TOI-2374,0.0409,explained,"one entry holds two objects, the variable star SBSS 1108+574 and the planet TOI-2374 b. Not counted, because this is not a cell with another number",
+Exoplanet.eu,orbit,PSR J1737-0314A b,0.259,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,NGC 6652B b,2.57,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,Kepler-1705 c,0.405,source not found,"0.0416 au is not in the paper, which gives orbits in radii of the star",https://arxiv.org/abs/2111.06825
+Exoplanet.eu,orbit,IGR J00291+5934 b,0.432,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,HD 97334 C,0.446,explained,two brown dwarfs around each other. The star mass in the row belongs to the star they both go around,https://arxiv.org/abs/1406.1184
+Exoplanet.eu,orbit,CD-35 2722 b I,0.451,explained,a companion around the brown dwarf and not around the star,
+Exoplanet.eu,orbit,SWIFT J1756-2508 b,0.459,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,PSR B1802-07 b,2.16,source not found,companions of pulsars. The column may hold the size of the orbit of the pulsar. Not confirmed,
+Exoplanet.eu,orbit,HD 125390 b,0.491,source not found,1.55 au listed with Luhn et al. 2019. The table with the orbits could not be read well enough,https://arxiv.org/abs/1811.03043
+Exoplanet.eu,temperature,RIK 72 b,9.66,explained,2722 K is the heat of the brown dwarf itself,https://arxiv.org/abs/1901.05532
+Exoplanet.eu,temperature,Kepler-2003 b,0.131,source not found,253 K is not in the paper,https://arxiv.org/abs/2312.17382
+Exoplanet.eu,temperature,SDSS J1622+4730 b,0.213,explained,2500 K is the heat of the companion itself,
+Exoplanet.eu,temperature,TOI-402 Ab,3.14,possible error,planets-single-cells,https://arxiv.org/abs/1903.05419
+Exoplanet.eu,temperature,TOI-5090 b,2.86,explained,1669 K is the heat of the companion itself,
+Exoplanet.eu,temperature,Kepler-917 b,0.464,mixed,"temperature from a list of candidates and star from the TESS Input Catalog, on the page of the catalog",
+Exoplanet.eu,temperature,TOI-4511 b,1.75,mixed,"temperature from a list of candidates and star from the TESS Input Catalog, on the page of the catalog",
+Exoplanet.eu,temperature,Kepler-912 b,1.75,source not found,"the star is listed at 2004.72 K. Other lists have about 5,700 K",
+Exoplanet.eu,temperature,HS 0209+0832 b,1.73,explained,1700 K comes from a model of a young planet,
+Exoplanet.eu,temperature,TOI-5042 b,0.583,mixed,"temperature from a list of candidates and star from the TESS Input Catalog, on the page of the catalog",
+NASA Exoplanet Archive,density,HATS-12 b,0.125,mixed,,
+NASA Exoplanet Archive,density,TOI-1136 d,3.91,explained,"two fits in one paper, 1.81 with six planets and 0.31 with seven. The table joins them",
+NASA Exoplanet Archive,density,TOI-2193 A b,0.285,explained,the size is a lower limit,
+NASA Exoplanet Archive,distance,Kepler-1426 b,2.6,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,WASP-103 b,0.427,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Kepler-1640 b,2.29,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,GJ 411 b,2.23,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,HD 95735 c,2.23,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Kepler-756 b,0.45,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Kepler-1406 b,0.46,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Kepler-1644 b,0.496,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,HATS-12 b,1.99,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Gl 725 B c,1.95,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,mass,V1298 Tau e,0.0535,mixed,,
+NASA Exoplanet Archive,mass,V1298 Tau b,0.0663,mixed,,
+NASA Exoplanet Archive,mass,HD 99706 c,5.9,already known,"same table as HD 33142 c, whose mass Trifonov et al. 2022 call a typo. Nobody that we found names this row",https://arxiv.org/abs/1601.07595
+NASA Exoplanet Archive,mass,gam Cep b,5.46,mixed,true mass from one paper and wobble from another,
+NASA Exoplanet Archive,mass,HD 142 b,4.88,mixed,true mass from one paper and wobble from another,
+NASA Exoplanet Archive,mass,Kepler-539 b,0.288,possible error,planets-paper-tables,https://arxiv.org/abs/1504.04625
+NASA Exoplanet Archive,mass,HR 810 b,2.73,mixed,true mass from one paper and wobble from another,
+NASA Exoplanet Archive,mass,TOI-7510 b,2.23,mixed,,
+NASA Exoplanet Archive,mass,HD 16905 b,2.14,mixed,,
+NASA Exoplanet Archive,mass,eps Eri b,0.581,mixed,,
+NASA Exoplanet Archive,mass-units,1RXS J160929.1-210524 b,1.18,explained,rounded numbers,
+NASA Exoplanet Archive,mass-units,HR 8799 b,0.899,explained,rounded numbers,
+NASA Exoplanet Archive,mass-units,HR 8799 d,0.944,explained,rounded numbers,
+NASA Exoplanet Archive,mass-units,HR 8799 c,0.944,explained,rounded numbers,
+NASA Exoplanet Archive,mass-units,OGLE-2012-BLG-0563L b,0.968,explained,rounded numbers,
+NASA Exoplanet Archive,orbit,MOA-2011-BLG-293L b,0.284,mixed,,
+NASA Exoplanet Archive,orbit,Kepler-1632 b,0.568,mixed,,
+NASA Exoplanet Archive,orbit,Kepler-1633 b,0.571,mixed,,
+NASA Exoplanet Archive,orbit,TOI-262 b,1.72,explained,orbit measured from the shape of the shadow,
+NASA Exoplanet Archive,orbit,HIP 41378 e,0.606,mixed,,
+NASA Exoplanet Archive,orbit,K2-285 e,1.63,explained,orbit measured from the shape of the shadow,
+NASA Exoplanet Archive,orbit,TOI-2285 b,1.59,mixed,,
+NASA Exoplanet Archive,orbit,Kepler-1802 b,0.63,mixed,,
+NASA Exoplanet Archive,orbit,TOI-2274 b,1.56,source not found,"the orbit is only in the table of the journal, not opened",https://arxiv.org/abs/2409.07400
+NASA Exoplanet Archive,orbit,XO-6 b,1.51,explained,orbit measured from the shape of the shadow,
+NASA Exoplanet Archive,orbit-in-stars,ZTF J1230-2655 b,0.0124,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333
+NASA Exoplanet Archive,orbit-in-stars,ZTF J1828+2308 b,0.0132,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333
+NASA Exoplanet Archive,orbit-in-stars,Kepler-896 c,0.134,explained,"shape of the shadow, in the Kepler candidate tables",
+NASA Exoplanet Archive,orbit-in-stars,Kepler-55 c,0.176,explained,"shape of the shadow, in the Kepler candidate tables",
+NASA Exoplanet Archive,orbit-in-stars,Kepler-143 b,5.46,mixed,,
+NASA Exoplanet Archive,orbit-in-stars,Kepler-431 d,0.224,mixed,,
+NASA Exoplanet Archive,orbit-in-stars,Kepler-1862 b,0.244,mixed,,
+NASA Exoplanet Archive,orbit-in-stars,Kepler-1842 b,3.96,mixed,,
+NASA Exoplanet Archive,orbit-in-stars,K2-86 b,0.264,mixed,,
+NASA Exoplanet Archive,orbit-in-stars,Kepler-1063 b,3.68,mixed,,
+NASA Exoplanet Archive,size,TOI-2049 b,0.032,possible error,planets-paper-tables,https://doi.org/10.3847/1538-3881/ae6449
+NASA Exoplanet Archive,size,Kepler-1935 b,0.0386,mixed,,
+NASA Exoplanet Archive,size,Kepler-1772 b,2.3,mixed,,
+NASA Exoplanet Archive,size,GJ 3929 b,2,possible error,planets-paper-tables,https://arxiv.org/abs/2207.10672
+NASA Exoplanet Archive,size,Kepler-1846 b,1.84,mixed,,
+NASA Exoplanet Archive,size,Kepler-1863 b,1.82,mixed,,
+NASA Exoplanet Archive,size,Kepler-1854 b,1.77,mixed,,
+NASA Exoplanet Archive,size,K2-43 b,1.77,possible error,planets-solar-radii,https://arxiv.org/abs/1907.08244
+NASA Exoplanet Archive,size,K2-43 c,1.77,possible error,planets-solar-radii,https://arxiv.org/abs/1907.08244
+NASA Exoplanet Archive,size,Kepler-458 c,0.58,mixed,planet from one paper and star from the TESS Input Catalog,
+NASA Exoplanet Archive,temperature,TOI-6677 b,0.22,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,ZTF J1230-2655 b,4.43,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,HD 152843 c,0.268,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,Kepler-1025 b,2.51,mixed,,
+NASA Exoplanet Archive,temperature,HD 114082 b,2.17,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,TOI-4511 b,1.84,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,Kepler-913 b,1.8,mixed,,
+NASA Exoplanet Archive,temperature,TOI-7041 b,0.58,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,K2-133 d,1.69,already known,"temperature from ExoFOP, the source of planets-exofop-energies",
+NASA Exoplanet Archive,temperature,Kepler-770 c,1.67,mixed,,
+Open Exoplanet Catalogue,orbit,HD 39392 b,0.102,already known,"noticed first by the GitHub user hirokisnd, who proposed 1.08 on 24 December 2026. 0.11 au listed. We had also seen it before the rule",https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8
+Open Exoplanet Catalogue,orbit,Kepler-445 d,4.47,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,Kepler-445 b,4.45,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,Kepler-445 c,4.44,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,Kepler-446 b,4.21,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,Kepler-446 c,4.2,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,Kepler-446 d,4.17,explained,"seen before the rule, so not a find of this hunt. The size of the star was left out when the orbit was worked out from a/R*",https://arxiv.org/abs/1501.01305
+Open Exoplanet Catalogue,orbit,WASP-34 c,2.98,source not found,"mass and orbit in the file are the same number, 14.96",
+Open Exoplanet Catalogue,orbit,Kepler-1705 c,0.448,source not found,the listed orbit is not in the paper that we opened,
+Open Exoplanet Catalogue,orbit,Kepler-210 b,0.47,source not found,the listed orbit is not in the paper that we opened,
+Open Exoplanet Catalogue,temperature,TOI-2445 b,10.1,possible error,planets-single-cells,https://arxiv.org/abs/2201.12661
+Open Exoplanet Catalogue,temperature,Qatar-3 b,3.57,possible error,planets-oec-star-temperature,https://arxiv.org/abs/1606.06882
+Open Exoplanet Catalogue,temperature,Wendelstein-1 b,2.48,explained,"upper limits of the glow, listed as values",
+Open Exoplanet Catalogue,temperature,Wendelstein-2 b,2.2,explained,"upper limits of the glow, listed as values",
+Open Exoplanet Catalogue,temperature,TOI-1136 d,1.66,already known,"1393 K is the value of ExoFOP, the source of planets-exofop-energies",
+Open Exoplanet Catalogue,temperature,LHS 1140 b,1.65,possible error,planets-paper-tables,https://arxiv.org/abs/2010.06928
+Open Exoplanet Catalogue,temperature,LHS 1140 c,1.65,possible error,planets-paper-tables,https://arxiv.org/abs/2010.06928
+Open Exoplanet Catalogue,temperature,OGLE-TR-56 b,0.647,source not found,,

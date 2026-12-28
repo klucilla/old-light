@@ -1,0 +1,30 @@
+# Second message to the NASA Exoplanet Archive
+
+**Draft, not sent.** Only the owner of the project sends it. The first message, about energies, went out on 27 December 2026. It may be better to wait for that answer.
+
+---
+
+**Subject:** Orbits in solar radii in the column pl_ratdor, and a few values that do not fit their papers
+
+Hello,
+
+Thank you for the archive. We compared the values in the table pscomppars of 27 December 2026 with each other and with the papers.
+
+**1. pl_ratdor in solar radii**
+
+| Planet | Listed | Paper |
+| --- | --- | --- |
+| ZTF J1230-2655 b | 1.4 | Orbit of 1.400 solar radii, Parsons et al. 2025, Table 2. In radii of the star, about 113 |
+| ZTF J1828+2308 b | 0.838 | Orbit of 0.838 solar radii, same table. In radii of the star, about 63 |
+
+**2. Values copied correctly from papers whose tables do not agree with themselves**
+
+| Planet | Listed | What the rest of the table gives |
+| --- | --- | --- |
+| K2-43 b and c, K2-168 b, EPIC 205950854 c, K2-198 b, c and d | pl_ratdor from Hedges et al. 2019 | The values equal the orbit in solar radii. The radius ratios are close to solar radii too |
+| GJ 3929 b | pl_ratror 0.0156, Beard et al. 2022 | 0.0312 |
+| TOI-2049 b | pl_ratror 1.49, Guenther et al. 2026 | 0.048. The planet has 1.485 Jupiter radii |
+| Kepler-539 b | pl_rvamp 132.3, Mancini et al. 2016 | About 38 m/s for 0.97 Jupiter masses |
+| HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.97. Trifonov et al. 2022 describe a typo in the same table, for HD 33142 c |
+
+We may have misread a definition. If so, we would like to know and will correct our notes.

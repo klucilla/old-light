@@ -102,16 +102,19 @@ def judge(rows: list[dict]) -> None:
     for r in rows:
         if r["answer"] != "tested":
             continue
-        past = [o for o in rows if o["sn"] == r["sn"] and o["kind"] == "older" and o["plate"] != r["plate"] and "score" in o]
-        parts = np.array([o["part"] for o in past if np.isfinite(o["part"])])
-        new = r["peak"] and r["score"] >= 5 and r["higher"] <= 0.01 * r["neighbours"] and r["score"] > max((o["score"] for o in past), default=0)
-        grew = False
-        if len(parts) >= 5 and np.isfinite(r["part"]):
-            usual = 1.4826 * np.median(np.abs(parts - np.median(parts)))
-            r["grew"] = round(float((r["part"] - np.median(parts)) / max(usual, 0.02)), 1)
-            grew = r["part_peak"] and r["grew"] >= 5 and r["part"] > parts.max()
-        r["past"] = len(parts)
-        r["answer"] = "PASS both" if new and grew else "PASS new" if new else "PASS grew" if grew else "nothing"
+        verdict(r, [o for o in rows if o["sn"] == r["sn"] and o["kind"] == "older" and o["plate"] != r["plate"] and "score" in o])
+
+
+def verdict(r: dict, past: list[dict]) -> None:
+    parts = np.array([o["part"] for o in past if np.isfinite(o["part"])])
+    new = r["peak"] and r["score"] >= 5 and r["higher"] <= 0.01 * r["neighbours"] and r["score"] > max((o["score"] for o in past), default=0)
+    grew = False
+    if len(parts) >= 5 and np.isfinite(r["part"]):
+        usual = 1.4826 * np.median(np.abs(parts - np.median(parts)))
+        r["grew"] = round(float((r["part"] - np.median(parts)) / max(usual, 0.02)), 1)
+        grew = r["part_peak"] and r["grew"] >= 5 and r["part"] > parts.max()
+    r["past"] = len(parts)
+    r["answer"] = "PASS both" if new and grew else "PASS new" if new else "PASS grew" if grew else "nothing"
 
 
 def jobs(sn: Supernova, days: int, exact: bool, chosen: dict | None = None) -> list:
@@ -128,6 +131,30 @@ def jobs(sn: Supernova, days: int, exact: bool, chosen: dict | None = None) -> l
     older = [older[i] for i in sorted(dice.permutation(len(older))[:10])]
     reach = 8 if exact else 15
     return [(sn, kind, p, *olds(p, every, sn), reach, None) for kind, group in (("window", window), ("after", after), ("older", older)) for p in group]
+
+
+def limit(job, past: list[dict], most: int = 8) -> dict:
+    """Plants real stars of the plate at the place of the supernova. The faintest that passes, as long as all the brighter ones pass too."""
+    sn, kind, plate, others, same, reach, _ = job
+    stars = before.sky(sn.ra, sn.dec, plate["limit"] + 0.5)
+    place, _, _ = before.anchor(before.cutout(plate, sn.ra, sn.dec), plate, sn.ra, sn.dec)
+    spots = stars[:, :2] + place
+    clear = [i for i, (x, y, _, m) in enumerate(stars) if sn.mag - 2.5 <= m <= plate["limit"] and min(spots[i]) > 40 and max(spots[i]) < before.BOX - 40
+             and np.sum((np.hypot(*(spots - spots[i]).T) < 30) & (stars[:, 3] < m + 2)) == 1]
+    clear.sort(key=lambda i: stars[i, 3])
+    picked = [clear[k] for k in sorted(set(np.linspace(0, len(clear) - 1, min(most, len(clear))).astype(int)))] if clear else []
+    out = {"sn": sn.name, "plate": plate["plate"], "days": round(plate["jd"] - sn.found, 1), "planted": len(picked), "limit": ""}
+    seen = []
+    for i in picked:
+        r = test((sn, kind, plate, others, same, reach, i))
+        if r["answer"] == "tested":
+            verdict(r, past)
+        seen.append(f"{stars[i, 3]:.1f}{'+' if r['answer'].startswith('PASS') else '-'}")
+    for word in seen:
+        if word.endswith("-"):
+            break
+        out["limit"] = word[:-1]
+    return out | {"stars": " ".join(seen)}
 
 
 def main() -> None:
@@ -164,8 +191,15 @@ def main() -> None:
     print("downloaded", flush=True)
     with ProcessPoolExecutor(4) as pool:
         rows = list(pool.map(test, todo))
-    judge(rows)
+        judge(rows)
+        blind = [(j, [o for o in rows if o["sn"] == j[0].name and o["kind"] == "older" and "score" in o]) for j, r in zip(todo, rows) if j[1] == "window" and r["answer"] == "nothing"]
+        limits = list(pool.map(limit, *zip(*blind))) if blind and what != "key" else []
     OUT.mkdir(parents=True, exist_ok=True)
+    if limits:
+        with open(OUT / f"limits-{what}.csv", "w", newline="", encoding="utf8") as f:
+            w = csv.DictWriter(f, ["sn", "plate", "days", "planted", "limit", "stars"], lineterminator="\n")
+            w.writeheader()
+            w.writerows(limits)
     names = ["sn", "kind", "plate", "days", "depth", "same_camera", "tied", "moved", "used", "score", "off", "peak", "neighbours", "higher", "false5", "part", "part_peak", "grew", "past", "answer"]
     with open(OUT / ("key.csv" if what == "key" else f"plates-{what}.csv"), "w", newline="", encoding="utf8") as f:
         w = csv.DictWriter(f, names, lineterminator="\n")

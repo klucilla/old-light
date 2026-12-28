@@ -96,6 +96,12 @@ function card(id: Id): string {
 </a>`;
 }
 
+/** The door to "Adopt an asteroid". It is not a module, so it has no example of its own: the card shows the known one. */
+const adoptCard = () => `<a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
+  <div class="stage">${canvas}</div>
+  <h2 class="txt">${both({ en: 'Want to look for an asteroid with us?', pt: 'Quer procurar um asteroide com a gente?' })}</h2>
+</a>`;
+
 const number = (n: number): Text => ({ en: n.toLocaleString('en-US'), pt: n.toLocaleString('pt-BR') });
 const ERRORS: Text = { en: 'Possible errors', pt: 'Possíveis erros' };
 const CANDIDATES: Text = { en: 'Candidates', pt: 'Candidatos' };
@@ -138,6 +144,7 @@ function home(): string {
 <main>
 <div class="cards">
 ${MODULES.map(card).join('\n')}
+${adoptCard()}
 </div>
 <p class="total">${total.map(both).join(' ')}</p>
 </main>
@@ -212,6 +219,11 @@ ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 </main>`;
 }
 
+/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
+const adoptPage = () => `<div class="bar">${LANG}</div>
+${BRAND}
+<main class="adopt"></main>`;
+
 export function pages(): Plugin {
   let base = '/';
   return {
@@ -228,14 +240,19 @@ export function pages(): Plugin {
       order: 'pre',
       handler(html, { filename }) {
         const dir = basename(dirname(filename)) as Id;
+        const place = (path: string, title: Text, description: string, body: string) =>
+          html.replace('<!--head-->', () => head(title, description, path)).replace('<!--body-->', () => body.replace(/href="\/(?!\/)/g, `href="${base}`));
+        if (basename(dirname(filename)) === 'adopt') {
+          const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
+          return place('adopt/', words.title, words.description.en, adoptPage());
+        }
         const id = MODULES.includes(dir) ? dir : null;
         const c = id && readContent(id);
         const title: Text = c
           ? { en: `${c.question.en} | Old Light`, pt: `${c.question.pt} | Old Light` }
           : { en: 'Old Light. New discoveries.', pt: 'Old Light. Luz antiga, descobertas novas.' };
         const description = c ? readExample(id, c.examples[0]!).story[0]!.en : 'Five scenes that look for new things in photos and data that already exist. Drag the light: old on the left, new on the right.';
-        const body = (id ? modulePage(id) : home()).replace(/href="\/(?!\/)/g, `href="${base}`);
-        return html.replace('<!--head-->', () => head(title, description, id ? `${id}/` : '')).replace('<!--body-->', () => body);
+        return place(id ? `${id}/` : '', title, description, id ? modulePage(id) : home());
       },
     },
   };

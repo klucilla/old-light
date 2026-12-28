@@ -20,4 +20,4 @@ const examples = import.meta.glob<Example>('../scenes/*/examples/*.json', { impo
 export const loadExample = (id: ModuleId, name: string): Promise<Example> => examples[`../scenes/${id}/examples/${name}.json`]!();
 
 /** Address of a file in `site/public/data/<folder>/`. Files of one example go in a folder with its name: `mira/curve.json`. */
-export const dataUrl = (id: ModuleId, file: string) => `${import.meta.env.BASE_URL}data/${id}/${file}`;
+export const dataUrl = (id: ModuleId | 'adopt', file: string) => `${import.meta.env.BASE_URL}data/${id}/${file}`;

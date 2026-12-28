@@ -1,0 +1,16 @@
+{
+  // One Worker and one database, both on the free plan: https://old-light-adopt.old-light.workers.dev
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "old-light-adopt",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Nothing about a visit is written down, not even when something breaks
+  "observability": { "enabled": false },
+  "send_metrics": false,
+  "d1_databases": [
+    // The id is not a key: only the owner's account can open it. On the PC the database is a file in .wrangler/
+    { "binding": "DB", "database_name": "old-light-adopt", "database_id": "e0f7590a-096a-4bde-9d4e-cbbd45da27b9" }
+  ]
+}

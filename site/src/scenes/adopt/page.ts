@@ -1,0 +1,263 @@
+/** "Adopt an asteroid": choose, watch, answer one question, take a certificate. */
+import { getLang, initLang, onLang } from '../../shared/i18n';
+import { context } from '../../shared/paint';
+import { mountStage, reduced, twinText, type Mounted } from '../../shared/stage';
+import { fontsReady } from '../../shared/theme';
+import type { Example, Text } from '../../shared/types';
+import './adopt.css';
+import { GLASS, paper, toFile } from './paper';
+import { load, loadQueue, lot, open, type Loaded, type Piece, type Queue } from './piece';
+import { compare, inWords } from './size';
+import { answer, done, flush, mine, taught, teach } from './store';
+import { watch } from './watch';
+import words from './words.json';
+
+const main = document.querySelector<HTMLElement>('main.adopt')!;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+const both = (en: string, pt: string) => `<span data-l="en">${esc(en)}</span><span data-l="pt" lang="pt-BR">${esc(pt)}</span>`;
+const of = (t: Text) => both(t.en, t.pt);
+const button = (does: string, text: string, more = '') => `<button class="pill ${more}" type="button" data-do="${does}">${text}</button>`;
+const TEST = both('Test: we have already looked at these', 'Teste: estes nós já olhamos');
+const HOW = both('How do we know?', 'Como sabemos?');
+
+let queue: Queue;
+let taken: string[] = [];
+let stage: Mounted | undefined;
+let leave: (() => void) | undefined;
+/** Every step has a number, so that what arrives late from an older step is dropped. */
+let step = 0;
+
+/** Clears the last step and puts the next one on the page. */
+function show(name: string, html: string): HTMLElement {
+  step++;
+  leave?.();
+  leave = undefined;
+  stage?.sleep();
+  stage = undefined;
+  main.dataset.step = name;
+  main.innerHTML = html;
+  scrollTo({ top: 0, behavior: 'instant' });
+  const heading = main.querySelector<HTMLElement>('h1');
+  if (heading && step > 1) {
+    heading.tabIndex = -1;
+    heading.focus({ preventScroll: true });
+  }
+  return main;
+}
+const on = (name: string, act: (b: HTMLButtonElement) => void) => {
+  for (const b of main.querySelectorAll<HTMLButtonElement>(`[data-do="${name}"]`)) b.addEventListener('click', () => act(b));
+};
+
+/* How do we know? One sheet for the whole page */
+const sheet = document.createElement('dialog');
+sheet.className = 'how';
+sheet.setAttribute('aria-labelledby', 'how-adopt');
+const lines = (all: Text[]) => all.map((t) => `<p>${of(t)}</p>`).join('');
+sheet.innerHTML = `<div class="sheet"><button class="pill close" type="button">${both('Close', 'Fechar')}</button>
+<h2 id="how-adopt">${HOW}</h2>${lines(words.story)}
+<h3>${both('What happens to your answer', 'O que acontece com a sua resposta')}</h3>${lines(words.after)}
+<h3>${both('What we keep', 'O que guardamos')}</h3>${lines(words.kept)}
+<h3>${both('What is real here', 'O que é real aqui')}</h3><p>${of(words.real)}</p>
+<h3>${both('How this could be wrong', 'Como isto pode estar errado')}</h3><ul>${words.limits.map((t) => `<li>${of(t)}</li>`).join('')}</ul>
+<h3>${both('Sources', 'Fontes')}</h3><ul>${words.sources.map((s) => `<li><a href="${esc(s.url)}">${of(s.label)}</a>${'credit' in s && s.credit ? `<p class="credit" lang="en">${esc(s.credit)}</p>` : ''}</li>`).join('')}</ul></div>`;
+document.body.append(sheet);
+sheet.addEventListener('click', (e) => {
+  if (e.target === sheet || (e.target as Element).closest('.close')) sheet.close();
+});
+
+/* 1. Choose */
+function choose(): void {
+  const left = open(queue, taken, mine()), three = lot(left, 3);
+  if (!three.length) return finished();
+  const month = (p: Piece, lang: string) => new Date(`${p.found}T12:00:00Z`).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  show('choose', `<header><h1>${both('Which one will you look for?', 'Qual deles você vai procurar?')}</h1></header>
+<div class="rocks">${three.map((p, i) => `<button class="rock" type="button" data-i="${i}"><canvas aria-hidden="true"></canvas>
+<strong>${of(inWords(p.H))}</strong><span>${both(`Known since ${month(p, 'en-GB')}`, `Conhecido desde ${month(p, 'pt-BR')}`)}</span></button>`).join('')}</div>
+<footer class="foot"><p>${both('Drawings. None of them is on the risk lists of NASA or ESA.', 'Desenhos. Nenhum deles está nas listas de risco da NASA ou da ESA.')}${queue.looked ? ` ${TEST}.` : ''}</p>
+<div>${left.length > 3 ? button('others', both('Show others', 'Mostrar outros')) : ''}${button('how', HOW)}</div></footer>`);
+  const rocks = [...main.querySelectorAll<HTMLButtonElement>('.rock')];
+  rocks.forEach((b, i) => b.addEventListener('click', () => void adopt(three[i]!)));
+  on('others', choose);
+  on('how', () => sheet.showModal());
+
+  const paint = (t: number) => rocks.forEach((b, i) => {
+    const c = b.querySelector('canvas')!, w = c.clientWidth, h = c.clientHeight, k = Math.min(devicePixelRatio || 1, 2);
+    if (!w || !h) return;
+    if (c.width !== Math.round(w * k)) c.width = Math.round(w * k);
+    if (c.height !== Math.round(h * k)) c.height = Math.round(h * k);
+    const g = context(c);
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.clearRect(0, 0, w, h);
+    compare(g, w, h, three[i]!.H, i + three[i]!.H, t);
+  });
+  paint(0);
+  const again = () => paint(0);
+  addEventListener('resize', again);
+  let next = 0, frame = 0;
+  const turn = (now: number) => {
+    // One rock at a time, twelve times a second, is enough for something that turns this slowly
+    if (now > next && !document.hidden) {
+      next = now + 80;
+      paint(now / 1000);
+    }
+    frame = requestAnimationFrame(turn);
+  };
+  if (!reduced.matches) frame = requestAnimationFrame(turn);
+  leave = () => {
+    cancelAnimationFrame(frame);
+    removeEventListener('resize', again);
+  };
+}
+
+/* 2. Watch, and 3. answer */
+const screen = (heading: string, note: string, rest = '') => `<section class="s ex" style="--glass:${GLASS}">
+<div class="layer old"><div class="txt"><h1>${heading}</h1><div class="go">${rest}</div></div></div>
+<div class="stage"><canvas aria-hidden="true"></canvas>${note ? `<p class="note">${note}</p>` : ''}</div></section>`;
+
+function play(l: Loaded, seconds: number, heading: string, note: string, ended: () => void): void {
+  show('watch', screen(heading, note));
+  const mineStep = step, section = main.querySelector<HTMLElement>('section')!;
+  twinText(section);
+  // The scene is made again when the screen turns or the language changes, and the question comes only once
+  let asked = false;
+  stage = mountStage({ section, where: 'page', example: l.piece.id, load: async () => watch(l, seconds, () => {
+    if (asked || mineStep !== step) return;
+    asked = true;
+    queueMicrotask(ended);
+  }) });
+  void stage.wake();
+}
+
+async function adopt(piece: Piece): Promise<void> {
+  show('wait', `<header><h1>${both('Bringing the old photos', 'Buscando as fotos antigas')}</h1></header>`);
+  const now = step;
+  try {
+    const first = !taught(), [own, example] = await Promise.all([load(queue, piece), first ? load(queue, queue.example) : undefined]);
+    if (now !== step) return;
+    if (!example) return search(own);
+    play(example, 4, both('First, an example. The dot is a real asteroid', 'Primeiro, um exemplo. O ponto é um asteroide de verdade'), both('Example, already known', 'Exemplo, já conhecido'), () => {
+      const here = step;
+      const go = () => {
+        if (here !== step) return;
+        teach();
+        search(own);
+      };
+      const later = reduced.matches ? undefined : setTimeout(go, 2600);
+      for (const box of main.querySelectorAll('.go')) box.innerHTML = button('go', both('Now mine', 'Agora o meu'));
+      on('go', go);
+      leave = () => clearTimeout(later);
+    });
+  } catch (error) {
+    if (now !== step) return;
+    console.error(error);
+    show('wait', `<header><h1>${both('The photos did not arrive', 'As fotos não chegaram')}</h1><p>${button('again', both('Try again', 'Tentar de novo'))}</p></header>`);
+    on('again', () => void adopt(piece));
+  }
+}
+
+function search(l: Loaded): void {
+  play(l, 9, both('The old photos are adding up', 'As fotos antigas estão se somando'), queue.looked ? TEST : '', () => {
+    for (const h of main.querySelectorAll('h1')) h.innerHTML = both('Do you see a dot in the circle?', 'Você vê um ponto no círculo?');
+    for (const box of main.querySelectorAll('.go')) box.innerHTML = button('yes', both('Yes', 'Sim'), 'big') + button('no', both('No', 'Não'), 'big');
+    for (const b of main.querySelectorAll<HTMLElement>('.layer.new button')) b.tabIndex = -1;
+    const say = (seen: boolean) => {
+      answer(l.piece.id, seen);
+      // The list may have changed since the page opened
+      void done().then((full) => (taken = [...new Set([...taken, ...full])]));
+      certificate(l, seen);
+    };
+    on('yes', () => say(true));
+    on('no', () => say(false));
+    main.querySelector<HTMLElement>('.layer.old h1')?.focus({ preventScroll: true });
+  });
+}
+
+/* 4. The certificate */
+let who = '';
+function certificate(l: Loaded, seen: boolean): void {
+  const heading = queue.looked ? both('This was a test. We had already looked here', 'Isto foi um teste. Nós já tínhamos olhado aqui')
+    : both('You are among the first people to look here', 'Você está entre as primeiras pessoas a procurar aqui');
+  show('paper', `<div class="sheetlike"><canvas role="img"></canvas></div>
+<div class="side"><h1>${heading}</h1>
+<label for="who">${both('Your name, for the certificate. It stays on this device', 'Seu nome, para a certidão. Ele fica só neste aparelho')}</label>
+<input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(who)}">
+<div class="go">${button('picture', both('Save certificate', 'Salvar certidão'))}${button('video', both('Save video', 'Salvar vídeo'))}${button('more', both('Look for another', 'Procurar outro'))}</div>
+<p>${seen ? both('You saw a dot. Now we test it before we say anything.', 'Você viu um ponto. Agora nós testamos antes de dizer qualquer coisa.')
+    : both('Seeing nothing is an answer too. If all five people see nothing, this asteroid goes into our list as looked for and not seen, and nobody has to look here again.', 'Não ver nada também é resposta. Se as cinco pessoas não virem nada, este asteroide entra na nossa lista como procurado e não visto, e ninguém precisa procurar aqui de novo.')}</p>
+${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this asteroid was in these photos. A dot is a clue, not a discovery.', 'Até onde sabemos, ninguém tinha dito se este asteroide estava nestas fotos. Um ponto é uma pista, não uma descoberta.')}</p>`}</div>`);
+  const now = step, shown = main.querySelector('canvas')!, input = main.querySelector('input')!;
+  let made = paper(l, seen, queue.looked, who, getLang());
+  const draw = () => {
+    if (now !== step) return;
+    made = paper(l, seen, queue.looked, who, getLang());
+    shown.width = made.width;
+    shown.height = made.height;
+    context(shown).drawImage(made, 0, 0);
+    shown.setAttribute('aria-label', getLang() === 'pt' ? `Certidão de ${who || 'alguém curioso'}, asteroide ${l.piece.name}` : `Certificate of ${who || 'someone curious'}, asteroid ${l.piece.name}`);
+  };
+  draw();
+  void fontsReady(4000).then(draw);
+  redraw = draw;
+  leave = () => (redraw = undefined);
+  let wait: ReturnType<typeof setTimeout> | undefined;
+  input.addEventListener('input', () => {
+    who = input.value;
+    clearTimeout(wait);
+    wait = setTimeout(draw, 120);
+  });
+  const save = (blob: Blob, kind: string) => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `old-light-${l.piece.id}.${kind}`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
+  };
+  on('picture', async () => {
+    clearTimeout(wait);
+    draw();
+    save(await toFile(made), 'png');
+  });
+  on('video', async (b) => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    b.setAttribute('aria-disabled', 'true');
+    const idle = b.innerHTML;
+    try {
+      const { makeClip } = await import('../../shared/clip');
+      const n = l.photos.length, content = {
+        phrase: { en: `${n} old photos, added up. Is asteroid ${l.piece.name} there?`, pt: `${n} fotos antigas somadas. O asteroide ${l.piece.name} está aí?` },
+        glass: GLASS, clipSeconds: 13, ...(queue.looked ? { note: { en: 'Test', pt: 'Teste' } } : {}),
+      } as unknown as Example;
+      const { blob, extension } = await makeClip(watch(l, 9, () => {}), l.piece.id, content, getLang(), (k) => {
+        b.innerHTML = both(`Making the video, ${Math.round(k * 100)}%`, `Fazendo o vídeo, ${Math.round(k * 100)}%`);
+      });
+      save(blob, extension);
+      b.innerHTML = idle;
+    } catch (error) {
+      console.error(error);
+      b.innerHTML = both('This browser can\'t make videos', 'Este navegador não faz vídeos');
+    }
+    b.removeAttribute('aria-disabled');
+  });
+  on('more', choose);
+}
+let redraw: (() => void) | undefined;
+onLang(() => redraw?.());
+
+function finished(): void {
+  show('wait', `<header><h1>${both('That is all for today', 'Por hoje acabou')}</h1><p>${both('There is nothing new for you to look at here. Thank you for looking.', 'Não há mais nada novo para você olhar aqui. Obrigado por procurar.')}</p>
+<p><a class="pill" href="${import.meta.env.BASE_URL}asteroids/">${both('See what we found', 'Ver o que achamos')}</a></p></header>`);
+}
+
+async function begin(): Promise<void> {
+  try {
+    [queue, taken] = await Promise.all([loadQueue(), done()]);
+    choose();
+  } catch (error) {
+    console.error(error);
+    show('wait', `<header><h1>${both('The photos did not arrive', 'As fotos não chegaram')}</h1><p>${button('again', both('Try again', 'Tentar de novo'))}</p></header>`);
+    on('again', () => void begin());
+  }
+}
+initLang();
+void flush();
+void begin();

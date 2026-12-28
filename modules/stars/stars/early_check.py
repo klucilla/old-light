@@ -20,6 +20,7 @@ CASES = {
     "1986G": {"plate": "dsb01964", "later": "dsb01975", "show": ["dsb01949", "dsb01964", "dsb01975", "dsb02016"], "night": ("dsb01960", 156.9, 0.1)},
     "1985L": {"plate": "dnb04736", "later": None, "show": ["dnb04041", "dnb04736", "dnb04753", "dnb04777"], "night": ("dnb04737", 235.7, 13.2)},
     "1983U": {"plate": "dnb03813", "later": "dnb03839", "show": ["dnb03038", "dnb03813", "dnb03839", "dnb03850"], "night": None},
+    "1982R": {"plate": "dsb00973", "later": None, "show": ["dsb00640", "dsb00812", "dsb00973", "dsb00976"], "night": None},
 }
 
 

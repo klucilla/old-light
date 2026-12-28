@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1997",
+   "phrase": {
+    "en": "In 1997, there were already loops of gas here.",
+    "pt": "Em 1997, já havia laços de gás aqui."
+   },
+   "alt": {
+    "en": "A photo in black and white: pale loops to the left and to the right, and a bright bent line in the middle.",
+    "pt": "Uma foto em preto e branco: laços claros para a esquerda e para a direita, e uma linha brilhante e torta no meio."
+   },
+   "source": {
+    "name": "ESO, photo by the Nordic Optical Telescope",
+    "url": "https://www.eso.org/public/images/potw1850b/",
+    "credit": "T. Liimets et al./ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2012-09",
+   "phrase": {
+    "en": "Fifteen years later, they had grown a little.",
+    "pt": "Quinze anos depois, eles tinham crescido um pouco."
+   },
+   "alt": {
+    "en": "The same loops, now in orange, with a bright pink and blue line in the shape of an S in the middle.",
+    "pt": "Os mesmos laços, agora em laranja, com uma linha brilhante, rosa e azul, em forma de S no meio."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/potw1850a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "Up close, the gas looks like twisted ribbons.",
+    "pt": "De perto, o gás parece um monte de fitas torcidas."
+   },
+   "alt": {
+    "en": "Twisted ribbons of red and orange gas, with a bright blue and white line crossing the middle.",
+    "pt": "Fitas torcidas de gás vermelho e laranja, com uma linha brilhante, azul e branca, cruzando o meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2413a/",
+    "credit": "NASA, ESA, M. Stute, M. Karovska, D. de Martin & M. Zamani (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned over this hourglass?",
+  "pt": "Quem virou esta ampulheta?"
+ },
+ "how": [
+  {
+   "en": "Two stars, one big and one small. The big one is old and lets its gas escape. The small one pulls some of it. From time to time there is too much, and it blows up like a pot that boils over. The gas flies out to two sides, and that draws the hourglass. The stars go on, ready for the next time.",
+   "pt": "Duas estrelas, uma grande e uma pequena. A grande é velha e deixa o gás escapar. A pequena puxa um pouco dele. De vez em quando junta gás demais, e ele estoura, como uma panela que transborda. O gás voa para dois lados, e isso desenha a ampulheta. As estrelas continuam lá, prontas para a próxima vez."
+  },
+  {
+   "en": "The pair is called R Aquarii. It is about 700 light-years from here, which is close for something like this. The gas can be followed to 400 billion kilometres from the stars, or 2,500 times the way from the Earth to the Sun.",
+   "pt": "A dupla se chama R Aquarii. Ela fica a uns 700 anos-luz daqui, o que é perto para uma coisa assim. Dá para seguir o gás até 400 bilhões de quilômetros das estrelas, ou 2.500 vezes o caminho da Terra até o Sol."
+  },
+  {
+   "en": "The first photo is from the Nordic Optical Telescope, in Spain, in 1997. The second is from the Very Large Telescope, in Chile, in September 2012. The two show the same piece of sky, and we cut them in the same way. The last one was put together with photos that Hubble took from 2013 to 2023. It is closer, and it has another side up. The colours show different kinds of gas.",
+   "pt": "A primeira foto é do Telescópio Óptico Nórdico, na Espanha, em 1997. A segunda é do Very Large Telescope, no Chile, em setembro de 2012. As duas mostram o mesmo pedaço do céu, e cortamos as duas do mesmo jeito. A última foi montada com fotos que o Hubble tirou de 2013 a 2023. Ela é mais de perto e está com outro lado para cima. As cores mostram tipos diferentes de gás."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic2413/ and https://www.eso.org/public/images/potw1850a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic2413/ e https://www.eso.org/public/images/potw1850a/"
+  }
+ ]
+}

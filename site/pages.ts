@@ -212,9 +212,8 @@ ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 </main>`;
 }
 
-/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
+/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`, also with the name of the site. */
 const adoptPage = () => `<div class="bar">${LANG}</div>
-${BRAND}
 <main class="adopt"></main>`;
 
 export function pages(): Plugin {

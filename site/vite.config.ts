@@ -1,12 +1,28 @@
 import { resolve } from 'node:path';
+import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { MODULES, pages } from './pages.ts';
 
 const root = import.meta.dirname;
 
+/** The three fonts of the words under a picture. Asked for at once, because the words decide how tall the picture is. */
+const FONTS = [/old-standard-tt-latin-700/, /schibsted-grotesk-latin-wght/, /la-belle-aurore-latin/];
+const fontsFirst = (): Plugin => ({
+  name: 'fonts-first',
+  apply: 'build',
+  transformIndexHtml: {
+    order: 'post',
+    handler: (_html, { bundle }) => FONTS.map((font) => {
+      const file = Object.keys(bundle ?? {}).find((name) => font.test(name) && name.endsWith('.woff2'));
+      if (!file) throw new Error(`No font matches ${font}`);
+      return { tag: 'link', attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: true }, injectTo: 'head-prepend' as const };
+    }),
+  },
+});
+
 export default defineConfig({
   base: '/',
-  plugins: [pages()],
+  plugins: [pages(), fontsFirst()],
   server: { port: 5170 },
   preview: { port: 5170 },
   build: {

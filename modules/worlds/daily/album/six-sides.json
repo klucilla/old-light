@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "giant-planet",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2013-06-14",
+   "raw": "https://images-assets.nasa.gov/image/PIA17122/PIA17122~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "The clouds on the top of Saturn turn inside a shape with straight sides.",
+    "pt": "As nuvens do alto de Saturno giram dentro de uma forma de lados retos."
+   },
+   "alt": {
+    "en": "Grey clouds turning inside a big shape with six sides",
+    "pt": "Nuvens cinza girando dentro de uma forma grande de seis lados"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA17122",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2013-07-22",
+   "raw": "https://images-assets.nasa.gov/image/PIA17175/PIA17175~orig.jpg",
+   "crop": [
+    0.5,
+    0.42,
+    1
+   ],
+   "phrase": {
+    "en": "In the colours that our eyes would see, it is there too.",
+    "pt": "Nas cores que os nossos olhos veriam, ela também está lá."
+   },
+   "alt": {
+    "en": "The top of a yellow planet with a shape of six sides",
+    "pt": "O alto de um planeta amarelo com uma forma de seis lados"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA17175",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2014-04-02",
+   "raw": "https://images-assets.nasa.gov/image/PIA18274/PIA18274~orig.jpg",
+   "crop": [
+    0.5,
+    0.38,
+    0.95
+   ],
+   "phrase": {
+    "en": "From far away, with the rings: it looks like a small nut on the planet.",
+    "pt": "De longe, com os anéis: parece uma porca de parafuso em cima do planeta."
+   },
+   "alt": {
+    "en": "A grey planet with rings and a small shape of six sides on the top",
+    "pt": "Um planeta cinza com anéis e uma pequena forma de seis lados no alto"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA18274",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who drew six sides on this planet?",
+  "pt": "Quem desenhou seis lados neste planeta?"
+ },
+ "how": [
+  {
+   "en": "The wind. A very fast wind goes around the top of Saturn, and on the way it bends six times. The clouds follow it and draw the shape.",
+   "pt": "O vento. Um vento muito rápido dá a volta no alto de Saturno e, no caminho, faz seis curvas. As nuvens vão atrás dele e desenham a forma."
+  },
+  {
+   "en": "It looks small, but it is wider than two Earths side by side. In the laboratory, people made shapes like this one by spinning water in a bucket.",
+   "pt": "Parece pequena, mas é mais larga do que duas Terras lado a lado. Em laboratório, pessoas já fizeram formas parecidas girando água em um balde."
+  },
+  {
+   "en": "The first and the last are real photos in black and white. The middle one shows the natural colours.",
+   "pt": "A primeira e a última são fotos de verdade, em preto e branco. A do meio mostra as cores naturais."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "strange-moon",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2005-08-02",
+   "phrase": {
+    "en": "A small moon of Saturn. Something big hit it here, on the right.",
+    "pt": "Uma lua pequena de Saturno. Algo grande bateu nela, aqui à direita."
+   },
+   "alt": {
+    "en": "A grey round moon full of craters, with a very big one on the right",
+    "pt": "Uma lua cinza e redonda, cheia de crateras, com uma bem grande à direita"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA06258",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2010-02-13",
+   "phrase": {
+    "en": "The probe came closer. The hole is as wide as a third of the moon.",
+    "pt": "A sonda chegou mais perto. O buraco tem um terço da largura da lua."
+   },
+   "alt": {
+    "en": "The same moon, sharper, with a huge crater and a mountain in the middle of it",
+    "pt": "A mesma lua, mais nítida, com uma cratera enorme e uma montanha no meio dela"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA12570",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2016-11-19",
+   "phrase": {
+    "en": "From the side, the hole bites the edge of the moon.",
+    "pt": "De lado, o buraco morde a beirada da lua."
+   },
+   "alt": {
+    "en": "The moon seen from another side, with the big crater on its right edge",
+    "pt": "A lua vista de outro lado, com a cratera grande na beirada direita"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA20523",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What almost broke this moon?",
+  "pt": "O que quase quebrou esta lua?"
+ },
+ "how": [
+  {
+   "en": "A rock from space, very long ago. The hole is 139 km wide, and the whole moon is 396 km. If the rock had been a little bigger, the moon could have broken into pieces.",
+   "pt": "Uma pedra do espaço, há muito, muito tempo. O buraco tem 139 km de largura, e a lua inteira tem 396 km. Se a pedra fosse um pouco maior, a lua podia ter se partido em pedaços."
+  },
+  {
+   "en": "The moon is called Mimas. The mountain in the middle of the hole is made of the ground that bounced back after the hit, as a drop does when it falls in water.",
+   "pt": "A lua se chama Mimas. A montanha no meio do buraco é feita do chão que subiu de volta depois da batida, como faz a água quando cai uma gota."
+  },
+  {
+   "en": "The three are real photos in black and white from the Cassini probe. The second one joins six photos of the same day.",
+   "pt": "As três são fotos de verdade, em preto e branco, da sonda Cassini. A segunda junta seis fotos do mesmo dia."
+  }
+ ]
+}

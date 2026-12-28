@@ -1,0 +1,95 @@
+{
+ "label": "story",
+ "idea": "home-from-afar",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1972-12-07",
+   "raw": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "On the way to the Moon, somebody looked back and saw the whole Earth.",
+    "pt": "A caminho da Lua, alguém olhou para trás e viu a Terra inteira."
+   },
+   "alt": {
+    "en": "The whole Earth, blue and white, with Africa at the top",
+    "pt": "A Terra inteira, azul e branca, com a África no alto"
+   },
+   "source": {
+    "name": "NASA, Apollo 17",
+    "url": "https://images.nasa.gov/details/as17-148-22727",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2015-07-06",
+   "raw": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000678/GSFC_20171208_Archive_e000678~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "A camera in space showed the other side: the Americas.",
+    "pt": "Uma câmera no espaço mostrou o outro lado: as Américas."
+   },
+   "alt": {
+    "en": "The whole Earth with North America in the middle and South America on the lower right",
+    "pt": "A Terra inteira, com a América do Norte no meio e a do Sul embaixo, à direita"
+   },
+   "source": {
+    "name": "NASA, DSCOVR",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000678",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-04-02",
+   "raw": "https://images-assets.nasa.gov/image/art002e000192/art002e000192~orig.jpg",
+   "crop": [
+    0.52,
+    0.5,
+    1
+   ],
+   "turned": true,
+   "phrase": {
+    "en": "Four people on the way to the Moon. Down here it was night.",
+    "pt": "Quatro pessoas a caminho da Lua. Aqui embaixo era noite."
+   },
+   "alt": {
+    "en": "The whole Earth lit by the Moon, with Africa on the right and the lights of some cities",
+    "pt": "A Terra inteira iluminada pela Lua, com a África à direita e as luzes de algumas cidades"
+   },
+   "source": {
+    "name": "NASA, Artemis II",
+    "url": "https://images.nasa.gov/details/art002e000192",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can you find your home?",
+  "pt": "Você consegue achar a sua casa?"
+ },
+ "how": [
+  {
+   "en": "A house is far too small, but you can find the piece of the Earth where it is. In the big photo, the orange land is the north of Africa. Brazil is on the left, under the clouds, with the lights of its cities near the sea.",
+   "pt": "Uma casa é pequena demais, mas dá para achar o pedaço da Terra onde ela fica. Na foto grande, a terra alaranjada é o norte da África. O Brasil está à esquerda, debaixo das nuvens, com as luzes das cidades perto do mar."
+  },
+  {
+   "en": "If your home is not there, look at the other two: the first shows the south of Africa, and the second shows the Americas.",
+   "pt": "Se a sua casa não está nela, procure nas outras duas: a primeira mostra o sul da África, e a segunda mostra as Américas."
+  },
+  {
+   "en": "In the last photo it is night, and what lights the Earth is the Moon. The bright spot in the middle of the sea seems to be a reflection on the window of the ship. We turned the photo so that the north is in the upper part.",
+   "pt": "Na última foto é noite, e quem ilumina a Terra é a Lua. A mancha clara no meio do mar parece ser um reflexo na janela da nave. Nós viramos a foto para o norte ficar na parte de cima."
+  }
+ ]
+}

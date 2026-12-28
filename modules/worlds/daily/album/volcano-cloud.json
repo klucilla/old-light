@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1979-03",
+   "raw": "https://images-assets.nasa.gov/image/PIA01971/PIA01971~orig.jpg",
+   "crop": [
+    0.42,
+    0.36,
+    0.85
+   ],
+   "phrase": {
+    "en": "A yellow moon of Jupiter. There is something on its edge.",
+    "pt": "Uma lua amarela de Júpiter. Tem alguma coisa na beirada dela."
+   },
+   "alt": {
+    "en": "A yellow and brown moon with a small pale cloud on its left edge",
+    "pt": "Uma lua amarela e marrom, com uma nuvem clara e pequena na beirada esquerda"
+   },
+   "source": {
+    "name": "NASA, Voyager 1",
+    "url": "https://images.nasa.gov/details/PIA01971",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2007-02-28",
+   "raw": "https://images-assets.nasa.gov/image/PIA09248/PIA09248~orig.jpg",
+   "crop": [
+    0.47,
+    0.4,
+    1
+   ],
+   "phrase": {
+    "en": "Another probe passed by. The cloud looks like an open umbrella.",
+    "pt": "Outra sonda passou por lá. A nuvem parece um guarda-chuva aberto."
+   },
+   "alt": {
+    "en": "A moon half bright and half dark, with a round cloud coming out of the top",
+    "pt": "Uma lua metade clara e metade escura, com uma nuvem redonda saindo do alto"
+   },
+   "source": {
+    "name": "NASA, New Horizons",
+    "url": "https://images.nasa.gov/details/PIA09248",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2024-02-03",
+   "raw": "https://images-assets.nasa.gov/image/PIA26340/PIA26340~orig.jpg",
+   "crop": [
+    0.42,
+    0.45,
+    0.8
+   ],
+   "phrase": {
+    "en": "A third probe, very close: two thin jets on the edge.",
+    "pt": "Uma terceira sonda, bem de perto: dois jatos finos na beirada."
+   },
+   "alt": {
+    "en": "The curved edge of a moon with two faint jets against the dark sky",
+    "pt": "A beirada curva de uma lua com dois jatos fracos contra o céu escuro"
+   },
+   "source": {
+    "name": "NASA, Juno",
+    "url": "https://images.nasa.gov/details/PIA26340",
+    "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS Image processing by Andrea Luck (CC BY)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this moon letting out smoke?",
+  "pt": "Esta lua está soltando fumaça?"
+ },
+ "how": [
+  {
+   "en": "Almost: it is a volcano throwing gas and dust. In the second photo the cloud is 290 km high.",
+   "pt": "Quase: é um vulcão jogando gás e poeira. Na segunda foto a nuvem tem 290 km de altura."
+  },
+  {
+   "en": "The moon is called Io, and no other place that we know has so many volcanoes at work. Jupiter pulls it so hard that it gets hot inside.",
+   "pt": "A lua se chama Io, e nenhum outro lugar que conhecemos tem tantos vulcões trabalhando. Júpiter a puxa com tanta força que ela esquenta por dentro."
+  },
+  {
+   "en": "In the first photo the cloud was made brighter by computer, because it is very faint. The second is in black and white, and its left side is too bright on purpose, to show the cloud. The third was prepared by Andrea Luck from the photos of the probe, and we only cut it and made it a little bigger.",
+   "pt": "Na primeira foto, a nuvem foi clareada no computador, porque é muito fraca. A segunda é em preto e branco, e o lado esquerdo está claro demais de propósito, para mostrar a nuvem. A terceira foi preparada por Andrea Luck com as fotos da sonda, e nós só a cortamos e aumentamos um pouco."
+  }
+ ]
+}

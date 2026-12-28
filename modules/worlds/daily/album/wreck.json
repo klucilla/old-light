@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "left-behind",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2021-02-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA24333/PIA24333~orig.jpg",
+   "crop": [
+    0.118,
+    0.385,
+    0.145
+   ],
+   "phrase": {
+    "en": "Mars from above. Two white dots that had just arrived.",
+    "pt": "Marte visto de cima. Dois pontos brancos que tinham acabado de chegar."
+   },
+   "alt": {
+    "en": "Grey ground from above with two small white dots",
+    "pt": "Um chão cinza visto de cima, com dois pontinhos brancos"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA24333",
+    "credit": "NASA/JPL-Caltech/University of Arizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2022-04-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA25217/PIA25217~orig.jpg",
+   "crop": [
+    0.27,
+    0.6,
+    0.46
+   ],
+   "phrase": {
+    "en": "A little helicopter went there to look. It was a broken machine.",
+    "pt": "Um helicóptero pequeno foi lá olhar. Era uma máquina quebrada."
+   },
+   "alt": {
+    "en": "A white cone with a broken edge on the sand, with pieces around it",
+    "pt": "Um cone branco com a borda quebrada na areia, com pedaços em volta"
+   },
+   "source": {
+    "name": "NASA, Ingenuity",
+    "url": "https://images.nasa.gov/details/PIA25217",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2022-04-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA25219/PIA25219~orig.jpg",
+   "crop": [
+    0.5,
+    0.56,
+    0.75
+   ],
+   "phrase": {
+    "en": "On the same flight, from another side: pieces everywhere.",
+    "pt": "No mesmo voo, de outro lado: pedaços para todo canto."
+   },
+   "alt": {
+    "en": "A broken white shell, like a flying saucer, among stones and pieces",
+    "pt": "Uma casca branca quebrada, como um disco voador, entre pedras e pedaços"
+   },
+   "source": {
+    "name": "NASA, Ingenuity",
+    "url": "https://images.nasa.gov/details/PIA25219",
+    "credit": "NASA/JPL-Caltech"
+   }
+  }
+ ],
+ "question": {
+  "en": "What broken ship is this?",
+  "pt": "Que nave quebrada é esta?"
+ },
+ "how": [
+  {
+   "en": "It is ours. It is the shell that protected the Perseverance robot on the trip to Mars. When it was near the ground, the robot came out from under it, and the shell fell alone.",
+   "pt": "É nossa. É a casca que protegeu o robô Perseverance na viagem até Marte. Perto do chão, o robô saiu de dentro dela, e a casca caiu sozinha."
+  },
+  {
+   "en": "It was meant to be like this, and the robot is fine: it landed on 18 February 2021, one day before the first photo. The other white dot in that photo is the parachute.",
+   "pt": "Era para ser assim, e o robô chegou bem: ele pousou em 18 de fevereiro de 2021, um dia antes da primeira foto. O outro ponto branco dela é o paraquedas."
+  },
+  {
+   "en": "The first photo is from a probe that goes around Mars. The other two were taken by the Ingenuity helicopter, from 8 metres up.",
+   "pt": "A primeira foto é de uma sonda que dá voltas em Marte. As outras duas foram tiradas pelo helicóptero Ingenuity, a 8 metros de altura."
+  }
+ ]
+}

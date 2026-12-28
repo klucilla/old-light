@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "idea": "first-look",
  "photos": [
   {
    "when": "before",
@@ -58,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "What name would you give to a rock in the sky?",
-  "pt": "Que nome você daria a uma pedra do céu?"
+  "en": "Which girl gave her name to this rock?",
+  "pt": "Que menina deu nome a esta pedra?"
  },
  "how": [
   {

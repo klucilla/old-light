@@ -77,6 +77,28 @@ for (const path of PAGES) {
   });
 }
 
+test('the site opens in the language of the device, and the button wins', async ({ browser, baseURL }, info) => {
+  const opens = async (locale: string, path = '') => {
+    const context = await browser.newContext({ ...info.project.use, locale });
+    const page = await context.newPage();
+    await page.goto(new URL(path, baseURL).href);
+    return page;
+  };
+  for (const [locale, lang] of [['pt-BR', 'pt-BR'], ['pt-PT', 'pt-BR'], ['en-US', 'en'], ['es-ES', 'en']] as const) {
+    const page = await opens(locale);
+    await expect(page.locator('html')).toHaveAttribute('lang', lang);
+    await expect(page).toHaveTitle(lang === 'en' ? /New discoveries/ : /descobertas novas/);
+    await page.context().close();
+  }
+  const page = await opens('pt-BR', '?lang=pt');
+  await page.locator('[data-action="lang"]').click();
+  await page.reload(); // even with a language written in the address
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.goto(new URL('stars/', baseURL).href);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.context().close();
+});
+
 test('five cards on the home page: one screen on a computer, two on a phone', async ({ page }, info) => {
   await page.goto('');
   const cards = page.locator('.card');

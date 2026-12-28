@@ -75,4 +75,4 @@ O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mai
 2. **Meça quantos artigos da tabela `ps` têm errata** (`updated-by`, no Crossref) e diga o número antes de seguir. Use cache e devagar. Quando o artigo não tem DOI ou o Crossref não responde, conte como "não conferido", nunca como "sem errata".
 3. Só então compare com a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue.
 
-A luz-0-maestro faz o **diário dos catálogos**, um robô que compara os três todo dia. Ele lê os seus achados: mantenha em cada linha de `modules/planets/hunts/01-slips.csv` o catálogo, o nome do planeta como está lá, a coluna e o valor errado.
+O **diário dos catálogos** (`tools/diary/`, da luz-0-maestro) é um robô que compara os três todo dia e vigia cada célula dos seus achados. Ele lê `01-slips.csv`, `01-other-quantity.csv` e `02-oec-labels.csv`, em `modules/planets/hunts/`. Para um achado novo entrar na vigia, ponha as linhas dele em uma das duas primeiras, com as mesmas colunas. Se não houver uma célula para vigiar, diga à luz-0-maestro. Um teste confere: `python -X utf8 -m unittest discover tools/diary`, na raiz.

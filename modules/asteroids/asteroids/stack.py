@@ -91,7 +91,7 @@ def grid(limits: tuple[float, float], step: float) -> np.ndarray:
     return np.arange(limits[0], limits[1] + step / 2, step)
 
 
-def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list[dict]:
+def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0, step=STEP) -> list[dict]:
     """Tries every speed and returns the separate tracks above `floor`, brightest first."""
     order = np.argsort(p.hours)
     blocks = np.array_split(order, max(1, round(len(p) / BLOCK)))
@@ -101,7 +101,7 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list
     shape = p.signal.shape[1:]
     uniform = p.weight.shape[-1] == 1
     halves_of = [np.concatenate([b for i, b in enumerate(blocks) if (2 * i >= len(blocks)) == late]) for late in (False, True)]
-    hits = []
+    hits, inner = [], np.s_[border : shape[0] - border, border : shape[1] - border]
     for cx in np.arange(west[0] + coarse / 2, west[1] + coarse, coarse):
         for cy in np.arange(south[0] + coarse / 2, south[1] + coarse, coarse):
             sums = []
@@ -114,10 +114,10 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list
                     if not uniform:
                         add(w, p.weight[k], sx, sy)
                 sums.append((s, w))
-            for vx in grid(west, STEP):
+            for vx in grid(west, step):
                 if not cx - coarse / 2 <= vx < cx + coarse / 2:
                     continue
-                for vy in grid(south, STEP):
+                for vy in grid(south, step):
                     if not cy - coarse / 2 <= vy < cy + coarse / 2:
                         continue
                     halves = [[np.zeros(shape, "f4"), np.zeros(shape, "f4")] for _ in range(2)]
@@ -130,23 +130,42 @@ def search(p: Photos, west=WEST, south=SOUTH, floor=THRESHOLD, border=0) -> list
                     if uniform:
                         w1, w2 = (coverage(p, half, vx, vy) for half in halves_of)
                     snr = (s1 + s2) / np.sqrt(np.maximum(w1 + w2, 1e-9))
-                    for y, x in np.argwhere(snr > floor):
-                        a, b_ = s1[y, x] / np.sqrt(max(w1[y, x], 1e-9)), s2[y, x] / np.sqrt(max(w2[y, x], 1e-9))
-                        if min(a, b_) > HALF and border <= x < shape[1] - border and border <= y < shape[0] - border:
-                            hits.append((float(snr[y, x]), int(x), int(y), float(vx), float(vy), float(a), float(b_)))
-    return separate(hits, float(np.abs(p.hours).max()))
+                    y, x = np.nonzero(snr[inner] > floor)
+                    y, x = y + border, x + border
+                    a, b_ = (s[y, x] / np.sqrt(np.maximum(w[y, x], 1e-9)) for s, w in ((s1, w1), (s2, w2)))
+                    ok = np.minimum(a, b_) > HALF
+                    if ok.any():
+                        x, y = x[ok], y[ok]
+                        hits.append(np.stack([snr[y, x], x, y, np.full(len(x), vx), np.full(len(x), vy), a[ok], b_[ok]], 1).astype("f8"))
+    return separate(np.concatenate(hits) if hits else [], float(np.abs(p.hours).max()))
 
 
-def separate(hits: list[tuple], reach: float) -> list[dict]:
+def separate(hits, reach: float) -> list[dict]:
     """Many neighbouring guesses light up for one object. Keep the best of each family."""
     kept: list[dict] = []
-    for snr, x, y, vx, vy, a, b in sorted(hits, reverse=True):
+    left = np.asarray(hits, "f8").reshape(-1, 7)
+    left = left[np.lexsort(left.T[::-1])[::-1]]
+    times = np.linspace(-reach, reach, 25)
+    path = left[:, 1:5].T.astype("f4")  # x, y and speed again, small, for the quick test
+    alive, first = np.ones(len(left), bool), 0
+    while first < len(left):
+        snr, x, y, vx, vy, a, b = left[first].tolist()
+        kept.append({"snr": snr, "x": int(x), "y": int(y), "vx": vx, "vy": vy, "first": a, "second": b})
         # the same light if the two tracks come within a few pixels at any time of the night
-        if not any(
-            min(np.hypot(x - o["x"] + (vx - o["vx"]) * t, y - o["y"] + (vy - o["vy"]) * t) for t in np.linspace(-reach, reach, 25)) < 5
-            for o in kept
-        ):
-            kept.append({"snr": snr, "x": x, "y": y, "vx": vx, "vy": vy, "first": a, "second": b})
+        px, py, pu, pv = path[:, first:]
+        px, py, pu, pv = px - np.float32(x), py - np.float32(y), pu - np.float32(vx), pv - np.float32(vy)
+        t = np.clip(-(px * pu + py * pv) / np.maximum(pu * pu + pv * pv, np.float32(1e-9)), -reach, reach).astype("f4")
+        close = first + np.flatnonzero((px + pu * t) ** 2 + (py + pv * t) ** 2 < 25.5)  # at their closest: nothing else can be near
+        close = close[alive[close]]
+        near = np.full(len(close), np.inf)
+        for t in times:
+            np.minimum(near, np.hypot(left[close, 1] - x + (left[close, 3] - vx) * t, left[close, 2] - y + (left[close, 4] - vy) * t), out=near)
+        alive[close[near < 5]] = False
+        rest = np.flatnonzero(alive[first:])
+        first = first + int(rest[0]) if len(rest) else len(left)
+        if len(rest) < 0.7 * (len(left) - first):  # drop what is gone, so that the next rounds are shorter
+            left, path = left[first:][alive[first:]], path[:, first:][:, alive[first:]]
+            alive, first = np.ones(len(left), bool), 0
     return kept
 
 

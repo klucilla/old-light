@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1942-07-13",
+   "phrase": {
+    "en": "In an old photo, it was a small white stain.",
+    "pt": "Numa foto antiga, ela era uma manchinha branca."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a long, blurry white stain among stars.",
+    "pt": "Uma foto antiga em preto e branco: uma mancha branca, comprida e borrada, entre estrelas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a23368",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2009-07-27",
+   "phrase": {
+    "en": "From space, it had two open wings.",
+    "pt": "Do espaço, ela tinha duas asas abertas."
+   },
+   "alt": {
+    "en": "A cloud in the shape of a butterfly, white, orange and green, with two wide wings, on black.",
+    "pt": "Uma nuvem em forma de borboleta, branca, laranja e verde, com duas asas largas, no preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0910h/",
+    "credit": "NASA, ESA and the Hubble SM4 ERO Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2020-03",
+   "phrase": {
+    "en": "Later, with other colours, new parts of the wings showed up.",
+    "pt": "Depois, com outras cores, apareceram novas partes das asas."
+   },
+   "alt": {
+    "en": "The same butterfly in blue and pink, among many orange stars.",
+    "pt": "A mesma borboleta em azul e rosa, entre muitas estrelas laranja."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2011b/",
+    "credit": "NASA, ESA, and J. Kastner (RIT) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who let this butterfly go?",
+  "pt": "Quem soltou esta borboleta?"
+ },
+ "how": [
+  {
+   "en": "An old star did. When it got to the end of its life, it let go of its outer layers. A ring of dust around its waist did not let the gas out through the sides, so it came out through the two ends. That is how the wings were made.",
+   "pt": "Foi uma estrela velha. Quando chegou ao fim da vida, ela soltou as camadas de fora. Um anel de poeira na cintura dela não deixou o gás sair pelos lados, e ele saiu pelas duas pontas. Foi assim que nasceram as asas."
+  },
+  {
+   "en": "The wings are still opening. The gas runs at more than 950,000 kilometres per hour, and the butterfly is more than two light-years across. The star is hidden in the middle, behind the dust. It is called NGC 6302, or the Butterfly Nebula, and is about 3,800 light-years away.",
+   "pt": "As asas ainda estão se abrindo. O gás corre a mais de 950 mil quilômetros por hora, e a borboleta tem mais de dois anos-luz de ponta a ponta. A estrela está escondida no meio, atrás da poeira. Ela se chama NGC 6302, ou Nebulosa da Borboleta, e está a cerca de 3.800 anos-luz."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 13 July 1942, exposed for three hours. The other two are from the Hubble Space Telescope: one of 27 July 2009, and one made of photos of October 2019 and March 2020. The colours were chosen by the teams, to show different gases. The photos are not all turned the same way.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 13 de julho de 1942, com três horas de luz. As outras duas são do telescópio espacial Hubble: uma de 27 de julho de 2009, e uma feita de fotos de outubro de 2019 e março de 2020. As cores foram escolhidas pelas equipes, para mostrar gases diferentes. As fotos não estão todas viradas para o mesmo lado."
+  },
+  {
+   "en": "Read more: https://esahubble.org/images/heic0910h/ and https://esahubble.org/images/heic2011b/",
+   "pt": "Para ler mais: https://esahubble.org/images/heic0910h/ e https://esahubble.org/images/heic2011b/"
+  }
+ ]
+}

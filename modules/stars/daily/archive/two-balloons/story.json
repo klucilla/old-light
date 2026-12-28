@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1925-05-24",
+   "phrase": {
+    "en": "In an old photo, you see only a bright stain.",
+    "pt": "Numa foto antiga, só dá para ver uma mancha clara."
+   },
+   "alt": {
+    "en": "An old photo in black and white: many white stars on a bright mist, with a dark patch at the upper right.",
+    "pt": "Uma foto antiga em preto e branco: muitas estrelas brancas numa névoa clara, com uma mancha escura no alto, à direita."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a13259",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1995-09",
+   "phrase": {
+    "en": "From space, there were two balloons there.",
+    "pt": "Do espaço, havia dois balões ali."
+   },
+   "alt": {
+    "en": "Two round, wrinkled, pink balloons, stuck together, with a bright point between them, on black.",
+    "pt": "Dois balões redondos, enrugados e rosados, grudados um no outro, com um ponto brilhante no meio, no preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo9623a/",
+    "credit": "Jon Morse (University of Colorado), and NASA / ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2018-07",
+   "phrase": {
+    "en": "Later, a blue and red glow showed up around them.",
+    "pt": "Depois, apareceu um brilho azul e vermelho em volta."
+   },
+   "alt": {
+    "en": "The same two balloons, whitish, inside a ragged blue and red cloud, among stars.",
+    "pt": "Os mesmos dois balões, esbranquiçados, dentro de uma nuvem azul e vermelha, cheia de pontas, entre estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1912a/",
+    "credit": "NASA, ESA, N. Smith (University of Arizona, Tucson), and J. Morse (BoldlyGo Institute, New York) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who blew up these two balloons?",
+  "pt": "Quem encheu estes dois balões?"
+ },
+ "how": [
+  {
+   "en": "A huge star did, and it is still there, in the middle. In the 1840s it had an enormous burst. A lot of gas and dust flew out to both sides and made the two balloons. For a while, it was one of the brightest stars in the sky. And it did not die.",
+   "pt": "Foi uma estrela enorme, e ela continua lá, no meio. Nos anos 1840 ela teve um estouro gigante. Muito gás e poeira voaram para os dois lados e formaram os dois balões. Por um tempo, ela foi uma das estrelas mais brilhantes do céu. E não morreu."
+  },
+  {
+   "en": "The star is Eta Carinae, about 7,500 light-years away. In fact there are two stars, one going around the other. One day the bigger one will explode for real. Nobody knows when.",
+   "pt": "A estrela é Eta Carinae, a cerca de 7.500 anos-luz. Na verdade são duas estrelas, uma girando em volta da outra. Um dia a maior vai explodir de verdade. Ninguém sabe quando."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 24 May 1925, exposed for two hours. It shows a much bigger piece of the sky, and the balloons are lost in the bright stain in the middle. The other two are from the Hubble Space Telescope, in September 1995 and in March and July 2018. The colours were chosen by the teams. In the last one, part of the light is ultraviolet, which our eyes do not see.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 24 de maio de 1925, com duas horas de luz. Ela mostra um pedaço de céu muito maior, e os balões se perdem na mancha clara do meio. As outras duas são do telescópio espacial Hubble, em setembro de 1995 e em março e julho de 2018. As cores foram escolhidas pelas equipes. Na última, parte da luz é ultravioleta, que o nosso olho não vê."
+  },
+  {
+   "en": "Read more: https://esahubble.org/images/heic1912a/",
+   "pt": "Para ler mais: https://esahubble.org/images/heic1912a/"
+  }
+ ]
+}

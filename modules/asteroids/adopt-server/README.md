@@ -2,7 +2,7 @@
 
 A Cloudflare Worker and a D1 database. It has one job: to know which asteroids five people have already looked at, so that they leave the page.
 
-**It is not published.** It runs only on this PC until the owner says yes.
+**On air since 28 December 2026**, with the owner's yes: https://old-light-adopt.old-light.workers.dev. Nobody publishes a new version without asking the owner.
 
 ## What it keeps
 
@@ -28,12 +28,12 @@ npm test        # in another window, with the server on. It leaves its own answe
 
 Then open the site with `VITE_ADOPT_API=http://localhost:8787`. With no address, or with the server off, the page works the same way: the answers wait on the visitor's device and go on the next visit.
 
-## Before it goes on air
+## To publish a new version
 
-- The owner logs in with `npx wrangler login`. No key goes into a file, a log, a pull request or a chat.
+- The owner says yes and logs in with `npx wrangler login`. No key goes into a file, a log, a pull request or a chat. Log out at the end, with `npx wrangler logout`.
 - Check that the account is on the free Workers plan.
-- Make only one Worker and one database, with names that begin with `old-light`, and touch nothing else in the account.
-- Put the id of the new database in `wrangler.jsonc`. It is all zeros today.
+- There is only one Worker and one database, both called `old-light-adopt`. Touch nothing else in the account.
+- `npm test` on the PC first, then `npx wrangler deploy`. A change in `schema.sql` goes with `npx wrangler d1 execute old-light-adopt --remote --file schema.sql`.
 
 ## Known limits
 

@@ -51,9 +51,13 @@ UK Schmidt plate B 11090 covers the galaxy in blue light. By the catalogue it be
 
 The [discovery circular](https://www.cbat.eps.harvard.edu/iauc/04200/04208.html) measures a UK Schmidt exposure of 3.605 May, which is 14:31 UT. The catalogue has no plate of this galaxy at that hour. Either one of the two times is wrong or there was another exposure that is not in the list. So a "no" from this list is good, but not perfect.
 
-### Two plates worth asking about
+### Two plates that turned out to be too late
 
-David Malin's colour picture of this galaxy used Anglo-Australian Telescope plates 2462 and 2472, taken [when the supernova "had just appeared"](https://web.archive.org/web/2010/http://www.aao.gov.au/images/captions/aat007.html). The [table of exposures](https://web.archive.org/web/20050715223211/http://www.aao.gov.au/images/general/aat_table_1_24.html) gives 90 and 85 minutes, but no date. They are most likely from after 3 May. Whoever keeps the logbook of that telescope can say. The owner decides if somebody should be asked.
+David Malin's colour picture of this galaxy used Anglo-Australian Telescope plates 2462 and 2472, taken [when the supernova "had just appeared"](https://web.archive.org/web/2010/http://www.aao.gov.au/images/captions/aat007.html). We first found only a table without dates, and wrote that somebody might have to be asked.
+
+Nobody has to. A [later version of the same table](https://web.archive.org/web/20130113055910/http://www.aao.gov.au/images/general/aat_table.html), saved in 2013, has a date for each plate: **30 May 1986 for 2462 and 31 May 1986 for 2472**. That is four weeks after the discovery, so neither can be the second photo.
+
+The dates fit the plates around them. Numbers 2456 to 2458 are Halley's comet, on 9 April 1986, and 2485 to 2487 are the nebula M16, on 3 June 1986. So only three numbers, 2459 to 2461, fall between 9 April and 30 May. The table does not list them, because it only has plates used in published pictures. If one of them shows this galaxy, we do not know it.
 
 ### What we learned about our own plate
 
@@ -63,7 +67,7 @@ Everything else from that night, plates dsb01959 to dsb01963, points somewhere e
 
 ### What was not read
 
-- The logbooks of the Anglo-Australian Telescope, CTIO, Uppsala's southern station and ESO's 40 cm telescope, besides the Münster plates.
+- The logbooks of the Anglo-Australian Telescope (plates 2459 to 2461), CTIO, Uppsala's southern station and ESO's 40 cm telescope, besides the Münster plates.
 - Photos by amateurs. Centaurus A was high in the southern sky in those nights, and somebody may have a negative.
 
 **Files:** the raw lists were deleted after the check. Each can be downloaded again from the links above.

@@ -13,6 +13,7 @@ planets-eu-km-per-second,Exoplanet.eu,TIC 13344668 b,TIC 13344668 b,k,4.8,m/s,20
 planets-eu-km-per-second,Exoplanet.eu,HD 30774 b,HD 30774 b,k,5.0,m/s,2024-06-20,5.000,km/s,Barbato et al. 2023,https://arxiv.org/abs/2303.16717,paper
 planets-eu-km-per-second,Exoplanet.eu,Kepler-2002 b,Kepler-2002 b,k,2.0,m/s,2025-09-25,2.0,km/s,Cañas et al. 2023,https://arxiv.org/abs/2302.07713,paper
 planets-eu-km-per-second,Exoplanet.eu,Gaia-15 B b,Gaia-15 B b,k,3.03,m/s,2026-12-24,3.03,km/s,Thomas et al. 2026,https://arxiv.org/abs/2612.39110,paper
+planets-eu-km-per-second,Exoplanet.eu,KIC 9451096 (AB)b,KIC 9451096 (AB)b,k,167.023,m/s,2026-11-02,167.0229,km/s,Wongsriya et al. 2026,https://doi.org/10.3847/1538-3881/aea3f1,paper
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-451 d,TOI-451 d,radius,4.03,Jupiter radii,2021-01-15,4.07,Earth radii,Newton et al. 2021,https://arxiv.org/abs/2102.06049,paper
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,TOI-2076 c,radius,4.438,Jupiter radii,2021-07-13,3.38,Earth radii,Hedges et al. 2022 (erratum),https://doi.org/10.3847/1538-3881/ac4477,paper
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-1411 b,TOI-1411 b,radius,1.36,Jupiter radii,2022-01-30,1.36,Earth radii,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
@@ -33,6 +34,7 @@ planets-digits,Exoplanet.eu,SCR J1214-2345 b,SCR J1214-2345 b,semi_major_axis,37
 planets-digits,Exoplanet.eu,WASP-63 b,WASP-63 b,angular_distance,0.001739,arcseconds,2013-03-22,0.0001739,arcseconds,"Hellier et al. 2012, 0.0574 au at 330 parsecs",https://arxiv.org/abs/1204.5095,paper
 planets-digits,Exoplanet.eu,Ross 458 (AB)b,Ross 458 (AB)b,angular_distance,10.245614,arcseconds,2026-09-21,102,arcseconds,Goldman et al. 2010,https://arxiv.org/abs/1002.2637,paper
 planets-digits,Open Exoplanet Catalogue,WASP-91 b,WASP-91 b,period,1.798581,days,2017-01-17,2.798581,days,Anderson et al. 2017,https://arxiv.org/abs/1701.03776,paper
+planets-digits,Exoplanet.eu,Kepler-808 b,Kepler-808 Ab,semi_major_axis,0.0166,au,2024-07-29,0.0116,au,Thompson et al. 2018,https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html,table
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 b,HD 48948 b,temp_calculated,957.0,K,2024-06-27,715,K,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,HD 48948 c,temp_calculated,553.0,K,2024-06-27,413,K,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,HD 48948 d,temp_calculated,349.0,K,2024-06-27,261,K,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper

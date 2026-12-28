@@ -2,7 +2,7 @@ id: planets-paper-tables
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Four papers have a number that does not fit the rest of their own table, and a catalog repeats it: the radius ratio of GJ 3929 b and TOI-2049 b and the wobble speed of Kepler-539 b at NASA, and the temperatures of LHS 1140 b and c in the Open Exoplanet Catalogue.'
+claim: 'Five papers have a number that does not fit the rest of their own table, and a catalog repeats it: the radius ratio of GJ 3929 b, TOI-2049 b and TOI-4427 b and the wobble speed of Kepler-539 b at NASA, the temperatures of LHS 1140 b and c in the Open Exoplanet Catalogue, and the companion of a pulsar with the name of another pulsar, PSR B1802-07 b, in Exoplanet.eu.'
 data:
   - source: 'NASA Exoplanet Archive, table pscomppars'
     url: https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
@@ -12,6 +12,14 @@ data:
     url: https://github.com/OpenExoplanetCatalogue/oec_gzip
     retrieved: 2026-12-27
     detail: 'LHS 1140 b (378.9 K) and c (708.9 K)'
+  - source: 'NASA Exoplanet Archive, table ps'
+    url: https://exoplanetarchive.ipac.caltech.edu/
+    retrieved: 2026-12-28
+    detail: 'TOI-4427 b (pl_ratror 0.1073)'
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-28
+    detail: 'PSR B1802-07 b (orbital_period 0.071092, eccentricity 0.0000003, mass_sini 10). The catalog also has PSR J1807-2459 A b, with 0.07 days and 9.4 Jupiters'
   - source: 'Beard et al. 2022, GJ 3929'
     url: https://arxiv.org/abs/2207.10672
     retrieved: 2026-12-27
@@ -28,10 +36,24 @@ data:
     url: https://arxiv.org/abs/2010.06928
     retrieved: 2026-12-27
     detail: 'Table B.3, 378.9 and 708.9 K. The star and the orbits in the same paper give about 215 and 403 K'
+  - source: 'Guenther et al. 2026, the same table, TOI-4427'
+    url: https://doi.org/10.3847/1538-3881/ae6449
+    retrieved: 2026-12-28
+    detail: 'Radius ratio 0.1073, the same number as in the column beside it, TOI-2578. The depth of the shadow, 18,614 parts in a million, gives 0.136, and so do the two sizes, 1.168 Jupiters and 0.89 Suns'
+  - source: 'Bagchi and Ray 2009, pulsars in globular clusters'
+    url: https://arxiv.org/abs/0906.2163
+    retrieved: 2026-12-28
+    detail: 'Lines 57 and 58 of the big table have the same name, B1802-07. Line 57, in the cluster NGC 6539, has an orbit of 2.61676 days. Line 58, in NGC 6544, has a spin of 3.05945 thousandths of a second and an orbit of 0.071092 days'
+  - source: 'P. Freire, pulsars in globular clusters'
+    url: https://www3.mpifr-bonn.mpg.de/staff/pfreire/GCpsr.txt
+    retrieved: 2026-12-28
+    detail: 'In NGC 6539, B1802-07, 2.61676 days and a companion of 0.35 Suns. In NGC 6544, the pulsar of 3.05945 thousandths of a second and 0.07109 days is J1807-2459A'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'TOI-4427 b and PSR B1802-07 b were found on 28 December 2026 and are not sent. The search for somebody who had noticed was made again for the two. A 2025 review of the planets of pulsars in these catalogs (https://doi.org/10.3847/1538-4357/adb1a8) counts J1807-2459A and does not mention the other row.'
+  - 'PSR B1802-07 b: we did not find where its orbit of 0.008098 au comes from. TOI-2578 b and TOI-4427 b could have the same ratio by chance, but then the depth and the sizes of TOI-4427 b would be wrong.'
   - 'The part about the Open Exoplanet Catalogue was sent on 27 December 2026, no answer yet. The part about NASA is not sent: it waits for the answer to the first message.'
   - 'The catalogs copied these papers correctly. The slip, if it is one, is in the papers.'
-  - 'These may be four separate slips. We count them as one find, to be careful.'
+  - 'These may be six separate slips. We count them as one find, to be careful.'
   - 'For Kepler-539 b and LHS 1140 we do not know what went wrong. The authors may have used a definition that we did not see.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

@@ -39,6 +39,8 @@ planets-paper-tables,NASA Exoplanet Archive,TOI-2049 b,TOI-2049 b,pl_ratror,1.49
 planets-paper-tables,NASA Exoplanet Archive,Kepler-539 b,Kepler-539 b,pl_rvamp,132.30000,,unknown,132.3,m/s,38.15,Mancini et al. 2016,https://arxiv.org/abs/1504.04625
 planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 b,LHS 1140 b,temperature,378.9,,unknown,378.9,K,215.2,Lillo-Box et al. 2020,https://arxiv.org/abs/2010.06928
 planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 c,LHS 1140 c,temperature,708.9,,unknown,708.9,K,402.7,Lillo-Box et al. 2020,https://arxiv.org/abs/2010.06928
+planets-paper-tables,NASA Exoplanet Archive,TOI-4427 b,TOI-4427 b,pl_ratror,0.1073,,the same number as TOI-2578 b,0.1073,radius ratio,0.1364,Guenther et al. 2026,https://doi.org/10.3847/1538-3881/ae6449
+planets-paper-tables,Exoplanet.eu,PSR B1802-07 b,PSR B1802-07 b,orbital_period,0.071092,2024-06-13,companion of PSR J1807-2459A,0.071092,days,2.61676,Bagchi & Ray 2009,https://arxiv.org/abs/0906.2163
 planets-eu-other-companion,Exoplanet.eu,K2-123 b,K2-123 b,mass,8.9,2025-09-12,"mass of another companion, farther out",8.9,"Jupiter masses, another companion",0.032,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
 planets-eu-other-companion,Exoplanet.eu,K2-153 b,K2-153 b,mass,9.0,2025-08-04,"mass of another companion, farther out",9.0,"Jupiter masses, another companion",0.021,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
 planets-eu-other-companion,Exoplanet.eu,K2-174 b,K2-174 b,mass,8.6,2025-08-04,"mass of another companion, farther out",8.6,"Jupiter masses, another companion",0.029,Kiefer et al. 2024,https://arxiv.org/abs/2409.16993
@@ -59,4 +61,12 @@ planets-other-line,Exoplanet.eu,HD 89839 b,HD 89839 b,star_distance,17.65,2026-0
 planets-other-line,Open Exoplanet Catalogue,WASP-60 b,WASP-60 b,star mass,0.514,2011-09-13,mass of the planet,0.514,Jupiter masses,1.078,Hebrard et al. 2013,https://arxiv.org/abs/1211.0810
 planets-other-line,Open Exoplanet Catalogue,LTT 1445 A c,LTT 1445 A c,semimajoraxis,0.0396,2021-08-02,size of the planet divided by the size of the star,0.0396,size ratio,0.02661,Winters et al. 2022,https://arxiv.org/abs/2107.14737
 planets-other-line,NASA Exoplanet Archive,TIC 279401253 c,TIC 279401253 c,pl_ratdor,75.2,,second fit of planet b,75.2,"radii of the star, planet b",119.9,Bozhilov et al. 2023,https://arxiv.org/abs/2302.10838
+planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,mass,20.5,2025-09-09,HD 168443 c,20.5,Jupiter masses,61.29,An et al. 2025,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,semi_major_axis,2.929,2025-09-09,HD 168443 c,2.929,au,5.604,An et al. 2025,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,orbital_period,1757.986,2025-09-09,HD 168443 c,4.8164,years,4432,An et al. 2025,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,eccentricity,0.2131,2025-09-09,HD 168443 c,0.2131,no unit,0.3411,An et al. 2025,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,inclination,117.3,2025-09-09,HD 168443 c,117.3,degrees,58.70,An et al. 2025,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,UScoCTIO 66 b,UScoCTIO 66 b,semi_major_axis,31.7,2025-03-18,direction of the companion on the sky,31.7,degrees,10.19,Kraus et al. 2005,https://arxiv.org/abs/astro-ph/0507453
+planets-other-line,Exoplanet.eu,[DRS2009] 1996 b,[DRS2009] 1996 b,semi_major_axis,232.5,2025-09-01,angle of another star of the table,0.77,arcseconds,66.5,Strampelli et al. 2020,https://arxiv.org/abs/2004.13924
+planets-other-line,Exoplanet.eu,PSR J1810+1744 b,PSR J1810+1744 b,orbital_period,0.070833333,2024-07-02,spin of the pulsar,1.7,ms,0.14817,Breton et al. 2013,https://arxiv.org/abs/1302.1790
 planets-eu-wobble-angle,Exoplanet.eu,LHS 1610 b,LHS 1610 b,angular_distance,0.001294,2025-03-19,wobble of the star,1.294,mas,0.005687,Fitzmaurice et al. 2023,https://arxiv.org/abs/2310.07827

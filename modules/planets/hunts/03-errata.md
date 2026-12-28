@@ -87,11 +87,11 @@ Read on 28 December 2026, before opening the catalogs for these planets. `03-not
 | --- | ---: |
 | Changed a number of our list | 9 |
 | Took a number back and gave no new one | 1 |
-| No number of our list changed | 25 |
-| Not read | 7 |
+| No number of our list changed | 28 |
+| Not read | 4 |
 
 - **Most errata are not about numbers of planets:** an author who was missing, an affiliation, a figure, a word in the title.
-- **Not read, 7.** Six are of Nature and Nature Astronomy, and the site gave the error 503, to the program and in the browser. The planets are Kepler-37 b, c and d, DMPP-1 b, c, d and e, TOI-1853 b, TOI-270 b, c and d, LTT 9779 b and AU Mic b. The other is of WASP-5 b, in a Japanese journal. Its free extract speaks only of affiliations, and the rule says that a summary is not enough.
+- **Not read, 4.** The first text said 7. Three were read later on 28 December 2026 in open copies of the text of the publisher, at Zenodo, and change no number: [TOI-270](https://zenodo.org/records/14345680), [AU Mic](https://zenodo.org/records/14400234) and [LTT 9779](https://zenodo.org/records/14458524). Three more are of Nature and Nature Astronomy, and the site gave the error 503, to the program and in the browser. The planets are Kepler-37 b, c and d, DMPP-1 b, c, d and e and TOI-1853 b. The open copies of these are behind a test against robots, did not answer, or have only the summary. The other is of WASP-5 b, in a Japanese journal. Its free extract speaks only of affiliations, and the rule says that a summary is not enough.
 - **Taken back with no new number:** WASP-18 b. The clock of the telescope was 85 seconds late, and the authors ask people not to use the times and the period of the paper. NASA has no period in that row.
 - **Another planet:** the erratum of Chan et al. 2011 is about WASP-12 b, by a tenth of the error or less. NASA cites the paper for HAT-P-3 b.
 - **HD 48948 took two steps.** The journal asked for a test against robots, and we stopped there. Later on 28 December 2026 we found the first version in the [open copy of the University of St Andrews](https://research-repository.st-andrews.ac.uk/handle/10023/30204), and read the old numbers there. By then we had already seen what the catalogs list. The numbers in the table of the paper leave no choice, but this reading was not blind.

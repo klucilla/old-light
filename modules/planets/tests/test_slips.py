@@ -24,6 +24,7 @@ OWN_FACTOR = {
     "WASP-91 b": 1.798581 / 2.798581,
     "TOI-1408 b": 1,  # half a second in 4.4 days, see the test below
     "Gl 725 B c": 6.842357 / 3.5231,
+    "Kepler-808 b": 0.0166 / 0.0116,
     ("HD 48948 b", "temp_calculated"): 957 / 715,
     ("HD 48948 c", "temp_calculated"): 553 / 413,
     ("HD 48948 d", "temp_calculated"): 349 / 261,
@@ -37,6 +38,9 @@ OTHER_UNIT = {
     "HD 164922 d": {"0.2292": 0.12292 / 0.2292},  # 0.2292 with a digit more
     "HD 219134 c": {"1.511": 1 / 317.83},  # the size in Earths, turned as if it were a mass
     "G 123-45 b": {"0.20903": 1000},  # as if it were km/s
+    "HD 167665 b": {"4.8164": 365},  # years turned into days
+    "[DRS2009] 1996 b": {"0.77": 302.3},  # the angle times the distance of the row, in parsecs
+    "PSR J1810+1744 b": {"1.7": 1 / 24},  # as if the milliseconds of the spin were hours
 }
 
 
@@ -54,7 +58,8 @@ def test_each_slip_is_the_one_its_claim_names():
 
 
 def test_every_row_was_read_in_the_paper_itself():
-    assert {r["read"] for r in rows()} == {"paper"}
+    # Kepler-808 b was read in the table that NASA keeps for the paper
+    assert {r["planet"] for r in rows() if r["read"] != "paper"} == {"Kepler-808 b"}
 
 
 def test_a_number_of_another_quantity_equals_the_one_in_the_paper():
@@ -124,6 +129,15 @@ def test_the_same_row_already_says_that_something_is_wrong():
     assert 0.001294 < 0.3 * 0.0563 / 9.9  # LHS 1610 b
     # The orbit in radii of the star:
     assert 75.2 < 0.7 * 0.591 * 215.03 / 1.06  # TIC 279401253 c
+    # The orbit from the angle and the distance:
+    assert 31.7 > 3 * 0.07 * 146.25  # UScoCTIO 66 b
+    assert 232.5 > 3 * 0.22 * 302.3  # [DRS2009] 1996 b
+    # The smallest mass cannot be above the mass:
+    assert 51.51 > 2 * 20.5  # HD 167665 b
+    # The listed orbit is too wide for a period of 1.7 hours:
+    assert 0.00566 > 1.4 * orbit(0.070833333, 1.445)  # PSR J1810+1744 b
+    assert 0.0166 > 1.4 * orbit(0.63133171, 0.526)  # Kepler-808 b
+    assert 51.24 > 9 * smallest_mass(167.023, 85.5961, 1.83, 0.0327)  # KIC 9451096 b
     # The listed distance, and the one that the parallax gives:
     assert 6.842357 > 1.9 * 1000 / 285.2  # Gl 725 B c
 
@@ -131,7 +145,7 @@ def test_the_same_row_already_says_that_something_is_wrong():
 def test_the_large_flags_all_have_a_verdict():
     table = rows("01-sources")
     assert len(table) == 134
-    assert Counter(r["verdict"] for r in table)["possible error"] == 35
+    assert Counter(r["verdict"] for r in table)["possible error"] == 36
     claims = {r["claim"] for r in rows() + rows("01-other-quantity")}
     assert {r["note"] for r in table if r["verdict"] == "possible error"} <= claims
 

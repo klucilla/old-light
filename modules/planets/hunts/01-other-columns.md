@@ -143,14 +143,14 @@ Flags against what the published errors alone would give (half A + half B):
 | Claim | Where | What seems to have happened | Rows read |
 | --- | --- | --- | --- |
 | [planets-eu-earth-masses](../../../claims/planets-eu-earth-masses.yaml) | Exoplanet.eu | Earth masses in a column of Jupiter masses, and once the opposite | 5 |
-| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 9 |
+| [planets-eu-km-per-second](../../../claims/planets-eu-km-per-second.yaml) | Exoplanet.eu | km/s in a column of m/s | 10 |
 | [planets-oec-earth-units](../../../claims/planets-oec-earth-units.yaml) | Open Exoplanet Catalogue | Earth sizes in a column of Jupiters | 3 |
 | [planets-oec-star-temperature](../../../claims/planets-oec-star-temperature.yaml) | Open Exoplanet Catalogue | The star's temperature given to the planet | 2 |
 | [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | Exoplanet.eu | The wobble of the star in place of the distance between star and companion | 17 |
 | [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | Exoplanet.eu | Gravity in m/s2 in a column of logarithms | 2 |
 | [planets-solar-radii](../../../claims/planets-solar-radii.yaml) | NASA, Exoplanet.eu and one paper | Orbits in radii of the Sun in a column of star radii | 16 |
 | [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 7 |
-| [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | four papers, copied by NASA and the Open Exoplanet Catalogue | One number that does not fit the rest of its own table | 5 |
+| [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | five papers, copied by the three catalogs | One number that does not fit the rest of its own table | 7 |
 
 The last two may be eleven separate slips. Two of the seven single numbers came later, from rows seen before [hunt 2](02-density.md). A third, the mass of TOI-2374 b, was flagged by this hunt with a ratio of 6.15 and was only read on 27 December 2026. We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
 
@@ -167,12 +167,12 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 | Verdict | Flags |
 | --- | --- |
-| Possible error | 34 |
+| Possible error | 35 |
 | Mixed papers, each one agrees with itself | 36 |
 | Explained by a definition, a limit, rounding or another object, or seen before the rule | 29 |
 | Already known | 18 |
 | Source of the number not found | 15 |
-| Not read | 1 |
+| Not read | 0 |
 
 "Mixed" comes from the program, from the page of the catalog, or from both. The other verdicts come from the source.
 
@@ -182,12 +182,12 @@ Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv
 
 | Verdict | Flags | In an older claim | From a paper | From the rows of the catalogs | Read because of the draw | From the numbers alone |
 | --- | --- | --- | --- | --- | --- | --- |
-| Possible error | 45 | 25 | 20 | 0 | 0 | 0 |
-| Mixed papers | 208 | 0 | 4 | 9 | 25 | 170 |
-| Explained | 140 | 0 | 38 | 10 | 6 | 86 |
-| Already known | 16 | 0 | 1 | 0 | 1 | 14 |
-| Source of the number not found | 22 | 0 | 19 | 3 | 0 | 0 |
-| Not read | 61 | 0 | 0 | 0 | 0 | 0 |
+| Possible error | 52 | 25 | 26 | 1 | 0 | 0 |
+| Mixed papers | 224 | 0 | 13 | 16 | 25 | 170 |
+| Explained | 152 | 0 | 50 | 10 | 6 | 86 |
+| Already known | 28 | 0 | 1 | 12 | 1 | 14 |
+| Source of the number not found | 35 | 0 | 25 | 10 | 0 | 0 |
+| Not read | 1 | 0 | 0 | 0 | 0 | 0 |
 
 **Most of these were not read in a paper.** The last column is a program, `planets/verdicts.py`. It says "mixed" when the row joins numbers of different papers, or when an angle fits an older orbit or an older distance of the planet. It says "explained" when the Kepler table fits the orbit apart from the star. A slip could still hide there. The column `read` of each row says where its verdict came from.
 
@@ -199,8 +199,8 @@ Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv
 
 **19 planets with a new possible error**, read again on 28 December 2026 and now in three claims:
 
-- [planets-digits](../../../claims/planets-digits.yaml): six planets with one wrong digit or with the decimal point in the wrong place.
-- [planets-other-line](../../../claims/planets-other-line.yaml): 12 planets with a number of another planet or of another quantity.
+- [planets-digits](../../../claims/planets-digits.yaml): six planets with one wrong digit or with the decimal point in the wrong place. Seven after the last 61 rows.
+- [planets-other-line](../../../claims/planets-other-line.yaml): 12 planets with a number of another planet or of another quantity. 16 after the last 61 rows.
 - [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) grew from 17 to 18 rows, with LHS 1610 b.
 
 Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
@@ -212,6 +212,26 @@ Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
 - **Still there on 28 December 2026:** all the rows, in the three catalogs. They were read twice from the disk, and once more in the copy that the catalog diary made that day.
 - **Errata:** Crossref has none for the papers that we could look up.
 - **Did somebody see it before?** We asked ADS about each planet, together with the names of the catalogs, on 28 December 2026. Only the titles were read, and at most the first 12 answers of each. Eleven of those papers use the catalogs, and we searched their text for words like "wrong" and "typo" next to our planets. Nothing. The list of errors in papers of NASA and the proposals of the Open Exoplanet Catalogue have nothing either. The Issues of that catalogue are turned off. Somebody may have told the catalogs in private.
+
+### The last 61 rows
+
+Read later on 28 December 2026. One is still closed: FN Lyr b, in a journal that is not free. Twelve are temperatures from ExoFOP, a cause that we had already found, and in all twelve the energy in the same row of ExoFOP is off by more than 2 times too. Seven are possible errors, and an eighth came from reading the page of another pulsar again:
+
+| Planet | Listed | What the source says |
+| --- | --- | --- |
+| HD 167665 b, Exoplanet.eu | 20.5 Jupiters, 2.929 au and three more | the numbers of HD 168443 c. The right line has 61.29 Jupiters and 5.604 au |
+| UScoCTIO 66 b, Exoplanet.eu | orbit of 31.7 au | 31.7 is the direction on the sky, in degrees. The orbit is 10.19 au |
+| [DRS2009] 1996 b, Exoplanet.eu | orbit of 232.5 au | made with an angle of 0.77 arcseconds, and the paper gives this star 0.22 |
+| PSR J1810+1744 b, Exoplanet.eu | period of 1.7 hours | the pulsar spins in 1.7 thousandths of a second. The orbit takes 3.5561 hours |
+| Kepler-808 b, Exoplanet.eu | orbit of 0.0166 au | 0.0116 au |
+| KIC 9451096 b, Exoplanet.eu | speed of 167 m/s | 167 km/s, and of the small body itself. A weaker case |
+| TOI-4427 b, NASA | size ratio of 0.1073 | the paper prints it, equal to the planet in the next column. The rest of its column gives 0.136 |
+| PSR B1802-07 b, Exoplanet.eu | period of 0.071 days | the paper repeats the name of the line above. The numbers are of J1807-2459A, which the catalog also lists |
+
+- **Read twice.** Each number was read in the text of the paper and again in another copy: the LaTeX source of the paper, or the page of the journal downloaded a second time. Exoplanet.eu was downloaded again for the second reading, and NASA was asked again.
+- **A proof that does not need the paper.** HD 167665 b joins two sources in one row. The smallest mass and the speed are of the right star, and that is why the smallest mass is above the mass.
+- **Did somebody see it before?** ADS by the name of each object, the list of errors in papers of NASA, the errata in Crossref, and the text of the later papers that we could open. Nothing. Laycock et al. 2025 ([review of the planets of pulsars](https://doi.org/10.3847/1538-4357/adb1a8)) counts the rows of Exoplanet.eu and mentions neither of the two pulsars above.
+- **13 new "source not found".** Among them TOI-2048 b, with 0.19 au in two catalogs, where the paper only prints 32.9 radii of the star, about 0.12 au.
 
 ### An old distance at NASA
 
@@ -240,7 +260,7 @@ Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
 - **The proposals on GitHub were not checked either.** Now all 713 of the Open Exoplanet Catalogue were searched by file. Only HD 110113 and HD 39392 were there.
 - **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. [Hunt 2](02-density.md) runs the density in the other two catalogs.
 - **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
-- **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
+- **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. GJ 504 b is now one of them, and PSR B1802-07 b left the list. They are named in `01-sources.csv`.
 - **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`. The other flags are in the next section.
 - **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.

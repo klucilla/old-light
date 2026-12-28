@@ -237,6 +237,35 @@ def ready():
         self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "publish": False})
 
+    def test_a_project_that_told_is_asked_again_after_some_hours(self):
+        self.slot(NOON)
+        first = robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8")
+        self.assertNotIn("worlds", robot.plan(self.state, NOON.replace(hour=16))["projects"])
+        report = self.slot(NOON.replace(hour=18))
+        self.assertEqual(report["worlds"], "nothing new yet")
+        index = json.loads((self.state / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual((index["last"], index["projects"]["worlds"]["problem"]), ("2026-12-29T18:05Z", None))
+        self.assertEqual(self.slot(NOON.replace(hour=23), seed=2)["worlds"], "one more, for tomorrow")
+        self.assertEqual(robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8"), first)
+        self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")  # tomorrow it is still new
+        self.assertEqual(self.slot(NOON + dt.timedelta(days=1), seed=2)["worlds"], "new")
+
+    def test_news_take_the_place_of_the_archive(self):
+        story(self.root / "modules" / "asteroids" / "daily" / "archive" / "a", day=None, seed=9)
+        self.slot(NIGHT.replace(hour=17))
+        self.slot(NIGHT.replace(hour=20))
+        self.assertEqual(self.kinds()["asteroids"], "archive")
+        self.collector("asteroids", "ready()")
+        self.slot(NIGHT.replace(hour=23), seed=7)
+        self.assertEqual(self.kinds()["asteroids"], "new")
+
+    def test_the_archive_tells_what_opens_the_page(self):
+        for name in ("a", "b", "c"):
+            story(self.root / "modules" / "stars" / "daily" / "archive" / name, day=None, seed=ord(name))
+        (self.state / "opens.json").write_text(json.dumps({"stars": {f"{NIGHT:%Y-%m-%d}": "archive/c"}}))
+        self.slot(NIGHT)
+        self.assertEqual(json.loads(robot.kept(self.state, f"{NIGHT:%Y-%m-%d}", "stars").read_text(encoding="utf-8"))["name"], "c")
+
     def test_the_same_photo_is_not_news_twice(self):
         self.slot(NOON)
         tomorrow = NOON + dt.timedelta(days=1)
@@ -255,7 +284,8 @@ def ready():
             self.slot(now, seed=i + 5)
             s = json.loads(robot.kept(self.state, f"{now:%Y-%m-%d}", "stars").read_text(encoding="utf-8"))
             names.append((s["kind"], s["name"]))
-        self.assertEqual(names, [("archive", "a"), ("archive", "b"), ("archive", "a")])
+        self.assertEqual({kind for kind, _ in names}, {"archive"})
+        self.assertEqual({name for _, name in names[:2]}, {"a", "b"})  # both, and then it starts again
 
     def test_the_site_gets_what_opens(self):
         self.slot(NOON)

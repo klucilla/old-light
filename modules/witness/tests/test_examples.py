@@ -3,6 +3,7 @@
     uv run pytest                          # the light files that are in the repository
     uv run pytest -m live                  # measures again, with downloads (about 2 GB the first time)
 """
+import base64
 import json
 
 import numpy as np
@@ -41,3 +42,17 @@ def test_the_star_of_1895() -> None:
 def test_the_hidden_star_is_red() -> None:
     ours, typical, _ = examples.redness()
     assert ours > 10 * typical
+
+
+def test_the_star_lights_up_in_the_film():
+    """The light file of the page: dark at the supernova until 16 February 2020, lit from 17 February on."""
+    d = json.loads((examples.OUT / "sn-2020cxd/film.json").read_text())
+    n = d["size"]
+    film = np.frombuffer(base64.b64decode(d["frames"]), "u1").reshape(-1, n, n) / d["per"]
+    j, i = np.mgrid[:n, :n]
+    away = np.hypot(*(d["corner"][k] + i * d["column"][k] + j * d["row"][k] for k in (0, 1)))
+    assert abs(np.hypot(*d["column"]) - 21) < 0.5 and abs(np.hypot(*d["row"]) - 21) < 0.5  # arcseconds in a pixel
+    here = film[:, away < 25].max(1)
+    t = np.array(d["times"])
+    assert here[t < 58896].max() < 3
+    assert here[t > 58896.25].min() > 7

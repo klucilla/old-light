@@ -7,6 +7,7 @@ sn-1895b      four Harvard plates of 1895 on one brightness scale, and the same 
 abell-370     one Hubble photo of 2010 with the same explosion three times, the same place five years later, and what changed
 sn-2008d      every X-ray photon that Swift counted in the ten minutes after the flash, and the galaxy
 sn-1996cr     the Circinus galaxy in 1999 and in 2025
+sn-2020cxd    the film of TESS, 37 steps of 3 hours, over a photo of the galaxy, and a Harvard plate of 1935
 
 Every map has north up and east to the left. Downloads stay in raw/examples/, which git ignores.
 """
@@ -20,14 +21,18 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import warnings
+import zipfile
 from pathlib import Path
 
 import numpy as np
 from astropy.io import fits
+from astropy.time import Time
 from astropy.wcs import WCS
 from PIL import Image
 from scipy.ndimage import distance_transform_edt, gaussian_filter, map_coordinates, maximum_filter, shift
 from scipy.optimize import minimize
+
+from witness import tess
 
 RAW = Path(__file__).parents[1] / "raw" / "examples"
 OUT = Path(__file__).parents[3] / "site/public/data/witness"
@@ -317,7 +322,60 @@ def sn_1996cr() -> None:
         save(negative(light) if name == "spot-old" else Image.fromarray((255 * light).round().astype("u1")), "sn-1996cr", name, 80)
 
 
-BUILD = {"sn-1895b": sn_1895b, "abell-370": abell_370, "sn-2008d": sn_2008d, "sn-1996cr": sn_1996cr}
+# ---- a star lights up ----
+CXD, PLATE_1935, SECTOR = (261.62196, 71.09406), "mc27797", 21
+STEP, QUIET = 3 / 24, ("2020-02-13T12:00", "2020-02-16T12:00")  # days, and the days that are taken away from the film
+
+
+def lighting_up() -> tuple[np.ndarray, np.ndarray, np.ndarray, WCS]:
+    """The end of the TESS film in steps of 3 hours, minus the quiet days: the times, the new light, and the same in times the noise.
+
+    The noise of a pixel is what it does in the quiet days, plus what a shake of 0.4% of a pixel would do to it. That
+    part matters next to bright stars, where the light changes a lot from one pixel to the next.
+    """
+    path = get(f"tess-s{SECTOR}-sn-2020cxd.zip", tess.CUTOUT.format(ra=CXD[0], dec=CXD[1], n=tess.SIZE, s=SECTOR))
+    with zipfile.ZipFile(path) as z, fits.open(io.BytesIO(z.read(z.namelist()[0]))) as f:
+        own = WCS(f[2].header)
+    film = tess.film(*CXD, SECTOR)
+    end = float(film.t[-1])
+    cleaner = tess.End(film, end, end, tess.pause(film.t, end))
+    first, last = (Time(q).mjd for q in QUIET)
+    quiet = (film.t > first) & (film.t < last)
+    cleaner.reference = np.nanmedian(film.flux[quiet], 0)
+    middle = end - (np.arange(int((end - film.t[quiet][0]) / STEP))[::-1] + 0.5) * STEP
+    light = np.stack([cleaner.clean(np.nanmean(film.flux[np.abs(film.t - m) <= STEP / 2 + 1e-6], 0)) for m in middle])
+    calm = light[middle < last]
+    shake = 0.004 * np.hypot(*np.gradient(cleaner.reference))
+    grain = np.hypot(np.maximum(tess.spread(calm), np.nanmedian(tess.spread(calm))), shake)
+    return middle, light, light / grain, own
+
+
+def sn_2020cxd() -> None:
+    middle, light, strength, own = lighting_up()
+    x, y = own.all_world2pix(*CXD, 0)
+    i, j = round(float(x)), round(float(y))
+    for m, a, b in zip(middle, light, strength):
+        print(Time(m, format="mjd").isot[:16], f"{a[j - 1:j + 2, i - 1:i + 2].sum():5.1f} electrons per second in 3 by 3 pixels, best pixel {b[j - 1:j + 2, i - 1:i + 2].max():4.1f} times the noise")
+    # Where the pixel (0, 0) is, and how far one column and one row take you: arcseconds east and north of the supernova
+    n = tess.SIZE - 1
+    ra, dec = own.all_pix2world([0, n, 0], [0, 0, n], 0)
+    at = np.stack([(ra - CXD[0]) * np.cos(np.radians(dec)) * 3600, (dec - CXD[1]) * 3600], -1)
+    look = np.clip(np.nan_to_num(strength) * 8, 0, 255).round().astype("u1")  # 8 steps for each time the noise. Light that went down is not drawn
+    out = {"size": tess.SIZE, "per": 8, "corner": at[0].round(1).tolist(), "column": ((at[1] - at[0]) / n).round(3).tolist(), "row": ((at[2] - at[0]) / n).round(3).tolist(),
+           "times": [round(float(m), 4) for m in middle], "frames": base64.b64encode(look.tobytes()).decode()}
+    (OUT / "sn-2020cxd").mkdir(parents=True, exist_ok=True)
+    (OUT / "sn-2020cxd" / "film.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf8", newline="\n")
+    galaxy = legacy("ngc-6395-06.jpg", *CXD, 0.6, 1500, "ls-dr10")
+    save(galaxy.crop((0, 400, 1500, 1100)), "sn-2020cxd", "today", 74)
+    path = get(f"plate-{PLATE_1935}.json", PLATES, {"plate_id": PLATE_1935, "solution_number": 0, "center_ra_deg": CXD[0], "center_dec_deg": CXD[1]})
+    with fits.open(io.BytesIO(gzip.decompress(base64.b64decode(json.loads(path.read_text()))))) as f:
+        plate = Map(*CXD, 1.0, 900, 420).load(f[0], blank=False)
+    soft = gaussian_filter(np.nan_to_num(plate, nan=np.nanmedian(plate)), 1.6)
+    sky, grain = noise(soft)
+    save(negative(curve(soft - sky - 0.6 * grain, 6 * grain, 45 * grain) * edge(plate, 20)), "sn-2020cxd", "plate", 78)
+
+
+BUILD = {"sn-1895b": sn_1895b, "abell-370": abell_370, "sn-2008d": sn_2008d, "sn-1996cr": sn_1996cr, "sn-2020cxd": sn_2020cxd}
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")

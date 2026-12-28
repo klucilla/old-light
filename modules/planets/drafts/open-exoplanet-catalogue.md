@@ -40,7 +40,7 @@ Three notes:
 - The orbits of Kepler-445 and Kepler-446 seem to be the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. With the masses of the stars in your files, Kepler's third law gives 0.023, 0.032 and 0.045 au for Kepler-445 b, c and d, and 0.016, 0.025 and 0.035 au for Kepler-446 b, c and d.
 - The temperatures of LHS 1140 b and c, 378.9 and 708.9 K, are copied correctly from [Lillo-Box et al. 2020](https://arxiv.org/abs/2010.06928). The star and the orbits in that paper give about 215 and 403 K.
 
-The commit [8e4d24c](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) by hirokisnd, proposed on 24 December 2026, already fixes the mass of HD 110113 b and the orbit of HD 39392 b. We found the same two and agree with the new values.
+There is also an open proposal by hirokisnd, of 24 December 2026, with corrections in 11 other systems: [8e4d24c](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8). None of the rows above is in it.
 
 We may be missing a source that you used. If so, please tell us and we will correct our notes.
 

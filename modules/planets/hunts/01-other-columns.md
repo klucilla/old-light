@@ -167,8 +167,8 @@ The last two may be eight separate slips. We count them as two, to be careful. T
 | --- | --- |
 | Possible error | 33 |
 | Mixed papers, each one agrees with itself | 35 |
-| Explained by a definition, a limit, rounding or another object, or seen before the rule | 30 |
-| Already known | 19 |
+| Explained by a definition, a limit, rounding or another object, or seen before the rule | 29 |
+| Already known | 20 |
 | Source of the number not found | 15 |
 | Not read | 1 |
 
@@ -180,7 +180,9 @@ The last two may be eight separate slips. We count them as two, to be careful. T
 
 **Bryan et al. 2016, Table 5.** NASA and Exoplanet.eu list 5.69 Jupiters for HD 99706 c. The wobble, the period and the star in the same table give 0.97. [Trifonov et al. 2022](https://arxiv.org/abs/2206.03899) already call the mass of HD 33142 c, in the same table, a typo. Nobody that we found names HD 99706 c, but the cause is known, so it is not a find. The [Gaia paper of December 2026](https://arxiv.org/abs/2612.15775) notes that the wobble it saw for HD 99706 c is over 4 times smaller than expected, which would fit a mass that is too high.
 
-**HD 110113 b.** The Open Exoplanet Catalogue lists 4.55 Jupiters, and the paper has 4.55 Earths. The GitHub user hirokisnd noticed it first and [proposed the correction](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) on 24 December 2026. We had counted it as ours and took it out. The same proposal fixes the orbit of HD 39392 b.
+**HD 110113 b.** The Open Exoplanet Catalogue lists 4.55 Jupiters, and the paper has 4.55 Earths. The GitHub user hirokisnd noticed it first and [proposed the correction](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8) on 24 December 2026. We had counted it as ours and took it out.
+
+**HD 39392 b.** The same person, in the same proposal, corrects its orbit from 0.11 to 1.08 au. We had seen it too, before the rule, and never counted it. The proposal touches 11 systems, and none of the others is in our claims.
 
 **Seen before the rule.** In the Open Exoplanet Catalogue, the orbits of Kepler-445 b, c, d and Kepler-446 b, c, d are the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. The cause is clear, but this check was not blind, so it does not count.
 

@@ -57,11 +57,13 @@ def choose(opened: dict[str, str], names: list[str], day: str, about: dict[str, 
 
 
 def ahead(opened: dict[str, str], names: list[str], today: str, days=AHEAD, about: dict[str, str] | None = None) -> dict[str, str]:
-    """The days that passed, today, and the ones to come, planned again each time. A story that left gives its place."""
-    plan = {d: n for d, n in opened.items() if d < today or (d == today and n in names)}
+    """The days that passed, today, and the ones to come. A day already planned stays as it is, because the pages keep its story out of the
+    deck: if the plan moved, one that was already seen would open tomorrow. Only a story that left gives its place."""
+    plan = {d: n for d, n in opened.items() if d < today or n in names}
     for i in range(days + 1):
         day = f"{dt.date.fromisoformat(today) + dt.timedelta(days=i)}"
-        if day not in plan and (name := choose(plan, names, day, about)):
+        later = {n for d, n in plan.items() if d > day}
+        if day not in plan and (name := choose(plan, [n for n in names if n not in later], day, about)):
             plan[day] = name
     return dict(sorted(plan.items()))
 

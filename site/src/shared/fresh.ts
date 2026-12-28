@@ -80,8 +80,7 @@ function announce(text: Text, label: Text, go: () => void): void {
 export function initFresh(project?: string): void {
   tellTime();
   setInterval(tellTime, MINUTE);
-  const opened = dayInBrasilia(new Date());
-  let known: string | undefined, asked = 0;
+  let day = dayInBrasilia(new Date()), known: string | undefined, asked = 0;
   const look = async () => {
     if (document.hidden || Date.now() - asked < EVERY / 2) return;
     asked = Date.now();
@@ -95,11 +94,13 @@ export function initFresh(project?: string): void {
       history.replaceState(null, '', path + hash);
       location.reload();
     };
+    const turned = dayInBrasilia(new Date()) !== day;
     if (known !== undefined && now !== known)
       announce({ en: 'Something new has just arrived.', pt: 'Acabou de chegar uma novidade.' }, { en: 'See it', pt: 'Ver' }, () => open(project ? `#${now}` : ''));
-    else if (project && dayInBrasilia(new Date()) !== opened)
+    else if (project && turned)
       announce({ en: 'A new day, a new story.', pt: 'Virou o dia: tem história nova.' }, { en: 'See it', pt: 'Ver' }, () => open(''));
     known = now;
+    day = dayInBrasilia(new Date()); // said once: who closes the notice is not asked again
   };
   // After the first screen: this is never in a hurry
   setTimeout(() => void look(), 3000);

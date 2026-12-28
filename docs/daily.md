@@ -121,7 +121,7 @@ Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/da
 
 Ela abre com a **história do dia**, igual para todo mundo, e depois mostra só o que aquele aparelho ainda não viu. No fim, diz "Você já viu tudo. Amanhã tem mais".
 
-- **O calendário** está em `opens.json`, na branch `daily`, feito por `tools/daily/opens.py`: hoje e os próximos 14 dias, para os cinco projetos. Entram as histórias do acervo e os exemplos fixos. Nenhuma volta a abrir a página antes de 60 dias, e ideias parecidas ficam longe uma da outra. O dia vira à meia-noite de Brasília.
+- **O calendário** está em `opens.json`, na branch `daily`, feito por `tools/daily/opens.py`: hoje e os próximos 14 dias, para os cinco projetos. Entram as histórias do acervo e os exemplos fixos. Nenhuma volta a abrir a página antes de 60 dias, e ideias parecidas ficam longe uma da outra. O dia vira à meia-noite de Brasília. Dia já planejado não muda quando chega uma leva nova: as novas entram no fim da fila.
 - **O baralho** está em `daily/deck/<projeto>.json`, no site: as novidades dos últimos 30 dias primeiro, depois todo o resto. As que vão abrir a página nos próximos dias ficam fora dele, para ter o que mostrar amanhã. Com 28 histórias ou mais, são 14 dias sem repetir, mesmo para quem vê tudo no primeiro dia.
 - **O que a pessoa já viu** fica só no aparelho dela, em `localStorage`, e não sai de lá.
 - **O endereço de uma história**, como `/stars/#mira`, sempre abre nela, vista ou não.

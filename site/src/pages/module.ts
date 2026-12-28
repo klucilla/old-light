@@ -19,11 +19,14 @@ const parade = document.querySelector<HTMLElement>('.parade')!;
 const end = document.querySelector<HTMLElement>('.end')!;
 const project = parade.dataset.project!;
 
+/** When the page stops waiting for the deck, counted from its beginning. The style sheet shows the page at 3 seconds in any case. */
+const PATIENCE = 2800;
+
 /** Puts the stories in the page and in order, and takes out the examples that this device has already seen. Without the deck, the examples stay as they are. */
 async function arrange(): Promise<{ deck: Deck; dealt: Dealt } | null> {
   if (!parade.dataset.deck) return null;
   try {
-    const answer = await fetch(parade.dataset.deck);
+    const answer = await fetch(parade.dataset.deck, { signal: AbortSignal.timeout(Math.max(500, PATIENCE - performance.now())) });
     if (!answer.ok) throw new Error(`${answer.status}`);
     const deck = (await answer.json()) as Deck;
     const day = dayInBrasilia(new Date());

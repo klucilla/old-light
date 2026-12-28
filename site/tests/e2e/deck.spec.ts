@@ -114,6 +114,40 @@ test('without the deck the page shows its examples', async ({ page }) => {
   expect((await ids(page)).length).toBeGreaterThan(2);
 });
 
+test('a deck that never arrives does not hold the page', async ({ page }) => {
+  await open(page);
+  await page.unroute(DECK);
+  await page.route(DECK, () => {}); // no answer, as in a very bad connection
+  await page.goto('today/');
+  await page.goto('stars/');
+  await page.waitForSelector('.ex[data-ready="true"]', { timeout: 8000 });
+  await expect(page.locator('.tale')).toHaveCount(0);
+  await page.locator('.ex').first().locator('[data-action="how"]').first().click();
+  await expect(page.locator('dialog.how[open]')).toHaveCount(1);
+});
+
+test('a finger going sideways turns the photo, and going up brings the next story', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'needs a touch screen');
+  await open(page);
+  const cdp = await page.context().newCDPSession(page);
+  const swipe = async (from: [number, number], to: [number, number]) => {
+    const at = (i: number) => [{ x: from[0] + ((to[0] - from[0]) * i) / 8, y: from[1] + ((to[1] - from[1]) * i) / 8 }];
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: at(0) });
+    for (let i = 1; i <= 8; i++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: at(i) });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const shown = page.locator('#one .caps p.on');
+  await swipe([300, 300], [120, 310]);
+  await expect(shown).toContainText('1901');
+  await swipe([300, 300], [120, 310]);
+  await expect(shown).toContainText('1955');
+  await swipe([120, 300], [300, 310]);
+  await expect(shown).toContainText('1901');
+  await swipe([200, 420], [205, 200]);
+  await expect.poll(() => onScreen(page)).toBe('2027-01-04');
+  await expect(shown).toContainText('1901');
+});
+
 test('an open page says that news arrived, and shows them first', async ({ page }) => {
   await page.clock.install({ time: new Date('2027-01-05T15:00:00Z') });
   let news = '2027-01-03';
@@ -133,6 +167,11 @@ test('an open page says that news arrived, and shows them first', async ({ page 
   await expect(page.locator('.score .collected')).toHaveText(/^Updated 1 hour ago, at /, { useInnerText: true });
   await page.clock.runFor(11 * 60_000);
   await expect(page.locator('.fresh')).toHaveCount(0); // nothing new
+  await page.clock.runFor(12 * 3_600_000); // the day turns, and it is said once
+  await expect(page.locator('.fresh p')).toHaveText('A new day, a new story.', { useInnerText: true });
+  await page.locator('.fresh .x').click();
+  await page.clock.runFor(21 * 60_000);
+  await expect(page.locator('.fresh')).toHaveCount(0);
   news = '2027-01-04';
   await page.clock.runFor(11 * 60_000);
   await expect(page.locator('.fresh p')).toHaveText('Something new has just arrived.', { useInnerText: true });

@@ -50,6 +50,22 @@ class Opens(unittest.TestCase):
         for i in range(7, 150):
             self.assertIn(seen[day(i)], names(i))
 
+    def test_a_batch_does_not_move_the_days_that_were_already_planned(self):
+        """The pages keep the stories of the next days out of the deck. If the plan moved, one that was already seen would open tomorrow."""
+        shelf = [f"archive/{n}" for n in range(28)]
+        about = {n: f"idea-{i % 9}" for i, n in enumerate(shelf)}
+        first = opens.ahead({}, shelf, day(0), about=about)
+        more = shelf + [f"archive/new-{n}" for n in range(10)]
+        later = opens.ahead(first, more, day(1), about=about | {n: "one-idea" for n in more[28:]})
+        self.assertEqual({d: later[d] for d in first}, first)
+        self.assertEqual(len(later), len(first) + 1)
+        self.assertEqual(len(set(later.values())), len(later))
+        # A story that left gives its place to one that is not planned for another day
+        gone = first[day(5)]
+        changed = opens.ahead(first, [n for n in more if n != gone], day(1), about=about)
+        self.assertEqual({d for d in first if changed[d] != first[d]}, {day(5)})
+        self.assertEqual(len(set(changed.values())), len(changed))
+
     def test_the_same_idea_does_not_come_twice_in_a_row(self):
         about = {f"archive/{n}": ("rocks", "rocks", "moons", "sea", "faces")[n % 5] if n < 20 else f"alone-{n}" for n in range(60)}
         plan = opens.ahead({}, list(about), day(0), 59, about)

@@ -76,7 +76,7 @@ Notas da luz-0-maestro, 28/12/2026. Quem faz: luz-1, luz-3 e luz-5 já. A luz-2 
 
 ## Onde e como
 
-Cada história é uma pasta: `modules/<pasta>/daily/archive/<nome>/`, com `story.json` e as três fotos. O formato é o de [daily.md](daily.md), sem mudança, mais um campo opcional, `cover`. O nome da pasta vira o endereço da história: em inglês, curto, e **nunca muda nem volta a ser usado**, porque o aparelho da pessoa guarda esse nome para saber o que ela já viu.
+Cada história é uma pasta: `modules/<pasta>/daily/archive/<nome>/`, com `story.json` e as três fotos. O formato é o de [daily.md](daily.md), sem mudança, mais dois campos: `cover`, opcional, e `idea`, que diz o grupo da história, como `strange-moon`. O calendário usa `idea` para não pôr duas parecidas seguidas, e um teste confere o limite de 8. Os exemplos fixos também levam `idea`, no arquivo do exemplo. O nome da pasta vira o endereço da história: em inglês, curto, e **nunca muda nem volta a ser usado**, porque o aparelho da pessoa guarda esse nome para saber o que ela já viu.
 
 ```
 python -X utf8 tools/daily/robot.py check modules/worlds/daily/archive/<nome>
@@ -95,9 +95,35 @@ O segundo conta as prontas, aponta as repetidas e monta a folha de contato: a ca
 6. **Foto real, com licença lida.** Fonte, link e a frase oficial de crédito. Sem licença clara, não entra. Desenho e simulação avisam com `drawn`, e nunca são a capa se houver foto real.
 7. **Nada de achado novo.** Achado nosso só com arquivo em `claims/`, pelo campo `claim`. Nenhuma foto da fila do "Adote" e nada do que ainda vai ser perguntado ao visitante.
 
+## Quem conta o quê
+
+Para duas sessões não contarem a mesma história:
+
+| Assunto | De quem |
+| --- | --- |
+| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Planetas de outras estrelas | luz-1 |
+| Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
+| O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
+| Asteroides e cometas, e quem os visitou | luz-4 |
+| Luas, o chão dos mundos, a Terra, e em Saturno o hexágono, a tempestade em rosa e a noite | luz-5 |
+
+Os exemplos fixos contam no limite de 8 por ideia, porque a pessoa vê tudo no mesmo baralho. História que sai não deixa o nome para outra.
+
 ## Como trabalhar
 
 1. **Primeiro PR: 5 histórias de 5 ideias diferentes**, e no texto do PR uma lista com uma linha para cada uma das outras. É para acertar o caminho antes do volume.
 2. Depois, levas de até 10, cada uma com a folha de contato no PR. A luz-0-maestro olha todas as capas e mostra ao dono antes de entrar.
 3. Descarga por trás, no PC, que salva e continua de onde parou. No máximo 2 conexões por site. **O IRSA é só da luz-2** até a busca dela fechar.
 4. Antes de cada leva, olhem o limite do plano. Acima de 90% na semana, terminem a história em andamento, salvem, façam commit e digam onde parou.
+
+# Itens 2 a 5: como o site vai fazer
+
+Rascunho da luz-0-maestro, 28/12/2026. Só entra no ar depois da PARADA 5. A conta da escolha já existe, em `tools/daily/opens.py`, com testes, e ainda não é usada pelo site: `python -X utf8 tools/daily/opens.py --days 14` mostra os dias à frente e o estoque.
+
+1. **O calendário.** O robô guarda em `opens.json`, na branch `daily`, qual história abriu cada projeto em cada dia. O passado nunca muda. O futuro tem 14 dias escolhidos, que já vão dentro do site: se o robô parar, a página continua trocando todo dia. O dia vira à meia-noite de Brasília, igual para todos.
+2. **Uma escolha só.** `from_archive`, que hoje recomeça a lista quando ela acaba, sai. Quem escolhe para a página "Hoje" e para a página do projeto é a mesma função, com esta ordem: a novidade que o robô trouxe desde a última abertura, depois a história que nunca abriu, espalhando as ideias, depois a que abriu há mais tempo, se já passaram 60 dias. Entram as histórias do acervo, as do robô e os exemplos fixos.
+3. **Somar ou tirar uma história não embaralha.** A escolha olha o que já abriu, e não uma conta com o número do dia. A simulação dos 14 dias tem uma história que chega e uma que sai no meio.
+4. **Faltou história.** Se nenhuma respeita os 60 dias, a página não finge: ela abre direto no baralho da pessoa, sem o título "história do dia".
+5. **O baralho.** O aparelho guarda, por projeto, os nomes do que já foi visto. Nada sai dele. As novidades vêm primeiro.
+6. **"Atualizado há 2 horas".** Conta a partir da última coleta de verdade, mesmo sem novidade, e mostra a hora. A página aberta pergunta de novo de tempos em tempos, só quando está na tela, e avisa quando chega história.
+7. **Estoque.** Inédita é a que nunca abriu a página. Menos de 20 em um projeto vira aviso no repositório.

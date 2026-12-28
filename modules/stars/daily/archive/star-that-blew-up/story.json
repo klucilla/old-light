@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1894-01-31",
+   "phrase": {
+    "en": "In an old photo, it was a little cloud.",
+    "pt": "Numa foto antiga, era uma nuvenzinha."
+   },
+   "alt": {
+    "en": "An old photo, grey and grainy, with a pale smudge in the middle and a few stars.",
+    "pt": "Uma foto antiga, cinza e granulada, com um borrão claro no meio e algumas estrelas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a00195",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1999",
+   "phrase": {
+    "en": "A telescope in space saw fireworks.",
+    "pt": "Um telescópio no espaço viu fogos de artifício."
+   },
+   "alt": {
+    "en": "The same cloud in colour: a white glow in a net of blue, pink and orange threads.",
+    "pt": "A mesma nuvem em cores: um brilho branco dentro de uma rede de fios azuis, rosa e laranja."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2607b/",
+    "credit": "NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024",
+   "phrase": {
+    "en": "And it is still spreading, very fast.",
+    "pt": "E ela continua se espalhando, muito depressa."
+   },
+   "alt": {
+    "en": "The same cloud of coloured threads. The corners of the photo are black, where the telescope did not look.",
+    "pt": "A mesma nuvem de fios coloridos. Os cantos da foto são pretos, onde o telescópio não olhou."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2607a/",
+    "credit": "NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is left when a star blows up?",
+  "pt": "O que sobra quando uma estrela explode?"
+ },
+ "how": [
+  {
+   "en": "A cloud of coloured gas that keeps spreading and, in the middle, a tiny star that spins very fast. People saw this star blow up almost a thousand years ago, in the year 1054. It shone so much that it could be seen by day, for weeks.",
+   "pt": "Uma nuvem de gás colorido que não para de se espalhar e, no meio, uma estrela bem pequena que gira muito depressa. Gente viu esta estrela explodir há quase mil anos, em 1054. Ela brilhou tanto que dava para ver de dia, por semanas."
+  },
+  {
+   "en": "It is the Crab Nebula, about 6,500 light-years away. Between the two Hubble photos, 25 years apart, the threads moved outward at 5.5 million kilometres per hour. In photos this small the move is hard to see: the team measured it in the large ones.",
+   "pt": "É a Nebulosa do Caranguejo, a cerca de 6.500 anos-luz. Entre as duas fotos do Hubble, com 25 anos de diferença, os fios andaram para fora a 5,5 milhões de quilômetros por hora. Em fotos pequenas como estas é difícil ver: a equipe mediu nas grandes."
+  },
+  {
+   "en": "The first photo is a glass plate of Harvard, a00195, of 31 January 1894. We cut it to the same size of sky and softened the grain. The second was made with Hubble photos of 1999 and 2000, and the third with photos of 2024. The colours show different gases, and are not the ones our eyes would see.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, a a00195, de 31 de janeiro de 1894. Cortamos no mesmo tamanho de céu e suavizamos o grão. A segunda foi feita com fotos do Hubble de 1999 e 2000, e a terceira, com fotos de 2024. As cores mostram gases diferentes, e não são as que o nosso olho veria."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic2607/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic2607/"
+  }
+ ]
+}

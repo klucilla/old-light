@@ -139,6 +139,7 @@ def tell(item: dict, m: dict, stops: dict, told: list[dict], among: int, out: Pa
     (out / "now.webp").write_bytes(view(item, m["sky"]))
     story = {
         "label": "story",
+        "cover": "now",  # the question is about this one
         "photos": [
             {
                 "when": "before", "file": "before.webp", "date": ground["date"],

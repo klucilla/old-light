@@ -6,7 +6,7 @@ A ordem do dono e a regra do acervo estão em [many-people.md](../many-people.md
 
 - Vocês voltam a trabalhar: faltam 33.
 - As 22 de hoje são todas do mesmo robô em Marte. Elas precisam de `cover: "now"`, porque a pergunta fala da terceira foto, e ficam em no máximo 8 por ideia, então agrupem por ideia: pedra estranha, paisagem, marcas do vento.
-- Ideias para puxar: crateras novas na Lua e em Marte, antes e depois; avalanches e redemoinhos de Marte; dunas que andam; o gelo que some e volta; os vulcões de Io; Titã, Europa e Encélado; cometas antes e depois de passar perto do Sol; os lugares de pouso na Lua, com as pegadas vistas de cima; os rastros dos robôs; a Terra vista de longe em épocas diferentes.
+- Ideias para puxar: crateras novas na Lua e em Marte, antes e depois; avalanches e redemoinhos de Marte; dunas que andam; o gelo que some e volta; os vulcões de Io; Titã, Europa e Encélado; os lugares de pouso na Lua, com as pegadas vistas de cima; os rastros dos robôs; a Terra vista de longe em épocas diferentes.
 - A quota do IRSA não é com vocês. Usem os arquivos da NASA, da ESA e da JAXA, lendo a licença de cada um.
 
 ---

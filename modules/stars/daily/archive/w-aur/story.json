@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -57,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "How bright will it get this time?",
-  "pt": "Até onde ela vai brilhar desta vez?"
+  "en": "Can a star breathe?",
+  "pt": "Uma estrela pode respirar?"
  },
  "how": [
   {
-   "en": "The star is W Aur. It is an old red star that swells and shrinks, over and over. The cycle takes about 274 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 8.0 to 15.3. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é W Aur. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 274 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 8,0 à 15,3. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "Almost: this one gets bigger and smaller, as if it were breathing. The star is W Aur. It is an old red star that swells and shrinks, over and over. The cycle takes about 274 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 8.0 to 15.3. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "Quase: esta fica maior e menor, como se respirasse. A estrela é W Aur. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 274 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 8,0 à 15,3. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
    "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 25 November 1935, plate ma04909: magnitude 11.7. On 24 February 1936, plate ma05226: not seen, on a plate that reaches magnitude 16.1. The numbers are from DASCH, the project that scanned the plates.",

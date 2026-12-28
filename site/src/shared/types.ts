@@ -99,6 +99,8 @@ export interface Example {
   /** `drawing` and `simulation` must carry a note, which shows on the picture. */
   kind: 'drawing' | 'simulation' | 'real';
   note?: Text;
+  /** Its group, like `strange-moon`, so that two alike do not open the page on days in a row. See docs/daily.md. */
+  idea?: string;
   /** Hex colour of the glass plate. */
   glass: string;
   /** Length of the saved video, and how long "just watch" stays here. */

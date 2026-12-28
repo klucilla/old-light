@@ -17,6 +17,8 @@ uv run --group build python -X utf8 -m stars.showcase   # writes the films of th
 | `stars/gaia.py` | Asks the Gaia DR4 archive, and keeps the answers too |
 | `stars/sweep.py`, `stars/hunt.py`, `stars/report.py` | The hunt: choice of stars, the search in a curve, and the tables with the false alarm |
 | `stars/check.py`, `stars/look.py`, `stars/flash.py` | What is already known, the pictures of the plates, and the test for flashes on one plate |
+| `stars/early.py`, `stars/before.py`, `stars/early_run.py` | The second hunt: the count, the comparison of two plates, and the tables with the false alarm |
+| `stars/early_check.py`, `stars/published.py` | The checks on one image (place, brightness, asteroids, date), and what was already measured |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 
@@ -30,7 +32,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 
 | Hunt | Searched | Candidates |
 | --- | --- | --- |
-| [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 | 0 |
+| [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 ([table](hunts/2026-12-500-stars/table.csv)) | 0 |
+| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
 
 ## What to know about the curve
 
@@ -56,6 +59,11 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - Clayton 2012, on SU Tauri and its kind, <https://arxiv.org/abs/1206.3448>
 - Lacour et al. 2009, on Chi Cygni, <https://arxiv.org/abs/0910.3869>
 - Hartmann and Kenyon 1996, on FU Orionis and its kind, <https://doi.org/10.1146/annurev.astro.34.1.207>
+- List of supernovae, Central Bureau for Astronomical Telegrams (CBAT), <https://www.cbat.eps.harvard.edu/lists/Supernovae.html>, and its circulars. They may be linked but not copied, so they stay out of the repository
+- Asiago Supernova Catalogue, Barbon et al., VizieR B/sn, <https://cdsarc.cds.unistra.fr/viz-bin/cat/B/sn>
+- Open Supernova Catalog, Guillochon et al. 2017, <https://doi.org/10.3847/1538-4357/835/1/64>
+- APASS, AAVSO, through DASCH. SkyBoT, IMCCE, <https://ssp.imcce.fr/webservices/skybot/>
+- Lists of plates asked for a second photo of SN 1986G: UK Schmidt Telescope, <https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html>. Wide-Field Plate Database, Tsvetkov et al. 1997, VizieR VI/90. APPLAUSE DR4, <https://www.plate-archive.org/>. Münster Flare Survey through GAVO, <https://dc.g-vo.org/flare_survey/q/web/info>. StarGlass, Harvard, <https://starglass.cfa.harvard.edu/>. We found no fixed credit sentence on the pages of these lists that we opened
 - VSX, AAVSO, <https://vsx.aavso.org/>. The site did not answer on 27 December 2026, so its credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>
 
 ## Terms of the pictures

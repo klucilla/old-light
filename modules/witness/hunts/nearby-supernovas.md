@@ -86,6 +86,16 @@ SN 2023ixf with T0 forced to the image that announced it, 2023-05-19 17:27:15. T
 
 A candidate here means a photo that we found in no list. The supernovas themselves were found and reported by other people.
 
+**Second measurement, recorded on 28 December 2026.** The project measured the three candidates again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. The code of this second measurement is not in this repository. The three remain candidates. Same photos and same project, so it does not count as "confirmed by other people", and the scoreboard stays at 0 confirmed.
+
+| Supernova | Exposure | Signal over noise | Earlier exposure | Signal over noise there |
+| --- | --- | --- | --- | --- |
+| SN 2021qvv | 20210622192593 | 40.1 | 20210620214676 | -0.6 |
+| SN 2021smj | 20210707215405 | 12.8 | 20210701187801 | 1.5 |
+| SN 2024ahv | 20240114525150 | 12.7 | 20240110570961 | 1.3 |
+
+Aperture with a radius equal to the seeing, and 300 empty spots in each photo. No empty spot is above the signal.
+
 **False alarms.** 0 hits in 782 control photos of window D, the only one nobody had seen when the final rule was written. That does not prove zero: with 1,067 photos searched, up to about 4 false hits would still fit. At random empty spots, 83 of 74,960 pass the cut, about 1.2 for a search of this size. Those spots get no zero level and no comparison with window A, and some fall on real stars.
 
 ## What was not read

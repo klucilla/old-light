@@ -46,3 +46,27 @@ the circle (between 0.6 and 1.5). The table is `hunts/adopt-packed.csv`.
 
 **What nobody looks at:** no capture, no sum and no number that says how bright the circle is. The program prints none, and leaves the circle out of every number it gives. The photos of the queue were not used to adjust anything. The program was tried only on the ten
 already looked at.
+
+## What was packed
+
+28 December 2026. **89 of the 93** near Earth and **42 of the 42** of the main belt are in the queue, and the 13 in front are all there, in the order asked. With five answers each, that is 445 answers for the first group and 210 for the second.
+
+**Four stayed out.** Nobody was put in their place.
+
+| asteroid | photos asked | photos left | why |
+| --- | --- | --- | --- |
+| 2024 BR4 | 6 | 4 | the archive has no usable square for 2 of the photos, and fewer than 5 were left |
+| 2021 GU4 | 53 | 46 | the noise of the sum, outside the circle, is 2.18, and our limit is 1.5 |
+| 2019 OD | 60 | 59 | the same: 2.56 |
+| 2024 NN3 | 60 | 60 | the same: 2.23 |
+
+The rule above gave the limits for the noise of the sum, but did not say in so many words that a sum outside them leaves the queue. We took it that way, and only after seeing these three names. All the photos of 2019 OD and 2024 NN3 are from a single night,
+so what the archive leaves of the stars probably adds up too. We did not check that in the pictures.
+
+**What the program checked, with no picture opened:** 131 files of 46 to 551 kilobytes, 5 to 60 photos each, 29 MB in all with the example. Every value is valid, every photo is older than the first report, and the middle of every square was measured. The noise of the
+sums, outside the circle, goes from 0.83 to 1.43. Of the 3,467 photos asked, 3,238 went in: 209 had no usable square and 20 had a hole in the middle. The number of photos was the same as in `hunts/adopt-queue.csv` for all. On the day of packing none was in the risk
+lists of NASA or ESA.
+
+**What nobody looked at:** the circle of any of them. There is no capture, no sum and no number about it, and we do not know if any has a dot.
+
+The table is `hunts/adopt-packed.csv`.

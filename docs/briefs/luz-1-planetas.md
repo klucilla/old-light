@@ -76,3 +76,5 @@ O texto do dono está no começo de [next-phase.md](../next-phase.md) e vale mai
 3. Só então compare com a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue.
 
 O **diário dos catálogos** (`tools/diary/`, da luz-0-maestro) é um robô que compara os três todo dia e vigia cada célula dos seus achados. Ele lê `01-slips.csv`, `01-other-quantity.csv` e `02-oec-labels.csv`, em `modules/planets/hunts/`. Para um achado novo entrar na vigia, ponha as linhas dele em uma das duas primeiras, com as mesmas colunas. Se não houver uma célula para vigiar, diga à luz-0-maestro. Um teste confere: `python -X utf8 -m unittest discover tools/diary`, na raiz.
+
+**Depois das erratas, as marcas que faltam ler (pedido do dono em 27/12/2026).** Das 629 marcas da caçada 1, 134 têm veredito. A massa de TOI-2374 b estava entre as marcadas e não tinha sido lida. Leia as outras, começando pelas que têm cara de dígito trocado, vírgula no lugar errado ou unidade trocada.

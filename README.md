@@ -47,6 +47,7 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | A photo of supernova SN 2024ahv taken 56 hours before anyone reported it | **Candidate.** Seen in one photo. The explosion itself was found by other people. [Check it](claims/witness-sn-2024ahv.yaml) |
 | Four photos of supernova SN 2021qvv from the day before the first report | **Candidate.** We found them in no list. [Check it](claims/witness-sn-2021qvv.yaml) |
 | Two photos of supernova SN 2021smj from two hours before the first record | **Candidate.** We found them in no list. [Check it](claims/witness-sn-2021smj.yaml) |
+| A faint smudge where supernova 1986G appeared, on a glass plate from one day before its discovery | **Weak candidate.** One smudge on one plate. Nothing is sent to anybody until a second photo confirms it. [Check it](claims/stars-1986g.yaml) |
 | 150 planets whose light, in NASA's table, is more than 2 times off from what their star gives | **Possible error.** Sent to NASA's archive on 27 December 2026. [Check it](claims/planets-exofop-energies.yaml) |
 | One of them, TOI-6478 b, is listed with about a thousand times less light than its star gives | **Possible error.** Sent in the same message. [Check it](claims/planets-toi-6478-b.yaml) |
 | At least five planets with the wrong unit of mass in the catalog Exoplanet.eu. Four are 318 times too heavy, Earths in a column of Jupiters, and one is 318 times too light | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-earth-masses.yaml) |

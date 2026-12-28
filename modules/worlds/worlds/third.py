@@ -11,26 +11,22 @@ The downloads are erased at the end.
 from __future__ import annotations
 
 import csv
+import re
 import sys
+from dataclasses import replace
+from pathlib import Path
 
 import cv2
 import numpy as np
 
 from .align import align
-from .choose import photos_at
+from .choose import light, photos_at
 from .pairs import GRID, HERE, Pair, Photo, cut, lookup
-from .sources import NAC_SCALE, Strip
+from .sources import NAC_SCALE, RAW, Strip
 
 OUT = HERE / "cache" / "third"
 SIZES, SIDE = (600.0, 180.0, 50.0, 20.0), 420  # metres of ground, pixels of each picture
 EACH = 3  # photos before the pair, between its two photos, and after it
-
-
-def light(a: Photo, b: Photo) -> float:
-    """How different the light is, in degrees."""
-    east = [np.radians(p.sun_from) for p in (a, b)]
-    ways = [np.array([np.sin(e) * np.sin(np.radians(p.incidence)), np.cos(e) * np.sin(np.radians(p.incidence)), np.cos(np.radians(p.incidence))]) for e, p in zip(east, (a, b), strict=True)]
-    return float(np.degrees(np.arccos(np.clip(ways[0] @ ways[1], -1, 1))))
 
 
 def grey(im: np.ndarray) -> np.ndarray:
@@ -43,6 +39,17 @@ def crop(field: np.ndarray, x: np.ndarray, y: np.ndarray) -> np.ndarray:
     return cv2.remap(field, x.astype(np.float32), y.astype(np.float32), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
 
 
+def held(strip: Strip, files: list) -> Strip:
+    """The rows we need: from a larger block that is already here, or downloaded now and erased at the end."""
+    for path in RAW.glob(f"{strip.name}_rows*.bin"):
+        top, bottom = map(int, re.findall(r"rows(\d+)-(\d+)", path.name)[0])
+        if top <= strip.first and strip.first + strip.rows <= bottom:
+            return replace(strip, first=top, rows=bottom - top)
+    strip.download()
+    files.append(strip)
+    return strip
+
+
 def views(other: Photo, after: Photo, spot: dict, files: list) -> list[np.ndarray]:
     """The place in one photo, wide and close."""
     lon, lat = float(spot["lon"]), float(spot["lat"])
@@ -52,10 +59,7 @@ def views(other: Photo, after: Photo, spot: dict, files: list) -> list[np.ndarra
     first, second = helper.strips([piece])
     if pair and first.rows <= 0:
         raise ValueError("the photo ends before this place")
-    for strip in (second, first) if pair else (second,):
-        if not strip.path.exists():
-            strip.download()
-        files.append(strip)
+    first, second = (held(strip, files) if pair or strip is second else strip for strip in (first, second))
     column, line = float(spot["column"]), float(spot["line"])
     fit = align(cut(first, other, pair.window(piece)), cut(second, after, piece), GRID, (GRID, GRID)) if pair else None
     out = []
@@ -97,6 +101,12 @@ def main(name: str, only: tuple[str, ...] = ()) -> None:
     if only:
         groups = ([(light(p, after), p) for p in map(lookup, only)],)
     chosen = sorted([q for g in groups for q in g[: len(only) or EACH]] + [(light(before, after), before), (0.0, after)], key=lambda q: q[1].date)
+    picture(spot, chosen, OUT / f"{name}{'-named' if only else ''}.png")
+
+
+def picture(spot: dict, chosen: list[tuple[float, Photo]], path: Path) -> None:
+    """One column for each photo. `chosen` has the light and the photo, and both photos of the pair are in it."""
+    before, after = lookup(spot["before_img"]), lookup(spot["after_img"])
     files: list[Strip] = []
     seen: dict[str, list[np.ndarray]] = {}
     for angle, p in chosen:
@@ -118,14 +128,14 @@ def main(name: str, only: tuple[str, ...] = ()) -> None:
         wide = (np.nan_to_num(np.clip((ratio - 0.8) / 0.4, 0, 1)) * 255).astype(np.uint8)
         line = np.full((4, SIDE), 128, np.uint8)
         columns.append(np.vstack([bar, wide, line, grey(seen[p.name][1]), line, grey(seen[p.name][2]), line, grey(seen[p.name][3])]))
-    OUT.mkdir(parents=True, exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     rows = [columns[i : i + 6] for i in range(0, len(columns), 6)]
     empty = np.zeros_like(columns[0])
-    cv2.imwrite(str(OUT / f"{name}{'-named' if only else ''}.png"), np.vstack([np.hstack([*(r + [empty] * (min(6, len(columns)) - len(r)))]) for r in rows]))
+    cv2.imwrite(str(path), np.vstack([np.hstack([*(r + [empty] * (min(6, len(columns)) - len(r)))]) for r in rows]))
     gone = {s.path for s in files if s.path.exists()}
     size = sum(p.stat().st_size for p in gone)
-    for path in gone:
-        path.unlink()
+    for file in gone:
+        file.unlink()
     print(f"  erased {len(gone)} files, {size >> 20} MB")
 
 

@@ -3,6 +3,8 @@
     uv run python -m worlds.known plan            who plays which part, from the archive's tables only
     uv run python -m worlds.known run develop     searches the pieces of ground of one part
     uv run python -m worlds.known run blind
+    uv run python -m worlds.known list2           writes hunts/known2.csv: closed craters with sharp photos
+    uv run python -m worlds.known run blind2      the second blind test, and still2 for its quiet ground
 
 The list is Speyerer et al. 2016, https://doi.org/10.1038/nature19829, 222 craters. A shuffle with a fixed
 seed gives the first 3 pairs that fit the light rule to development, the next 12 to the blind test, and
@@ -88,6 +90,27 @@ def plan() -> dict[str, list[dict]]:
     return parts | {"closed": fit[at:]}
 
 
+def second() -> list[dict]:
+    """The first 12 closed craters that sharp photos show before and after, each with the pair the second hunt would take."""
+    from .choose import days, photos_at, sharp
+
+    out = []
+    for r in plan()["closed"]:
+        listed = lookup(r["before_img"]).date, lookup(r["after_img"]).date
+        photos, pairs = sharp(photos_at(r["lon"], r["lat"])), []
+        for a in (p for p in photos if p.date <= listed[0]):
+            for b in (p for p in photos if p.date >= listed[1]):
+                pair = Pair(a, b)
+                try:
+                    pairs.append((days(pair), pair.name, pair, pair.around(r["lon"], r["lat"]))) if same_light(pair) else None
+                except ValueError:
+                    continue
+        if pairs:
+            _, _, pair, piece = max(pairs, key=lambda q: q[:2])
+            out.append(r | {"before_img": pair.before.name, "after_img": pair.after.name, "piece": piece})
+    return out[:12]
+
+
 def away(pair: Pair, change: dict, lon: float, lat: float) -> int:
     """Metres from a change to a published place."""
     about = pair.after.middle
@@ -98,7 +121,7 @@ def away(pair: Pair, change: dict, lon: float, lat: float) -> int:
 
 def still(part: str) -> list[dict]:
     """One piece of ground from each pair in hunts/still.csv: photos taken about five months apart."""
-    with (HERE / "hunts" / "still.csv").open(encoding="utf8") as f:
+    with (HERE / "hunts" / ("still2.csv" if part == "still2" else "still.csv")).open(encoding="utf8") as f:
         rows = [r for r in csv.DictReader(f) if r["part"] == part]
     for r in rows:
         there = Pair(lookup(r["before_img"]), lookup(r["after_img"])).pieces()
@@ -121,7 +144,7 @@ def check(row: dict) -> dict:
 
 
 def run(part: str) -> list[dict]:
-    rows = still(part) if part.startswith("still") else plan()[part]
+    rows = still(part) if part.startswith("still") else second() if part == "blind2" else plan()[part]
     for row in rows:
         pair = Pair(lookup(row["before_img"]), lookup(row["after_img"]))
         for strip in pair.strips([tuple(row["piece"])]):
@@ -134,7 +157,44 @@ def run(part: str) -> list[dict]:
         table.writerow(["before_img", "after_img", "diam_m", "found", "away_m", "extra", "km2", "match", "error_m", "refused", "strongest: score/halo/light, > is an event"])
         for r in out:
             table.writerow([r.get(k, "") for k in ("before_img", "after_img", "diam_m", "found", "away_m", "extra", "km2", "match", "error_m", "refused")] + [brief(r.get("changes", []))])
+    if part in ("blind2", "still2"):
+        tidy(out, part)
     return out
+
+
+def tidy(out: list[dict], part: str) -> None:
+    """A sharp picture of each crater that was found, and then the downloads go."""
+    from .choose import light
+    from .third import picture
+
+    for n, r in enumerate(out, 1):
+        a, b = lookup(r["before_img"]), lookup(r["after_img"])
+        hits = [c for c in r.get("changes", []) if is_event(c) and c.get("away_m", NEAR + 1) <= NEAR]
+        if hits:
+            spot = {k: str(v) for k, v in (r | min(hits, key=lambda c: c["away_m"])).items()}
+            try:
+                picture(spot, [(light(a, b), a), (0.0, b)], HERE / "cache" / "events" / part / f"{n}.png")
+            except (ValueError, IndexError, KeyError, RuntimeError, OSError) as error:
+                print(f"  {n} has no picture: {str(error)[:120]}")
+        for strip in Pair(a, b).strips([tuple(r["piece"])]):
+            strip.path.unlink(missing_ok=True)
+
+
+def passed() -> bool:
+    """The second blind test, as hunts/sharp-pairs.md says. The second hunt does not start without it."""
+    tables = []
+    for part in ("blind2", "still2"):
+        keep = HERE / "hunts" / f"checked-{part}.csv"
+        if not keep.exists():
+            return False
+        with keep.open(encoding="utf8") as f:
+            tables.append(list(csv.DictReader(f)))
+    craters, quiet = tables
+    return (
+        sum(r["found"] == "True" for r in craters) >= 9
+        and sum(int(r["extra"]) for r in quiet) <= 2
+        and sum(bool(r["refused"]) for r in quiet) <= 2
+    )
 
 
 def main() -> None:
@@ -145,6 +205,11 @@ def main() -> None:
                 a, b = lookup(r["before_img"]), lookup(r["after_img"])
                 what = f"{r['diam_m']:4.1f} m  {r['lat']:8.3f} {r['lon']:9.3f}" if "diam_m" in r else "nothing expected"
                 print(f"  {what}  {r['before_img']} {a.date}  {r['after_img']} {b.date}  Sun {a.incidence:.0f}/{b.incidence:.0f}, {turn_between(a.sun_from, b.sun_from):.0f} turned")
+        return
+    if sys.argv[1] == "list2":
+        with (HERE / "hunts" / "known2.csv").open("w", encoding="utf8", newline="") as f:
+            names = ["before_img", "after_img", "diam_m", "lat", "lon"]
+            csv.writer(f, lineterminator="\n").writerows([names, *([r[k] for k in names] for r in second())])
         return
     out = run(sys.argv[2])
     for r in out:

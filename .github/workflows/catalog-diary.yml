@@ -4,7 +4,7 @@
 name: catalog-diary
 
 on:
-  # GitHub may start a schedule hours late or drop it. So: five tries a day, and one more after each update of the site.
+  # GitHub may start a schedule hours late or drop it. So: five tries a day, one more after each update of the site, and clock.yml.
   # The first one that reads the three catalogs closes the day, and the others stop in seconds.
   schedule:
     - cron: '23 9 * * *' # after the nightly update of the Open Exoplanet Catalogue, at 07:01 UTC
@@ -17,6 +17,9 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      by:
+        description: Who asks. The clock says "clock", and a person leaves it empty
 
 permissions: {}
 
@@ -50,6 +53,8 @@ jobs:
           esac
       - name: Is today already done?
         id: today
+        env:
+          BY: ${{ inputs.by }}
         run: |
           left=$(python3 - <<'PY'
           import datetime, json, pathlib
@@ -60,7 +65,7 @@ jobs:
           print("no" if done or now.hour < 8 else "yes")
           PY
           )
-          [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && left=yes
+          [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$BY" != clock ] && left=yes # a person always gets a new reading
           echo "left=$left" >> "$GITHUB_OUTPUT"
           echo "Something left to read today: $left" >> "$GITHUB_STEP_SUMMARY"
       - name: Tests with planted fixes

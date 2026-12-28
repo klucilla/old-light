@@ -52,16 +52,16 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | One of them, TOI-6478 b, is listed with about a thousand times less light than its star gives | **Possible error.** Sent in the same message. [Check it](claims/planets-toi-6478-b.yaml) |
 | At least five planets with the wrong unit of mass in the catalog Exoplanet.eu. Four are 318 times too heavy, Earths in a column of Jupiters, and one is 318 times too light | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-earth-masses.yaml) |
 | At least nine stars whose wobble, in the same catalog, is 1,000 times too slow: kilometers per second in a column of meters per second | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-km-per-second.yaml) |
-| Three small planets that the Open Exoplanet Catalogue lists as at least 11 times too wide: Earths in a column of Jupiters again | **Possible error.** Not sent yet. [Check it](claims/planets-oec-earth-units.yaml) |
-| Two planets that the same catalogue lists as hot as their own stars | **Possible error.** Not sent yet. [Check it](claims/planets-oec-star-temperature.yaml) |
-| 17 companions of stars whose distance from the star, in Exoplanet.eu, is really the size of the star's own small wobble | **Possible error.** Not sent yet. [Check it](claims/planets-eu-wobble-angle.yaml) |
-| Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Not sent yet. [Check it](claims/planets-eu-gravity-units.yaml) |
-| Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-solar-radii.yaml) |
-| Six single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-single-cells.yaml) |
-| Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Not sent yet. [Check it](claims/planets-paper-tables.yaml) |
-| Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Not sent yet. [Check it](claims/planets-eu-other-companion.yaml) |
-| Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Not sent yet. [Check it](claims/planets-oec-old-radii.yaml) |
-| 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Not sent yet. [Check it](claims/planets-oec-nasa-labels.yaml) |
+| Three small planets that the Open Exoplanet Catalogue lists as at least 11 times too wide: Earths in a column of Jupiters again | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-earth-units.yaml) |
+| Two planets that the same catalogue lists as hot as their own stars | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-star-temperature.yaml) |
+| 17 companions of stars whose distance from the star, in Exoplanet.eu, is really the size of the star's own small wobble | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-wobble-angle.yaml) |
+| Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-gravity-units.yaml) |
+| Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-solar-radii.yaml) |
+| Seven single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-single-cells.yaml) |
+| Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Partly sent on 27 December 2026. The message to NASA waits for the answer to the first one. [Check it](claims/planets-paper-tables.yaml) |
+| Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-other-companion.yaml) |
+| Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-old-radii.yaml) |
+| 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
 

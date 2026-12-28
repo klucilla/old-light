@@ -26,6 +26,7 @@ data:
     detail: 'HD 30246, wobble 1.6000 and orbit 40.4 milliarcseconds'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'For HD 30246 one paper gives both numbers. For the other 16 we worked out the separation from the orbit and the distance in the same row.'
   - 'The catalog may have chosen to store the wobble in this column. Its own readme says otherwise.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

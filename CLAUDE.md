@@ -45,6 +45,7 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 - Primeiro o gabarito, depois a novidade.
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
+- Antes de redigir qualquer mensagem para fora, cada linha é conferida no artigo e no catálogo do dia. O que não foi conferido fica de fora, nem como pista.
 - Nenhuma chave de envio fica guardada, nem no GitHub nem no PC. O hook de `.claude/settings.json` barra os endereços de envio do MPC e do TNS em comandos e em código; só passam os de teste. Se ele barrar você, não contorne: avise a luz-0-maestro.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.

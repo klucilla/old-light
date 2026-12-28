@@ -1,8 +1,10 @@
 # The small server of "Adopt an asteroid"
 
-A Cloudflare Worker and a D1 database. It has one job: to know which asteroids five people have already looked at, so that they leave the page.
+A Cloudflare Worker and a D1 database. It has one job: to know how many people have looked at each asteroid. After five, the asteroid leaves the page.
 
 **On air since 28 December 2026**, with the owner's yes: https://old-light-adopt.old-light.workers.dev. Nobody publishes a new version without asking the owner.
+
+**The version on air is the first one.** `looks` and `look` are written and tested here, and wait for the owner. Until then the page says nothing about how many people have looked.
 
 ## What it keeps
 
@@ -12,8 +14,8 @@ One table, `answers`, with three columns: which asteroid (`piece`), yes or no (`
 
 | Request | Answer |
 | --- | --- |
-| `GET /done` | `{"done": ["2019-pj"]}`, the asteroids with five answers |
-| `POST /answer` with `{"piece": "2019-pj", "seen": true}` | `{"kept": true}`, or `false` when it already had five |
+| `GET /done` | `{"done": ["2019-pj"], "looks": {"2019-pj": 5, "2020-rr2": 1}}`: the asteroids with five answers, and how many each one has. Never what people answered |
+| `POST /answer` with `{"piece": "2020-rr2", "seen": true}` | `{"kept": true, "look": 2}`: this was the second answer. Or `{"kept": false}`, when it already had five |
 
 It takes only the asteroids in `src/pieces.json` (the 89 near Earth, then the 42 of the main belt, which the page opens by itself when the 89 are complete), and only requests from the site. In `npm run dev` it also takes requests from this PC.
 
@@ -38,4 +40,5 @@ Then open the site with `VITE_ADOPT_API=http://localhost:8787`. With no address,
 ## Known limits
 
 - Without keeping IP addresses, the server cannot tell five people from one person who answers five times. One device does it only once, but a program could do it. An answer is only a clue: every "yes" is tested before anything goes to `claims/`.
+- If the page is closed after the answer arrives here and before the reply gets back, the answer goes again on the next visit and counts twice. Telling the two apart would need a mark for each device, and we do not keep one.
 - Each visit reads the whole table of answers. With 131 asteroids and five answers each, that is at most 655 rows a visit.

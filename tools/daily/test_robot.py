@@ -123,7 +123,7 @@ class OneDay(unittest.TestCase):
         self.collector("stars", "(state / 'seen.csv').write_text('a'); sys.exit(3)")
         self.collector("witness", "ready(); s = json.loads((out / 'story.json').read_text()); s['question']['en'] = 'A new candidate?'; (out / 'story.json').write_text(json.dumps(s))")
         self.night = {"night": f"{night.newest(NOON)}", "camera": "ZTF", "photos": 2, "windows": [[[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1]]], "shots": [[120, 0], [180, 0]],
-                      "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}]}
+                      "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}, {"name": "AT2026aowe", "type": "SN II", "at": [0.02, 0.05], "days": 9}]}
         self.collector("night", f"(out / 'night.json').write_text({json.dumps(json.dumps(self.night))})")
         for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(robot, "command", self.command)):
             patch.start()
@@ -229,6 +229,12 @@ def ready():
             with self.assertRaisesRegex(robot.Refused, why):
                 robot.check_night(folder, NOON)
 
+    def test_a_result_that_comes_alone_has_no_folder(self):
+        story(self.root / "ready", photos__2__date=DAY)
+        alone = self.root / "alone"
+        robot.collect("worlds", self.state, alone, NOON)
+        self.assertEqual(robot.publish(self.state, alone, self.photos, NOON), {"worlds": "new"})
+
     def test_the_photos_are_one_commit_and_the_oldest_leave_first(self):
         git = lambda *a: subprocess.run(["git", "-C", str(self.root / "repo"), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
         (self.root / "repo").mkdir()
@@ -247,6 +253,16 @@ def ready():
         with mock.patch.object(robot, "SHELF", last_day):
             third = robot.rewrite_photos(self.state, self.photos, self.root / "repo", second)
         self.assertEqual(len(git("ls-tree", third).splitlines()), 3)
+
+
+class TheWorkflow(unittest.TestCase):
+    def test_the_upload_has_a_path_it_accepts(self):
+        """The first real run collected everything and lost it here: upload-artifact refuses a path with '..'."""
+        text = (Path(__file__).parents[2] / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+        steps = [s for s in text.split("\n      - ") if s.startswith("uses: actions/upload-artifact")]
+        paths = [line.split("path:")[1].split("#")[0] for s in steps for line in s.splitlines() if "path:" in line]
+        self.assertTrue(paths)
+        self.assertFalse([p for p in paths if ".." in p])
 
 
 class TheSky(unittest.TestCase):

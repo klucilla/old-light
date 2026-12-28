@@ -70,15 +70,15 @@ def blur(a: np.ndarray, stars: np.ndarray) -> float:
     return float(np.median(small) / 2.6) if len(small) else 3.0
 
 
-def rest(p: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, dict]:
-    """How much brighter p is than r says it should be, in units of the noise at that brightness."""
+def rest(p: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
+    """How much brighter p is than r says it should be: in units of the noise at that brightness, and as it is. Then p, made even."""
     from scipy import ndimage
 
     sp, sr = images(p), images(r)
     move, stars, scatter = shift(sp, sr)
     info = {"stars": stars, "scatter": round(scatter, 1)}
     if stars < 6 or scatter > 6:
-        return np.full(p.shape, np.nan), info | {"fits": False}
+        return p, p, p, info | {"fits": False}
     moved = ndimage.shift(r, move[::-1], order=1, mode="constant", cval=np.nan)
     hole = ~np.isfinite(moved)
     moved[hole] = np.nanmedian(moved)
@@ -102,22 +102,53 @@ def rest(p: np.ndarray, r: np.ndarray) -> tuple[np.ndarray, dict]:
     wide_noise = [1.4826 * np.median(np.abs(d.flat[i])) for i in parts[:-1]] + [1.4826 * np.median(np.abs(d.flat[i])) for i in last]
     noise = np.interp(b, level, np.maximum.accumulate(np.maximum(wide_noise, 1e-6)))
     z = d / noise
-    z[hole] = np.nan
-    return z, info | {"fits": True, "sigma": round(wide, 1)}
+    z[hole] = d[hole] = np.nan
+    return z, d, a, info | {"fits": True, "sigma": round(wide, 1)}
 
 
-def score(z: np.ndarray, x: float, y: float, reach: float) -> tuple[float, float]:
-    """The highest peak within reach pixels of a place, and how far it is, in arcseconds."""
+def score(z: np.ndarray, x: float, y: float, reach: float) -> tuple[float, float, bool]:
+    """The highest point within reach pixels of a place, how far it is in arcseconds, and if it is a peak and not a slope."""
     r = int(np.ceil(reach))
     x0, y0 = int(round(x)), int(round(y))
     if min(x0, y0) - r < 0 or max(x0, y0) + r >= BOX:
-        return np.nan, np.nan
+        return np.nan, np.nan, False
     yy, xx = np.mgrid[y0 - r: y0 + r + 1, x0 - r: x0 + r + 1]
     part = np.where(np.hypot(xx - x, yy - y) <= reach, z[y0 - r: y0 + r + 1, x0 - r: x0 + r + 1], np.nan)
     if not np.isfinite(part).any():
-        return np.nan, np.nan
+        return np.nan, np.nan, False
     k = np.nanargmax(part)
-    return float(np.nanmax(part)), float(np.hypot(xx.flat[k] - x, yy.flat[k] - y) * PIXEL)
+    y1, x1 = yy.flat[k], xx.flat[k]
+    around = z[max(y1 - 4, 0): y1 + 5, max(x1 - 4, 0): x1 + 5]
+    return float(np.nanmax(part)), float(np.hypot(x1 - x, y1 - y) * PIXEL), bool(np.nanmax(part) >= np.nanmax(around))
+
+
+def response(even: np.ndarray, stars: np.ndarray, place: np.ndarray, mag: float) -> float:
+    """How high a star of this magnitude stands on this plate, from the catalogue stars of the field."""
+    high, mags = [], []
+    for x, y, _, m in stars:
+        lonely = np.sum((np.hypot(stars[:, 0] - x, stars[:, 1] - y) < 25) & (stars[:, 3] < m + 1.5)) == 1
+        v = score(even, x + place[0], y + place[1], 4)[0]
+        if lonely and np.isfinite(v):
+            high.append(v)
+            mags.append(m)
+    if len(mags) < 5:
+        return np.nan
+    order = np.argsort(np.abs(np.array(mags) - mag))[:9]
+    return float(np.median(np.array(high)[order]))
+
+
+def plant(p: np.ndarray, place: np.ndarray, stars: np.ndarray, which: int, spot: np.ndarray) -> np.ndarray:
+    """Copies a real star of the plate, with its dark sky taken off, to another place of the same plate."""
+    half = 22
+    x, y = np.round(stars[which, :2] + place).astype(int)
+    u, v = np.round(spot).astype(int)
+    stamp = p[y - half: y + half + 1, x - half: x + half + 1]
+    yy, xx = np.mgrid[-half: half + 1, -half: half + 1]
+    far = np.hypot(xx, yy)
+    stamp = np.where(far < half - 2, stamp - np.median(stamp[far > half - 6]), 0)
+    out = p.copy()
+    out[v - half: v + half + 1, u - half: u + half + 1] += stamp
+    return np.minimum(out, np.nanmax(p))
 
 
 def sky(ra: float, dec: float, faintest: float = 99) -> np.ndarray:
@@ -141,30 +172,38 @@ def anchor(p: np.ndarray, plate: dict, ra: float, dec: float) -> tuple[np.ndarra
     return shift(images(p), sky(ra, dec, plate["limit"] + 0.5))
 
 
-def compare(plate: dict, olds: list[dict], ra: float, dec: float, reach: float, planted=None) -> dict:
+def compare(plate: dict, olds: list[dict], ra: float, dec: float, reach: float, mag: float, planted: int | None = None) -> dict:
     """The plate against each older one. The score is the median, so one bad old plate cannot make or hide anything."""
     p = cutout(plate, ra, dec)
     place, tied, scatter = anchor(p, plate, ra, dec)
     if tied < 6 or scatter > 6:
         return {"fits": False, "why": "the plate cannot be tied to the catalogue", "tied": tied}
+    middle = (BOX - 1) / 2
+    stars = sky(ra, dec, plate["limit"] + 0.5)
     if planted is not None:
-        p = planted(p, place)
-    maps, infos = [], []
+        p = plant(p, place, stars, planted, place + middle)
+    maps, plain, infos = [], [], []
     for o in olds:
-        z, info = rest(p, cutout(o, ra, dec))
+        z, d, even, info = rest(p, cutout(o, ra, dec))
         infos.append(info | {"plate": o["plate"]})
         if info["fits"]:
             maps.append(z)
+            tall = response(even, stars, place, mag)  # the two are smoothed alike, so each old plate has its own scale
+            plain.append(d / tall)
     if len(maps) < 2:
         return {"fits": False, "why": "fewer than 2 other plates fit", "tied": tied, "olds": infos}
-    z = np.nanmedian(maps, axis=0)
-    middle = (BOX - 1) / 2
-    mine, off = score(z, middle + place[0], middle + place[1], reach / PIXEL)
+    import warnings
+
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # the corners that no old plate covers
+        z, d = np.nanmedian(maps, axis=0), np.nanmedian(plain, axis=0)
+    part, _, top = score(d, middle + place[0], middle + place[1], reach / PIXEL)
+    mine, off, peak = score(z, middle + place[0], middle + place[1], reach / PIXEL)
     # The same question at 400 places of the same plate, at least an arcminute away
     dice = np.random.default_rng(1895)
     spots = dice.uniform(EDGE, BOX - EDGE, (1200, 2))
     spots = spots[np.hypot(*(spots - middle).T) > 60 / PIXEL][:400]
     others = np.array([score(z, x, y, reach / PIXEL)[0] for x, y in spots])
     others = others[np.isfinite(others)]
-    return {"fits": True, "place": place, "tied": tied, "moved": round(float(np.hypot(*place) * PIXEL), 1), "score": round(mine, 1), "off": round(off, 1), "neighbours": len(others), "higher": int((others >= mine).sum()),
+    return {"fits": True, "place": place, "tied": tied, "moved": round(float(np.hypot(*place) * PIXEL), 1), "score": round(mine, 1), "off": round(off, 1), "peak": peak, "part": round(part, 3), "part_peak": top, "neighbours": len(others), "higher": int((others >= mine).sum()),
             "false5": int((others >= 5).sum()), "used": len(maps), "olds": infos, "map": z, "picture": p}

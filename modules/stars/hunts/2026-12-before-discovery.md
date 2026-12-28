@@ -67,3 +67,13 @@ With the same limits:
 - **Before:** the same place on plates taken from 1 to 15 years earlier, when there was no supernova. Each takes its turn as if it were the plate of the window.
 
 We report how often both pass. A third check is the size of the hunt itself: an image on a plate from more than a month before the discovery would be as strange as one on an old plate, because these explosions rise in 2 to 3 weeks.
+
+## Changes after the first commit
+
+**On the answer key only, before opening any other supernova.** The first version saw SN 1895B on the three plates of July (39, 60 and 50 times the noise) and nothing on 2 and 4 June. But it also passed on b13298 (12 May 1895) and b11199 (1894), where the pictures show only the rim of the galaxy, a little wider on that plate. And in the middle of the galaxy the noise is so high that the test is blind. So:
+
+- **A peak, not a slope.** The highest point must be a true peak, not the side of something outside the circle.
+- **A second way to pass, "grew".** The difference is measured in units of a star with the magnitude of the list, using the stars of the same plate. The place must be higher than on every older plate of the same place, by at least 5 times their usual scatter. It needs at least 5 older plates.
+- The first way is now called "new". A plate passes by either. Both have their false alarm measured on the older plates, each judged against the others.
+
+After the change: 3 of 3 plates of July pass, 0 of the 4 earlier plates that could be tested, 0 of 8 older ones. i12756 and i12577 are too shallow to be tied to the catalogue, so they were not tested. This is the version used for all the others.

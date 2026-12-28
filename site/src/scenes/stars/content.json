@@ -1,9 +1,9 @@
 {
   "name": { "en": "Stars", "pt": "Estrelas" },
   "question": { "en": "What has this star done in 130 years?", "pt": "O que esta estrela fez em 130 anos?" },
-  "examples": ["t-coronae-borealis", "supernova-1987a", "su-tauri", "fu-orionis", "chi-cygni"],
+  "examples": ["t-coronae-borealis", "supernova-1987a", "supernova-1979c", "su-tauri", "fu-orionis", "chi-cygni"],
   "hunt": {
-    "searched": 488,
+    "searched": 491,
     "what": { "en": "stars", "pt": "estrelas" },
     "record": "modules/stars/README.md"
   }

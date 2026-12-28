@@ -1,0 +1,45 @@
+id: planets-digits
+module: planets
+status: possible-error
+date: 2026-12-28
+claim: 'Six planets in two catalogs have a number with one wrong digit or with the decimal point in the wrong place. In Exoplanet.eu: BEBOP-3 b, HD 134113 b, SCR J1214-2345 b, WASP-63 b and Ross 458 c. In the Open Exoplanet Catalogue: WASP-91 b.'
+data:
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-28
+    detail: 'BEBOP-3 (AB)b (orbital_period 347.0 +6.2 -7.6), HD 134113 b (eccentricity 0.0891 ± 0.002), SCR J1214-2345 b (semi_major_axis 370.0), WASP-63 b (angular_distance 0.001739) and Ross 458 (AB)b (angular_distance 10.245614). Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Open Exoplanet Catalogue, its files on GitHub'
+    url: https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue
+    retrieved: 2026-12-28
+    detail: 'WASP-91.xml, period 1.798581 ± 0.000003 days'
+  - source: 'Baycroft et al. 2025, BEBOP-3 b'
+    url: https://arxiv.org/abs/2506.14615
+    retrieved: 2026-12-28
+    detail: 'Period 547.0 +6.2 -7.6 days. The catalog has the same two errors. The orbit and the mass of the stars in the same row of the catalog give about 529 days'
+  - source: 'Wilson et al. 2016, HD 134113 b'
+    url: https://arxiv.org/abs/1602.02749
+    retrieved: 2026-12-28
+    detail: 'Table 3, eccentricity 0.891 ± 0.002. The catalog has the same error. With 0.0891, the speed in the same row would give more than twice the mass in the row'
+  - source: 'Scholz 2021, SCR J1214-2345 B'
+    url: https://arxiv.org/abs/2103.00144
+    retrieved: 2026-12-28
+    detail: 'Separation of 3.5 arcseconds, at 10.77 parsecs. That is about 37 au. The row itself has 3.37 arcseconds and 10.773 parsecs, about 36 au'
+  - source: 'Hellier et al. 2012, WASP-63 b'
+    url: https://arxiv.org/abs/1204.5095
+    retrieved: 2026-12-28
+    detail: 'Orbit of 0.0574 au at 330 parsecs, the two numbers of the row. That is 0.000174 arcseconds'
+  - source: 'Goldman et al. 2010, Ross 458 C'
+    url: https://arxiv.org/abs/1002.2637
+    retrieved: 2026-12-28
+    detail: '102 arcseconds, 1168 au. The row has 1168 au and 11.7 parsecs, which give about 100 arcseconds'
+  - source: 'Anderson et al. 2017, WASP-91 b'
+    url: https://arxiv.org/abs/1701.03776
+    retrieved: 2026-12-28
+    detail: 'Period 2.798581 ± 0.000003 days. The orbit in the same file, 0.037 au, gives about 2.8 days'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'Not sent to the catalogs yet.'
+  - 'These are six separate slips. We count them as one find, to be careful.'
+  - 'We see the numbers and not how they were typed. "One wrong digit" is how it looks from outside.'
+  - 'For SCR J1214-2345 b and WASP-63 b the paper does not print the right number. We worked it out from the distance and the angle or the orbit.'
+  - 'We looked for somebody who had noticed: the list of errors in papers of NASA, the proposals of the Open Exoplanet Catalogue on GitHub, and ADS, planet by planet, reading titles and searching the text of the 11 most likely papers. We found nobody. Somebody may have told the catalogs in private.'

@@ -1,10 +1,11 @@
 /**
- * Four explosions that public photos had caught before anyone knew. All pictures are real, built by
+ * Five explosions that public photos had caught before anyone knew. All pictures are real, built by
  * modules/witness/witness/examples.py: a map of the sky with a known number of arcseconds per pixel.
  *
  * sn-1895b    four Harvard plates of 1895, one after the other, and the same sky today
  * abell-370   from a whole cluster of galaxies down to one, where the same explosion shows three times
  * sn-2008d    X-ray photons landing one by one, at the times and places Swift counted them
+ * sn-2020cxd  the film of the TESS satellite, in its own big pixels, over a photo of the galaxy: a star lights up
  * sn-1996cr   a galaxy with an exploded star in it. The page waits a little before showing where
  */
 import { bake, clamp, dot, fbm, glow, grain, inkRing, lay, mix, pixels, say, smooth, TAU } from '../../shared/paint';
@@ -358,7 +359,76 @@ async function hidden(s: Stage): Promise<SceneInstance> {
   };
 }
 
-const CASES: Record<string, (s: Stage) => Promise<SceneInstance>> = { 'sn-1895b': harvard, 'abell-370': lens, 'sn-2008d': flash, 'sn-1996cr': hidden };
+// ---- a star lights up ----
+/** `corner` is the first pixel, `column` and `row` one pixel to the side and one down, in arcseconds east and north of the star. */
+interface Film { size: number; per: number; corner: Pair; column: Pair; row: Pair; times: number[]; frames: string }
+type Pair = [number, number];
+const W2020 = {
+  en: { old: 'July 1935', galaxy: 'the galaxy, 85 years before', year: '2020', months: 'February', star: 'a star exploding', first: 'noticed only on February 19', film: 'filmed from space' },
+  pt: { old: 'julho de 1935', galaxy: 'a galáxia, 85 anos antes', year: '2020', months: 'fevereiro', star: 'uma estrela explodindo', first: 'só notada em 19 de fevereiro', film: 'filmado do espaço' },
+};
+
+async function lighting(s: Stage): Promise<SceneInstance> {
+  const d = tools(s), words = W2020[s.lang], pt = s.lang === 'pt';
+  const [plate, sky, film] = await Promise.all([photo('sn-2020cxd/plate.webp'), photo('sn-2020cxd/today.webp'), json<Film>('sn-2020cxd/film.json')]);
+  const v: View = { e: 0, n: 0, x: d.x, y: d.y, k: s.h / (s.wide ? 270 : 290) }, r = 30 * v.k, n = film.size;
+  const old = bake(s, (g) => (d.base(g, 'old'), d.place(g, 'old', plate, { w: 900, h: 420, step: 1 }, v), d.hush(g, 'old')));
+  const dim = bake(s, (g) => (d.base(g, 'new'), d.place(g, 'new', sky, { w: 1500, h: 700, step: 0.6 }, v, 0.55)));
+  const bytes = Uint8Array.from(atob(film.frames), (c) => c.charCodeAt(0));
+  // One little picture per step. Under 1.5 times the noise a pixel stays dark, and at 9 it is full
+  const steps = film.times.map((_, i) => pixels(n, n, (x, y, o) => {
+    const q = clamp((bytes[(i * n + y) * n + x]! / film.per - 1.5) / 7.5);
+    o[0] = 255 * Math.min(1, q * 2.4);
+    o[1] = 214 * Math.min(1, q * 1.5) + 30 * q;
+    o[2] = 120 * q;
+  }));
+  const [e0, n0] = film.corner, [ec, nc] = film.column, [er, nr] = film.row;
+  const tiles = (g: Ctx, image: CanvasImageSource, a: number) => {
+    if (a <= 0) return;
+    g.save();
+    g.globalAlpha = a;
+    g.globalCompositeOperation = 'lighter';
+    g.imageSmoothingEnabled = false; // the pixels of the satellite, as they are
+    g.transform(-ec * v.k, -nc * v.k, -er * v.k, -nr * v.k, v.x - e0 * v.k, v.y - n0 * v.k);
+    g.drawImage(image, -0.5, -0.5, n, n);
+    g.restore();
+  };
+  // First the galaxy in 1935, then the band opens and the film runs
+  const START = 2.8, PLAY = 9.5, END = START + PLAY + 3.7, LIT = film.times.findIndex((t) => t > 58896.17); // 17 February, 04:00
+  const clock = (t: number) => (s.still ? END - 1.5 : t % END);
+  const open = s.wide ? 0.59 : 0.17;
+  return {
+    drawOld: (g, f) => {
+      lay(g, s, old);
+      d.ring(g, 'old', d.x, d.y, r, 0.9, 0.8);
+      d.words(g, 'old', f.p, words.old, words.galaxy);
+    },
+    drawNew: (g, f) => {
+      const c = clock(f.t), at = clamp((c - START) / PLAY) * (steps.length - 1), i = Math.floor(at), mixed = smooth(0.55, 1, at - i), out = s.still ? 1 : 1 - smooth(END - 0.6, END, c);
+      lay(g, s, dim);
+      tiles(g, steps[i]!, (1 - mixed) * out);
+      if (steps[i + 1]) tiles(g, steps[i + 1]!, mixed * out);
+      if (s.wide) d.hush(g, 'new');
+      const seen = smooth(LIT + 0.5, LIT + 2, at) * out;
+      d.ring(g, 'new', d.x, d.y, r, seen);
+      if (seen > 0) {
+        g.save();
+        g.globalAlpha = seen;
+        g.shadowColor = NIGHT;
+        g.shadowBlur = 8;
+        say(g, words.star, d.x, d.y + r + (s.wide ? 30 : 22), `800 ${s.wide ? 19 : 14}px ${MODERN}`, WHITE, 'center');
+        g.restore();
+      }
+      const when = new Date((film.times[Math.round(at)]! - 40587) * 864e5), day = when.getUTCDate(), hour = `${when.toISOString().slice(11, 16)} UTC`;
+      d.words(g, 'new', f.p, pt ? `${day} de ${words.months} de ${words.year}` : `${words.months} ${day}, ${words.year}`, s.still || c > START + PLAY + 0.4 ? words.first : `${words.film}, ${hour}`);
+      d.credit(g, 'new', LEGACY);
+    },
+    path: (t) => mix(0.965, open, smooth(1.5, 2.9, clock(t)) - smooth(END - 1, END, clock(t))),
+    rest: open,
+  };
+}
+
+const CASES: Record<string, (s: Stage) => Promise<SceneInstance>> = { 'sn-1895b': harvard, 'abell-370': lens, 'sn-2008d': flash, 'sn-1996cr': hidden, 'sn-2020cxd': lighting };
 export default (s: Stage): Promise<SceneInstance> => {
   const make = CASES[s.example];
   if (!make) throw new Error(`No drawing for ${s.example}`);

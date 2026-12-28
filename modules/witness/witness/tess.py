@@ -3,6 +3,7 @@
 Only a small square of the film is asked from TESScut, and it is thrown away once measured. The place of the supernova
 in the last days of the film stays closed until the cut is written: `last_hours` refuses to open it before that.
 """
+import http.client
 import io
 import json
 import re
@@ -33,7 +34,7 @@ def ask(url: str) -> bytes:
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=600) as r:
                 return r.read()
-        except OSError:
+        except (OSError, http.client.HTTPException):
             if wait is None:
                 raise
             time.sleep(wait)
@@ -79,7 +80,7 @@ def point_shape(f: Film, sector: int) -> np.ndarray:
     if not kept.exists():
         kept.parent.mkdir(parents=True, exist_ok=True)
         kept.write_text(json.dumps(sorted(set(re.findall(r'href="([^"]*\.fits)"', ask(folder).decode())))))
-    names = json.loads(kept.read_text())
+    names = [n for n in json.loads(kept.read_text()) if re.match(r"tess\d+-prf-\d", n)]  # one folder also has files of another kind
     near = min(names, key=lambda n: np.hypot(*(np.array(re.search(r"row(\d+)-col(\d+)", n).groups(), float) - (f.row, f.column))))
     path = kept.with_name(near)
     if not path.exists():
@@ -102,9 +103,9 @@ def pause(t: np.ndarray, end: float) -> float | None:
 
 
 def spots(f: Film) -> np.ndarray:
-    """Control spots (column, row): every 3 pixels, 5 or more away from the asked place."""
-    g = np.arange(2, SIZE - 2, 3)
-    all_ = np.array([(x, y) for y in g for x in g])
+    """Control spots (column, row): every 3 pixels, 5 or more away from the asked place, with their 5 by 5 pixels on the detector."""
+    g, seen = np.arange(2, SIZE - 2, 3), np.isfinite(f.flux).any(0)
+    all_ = np.array([(x, y) for y in g for x in g if seen[y - 2:y + 3, x - 2:x + 3].all()])
     return all_[np.hypot(all_[:, 0] - f.x, all_[:, 1] - f.y) >= 5]
 
 

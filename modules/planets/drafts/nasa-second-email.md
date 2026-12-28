@@ -27,6 +27,14 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 | Kepler-539 b | pl_rvamp 132.3, Mancini et al. 2016 | About 38 m/s for 0.97 Jupiter masses |
 | HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.97. Trifonov et al. 2022 describe a typo in the same table, for HD 33142 c |
 
+**3. One value on the wrong row**
+
+- TIC 279401253 c has pl_ratdor 75.2. In the table of [Bozhilov et al. 2023](https://arxiv.org/abs/2302.10838) that is the second fit of planet b. The first one, 71.9, is on your row of planet b. The paper gives none for planet c, and its orbit and star give about 120.
+
+**4. A distance that its source has corrected**
+
+- Gl 725 B has sy_dist 6.842357, credited to TICv8. The parallax on the same page, 285.2 mas, gives 3.51 parsecs, and Gl 725 A is listed at 3.5214. The files of TIC 7, 8 and 8.1 have 6.8423567 for TIC 392572237. The version now at MAST has 3.52247, after the correction of duplicate entries in [Paegert et al. 2021](https://arxiv.org/abs/2108.04778). [Ould-Elhkim et al. 2026](https://arxiv.org/abs/2601.22815) give 3.5231 ± 0.0003.
+
 We may have misread a definition. If so, we would like to know and will correct our notes.
 
 These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.

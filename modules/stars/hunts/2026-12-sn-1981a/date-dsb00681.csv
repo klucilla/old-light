@@ -1,0 +1,37 @@
+plate,day,asteroid,mag,nearest_arcsec,seen,chance,tied,good_tie,sha256
+dsb00681,day before,Vesta,6.6,153.47187,False,0.001,6,True,fba9667660d30d25
+dsb00681,day before,Mandeville,12.2,156.743318,False,0.001,5,False,e73f120696ba633b
+dsb00681,day before,Isis,12.2,185.161828,False,0.001,5,False,9569d8ab09c1b897
+dsb00681,day before,Aemilia,12.5,277.02757,False,0.001,3,False,55133dd236f3fd71
+dsb00681,day before,2014 SR339,13.3,57.999098,False,0.001,7,True,4825c060010808e9
+dsb00681,day before,Hedda,13.5,200.358451,False,0.002,8,True,61bcd8169ef5b262
+dsb00681,day before,Chicago,13.5,92.163242,False,0.002,9,True,23660eaa97b9a7f3
+dsb00681,day before,Antiope,13.9,301.134193,False,0.001,4,False,909b418a3dd4c584
+dsb00681,day before,May,14.0,222.934827,False,0.001,4,False,8a88204667730ae6
+dsb00681,day before,Cremona,14.1,127.127884,False,0.001,6,True,18be0fc909645edd
+dsb00681,day before,Bruchsalia,14.1,81.872501,False,0.001,6,True,9f77e4038ac90c7f
+dsb00681,day before,Jena,14.2,157.72442,False,0.002,10,True,cc77ea07e20bdbbe
+dsb00681,date,Vesta,6.6,7.46597,True,0.001,5,False,8cc1c8b3eac1ce89
+dsb00681,date,Mandeville,12.2,6.88873,True,0.001,5,False,1d9cc34a815481d8
+dsb00681,date,Isis,12.2,7.021478,True,0.001,4,False,7d06fe5253429b12
+dsb00681,date,Aemilia,12.5,6.107913,True,0.002,5,False,ad0f354340965840
+dsb00681,date,Hedda,13.5,5.020071,True,0.002,8,True,a0c196e67817bcf5
+dsb00681,date,Chicago,13.6,3.23695,True,0.001,7,True,284cffd642e0f9ad
+dsb00681,date,Antiope,13.9,6.871449,True,0.001,3,False,0e6d70dd3e259a64
+dsb00681,date,May,14.0,136.570142,False,0.001,5,False,adef6c2f48b154fd
+dsb00681,date,Cremona,14.1,177.268329,False,0.001,0,False,8ad92b67d74744d9
+dsb00681,date,Bruchsalia,14.1,273.117803,False,0.001,4,False,f355c4906bf97349
+dsb00681,date,Jena,14.2,103.709571,False,0.002,8,True,5d37d7c8c5d29ecb
+dsb00681,date,Susanna,14.4,131.355291,False,0.002,8,True,782138d75ef144b4
+dsb00681,day after,Vesta,6.6,451.832178,False,0.001,8,True,58bb333e8e354761
+dsb00681,day after,Mandeville,12.2,72.876696,False,0.001,9,True,058a2881e15162fe
+dsb00681,day after,Isis,12.2,368.256701,False,0.001,4,False,f8247e688a1f870c
+dsb00681,day after,Aemilia,12.5,75.87686,False,0.001,6,True,f7682094bd9cc9e3
+dsb00681,day after,Hedda,13.5,317.016538,False,0.001,0,False,fbd57d8578dc8dd5
+dsb00681,day after,Chicago,13.5,237.967547,False,0.001,6,True,cd21b112b09b30f5
+dsb00681,day after,Antiope,13.9,115.834141,False,0.001,0,False,9f4a3ccf406695a7
+dsb00681,day after,May,14.0,335.653129,False,0.001,6,True,d7d433db74f83959
+dsb00681,day after,Cremona,14.1,385.486836,False,0.001,0,False,3c85ae2be3813f68
+dsb00681,day after,Bruchsalia,14.1,295.905085,False,0.001,3,False,9c4c657b15fa4810
+dsb00681,day after,Jena,14.2,167.113211,False,0.001,5,False,5b090d40df47e166
+dsb00681,day after,Susanna,14.4,121.442147,False,0.001,7,True,7566170293146c6f

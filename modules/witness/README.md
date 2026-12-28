@@ -7,9 +7,10 @@ Who photographed the explosion without knowing? Given an explosion, this module 
 | Hunt | Searched | Candidates | Rule and result | Everything we searched |
 | --- | --- | --- | --- | --- |
 | 1. Public ZTF photos from before the first record | 50 supernovas | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
-| 2. Films of the TESS satellite that end just before the first record | 1 of 113, SN 2020cxd, which was already one of the 50 | 0 | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the list](hunts/tess-films-list.csv) |
+| 2. Films of the TESS satellite that end just before the first record | 29 of 113. The other 84 films are blind, because of scattered light. SN 2020cxd was already one of the 50 | 0. The films show 6 supernovas before their first record, all already published | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the false alarms](hunts/tess-films-controls.csv), [the list](hunts/tess-films-list.csv) |
+| 3. Public ZTF photos of supernovas that another telescope recorded first | None yet. The list has 123, out of the next 250 nearest. No photo of them has been opened | Not searched yet | [Rule](hunts/nearby-supernovas-2.md) | [The list](hunts/nearby-supernovas-2-list.csv) |
 
-Each rule had its own commit before we looked. Confirmed by other people so far: 0.
+Each rule had its own commit before we looked. Searched in all: 78 supernovas. Confirmed by other people so far: 0.
 
 ## Answer key: SN 2023ixf
 
@@ -34,6 +35,7 @@ Public photos that had the explosion before anyone said so. Nothing here is our 
 | Abell 370 | December 2010 minus December 2015: three points around one galaxy, 7.3, 13.5 and 5.1 times the noise | The same three points (Chen et al. 2022) |
 | SN 2008D | 677 X-rays in 10 minutes on 9 January 2008, against 1 on 6 January | The flash of Soderberg et al. 2008. Here the first photo and the discovery are the same observation |
 | SN 1996cr | A dot in the red light of hydrogen in April 1999, 21 times redder than the typical one of the 34 around it | Bauer et al. 2008. In 2025 there are two dots at the place, and we could not tell which one it is |
+| SN 2020cxd | The TESS film in steps of 3 hours: quiet until 16 February 2020, new light from 17 February, 7.7 times the noise at 04:45 UTC and 9.5 at 07:45 | [skydex](https://github.com/macrogrants/skydex), by Josh Ludan, had it two days before us. First record on 19 February, 12:44 UTC |
 
 ## Run it
 
@@ -44,9 +46,10 @@ uv run pytest -m live                  # the same question, asked to the archive
 uv run python -X utf8 -m witness.archives   # asks the 54 archives that share the ObsTAP index
 uv run python -X utf8 -m witness.build      # downloads the frames and draws the photos for the site
 uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of the globe
-uv run python -X utf8 -m witness.examples   # the four other known cases of the parade
+uv run python -X utf8 -m witness.examples   # the five other known cases of the parade
 uv run python -X utf8 -m witness.hunt judge # hunt 1. The other steps are at the top of witness/hunt.py
 uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
+uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of them can be stopped and started again
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -60,9 +63,10 @@ uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 | `witness/irsa.py` | Questions and downloads, IRSA archive (ZTF) |
 | `witness/photos.py` | Puts frames on one grid and measures the star |
 | `witness/archives.py` | Asks every ObsTAP archive. The answers are in `archives.json` |
-| `witness/examples.py` | Measures and draws SN 1895B, Abell 370, SN 2008D and SN 1996cr |
+| `witness/examples.py` | Measures and draws SN 1895B, Abell 370, SN 2008D, SN 1996cr and SN 2020cxd |
 | `witness/tns.py`, `witness/hunt.py` | Hunt 1: reads the TNS as a guest, and measures the ZTF photos |
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
+| `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 
@@ -73,11 +77,11 @@ uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 - IRSA, the archive that keeps them, cited as they ask in <https://irsa.ipac.caltech.edu/ack.html>. ZTF Image Service: <https://doi.org/10.26131/IRSA539>. This research has made use of the NASA/IPAC Infrared Science Archive, which is funded by the National Aeronautics and Space Administration and operated by the California Institute of Technology.
 - Hipparcos catalogue, the stars of the globe, cited as they ask in <https://www.cosmos.esa.int/web/hipparcos/catalogues>. Credit: ESA
 - Hosseinzadeh et al. 2023, <https://doi.org/10.3847/2041-8213/ace4c4>, and Hiramatsu et al. 2023, <https://doi.org/10.3847/2041-8213/acf299>: times and magnitudes only
-- DASCH, the Harvard plates of 1895, cited as they ask in <https://dasch.cfa.harvard.edu/citing/>. This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.
+- DASCH, the Harvard plates of 1895 and 1935, cited as they ask in <https://dasch.cfa.harvard.edu/citing/>. This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.
 - Hubble photos, from MAST, cited as they ask in <https://archive.stsci.edu/publishing/mission-acknowledgements>. This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. These observations are associated with program(s) 7273, 11591, 14038, 17731.
 - TESS films, cited as they ask in <https://archive.stsci.edu/publishing/mission-acknowledgements>. This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. The squares were cut by TESScut (Brasseur et al. 2019)
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
-- Color photos of NGC 5253 and NGC 2770: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
+- Color photos of NGC 5253, NGC 2770 and NGC 6395: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
 
 The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.

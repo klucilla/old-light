@@ -10,12 +10,13 @@
   "examples": [
     "sn-2023ixf",
     "sn-2008d",
+    "sn-2020cxd",
     "abell-370",
     "sn-1895b",
     "sn-1996cr"
   ],
   "hunt": {
-    "searched": 50,
+    "searched": 78,
     "what": {
       "en": "explosions",
       "pt": "explosões"

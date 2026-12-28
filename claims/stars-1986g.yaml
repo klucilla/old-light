@@ -27,7 +27,8 @@ reproduce: cd modules/stars; uv run --group build python -X utf8 -m stars.early_
 could_be_wrong:
   - >-
     It rests on one faint smudge on one plate, and a flaw in the glass can look like that. The image passes only the second of our two tests, because the galaxy behind it is bright. The same test
-    let one false image through in this hunt, and the eye removed it. Against a flaw, the image is round and falls 1.2 arcseconds
+    also passes on 3 of 327 old plates where there was no supernova, about 1 in 100, and once more in this hunt. The eye removed
+    all of them. We tested 97 plates from before the discoveries, so about one false image is expected among them, and this could be it. Against a flaw, the image is round and falls 1.2 arcseconds
     from the supernova on the later plate.
   - >-
     Somebody may have noticed it before. The visual reports of amateur groups, the logbook of the plate and the papers after 1995

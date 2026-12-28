@@ -1,0 +1,38 @@
+id: planets-nasa-old-distance
+module: planets
+status: possible-error
+date: 2026-12-28
+claim: 'NASA lists the star Gl 725 B, which has a planet, at 6.84 parsecs, about 22 light-years. That is an old number of the TESS Input Catalog, which later corrected it to 3.52. The star is about 11.5 light-years away.'
+data:
+  - source: 'NASA Exoplanet Archive, tables pscomppars and ps, Gl 725 B c'
+    url: https://exoplanetarchive.ipac.caltech.edu/overview/Gl%20725%20B
+    retrieved: 2026-12-28
+    detail: 'sy_dist 6.842357, with no error, credited to TICv8. In pscomppars, and on the page of the star, the parallax is 285.2 ± 2.5 mas, which gives 3.51 parsecs. The other star of the pair, Gl 725 A, is on the same page at 3.5214'
+  - source: 'Ould-Elhkim et al. 2026, the paper that NASA cites for the planet'
+    url: https://arxiv.org/abs/2601.22815
+    retrieved: 2026-12-28
+    detail: 'The star is at 3.5231 ± 0.0003 parsecs, from Gaia'
+  - source: 'TESS Input Catalog, versions 7 (2018), 8 (2019) and 8.1, files of the sky between +58 and +60 degrees'
+    url: https://archive.stsci.edu/tess/tic_ctl.html
+    retrieved: 2026-12-28
+    detail: 'TIC 392572237, column 80, the distance: 6.8423567 in the three, with no parallax. Versions 7 and 8 give no error for it. In versions 8 and 8.1 the same star is there a second time, as TIC 1717842912, from Gaia, at 3.52247. The file is tic_dec58_00N__60_00N.csv.gz, and it matches the md5 that MAST publishes: 2a648e7879c0b9d27e54e06b20c87df6 for version 8, cbe87f4373e7d5a56a993e732dbcfda4 for version 8.1'
+  - source: 'TESS Input Catalog, the version at MAST today'
+    url: https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html
+    retrieved: 2026-12-28
+    detail: 'TIC 392572237 has 3.52247 parsecs and a parallax of 283.862 mas, and TIC 1717842912 is marked as a duplicate of it'
+  - source: 'Paegert et al. 2021, versions 8.1 and 8.2 of the TESS Input Catalog'
+    url: https://arxiv.org/abs/2108.04778
+    retrieved: 2026-12-28
+    detail: 'Section 3.1.2 explains the correction: some stars were in the catalog twice, once with the older numbers and once from Gaia, and the authors joined them'
+  - source: 'Gaia DR2 and DR3'
+    url: https://gea.esac.esa.int/archive/
+    retrieved: 2026-12-28
+    detail: 'Parallax 283.86 ± 0.11 mas in DR2 and 283.838 ± 0.029 mas in DR3. Both give 3.52 parsecs'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'Not sent to NASA yet.'
+  - 'This is an old value and not a slip of NASA. The makers of the TESS Input Catalog found the problem in their own catalog and corrected it. What we did not find is anybody saying that the copy at NASA still has the old number.'
+  - 'We do not know how the TESS Input Catalog got 6.84 in 2018.'
+  - 'NASA cites version 8, and its number is the one of versions 8 and 8.1. It may be keeping one version for all its stars on purpose.'
+  - 'Only the distance is wrong. The numbers of the planet do not use it.'
+  - 'We looked for somebody who had noticed: the notes on the page of the star, the list of errors in papers of NASA, and ADS with the name of the star and of the catalog. Nothing. Somebody may have told NASA in private.'

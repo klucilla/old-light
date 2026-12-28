@@ -1,0 +1,43 @@
+paper,name,notice,published,planets,read,result,note
+2013ApJ...776...10W,Wang et al. 2013,10.1088/0004-637x/778/1/84,2013-11-6,PH2 b,page,no number changed,tables 3 and 4 printed again; the row of PH2 b is equal in the two
+2013ApJ...778..185M,Masuda et al. 2013,10.1088/0004-637x/793/1/67,2014-9-5,KOI-94 c; KOI-94 d; KOI-94 e,page,changed,orbit in star radii and period of KOI-94 c and e; small
+2016ApJ...820..112K,Kipping et al. 2016,10.3847/0004-637x/822/2/118,2016-5-10,Kepler-167 b; Kepler-167 c; Kepler-167 d; Kepler-167 e,page,no number changed,an author was missing
+2009ApJ...707..167S,Southworth et al. 2009,10.1088/0004-637x/723/2/1829,2010-10-26,WASP-18 b,page,"withdrawn, no new number",the clock was 85 s late: the time of the transit and the period of the paper should not be used
+2013Natur.494..452B,Barclay et al. 2013,10.1038/nature12067,2013-4,Kepler-37 b; Kepler-37 c; Kepler-37 d,,not read,"the site of Nature was off the air, error 503"
+2024MNRAS.528.1930K,Kang et al. 2024,10.1093/mnras/stae1429,2024-6-14,HAT-P-19 b; HAT-P-51 b; HAT-P-55 b; HAT-P-65 b,page,no number changed,the time of transit of HAT-P-65 b had a wrong digit
+2023MNRAS.522..582R,Rathcke et al. 2023,10.1093/mnras/stad1411,2023-5-11,WASP-101 b,page,no number changed,acknowledgement
+2019AJ....158..165M,Mayo et al. 2019,10.3847/1538-3881/ab5e5e,2020-1-1,Kepler-538 b,page,changed,distance to the star of Kepler-538 b
+2020NatAs...4..399S,Staab et al. 2020,10.1038/s41550-020-1074-7,2020-3-13,DMPP-1 b; DMPP-1 c; DMPP-1 d; DMPP-1 e,,not read,"the site of Nature was off the air, error 503"
+2020ApJS..246...11F,Feng et al. 2020,10.3847/1538-4365/ab7451,2020-3-1,GJ 180 b; GJ 180 d; GJ 229 A c; GJ 229 b; GJ 3082 b; GJ 422 b; GJ 433 b; GJ 433 c; GJ 433 d,page,no number changed,whether telescopes could see two of the planets
+2024MNRAS.533..109G,Gill et al. 2024,10.1093/mnras/stae1804,2024-8-7,TOI-2447 b,page,no number changed,a letter in the title
+2014ApJ...784...14K,Kostov et al. 2014,10.1088/0004-637x/787/1/93,2014-5-6,Kepler-413 b,page,no number changed,how fast the axis of the planet turns
+2023MNRAS.524.1113S,Sha et al. 2023,10.1093/mnras/stad2924,2023-9-29,TOI-2000 b; TOI-2000 c,page,no number changed,a word in the title
+2024MNRAS.531.4464D,Dalal et al. 2024,10.1093/mnras/stae2228,2024-10-4,HD 48948 b; HD 48948 c; HD 48948 d,page,changed,"temperature of the three planets and eccentricity of c and d; the first version was read later on the same day, in the open copy of the University of St Andrews"
+2022AJ....164..115N,Newton et al. 2022,10.3847/1538-3881/acb589,2023-2-28,TOI-2048 b,page,changed,size of TOI-2048 b
+2022MNRAS.517.4447A,Alves et al. 2022,10.1093/mnras/stae2795,2024-12-20,NGTS-21 b,page,no number changed,affiliations
+2014MNRAS.443.2391M,Mancini et al. 2014,10.1093/mnras/stw1991,2016-8-9,Qatar-2 b,page,no number changed,"a date and the turning of the star; the tilt stayed ""very similar"""
+2023MNRAS.526.4725O,Özdönmez et al. 2023,10.1093/mnras/stad3567,2023-11-27,NN Ser c; NN Ser d,page,no number changed,other rows of the table; none of the quantities of our list for the planets
+2021AJ....162..154D,Dalba et al. 2021,10.3847/1538-3881/ac9e51,2022-11-30,Kepler-1704 b,page,changed,time of the transit; the other numbers of Kepler-1704 b moved in the last digit
+2012MNRAS.427.1877C,Cappetta et al. 2012,10.1093/mnras/staa1912,2020-7-28,WTS-1 b,page,no number changed,two tables were not linked
+2012MNRAS.427.1877C,Cappetta et al. 2012,10.1093/mnras/stu1662,2014-9-15,WTS-1 b,page,no number changed,position of the star in the sky
+2013ApJ...774...54S,Sanchis-Ojeda et al. 2013,10.1088/0004-637x/783/1/64,2014-2-13,Kepler-78 b,page,no number changed,"name of the planet, and how the light was normalized"
+2022AJ....164..215B,Bouma et al. 2022,10.3847/1538-3881/acda92,2023-6-29,KOI-7368 b; KOI-7913 b; Kepler-1643 b,page,no number changed,a point missing in a figure
+2026ApJ..1004..172L,Liu et al. 2026,10.3847/1538-4357/ae8518,2026-7-17,2MASS J0249-0557 c,page,no number changed,a citation
+2023Natur.622..255N,Naponiello et al. 2023,10.1038/s41586-023-06748-4,2023-10-20,TOI-1853 b,,not read,"the site of Nature was off the air, error 503"
+2009ApJ...691.1265L,Luhman et al. 2009,10.1088/0004-637x/720/2/1781,2010-8-25,FU Tau b,page,no number changed,"brightness of FU Tau b, which is not in our list of quantities"
+2011PASJ...63..287F,Fukui et al. 2011,10.1093/pasj/63.2.473,2011-4-25,WASP-5 b,extract,not read,the public extract speaks only of affiliations and the page is not free
+2009ApJ...692L.100J,Johnson et al. 2009,10.1088/2041-8205/712/1/l122,2010-3-5,WASP-10 b,page,no number changed,time of the transit of WASP-10 b
+2023ApJS..265...50C,Cañas et al. 2023,10.3847/1538-4365/acfb7e,2023-10-1,KOI-2513.01,page,no number changed,"rows of two tables, of other stars"
+2013ApJ...772L..15R,Rameau et al. 2013,10.1088/2041-8205/776/1/l17,2013-9-30,HD 95086 b,page,no number changed,authors were missing
+2023MNRAS.526L.111G,Galazutdinov et al. 2023,10.1093/mnrasl/slae027,2024-3-29,TOI-1408 b,page,changed,"all the numbers of TOI-1408 b, by little"
+2011AJ....141..179C,Chan et al. 2011,10.1088/0004-6256/144/3/90,2012-8-16,HAT-P-3 b,page,changed,"numbers of WASP-12 b, by a tenth of the error or less; NASA cites the paper for HAT-P-3 b"
+2019NatAs...3.1099G,Günther et al. 2019,10.1038/s41550-019-0889-6,2019-8-15,TOI-270 b; TOI-270 c; TOI-270 d,,not read,"the site of Nature was off the air, error 503"
+2020NatAs...4.1148J,Jenkins et al. 2020,10.1038/s41550-020-01252-5,2020-10-13,LTT 9779 b,,not read,"the site of Nature was off the air, error 503"
+2020Natur.582..497P,Plavchan et al. 2020,10.1038/s41586-020-2516-1,2020-7-15,AU Mic b,,not read,"the site of Nature was off the air, error 503"
+2021AJ....162...54H,Hedges et al. 2021,10.3847/1538-3881/ac2d32,2021-11-17,TOI-1807 b; TOI-2076 b; TOI-2076 c; TOI-2076 d,page,no number changed,authors were missing
+2021AJ....162...54H,Hedges et al. 2021,10.3847/1538-3881/ac4477,2022-2-23,TOI-1807 b; TOI-2076 b; TOI-2076 c; TOI-2076 d,page,changed,sizes of TOI-2076 and TOI-1807: the answer key
+2022A&A...657A..52B,Barros et al. 2022,10.1051/0004-6361/202142196e,2022-1-27,WASP-103 b,page,no number changed,an author was missing
+2016ApJ...820...39J,Jontof-Hutter et al. 2016,10.3847/1538-4357/aa8d19,2017-11-1,Kepler-105 c; Kepler-26 b; Kepler-26 c; Kepler-29 b; Kepler-29 c; Kepler-307 b; Kepler-307 c; Kepler-60 b; Kepler-60 c; Kepler-60 d,page,no number changed,figures
+2016ApJ...820...39J,Jontof-Hutter et al. 2016,10.3847/1538-4357/abf653,2021-4-1,Kepler-105 c; Kepler-26 b; Kepler-26 c; Kepler-29 b; Kepler-29 c; Kepler-307 b; Kepler-307 c; Kepler-60 b; Kepler-60 c; Kepler-60 d,page,no number changed,whether the three planets of Kepler-60 swing together
+2014ApJ...780..123S,Suzuki et al. 2014,10.1088/0004-637x/788/1/97,2014-5-27,MOA-2008-BLG-379L b,page,changed,the summary had the numbers of MOA-2008-BLG-379L b in the wrong places; the table of the paper was right
+2024A&A...689A.185G,Godoy et al. 2024,10.1051/0004-6361/202453045e,2025-10,HR 2562 b,page,no number changed,an axis of a figure and the title of a column

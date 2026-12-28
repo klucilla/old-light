@@ -18,14 +18,26 @@ const MPC_BUILT = /submit[_][$%{<]/i;
 
 // https://www.wis-tns.org/content/tns-newsfeed: everything that writes is under api, then set. Searches are under get.
 // https://www.wis-tns.org/content/tns-getting-started gives the practice site, https://sandbox.wis-tns.org.
+// Data files have thousands of letters and digits with no space. The names before the address are looked for only from where
+// a word starts, or by hand in hostBefore: a pattern that tries again at every letter takes minutes there.
 const TNS_WRITE =
-  /(?:([a-z0-9.-]+)\/+)?api\/+(?:set(?![a-z0-9])(?:\/+[a-z0-9-]+)?|bulk[-]report(?!-reply)|file[-]upload)|bulk[-]report(?!-reply|s)|prop[-]period/gi;
-const TNS_HOST = /(?:[a-z0-9-]+\.)*wis-tns\.(?:org|weizmann\.ac\.il)|(?:[a-z0-9-]+)-tns\.weizmann\.ac\.il/gi;
+  /api\/+(?:set(?![a-z0-9])(?:\/+[a-z0-9-]+)?|bulk[-]report(?!-reply)|file[-]upload)|bulk[-]report(?!-reply|s)|prop[-]period/gi;
+const TNS_HOST = /(?:(?<![a-z0-9-]\.?)(?:[a-z0-9-]+\.)+)?wis-tns\.(?:org|weizmann\.ac\.il)|(?<![a-z0-9-])[a-z0-9-]+-tns\.weizmann\.ac\.il/gi;
 const PRACTICE = /^sandbox[.-]/i;
 
 const decode = (s) => s.replace(/%([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
 /** The same text as a program would join it: no quotes, plus signs, spaces, line breaks or escapes between the pieces. */
 const joined = (s) => decode(s).replace(/\\u002f/gi, '/').replace(/["'`+\s\\^]/g, '');
+
+/** The name of the site just before the address that starts at `at`, or an empty text. */
+function hostBefore(text, at, from = 0) {
+  let end = at;
+  while (end > from && text[end - 1] === '/') end--;
+  if (end === at) return '';
+  let start = end;
+  while (start > from && /[a-z0-9.-]/i.test(text[start - 1])) start--;
+  return text.slice(start, end);
+}
 
 function mpc(text) {
   const whole = [text, decode(text)];
@@ -37,10 +49,14 @@ function mpc(text) {
 function tns(text) {
   for (const t of [text, decode(text), joined(text)]) {
     const hosts = t.match(TNS_HOST) ?? [];
-    for (const [found, host = ''] of t.matchAll(TNS_WRITE)) {
-      if (PRACTICE.test(host) && /tns/i.test(host)) continue; // this very address is the practice site
+    let from = 0;
+    for (const match of t.matchAll(TNS_WRITE)) {
+      const [found] = match, host = /^api/i.test(found) ? hostBefore(t, match.index) : '';
+      const whole = host === hostBefore(t, match.index, from); // false when the last find ends inside this name
+      from = match.index + found.length;
+      if (whole && PRACTICE.test(host) && /tns/i.test(host)) continue; // this very address is the practice site
       if (/tns/i.test(host)) return 'the address of the Transient Name Server that receives real reports';
-      const clearly = /bulk[-]report|prop[-]period/i.test(found);
+      const clearly = /bulk[-]report|prop[-]period/i.test(host + found);
       if (!clearly && !hosts.length) continue; // some other service with the same words
       if (!hosts.length || hosts.some((h) => !PRACTICE.test(h))) return 'the part of the Transient Name Server API that receives real reports';
     }

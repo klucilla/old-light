@@ -54,11 +54,11 @@ NASA Exoplanet Archive,distance,WASP-103 b,0.427,already known,distances of the 
 NASA Exoplanet Archive,distance,Kepler-1640 b,2.29,already known,distances of the TESS Input Catalog,
 NASA Exoplanet Archive,distance,GJ 411 b,2.23,already known,distances of the TESS Input Catalog,
 NASA Exoplanet Archive,distance,HD 95735 c,2.23,already known,distances of the TESS Input Catalog,
-NASA Exoplanet Archive,distance,Kepler-756 b,0.45,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Kepler-756 b,0.45,mixed,"an older distance, from a model of the star in Morton et al. 2016, beside a parallax of Gaia DR2",https://arxiv.org/abs/1605.02825
 NASA Exoplanet Archive,distance,Kepler-1406 b,0.46,already known,distances of the TESS Input Catalog,
 NASA Exoplanet Archive,distance,Kepler-1644 b,0.496,already known,distances of the TESS Input Catalog,
 NASA Exoplanet Archive,distance,HATS-12 b,1.99,already known,distances of the TESS Input Catalog,
-NASA Exoplanet Archive,distance,Gl 725 B c,1.95,already known,distances of the TESS Input Catalog,
+NASA Exoplanet Archive,distance,Gl 725 B c,1.95,possible error,planets-nasa-old-distance,https://arxiv.org/abs/2601.22815
 NASA Exoplanet Archive,mass,V1298 Tau e,0.0535,mixed,,
 NASA Exoplanet Archive,mass,V1298 Tau b,0.0663,mixed,,
 NASA Exoplanet Archive,mass,HD 99706 c,5.9,already known,"same table as HD 33142 c, whose mass Trifonov et al. 2022 call a typo. Nobody that we found names this row",https://arxiv.org/abs/1601.07595

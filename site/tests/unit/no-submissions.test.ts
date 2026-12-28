@@ -61,6 +61,15 @@ it('stops the tool with code 2 and says that nothing was sent', () => {
   expect(go(JSON.stringify({ tool_name: 'Bash', tool_input: { command: 'git status' } })).status).toBe(0);
 });
 
+// Data files are like this. The hook has 20 seconds, and after that it stops honest work.
+it.each(['a', '1.2-', 'a.', 'x-tns.', 'api/', 'wis-tns.', 'a.b/'])('answers at once about a long text without spaces, made of %s', (piece) => {
+  const long = piece.repeat(200_000 / piece.length);
+  const start = performance.now();
+  expect(run(`echo ${long}`)).toBeNull();
+  expect(run(`${long} ${STOPPED.at(-1)!}`)).toBeTruthy();
+  expect(performance.now() - start).toBeLessThan(2000);
+});
+
 it('no code in this repository carries such an address', () => {
   const files = execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0');
   const code = files.filter((f) => f && !isProse(f) && !/\.(gz|bin|mp4|webm|gif|avif|npy|npz|woff2?|lock)$/.test(f));

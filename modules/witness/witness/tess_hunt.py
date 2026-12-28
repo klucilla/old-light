@@ -6,9 +6,12 @@
     uv run python -m witness.tess_hunt fetch           # the films of the whole list
     uv run python -m witness.tess_hunt practice        # controls of the odd places of the list
     uv run python -m witness.tess_hunt judge           # controls of the even places, once, and the cut of the list
+    uv run python -m witness.tess_hunt open-bright     # the last hours of those up to magnitude 18, only after the cut has its own commit
+    uv run python -m witness.tess_hunt open-faint      # and of the others
 """
 import csv
 import json
+import subprocess
 import sys
 
 import numpy as np
@@ -87,6 +90,31 @@ def open_one(name: str) -> dict:
             "neighbors_that_pass": f"{int(passes(near, cut).sum())} of {len(near['score'])}", "planted_found": found, "searched": found[18.5] >= 0.5}
 
 
+def usable(f: tess.Film, e: tess.End) -> bool:
+    """Enough quiet days, enough last bins, and the 5 by 5 pixels of the place on the detector."""
+    x, y = tess.place(f)[0]
+    return bool(e.ready and 2 <= x < tess.SIZE - 2 and 2 <= y < tess.SIZE - 2 and np.isfinite(e.reference[y - 2:y + 3, x - 2:x + 3]).all())
+
+
+def open_list(bright: bool) -> None:
+    """One line per supernova of the group. Refuses to start if the cut is not in a commit."""
+    if subprocess.run(["git", "ls-files", "--error-unmatch", LIST_CUT.name], cwd=HUNTS, capture_output=True).returncode or subprocess.run(["git", "diff", "--quiet", "HEAD", "--", LIST_CUT.name], cwd=HUNTS).returncode:
+        raise SystemExit("the cut of the list is not in a commit yet")
+    cut = json.loads(LIST_CUT.read_text())["cut"]
+    for name, sn in supernovas().items():
+        kept = tess.CACHE / "opened" / f"{name}.json"
+        if name == FIRST or (float(sn["peak_mag"]) <= 18) != bright or kept.exists():
+            continue
+        f = tess.film(sn["ra"], sn["dec"], sn["sector"])
+        ready = usable(f, tess.last_hours(f, an_hour_before(sn), LIST_CUT))
+        row = open_one(name) if ready else {"name": name, "searched": False, "hit": False}
+        before = json.loads((tess.CACHE / "controls" / f"{name}.json").read_text())
+        row |= {"cut": cut, "first_orbit": before.get("before"), "first_orbit_passes": bool(before.get("before", 0) >= cut and before.get("before_fine")), "ready": ready}
+        kept.parent.mkdir(parents=True, exist_ok=True)
+        kept.write_text(json.dumps(row))
+        print(name, "searched" if row["searched"] else "blind", "HIT" if row["hit"] else "", row.get("score", ""), flush=True)
+
+
 def light(name: str) -> None:
     """Every 6 hours, counted back from the end of the film: hours before T0, sky, light at the place, and z."""
     sn = supernovas()[name]
@@ -118,8 +146,7 @@ def controls(half: int) -> list[dict]:
         if not kept.exists():
             f = tess.film(sn["ra"], sn["dec"], sn["sector"])
             e, before, row = end_of_film(f, an_hour_before(sn)), first_orbit(f), {"name": name, "ready": False}
-            x, y = tess.place(f)[0]
-            if e.ready and 2 <= x < tess.SIZE - 2 and 2 <= y < tess.SIZE - 2 and np.isfinite(e.reference[y - 2:y + 3, x - 2:x + 3]).all():
+            if usable(f, e):
                 shape, r = tess.point_shape(f, sn["sector"]), e.look(tess.spots(f))
                 row |= {"ready": True, "reference_days": e.days, "bins": len(e.last), "score": r["score"].tolist(), "fine": r["fine"].tolist(),
                         "planted": {m: [v.tolist() for v in e.planted(shape, m)] for m in MAGNITUDES}}
@@ -138,7 +165,7 @@ def summary(rows: list[dict], cut: float) -> dict:
     before = [r for r in rows if "before" in r]
     whole = len(supernovas()) - 1
     found = {str(m): [float(np.mean((np.array(r["planted"][str(m)][0]) >= cut) & np.array(r["planted"][str(m)][1]))) for r in ready] for m in MAGNITUDES}
-    own = sum(r["before"] >= cut and r["before_fine"] for r in before)
+    own = int(sum(r["before"] >= cut and r["before_fine"] for r in before))
     return {"cut": float(cut), "films": len(rows), "ready": len(ready), "neighbors": len(score), "neighbors_that_pass": int(((score >= cut) & fine).sum()),
             "false_hits_expected_from_neighbors": round(float(((score >= cut) & fine).mean() * whole), 2),
             "first_orbits": len(before), "first_orbits_that_pass": own, "false_hits_expected_from_first_orbits": round(own / max(len(before), 1) * whole, 2),
@@ -174,6 +201,10 @@ if __name__ == "__main__":
             print(json.dumps(summary(controls(1), json.loads(FIRST_CUT.read_text())["cut"]), indent=2))
         case ["judge"]:
             judge()
+        case ["open-bright"]:
+            open_list(True)
+        case ["open-faint"]:
+            open_list(False)
         case ["judge-first"]:
             judge_first()
         case ["open", name]:

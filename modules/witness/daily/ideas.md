@@ -5,7 +5,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). The question
 The archive needs 60: 6 fixed examples, 5 stories ready and the 49 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
-- "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "To look for" means that we have the idea and not the photos.
+- "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
 - **Hunt 3 is closed until its result is out.** No story uses one of its 123 supernovas, or a photo of them. Every explosion from 2018 on is checked by its place in the sky against [the list](../hunts/nearby-supernovas-2-list.csv) before we open anything about it. Nothing here comes from IRSA.
 - A photo by an amateur has an owner. Without an open licence, or a yes that the owner of this project asked for, we do not copy it.
 
@@ -41,7 +41,7 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | year-of-fading | Quanto tempo leva para uma explosão se apagar? | SN 2018gv in NGC 2525, Hubble 2018 and 2019. The film of ESA is an animation without dates: it needs the photos themselves |
 | ten-nights | Quem fotografou a mesma galáxia noite após noite? | SN 2012fr in NGC 1365, ESO potw1323a, ten dates in 2012 and 2013, seen. The photos are small |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
-| film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for |
+| film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
 ### one-light-many-times: 1 fixed, 1 ready and 4 to do
 
@@ -110,8 +110,8 @@ The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), 
 | arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
 | behind-the-dust | Por que esta explosão parece vermelha? | SN 2006X in M100, ESO, to look for |
 | again-in-the-whirlpool | Quantas estrelas já explodiram neste redemoinho? | SN 2011dh in M51, to look for. No photo of `doomed-star` again |
-| pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place is to be checked against hunt 3 |
-| spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place is to be checked against hunt 3 |
+| pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
+| spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | bright-guest | Esta estrela é da galáxia ou está na nossa frente? | To look for, in the galaxies of Hubble |
 
 ### star-that-vanished: 4 to do
@@ -120,5 +120,5 @@ The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), 
 | --- | --- | --- |
 | gone-without-a-bang | Uma estrela pode sumir sem explodir? | N6946-BH1, Hubble opo1719b, 2007 and 2015, seen. The third is to look for. Later papers still argue about what is left there, and the story has to say so |
 | giant-gone | Para onde foi esta gigante? | A star of a dwarf galaxy that ESO saw in 2011 and lost in 2019, to look for |
-| pretender | Ela explodiu mesmo, ou só fingiu? | A false supernova, Hubble potw2507a, seen in the search. Its place is to be checked against hunt 3 |
+| pretender | Ela explodiu mesmo, ou só fingiu? | A false supernova, Hubble potw2507a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | next-door | Quem apagou uma estrela na galáxia vizinha? | A star of Andromeda that faded, to look for |

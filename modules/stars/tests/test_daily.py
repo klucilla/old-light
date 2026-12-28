@@ -136,6 +136,21 @@ def test_every_wording_passes_the_robot(tmp_path):
                         robot.check(tmp_path, None if archive else DAY)
 
 
+def test_a_question_is_asked_once(tmp_path, monkeypatch):
+    every = [ask[k] for asks in daily.ASKS.values() for ask, _ in asks for k in ("en", "pt")]
+    old = [json.loads((f / "story.json").read_text(encoding="utf-8"))["question"][k] for f in SHELF for k in ("en", "pt")]
+    assert len(set(every + old)) == len(every) + len(old)  # none of the robot is in the archive
+    said = [ask["en"] for ask, _ in daily.ASKS["mira"]]
+    assert [daily.unasked("mira", [{"ask": a} for a in said[:n]]) for n in range(len(said) + 1)] == [*range(len(said)), None]
+    monkeypatch.setattr(daily, "ARCHIVE", tmp_path)
+    (tmp_path / "x").mkdir()
+    (tmp_path / "x" / "story.json").write_text(json.dumps({"question": {"en": said[0]}}), "utf-8")
+    assert daily.unasked("mira", []) == 1
+    monkeypatch.setattr(daily, "alert", lambda *a, **k: pytest.fail("opened a star with nothing to ask"))
+    with pytest.raises(daily.Nothing):
+        daily.choose([star()], [{"ask": a, "star": star("Old Nova")} for a in said], NOW, daily.Clock(100), [])
+
+
 def test_a_photo_with_holes_is_not_shown():
     a = sky()[386:449, 386:449]
     a[40:] = np.nan
@@ -192,6 +207,7 @@ def test_a_whole_day_and_the_same_day_again(quiet_net, tmp_path):
     one, two, three = tmp_path / "one", tmp_path / "two", tmp_path / "three"
     assert "W Aur" in daily.run(DAY, tmp_path / "state", one)
     robot.check(one, DAY)
+    assert json.loads((tmp_path / "state" / "told.json").read_text("utf-8"))[0]["ask"] == json.loads((one / "story.json").read_text("utf-8"))["question"]["en"]
     daily.run(DAY, tmp_path / "state", two)
     assert all((one / f.name).read_bytes() == f.read_bytes() for f in two.iterdir()) and len(list(two.iterdir())) == 4
     with pytest.raises(daily.Nothing):  # the next day it is not told again, and there is no other

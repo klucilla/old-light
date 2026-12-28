@@ -12,6 +12,7 @@ from pathlib import Path
 from .disk import disk
 
 BASE = "https://api.starglass.cfa.harvard.edu/public/dasch/dr7/"
+AGENT, TRIES, WAIT, PAUSE = "old-light/0.1", 6, 90, 0.0  # the daily story uses its own, because it has ten minutes
 CACHE = Path(__file__).resolve().parent.parent / "cache" / "dasch"
 
 
@@ -40,17 +41,19 @@ def ask(call: str, **body):
 def get(call: str, body: dict):
     """Asks Harvard, whatever is saved here."""
     request = urllib.request.Request(
-        BASE + call, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "old-light/0.1"}
+        BASE + call, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": AGENT}
     )
-    for attempt in range(6):
+    for attempt in range(TRIES):
         try:
-            with urllib.request.urlopen(request, timeout=90) as r:
-                return json.load(r)
+            with urllib.request.urlopen(request, timeout=WAIT) as r:
+                answer = json.load(r)
+            time.sleep(PAUSE)
+            return answer
         except urllib.error.HTTPError as e:
-            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == TRIES - 1:
                 raise
         except (urllib.error.URLError, TimeoutError):
-            if attempt == 5:
+            if attempt == TRIES - 1:
                 raise
         time.sleep(4 * 2**attempt)  # the limit is per IP address: wait, then go on
 

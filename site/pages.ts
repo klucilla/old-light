@@ -170,7 +170,7 @@ function home(): string {
   const also = !today ? [] : [...others.map((x) => storyLink(x, '/daily/', today.day)), ...(today.night ? [nightLink(today.night)] : [])];
   const stories = !today || !first ? '' : `<section class="today" id="today">
   <header class="intro"><h2 data-day="${today.day}"><span class="is-today">${both({ en: 'Today, ', pt: 'Hoje, ' })}</span>${both(dayName(today.day))}</h2>
-  <p>${both({ en: 'Each story is three photos: before, after and now.', pt: 'Cada história tem três fotos: antes, depois e agora.' })}</p>
+  <p>${both({ en: 'Every day a robot looks for news in the archives of the telescopes, and tells it in three photos: before, after and now.', pt: 'Todo dia, um robô procura novidade nos arquivos dos telescópios e conta em três fotos: antes, depois e agora.' })}</p>
   ${collectedHtml(today.last)}</header>
   ${storyHtml(first, { base: '/daily/', day: today.day })}
   ${also.length ? `<div class="more-today"><h3 data-day="${today.day}">${dated({ en: 'Also today', pt: 'Também hoje' }, { en: 'More stories', pt: 'Mais histórias' })}</h3><ul>${also.join('')}</ul></div>` : ''}

@@ -1,6 +1,6 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 56, so 17 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 57, so 18 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
@@ -24,12 +24,12 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `strange-ground` | 0 | 7 | 7 |
 | `comet-up-close` | 0 | 8 | 8 |
 | `falling-apart` | 0 | 4 | 4 |
-| `scar-on-earth` | 0 | 6 | 6 |
+| `scar-on-earth` | 0 | 7 | 7 |
 | `brought-home` | 0 | 5 | 5 |
 | `falling-stone` | 0 | 5 | 5 |
 | `who-goes-there` | 0 | 2 | 2 |
 | `listening` | 0 | 1 | 1 |
-| All | 21 | 56 | 77 |
+| All | 21 | 57 | 78 |
 
 ## Ready before
 
@@ -97,6 +97,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?" *Two good photos, May 1996 and May 2003. A third one with a sure date is missing: nobody says when Landsat took the one of 2002.*
 51. Aorounga, a crater with rings in the Sahara: "Quem desenhou um alvo na areia?" **Ready: `target-in-the-sand`**
 54. The round lake of Pingualuit, in Canada: "Quem cavou este lago redondo?" **Ready: `round-lake`**
+57. The lake of Lonar, in India, that went from green to pink in June 2020: "Por que este lago ficou cor-de-rosa?" *In the photos of the Earth Observatory the lake is only 70 pixels wide: it needs a closer one.*
 
 ## brought-home
 

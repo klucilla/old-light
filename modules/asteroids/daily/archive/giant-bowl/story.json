@@ -23,19 +23,19 @@
   },
   {
    "when": "after",
-   "date": "2024-08-18",
+   "date": "2014-06-08",
    "phrase": {
-    "en": "It called into the dark, and the echo drew this: two balls stuck together.",
-    "pt": "Ela chamou no escuro, e o eco desenhou isto: duas bolas grudadas."
+    "en": "It called out to a rock in space, and the echo drew the rock.",
+    "pt": "Ela gritou para uma pedra no espaço, e o eco desenhou a pedra."
    },
    "alt": {
-    "en": "Grey grainy pictures of the same small shape, made of two round parts",
-    "pt": "Imagens cinza e granuladas da mesma forma pequena, feita de duas partes redondas"
+    "en": "Grey pictures of the same rock, with a small head, a big body and a dark hollow",
+    "pt": "Imagens cinza da mesma pedra, com uma cabeça pequena, um corpo grande e um buraco escuro"
    },
    "source": {
     "name": "NASA",
-    "url": "https://images.nasa.gov/details/PIA26389",
-    "credit": "NASA/JPL-Caltech"
+    "url": "https://images.nasa.gov/details/PIA18412",
+    "credit": "NASA/JPL-Caltech/Arecibo Observatory/USRA/NSF"
    },
    "file": "after.webp"
   },
@@ -68,8 +68,8 @@
    "pt": "Para gritar e escutar. Ela manda um sinal para uma pedra que passa lá longe, e o sinal volta, como um eco. Com o eco, as pessoas descobrem a forma da pedra sem ir até lá."
   },
   {
-   "en": "It is an antenna 70 metres wide, at Goldstone, in the desert of California. It also talks to spacecraft that are far away. The echo in the second photo is from the asteroid 2024 JV33, on 18 August 2024.",
-   "pt": "É uma antena de 70 metros de largura, em Goldstone, no deserto da Califórnia. Ela também conversa com naves que estão longe. O eco da segunda foto é do asteroide 2024 JV33, em 18 de agosto de 2024."
+   "en": "It is an antenna 70 metres wide, at Goldstone, in the desert of California. It also talks to spacecraft that are far away. The echo in the second photo is from the asteroid 2014 HQ124, about 400 metres long. That day, this antenna called, and other giant antennas listened.",
+   "pt": "É uma antena de 70 metros de largura, em Goldstone, no deserto da Califórnia. Ela também conversa com naves que estão longe. O eco da segunda foto é do asteroide 2014 HQ124, de uns 400 metros de comprimento. Naquele dia, esta antena gritou, e outras antenas gigantes escutaram."
   },
   {
    "en": "The echo is not a photo like the others: the picture was made with radio waves, by computer. We only cut the photos and changed their size.",

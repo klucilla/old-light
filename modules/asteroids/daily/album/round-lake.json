@@ -1,7 +1,7 @@
 {
  "label": "story",
  "idea": "scar-on-earth",
- "cover": "after",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -29,6 +29,30 @@
   },
   {
    "when": "after",
+   "date": "2012-11-25",
+   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/79000/79743/Ungavalakes_tmo_2012330_lrg.jpg",
+   "box": [
+    0.22,
+    0.35,
+    0.7,
+    1
+   ],
+   "phrase": {
+    "en": "The snow covered everything but two round lakes: it, at the top, and a bigger one.",
+    "pt": "A neve cobriu tudo, menos dois lagos redondos: ele, no alto, e um maior."
+   },
+   "alt": {
+    "en": "White land under snow, with one round black spot and a much smaller one at the top right",
+    "pt": "Uma terra branca de neve, com uma mancha preta e redonda e outra bem menor no alto, à direita"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/ice-free-crater-lakes-on-ungava-peninsula-79743/",
+    "credit": "NASA image courtesy Jeff Schmaltz, LANCE MODIS Rapid Response Team at NASA GSFC"
+   }
+  },
+  {
+   "when": "now",
    "date": "2021-10-01",
    "raw": "https://images-assets.nasa.gov/image/PIA25276/PIA25276~orig.jpg",
    "box": [
@@ -50,30 +74,6 @@
     "url": "https://images.nasa.gov/details/PIA25276",
     "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team"
    }
-  },
-  {
-   "when": "now",
-   "date": "2025-10-12",
-   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/iotd/2026/an-accidental-impact-crater-discovery-/newcraterquebec_oli_20251012_lrg.jpg",
-   "box": [
-    0.2,
-    0,
-    0.75,
-    0.9
-   ],
-   "phrase": {
-    "en": "Also in Canada, someone looked for a place to camp on a map and found another crash.",
-    "pt": "Também no Canadá, alguém procurou no mapa onde acampar e achou outra batida."
-   },
-   "alt": {
-    "en": "Dark green land with a long lake, and a faint round shape beside it",
-    "pt": "Uma terra verde-escura com um lago comprido e uma forma redonda e fraca ao lado"
-   },
-   "source": {
-    "name": "NASA Earth Observatory",
-    "url": "https://science.nasa.gov/earth/earth-observatory/an-accidental-impact-crater-discovery/",
-    "credit": "NASA Earth Observatory/Lauren Dauphin"
-   }
   }
  ],
  "question": {
@@ -86,12 +86,12 @@
    "pt": "Uma pedra que caiu do espaço. Ela bateu com tanta força que cavou um buraco redondo, e hoje o buraco está cheio de água."
   },
   {
-   "en": "It is the Pingualuit crater, in the north of Canada. The Inuit call it the Crystal Eye. It is about 3.4 kilometres wide and 1.4 million years old, and its lake is about 267 metres deep. The crew of a plane noticed it in 1943.",
-   "pt": "É a cratera Pingualuit, no norte do Canadá. Os inuítes a chamam de Olho de Cristal. Tem uns 3,4 quilômetros de largura e 1,4 milhão de anos, e o lago tem uns 267 metros de fundura. A tripulação de um avião reparou nela em 1943."
+   "en": "It is the Pingualuit crater, in the north of Canada. The Inuit call it the Crystal Eye. It is about 3.4 kilometres wide and 1.4 million years old, and its lake is more than 240 metres deep. The crew of a plane noticed it in 1943.",
+   "pt": "É a cratera Pingualuit, no norte do Canadá. Os inuítes a chamam de Olho de Cristal. Tem uns 3,4 quilômetros de largura e 1,4 milhão de anos, e o lago tem mais de 240 metros de fundura. A tripulação de um avião reparou nela em 1943."
   },
   {
-   "en": "The last photo shows Uhackatik, a much older and larger crater, 25 kilometres wide. An amateur astronomer found it on satellite maps, and scientists went there in October 2025 and found marks of the crash in the rocks. The three photos were taken by satellites. We only cut the photos and changed their size.",
-   "pt": "A última foto mostra Uhackatik, uma cratera muito mais velha e maior, com 25 quilômetros. Um astrônomo amador a achou em mapas de satélite, e cientistas foram até lá em outubro de 2025 e acharam marcas da batida nas rochas. As três fotos são de satélites. Nós só recortamos as fotos e mudamos o tamanho."
+   "en": "The bigger lake in the second photo is Couture, also dug by a stone from space. They are so deep that they take longer to freeze. The three photos were taken by satellites. We only cut the photos and changed their size.",
+   "pt": "O lago maior da segunda foto é o Couture, também cavado por uma pedra do espaço. Eles são tão fundos que demoram mais para congelar. As três fotos são de satélites. Nós só recortamos as fotos e mudamos o tamanho."
   }
  ]
 }

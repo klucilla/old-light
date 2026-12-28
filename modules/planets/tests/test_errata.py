@@ -143,3 +143,12 @@ def test_a_strange_line_break_inside_a_title(tmp_path: Path) -> None:
 def test_the_place_alone_is_not_enough_without_an_author() -> None:
     assert not errata.share_author({"authors": ["Dong"]}, {"authors": ["Dijeau"]})
     assert errata.share_author({"authors": ["Dong"]}, {"authors": []})
+
+
+def test_the_name_of_a_star_that_starts_with_to() -> None:
+    whole = "TOI-2076 and TOI-1807: Two Young, Comoving Planetary Systems within 50 pc"
+    notice = {
+        "title": [f"Erratum: “{whole}” (2021, AJ, 162, 54)"],
+        "authors": ["Hedges"],
+    }
+    assert errata.matches({"title": whole, "authors": ["Hedges"]}, notice)

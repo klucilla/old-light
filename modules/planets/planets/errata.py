@@ -350,8 +350,10 @@ def matches(paper: dict, notice: dict) -> bool:
     whole, text = plain(paper["title"]), plain(title(notice))
     if len(whole) < 20 or not share_author(paper, notice):
         return False
-    text = re.sub(r"^(erratum|corrigendum|correction)(to)?", "", text)
-    return whole in text or (
+    if whole in text:
+        return True
+    text = re.sub(r"^(erratum|corrigendum|correctionto|correction)", "", text)
+    return (
         abs(len(whole) - len(text)) <= 0.1 * len(whole)
         and difflib.SequenceMatcher(None, whole, text, autojunk=False).ratio() >= 0.95
     )
@@ -446,9 +448,10 @@ def count(write: bool) -> None:
         Counter(r["status"] for r in rows),
         Counter(r["why"] for r in rows if r["why"]),
     )
+    tied = {d for r in rows for d in r["notices"].split()}
     print(
-        "cited by its correction and not by the paper:",
-        [r["paper"] for r in rows if r["itself"]],
+        "the bibcode is of the correction, and True if its paper is here too:",
+        [(r["paper"], r["doi"].lower() in tied) for r in rows if r["itself"]],
     )
     having = [r for r in rows if r["notices"]]
     print(

@@ -30,23 +30,24 @@ The number is "at least". It is given by way, and given again after part 2, with
 
 **What we asked Crossref before this rule:** how many notices each of ten journals has, with the link and by title. The records of Hedges et al. 2021 and Fortney et al. 2007, with their errata. 23 papers drawn by lot or by hand to test the search, without asking for their errata. The four links of Nature and three more papers to test the program, whose records came with the field for errata and we did not print it. And the titles of three corrigenda of Astronomy & Astrophysics, to see how it numbers them.
 
-## Result of part 1: at least 40 papers
+## Result of part 1: at least 39 papers
 
 Counted on 28 December 2026, before opening any erratum. The whole table is `03-papers.csv.gz`.
 
 | Group | Papers |
 | --- | ---: |
 | With a notice | 38 |
-| Cited by NASA through the correction itself | 2 |
+| Cited by NASA only through the correction | 1 |
+| Not a paper of its own: the correction of one of the 38, which NASA also cites | 1 |
 | No notice found | 2,570 |
 | Not checked | 150 |
 | **All** | **2,760** |
 
-So it is at least 40 papers, 1.5% of the 2,610 that we found in Crossref. NASA uses them for 80 planets. The 38 papers have 41 notices, because three of them have two.
+So it is at least 39 papers, 1.5% of the 2,610 that we found in Crossref. NASA uses them for 80 planets. There are 42 notices: 41 of the 38 papers, because three of them have two, and the one that NASA cites alone.
 
 **Not checked, 150.** 97 are in places where we cannot look up a journal, volume and page: 66 are arXiv papers, and most of the others are in small journals. The other 53 were not in Crossref with that volume and first page.
 
-**By way.** One paper can be found by more than one: title 37, place 18, link of the publisher 14, DOI 1. With the link alone we would have 14 papers and not 38.
+**By way.** One paper can be found by more than one: title 38, place 18, link of the publisher 14, DOI 1. With the link alone we would have 14 papers and not 38.
 
 **How good our own ways are.** 14 papers have the link, and our own ways find all 14. But no journal has 10 of them, so by the rule the share is "not measured" for every journal. None of the 14 is in Astronomy & Astrophysics or in MNRAS. There we do not know how many we miss.
 
@@ -55,7 +56,7 @@ So it is at least 40 papers, 1.5% of the 2,610 that we found in Crossref. NASA u
 | Astronomy & Astrophysics | 798 | 2 | 4 |
 | AJ | 668 | 6 | 0 |
 | ApJ and ApJ Letters | 568 | 12 | 11 |
-| MNRAS | 380 | 9, and the 2 that NASA cites through the correction | 24 |
+| MNRAS | 380 | 10 | 24 |
 | Others | 346 | 9 | 111 |
 
 **What changed after the rule was written.** None of this looked at a number of a planet or at a catalog.
@@ -63,11 +64,11 @@ So it is at least 40 papers, 1.5% of the 2,610 that we found in Crossref. NASA u
 1. **Whole journals.** Asking paper by paper was too slow. For A&A, AJ, ApJ and MNRAS we downloaded the list of all papers by year and searched it here. We compared the two ways in the 613 papers of these journals that had been asked one by one before: 605 gave the same answer, and in 8 the list did not have the paper. The cause was an answer of Crossref that came short in the middle. Now what is missing from the list is asked one by one.
 2. **Short answers.** The same defect could hide notices, so we asked for all of them again and compared the amount with the total that Crossref gives. That brought 33 notices that neither way had given before. None of them is about one of our papers. One question still came short: Scientific Reports gave 10,625 of 10,654. Only one of our papers is in that journal.
 3. **Italics.** The marks of italics inside a title hid the "(Corrigendum)" of Astronomy & Astrophysics. We take them out.
-4. **A title that differs by a letter or two.** We saw a second erratum of Cappetta et al. 2012 with "3.35 day" where the paper says "3.35 d". Now 95% of equal letters is enough.
+4. **A title that differs by a letter or two.** We saw a second erratum of Cappetta et al. 2012 with "3.35 day" where the paper says "3.35 d". Now 95% of equal letters is enough. The first version of this change dropped the title of Hedges et al. 2021, because it took the "TO" of "TOI" for the "to" of "Correction to". It is fixed and has a test, and the 38 papers did not change.
 5. **The place needs an author too.** A notice about nebulae quoted a wrong volume and page, and fell on Dong et al. 2025, a paper about a planet. The place now also asks for one author in common, as the title already did. The first count had this wrong tie, and it goes to the false alarms of part 3.
 6. **The table of finds.** The robot that watches the catalogs reads `01-slips.csv` with fixed columns. So the finds go there with the same columns, and the address of each erratum goes to a table of this hunt.
 
-**What comes next.** 40 papers is less than 60, so all of them will be read, with no draw.
+**What comes next.** 42 notices is less than 60, so all of them will be read, with no draw.
 
 ## Part 2: which numbers changed
 

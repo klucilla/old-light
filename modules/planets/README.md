@@ -29,6 +29,8 @@ A flag means a possible error. The table joins numbers from different papers, so
 
 [hunts/02-density.md](hunts/02-density.md) asks if a planet with that mass and that size can exist. 426 more planets and nothing by the rule. It led to one more possible error: [planets-oec-nasa-labels](../../claims/planets-oec-nasa-labels.yaml).
 
+[hunts/01-sample.md](hunts/01-sample.md) tests the 302 flags of hunt 1 that only a program had judged. 30 were drawn and read in their sources. No slip was hidden.
+
 ```powershell
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
 uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
@@ -83,4 +85,6 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - Pagés Navarrete 2026, preprint on wrong periods in the TESS list, <https://arxiv.org/abs/2611.03019>
 - Open Exoplanet Catalogue, MIT licence, <https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue>
 - Exoplanet.eu, csv of the whole catalog, CC BY 4.0, <https://exoplanet.eu/catalog/>, credited as they ask in <https://exoplanet.eu/catalog_new/legal_notice/>. This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia.
-- Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv) and [hunts/01-other-quantity.csv](hunts/01-other-quantity.csv)
+- TESS Input Catalog v8, at MAST, <https://doi.org/10.17909/fwdt-2x66>. Paper: Stassun et al. 2019, <https://doi.org/10.3847/1538-3881/ab3467>
+- Gaia DR2, <https://gea.esac.esa.int/archive/>. This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+- Papers behind each row of the hunt: listed with their addresses in [hunts/01-slips.csv](hunts/01-slips.csv) and [hunts/01-other-quantity.csv](hunts/01-other-quantity.csv) and [hunts/01-sample.csv](hunts/01-sample.csv)

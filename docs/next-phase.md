@@ -59,6 +59,23 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
 - **luz-5** pode ficar parada. A mancha nova 20-5 da Lua fica só no registro, porque nenhum dos três selos é honesto para ela.
 - Depois, a Rodada 4 segue.
 
+## A ordem de 28/12/2026, de manhã
+
+Texto do dono, copiado sem mudar nada:
+
+> 1. luz-2: podem começar a busca 3, com as 123 supernovas e a regra já enviada.
+> 2. luz-4: façam a terceira e última prova, como combinado. Regra enviada antes do sorteio. Se passar, meçam o 2025 DD1 e comparem com captures/mpc. Se não passar, parem de vez e contem por quê.
+> 3. luz-3: podem tentar as 61 que não deram para testar, com posições melhores e regra nova escrita antes. Não peçam nada a Edimburgo sem o meu sim.
+> 4. luz-1: os três rascunhos (Exoplanet.eu, Open Exoplanet Catalogue e NASA) esperam as respostas das primeiras mensagens. Continuem lendo as fontes que faltam.
+> 5. luz-5 continua parada.
+> 6. Este PC já devolveu arquivo da memória com um bit trocado. Todo número que vira achado é medido duas vezes, em execuções separadas, com os arquivos lidos do disco. Não usem os processadores 12 e 20.
+> 7. Uso o PC para trabalhar hoje: deixem os primeiros processadores livres. Conta longa precisa poder ser retomada.
+> 8. Se o limite do plano apertar, a ordem é: item 2, item 1, item 3, item 4.
+>
+> PARADA 4: quando a prova da luz-4 tiver resposta e a busca das 123 fechar. Mostrem o resultado e parem.
+
+Nota da luz-0-maestro: "como combinado" são as três mudanças da lista acima. O filtro de estrelas do ZTF, que a luz-4 estudou, seria uma quarta e fica de fora.
+
 ## Rodada 3: caçar de verdade
 
 Texto do dono, 27/12/2026, copiado sem mudar nada. A PARADA 2B aconteceu em 27/12/2026. O que a Rodada 4 não mudou continua valendo.

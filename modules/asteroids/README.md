@@ -94,6 +94,8 @@ The archive refuses more than a few connections per address, so the download use
 
 Yes, 10 of 10, with 0 false alarms in 480 empty places and 240 of 240 fakes recovered. An asteroid with a badly known orbit, 2021 DG1, was not found. The rule, written before, and the result are in [`hunts/adopt-10.md`](hunts/adopt-10.md).
 
+Can one of them, 2025 DD1, be measured one photo at a time, as the Minor Planet Center needs? Not by our program. It was tried three times on asteroids whose place is well known and did not pass, the last time because the errors it writes beside each position are too small. So 2025 DD1 was not measured by it and nothing is sent. The rules, the tables and the reasons are in [`hunts/2025-dd1.md`](hunts/2025-dd1.md).
+
 How many more could be adopted? Counted from the lists, without opening a photo: 103 of 2,309 near-Earth asteroids fit the same rule, and 93 of them have not been looked at. In the main belt, 42 of 500 drawn by lot fit, which means about 3,500 of 41,348. See [`hunts/adopt-queue.md`](hunts/adopt-queue.md).
 
 The page "Adopt an asteroid" is in `site/src/scenes/adopt/`. `asteroids/adoption.py` packs its photos, and [`adopt-server/`](adopt-server/README.md) is its small server. Its queue has 131 asteroids that nobody has looked at in these photos, as far as we know: 89 near Earth, and 42 of the main belt that open when the 89 are done. A program checked the files and no picture was opened. One known example, 2018 RM2, shows what a dot looks like.

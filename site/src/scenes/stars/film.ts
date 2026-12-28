@@ -36,8 +36,8 @@ const LOOKS: Record<string, Look> = {
     band: [[0, 0.2], [5.6, 0.2], [7.4, -0.2], [13.2, -0.2], [14.4, 0.2]],
   },
   'supernova-1979c': {
-    pace: 1.2, hold: { mc40124: 4.2, mc40555: 4.4 }, key: 'mc40124', fit: [1.15, 0.65, 1.9],
-    band: [[0, 0.21], [6.4, 0.21], [8, -0.2], [9.8, -0.2], [11, 0.21]],
+    pace: 1.2, hold: { mc40124: 4.2, mc40555: 6.2 }, key: 'mc40124', fit: [1.15, 0.65, 1.9],
+    band: [[0, 0.21], [8.4, 0.21], [10, -0.2], [11.6, -0.2], [12.8, 0.21]],
   },
   'su-tauri': {
     pace: 0.5, hold: { b53910: 0.7, mf14801: 0.7, mf16492: 1.4 }, key: 'mf15040', light: '255,214,140', faint: 13.5,
@@ -262,7 +262,7 @@ const film: SceneFactory = async (s) => {
       }
     },
     drawOver: (g, { t, x }) => {
-      const text = days[at(t)]!, z = clamp(w * 0.034, 24, 40), y = h * 0.16 + z * 0.35;
+      const text = days[at(t)]!, z = clamp(w * 0.034, 24, 40), y = h * (look.fit ? 0.8 : 0.16) + z * 0.35; // under a galaxy, over a star
       g.font = `700 ${z}px ${ANTIQUE}`;
       const room = g.measureText(text).width + 30;
       // The date goes with the plate. Where the light follows the plates, both sides share it

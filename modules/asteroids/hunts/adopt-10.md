@@ -108,7 +108,9 @@ were not opened.
 - **2020 RR2** came out at 9.33 again, the same as before the change.
 - **Some empty places were loud.** Four asteroids had one above 5 (2024 TB22, 2019 CE5, 2025 DD1 and 2021 PR2, up to 20.1). They did not count because the
   signal came from a single photo. Without the second limit there would have been false alarms.
-- **One photo weighed too much, seen afterwards.** In one of the 32 photos of 2024 TB22 the noise had been taken for five times lower than it is. In the squares packed for the page, with the noise measured again around the place, the middle of the sum goes from 21.4 to 19.2. It is still far above 5. The 28.7 in the table comes from the program of this hunt, which was not run again, so it may be too high.
+- **The noise was measured again on 28 December 2026.** A flaw in our program: the holes of a photo were filled with zeros and entered the measure of its noise, so a photo with many holes passed for a quiet one and
+  weighed too much. In one of the 32 photos of 2024 TB22 the noise came out five times too low. Now only the measured part counts, and a test guards it (`tests/test_adopt.py`). All ten ran again: still **10 of 10**, 0 false alarms in 480 and
+  240 of 240 fakes. The signal of 2024 TB22 goes from 28.7 to 19.1, and no other changes by more than 0.6. The table above is the one from the first run, and `hunts/adopt-10.csv` has the new numbers.
 - **Reports.** On 27 December 2026 the Minor Planet Center's list of reports has none of the ten before the "first report" of the table. All our photos are
   older than that. So no report from these photos is in that list. We sent nothing to anyone.
 - **The table** is `hunts/adopt-10.csv`.

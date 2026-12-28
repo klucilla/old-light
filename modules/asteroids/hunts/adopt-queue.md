@@ -22,3 +22,23 @@ They have 5 to 60 photos each, 18 in the middle, and a predicted signal of 10 to
 Of 500 drawn by lot from a list of 41,348, **42 fit the rule**, or 8.4%. For the whole list that means about 3,500, with a 95% range of 2,600 to 4,600. This part is an estimate from the draw, not a count.
 
 The whole table, also with the asteroids that do not fit, is in `hunts/adopt-queue.csv`.
+
+## How the queue is packed, without anybody looking
+
+Written on 28 December 2026, before any photo of the 93, or of the 42 of the main belt, was downloaded. The owner asked for the real queue, and that the first to look be the visitor.
+
+**Who enters.** The 93, in one group. The 42 of the main belt go in a second group of the same file. The page shows them only when all 93 have five answers. An asteroid that is in a risk list of NASA or ESA on the day of packing stays out.
+
+**Which photos.** The ones the rule above allows. A photo is left out when:
+
+- the archive has no such photo, or more than half of the square has no measurement;
+- the middle of the square is a hole, because then it says nothing about the asteroid;
+- its noise, measured outside a circle of 10 arcseconds around the place, is not between 0.6 and 1.5 times the noise the program gives it.
+
+**When an asteroid cannot be packed.** With fewer than 5 photos left it stays out of the queue. We say which ones and why, and put no other in their place.
+
+**What the program checks, with no picture opened:** the number of photos, the size of the file (under 1.5 MB), that every value is valid, the share of the square that was measured, the noise of each photo, and the noise of the sum outside
+the circle (between 0.6 and 1.5). The table is `hunts/adopt-packed.csv`.
+
+**What nobody looks at:** no capture, no sum and no number that says how bright the circle is. The program prints none, and leaves the circle out of every number it gives. The photos of the queue were not used to adjust anything. The program was tried only on the ten
+already looked at.

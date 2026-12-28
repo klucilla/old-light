@@ -1,64 +1,171 @@
 """Packs the photos of an asteroid for the page "Adopt an asteroid": small squares around the place where NASA/JPL puts it.
 
-    uv run --group build python -m asteroids.adoption looked   # the ten of hunts/adopt-10.md, which we have already looked at. To try the page out
+    uv run --group build python -m asteroids.adoption try       # the ten of hunts/adopt-10.md, already looked at. Writes only in cache/
+    uv run --group build python -m asteroids.adoption queue     # the real queue. Resumes where it stopped
+    uv run --group build python -m asteroids.adoption check     # reads the finished files again, and writes hunts/adopt-packed.csv
 
-It never says how bright the middle of a sum is. For the real queue, the first to look has to be the visitor.
+The rule is in hunts/adopt-queue.md. The first to look has to be the visitor, so nothing here says how bright the circle is: `OUTSIDE` leaves it out of every number.
 """
 
+import csv
 import datetime
 import json
 import sys
+import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 
-from .adopt import WORK, Cut, cut, shifted
+from .adopt import HUNTS, WORK, Cut, centres, cut, photos_of, risky, shifted, table
 from .fetch import CACHE
+from .queue import FILES, finished, fits
 
-SITE = CACHE.parents[2] / "site" / "public" / "data" / "adopt"
+ROOT = CACHE.parents[2]
+SITE = ROOT / "site" / "public" / "data" / "adopt"
+SERVER = CACHE.parent / "adopt-server" / "src" / "pieces.json"
+PACKED = WORK / "packed"
 HALF = 48  # arcseconds from the middle to the edge of the square: 97 pixels a side
+SIDE = 2 * HALF + 1
 SCALE = 12.0  # levels a unit of noise. 128 is empty sky and 0 is a hole
 EXAMPLE = "2018 RM2"  # the short example that shows what a dot looks like
 DAY0 = datetime.date(1858, 11, 17)
+FEWEST, QUIET, LOUD, HEAVIEST = 5, 0.6, 1.5, 1.5 * 1024 * 1024
+Y, X = np.mgrid[HALF : -HALF - 1 : -1, HALF : -HALF - 1 : -1]  # north up, east to the left
+OUTSIDE = np.hypot(X, Y) > 10
 
 
-def pack(r: dict) -> dict:
-    """Writes the photos of one asteroid, one after the other, and gives back its line of the queue."""
+def spread(v: np.ndarray) -> float:
+    return 1.4826 * float(np.median(np.abs(v - np.median(v)))) if v.size else float("nan")
+
+
+def name_of(pdes: str) -> str:
+    return pdes.replace(" ", "-").lower()
+
+
+def pack(r: dict, kind: str, folder: Path) -> dict:
+    """Writes the photos of one asteroid, one after the other. Gives back its line of the queue and what was left out."""
     with ThreadPoolExecutor(3) as pool:
         got = list(pool.map(lambda x: cut(x, x["ra"], x["dec"]), r["photos"]))
-    y, x = np.mgrid[HALF : -HALF - 1 : -1, HALF : -HALF - 1 : -1]  # north up, east to the left
-    planes, weights, days = [], [], []
+    planes, weights, days, out = [], [], [], {"no photo": 0, "hole in the middle": 0, "odd noise": 0}
     for photo, one in zip(r["photos"], got):
         if one is None:
+            out["no photo"] += 1
             continue
         c = Cut(photo, *one)
-        light, hole = c.at(*shifted(photo["ra"], photo["dec"], x, y))
-        if hole.mean() > 0.5 or not c.noise > 0:  # the archive has only the edge of this one
+        light, hole = c.at(*shifted(photo["ra"], photo["dec"], X, Y))
+        if hole.mean() > 0.5 or not np.isfinite(c.noise) or not c.noise > 0:
+            out["no photo"] += 1
+        elif hole[HALF, HALF]:
+            out["hole in the middle"] += 1
+        elif not QUIET <= spread(light[~hole & OUTSIDE]) / c.noise <= LOUD:
+            out["odd noise"] += 1
+        else:
+            planes.append(np.where(hole, 0, np.clip(np.round(light / c.noise * SCALE) + 128, 1, 255)).astype(np.uint8))
+            weights.append(round(float(c.model / c.noise), 2))
+            days.append((DAY0 + datetime.timedelta(days=photo["jd"] - 2400000.5)).isoformat())
+    name = name_of(r["pdes"])
+    folder.mkdir(parents=True, exist_ok=True)
+    if len(planes) >= FEWEST:
+        (folder / f"{name}.bin").write_bytes(np.array(planes).tobytes())
+    line = {"id": name, "name": r["pdes"], "H": float(r["H"]), "found": r["first_obs"], "weights": weights, "days": days}
+    return {"kind": kind, "asked": len(r["photos"]), **out, "line": line}
+
+
+def ten() -> list[dict]:
+    return json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]
+
+
+def trial() -> None:
+    for r in ten():
+        done = pack(r, "try", WORK / "try")
+        print(r["pdes"], {k: v for k, v in done.items() if k not in ("line", "kind")}, "packed", len(done["line"]["days"]), problems(done["line"], WORK / "try"), flush=True)
+
+
+def queue() -> None:
+    """One file an asteroid in cache/adopt/packed/, so that a stop loses nothing. The squares go straight to the site's folder."""
+    looked, danger, begin = {r["pdes"] for r in ten()}, risky(), time.time()
+    example = next(r for r in ten() if r["pdes"] == EXAMPLE)
+    PACKED.mkdir(parents=True, exist_ok=True)
+    (PACKED / "example.json").write_text(json.dumps(pack(example, "example", SITE)), "utf8")
+    t = table()
+    middle = centres(t)
+    wanted = [(kind, r) for kind in FILES for r in finished(kind).values() if fits(r) and r["pdes"] not in looked]
+    print({kind: sum(k == kind for k, _ in wanted) for kind in FILES}, "to pack", flush=True)
+    for n, (kind, r) in enumerate(wanted, 1):
+        file = PACKED / f"{name_of(r['pdes'])}.json"
+        if file.exists():
             continue
-        # A photo whose noise was taken for too low would rule the sum. Its real scatter is measured outside the circle, never in it
-        around = light[~hole & (np.hypot(x, y) > 10)]
-        noise = c.noise * max(1.0, 1.4826 * float(np.median(np.abs(around - np.median(around)))) / c.noise)
-        planes.append(np.where(hole, 0, np.clip(np.round(light / noise * SCALE) + 128, 1, 255)).astype(np.uint8))
-        weights.append(round(float(c.model / noise), 2))
-        days.append((DAY0 + datetime.timedelta(days=photo["jd"] - 2400000.5)).isoformat())
-    name = r["pdes"].replace(" ", "-").lower()
-    SITE.mkdir(parents=True, exist_ok=True)
-    (SITE / f"{name}.bin").write_bytes(np.array(planes).tobytes())
-    print(f"{r['pdes']}: {len(planes)} photos packed", flush=True)
-    return {"id": name, "name": r["pdes"], "H": float(r["H"]), "found": r["first_obs"], "weights": weights, "days": days}
+        if r["pdes"].replace(" ", "") in danger:
+            done = {"kind": kind, "asked": r["photos"], "risk": True, "line": {"id": name_of(r["pdes"]), "name": r["pdes"], "days": []}}
+        else:
+            photos = photos_of(r, t, middle)
+            done = {**pack({**r, "photos": photos}, kind, SITE), "listed": r["photos"]}
+        file.write_text(json.dumps(done), "utf8")
+        print(f"{n} of {len(wanted)}: {r['pdes']}, {len(done['line']['days'])} of {done['asked']} photos, {time.time() - begin:.0f} s", flush=True)
+    check()
 
 
-def looked() -> None:
-    all_ten = [pack(r) for r in json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]]
-    out = {
-        "side": 2 * HALF + 1,
-        "scale": SCALE,
-        "looked": True,  # the page says so on the screen
-        "example": next(p for p in all_ten if p["name"] == EXAMPLE),
-        "pieces": [p for p in all_ten if p["name"] != EXAMPLE],
-    }
-    (SITE / "queue.json").write_text(json.dumps(out, separators=(",", ":"), allow_nan=False), "utf8")
+def problems(line: dict, folder: Path) -> list[str]:
+    """What is wrong with a finished file. The circle is left out of every number."""
+    file, n = folder / f"{line['id']}.bin", len(line["days"])
+    if n < FEWEST:
+        return [f"only {n} photos left"]
+    raw = file.read_bytes()
+    if len(raw) != n * SIDE * SIDE:
+        return ["the file has the wrong size"]
+    bad = ["the file is too heavy"] if len(raw) > HEAVIEST else []
+    if len(line["weights"]) != n or not all(np.isfinite(w) and w > 0 for w in line["weights"]) or line["days"] != sorted(line["days"]):
+        bad.append("a weight or a day is not valid")
+    if any(day >= line["found"] for day in line["days"]):
+        bad.append("a photo is not older than the first report")
+    b = np.frombuffer(raw, np.uint8).reshape(n, SIDE, SIDE)
+    v, w = (b - 128.0) / SCALE, np.array(line["weights"])[:, None, None] * (b > 0)
+    if not (b[:, HALF, HALF] > 0).all() or ((b > 0).mean((1, 2)) < 0.5).any():
+        bad.append("a photo has too many holes")
+    if not all(QUIET * 0.95 <= spread(p[(q > 0) & OUTSIDE]) <= LOUD * 1.05 for p, q in zip(v, b)):  # 5% of room for the rounding
+        bad.append("the noise of a photo is odd")
+    weight = (w**2).sum(0)
+    total = (v * w).sum(0) / np.sqrt(np.maximum(weight, 1e-9))
+    if not QUIET <= spread(total[OUTSIDE & (weight > 0)]) <= LOUD:
+        bad.append("the noise of the sum is odd")
+    return bad
+
+
+def check() -> None:
+    """Writes queue.json, the list of the server and the table. A file that is not in the queue leaves the site."""
+    everything = [json.loads(f.read_text("utf8")) for f in sorted(PACKED.glob("*.json")) if f.stem != "example"]
+    order = {r["pdes"]: i for i, r in enumerate(r for kind in FILES for r in finished(kind).values())}
+    everything.sort(key=lambda d: order[d["line"]["name"]])
+    example = json.loads((PACKED / "example.json").read_text("utf8"))["line"]
+    rows, good = [], {kind: [] for kind in FILES}
+    for d in everything:
+        line = d["line"]
+        wrong = ["in a risk list"] if d.get("risk") else problems(line, SITE)
+        if not wrong:
+            good[d["kind"]].append(line)
+        file = SITE / f"{line['id']}.bin"
+        rows.append({"kind": d["kind"], "asteroid": line["name"], "photos_in_the_list": d.get("listed", ""), "photos_asked": d["asked"], "no_photo": d.get("no photo", ""),
+                     "hole_in_the_middle": d.get("hole in the middle", ""), "odd_noise": d.get("odd noise", ""), "photos_packed": len(line["days"]),
+                     "kilobytes": round(file.stat().st_size / 1024) if file.exists() else 0, "in_the_queue": "no" if wrong else "yes", "why_not": "; ".join(wrong)})  # fmt: skip
+    near, belt = (good[kind] for kind in FILES)
+    assert not problems(example, SITE)
+    keep = {f"{line['id']}.bin" for line in [example, *near, *belt]} | {"queue.json"}
+    for file in SITE.iterdir():
+        if file.name not in keep:
+            file.unlink()
+    (SITE / "queue.json").write_text(json.dumps({"side": SIDE, "scale": SCALE, "looked": False, "example": example, "pieces": near, "later": belt},
+                                                separators=(",", ":"), allow_nan=False), "utf8")  # fmt: skip
+    SERVER.write_text(json.dumps([line["id"] for line in near + belt]) + "\n", "utf8")
+    with (HUNTS / "adopt-packed.csv").open("w", newline="", encoding="utf8") as out:
+        w = csv.DictWriter(out, rows[0], lineterminator="\n")
+        w.writeheader()
+        w.writerows(rows)
+    print(f"in the queue: {len(near)} near Earth and {len(belt)} of the main belt. {sum(f.stat().st_size for f in SITE.iterdir()) / 1e6:.0f} MB in all")
+    for r in rows:
+        if r["in_the_queue"] == "no" or r["photos_asked"] != r["photos_in_the_list"]:
+            print(r)
 
 
 if __name__ == "__main__":
-    {"looked": looked}[sys.argv[1]]()
+    {"try": trial, "queue": queue, "check": check}[sys.argv[1]]()

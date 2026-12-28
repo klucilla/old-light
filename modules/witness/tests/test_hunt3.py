@@ -233,3 +233,10 @@ def test_a_file_that_is_there_after_all_leaves_the_table(tmp_path, monkeypatch):
     hunt3.write(hunt3.PHOTOS, [photo("x", "A", "1", 1, run="r"), photo("x", "A", "2", 0, **gone), photo("x", "A", "3", 0, **gone)])
     hunt3.absent()
     assert [r["pid"] for r in hunt.read(hunt3.PHOTOS)] == ["1", "3"]
+
+
+def test_every_photo_of_the_power_cut_is_measured_again():
+    rows = [photo("x", "C", "1", 0, run=hunt3.POWER_CUT), photo("x", "C", "2", 0, run="other"), photo("x", "C", "3", 0, run=hunt3.POWER_CUT, status="no difference image")]
+    assert hunt3.owed(rows, rows, []) == {("x", "C", "1"), ("x", "C", "3")}
+    same = [r | {"turn": "2", "run": "later"} for r in rows if r["run"] == hunt3.POWER_CUT]
+    assert hunt3.owed(rows, rows, same) == set() and hunt3.settle(rows, same) == (rows, {})

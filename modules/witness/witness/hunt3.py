@@ -51,6 +51,7 @@ FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 20
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
 BTS, BTS_SUM = tns.HOME / "cache" / "tess" / "bts.csv", "df2891059cd2"
 HOW_MANY, PEAKS = 250, ("2019-06-15", "2025-06-30")
+POWER_CUT = "20261228T115627-51492"  # the run that was measuring when the power went out on 28 December 2026: all of it is measured again
 LONG_BEFORE = 100  # days from the first record to the discovery. Change 1 of the rule
 OUT = {"2023ixf", "2021ok", "2023bry"}
 
@@ -160,6 +161,11 @@ def doubts(rows: list[dict]) -> set[tuple]:
     return {key_of(r) for r in marked if r["snr"] >= DOUBT} | {key_of(r) for r in rows if r["name"] in found and r["window"] in ("A", "hunt")}
 
 
+def owed(first: list[dict], good: list[dict], again: list[dict]) -> set[tuple]:
+    """Photos that still need their second measurement: the doubts, and every photo of the run that the power cut ended."""
+    return (doubts(good) | {key_of(r) for r in first if r.get("run") == POWER_CUT}) - {key_of(r) for r in again}
+
+
 def from_the_disk(url: str) -> bytes | None:
     data = hunt.ask(url)
     return through(data, RAW) if data else data
@@ -172,8 +178,7 @@ def second_look(targets: list[dict]) -> bool:
     lock = threading.Lock()
     first, again = hunt.read(PHOTOS), hunt.read(AGAIN)
     good, needs = settle(first, again)
-    have = {key_of(r) for r in again}
-    jobs = [(k, 2) for k in doubts(good) if k not in have] + list(needs.items())
+    jobs = [(k, 2) for k in owed(first, good, again)] + list(needs.items())
     jobs = [(k, turn) for k, turn in jobs if k[0] in place]
     print(len(jobs), "photos to measure again", flush=True)
     if not jobs:
@@ -310,8 +315,9 @@ def targets_of(step: str) -> list[dict]:
 
 def missing(targets: list[dict], windows: list[str]) -> list[str]:
     """Names that still lack a photo, or a second measurement."""
-    good, needs = settle(hunt.read(PHOTOS), hunt.read(AGAIN))
-    got, once = {key_of(r) for r in good}, doubts(good) - {key_of(r) for r in hunt.read(AGAIN)}
+    first, again = hunt.read(PHOTOS), hunt.read(AGAIN)
+    good, needs = settle(first, again)
+    got, once = {key_of(r) for r in good}, owed(first, good, again)
     out = {k[0] for k in [*needs, *once]}
     for s in targets:
         ra, dec = hunt.position(s["name"], s["ra"], s["dec"])

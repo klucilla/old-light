@@ -4,12 +4,12 @@ version = "0.1.0"
 description = "Old Light: downloads, checks and builds the data for the asteroids scene"
 license = "Apache-2.0"
 requires-python = ">=3.13"
-dependencies = ["numpy>=2.3"]
+dependencies = ["numpy>=2.3", "pillow>=11"]
 
 [dependency-groups]
 dev = ["pytest>=9", "pytest-xdist>=3.8", "astropy>=7"]
 # Only to download and rebuild the site data. The answer key runs without it.
-build = ["astropy>=7", "pillow>=11"]
+build = ["astropy>=7"]
 # The same search on the graphics card
 gpu = ["wgpu>=0.33"]
 

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1954-08-01",
+   "phrase": {
+    "en": "In 1998 a new dot went by here. This photo of the place is from 1954.",
+    "pt": "Em 1998, um ponto novo passou por aqui. Esta foto do lugar é de 1954."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white and a ring in the middle.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013-06-01",
+   "phrase": {
+    "en": "In 2013 a radar saw it pass. The bright dot on top is its moon.",
+    "pt": "Em 2013, um radar a viu passar. O ponto claro em cima é a lua dela."
+   },
+   "alt": {
+    "en": "A grey radar picture: the faint curved edge of a large round rock, with a small bright dot above it.",
+    "pt": "Uma imagem cinza de radar: a borda curva e fraca de uma grande pedra redonda, com um ponto claro acima dela."
+   },
+   "source": {
+    "name": "NASA Photojournal, PIA17235",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA17235",
+    "credit": "NASA/JPL-Caltech/GSSR"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-12-28",
+   "drawn": true,
+   "phrase": {
+    "en": "On 28 December 2026 it was 420 million km from us, the blue dot.",
+    "pt": "Em 28 de dezembro de 2026, estava a 420 milhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is on a path of its own.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja está no caminho dele."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
+   }
+  }
+ ],
+ "question": {
+  "en": "What would it be like to see that moon from down there?",
+  "pt": "Como seria ver essa lua lá de baixo?"
+ },
+ "how": [
+  {
+   "en": "The dot is the asteroid 1998 QE2. The LINEAR survey, in the United States, noticed it on 19 August 1998. It is about 3 km wide.",
+   "pt": "O ponto é o asteroide 1998 QE2. A busca LINEAR, nos Estados Unidos, o notou em 19 de agosto de 1998. Ele tem uns 3 km de largura."
+  },
+  {
+   "en": "The first photo is a glass plate of 1 August 1954. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 19 August 1998. On the day of the plate it was 75 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de 1º de agosto de 1954. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 19 de agosto de 1998. No dia da chapa ele estava a 75 graus dali, então não está nesta foto."
+  },
+  {
+   "en": "The second picture is not a photo. NASA's antenna at Goldstone sent radio waves on 1 June 2013 and listened to the echo, from 6 million km. The moon is about 600 metres wide and goes around the rock in about 32 hours.",
+   "pt": "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio em 1º de junho de 2013 e ouviu o eco, a 6 milhões de km. A lua tem uns 600 metros e dá a volta na pedra em cerca de 32 horas."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 28 December 2026. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was 420 million km from the Earth and 550 million km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 28 de dezembro de 2026. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a 420 milhões de km da Terra e a 550 milhões de km do Sol, pelo Horizons, da NASA/JPL."
+  }
+ ]
+}

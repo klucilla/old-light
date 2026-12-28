@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1951-08",
+   "phrase": {
+    "en": "On an old glass plate, one star among many, in our ring.",
+    "pt": "Em uma chapa de vidro antiga, uma estrela entre muitas, no nosso anel."
+   },
+   "alt": {
+    "en": "Many black stars on a light glass plate, with a red ring around one of them.",
+    "pt": "Muitas estrelas pretas em uma chapa de vidro clara, com um anel vermelho em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2025-08-26",
+   "phrase": {
+    "en": "Much closer: rings of dust, and a small dot between them.",
+    "pt": "Muito mais de perto: anéis de poeira e um pontinho entre eles."
+   },
+   "alt": {
+    "en": "Pale blue rings of dust around a dark center, with one small dot.",
+    "pt": "Anéis de poeira azulados em volta de um centro escuro, com um pontinho."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2534a/",
+    "credit": "ESO/R. F. van Capelleveen et al."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-03-24",
+   "phrase": {
+    "en": "Then a second dot, closer to the star.",
+    "pt": "Depois, um segundo pontinho, mais perto da estrela."
+   },
+   "alt": {
+    "en": "The same rings of dust, now with two small dots.",
+    "pt": "Os mesmos anéis de poeira, agora com dois pontinhos."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso2604b/",
+    "credit": "ESO/C. Lawlor, R. F. van Capelleveen et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "What are these two dots between the rings?",
+  "pt": "O que são estes dois pontinhos entre os anéis?"
+ },
+ "how": [
+  {
+   "en": "They are two baby planets! They are still growing. Each one pulls the dust that is near it, and so it opens an empty path in the disk. This is why there are dark rings.",
+   "pt": "São dois planetas bebês! Eles ainda estão crescendo. Cada um puxa a poeira que está perto e, assim, abre um caminho vazio no disco. É por isso que existem os anéis escuros."
+  },
+  {
+   "en": "Both are balls of gas, like Jupiter, but much heavier: the outer one has about 5 times the mass of Jupiter, and the inner one about 10. The star is WISPIT 2, a young star like our Sun was. There may be a third planet, in another gap.",
+   "pt": "Os dois são bolas de gás, como Júpiter, mas bem mais pesados: o de fora tem umas 5 vezes a massa de Júpiter, e o de dentro, umas 10. A estrela se chama WISPIT 2, e é jovem, como o nosso Sol já foi. Pode haver um terceiro planeta, em outro vão."
+  },
+  {
+   "en": "The photos are real. The last two were made by a very large telescope in Chile, in a light that our eyes do not see, with the light of the star covered. The last one joins photos of different days. Their dates are the days they were shown. We only cut them, and drew the ring on the plate. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas foram feitas por um telescópio enorme no Chile, em uma luz que os nossos olhos não veem, com a luz da estrela tapada. A última junta fotos de dias diferentes. As datas delas são os dias em que foram mostradas. Nós só cortamos, e desenhamos o anel na chapa. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

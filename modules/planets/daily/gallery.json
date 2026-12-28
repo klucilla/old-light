@@ -98,5 +98,40 @@
   "before": {"plate": [67.91016, 18.23268], "taken": "1955-12", "ring": 26},
   "after": {"url": "https://cdn.eso.org/images/large/eso1436a.jpg", "of": 1800, "box": [200, 130, 1660, 1590]},
   "now": {"url": "https://cdn.eso.org/images/large/eso2404a.jpg", "of": 1800, "box": [80, 80, 1720, 1720]}
+ },
+ "bat-in-space": {
+  "before": {"url": "https://cdn.eso.org/images/publicationjpg/eso0736b.jpg", "of": 4000, "box": [800, 2250, 1500, 2950]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1819d.jpg", "of": 1446, "box": [100, 50, 1300, 1248]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/publicationjpg/weic2415c.jpg", "of": 4000, "box": [1450, 1450, 2400, 2400]}
+ },
+ "burger-with-a-straw": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0032c.jpg", "of": 3000, "box": [150, 915, 970, 1735]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0032c.jpg", "of": 3000, "box": [2010, 915, 2830, 1735]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2501a.jpg", "of": 1173, "box": [80, 60, 1080, 1060]}
+ },
+ "white-side-of-uranus": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo2511.jpg", "of": 1500, "box": [-64, 55, 436, 555], "round": [186, 305, 143]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic2113d.jpg", "of": 650, "box": [0, 0, 650, 650]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2310a.jpg", "of": 1268, "box": [100, 80, 1200, 1180]}
+ },
+ "thin-ring-of-jupiter": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA02251/PIA02251~orig.jpg", "of": 621, "box": [0, 26, 621, 647]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA21644/PIA21644~orig.jpg", "of": 512, "box": [4, 4, 508, 508]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/jupiter-auroras2.jpg", "of": 3283, "box": [800, 250, 2100, 1550]}
+ },
+ "two-baby-planets": {
+  "before": {"plate": [290.82096, -7.68197], "taken": "1951-08", "ring": 26},
+  "after": {"url": "https://cdn.eso.org/images/large/potw2534a.jpg", "of": 2044, "box": [590, 544, 1490, 1444]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2604b.jpg", "of": 2044, "box": [590, 544, 1490, 1444]}
+ },
+ "white-hat-of-mars": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo9715b.jpg", "of": 3000, "box": [205, 112, 1225, 1132], "round": [715, 622, 486]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo9715b.jpg", "of": 3000, "box": [1028, 703, 2048, 1723], "round": [1538, 1213, 486]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo9715b.jpg", "of": 3000, "box": [1860, 112, 2880, 1132], "round": [2370, 622, 489]}
+ },
+ "snail-around-a-star": {
+  "before": {"plate": [73.94102, 30.55117], "taken": "1954-12"},
+  "after": {"url": "https://cdn.eso.org/images/large/eso2008a.jpg", "of": 664, "box": [0, 0, 664, 664]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2008c.jpg", "of": 1390, "box": [712, 32, 1358, 678]}
  }
 }

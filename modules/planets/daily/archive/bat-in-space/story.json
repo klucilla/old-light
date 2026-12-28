@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2007-08-22",
+   "phrase": {
+    "en": "A blue cloud with a star inside. Look at the dark strip.",
+    "pt": "Uma nuvem azul com uma estrela dentro. Repare na faixa escura."
+   },
+   "alt": {
+    "en": "A bright blue cloud in a dark sky, cut by a dark strip.",
+    "pt": "Uma nuvem azul brilhante no céu escuro, cortada por uma faixa escura."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso0736b/",
+    "credit": "ESO"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2018-10-31",
+   "phrase": {
+    "en": "The Hubble telescope saw two dark wings coming out of the star.",
+    "pt": "O telescópio Hubble viu duas asas escuras saindo da estrela."
+   },
+   "alt": {
+    "en": "A star between white and brown clouds, with a dark wing on each side.",
+    "pt": "Uma estrela entre nuvens brancas e marrons, com uma asa escura de cada lado."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic1819d/",
+    "credit": "NASA, ESA, and STScI"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-06-20",
+   "phrase": {
+    "en": "The Webb telescope saw the wings too, in other colors.",
+    "pt": "O telescópio Webb também viu as asas, em outras cores."
+   },
+   "alt": {
+    "en": "A star in a light blue cloud, with two dark purple wings, one up and one down.",
+    "pt": "Uma estrela em uma nuvem azul clara, com duas asas roxas escuras, uma para cima e outra para baixo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2415c/",
+    "credit": "NASA, ESA, CSA, STScI, K. Pontoppidan (NASA’s Jet Propulsion Laboratory), J. Green (Space Telescope Science Institute)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What giant bat is this in the sky?",
+  "pt": "Que morcego gigante é este no céu?"
+ },
+ "how": [
+  {
+   "en": "It is a shadow. Around the star there is a disk of dust, where planets can be born. The disk is too small for us to see, but it covers the light of the star, and its shadow falls on the cloud behind. It is like your hand in front of a lamp.",
+   "pt": "É uma sombra. Em volta da estrela há um disco de poeira, onde podem nascer planetas. O disco é pequeno demais para a gente ver, mas tapa a luz da estrela, e a sombra dele cai na nuvem de trás. É como a sua mão na frente de um abajur."
+  },
+  {
+   "en": "The shadow is about 200 times as wide as our Solar System. And the astronomers saw the wings flap! Maybe a planet pulls the disk and bends it. The star is HBC 672, and its nickname is Bat Shadow.",
+   "pt": "A sombra é umas 200 vezes mais larga que o nosso Sistema Solar. E os astrônomos viram as asas baterem! Talvez um planeta puxe o disco e deixe ele torto. A estrela se chama HBC 672, e o apelido dela é Sombra de Morcego."
+  },
+  {
+   "en": "The photos are real, and the colors were chosen: the first and the last one show a light that our eyes do not see. The dates are the days they were shown, and each telescope sees the cloud turned another way. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, e as cores foram escolhidas: a primeira e a última mostram uma luz que os nossos olhos não veem. As datas são os dias em que foram mostradas, e cada telescópio vê a nuvem virada para um lado. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

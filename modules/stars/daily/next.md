@@ -10,7 +10,7 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## Clouds that look like something
 
-`idea`: `cloud-shape`. Ready: `horse-in-the-sky`, `towers-of-dust`, `hole-in-the-sky`, `butterfly`.
+`idea`: `cloud-shape`. Ready: `horse-in-the-sky`, `towers-of-dust`, `hole-in-the-sky`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -18,6 +18,7 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 | `cat-in-the-sky` | De quem é este olho? | Cat's Eye Nebula: a plate, Hubble 1994 and 2004 | to look for |
 | `ring-in-the-sky` | Quem perdeu este anel? | Ring Nebula: a plate, Hubble, Webb 2022 | to look for |
 | `mountain-with-lightning` | Que montanha é esta que solta fumaça? | Mystic Mountain, in Carina: a plate, Hubble 2010, a newer one | to look for |
+| `ghost-with-wings` | Este fantasma tem asas? | Boomerang Nebula: a plate, Hubble 1998 and 2005 | to look for |
 
 ## Stars that exploded
 
@@ -89,13 +90,12 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## What a star breathes out
 
-`idea`: `breath-of-a-star`. Ready: `star-in-a-cocoon`, `last-breath`, `fingerprint`, `two-balloons`.
+`idea`: `breath-of-a-star`. Ready: `star-in-a-cocoon`, `last-breath`, `fingerprint`, `two-balloons`, `butterfly`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
 | `hourglass` | Quem virou esta ampulheta? | R Aquarii: a plate, Hubble 1990 and later | part |
 | `soap-bubble` | Esta estrela está soprando uma bolha de sabão? | Bubble Nebula: a plate, Hubble 1999 and 2016 | to look for |
-| `ghost-with-wings` | Este fantasma tem asas? | Boomerang Nebula: a plate, Hubble 1998 and 2005 | to look for |
 | `spiral-around-a-star` | Quem desenhou este caracol? | R Sculptoris or LL Pegasi: a plate, Hubble, ALMA | to look for |
 
 ## Black holes

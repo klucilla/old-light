@@ -94,6 +94,13 @@ def claim_status(name: str) -> str:
     return status[1]
 
 
+def corrected(name: str) -> str:
+    """The seal of a story about a row that a catalog corrected after our notice: the claim has to say so."""
+    text = (ROOT / "claims" / f"{name}.yaml").read_text(encoding="utf-8")
+    need(re.search(r"^confirmed_by:\r?\n(?:[ -].*\n)*? +rows: *[1-9]", text, re.M), f"corrected: {name} names no catalog that corrected its rows")
+    return "corrected"
+
+
 def check(folder: Path, day: str | None = None) -> dict:
     """The story as it will be kept, with its photos named by their content. `day` is None for a story of the archive."""
     try:
@@ -107,6 +114,8 @@ def check(folder: Path, day: str | None = None) -> dict:
     story = {"label": raw["label"]}
     if raw.get("claim") is not None:
         story |= {"claim": raw["claim"], "seal": claim_status(raw["claim"])}
+        if raw.get("corrected") is True:
+            story["seal"] = corrected(raw["claim"])
 
     photos = raw.get("photos")
     need(isinstance(photos, list) and [p.get("when") for p in photos if isinstance(p, dict)] == ["before", "after", "now"], "photos: three, in the order before, after, now")
@@ -277,13 +286,18 @@ def from_archive(state: Path, photos: Path, project: str, day: str) -> str | Non
     return None
 
 
-def alike(path: Path) -> int:
-    """64 bits of how the photo looks: the same photo saved again keeps them, or changes one or two."""
+def look(path: Path) -> tuple[int, bytes]:
+    """The photo in two small ways: 64 bits of where it gets darker, and 16 by 16 dots of colour."""
     from PIL import Image
 
     with Image.open(path) as im:
-        p = im.convert("L").resize((9, 8)).tobytes()
-    return sum((p[r * 9 + c] > p[r * 9 + c + 1]) << (r * 8 + c) for r in range(8) for c in range(8))
+        p, dots = im.convert("L").resize((9, 8)).tobytes(), im.convert("RGB").resize((16, 16)).tobytes()
+    return sum((p[r * 9 + c] > p[r * 9 + c + 1]) << (r * 8 + c) for r in range(8) for c in range(8)), dots
+
+
+def alike(a: tuple[int, bytes], b: tuple[int, bytes]) -> bool:
+    """The same photo, even saved again. Two different ones that only go from dark to light have the same bits, but not the same dots."""
+    return (a[0] ^ b[0]).bit_count() <= 2 and sum(abs(x - y) for x, y in zip(a[1], b[1])) / len(a[1]) < 12
 
 
 def stock() -> dict[str, dict]:
@@ -299,8 +313,8 @@ def stock() -> dict[str, dict]:
                 again.append(f"{name}: refused, {e}")
                 continue
             raw = json.loads(file.read_text(encoding="utf-8"))
-            looks = [(alike(file.parent / p["file"]), f"{name}, {p['when']}") for p in raw["photos"]]
-            twins = [f"{mine} looks like {other}" for bits, mine in looks for known, other in seen if (bits ^ known).bit_count() <= 2]
+            looks = [(look(file.parent / p["file"]), f"{name}, {p['when']}") for p in raw["photos"]]
+            twins = [f"{mine} looks like {other}" for photo, mine in looks for known, other in seen if alike(photo, known)]
             twins += [f"{name} asks the same as {asked[k]}" for lang, q in story["question"].items() if (k := (lang, q.strip().lower())) in asked]
             if twins:
                 again.append(twins[0])

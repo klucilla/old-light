@@ -42,7 +42,7 @@
   {
    "when": "now",
    "file": "now.webp",
-   "date": "2020-01",
+   "date": "2020",
    "phrase": {
     "en": "Years later, another one appeared, in another place.",
     "pt": "Anos depois, apareceu outra, em outro lugar."
@@ -64,16 +64,16 @@
  },
  "how": [
   {
-   "en": "Neptune itself. The dark spot was a storm, and on Neptune these storms are born and disappear in a few years.",
-   "pt": "O próprio Netuno. A mancha escura era uma tempestade, e em Netuno essas tempestades nascem e somem em poucos anos."
+   "en": "Neptune itself. The dark spot was a storm, and on Neptune each of these storms usually lasts about two years.",
+   "pt": "O próprio Netuno. A mancha escura era uma tempestade, e em Netuno cada uma dessas tempestades costuma durar uns dois anos."
   },
   {
    "en": "The Hubble telescope has already followed several of them. The one in the last photo was found in 2018 and is wider than the Atlantic Ocean.",
    "pt": "O telescópio Hubble já acompanhou várias. A da última foto foi encontrada em 2018 e é mais larga que o oceano Atlântico."
   },
   {
-   "en": "The photos are real. The blue changes from one to another because the cameras and the way of making the colors are different. We only cut them. License of the two photos of Hubble: CC BY 4.0.",
-   "pt": "As fotos são reais. O azul muda de uma para outra porque as câmeras e o jeito de fazer as cores são diferentes. Nós só cortamos. Licença das duas fotos do Hubble: CC BY 4.0."
+   "en": "The photos are real. We only cut them. License of the two photos of Hubble: CC BY 4.0.",
+   "pt": "As fotos são reais. Nós só cortamos. Licença das duas fotos do Hubble: CC BY 4.0."
   }
  ]
 }

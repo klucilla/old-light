@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2005-01-21",
+   "phrase": {
+    "en": "The faint star in the middle has five months to live.",
+    "pt": "A estrelinha apagada do meio tem cinco meses de vida."
+   },
+   "alt": {
+    "en": "A close view in black and white: grey dots of light, and a faint one in the middle.",
+    "pt": "Uma vista de perto em preto e branco: pontos de luz cinza, e um bem fraco no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0521c/",
+    "credit": "NASA, ESA, W. Li and A. Filippenko (University of California, Berkeley), S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not changed)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2005-07-11",
+   "phrase": {
+    "en": "Same place, in July: it exploded.",
+    "pt": "O mesmo lugar, em julho: ela explodiu."
+   },
+   "alt": {
+    "en": "The same dots, and now a big white light in the middle.",
+    "pt": "Os mesmos pontos, e agora uma grande luz branca no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0521d/",
+    "credit": "NASA, ESA, W. Li and A. Filippenko (University of California, Berkeley), S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not changed)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-06",
+   "phrase": {
+    "en": "This whirlpool of stars is where it lived.",
+    "pt": "Era neste redemoinho de estrelas que ela morava."
+   },
+   "alt": {
+    "en": "A huge spiral of orange dust around a pale blue heart.",
+    "pt": "Uma espiral enorme de poeira laranja em volta de um coração azul claro."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/potm2308a/",
+    "credit": "ESA/Webb, NASA & CSA, A. Adamo (Stockholm University) and the FEAST JWST team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "A star blew up in this galaxy. Who already had a photo of it?",
+  "pt": "Uma estrela explodiu nesta galáxia. Quem já tinha a foto dela?"
+ },
+ "how": [
+  {
+   "en": "The Hubble telescope had it. In January 2005 it photographed the whole galaxy, to make a beautiful picture. Nobody knew that one of those dots was about to explode.",
+   "pt": "O telescópio Hubble tinha. Em janeiro de 2005 ele fotografou a galáxia inteira, para fazer um retrato bonito. Ninguém sabia que um daqueles pontos ia explodir."
+  },
+  {
+   "en": "The explosion was seen at the end of June 2005, by amateur astronomers in Germany. Hubble looked again on 11 July. Astronomers put the two photos on top of each other and saw which star was gone: a huge red one. It is supernova 2005cs, in the galaxy M51.",
+   "pt": "A explosão foi vista no fim de junho de 2005, por astrônomos amadores na Alemanha. O Hubble olhou de novo em 11 de julho. Os astrônomos puseram uma foto sobre a outra e viram qual estrela era: uma vermelha e enorme. É a supernova 2005cs, na galáxia M51."
+  },
+  {
+   "en": "The two photos in black and white show a tiny piece of the galaxy, and we did not change them. They use light that our eyes do not see. The orange one is from the Webb telescope, taken between 8 and 14 June 2023 in light that our eyes do not see, so its colors were chosen. We cut it and made it smaller.",
+   "pt": "As duas fotos em preto e branco mostram um pedacinho da galáxia, e não mudamos nada nelas. Elas usam luz que o olho não vê. A laranja é do telescópio Webb, feita entre 8 e 14 de junho de 2023 com luz que o olho não vê, então as cores foram escolhidas. Nós a cortamos e diminuímos."
+  },
+  {
+   "en": "Who identified the star: Maund and others (2005), https://doi.org/10.1111/j.1745-3933.2005.00100.x, and Li and others, in the Hubble photos.",
+   "pt": "Quem identificou a estrela: Maund e outros (2005), https://doi.org/10.1111/j.1745-3933.2005.00100.x, e Li e outros, nas fotos do Hubble."
+  }
+ ]
+}

@@ -10,6 +10,7 @@ Nothing is written in raw/: each cutout is measured in memory and only the numbe
 It picks up where it stopped.
 """
 import csv
+import http.client
 import io
 import json
 import os
@@ -22,6 +23,7 @@ import urllib.request
 import warnings
 import zlib
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -33,6 +35,7 @@ from scipy.ndimage import map_coordinates, shift
 from scipy.signal import fftconvolve
 
 from witness import key
+from witness.disk import disk
 
 HOME = Path(__file__).parents[1]
 LIST, PHOTOS = HOME / "hunts" / "nearby-supernovas-list.csv", HOME / "hunts" / "nearby-supernovas-photos.csv"
@@ -51,16 +54,33 @@ class NoAnswer(Exception):
     """The archive did not answer. It is not the same as answering that it has nothing."""
 
 
-def ask(url: str, tries: int = 9) -> bytes | None:
+class Asking:
+    """How this program treats the archive. It stops asking after 3 photos in a row without an answer, or when the file `stop` exists."""
+
+    def __init__(self) -> None:
+        self.tries, self.hands, self.failed = 9, 6, 0
+        self.stop = CACHE / "stop"
+
+    def answered(self, yes: bool) -> None:
+        self.failed = 0 if yes else self.failed + 1
+
+    def paused(self) -> bool:
+        return self.failed >= 3 or self.stop.exists()
+
+
+ASKING = Asking()
+
+
+def ask(url: str) -> bytes | None:
     """None when the archive says there is no such file. It answers 503 when it is busy, so wait and ask again."""
-    for n in range(tries):
+    for n in range(ASKING.tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=90) as r:
                 return r.read()
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 return None
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             pass
         time.sleep(min(3 * 1.6**n, 45))
     raise NoAnswer(url)
@@ -74,7 +94,7 @@ def kept(name: str, url: str) -> bytes:
         part = path.with_name(path.name + ".part")  # a file cut in the middle never passes for a whole one
         part.write_bytes(data or b"")
         part.replace(path)
-    return path.read_bytes()
+    return disk(path)
 
 
 def position(name: str, ra: float, dec: float) -> tuple[float, float]:
@@ -163,8 +183,8 @@ def address(p: dict) -> str:
     return f"{SCI}/{day[:4]}/{day[4:8]}/{day[8:]}/ztf_{day}_{int(p['field']):06d}_{p['filtercode']}_c{int(p['ccdid']):02d}_{p['imgtypecode']}_q{p['qid']}"
 
 
-def difference(p: dict, ra: float, dec: float, size: str = SIZE) -> tuple[np.ndarray, fits.Header] | None:
-    data = ask(f"{address(p)}_scimrefdiffimg.fits.fz?center={ra:.6f},{dec:.6f}&size={size}&gzip=false")
+def difference(p: dict, ra: float, dec: float, size: str = SIZE, get: Callable = ask) -> tuple[np.ndarray, fits.Header] | None:
+    data = get(f"{address(p)}_scimrefdiffimg.fits.fz?center={ra:.6f},{dec:.6f}&size={size}&gzip=false")
     if not data:
         return None
     with fits.open(io.BytesIO(data)) as f:
@@ -172,12 +192,12 @@ def difference(p: dict, ra: float, dec: float, size: str = SIZE) -> tuple[np.nda
         return hdu.data.astype("f4"), hdu.header
 
 
-def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> dict:
+def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float, get: Callable = ask) -> dict:
     mjd = float(p["obsjd"]) - 2400000.5
     row = {"name": name, "window": window, "pid": p["pid"], "exposure": p["filefracday"], "days": round(mjd - t0, 4), "mjd": round(mjd, 5), "exptime": p["exptime"],
            "band": p["filtercode"], "field": p["field"], "ccd": p["ccdid"], "q": p["qid"], "seeing": p["seeing"]}
-    found = difference(p, ra, dec)
-    shape = ask(f"{address(p)}_diffimgpsf.fits") if found else None
+    found = difference(p, ra, dec, get=get)
+    shape = get(f"{address(p)}_diffimgpsf.fits") if found else None
     if not found or not shape:
         return row | {"status": "no difference image"}
     with fits.open(io.BytesIO(shape)) as f:
@@ -187,21 +207,19 @@ def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> di
 
 
 def supernovas(path: Path = LIST) -> list[dict]:
-    with path.open(encoding="utf8") as f:
-        return [s | {"ra": float(s["ra"]), "dec": float(s["dec"]), "mjd0": float(Time(s["t0"]).mjd)} for s in csv.DictReader(f)]
+    return [s | {"ra": float(s["ra"]), "dec": float(s["dec"]), "mjd0": float(Time(s["t0"]).mjd)} for s in read(path)]
 
 
 def read(path: Path = PHOTOS) -> list[dict]:
     if not path.exists():
         return []
-    with path.open(encoding="utf8") as f:
-        return list(csv.DictReader(f))
+    return list(csv.DictReader(io.StringIO(disk(path).decode("utf8"))))
 
 
 def mend(path: Path) -> None:
     """Throws away the end of a table that was being written when the computer stopped: a line cut in the middle, or zeros."""
     if path.exists():
-        data = path.read_bytes()
+        data = disk(path)
         whole = data.split(b"\0")[0]
         whole = whole[: whole.rfind(b"\n") + 1]
         if whole != data:
@@ -210,41 +228,52 @@ def mend(path: Path) -> None:
             part.replace(path)
 
 
-def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6, fields: list[str] = FIELDS) -> None:
+def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, fields: list[str] = FIELDS, run_id: str = "") -> int:
+    """Gives back how many photos, or lists of photos, are left without an answer."""
     mend(path)
     done = {(r["name"], r["window"], r["pid"]) for r in read(path)}
     lock, trouble = threading.Lock(), []
     new = not path.exists() or not path.stat().st_size
-    with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
+    with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(ASKING.hands) as pool:
         out = csv.DictWriter(f, fields, lineterminator="\n", extrasaction="ignore")
         if new:
             out.writeheader()
 
         def work(job: tuple) -> None:
+            if ASKING.paused():
+                trouble.append((job[0], job[1], "not asked"))
+                return
             try:
                 row = one(*job)
+                ASKING.answered(True)
             except (NoAnswer, OSError) as error:
+                ASKING.answered(False)
                 trouble.append((job[0], job[1], str(error)[:120]))
                 return
             with lock:
-                out.writerow(row)
+                out.writerow(row | {"run": run_id})
                 f.flush()
                 os.fsync(f.fileno())
 
         jobs = []
         for s in targets:
+            if ASKING.paused():
+                trouble.append((s["name"], "list of photos", "not asked"))
+                continue
             try:
                 ra, dec = position(s["name"], s["ra"], s["dec"])
                 for w in windows:
                     rows = photos(s["name"], ra, dec, s["mjd0"], w)
                     jobs += [(s["name"], w, p, ra, dec, s["mjd0"]) for p in rows if (s["name"], w, p["pid"]) not in done]
             except NoAnswer as error:
+                ASKING.answered(False)
                 trouble.append((s["name"], "list of photos", str(error)[:120]))
         print(len(jobs), "photos to measure", flush=True)
         for n, _ in enumerate(pool.map(work, jobs), 1):
             if n % 100 == 0:
                 print(n, "of", len(jobs), len(trouble), "without answer", flush=True)
     print("without answer:", len(trouble), trouble[:5])
+    return len(trouble)
 
 
 def signals(rows: list[dict]) -> list[dict]:

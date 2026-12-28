@@ -25,8 +25,8 @@
       },
       "text": [
         {
-          "en": "The brightest dots around the galaxy are on all four plates. They are stars of our own galaxy, much closer, that happen to be in front. The darkest spot, in the middle, is the heart of M100.",
-          "pt": "Os pontos mais fortes em volta da galáxia estão nas quatro chapas. São estrelas da nossa própria galáxia, muito mais perto, que por acaso ficam na frente. A mancha mais escura, no meio, é o coração da M100."
+          "en": "The brightest dots around the galaxy are on all four plates. They are stars of our own galaxy, much closer, that happen to be in front: the Gaia satellite measured how far they are. The darkest spot, in the middle, is the heart of M100.",
+          "pt": "Os pontos mais fortes em volta da galáxia estão nas quatro chapas. São estrelas da nossa própria galáxia, muito mais perto, que por acaso ficam na frente: o satélite Gaia mediu a distância delas. A mancha mais escura, no meio, é o coração da M100."
         }
       ],
       "table": {
@@ -132,11 +132,19 @@
     },
     {
       "label": {
+        "en": "The stars in front of the galaxy: ESA, Gaia, DPAC (DR3)",
+        "pt": "As estrelas na frente da galáxia: ESA, Gaia, DPAC (DR3)"
+      },
+      "url": "https://dc.g-vo.org/tap",
+      "credit": "This work has made use of data from the European Space Agency (ESA) mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement."
+    },
+    {
+      "label": {
         "en": "The colour photo: Sloan Digital Sky Survey (CC BY), through CDS Strasbourg",
         "pt": "A foto colorida: Sloan Digital Sky Survey (CC BY), pelo CDS de Estrasburgo"
       },
       "url": "https://www.sdss.org/collaboration/image-use-policy/",
-      "credit": "Sloan Digital Sky Survey. Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University."
+      "credit": "Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University."
     },
     {
       "label": {

@@ -32,7 +32,7 @@ FILMS = {
         ra=86.34265, dec=9.07018, view=11, sky="CDS/P/PanSTARRS/DR1/color-i-r-g", sharp="mc18198",
         plates="mc12493 mc18198 mf11375 b60297 rh6957 b61586 rl1194 rl1227 b61718 rl1476 mf24183 rl1671 a20622 j1415 mc37794 mc40064"),
     "supernova-1979c": dict(
-        ra=185.7288, dec=15.8223, view=11, sky="CDS/P/SDSS9/color", sharp="mc40124", square=17.6,
+        ra=185.7288, dec=15.8223, view=11, sky="CDS/P/SDSS9/color", sharp="mc40124", square=24,
         plates="mc36307 mc38395 mc40124 mc40555"),
 }
 
@@ -175,8 +175,9 @@ def build(name: str) -> None:
         frames.append({"id": p, "day": found[p][1], **({"mag": mag} if mag is not None else {}), **({"missing": True} if missing else {})})
         print(p, found[p][1], mag, "missing" if missing else "", "moved", shift)
     wide = film.get("square", film["view"] * 1.9)
+    across, down = (2200, 2200) if "square" in film else (1600, 1000)
     url = HIPS + urllib.parse.urlencode({
-        "hips": film["sky"], "width": 1600, "height": 1600 if "square" in film else 1000, "fov": round(wide / 60, 4), "projection": "TAN", "coordsys": "icrs",
+        "hips": film["sky"], "width": across, "height": down, "fov": round(wide / 60, 4), "projection": "TAN", "coordsys": "icrs",
         "ra": film["ra"], "dec": film["dec"], "format": "jpg"})
     photo = retouch(name, np.asarray(Image.open(io.BytesIO(keep(f"sky/{name}.jpg", url))).convert("RGB")).astype(float))
     Image.fromarray(np.uint8(photo)).save(folder / "sky.webp", quality=62, method=6)

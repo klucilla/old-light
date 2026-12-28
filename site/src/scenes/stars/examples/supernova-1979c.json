@@ -1,0 +1,150 @@
+{
+  "phrase": {
+    "en": "Which of these dots should not be here?",
+    "pt": "Qual destes pontos não devia estar aqui?"
+  },
+  "seal": "known",
+  "kind": "real",
+  "glass": "#d8d6cc",
+  "clipSeconds": 11,
+  "story": [
+    {
+      "en": "The big black dot at the end of an arm, below the heart of the galaxy. It is on the plate of April 1979 and on none of the other three. It is a star that exploded, inside a galaxy about 56 million light-years away: SN 1979C, in M100.",
+      "pt": "O ponto preto grande na ponta de um braço, abaixo do coração da galáxia. Ele está na chapa de abril de 1979 e em nenhuma das outras três. É uma estrela que explodiu, dentro de uma galáxia a cerca de 56 milhões de anos-luz: a SN 1979C, na M100."
+    },
+    {
+      "en": "Gus E. Johnson, in Maryland, USA, found it on 19 April 1979. Harvard took this plate two days later. On the colour side, the same galaxy years later, without the dot.",
+      "pt": "Gus E. Johnson, em Maryland, nos Estados Unidos, a encontrou em 19 de abril de 1979. Harvard fez esta chapa dois dias depois. No lado colorido, a mesma galáxia anos mais tarde, sem o ponto."
+    }
+  ],
+  "details": [
+    {
+      "title": {
+        "en": "And the other dots?",
+        "pt": "E os outros pontos?"
+      },
+      "text": [
+        {
+          "en": "The brightest dots around the galaxy are on all four plates. They are stars of our own galaxy, much closer, that happen to be in front. The darkest spot, in the middle, is the heart of M100.",
+          "pt": "Os pontos mais fortes em volta da galáxia estão nas quatro chapas. São estrelas da nossa própria galáxia, muito mais perto, que por acaso ficam na frente. A mancha mais escura, no meio, é o coração da M100."
+        }
+      ],
+      "table": {
+        "head": [
+          {
+            "en": "Plate",
+            "pt": "Chapa"
+          },
+          {
+            "en": "What it shows",
+            "pt": "O que mostra"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "en": "22 February 1949",
+              "pt": "22 de fevereiro de 1949"
+            },
+            {
+              "en": "No dot there",
+              "pt": "Sem o ponto"
+            }
+          ],
+          [
+            {
+              "en": "13 May 1956",
+              "pt": "13 de maio de 1956"
+            },
+            {
+              "en": "No dot there",
+              "pt": "Sem o ponto"
+            }
+          ],
+          [
+            {
+              "en": "21 April 1979",
+              "pt": "21 de abril de 1979"
+            },
+            {
+              "en": "The explosion",
+              "pt": "A explosão"
+            }
+          ],
+          [
+            {
+              "en": "22 February 1987",
+              "pt": "22 de fevereiro de 1987"
+            },
+            {
+              "en": "Gone",
+              "pt": "Sumiu"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "real": {
+    "en": "The four plates, the dates and the colour photo are real. We laid the plates on each other by the stars around the galaxy, so that nothing jumps. The contrast of each plate was set by the galaxy itself, and the noisier plates were softened a little more.",
+    "pt": "As quatro chapas, as datas e a foto colorida são reais. Encaixamos as chapas umas nas outras pelas estrelas em volta da galáxia, para nada pular. O contraste de cada chapa foi acertado pela própria galáxia, e as chapas com mais ruído foram um pouco mais suavizadas."
+  },
+  "limits": [
+    {
+      "en": "The plate of 1979 is the clearest of the four, so it shows more of the arms. That is the plate, not the galaxy.",
+      "pt": "A chapa de 1979 é a mais limpa das quatro, por isso mostra mais dos braços. Isso é da chapa, não da galáxia."
+    },
+    {
+      "en": "The dot looks as wide as the heart of the galaxy because bright light spreads on the glass. The star itself is far too small to see.",
+      "pt": "O ponto parece largo como o coração da galáxia porque a luz forte se espalha no vidro. A estrela em si é pequena demais para se ver."
+    },
+    {
+      "en": "Harvard has more plates of this galaxy. We chose four from the same camera. They do not tell when the dot appeared or went out.",
+      "pt": "Harvard tem mais chapas desta galáxia. Escolhemos quatro da mesma câmera. Elas não dizem quando o ponto surgiu nem quando sumiu."
+    },
+    {
+      "en": "We did not find this one. In our search for explosions on plates before the discovery, no plate from shortly before 19 April 1979 could be used.",
+      "pt": "Este achado não é nosso. Na nossa busca por explosões em chapas de antes da descoberta, nenhuma chapa de pouco antes de 19 de abril de 1979 pôde ser usada."
+    }
+  ],
+  "sources": [
+    {
+      "label": {
+        "en": "The glass plates: Harvard Plate Stacks, Center for Astrophysics (DASCH, Data Release 7)",
+        "pt": "As chapas de vidro: Harvard Plate Stacks, Center for Astrophysics (DASCH, DR7)"
+      },
+      "url": "https://dasch.cfa.harvard.edu/",
+      "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+    },
+    {
+      "label": {
+        "en": "The discovery: circular 3348 of the International Astronomical Union, 23 April 1979",
+        "pt": "A descoberta: circular 3348 da União Astronômica Internacional, 23 de abril de 1979"
+      },
+      "url": "https://www.cbat.eps.harvard.edu/iauc/03300/03348.html"
+    },
+    {
+      "label": {
+        "en": "The distance of M100: NASA",
+        "pt": "A distância da M100: NASA"
+      },
+      "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-100/"
+    },
+    {
+      "label": {
+        "en": "The colour photo: Sloan Digital Sky Survey (CC BY), through CDS Strasbourg",
+        "pt": "A foto colorida: Sloan Digital Sky Survey (CC BY), pelo CDS de Estrasburgo"
+      },
+      "url": "https://www.sdss.org/collaboration/image-use-policy/",
+      "credit": "Sloan Digital Sky Survey. Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University."
+    },
+    {
+      "label": {
+        "en": "The cut-out of the colour photo: hips2fits, CDS Strasbourg",
+        "pt": "O recorte da foto colorida: hips2fits, CDS de Estrasburgo"
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits",
+      "credit": "This research made use of hips2fits, a service provided by CDS."
+    }
+  ]
+}

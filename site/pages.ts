@@ -96,6 +96,12 @@ function card(id: Id): string {
 </a>`;
 }
 
+/** The door to "Adopt an asteroid". It is not a module, so it has no example of its own: the card shows the known one. */
+const adoptCard = () => `<a class="s card" id="adopt" href="/adopt/" data-scene="adopt" style="--glass:#d3d5cf">
+  <div class="stage">${canvas}</div>
+  <h2 class="txt">${both({ en: 'Want to look for an asteroid with us?', pt: 'Quer procurar um asteroide com a gente?' })}</h2>
+</a>`;
+
 const number = (n: number): Text => ({ en: n.toLocaleString('en-US'), pt: n.toLocaleString('pt-BR') });
 const ERRORS: Text = { en: 'Possible errors', pt: 'Possíveis erros' };
 const CANDIDATES: Text = { en: 'Candidates', pt: 'Candidatos' };
@@ -138,6 +144,7 @@ function home(): string {
 <main>
 <div class="cards">
 ${MODULES.map(card).join('\n')}
+${adoptCard()}
 </div>
 <p class="total">${total.map(both).join(' ')}</p>
 </main>

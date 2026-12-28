@@ -59,13 +59,13 @@
   }
  ],
  "question": {
-  "en": "Who saw this comet the last time?",
-  "pt": "Quem viu este cometa da outra vez?"
+  "en": "How long ago did this comet last pass by?",
+  "pt": "Faz quanto tempo que este cometa passou aqui?"
  },
  "how": [
   {
-   "en": "Nobody knows. The last time was about 80 thousand years ago. There were people on the Earth, but nobody knew how to write yet. If someone saw it, they left no message.",
-   "pt": "Ninguém sabe. A outra vez foi há uns 80 mil anos. Já existia gente na Terra, mas ninguém sabia escrever. Se alguém viu, não deixou recado."
+   "en": "About 80 thousand years. There were already people on the Earth, but nobody knew how to write yet. If someone saw it, they left no message.",
+   "pt": "Uns 80 mil anos. Já existia gente na Terra, mas ninguém sabia escrever. Se alguém viu, não deixou recado."
   },
   {
    "en": "The comet is Tsuchinshan-ATLAS. The 80 thousand years are the number given by NASA. For a comet that comes from so far away, this kind of number is an estimate.",

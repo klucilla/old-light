@@ -1,10 +1,11 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 51, so 12 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 50, so 11 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
 - Ours: asteroids and comets, and who visited them. The comet that hit Jupiter belongs to Planets (`who-hit-jupiter`). Stars has a comet on its list, `comet-that-came-back`, seen by the telescopes that watch the Sun: we do not use those photos.
+- Changed on 28 December 2026: lines 20 to 22 tell other stories than before. The asteroid with six tails left, because all its photos come from one picture.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
 - Ready on 28 December 2026: 40 of the 60. The ones that came from the list have their name at the end of the line.
@@ -19,14 +20,14 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `hit` | 2 | 4 | 6 |
 | `moving-dot` | 3, all fixed examples | 2 | 5 |
 | `tail` | 1, a fixed example | 7 | 8 |
-| `from-afar` | 1, a fixed example | 3 | 4 |
+| `from-afar` | 1, a fixed example | 2 | 3 |
 | `strange-ground` | 0 | 7 | 7 |
 | `comet-up-close` | 0 | 8 | 8 |
 | `falling-apart` | 0 | 4 | 4 |
 | `scar-on-earth` | 0 | 4 | 4 |
 | `brought-home` | 0 | 4 | 4 |
 | `falling-stone` | 0 | 5 | 5 |
-| All | 21 | 51 | 72 |
+| All | 21 | 50 | 71 |
 
 ## Ready before
 
@@ -69,8 +70,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 18. Hale-Bopp, one tail blue and one white, 1997: "Por que este cometa tem um rabo azul e outro branco?" **Ready: `blue-tail`**
 19. The green comet, 2014 and 2015: "Por que este cometa é verde?" **Ready: `green-comet`**
 20. NEOWISE with the Space Station passing over it, 2020: "Que risco é este em cima do cometa?" **Ready: `line-over-the-comet`**
-21. The asteroid with six tails, 2013: "Quantos rabos você conta?"
-22. Tsuchinshan-ATLAS at sunset, 2024: "Quem viu este cometa da outra vez?" **Ready: `comet-at-sunset`**
+21. Halley, 1986 and 1991: "Quando este cometa volta?" **Ready: `halley`**
+22. Tsuchinshan-ATLAS at sunset, 2024: "Faz quanto tempo que este cometa passou aqui?" **Ready: `comet-at-sunset`**
 
 ## hit
 
@@ -98,6 +99,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 35. The capsule with pieces of Bennu, 2023: "O que caiu do céu neste deserto?" **Ready: `what-fell-here`**
 36. The first grains of an asteroid, Itokawa, 2010: "Cabe um asteroide na ponta do dedo?" *Read the terms of JAXA.*
 37. The black pebbles of Ryugu, 2020: "Isto é carvão?" *Read the terms of JAXA.*
+50. The heart made with gloves, in the laboratory of Bennu, 2023: "Por que esta pessoa está fazendo um coração?" **Ready: `dust-heart`**
 
 ## falling-stone
 
@@ -125,8 +127,3 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 48. An asteroid that crossed a photo of a galaxy: "Quem riscou esta galáxia?" **Ready: `scratched-galaxy`**
 49. Halley very far away, 2003: "Você acha o cometa neste chuvisco?"
-
-## Added later
-
-50. Halley, 1986 and 1991 (`from-afar`; it takes the place of the story of 1910, which was in `tail`): "Quando este cometa volta?" **Ready: `halley`**
-51. The heart made with gloves, in the laboratory of Bennu, 2023 (`brought-home`): "Por que esta pessoa está fazendo um coração?" **Ready: `dust-heart`**

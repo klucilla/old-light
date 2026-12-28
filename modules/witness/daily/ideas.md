@@ -85,7 +85,7 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | Name | Question | Photos |
 | --- | --- | --- |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
-| scratched-photo | Quem riscou esta foto do espaço? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
+| scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 | lucky-telescope | O que passou na frente do telescópio? | A meteor in the middle of a measurement, ESO eso0424, seen in the search |
 | green-visitor | O que acende uma pedra de verde? | Meteors over the VLT, ESO potw2525a, seen. Too close to `green-streak` for the same month |

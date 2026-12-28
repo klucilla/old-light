@@ -36,6 +36,7 @@ NASA, EU, OEC = "NASA Exoplanet Archive", "Exoplanet.eu", "Open Exoplanet Catalo
 FILES = {NASA: "nasa.csv", EU: "exoplanet-eu.csv", OEC: "open-exoplanet-catalogue.csv"}
 RECENT = 3  # days: a change older than this is not news
 STALE = 2  # days: the diary has to be at least this fresh, or "now" would not be now
+TROUBLE = (OSError, ValueError, KeyError, IndexError)  # a site off the air, or an answer that is not the usual one
 PAUSE = 2  # seconds between two questions to the same site
 
 DSS = (
@@ -93,8 +94,8 @@ def visible(kind: str, a: float, b: float) -> float:
     times = max(a, b) / min(a, b)
     if kind in ("heat", "star heat") and scenes.look_of(a) == scenes.look_of(b):
         return 0
-    if kind == "mass" and max(a, b) > 5000:
-        return 0
+    if kind == "mass" and (max(a, b) > 5000 or any(abs(round(x) / x - 1) > 0.15 for x in (a, b))):
+        return 0  # too many to draw, or half an Earth, which cannot be drawn
     return times if LEAST[kind] <= times <= MOST.get(kind, 1e9) else 0
 
 
@@ -243,11 +244,15 @@ SEEMS = {  # what the listed number seems to be, for the claims that mix several
     "angle of another star of the table": "o ângulo de outra estrela da tabela", "speed of the small body and not of its stars": "a velocidade do corpo pequeno, e não das estrelas",
 }  # fmt: skip
 # Claims whose authors published a correction: the old paper comes first, then the correction, and the list is the "now".
+# By star: the day of the paper, the day of the correction and where it is.
 CORRECTED = {
-    "planets-oec-old-radii": ("2021-07-12", "2022-02-23"),
-    "planets-oec-before-errata": ("2019-09-27", "2020-01-01"),
-    "planets-eu-before-erratum": ("2024-06-24", "2024-10-04"),
+    "TOI-2076": ("2021-07-12", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
+    "TOI-1807": ("2021-07-12", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
+    "Kepler-538": ("2019-09-27", "2020-01-01", "https://doi.org/10.3847/1538-3881/ab5e5e"),
+    "TOI-1408": ("2023", "2024-03-29", "https://doi.org/10.1093/mnrasl/slae027"),
+    "HD 48948": ("2024-06-24", "2024-10-04", "https://doi.org/10.1093/mnras/stae2228"),
 }
+WITH_ERRATUM = {"planets-oec-old-radii", "planets-oec-before-errata", "planets-eu-before-erratum"}
 # The expected mass of these four comes from a rule of thumb and not from a paper, so there is no "before" to show.
 NOT_TOLD = {"planets-eu-other-companion"}
 
@@ -366,13 +371,13 @@ def ours() -> list[dict]:
             in_paper = (r["in_paper"], r["paper_unit"]) if "in_paper" in r else (r["published"], r["published_unit"])
             listed = float(r["listed"]) * unit
             place = places[r["catalog"], r["name_in_catalog"], r["column"]]
-            old = CORRECTED.get(r["claim"])
+            old = CORRECTED[star(r["planet"])] if r["claim"] in WITH_ERRATUM else None
             before = old[0] if old else in_order(paper_date(r["url"], r["paper"]), place["since"])
             if not (far := visible(kind, right, listed)) or not before:
                 continue
             out.append(r | {
                 "kind": kind, "unit": unit, "right": right, "wrong": listed, "far": far, "derived": derived, "number": in_paper, "ra": float(place["ra"]),
-                "dec": float(place["dec"]), "dates": (before, old[1] if old else place["since"]), "corrected": bool(old), "key": f"{r['claim']}/{r['planet']}",
+                "dec": float(place["dec"]), "dates": (before, old[1] if old else place["since"]), "corrected": old and old[2], "key": f"{r['claim']}/{r['planet']}",
             })  # fmt: skip
     return out
 
@@ -439,8 +444,9 @@ GHOST = {
 
 
 def ghost_words(kind: str, the: dict[str, str], world: float, ghost: float) -> dict[str, str]:
-    words = GHOST["walk" if kind == "mass" and ghost > world else family(kind)]
-    return both(lambda x: words[x].format(the=the[x]))
+    kind = "walk" if kind == "mass" and ghost > world else family(kind)
+    o = "a" if kind in ("mass", "walk") else "o"  # in Portuguese a line is "a" and a ring is "o"
+    return both(lambda x: GHOST[kind][x].format(the=the[x].format(o=o)))
 
 
 def capital(text: str) -> str:
@@ -496,16 +502,17 @@ def claim_story(r: dict, now: float, status: str, read_on: str, photo: Image.Ima
     if r["corrected"]:
         order = (wrong, right)
         lead = [pick("The first count: {}.", "A primeira conta: {}."), pick("The authors corrected it: {}.", "Os autores corrigiram: {}.")]
-        the = pick("the corrected one", "o corrigido")
+        the = pick("the corrected one", "{o} corrigid{o}")
         phrases = [both(lambda x: lead[0][x].format(said[x][1])), both(lambda x: lead[1][x].format(said[x][0]))]
     else:
         order = (right, wrong)
         paper = pick("The numbers of the paper give: {}.", "Os números do artigo dão: {}.") if r["derived"] else pick("The paper: {}.", "O artigo: {}.")
-        the = pick("the paper's", "o do artigo")
+        the = pick("the paper's", "{o} do artigo")
         phrases = [both(lambda x: paper[x].format(said[x][0])), both(lambda x: pick("A list of planets: {}.", "Uma lista de planetas: {}.")[x].format(said[x][1]))]
     if status == "same":
         note = ghost_words(kind, the, wrong, right)
-        last = both(lambda x: pick("Today the list still says so. ", "Hoje a lista ainda diz isso. ")[x] + note[x])
+        still = pick("Today the list still has the first count. ", "Hoje a lista ainda tem a primeira conta. ") if r["corrected"] else pick("Today the list still says so. ", "Hoje a lista ainda diz isso. ")
+        last = both(lambda x: still[x] + note[x])
     else:
         last = both(lambda x: pick("Today the list has changed: {}.", "Hoje a lista mudou: {}.")[x].format(said[x][0]))
     pictures = {
@@ -545,7 +552,7 @@ def claim_story(r: dict, now: float, status: str, read_on: str, photo: Image.Ima
         "label": "story", "claim": r["claim"],
         "photos": [
             photo_line("before", r["dates"][0], phrases[0], described(kind, phrases[0]), *paper),
-            photo_line("after", r["dates"][1], phrases[1], described(kind, phrases[1]), *(paper if r["corrected"] else lists)),
+            photo_line("after", r["dates"][1], phrases[1], described(kind, phrases[1]), *((paper[0] + ", erratum", r["corrected"], paper[2]) if r["corrected"] else lists)),
             photo_line("now", read_on, last, described(kind, last), *lists),
         ],
         "question": QUESTIONS["fixed" if status == "fixed" else "corrected" if r["corrected"] else r["claim"]],
@@ -585,7 +592,7 @@ def changed_story(c: dict, place: tuple[float, float], read_on: str, photo: Imag
     phrases = [
         both(lambda x: pick("A list of planets used to say: {}.", "Uma lista de planetas dizia: {}.")[x].format(fact(kind, old, new, x))),
         both(lambda x: pick("Then it changed: {}.", "E então mudou: {}.")[x].format(fact(kind, new, old, x))),
-        both(lambda x: pick("Today. ", "Hoje. ")[x] + ghost_words(kind, pick("the old one", "o antigo"), new, old)[x]),
+        both(lambda x: pick("Today. ", "Hoje. ")[x] + ghost_words(kind, pick("the old one", "{o} antig{o}"), new, old)[x]),
     ]
     numbers = pick(
         f"{c['planet']}, in the column \"{c['column']}\" of {catalog}: {c['before']} until {c['since']}, and {c['now']} since {c['date']}.",
@@ -630,7 +637,7 @@ def old_plate(ra: float, dec: float, ask=fetch) -> tuple[Image.Image, str]:
     """The star on a glass plate, and the day it was taken. North is up."""
     survey = "poss1_red" if dec > -28 else "poss2ukstu_red"
     ask_for = {"v": survey, "r": f"{ra:.5f}", "d": f"{dec:.5f}", "e": "J2000", "h": 6, "w": 9.6, "f": "fits", "c": "none"}
-    body = ask(PLATES + urllib.parse.urlencode(ask_for), timeout=150)
+    body = ask(PLATES + urllib.parse.urlencode(ask_for), tries=2, timeout=90)
     head, pixels = fits(body)
     return scenes.plate(pixels), head["DATE-OBS"][:10]
 
@@ -729,12 +736,17 @@ def choose(day: dt.date, told: dict[str, str], ask=fetch) -> tuple[str, dict, di
             now = diary.cell(r["catalog"], r["name_in_catalog"], r["column"])
             if state_of(r, now and now * r["unit"]) == "fixed":
                 return "fixed/" + r["key"], *claim_story(r, now * r["unit"], "fixed", diary.day(r["catalog"]), sky(r["ra"], r["dec"], ask))
-    for c in new_planets(changes, diary):
-        if free(c["key"]):
+    for c in [c for c in new_planets(changes, diary) if free(c["key"])][:2]:  # the robot waits ten minutes, and the plates can be slow
+        try:
             return c["key"], *new_story(c, ask, diary.day(NASA), len(diary.catalog(NASA)))
-    for c in news(changes, diary):
-        if free(c["key"]) and (place := place_of(c["planet"], c["catalog"], diary, ask)):
-            return c["key"], *changed_story(c, place, diary.day(c["catalog"]), sky(*place, ask))
+        except TROUBLE as error:
+            print(f"{c['key']}: {type(error).__name__}: {str(error)[:120]}")
+    for c in [c for c in news(changes, diary) if free(c["key"])][:3]:
+        try:
+            if place := place_of(c["planet"], c["catalog"], diary, ask):
+                return c["key"], *changed_story(c, place, diary.day(c["catalog"]), sky(*place, ask))
+        except TROUBLE as error:
+            print(f"{c['key']}: {type(error).__name__}: {str(error)[:120]}")
     for r in queue(rows):
         if free(r["key"]) and fresh(diary.day(r["catalog"]), day):
             now = diary.cell(r["catalog"], r["name_in_catalog"], r["column"])
@@ -760,7 +772,7 @@ def main() -> int:
     told = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
     try:
         answer = choose(args.day, told)
-    except (OSError, ValueError, KeyError, IndexError) as error:
+    except TROUBLE as error:
         print(f"no story: {type(error).__name__}: {str(error)[:200]}")
         return 1
     if answer is None:

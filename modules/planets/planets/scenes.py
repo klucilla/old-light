@@ -172,7 +172,7 @@ def mass(photo, name: str, values: tuple[float, float], world: float, ghost: flo
     """How heavy the planet is, as a heap of Earths. The golden ones are the other number."""
     most = max(values)
     step = min(110.0, (W * H / 0.9 / most) ** 0.5)
-    ball = globe("Earth" if step > 40 else "marble", max(6, round(step * 1.06)))
+    ball = globe("Earth" if step > 60 else "marble", max(6, round(step * 1.06)))
     gold = Image.composite(Image.new("RGBA", ball.size, (*GOLD, 255)), ball, Image.new("L", ball.size, 150))
     gold.putalpha(ball.getchannel("A"))
     y, x = np.mgrid[0 : int(H / step / 0.87) + 2, 0 : int(W / step) + 2].astype(float)

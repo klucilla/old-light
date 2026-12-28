@@ -4,7 +4,8 @@
     uv run --with astropy python -X utf8 -m planets.moving gj-1214    one of them again
 
 Three real photos of the same piece of sky, with north up: a plate of the 1950s and one of the 1990s, both from Palomar, and the newest
-public photo of the Zwicky Transient Facility. Only the rings are ours. The archive answers when a day has no new story.
+public photo of the Zwicky Transient Facility from a night that is not in the queue of "Adopt an asteroid". Only the rings are ours.
+The archive answers when a day has no new story.
 """
 
 import csv
@@ -41,7 +42,7 @@ STARS = {
     "gj-1151": ("GJ 1151", pick("How far will this star go in your lifetime?", "Até onde esta estrela vai durante a sua vida?")),
     "gj-687": ("GJ 687", pick("Can you find the only star that left its place?", "Você acha a única estrela que saiu do lugar?")),
     "gj-3512": ("GJ 3512", pick("Why does only one star here move?", "Por que só uma estrela aqui se mexe?")),
-    "gl-725-b": ("Gl 725 B", pick("Can two stars travel together?", "Duas estrelas podem viajar juntas?")),
+    "gl-725-a": ("Gl 725 A", pick("Can two stars travel together?", "Duas estrelas podem viajar juntas?")),
     "ross-508": ("Ross 508", pick("Do the planets travel along with the star?", "Os planetas viajam junto com a estrela?")),
     "gj-436": ("GJ 436", pick("Where was this star when your grandparents were born?", "Onde estava esta estrela quando seus avós nasceram?")),
     "gl-686": ("Gl 686", pick("Who noticed first that the stars are not fixed?", "Quem notou primeiro que as estrelas não são fixas?")),
@@ -148,7 +149,7 @@ def build(slug: str) -> None:
     first = min(planets, key=lambda r: (int(r["disc_year"]), r["pl_name"]))
     ra, dec, east, north, speed = (float(first[c]) for c in ("ra", "dec", "sy_pmra", "sy_pmdec", "sy_pm"))
 
-    def place(year: float) -> tuple[float, float]:  # the list gives the place for the middle of 2015
+    def place(year: float) -> tuple[float, float]:  # almost every place in the list is for the middle of 2015. Look at the rings
         t = (year - 2015.5) / 3_600_000
         return ra + east * t / np.cos(np.radians(dec)), dec + north * t
 

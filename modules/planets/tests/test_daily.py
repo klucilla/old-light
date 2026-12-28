@@ -181,6 +181,17 @@ def test_a_new_planet_is_news_with_a_real_plate(tmp_path):
     passes(tmp_path)
 
 
+def test_a_new_planet_without_its_plate_does_not_stop_the_day():
+    world = World([change("new", column="")], nasa=[NASA_ROW])
+
+    def ask(url, **options):
+        if url.startswith(daily.PLATES):
+            raise urllib.error.HTTPError(url, 503, "off the air", {}, None)
+        return world(url, **options)
+
+    assert daily.choose(DAY, {}, ask)[0].split("/")[0] in daily.open_claims()
+
+
 @pytest.mark.parametrize(
     "changes, row",
     [

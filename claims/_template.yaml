@@ -1,6 +1,6 @@
 id: planets-example
 module: planets            # planets, witness, stars, asteroids or worlds
-status: candidate          # candidate, possible-error or withdrawn
+status: candidate          # candidate, possible-error, corrected or withdrawn
 date: 2026-12-27
 claim: One sentence that says what we found, in plain English.
 data:
@@ -12,7 +12,18 @@ reproduce: uv run python -m planets.check --target "example"
 could_be_wrong:
   - The most likely reason this is not real
   - Another reason, and how to test it
+# Only when who keeps the number corrected it after our notice. One entry for each source.
+# When every row was corrected, the status is `corrected`. When only a part was, the status stays and `could_be_wrong` says what is still open.
+# A row that changed to another wrong value does not count.
+# corrected_by:
+#   - who: Name of the catalog
+#     url: https://example.org/catalog
+#     date: 2026-12-28
+#     rows: 17
+#     of: 18
+#     which: Which rows, and what changed in them
 # Only when somebody outside this project has checked it:
 # confirmed_by:
 #   - who: Name of the person or team
 #     url: https://example.org/what-they-published
+#     read: 2026-12-28

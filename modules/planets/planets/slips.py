@@ -17,6 +17,7 @@ UNITS = {
     "au": 1,
     "days": 1,
     "arcseconds": 1,
+    "parsecs": 1,
     "no unit": 1,
 }  # fmt: skip
 

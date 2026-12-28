@@ -38,3 +38,4 @@ planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,HD 48948 c,temp_calculated,553
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,HD 48948 d,temp_calculated,349.0,K,2024-06-27,261,K,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,HD 48948 c,eccentricity,0.55,no unit,2024-06-27,0.11,no unit,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
 planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,HD 48948 d,eccentricity,0.055,no unit,2024-06-27,0.13,no unit,Dalal et al. 2024 (erratum),https://doi.org/10.1093/mnras/stae2228,paper
+planets-nasa-old-distance,NASA Exoplanet Archive,Gl 725 B c,Gl 725 B c,sy_dist,6.84235700,parsecs,2026-08-20,3.5231,parsecs,Ould-Elhkim et al. 2026,https://arxiv.org/abs/2601.22815,paper

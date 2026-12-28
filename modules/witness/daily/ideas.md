@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 9 stories ready and the 45 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 17 stories ready and 37 of the 38 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -22,6 +22,14 @@ The archive needs 60: 6 fixed examples, 9 stories ready and the 45 below. No ide
 | survivor | star-before-the-blast | Uma estrela pode explodir e sobrar um pedaço dela? |
 | red-ghosts | caught-by-chance | O que são estes fantasmas vermelhos no céu? |
 | scratched-sky | caught-by-chance | Quem riscou o céu? |
+| lamp-of-november | new-light-in-a-galaxy | Quem acendeu uma luz nesta galáxia? |
+| blue-dot | star-before-the-blast | O que este ponto azul escondia? |
+| cartwheel | new-light-in-a-galaxy | O que mudou nesta roda? |
+| three-days-in-one | one-light-many-times | Como uma foto só mostra três dias diferentes? |
+| gone-without-a-bang | star-that-vanished | Uma estrela pode sumir sem explodir? |
+| farthest-star | one-light-many-times | Dá para ver uma estrela sozinha do outro lado do universo? |
+| fifth-in-a-century | new-light-in-a-galaxy | Quantas estrelas já explodiram nesta galáxia? |
+| jellyfish-of-light | caught-by-chance | O que é esta água-viva de luz no céu? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -42,12 +50,12 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | Name | Question | Photos |
 | --- | --- | --- |
 | brightest-flash | Quem apagou a luz mais forte de todas? | GRB 221009A, ESO potw2313a, 10, 20 and 27 October 2022, seen. The photos are small and grey: it needs a better first photo |
+| flash-that-came-back | Por que este clarão voltou três vezes no mesmo dia? | GRB 250702B, ESO eso2514a and eso2514c, July 2025, seen. All but one of the photos are grey |
 | year-of-fading | Quanto tempo leva para uma explosão se apagar? | SN 2018gv in NGC 2525, Hubble 2018 and 2019. The film of ESA is an animation without dates: it needs the photos themselves |
-| ten-nights | Quem fotografou a mesma galáxia noite após noite? | SN 2012fr in NGC 1365, ESO potw1323a, ten dates in 2012 and 2013, seen. The photos are small |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
-### one-light-many-times: 1 fixed, 1 ready and 4 to do
+### one-light-many-times: 1 fixed, 3 ready and 3 to do
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
@@ -56,16 +64,14 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | four-corners | Quem fez quatro cópias da mesma luz? | iPTF16geu, Hubble heic1710, seen. Two of the photos of that page belong to others |
 | bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
 | five-stars | Destas cinco luzes, quantas são de verdade? | A quasar in five copies, Hubble heic0606, seen in the search |
-| farthest-star | Dá para ver uma estrela sozinha do outro lado do universo? | Hubble heic1807, seen in the search |
 
-### star-before-the-blast: 3 ready and 5 to do
+### star-before-the-blast: 4 ready and 4 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | blue-giant | Qual destes pontos ia explodir? | SN 2017ein in NGC 3938, Hubble opo1847b, 2007 and 2017, seen |
 | months-before | Quem achou esta estrela depois que ela sumiu? | SN 2008bk in NGC 7793, ESO sn2008bk2, seen |
 | star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
-| fireworks | Por que esta galáxia solta tantos fogos? | NGC 6946, Hubble potw2101a, seen. Two to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
 ### years-after: 1 ready and 5 to do
@@ -80,7 +86,7 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 3 ready and 5 to do
+### caught-by-chance: 4 ready and 4 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -88,7 +94,6 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 | lucky-telescope | O que passou na frente do telescópio? | A meteor in the middle of a measurement, ESO eso0424, seen in the search |
-| green-visitor | O que acende uma pedra de verde? | Meteors over the VLT, ESO potw2525a, seen. Too close to `green-streak` for the same month |
 
 ### crash-of-stars: 1 ready and 4 to do
 
@@ -99,7 +104,7 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | first-suspect | Quem foi a primeira suspeita de fazer ouro? | GRB 130603B, Hubble opo1329a, 2013, seen in the search |
 | two-into-one | Duas estrelas podem virar uma só? | V1309 Scorpii, to look for |
 
-### new-light-in-a-galaxy: 8 to do
+### new-light-in-a-galaxy: 3 ready and 5 to do
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 
@@ -108,17 +113,13 @@ The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), 
 | lamp-in-the-corner | Uma estrela só pode brilhar tanto quanto uma galáxia? | SN 1994D in NGC 4526, Hubble opo9919i, seen. Two to look for |
 | pinwheel | Quem acendeu uma luz neste cata-vento? | SN 2011fe in M101, to look for |
 | arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
-| behind-the-dust | Por que esta explosão parece vermelha? | SN 2006X in M100, ESO, to look for |
-| again-in-the-whirlpool | Quantas estrelas já explodiram neste redemoinho? | SN 2011dh in M51, to look for. No photo of `doomed-star` again |
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
-| bright-guest | Esta estrela é da galáxia ou está na nossa frente? | To look for, in the galaxies of Hubble |
 
-### star-that-vanished: 4 to do
+### star-that-vanished: 1 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| gone-without-a-bang | Uma estrela pode sumir sem explodir? | N6946-BH1, Hubble opo1719b, 2007 and 2015, seen. The third is to look for. Later papers still argue about what is left there, and the story has to say so |
 | giant-gone | Para onde foi esta gigante? | A star of a dwarf galaxy that ESO saw in 2011 and lost in 2019, to look for |
 | pretender | Ela explodiu mesmo, ou só fingiu? | A false supernova, Hubble potw2507a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | next-door | Quem apagou uma estrela na galáxia vizinha? | A star of Andromeda that faded, to look for |

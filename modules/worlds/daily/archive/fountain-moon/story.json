@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1981-08-25",
+   "phrase": {
+    "en": "A small white moon of Saturn. It looked quiet.",
+    "pt": "Uma pequena lua branca de Saturno. Parecia quieta."
+   },
+   "alt": {
+    "en": "A pale moon with craters on one side and lines on the other",
+    "pt": "Uma lua clara, com crateras de um lado e riscos do outro"
+   },
+   "source": {
+    "name": "NASA, Voyager 2",
+    "url": "https://images.nasa.gov/details/PIA01950",
+    "credit": "NASA/JPL"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2005-11-27",
+   "phrase": {
+    "en": "Another probe looked with the Sun behind the moon. Something was coming out.",
+    "pt": "Outra sonda olhou com o Sol por trás da lua. Tinha alguma coisa saindo."
+   },
+   "alt": {
+    "en": "A bright thin edge of a moon with a blue spray coming out of it",
+    "pt": "A beirada fina e brilhante de uma lua, com um jato azul saindo dela"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA08386",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2009-11-21",
+   "phrase": {
+    "en": "From very close: many fountains, side by side.",
+    "pt": "De bem perto: muitas fontes, uma ao lado da outra."
+   },
+   "alt": {
+    "en": "The dark edge of a moon with many thin white jets",
+    "pt": "A beirada escura de uma lua com muitos jatos brancos e finos"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA11688",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is coming out of this moon?",
+  "pt": "O que está jorrando desta lua?"
+ },
+ "how": [
+  {
+   "en": "Water. This moon is called Enceladus. Under its crust of ice there is a sea, and the water escapes through long cracks near the south pole. In space it turns into vapour and tiny grains of ice.",
+   "pt": "Água. Esta lua se chama Encélado. Debaixo da casca de gelo existe um mar, e a água escapa por rachaduras compridas perto do polo sul. No espaço, ela vira vapor e grãozinhos de gelo."
+  },
+  {
+   "en": "The jets are very faint. They show up when the Sun is behind the moon, as the dust in a room shows up in a ray of light. Later, scientists counted about 100 fountains.",
+   "pt": "Os jatos são muito fracos. Eles aparecem quando o Sol está por trás da lua, como a poeira de um quarto aparece em um raio de luz. Depois, os cientistas contaram umas 100 fontes."
+  },
+  {
+   "en": "The three are real photos. The blue of the second one was painted by NASA over a black and white photo, to show the jets better.",
+   "pt": "As três são fotos de verdade. O azul da segunda foi pintado pela NASA sobre uma foto em preto e branco, para mostrar melhor os jatos."
+  }
+ ]
+}

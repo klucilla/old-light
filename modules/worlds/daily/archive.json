@@ -55,39 +55,11 @@
  },
  {
   "name": "hill",
-  "photo": "ZL0_0093_0675195055_530ECM_N0040136ZCAM08052_1100LUJ",
-  "arrival": "01-parachute.webp",
-  "wide": 1200,
-  "phrase": {
-   "en": "A lonely hill on the horizon, and a garden of stones before it.",
-   "pt": "Um morro sozinho no horizonte, e um jardim de pedras na frente."
-  },
-  "alt": {
-   "en": "A dark pointed hill behind a field of stones",
-   "pt": "Um morro escuro e pontudo atrás de um campo de pedras"
-  },
-  "question": {
-   "en": "Would you climb that hill?",
-   "pt": "Você subiria esse morro?"
-  }
+  "retired": true
  },
  {
   "name": "dunes-of-stone",
-  "photo": "ZL0_1040_0759259891_269ECM_N0490370ZCAM03851_1100LMJ",
-  "arrival": "18-dust.webp",
-  "wide": 400,
-  "phrase": {
-   "en": "They look like sleeping animals. They are only stones and wind.",
-   "pt": "Parecem bichos dormindo. São só pedras e vento."
-  },
-  "alt": {
-   "en": "Smooth, rounded rocks coming out of the sand",
-   "pt": "Rochas lisas e arredondadas saindo da areia"
-  },
-  "question": {
-   "en": "What do you see in these shapes?",
-   "pt": "O que você enxerga nessas formas?"
-  }
+  "retired": true
  },
  {
   "name": "gate",
@@ -145,39 +117,11 @@
  },
  {
   "name": "jagged",
-  "photo": "ZL0_0331_0696321023_081ECM_N0090082ZCAM03303_1100LMJ",
-  "arrival": "08-delta.webp",
-  "wide": 400,
-  "phrase": {
-   "en": "Up close, the ground of Mars is as rough as a broken loaf.",
-   "pt": "De perto, o chão de Marte é áspero como um pão quebrado."
-  },
-  "alt": {
-   "en": "Rough, jagged rocks rising from the sand",
-   "pt": "Rochas ásperas e pontudas saindo da areia"
-  },
-  "question": {
-   "en": "How would it feel to run your hand over it?",
-   "pt": "Como seria passar a mão nela?"
-  }
+  "retired": true
  },
  {
   "name": "river-of-stone",
-  "photo": "ZL0_1102_0764764320_973ECM_N0511348ZCAM09090_1100LMJ",
-  "arrival": "15-crane.webp",
-  "wide": 600,
-  "phrase": {
-   "en": "Stones up to the sky. The robot has to find a way through.",
-   "pt": "Pedras até o céu. O robô tem de achar um caminho no meio."
-  },
-  "alt": {
-   "en": "A slope covered with rounded rocks up to the horizon",
-   "pt": "Uma encosta coberta de rochas arredondadas até o horizonte"
-  },
-  "question": {
-   "en": "Which way would you go?",
-   "pt": "Por onde você passaria?"
-  }
+  "retired": true
  },
  {
   "name": "gravel",
@@ -271,39 +215,11 @@
  },
  {
   "name": "castle",
-  "photo": "ZL0_0989_0754737892_054ECM_N0470000ZCAM03821_1100LMJ",
-  "arrival": "13-stones.webp",
-  "wide": 400,
-  "phrase": {
-   "en": "A castle of stones, with no king and no door.",
-   "pt": "Um castelo de pedras, sem rei e sem porta."
-  },
-  "alt": {
-   "en": "A mound of large rounded rocks",
-   "pt": "Um monte de grandes rochas arredondadas"
-  },
-  "question": {
-   "en": "What would you call this place?",
-   "pt": "Que nome você daria a este lugar?"
-  }
+  "retired": true
  },
  {
   "name": "white",
-  "photo": "ZL0_0246_0688780169_568ECM_N0072440ZCAM08268_1100LMJ",
-  "arrival": "07-edge.webp",
-  "wide": 600,
-  "phrase": {
-   "en": "Pale stones, dark stones, and sand between them.",
-   "pt": "Pedras claras, pedras escuras, e areia no meio."
-  },
-  "alt": {
-   "en": "Pale flat rocks and darker boulders on sand",
-   "pt": "Rochas claras e planas e pedras mais escuras na areia"
-  },
-  "question": {
-   "en": "Why are they not all the same colour?",
-   "pt": "Por que elas não são todas da mesma cor?"
-  }
+  "retired": true
  },
  {
   "name": "split-stone",
@@ -325,74 +241,18 @@
  },
  {
   "name": "sharp",
-  "photo": "ZL0_1159_0769817918_473ECM_N0523018ZCAM09196_0630LMJ",
-  "arrival": "12-dunes.webp",
-  "wide": 600,
-  "phrase": {
-   "en": "A hill made only of broken stones. No path, no footprint.",
-   "pt": "Uma ladeira só de pedras quebradas. Sem trilha, sem pegada."
-  },
-  "alt": {
-   "en": "A dark slope covered with sharp stones",
-   "pt": "Uma encosta escura coberta de pedras pontudas"
-  },
-  "question": {
-   "en": "How would you walk here without falling?",
-   "pt": "Como você andaria aqui sem cair?"
-  }
+  "retired": true
  },
  {
   "name": "far-mountain",
-  "photo": "ZL0_0202_0684869633_091ECM_N0071358ZCAM08224_1100LMJ",
-  "arrival": "06-craters.webp",
-  "wide": 1200,
-  "phrase": {
-   "en": "Behind the stones, a mountain almost hidden by the dust in the air.",
-   "pt": "Atrás das pedras, uma montanha quase escondida pela poeira do ar."
-  },
-  "alt": {
-   "en": "Layered stones in front and a hazy mountain behind",
-   "pt": "Pedras em camadas na frente e uma montanha enevoada atrás"
-  },
-  "question": {
-   "en": "How far away do you think it is?",
-   "pt": "A que distância você acha que ela está?"
-  }
+  "retired": true
  },
  {
   "name": "view",
-  "photo": "ZL0_1337_0785636032_534ECM_N0620634ZCAM09408_0340LMJ",
-  "arrival": "11-crater-near.webp",
-  "wide": 2400,
-  "phrase": {
-   "en": "From up here, the ground goes down until it disappears in the dust.",
-   "pt": "Daqui de cima, o chão desce até sumir na poeira."
-  },
-  "alt": {
-   "en": "A long slope and hazy ground far below",
-   "pt": "Uma longa encosta e, lá embaixo, um chão enevoado"
-  },
-  "question": {
-   "en": "Is the best view on Mars from up here?",
-   "pt": "Será que a melhor vista de Marte é daqui de cima?"
-  }
+  "retired": true
  },
  {
   "name": "first-walk",
-  "photo": "ZL0_0054_0671729980_150ECM_N0032046ZCAM03113_1100LUJ",
-  "arrival": "20-first.webp",
-  "wide": 2400,
-  "phrase": {
-   "en": "Two months after landing: a world with nobody, up to the horizon.",
-   "pt": "Dois meses depois de pousar: um mundo sem ninguém, até o horizonte."
-  },
-  "alt": {
-   "en": "A wide dark plain with hills on the horizon",
-   "pt": "Uma grande planície escura com morros no horizonte"
-  },
-  "question": {
-   "en": "What would you look for first?",
-   "pt": "O que você procuraria primeiro?"
-  }
+  "retired": true
  }
 ]

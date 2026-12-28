@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2000-11-11",
+   "phrase": {
+    "en": "A beach beside the desert, seen from space. In the sea, nothing.",
+    "pt": "Uma praia ao lado do deserto, vista do espaço. No mar, nada."
+   },
+   "alt": {
+    "en": "A straight coast between dark blue sea and pale desert",
+    "pt": "Uma costa reta entre o mar azul-escuro e o deserto claro"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/dubai/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2005-04-01",
+   "phrase": {
+    "en": "Less than five years later, an astronaut looked down and saw this.",
+    "pt": "Menos de cinco anos depois, um astronauta olhou para baixo e viu isto."
+   },
+   "alt": {
+    "en": "An island in the shape of a palm tree inside a ring, in a blue sea",
+    "pt": "Uma ilha em forma de palmeira dentro de um anel, em um mar azul"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss010e22273",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2025-06-10",
+   "phrase": {
+    "en": "Now there are two, and a map of the world made of islands.",
+    "pt": "Agora são duas, e um mapa do mundo feito de ilhas."
+   },
+   "alt": {
+    "en": "Two islands in the shape of palm trees and a group of small islands, near a big city",
+    "pt": "Duas ilhas em forma de palmeira e um grupo de ilhas pequenas, perto de uma cidade grande"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss073e0247372",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who drew a palm tree in the sea?",
+  "pt": "Quem desenhou uma palmeira no mar?"
+ },
+ "how": [
+  {
+   "en": "Builders, with sand. Ships took sand from the bottom of the sea and piled it up in this shape, with a wall of rocks around it to hold back the waves. Today there are houses and hotels there.",
+   "pt": "Construtores, com areia. Navios tiraram areia do fundo do mar e a juntaram neste desenho, com um muro de pedras em volta para segurar as ondas. Hoje existem casas e hotéis ali."
+  },
+  {
+   "en": "It is in Dubai, in the United Arab Emirates. The palm of the second photo is the one on the right in the last photo.",
+   "pt": "Fica em Dubai, nos Emirados Árabes Unidos. A palmeira da segunda foto é a da direita na última foto."
+  },
+  {
+   "en": "The first photo is from a satellite, with changed colours: the red is plants. The other two were taken by astronauts through the window of the Space Station.",
+   "pt": "A primeira foto é de um satélite, com cores trocadas: o vermelho são plantas. As outras duas foram tiradas por astronautas pela janela da Estação Espacial."
+  }
+ ]
+}

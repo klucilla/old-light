@@ -132,6 +132,19 @@ class TheShelves(unittest.TestCase):
             self.assertIn("stars/c asks the same as stars/a", found["again"][1])
 
 
+    def test_two_skies_that_go_from_dark_to_light_are_two_photos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            looks = []
+            for name, colour in (("saturn", (90, 90, 90)), ("mars", (230, 170, 90))):
+                sky = Image.new("RGB", (900, 600))
+                sky.putdata([tuple(v * x // 900 for v in colour) for _ in range(600) for x in range(900)])
+                sky.save(Path(tmp) / f"{name}.webp", quality=80)
+                sky.save(Path(tmp) / f"{name}-again.webp", quality=30)
+                looks += [robot.look(Path(tmp) / f"{name}.webp"), robot.look(Path(tmp) / f"{name}-again.webp")]
+            self.assertTrue(robot.alike(looks[0], looks[1]) and robot.alike(looks[2], looks[3]))
+            self.assertFalse(robot.alike(looks[0], looks[2]))
+
+
 class OneDay(unittest.TestCase):
     """A whole day with five planted projects, in a folder that stands for the repository."""
 

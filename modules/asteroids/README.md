@@ -41,6 +41,22 @@ These only read public lists. Nothing is sent anywhere. On 27 December 2026:
 - **Other known asteroids with a poor orbit cannot be ruled out.** 67 of them have the candidate inside their 3-sigma error, which is many degrees long, and 35 of those move at a similar speed. None is known well enough to say yes or no. The table is `hunts/poor-orbits.csv`.
 - **Loose reports, seen by somebody but never tied to an orbit:** the Minor Planet Center's file has 29,195 of them within 45 days. Six are in the wide box around the forecast, and no orbit of ours explains any. This is weak evidence: few telescopes report things this faint, and none of them had to be looking there.
 
+## Is the candidate there on another night?
+
+Not that we can say. The rules were published before the photos were downloaded.
+
+| Night | What came out | Where |
+| --- | --- | --- |
+| 19 December 2019, 60 photos | Two dots pass, in a noisy part of the sky. By the rule, we cannot tell | `hunts/second-night.md` |
+| 18 December 2019, 39 photos | Too shallow and too noisy to say anything | `hunts/third-night.md` |
+| 30 January 2020, 2 deep photos from Chile | Not there, in a look with a 56% chance of seeing it | `hunts/third-night.md` |
+
+```powershell
+uv run --group build python -m asteroids.second_night fetch   # then search, some hours
+uv run --group build python -m asteroids.third_night look     # 18 December
+uv run --group build python -m asteroids.chile fetch          # 30 January, 670 MB. Then gate, then look
+```
+
 ## The same search on a graphics card
 
 ```powershell

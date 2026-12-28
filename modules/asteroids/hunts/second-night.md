@@ -81,33 +81,38 @@ uv run --group build python -m asteroids.second_night search
 
 ## What came out
 
-**So far, on 27 December 2026: 15 of the 21 squares are searched, and one dot passes the rule.** The other six are running. The result is not final: a second dot
-that passes would change it.
+**We cannot tell.** On 27 December 2026 the search ended with two dots that pass the rule, and the rule says what to say then.
 
-| | |
-| --- | --- |
-| Middle of the night | JD 2458836.820909 |
-| Place | RA 100.8615, Dec +22.1389 |
-| Motion | 30.16 arcseconds an hour west, 1.24 north |
-| Brightness | about magnitude 22.8 |
-| Signal | 12.8, where about 12 was expected; 9.9 and 8.0 in the two halves of the night |
+| | First | Second |
+| --- | --- | --- |
+| Place at JD 2458836.820909 | RA 100.8615, Dec +22.1389 | RA 100.6505, Dec +22.1351 |
+| Motion, arcseconds an hour | 30.16 west, 1.24 north | 29.65 west, 1.27 north |
+| Magnitude | 22.8 | 23.0 |
+| Signal in the night, and in each half | 12.8 (9.9 and 8.0) | 12.8 (4.2 and 12.1) |
+| Where it is | edge of CCD 15, a noisy place | beside a very bright star, a ruined place |
 
-- **It is not carried by a few photos.** The signal is there in all six parts of the night (3.0, 5.4, 5.6, 4.4, 3.7 and 3.6), and no single photo passes 3.6.
-- **It is not on SkyBoT's list.** The nearest known asteroid is 349 arcseconds away.
-- **The controls pass too, and that weakens the result.** Everything that passes the rule, in the 15 squares:
+**The search itself worked.** It found 26 of the 27 known asteroids brighter than 22 that cross the area (96%, the gate was 90%; Kayor was missed), 21 of 21 fakes at magnitude 22.5 and
+19 of 20 at 23.0.
+
+**Part of the area is ruined, and the controls say so.** Very bright stars leave light in six of the 21 squares. Everything that passes the rule:
 
 | | Real photos | Ten shuffles | Negative |
 | --- | --- | --- | --- |
-| The square of the dot | 1 (12.8) | 3 (highest 7.1) | 5 (highest 8.5) |
-| Its two neighbours, on the same edge of the chip | 0 | 15 (highest 10.6) | 3 (highest 8.7) |
-| Three squares ruined by a very bright star, around RA 101.68 | 0 | 1,210 (highest 29.0) | 1 (7.4) |
-| The other nine | 0 | 1 (10.8) | 0 |
+| 12 clean squares | 0 | 1 (10.8) | 0 |
+| The square of the first dot | 1 (12.8) | 3 (highest 7.1) | 5 (highest 8.5) |
+| Its two neighbours, on the same edge | 0 | 15 (highest 10.6) | 3 (highest 8.7) |
+| 6 ruined squares | 1 (12.8) | 3,343 (highest 29.0) | 1 (7.4) |
 
-  Shuffled tracks were not measured, so their brightness was not asked: these are upper limits. The dot is stronger than all that passes in its own square, but the rule had no limit of that kind.
-  We do not call this "seen on a second night" on December alone.
-- **After the fact.** Three of the five false tracks of the negative live on a few very bright photos and lose a good part of the night. Our dot does not. This difference was not part of the
-  rule: we saw it after finding the dot.
-- **What changed while it ran.** The search ran out of memory in a noisy square, so it went on with two processes instead of four. Later we wrote a faster way of grouping neighbouring hits,
-  which gives the same tracks. No limit changed.
+Shuffled tracks were not measured, so their brightness was not asked: these are upper limits. In all, 13,302 tracks, 147,155 false ones in the ten shuffles and 14,549 in the negative, nearly
+all of them in the ruined squares.
 
-The next test, on other nights, is in `hunts/third-night.md`.
+**A real asteroid can also pass by accident.** In the 12 clean squares, 22 dots that are not on SkyBoT's list have a magnitude between 21.7 and 23.3. With the 1.4% written above, that alone gives 0.3 wrong matches.
+
+**What we think, after the fact and outside the rule.** The first dot looks like an asteroid: the signal is in all six parts of the night (3.0, 5.4, 5.6, 4.4, 3.7 and 3.6) and in no single photo
+above 3.6. The second sits where thousands of false tracks are. One orbit fits the first dot and the one of January. But an asteroid is not yet *our* asteroid, so we made a harder test on another
+night, in `hunts/third-night.md`. It did not find it.
+
+**What changed while it ran.** The search ran out of memory in a noisy square, so it went on with two processes instead of four. Later we wrote a faster way of grouping neighbouring hits, which gives
+the same tracks. No limit changed. We read the first 15 squares, and wrote the rule of the third night, before the last six were done.
+
+The tracks of the 15 squares that are not ruined, the known asteroids and the two dots are in `hunts/second-night-tracks.csv`.

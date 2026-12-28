@@ -25,6 +25,7 @@ SIGNAL = 5.0  # in each photo
 MOVE, SURE = 0.3, 4.0  # arcseconds from the motion of the orbit, on each axis, and how many times its own error the motion must be
 MAG, SAME = 0.7, 0.5  # magnitudes, from the orbit and between the photos
 KNOWN = 5.0  # arcseconds
+LOST = 60.0  # arcseconds. Added after the look: without a ceiling, a lost asteroid with an error of 85 degrees "explained" any dot
 ORBITS, FAKES = 3000, 60
 WRONG = [k * d for d in np.linspace(30, 330, 10) for k in (-1, 1)]  # arcseconds north, for the 20 wrong lines
 AWAY = 60.0  # arcseconds from the line, for the trials
@@ -331,7 +332,7 @@ def look() -> None:
         )
     for m in [*result["line"], *(m for w in result["wrong"] for m in w), *result["back"]]:
         d = [(np.hypot(*offsets(np.array([[o["ra"], o["dec"]]]), np.array([[m["ra"], m["dec"]]]))[0]), o) for o in known_ones]
-        near = [o["name"] for far, o in d if far < max(KNOWN, 3 * o["error"]) and np.abs(np.array(o["move"]) - m["move"]).max() < MOVE]
+        near = [o["name"] for far, o in d if far < max(KNOWN, min(3 * o["error"], LOST)) and np.abs(np.array(o["move"]) - m["move"]).max() < MOVE]
         m["known"] = near[0] if near else None
     result["inside"] = float(inside.mean())
     (FOLDER / "result.json").write_text(json.dumps(result, indent=1), "utf8")

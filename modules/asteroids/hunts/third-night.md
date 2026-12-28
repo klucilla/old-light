@@ -66,4 +66,18 @@ The loose reports of the Minor Planet Center and the orbits of all known asteroi
 
 ## What came out
 
-Nothing yet.
+**Not found on 30 January 2020, from Chile.** 85% of the orbits fall on a chip and 35 of the 53 fakes there came back (66%), so this look had a 56% chance of seeing it. Around the brightness we expected
+(22.5 to 23.4) 20 of 24 fakes came back. This counts against the candidate, or against the December dot being the same thing. It does not settle it.
+
+- **Gate:** 168 of the 187 known asteroids came back (90%, the gate was 80%), down to magnitude 22.5.
+- **One dot passes the numbers of the rule, and it is not an asteroid.** RA 92.9366, Dec +22.3885, magnitude 23.2, signals 8.6 and 7.8. In the picture it is a wide smudge beside a star, in both photos: a faint
+  galaxy. Its motion misses the one of the orbit by 0.28 arcseconds, inside the 0.3 we allowed but more than three times its own error. The wrong lines give 5 such dots in 20, or 0.25 a line, so by the
+  rule one of these means nothing by itself.
+- **The wrong way:** 1 dot passes there, where we wrote that nothing would.
+- **A mistake of ours, fixed after the look.** Point 5 of the rule took "three times the error SkyBoT gives" without a ceiling. 2015 RJ230 has an error of 85 degrees, so the program called this
+  dot 2015 RJ230, which is 1.8 degrees away. Now the ceiling is 60 arcseconds, and the dot counts as unknown. The other numbers did not change.
+
+**18 December 2019, from Palomar: this says nothing.** The 39 photos add up to a signal of 3.8, where 4.1 was expected from their noise. But 29 of the 48 empty places shine more than that, up to 77: the
+line runs close to the bright stars that ruined part of the search of December. The same number would come out with no asteroid at all.
+
+**So the candidate stays what it was:** a dot seen well on one night, 14 January 2020, and not confirmed on any other. There is no package for the Minor Planet Center.

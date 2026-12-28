@@ -55,8 +55,8 @@
       "pt": "Um resto de luz de estrela pode parecer um ponto. Por isso testamos todos."
     },
     {
-      "en": "None of these asteroids was on the risk lists of NASA (Sentry) or ESA on 27 December 2026.",
-      "pt": "Nenhum destes asteroides estava nas listas de risco da NASA (Sentry) ou da ESA em 27 de dezembro de 2026."
+      "en": "None of these asteroids was on the risk lists of NASA (Sentry) or ESA on 28 December 2026.",
+      "pt": "Nenhum destes asteroides estava nas listas de risco da NASA (Sentry) ou da ESA em 28 de dezembro de 2026."
     }
   ],
   "sources": [
@@ -82,7 +82,7 @@
         "pt": "Onde cada asteroide estava em cada foto (Horizons, NASA/JPL)"
       },
       "url": "https://ssd.jpl.nasa.gov/horizons/",
-      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Horizons System. https://ssd.jpl.nasa.gov"
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
     },
     {
       "label": {
@@ -98,7 +98,7 @@
         "pt": "Lista de risco que deixamos de fora (Sentry, NASA/JPL)"
       },
       "url": "https://cneos.jpl.nasa.gov/sentry/",
-      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Sentry API. https://ssd.jpl.nasa.gov"
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Sentry API. https://ssd.jpl.nasa.gov"
     },
     {
       "label": {

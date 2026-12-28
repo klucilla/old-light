@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { before, test } from 'node:test';
+import pieces from './src/pieces.json' with { type: 'json' };
+
+const [FULL, ONCE, NEVER] = pieces;
 
 const API = 'http://localhost:8787', PAGE = 'http://localhost:5184';
 const sql = (command) =>
@@ -14,9 +17,9 @@ before(() => sql('DELETE FROM answers'));
 
 test('keeps five answers and no more, also when they arrive together', async () => {
   assert.deepEqual(await done(), []);
-  const all = await Promise.all(Array.from({ length: 9 }, (_, i) => post({ piece: '2020-rr2', seen: i % 2 === 0 }).then((r) => r.json())));
+  const all = await Promise.all(Array.from({ length: 9 }, (_, i) => post({ piece: FULL, seen: i % 2 === 0 }).then((r) => r.json())));
   assert.equal(all.filter((a) => a.kept).length, 5);
-  assert.deepEqual(await done(), ['2020-rr2']);
+  assert.deepEqual(await done(), [FULL]);
 });
 
 test('the table has the piece, the answer and the time, and nothing else', () => {
@@ -26,14 +29,14 @@ test('the table has the piece, the answer and the time, and nothing else', () =>
 });
 
 test('refuses what the page does not send', async () => {
-  for (const body of [{ piece: 'nothing', seen: true }, { piece: '2019-pj', seen: 'yes' }, { piece: '2019-pj' }, '[', 'x'.repeat(5000), 'null']) assert.equal((await post(body)).status, 400);
-  assert.equal((await post({ piece: '2019-pj', seen: true }, 'https://example.com')).status, 403);
-  assert.equal(sql("SELECT count(*) AS n FROM answers WHERE piece = '2019-pj'")[0].n, 0);
+  for (const body of [{ piece: 'nothing', seen: true }, { piece: NEVER, seen: 'yes' }, { piece: NEVER }, '[', 'x'.repeat(5000), 'null']) assert.equal((await post(body)).status, 400);
+  assert.equal((await post({ piece: NEVER, seen: true }, 'https://example.com')).status, 403);
+  assert.equal(sql(`SELECT count(*) AS n FROM answers WHERE piece = '${NEVER}'`)[0].n, 0);
 });
 
 test('extra fields never reach the database', async () => {
-  assert.deepEqual(await (await post({ piece: '2019-ce5', seen: false, name: 'x' })).json(), { kept: true });
-  assert.deepEqual(Object.keys(sql("SELECT * FROM answers WHERE piece = '2019-ce5'")[0]), ['piece', 'seen', 'at']);
+  assert.deepEqual(await (await post({ piece: ONCE, seen: false, name: 'x' })).json(), { kept: true });
+  assert.deepEqual(Object.keys(sql(`SELECT * FROM answers WHERE piece = '${ONCE}'`)[0]), ['piece', 'seen', 'at']);
 });
 
 test('answers the browser about who may ask', async () => {

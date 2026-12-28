@@ -6,7 +6,7 @@ import { fontsReady } from '../../shared/theme';
 import type { Example, Text } from '../../shared/types';
 import './adopt.css';
 import { GLASS, paper, toFile } from './paper';
-import { load, loadQueue, lot, type Loaded, type Piece, type Queue } from './piece';
+import { load, loadQueue, lot, open, type Loaded, type Piece, type Queue } from './piece';
 import { compare, inWords } from './size';
 import { answer, done, flush, mine, taught, teach } from './store';
 import { watch } from './watch';
@@ -67,7 +67,7 @@ sheet.addEventListener('click', (e) => {
 
 /* 1. Choose */
 function choose(): void {
-  const gone = new Set([...taken, ...mine()]), left = queue.pieces.filter((p) => !gone.has(p.id)), three = lot(left, 3);
+  const left = open(queue, taken, mine()), three = lot(left, 3);
   if (!three.length) return finished();
   const month = (p: Piece, lang: string) => new Date(`${p.found}T12:00:00Z`).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   show('choose', `<header><h1>${both('Which one will you look for?', 'Qual deles você vai procurar?')}</h1></header>
@@ -162,6 +162,8 @@ function search(l: Loaded): void {
     for (const b of main.querySelectorAll<HTMLElement>('.layer.new button')) b.tabIndex = -1;
     const say = (seen: boolean) => {
       answer(l.piece.id, seen);
+      // The list may have changed since the page opened
+      void done().then((full) => (taken = [...new Set([...taken, ...full])]));
       certificate(l, seen);
     };
     on('yes', () => say(true));
@@ -242,7 +244,7 @@ let redraw: (() => void) | undefined;
 onLang(() => redraw?.());
 
 function finished(): void {
-  show('wait', `<header><h1>${both('That is all for today', 'Por hoje acabou')}</h1><p>${both('Every asteroid here has been looked for. Thank you.', 'Todos os asteroides daqui já foram procurados. Obrigado.')}</p>
+  show('wait', `<header><h1>${both('That is all for today', 'Por hoje acabou')}</h1><p>${both('There is nothing new for you to look at here. Thank you for looking.', 'Não há mais nada novo para você olhar aqui. Obrigado por procurar.')}</p>
 <p><a class="pill" href="${import.meta.env.BASE_URL}asteroids/">${both('See what we found', 'Ver o que achamos')}</a></p></header>`);
 }
 

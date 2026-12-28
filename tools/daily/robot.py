@@ -1,0 +1,346 @@
+"""The daily robot: runs the collector of each project, checks its story, and keeps what passed. The contract is docs/daily.md.
+
+    robot.py plan    --state <branch daily>                        which projects still owe today's story
+    robot.py collect --state <branch daily> --project worlds --result <folder>
+    robot.py publish --state <branch daily> --results <folder> --photos <folder for new photos>
+    robot.py photos  --state <branch daily> --photos <folder> --repo <clone>    one rewritten commit for `daily-photos`
+    robot.py check   <folder of a story>
+
+Only `publish` writes to the state. It takes what the collectors left, one project at a time: a story that does not pass
+never gets in, and never takes the others down.
+"""
+import argparse
+import datetime as dt
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+PROJECTS = ("planets", "witness", "stars", "asteroids", "worlds")
+WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
+PATIENCE = 12 * 60  # seconds for one collector
+PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
+FRESH = 30  # days: how old the photo of "now" may be in a new story
+NOTHING_NEW = 3
+
+FORBIDDEN = re.compile(r"candidat|possible errors?|poss[ií]ve(l|is) erros?|descobrimos|we (have )?(found|discovered)|confirmed discovery|descoberta confirmada|\u2014|[\w.]+@\w+\.\w+", re.I)
+DATE = re.compile(r"\d{4}(-\d\d(-\d\d)?)?")
+
+
+class Refused(Exception):
+    """Why a story stays out, in one sentence."""
+
+
+def need(ok, why: str) -> None:
+    if not ok:
+        raise Refused(why)
+
+
+# ---------------------------------------------------------------- one story
+
+def words(value, where: str, most: int) -> dict:
+    need(isinstance(value, dict) and set(value) == {"en", "pt"}, f"{where}: needs the two languages")
+    for lang, text in value.items():
+        need(isinstance(text, str) and text.strip(), f"{where}: empty in {lang}")
+        need(len(text) <= most, f"{where}: {len(text)} letters in {lang}, the limit is {most}")
+    return value
+
+
+def real_date(text, where: str) -> str:
+    need(isinstance(text, str) and DATE.fullmatch(text), f"{where}: the date {text!r} is not a year, a month or a day")
+    try:
+        dt.date.fromisoformat((text + "-01-01")[:10])
+    except ValueError:
+        raise Refused(f"{where}: {text} does not exist") from None
+    return text
+
+
+def picture(path: Path, where: str) -> dict:
+    from PIL import Image, ImageStat
+
+    need(path.is_file(), f"{where}: the photo is missing")
+    body = path.read_bytes()
+    need(len(body) <= PHOTO, f"{where}: {len(body) // 1000} kB, the limit is {PHOTO // 1000}")
+    try:
+        with Image.open(path) as im:
+            kind, (w, h) = im.format, im.size
+            grey = im.convert("L")
+    except Exception as e:
+        raise Refused(f"{where}: the photo does not open ({type(e).__name__})") from None
+    need(kind == "WEBP", f"{where}: {kind}, and it has to be WebP")
+    need(400 <= w <= 1200 and 200 <= h <= 1600, f"{where}: {w} by {h} pixels")
+    need(ImageStat.Stat(grey).stddev[0] >= 4, f"{where}: a flat photo, nothing to see")
+    return {"file": hashlib.sha256(body).hexdigest()[:16] + ".webp", "w": w, "h": h, "bytes": len(body)}
+
+
+def claim_status(name: str) -> str:
+    need(re.fullmatch(r"[a-z0-9-]+", name or ""), f"claim: {name!r} is not a file of claims/")
+    file = ROOT / "claims" / f"{name}.yaml"
+    need(file.is_file(), f"claim: there is no claims/{name}.yaml")
+    status = re.search(r"^status:\s*([a-z-]+)", file.read_text(encoding="utf-8"), re.M)
+    need(status and status[1] in ("candidate", "possible-error"), f"claim: {name} is not open any more")
+    return status[1]
+
+
+def check(folder: Path, day: str | None = None) -> dict:
+    """The story as it will be kept, with its photos named by their content. `day` is None for a story of the archive."""
+    try:
+        raw = json.loads((folder / "story.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Refused(f"story.json does not open ({type(e).__name__})") from None
+    need(isinstance(raw, dict), "story.json is not an object")
+    need(raw.get("label") in ("story", "lead"), f"label: {raw.get('label')!r}")
+    if day:
+        need(raw.get("day") == day, f"day: {raw.get('day')!r}, and today is {day}")
+    story = {"label": raw["label"]}
+    if raw.get("claim") is not None:
+        story |= {"claim": raw["claim"], "seal": claim_status(raw["claim"])}
+
+    photos = raw.get("photos")
+    need(isinstance(photos, list) and [p.get("when") for p in photos if isinstance(p, dict)] == ["before", "after", "now"], "photos: three, in the order before, after, now")
+    story["photos"] = []
+    for p in photos:
+        where = p["when"]
+        name = p.get("file")
+        need(isinstance(name, str) and re.fullmatch(r"[\w-]+\.webp", name), f"{where}: the file name {name!r}")
+        source = p.get("source")
+        need(isinstance(source, dict) and all(isinstance(source.get(k), str) and source[k].strip() for k in ("name", "url", "credit")), f"{where}: the source needs name, url and credit")
+        need(re.match(r"https?://[^\s\"<>]+$", source["url"]), f"{where}: the address of the source")
+        kept = {"when": where, "date": real_date(p.get("date"), where)}
+        kept |= picture(folder / name, where)
+        kept |= {"phrase": words(p.get("phrase"), f"{where}, phrase", 90), "alt": words(p.get("alt"), f"{where}, alt", 300)}
+        kept["source"] = {k: source[k] for k in ("name", "url", "credit")}
+        if p.get("drawn"):
+            kept["drawn"] = True
+        story["photos"].append(kept)
+    dates = [p["date"] for p in story["photos"]]
+    for a, b in zip(dates, dates[1:]):
+        n = min(len(a), len(b))
+        need(a[:n] <= b[:n], f"the dates go back: {a}, then {b}")
+    if day:
+        latest = (dates[-1] + "-12-31"[len(dates[-1]) - 4:])[:10] if len(dates[-1]) < 10 else dates[-1]
+        need(len(dates[-1]) == 10, "now: a new story needs the exact day of its last photo")
+        age = (dt.date.fromisoformat(day) - dt.date.fromisoformat(latest)).days
+        need(-1 <= age <= FRESH, f"now: the photo is {age} days old")
+
+    story["question"] = words(raw.get("question"), "question", 90)
+    for lang, text in story["question"].items():
+        need(text.rstrip().endswith("?"), f"question: it does not ask anything in {lang}")
+    how = raw.get("how")
+    need(isinstance(how, list) and 1 <= len(how) <= 4, "how: one to four paragraphs")
+    story["how"] = [words(x, f"how, paragraph {i + 1}", 700) for i, x in enumerate(how)]
+
+    if "claim" not in story:
+        said = [t for p in story["photos"] for t in (*p["phrase"].values(), *p["alt"].values())]
+        said += [*story["question"].values(), *(t for x in story["how"] for t in x.values())]
+        for text in said:
+            bad = FORBIDDEN.search(text)
+            need(not bad, f"the robot may not write {bad and bad[0]!r}: {text[:60]!r}")
+    return story
+
+
+# ---------------------------------------------------------------- the state: the branch `daily`
+
+def load(path: Path, empty):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else empty
+
+
+def save(path: Path, value) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def kept(state: Path, day: str, project: str) -> Path:
+    return state / "stories" / day / f"{project}.json"
+
+
+def shelf(project: str) -> Path:
+    return ROOT / "modules" / project / "daily" / "archive"
+
+
+def plan(state: Path, now: dt.datetime) -> dict:
+    day = f"{now:%Y-%m-%d}"
+    if now.hour < WAKES:
+        return {"projects": [], "publish": False}
+    owe = [p for p in PROJECTS if not kept(state, day, p).is_file()]
+    collect = [p for p in owe if (ROOT / "modules" / p / p / "daily.py").is_file()]
+    old = [p for p in owe if now.hour >= LAST_CALL and shelf(p).is_dir()]
+    return {"projects": collect, "publish": bool(collect or old)}
+
+
+# ---------------------------------------------------------------- collecting: one project, on its own machine
+
+def command(project: str, day: str, state: Path, out: Path) -> list[str]:
+    return ["uv", "run", "--locked", "python", "-X", "utf8", "-m", f"{project}.daily", "--day", day, "--state", str(state), "--out", str(out)]
+
+
+def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
+    """Never raises: what went wrong is written down, for the page and for the log."""
+    day = f"{now:%Y-%m-%d}"
+    result.mkdir(parents=True, exist_ok=True)
+    mine, out = result / "state", result / "out"
+    if (state / "state" / project).is_dir():
+        shutil.copytree(state / "state" / project, mine)  # a copy: a broken run leaves no trace
+    mine.mkdir(exist_ok=True)
+    out.mkdir()
+    try:
+        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT / "modules" / project,
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=PATIENCE)
+        code, text = run.returncode, run.stdout + "\n" + run.stderr
+    except subprocess.TimeoutExpired as e:
+        code, text = 124, f"{e.stdout or ''}\nstopped after {PATIENCE // 60} minutes"
+    except OSError as e:
+        code, text = 127, str(e)
+    print(text.strip())
+    said = next((line.strip() for line in reversed(text.splitlines()) if line.strip()), "")[:300]
+    answer = {"project": project, "day": day, "code": code, "said": said, "at": f"{now:%Y-%m-%dT%H:%MZ}"}
+    save(result / "result.json", answer)
+    return answer
+
+
+# ---------------------------------------------------------------- publishing: the only step that writes
+
+def told_before(state: Path, project: str) -> set[str]:
+    """The photos of "now" that this project has already shown."""
+    return {json.loads(f.read_text(encoding="utf-8"))["photos"][2]["file"] for f in state.glob(f"stories/*/{project}.json")}
+
+
+def take(state: Path, photos: Path, folder: Path, project: str, day: str, story: dict) -> None:
+    names = [p["file"] for p in json.loads((folder / "story.json").read_text(encoding="utf-8"))["photos"]]
+    photos.mkdir(parents=True, exist_ok=True)
+    for p, name in zip(story["photos"], names):
+        shutil.copyfile(folder / name, photos / p["file"])
+    save(kept(state, day, project), story)
+
+
+def from_archive(state: Path, photos: Path, project: str, day: str) -> str | None:
+    used_file = state / "archive-used.json"
+    used = load(used_file, {})
+    names = sorted(f.name for f in shelf(project).iterdir() if (f / "story.json").is_file()) if shelf(project).is_dir() else []
+    done = [n for n in used.get(project, []) if n in names]
+    for again in (False, True):  # once the list is over, it starts again
+        for name in names:
+            if name in done and not again:
+                continue
+            try:
+                story = check(shelf(project) / name)
+            except Refused as e:
+                print(f"{project}, archive {name}: {e}")
+                continue
+            take(state, photos, shelf(project) / name, project, day, {"day": day, "project": project, "kind": "archive", "name": name, **story})
+            used[project] = [name] if again else [*done, name]
+            save(used_file, used)
+            return name
+    return None
+
+
+def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
+    day = f"{now:%Y-%m-%d}"
+    index = load(state / "index.json", {"last": None, "projects": {}})
+    report = {}
+    for file in sorted(results.glob("*/result.json")):
+        r = json.loads(file.read_text(encoding="utf-8"))
+        project, folder = r["project"], file.parent
+        if project not in PROJECTS or r["day"] != day or kept(state, day, project).is_file():
+            continue
+        line = index["projects"].setdefault(project, {"day": None, "read": None})
+        line["problem"] = None
+        try:
+            need(r["code"] in (0, NOTHING_NEW), r["said"] or f"the collector ended with {r['code']}")
+            size = sum(f.stat().st_size for f in (folder / "state").rglob("*") if f.is_file())
+            need(size <= STATE, f"its tables have {size // 1000} kB, the limit is {STATE // 1000}")
+            if r["code"] == 0:
+                story = check(folder / "out", day)
+                need(story["photos"][2]["file"] not in told_before(state, project), "now: this photo was already shown")
+                take(state, photos, folder / "out", project, day, {"day": day, "project": project, "kind": "new", **story})
+                line["day"] = day
+            report[project] = "new" if r["code"] == 0 else "nothing new yet"
+        except Refused as e:
+            line["problem"] = report[project] = str(e)
+            continue
+        line["read"] = index["last"] = r["at"]
+        shutil.rmtree(state / "state" / project, ignore_errors=True)
+        if any((folder / "state").rglob("*")):
+            shutil.copytree(folder / "state", state / "state" / project)
+    if now.hour >= LAST_CALL:
+        for project in PROJECTS:
+            if not kept(state, day, project).is_file() and (name := from_archive(state, photos, project, day)):
+                index["projects"].setdefault(project, {"day": None, "read": None, "problem": None})["day"] = day
+                report[project] = f"{report.get(project, 'no collector')}; from the archive: {name}"
+    save(state / "index.json", index)
+    return report
+
+
+# ---------------------------------------------------------------- the photos: one commit, rewritten every time
+
+def wanted(state: Path) -> dict[str, int]:
+    """The photos worth keeping, newest days first, up to the size of the shelf."""
+    keep, total = {}, 0
+    for day in sorted((d for d in state.glob("stories/*") if d.is_dir()), reverse=True):
+        new = {p["file"]: p["bytes"] for f in day.glob("*.json") for p in json.loads(f.read_text(encoding="utf-8"))["photos"] if p["file"] not in keep}
+        if total + sum(new.values()) > SHELF:
+            break
+        keep |= new
+        total += sum(new.values())
+    return keep
+
+
+def rewrite_photos(state: Path, photos: Path, repo: Path, old: str | None) -> str:
+    """A commit with no parent. Photos already on the branch are named, not downloaded."""
+    def git(*args, text=""):  # bytes, because Windows would change the line ends
+        return subprocess.run(["git", "-C", str(repo), *args], input=text.encode(), check=True, stdout=subprocess.PIPE).stdout.decode().strip()
+
+    have = {}
+    if old:
+        for line in git("ls-tree", old).splitlines():
+            meta, name = line.split("\t")
+            have[name] = meta.split()[2]
+    for f in photos.glob("*.webp"):
+        have[f.name] = git("hash-object", "-w", str(f.resolve()))
+    keep = wanted(state)
+    lost = [n for n in keep if n not in have]
+    if lost:
+        print(f"{len(lost)} photos of older stories are not on the branch: {lost[:3]}")
+    tree = git("mktree", "--missing", text="".join(f"100644 blob {have[n]}\t{n}\n" for n in sorted(keep) if n in have))
+    return git("commit-tree", tree, "-m", f"Photos of the daily stories: {len(keep) - len(lost)}, {sum(keep.values()) / 1e6:.1f} MB")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "check"))
+    parser.add_argument("folder", type=Path, nargs="?")
+    for name in ("state", "result", "results", "photos", "repo"):
+        parser.add_argument(f"--{name}", type=Path)
+    parser.add_argument("--project", choices=PROJECTS)
+    parser.add_argument("--old", default=None)
+    parser.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
+    a = parser.parse_args()
+    if a.step == "plan":
+        p = plan(a.state, a.now)
+        print(f"projects={json.dumps(p['projects'])}\npublish={'yes' if p['publish'] else 'no'}")
+    elif a.step == "collect":
+        r = collect(a.project, a.state, a.result, a.now)
+        if r["code"] not in (0, NOTHING_NEW):
+            print(f"::warning title={a.project}::{r['said']}")
+    elif a.step == "publish":
+        for project, what in publish(a.state, a.results, a.photos, a.now).items():
+            print(f"- **{project}**: {what}")
+    elif a.step == "photos":
+        print(rewrite_photos(a.state, a.photos, a.repo, a.old))
+    else:
+        try:
+            raw = load(a.folder / "story.json", {})
+            check(a.folder, raw.get("day"))
+        except Refused as e:
+            print(f"No: {e}")
+            return 1
+        print("It passes.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

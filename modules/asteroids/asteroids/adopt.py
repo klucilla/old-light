@@ -7,7 +7,9 @@
 The rule is in hunts/adopt-10.md.
 """
 
+import io
 import json
+import os
 import random
 import sys
 import time
@@ -20,12 +22,14 @@ import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 
+from .disk import disk
 from .exposures import CAMERA, FILTERS, centres, plane, square, table
 from .fetch import CACHE, IBE
 from .stack import smooth
 
 WORK = CACHE / "adopt"
 HUNTS = CACHE.parent / "hunts"
+CUTS = WORK / os.environ.get("CUTS", "cuts")  # twice.py gives its second run a folder of its own
 SBDB, HORIZONS = "https://ssd-api.jpl.nasa.gov/sbdb.api", "https://ssd.jpl.nasa.gov/api/horizons.api"
 
 # --- the rule, fixed before any photo ---
@@ -239,16 +243,17 @@ def patient(url: str) -> bytes:
 
 def cut(x: dict, ra: float, dec: float, side: int = SIDE):
     """A square of the archive's difference photo, or None when the archive has none."""
-    file = WORK / "cuts" / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
+    file = CUTS / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
     if not file.exists():
         file.parent.mkdir(parents=True, exist_ok=True)
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_{x['imgtypecode']}_q{x['qid']}_scimrefdiffimg.fits.fz"
         url = f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={side}arcsec&gzip=false"
         file.write_bytes(patient(url))
-    if not file.stat().st_size:
+    data = disk(file)
+    if not data:
         return None
-    with fits.open(file) as hdus:
+    with fits.open(io.BytesIO(data)) as hdus:
         hdu = next(h for h in hdus if h.data is not None)
         return np.asarray(hdu.data, float), hdu.header.copy()
 

@@ -9,6 +9,7 @@ The rule is in hunts/2025-dd1.md. Writes hunts/<name>-positions.csv.
 
 import csv
 import datetime
+import io
 import json
 import random
 import sys
@@ -16,7 +17,8 @@ import sys
 import numpy as np
 from astropy.io import fits
 
-from .adopt import BAD, HUNTS, SHIFTS, WORK, Cut, ask, body, centres, cut, horizons, offsets, patient, photos_of, shifted
+from .adopt import BAD, CUTS, HUNTS, SHIFTS, WORK, Cut, ask, body, centres, cut, horizons, offsets, patient, photos_of, shifted
+from .disk import disk
 from .exposures import FILTERS, table
 from .fetch import IBE
 
@@ -27,14 +29,16 @@ PIXEL = 1.0125
 
 def plain(x: dict, ra: float, dec: float):
     """The same square of the photo itself, with nothing subtracted, or None."""
-    file = WORK / "cuts" / f"plain-{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{SIDE}.fits"
+    file = CUTS / f"plain-{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{SIDE}.fits"
     if not file.exists():
+        file.parent.mkdir(parents=True, exist_ok=True)
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_o_q{x['qid']}_sciimg.fits"
         file.write_bytes(patient(f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={SIDE}arcsec&gzip=false"))
-    if not file.stat().st_size:
+    data = disk(file)
+    if not data:
         return None
-    with fits.open(file) as hdus:
+    with fits.open(io.BytesIO(data)) as hdus:
         hdu = next(h for h in hdus if h.data is not None)
         return np.asarray(hdu.data, float), hdu.header.copy()
 
@@ -182,7 +186,11 @@ def second() -> None:
         main(r["pdes"])
 
 
-def main(name: str) -> None:
+def slug(name: str) -> str:
+    return name.replace(" ", "-").lower()
+
+
+def main(name: str, folder=HUNTS) -> None:
     lists = json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]
     if (WORK / "proof.json").exists():
         lists += json.loads((WORK / "proof.json").read_text("utf8"))
@@ -193,7 +201,7 @@ def main(name: str) -> None:
         rows.append(row)
         loud, places = loud + a, places + b
         print({k: row.get(k) for k in ("file", "filter", "signal", "from_jpl_east", "from_jpl_north", "error_east", "plain_signal", "other_signal", "result")}, flush=True)
-    with (HUNTS / f"{name.replace(' ', '-').lower()}-positions.csv").open("w", newline="", encoding="utf8") as out:
+    with (folder / f"{slug(name)}-positions.csv").open("w", newline="", encoding="utf8") as out:
         w = csv.DictWriter(out, COLUMNS, restval="", lineterminator="\n")
         w.writeheader()
         w.writerows(rows)

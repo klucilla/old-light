@@ -13,7 +13,7 @@ They were all taken by the same robot, so they look alike. The rule allows 8 per
 
 **Retired, 10:** hill, dunes-of-stone, jagged, river-of-stone, castle, white, sharp, far-mountain, view, first-walk. Most of them asked what the visitor would do or feel, so there was no answer to give, or they repeated a landscape that another one shows better. Nobody uses these names again.
 
-With 5 fixed examples, 12 of the rover and the 35 below, 8 are missing for 60. The list has 15.
+With 5 fixed examples, 12 of the rover and the 43 below, the 60 are done. The list has 11 more ideas, for a story that leaves or for later.
 
 A photo needs 900 pixels or more of width in the piece we show, because the page of the project shows it on the whole screen. No phrase repeats the year: the page already shows it in big letters.
 
@@ -58,6 +58,14 @@ The word between marks is the `idea` in `story.json`: at most 8 of each, with th
 | night-saturn | `giant-planet` | Onde está o Sol nesta foto? |
 | melon-moon | `strange-moon` | Que lua tem casca de melão? |
 | green-sky | `other-sky` | Que luz verde é esta em volta da Terra? |
+| passing-ball | `home-from-afar` | Quem passou na frente da Terra? |
+| falling-ice | `caught-happening` | O que está caindo desta montanha? |
+| robot-visit | `left-behind` | Quem veio visitar este robô? |
+| mars-spiders | `look-alike` | Tem aranhas em Marte? |
+| paint-in-the-sea | `wind-and-water` | Quem derramou tinta no mar? |
+| sky-drain | `caught-happening` | Quem abriu este ralo no céu? |
+| night-clouds | `other-sky` | Por que estas nuvens brilham à noite? |
+| walnut-moon | `strange-moon` | Que lua parece uma noz? |
 
 The idea of `find-your-home` came from the session of Planets, which had made it with two photos that were already in `tiny-dot`. We made it again with three others.
 
@@ -68,12 +76,9 @@ A giant planet seen whole, from far away, belongs to Stars (`red-spot`, `no-ring
 | Name | Question | Photos |
 | --- | --- | --- |
 | **Strange moons**, `strange-moon` | | |
-| two-colour-moon | Por que esta lua tem um lado claro e um escuro? | Iapetus, PIA08384 (2007) and two to find |
 | patched-moon | Quem remendou esta lua? | Miranda, PIA01490 (1986) and two to find |
 | **Our house from far away**, `home-from-afar` | | |
 | star-home | Qual destas estrelas é a nossa casa? | PIA05547 (2004), PIA17936 (2014) and one more |
-| two-balls | Quem é a bola pequena ao lado da Terra? | PIA00013 or PIA01967 (1977), PIA00342 and PIA10244 (2007) |
-| passing-by | Quem passou na frente da Terra? | DSCOVR (2015) and two to find |
 | **It looks like something else**, `look-alike` | | |
 | bear | Tem um urso em Marte? | HiRISE ESP_076769_1380 (2022) and two to find |
 | smile | Quem desenhou este sorriso? | Galle crater, PIA01676 and PIA02325 (1999) and one to find |
@@ -83,7 +88,6 @@ A giant planet seen whole, from far away, belongs to Stars (`red-spot`, `no-ring
 | **What people left there**, `left-behind` | | |
 | falling | O que está caindo de paraquedas? | PIA10705 (2008), Perseverance (2021), and Curiosity (2012), which waits for a sharper copy than the 176 pixels of the library |
 | **Seen while it happened**, `caught-happening` | | |
-| falling-ice | O que está caindo desta montanha? | PIA10245 (2008) and two to find |
 | gone-ice | Para onde foi o branco? | Phoenix, two days of June 2008, and PIA10741 |
 | covered-planet | Quem apagou Marte? | Hubble (2001, 2018), to find |
 | **Found on the way** | | |

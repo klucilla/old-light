@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995-06",
+   "phrase": {
+    "en": "On an old glass plate, only one more dot.",
+    "pt": "Em uma chapa de vidro antiga, só mais um pontinho."
+   },
+   "alt": {
+    "en": "Black stars on a light glass plate, with a ring around one of them.",
+    "pt": "Estrelas pretas em uma chapa de vidro clara, com um anel em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2018-02-24",
+   "phrase": {
+    "en": "Up close, the dot is a doughnut. And there is something in the hole.",
+    "pt": "De perto, o pontinho é uma rosquinha. E tem alguma coisa no buraco."
+   },
+   "alt": {
+    "en": "A glowing orange ring in the dark. Inside it, a black circle and a bright ball.",
+    "pt": "Um anel laranja brilhante no escuro. Dentro dele, um círculo preto e uma bolinha clara."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso1821a/",
+    "credit": "ESO/A. Müller et al."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2019",
+   "phrase": {
+    "en": "Another telescope saw the same doughnut. The hole is easier to see.",
+    "pt": "Outro telescópio viu a mesma rosquinha. O buraco aparece melhor."
+   },
+   "alt": {
+    "en": "An orange oval ring, whole and sharp, with a faint dot in the middle and another near the edge of the hole.",
+    "pt": "Um anel oval laranja, inteiro e nítido, com um ponto fraco no meio e outro perto da beirada do buraco."
+   },
+   "source": {
+    "name": "ALMA",
+    "url": "https://www.eso.org/public/images/eso2111b/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/Benisty et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who is eating the middle of this doughnut?",
+  "pt": "Quem está comendo o meio desta rosquinha?"
+ },
+ "how": [
+  {
+   "en": "A baby planet. It is the bright ball next to the black circle. The doughnut is dust and gas around a young star, and the planets that are being born there take what they find on their way. That is how the hole opens.",
+   "pt": "Um planeta bebê. É a bolinha clara ao lado do círculo preto. A rosquinha é poeira e gás em volta de uma estrela nova, e os planetas que estão nascendo ali pegam o que acham no caminho. É assim que o buraco se abre."
+  },
+  {
+   "en": "The black circle is not a thing in the sky. It is a cover inside the telescope, to hide the light of the star. The planet has a few times the mass of Jupiter and is as far from its star as Uranus is from the Sun. In 2019 a second planet was also seen there.",
+   "pt": "O círculo preto não é uma coisa do céu. É uma tampa dentro do telescópio, para esconder a luz da estrela. O planeta tem algumas vezes a massa de Júpiter e está tão longe da estrela quanto Urano do Sol. Em 2019 também viram um segundo planeta ali."
+  },
+  {
+   "en": "The star is PDS 70, almost 400 light years from us. The three photos are real. The last two show light that our eyes do not see, so the colors were chosen. The red ring on the plate is ours. We only cut the last two. Their license: CC BY 4.0.",
+   "pt": "A estrela é PDS 70, a quase 400 anos-luz de nós. As três fotos são reais. As duas últimas mostram uma luz que o olho não vê, então as cores foram escolhidas. O anel vermelho na chapa é nosso. Nós só cortamos as duas últimas. Licença delas: CC BY 4.0."
+  }
+ ]
+}

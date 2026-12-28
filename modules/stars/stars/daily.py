@@ -400,18 +400,29 @@ WHAT = {
     "pair": {"en": "They are two stars, a red giant and a small hot one, and the gas between them lights up now and then.", "pt": "São duas estrelas, uma gigante vermelha e uma pequena e quente, e o gás entre elas se acende de vez em quando."},
     "soot": {"en": "It is a rare star that now and then covers itself with its own soot.", "pt": "É uma estrela rara, que de vez em quando se cobre com a própria fuligem."},
 }
+# The questions of each kind, with the answer that opens "How do we know?". Each one is asked once, in the archive or here. When a kind has none left, its stars are passed over; when no kind has, the archive gives the story.
 ASKS = {
-    ("mira", "up"): [{"en": "How bright will it get this time?", "pt": "Até onde ela vai brilhar desta vez?"}, {"en": "Who will see it at its brightest?", "pt": "Quem vai ver esta estrela no ponto mais forte?"}],
-    ("mira", "down"): [{"en": "Will it vanish again?", "pt": "Será que ela vai sumir de novo?"}, {"en": "When will it light up again?", "pt": "Quando ela vai se acender de novo?"}],
-    ("dwarf", "up"): [{"en": "How long will this light last?", "pt": "Quanto tempo esta luz vai durar?"}],
-    ("dwarf", "down"): [{"en": "When will it light up again?", "pt": "Quando ela vai se acender de novo?"}],
-    ("nova", "up"): [{"en": "Could it explode again?", "pt": "Será que ela explode de novo?"}],
-    ("nova", "down"): [{"en": "Could it explode again?", "pt": "Será que ela explode de novo?"}],
-    ("pair", "up"): [{"en": "What is waking up there?", "pt": "O que está acordando ali?"}],
-    ("pair", "down"): [{"en": "When will it light up again?", "pt": "Quando ela vai se acender de novo?"}],
-    ("soot", "up"): [{"en": "When will the soot hide it again?", "pt": "Quando a fuligem vai esconder a estrela de novo?"}],
-    ("soot", "down"): [{"en": "Will it hide again?", "pt": "Será que ela vai se esconder de novo?"}],
+    "mira": [
+        ({"en": "How big can a star get?", "pt": "De que tamanho uma estrela pode ficar?"}, {"en": "A star like this one can be so big that, in the place of our Sun, it would reach the Earth.", "pt": "Uma como esta pode ser tão grande que, no lugar do nosso Sol, chegaria até a Terra."}),
+        ({"en": "Who painted this star red?", "pt": "Quem pintou esta estrela de vermelho?"}, {"en": "Old age did: it swelled and cooled, and a cooler star shines red.", "pt": "A velhice: ela inchou e esfriou, e estrela mais fria brilha vermelha."}),
+        ({"en": "Could we live near this star?", "pt": "Dava para morar perto desta estrela?"}, {"en": "It would be hard: its light changes so much that no season would be like the last.", "pt": "Seria difícil: a luz dela muda tanto que nenhuma estação seria igual à outra."}),
+    ],
+    "dwarf": [
+        ({"en": "Do stars steal?", "pt": "Estrela rouba?"}, {"en": "Some do, and this is one of them.", "pt": "Algumas roubam, e esta é uma delas."}),
+        ({"en": "What happens when a star eats too much?", "pt": "O que acontece quando uma estrela come demais?"}, {"en": "It flashes.", "pt": "Ela dá um clarão."}),
+    ],
+    "nova": [({"en": "Can a dead star wake up?", "pt": "Uma estrela morta pode acordar?"}, {"en": "This one did.", "pt": "Esta acordou."})],
+    "pair": [({"en": "Can a tiny star bother a giant one?", "pt": "Uma estrela pequenina pode incomodar uma gigante?"}, {"en": "Yes: the small one here takes gas from the giant.", "pt": "Pode: aqui a pequena tira gás da gigante."})],
+    "soot": [({"en": "Can a star get dirty?", "pt": "Uma estrela pode ficar suja?"}, {"en": "Yes, with soot, like a chimney.", "pt": "Pode, de fuligem, como uma chaminé."})],
 }
+
+
+def unasked(family: str, told: list[dict]) -> int | None:
+    """The first question of this kind that nobody saw yet."""
+    seen = {t["ask"] for t in told if "ask" in t}
+    for f in ARCHIVE.glob("*/story.json"):
+        seen.add(json.loads(f.read_text("utf-8"))["question"]["en"])
+    return next((i for i, (ask, _) in enumerate(ASKS[family]) if ask["en"] not in seen), None)
 
 
 def words(choice: dict, archive: bool = False) -> dict:
@@ -477,13 +488,14 @@ def words(choice: dict, archive: bool = False) -> dict:
          "pt": f"O círculo da última foto é da câmera ZTF, na Califórnia, em {said(days[2], 'pt')}, tirado dos alertas públicos dela pelo ALeRCE. Entre {said(mjd_day(base['mjd']), 'pt')} e essa noite, a estrela foi da magnitude {dot(base['mag'])} à {dot(seen['mag'])} na mesma cor: {much['pt']}. As estrelas em volta do círculo são uma foto mais antiga, o Digitized Sky Survey, feita com chapas de {FIELD[1]} a {FIELD[2]}."},
         {k: chosen[k] + colours[k] for k in chosen},
     ]
-    asks = ASKS[star["family"], way]
+    ask, answer = next((x for x in ASKS[star["family"]] if x[0]["en"] == choice["ask"]))
+    how[0] = {k: f"{answer[k]} {how[0][k]}" for k in answer}
     photos = [plate(first, "before", days[0], old[0]), plate(second, "after", days[1], old[1]),
               {"when": "now", "file": "now.webp", "date": f"{days[2]}", "phrase": now,
                "alt": {"en": f"A night sky in colour, from {FIELD[1]} to {FIELD[2]}. A circle in the middle shows the star {zoom} times larger, as the white dot in the very middle, in a photo of {said(days[2], 'en')}.",
                        "pt": f"Um céu noturno em cores, de {FIELD[1]} a {FIELD[2]}. Um círculo no meio mostra a estrela {zoom} vezes maior, como o ponto branco bem no centro, numa foto de {said(days[2], 'pt')}."},
                "source": {"name": "ZTF, through ALeRCE. Around it, the Digitized Sky Survey", "url": f"https://alerce.online/object/{star['oid']}", "credit": f"{ZTF} {DSS} {CDS}"}}]
-    return {"label": "story", "photos": photos, "question": asks[star["vsx"] % len(asks)], "how": how}
+    return {"label": "story", "photos": photos, "question": ask, "how": how}
 
 
 # ---------------------------------------------------------------- the day
@@ -510,7 +522,10 @@ def gather(since: float, clock: Clock) -> list[dict]:
 def choose(pool: list[dict], told: list[dict], now: float, clock: Clock, poor: list[str]) -> dict:
     """The first star of the queue with a real change this week and two plates that show it. Writes in `poor` the ones without plates: the plates are old, and that does not change."""
     none, broken = 0, 0
-    for star in queue(pool, told, poor):
+    left = {family: unasked(family, told) for family in ASKS}
+    if not any(left[s["family"]] is not None for s in pool):
+        raise Nothing("every question about these stars was already asked")
+    for star in queue([s for s in pool if left[s["family"]] is not None], told, poor):
         if clock.left() < 60:
             break
         try:
@@ -522,7 +537,8 @@ def choose(pool: list[dict], told: list[dict], now: float, clock: Clock, poor: l
                 none += 1
                 poor.append(star["name"])
                 continue
-            choice = {"star": star, "change": change, "lit": pair[0], "dim": pair[1], "pool": len(pool), "none": none}
+            choice = {"star": star, "change": change, "lit": pair[0], "dim": pair[1], "pool": len(pool), "none": none,
+                      "ask": ASKS[star["family"]][left[star["family"]]][0]["en"]}
             choice["photos"] = drawn(choice)
             return choice
         except LookupError:  # no entry in the catalogue of the plates, or no photo of the field
@@ -568,6 +584,8 @@ def run(day: str, state: Path, out: Path) -> str:
     told, poor = (json.loads(f.read_text("utf-8")) if f.is_file() else [] for f in (state / "told.json", state / "poor.json"))
     again = next((t for t in told if t["day"] == day), None)
     if again:
+        if "ask" not in again:  # told before the questions were kept: another question would not be the same story
+            raise Nothing(f"{day} was already told, with a question that was not kept")
         choice = again | {"photos": drawn(again)}
     else:
         now = (dt.date.fromisoformat(day) - dt.date(1858, 11, 17)).days  # the alerts before this day, so the same day gives the same ones

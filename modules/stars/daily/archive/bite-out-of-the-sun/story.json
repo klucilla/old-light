@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2025-07-25",
+   "phrase": {
+    "en": "The Sun was whole.",
+    "pt": "O Sol estava inteiro."
+   },
+   "alt": {
+    "en": "The whole Sun, golden, with bright spots, on black.",
+    "pt": "O Sol inteiro, dourado, com pontos brilhantes, no preto."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2025/07/25/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2025-07-25",
+   "phrase": {
+    "en": "One hour later, a piece was missing!",
+    "pt": "Uma hora depois, faltava um pedaço!"
+   },
+   "alt": {
+    "en": "The same golden Sun with a big round bite on the left side, all black.",
+    "pt": "O mesmo Sol dourado com uma grande mordida redonda do lado esquerdo, toda preta."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2025/07/25/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-07-25",
+   "phrase": {
+    "en": "Twenty minutes more, and it was whole again.",
+    "pt": "Mais vinte minutos, e ele estava inteiro de novo."
+   },
+   "alt": {
+    "en": "The whole golden Sun again, with nothing missing.",
+    "pt": "O Sol dourado inteiro outra vez, sem faltar nada."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2025/07/25/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who took a bite out of the Sun?",
+  "pt": "Quem mordeu o Sol?"
+ },
+ "how": [
+  {
+   "en": "The Moon! It passed in front of the Sun and hid a piece of it. The Moon is that black circle: it is night on the side that we see. The Sun lost nothing, it was only behind.",
+   "pt": "A Lua! Ela passou na frente do Sol e escondeu um pedaço. A Lua é aquele círculo preto: é noite no lado que a gente vê. O Sol não perdeu nada, só ficou atrás."
+  },
+  {
+   "en": "Nobody saw this from the ground. The photos are from a NASA satellite that looks at the Sun all day long, and the Moon gets in its way a few times a year. The edge of the bite is so sharp because the Moon has no air.",
+   "pt": "Ninguém viu isso do chão. As fotos são de um satélite da NASA que olha para o Sol o dia todo, e a Lua entra na frente dele algumas vezes por ano. A borda da mordida é tão certinha porque a Lua não tem ar."
+  },
+  {
+   "en": "The satellite is the Solar Dynamics Observatory. The photos are of 25 July 2025, at 2:26, 3:26 and 3:46, universal time. They show ultraviolet light, which our eyes do not see, and NASA painted it gold. We cut the edges. Never look straight at the Sun.",
+   "pt": "O satélite é o Solar Dynamics Observatory. As fotos são de 25 de julho de 2025, às 2h26, 3h26 e 3h46, no horário universal. Elas mostram luz ultravioleta, que o nosso olho não vê, e a NASA pintou de dourado. Nós cortamos as bordas. Nunca olhe direto para o Sol."
+  },
+  {
+   "en": "Read more: https://www.livescience.com/space/the-sun/nasa-spacecraft-snaps-images-of-lunar-transit-and-earth-eclipse-on-the-same-day-see-the-photos",
+   "pt": "Para ler mais: https://www.livescience.com/space/the-sun/nasa-spacecraft-snaps-images-of-lunar-transit-and-earth-eclipse-on-the-same-day-see-the-photos"
+  }
+ ]
+}

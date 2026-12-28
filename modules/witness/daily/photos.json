@@ -1,0 +1,27 @@
+{
+ "doomed-star": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0521c.jpg"},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0521d.jpg"},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2308a.jpg", "box": [2940, 0, 5440, 2746]}
+ },
+ "light-with-a-date": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo2130a.jpg", "box": [130, 85, 850, 815]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo2130a.jpg", "box": [1013, 85, 1733, 815]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/supernova-encore2.jpg", "box": [1612, 135, 2760, 1299]}
+ },
+ "necklace-of-light": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1704b.jpg", "box": [40, 6, 520, 365]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1704b.jpg", "box": [1120, 426, 1600, 785]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/SN1987a-1.jpg", "box": [140, 30, 940, 1030]}
+ },
+ "green-streak": {
+  "before": {"url": "https://cdn.eso.org/images/large/potw1033a.jpg", "box": [0, 1100, 2200, 3744]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1414a.jpg", "box": [100, 700, 2500, 3648]},
+  "now": {"url": "https://cdn.eso.org/images/large/potw2227a.jpg", "box": [5200, 3000, 10200, 9000]}
+ },
+ "where-gold-is-born": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717c.jpg", "box": [260, 260, 1000, 1140], "ring": [562, 638, 34]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [232, 1040, 460, 1300]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [900, 1040, 1128, 1300]}
+ }
+}

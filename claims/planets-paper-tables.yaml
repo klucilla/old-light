@@ -39,7 +39,7 @@ data:
   - source: 'Guenther et al. 2026, the same table, TOI-4427'
     url: https://doi.org/10.3847/1538-3881/ae6449
     retrieved: 2026-12-28
-    detail: 'Radius ratio 0.1073, the same number as in the column beside it, TOI-2578. The depth of the shadow, 18,614 parts in a million, gives 0.136, and so do the two sizes, 1.168 Jupiters and 0.89 Suns'
+    detail: 'Radius ratio 0.1073, the same number as in the column beside it, TOI-2578. The depth of the shadow, 18,614 parts in a million, gives 0.136, and the two sizes, 1.168 Jupiters and 0.89 Suns, give 0.135'
   - source: 'Bagchi and Ray 2009, pulsars in globular clusters'
     url: https://arxiv.org/abs/0906.2163
     retrieved: 2026-12-28

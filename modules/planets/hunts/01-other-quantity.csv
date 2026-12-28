@@ -69,4 +69,5 @@ planets-other-line,Exoplanet.eu,HD 167665 b,HD 167665 b,inclination,117.3,2025-0
 planets-other-line,Exoplanet.eu,UScoCTIO 66 b,UScoCTIO 66 b,semi_major_axis,31.7,2025-03-18,direction of the companion on the sky,31.7,degrees,10.19,Kraus et al. 2005,https://arxiv.org/abs/astro-ph/0507453
 planets-other-line,Exoplanet.eu,[DRS2009] 1996 b,[DRS2009] 1996 b,semi_major_axis,232.5,2025-09-01,angle of another star of the table,0.77,arcseconds,66.5,Strampelli et al. 2020,https://arxiv.org/abs/2004.13924
 planets-other-line,Exoplanet.eu,PSR J1810+1744 b,PSR J1810+1744 b,orbital_period,0.070833333,2024-07-02,spin of the pulsar,1.7,ms,0.14817,Breton et al. 2013,https://arxiv.org/abs/1302.1790
+planets-other-line,Exoplanet.eu,KIC 9451096 (AB)b,KIC 9451096 (AB)b,k,167.023,2026-11-02,speed of the small body and not of its stars,167.0229,km/s,1580,Wongsriya et al. 2026,https://doi.org/10.3847/1538-3881/aea3f1
 planets-eu-wobble-angle,Exoplanet.eu,LHS 1610 b,LHS 1610 b,angular_distance,0.001294,2025-03-19,wobble of the star,1.294,mas,0.005687,Fitzmaurice et al. 2023,https://arxiv.org/abs/2310.07827

@@ -212,7 +212,7 @@ Exoplanet.eu,orbit,Kepler-953 Ab,0.517,explained,"the paper prints 42.58 radii o
 Exoplanet.eu,temperature,Kepler-959 b,1.65,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,orbit,KIC 3853259 (AB)b,1.27,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,orbit,KIC 4937217 (AB)b,1.27,explained,the planet goes around two stars and the row has the mass of one,,catalog
-Exoplanet.eu,mass,KIC 9451096 (AB)b,9.46,possible error,planets-eu-km-per-second,https://doi.org/10.3847/1538-3881/aea3f1,paper
+Exoplanet.eu,mass,KIC 9451096 (AB)b,9.46,possible error,planets-other-line,https://doi.org/10.3847/1538-3881/aea3f1,paper
 Exoplanet.eu,angle,L 386-14 b,0.0804,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,angle,LHS 1610 b,0.228,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2310.07827,paper
 Exoplanet.eu,orbit,NGTS-7 Ab,1.48,explained,the paper prints 0.0139 au,https://arxiv.org/abs/1906.08219,paper
@@ -464,7 +464,7 @@ Exoplanet.eu,mass,TIC 149218335 b,7.19,source not found,the paper is not on arXi
 Exoplanet.eu,mass,TIC 149630824 b,9.6,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 306736789 b,5.55,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TOI-139 b,318,possible error,planets-eu-earth-masses,,claim
-Exoplanet.eu,orbit,TOI-2274 b,1.56,source not found,"the table of the journal did not open. 0.05 au is 16.91 times the size of the star, two numbers that NASA has from the same paper",,catalog
+Exoplanet.eu,orbit,TOI-2274 b,1.56,explained,"0.05 au is 16.91 times the size of the star. NASA has the three numbers from the same paper, whose table we did not open",,catalog
 Exoplanet.eu,mass,TOI-2379 b,0.0947,possible error,planets-single-cells,,claim
 Exoplanet.eu,temperature,TOI-248 Ab,0.621,source not found,"710 K listed, and the newest paper prints no temperature for it",https://arxiv.org/abs/2608.21560,paper
 Exoplanet.eu,mass,TOI-2537 c,0.17,possible error,planets-other-line,https://arxiv.org/abs/2412.08527,paper

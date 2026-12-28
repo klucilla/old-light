@@ -82,7 +82,7 @@ NASA Exoplanet Archive,orbit,HIP 41378 e,0.606,mixed,,
 NASA Exoplanet Archive,orbit,K2-285 e,1.63,explained,orbit measured from the shape of the shadow,
 NASA Exoplanet Archive,orbit,TOI-2285 b,1.59,mixed,,
 NASA Exoplanet Archive,orbit,Kepler-1802 b,0.63,mixed,,
-NASA Exoplanet Archive,orbit,TOI-2274 b,1.56,source not found,"the table of the journal did not open. 0.05 au is 16.91 times the size of the star, two numbers that the row has from the same paper",https://arxiv.org/abs/2409.07400
+NASA Exoplanet Archive,orbit,TOI-2274 b,1.56,explained,"0.05 au is 16.91 times the size of the star. The row has the three numbers from the same paper, whose table we did not open",https://arxiv.org/abs/2409.07400
 NASA Exoplanet Archive,orbit,XO-6 b,1.51,explained,orbit measured from the shape of the shadow,
 NASA Exoplanet Archive,orbit-in-stars,ZTF J1230-2655 b,0.0124,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333
 NASA Exoplanet Archive,orbit-in-stars,ZTF J1828+2308 b,0.0132,possible error,planets-solar-radii,https://arxiv.org/abs/2501.14333

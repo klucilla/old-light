@@ -32,7 +32,7 @@ This is my last list for now. It adds 32 values in 25 rows to my two messages of
 | [DRS2009] 1996 b | semi_major_axis | 232.5 | 0.22 arcseconds, [Strampelli et al. 2020](https://arxiv.org/abs/2004.13924), which is about 66 au at 302.3 parsecs. The 232.5 uses 0.77 |
 | PSR J1810+1744 b | orbital_period | 0.070833333 | 3.5561 hours, [Breton et al. 2013](https://arxiv.org/abs/1302.1790). The spin period is 1.7 ms, and 0.070833333 days are 1.7 hours |
 | Kepler-808 Ab | semi_major_axis | 0.0166 | 0.0116 au, table q1_q17_dr25_koi at NASA |
-| KIC 9451096 (AB)b | k | 167.023 | 167.0229 ± 0.158 km/s, [Wongsriya et al. 2026](https://doi.org/10.3847/1538-3881/aea3f1). It is the speed of the third body |
+| KIC 9451096 (AB)b | k | 167.023 | 167.0229 ± 0.158 km/s, [Wongsriya et al. 2026](https://doi.org/10.3847/1538-3881/aea3f1). It is the speed of the third body and not of its stars. The mass of the row gives about 1.6 km/s for the stars |
 | PSR B1802-07 b | orbital_period | 0.071092 | In [Bagchi & Ray 2009](https://arxiv.org/abs/0906.2163) two lines have this name. The one with 0.071092 days, in NGC 6544, is J1807-2459A, which you also list. B1802-07, in NGC 6539, has 2.61676 days |
 | LHS 1610 b | angular_distance | 0.001294 | 1.294 mas is the wobble of the star, [Fitzmaurice et al. 2023](https://arxiv.org/abs/2310.07827). The orbit and the distance of the row give 0.0057 arcseconds |
 

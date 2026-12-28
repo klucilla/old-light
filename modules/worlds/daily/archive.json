@@ -1,0 +1,398 @@
+[
+ {
+  "name": "boulders",
+  "photo": "ZL0_0106_0676351381_534ECM_N0040592ZCAM08072_110085J",
+  "arrival": "17-hanging.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "Did somebody pile up these stones? No. Nobody has ever been here.",
+   "pt": "Alguém empilhou essas pedras? Não. Ninguém nunca esteve aqui."
+  },
+  "alt": {
+   "en": "Large rounded boulders on a slope under a pale sky",
+   "pt": "Pedras grandes e redondas numa encosta, sob um céu claro"
+  },
+  "question": {
+   "en": "What could have brought these stones here?",
+   "pt": "O que será que trouxe essas pedras até aqui?"
+  }
+ },
+ {
+  "name": "knife",
+  "photo": "ZL0_1256_0778444393_785ECM_N0590204ZCAM03970_0630LMJ",
+  "arrival": "14-jets.webp",
+  "wide": 400,
+  "phrase": {
+   "en": "Inside the ring there is a stone as thin as a blade, standing up.",
+   "pt": "Dentro do anel tem uma pedra fina como uma lâmina, de pé."
+  },
+  "alt": {
+   "en": "A thin, upright slab of rock among pale stones",
+   "pt": "Uma placa de pedra fina, de pé, entre pedras claras"
+  },
+  "question": {
+   "en": "What could cut a stone so thin?",
+   "pt": "O que será que corta uma pedra tão fina?"
+  }
+ },
+ {
+  "name": "slabs",
+  "photo": "ZL0_0317_0695080760_957ECM_N0090000ZCAM03290_1100LMJ",
+  "arrival": "03-shield.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "A wall broken into slabs, half buried in sand.",
+   "pt": "Um paredão quebrado em placas, meio enterrado na areia."
+  },
+  "alt": {
+   "en": "Tilted slabs of layered rock over sand",
+   "pt": "Placas inclinadas de rocha em camadas sobre a areia"
+  },
+  "question": {
+   "en": "Did these slabs fall one by one, or all at once?",
+   "pt": "Essas placas caíram uma por uma ou todas de uma vez?"
+  }
+ },
+ {
+  "name": "hill",
+  "photo": "ZL0_0093_0675195055_530ECM_N0040136ZCAM08052_1100LUJ",
+  "arrival": "01-parachute.webp",
+  "wide": 1200,
+  "phrase": {
+   "en": "A lonely hill on the horizon, and a garden of stones before it.",
+   "pt": "Um morro sozinho no horizonte, e um jardim de pedras na frente."
+  },
+  "alt": {
+   "en": "A dark pointed hill behind a field of stones",
+   "pt": "Um morro escuro e pontudo atrás de um campo de pedras"
+  },
+  "question": {
+   "en": "Would you climb that hill?",
+   "pt": "Você subiria esse morro?"
+  }
+ },
+ {
+  "name": "dunes-of-stone",
+  "photo": "ZL0_1040_0759259891_269ECM_N0490370ZCAM03851_1100LMJ",
+  "arrival": "18-dust.webp",
+  "wide": 400,
+  "phrase": {
+   "en": "They look like sleeping animals. They are only stones and wind.",
+   "pt": "Parecem bichos dormindo. São só pedras e vento."
+  },
+  "alt": {
+   "en": "Smooth, rounded rocks coming out of the sand",
+   "pt": "Rochas lisas e arredondadas saindo da areia"
+  },
+  "question": {
+   "en": "What do you see in these shapes?",
+   "pt": "O que você enxerga nessas formas?"
+  }
+ },
+ {
+  "name": "gate",
+  "photo": "ZL0_0492_0710608967_178ECM_N0261004ZCAM08517_0340LMJ",
+  "arrival": "22-wheel.webp",
+  "wide": 1200,
+  "phrase": {
+   "en": "A gate between two walls of rock. The robot stops in front of it.",
+   "pt": "Um portão entre dois paredões. O robô para na frente dele."
+  },
+  "alt": {
+   "en": "A sandy pass between two walls of layered rock",
+   "pt": "Uma passagem de areia entre dois paredões de rocha em camadas"
+  },
+  "question": {
+   "en": "What is on the other side?",
+   "pt": "O que tem do outro lado?"
+  }
+ },
+ {
+  "name": "big-block",
+  "photo": "ZL0_1507_0800718435_019ECM_N0731522ZCAM09564_1100LMJ",
+  "arrival": "16-lowered.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "Blocks with sharp corners, as if they had broken yesterday.",
+   "pt": "Blocos de quina viva, como se tivessem quebrado ontem."
+  },
+  "alt": {
+   "en": "Large blocks of rock with sharp edges on smooth sand",
+   "pt": "Grandes blocos de rocha com quinas vivas sobre areia lisa"
+  },
+  "question": {
+   "en": "When do you think they really broke?",
+   "pt": "Quando você acha que eles quebraram de verdade?"
+  }
+ },
+ {
+  "name": "lone-stone",
+  "photo": "ZL0_0732_0731937001_520ECM_N0363294ZCAM08741_0340LMJ",
+  "arrival": "05-dot.webp",
+  "wide": 2400,
+  "phrase": {
+   "en": "Thousands of small stones, and one that stands out. Can you see it?",
+   "pt": "Milhares de pedrinhas, e uma que se destaca. Você achou?"
+  },
+  "alt": {
+   "en": "A plain of small stones with a larger pale one, and distant mountains",
+   "pt": "Uma planície de pedrinhas com uma pedra clara maior e montanhas ao fundo"
+  },
+  "question": {
+   "en": "How did it get there, all alone?",
+   "pt": "Como ela foi parar ali, sozinha?"
+  }
+ },
+ {
+  "name": "jagged",
+  "photo": "ZL0_0331_0696321023_081ECM_N0090082ZCAM03303_1100LMJ",
+  "arrival": "08-delta.webp",
+  "wide": 400,
+  "phrase": {
+   "en": "Up close, the ground of Mars is as rough as a broken loaf.",
+   "pt": "De perto, o chão de Marte é áspero como um pão quebrado."
+  },
+  "alt": {
+   "en": "Rough, jagged rocks rising from the sand",
+   "pt": "Rochas ásperas e pontudas saindo da areia"
+  },
+  "question": {
+   "en": "How would it feel to run your hand over it?",
+   "pt": "Como seria passar a mão nela?"
+  }
+ },
+ {
+  "name": "river-of-stone",
+  "photo": "ZL0_1102_0764764320_973ECM_N0511348ZCAM09090_1100LMJ",
+  "arrival": "15-crane.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "Stones up to the sky. The robot has to find a way through.",
+   "pt": "Pedras até o céu. O robô tem de achar um caminho no meio."
+  },
+  "alt": {
+   "en": "A slope covered with rounded rocks up to the horizon",
+   "pt": "Uma encosta coberta de rochas arredondadas até o horizonte"
+  },
+  "question": {
+   "en": "Which way would you go?",
+   "pt": "Por onde você passaria?"
+  }
+ },
+ {
+  "name": "gravel",
+  "photo": "ZL0_0288_0692488133_415ECM_N0090000ZCAM08312_1100LMJ",
+  "arrival": "02-sun.webp",
+  "wide": 1200,
+  "phrase": {
+   "en": "Small waves of sand in front, and pale stones behind.",
+   "pt": "Ondinhas de areia na frente, e pedras claras atrás."
+  },
+  "alt": {
+   "en": "Ripples of sand and a pile of pale rocks",
+   "pt": "Ondas de areia e um monte de rochas claras"
+  },
+  "question": {
+   "en": "Which wind drew these waves?",
+   "pt": "Que vento desenhou essas ondas?"
+  }
+ },
+ {
+  "name": "holes",
+  "photo": "ZL0_0274_0691264635_856ECM_N0080000ZCAM03260_1100LMJ",
+  "arrival": "10-crater.webp",
+  "wide": 400,
+  "phrase": {
+   "en": "Stones full of holes, like a sponge. Nobody carved them.",
+   "pt": "Pedras cheias de furos, como uma esponja. Ninguém esculpiu isso."
+  },
+  "alt": {
+   "en": "Two rocks full of small holes, leaning on each other",
+   "pt": "Duas rochas cheias de furinhos, encostadas uma na outra"
+  },
+  "question": {
+   "en": "What made all these holes?",
+   "pt": "O que fez todos esses furos?"
+  }
+ },
+ {
+  "name": "layers",
+  "photo": "ZL0_1871_0833043810_519ECM_N0881214ZCAM04386_1100LMJ",
+  "arrival": "21-shadow.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "A stone in folds, like a blanket thrown on the ground.",
+   "pt": "Uma pedra em dobras, como um cobertor jogado no chão."
+  },
+  "alt": {
+   "en": "A large folded, layered rock",
+   "pt": "Uma grande rocha dobrada, em camadas"
+  },
+  "question": {
+   "en": "What bends a stone without breaking it?",
+   "pt": "O que dobra uma pedra sem quebrar?"
+  }
+ },
+ {
+  "name": "old-river",
+  "photo": "ZL0_0951_0751360951_409ECM_N0461870ZCAM08970_0630LMJ",
+  "arrival": "19-gone.webp",
+  "wide": 1200,
+  "phrase": {
+   "en": "Round stones, like the ones at the bottom of a river. Here?",
+   "pt": "Pedras redondas, como as do fundo de um rio. Aqui?"
+  },
+  "alt": {
+   "en": "Many rounded stones on sand",
+   "pt": "Muitas pedras arredondadas sobre a areia"
+  },
+  "question": {
+   "en": "Was there ever a river here?",
+   "pt": "Será que já passou um rio aqui?"
+  }
+ },
+ {
+  "name": "tracks",
+  "photo": "ZL0_0528_0713812586_909ECM_N0261222ZCAM03425_0340LMJ",
+  "arrival": "04-shield-far.webp",
+  "wide": 2400,
+  "phrase": {
+   "en": "There are tracks on Mars. They are its own.",
+   "pt": "Tem marcas de roda em Marte. São dele mesmo."
+  },
+  "alt": {
+   "en": "Two faint wheel tracks on a dark slope",
+   "pt": "Duas marcas fracas de roda numa encosta escura"
+  },
+  "question": {
+   "en": "How long will these tracks last?",
+   "pt": "Quanto tempo essas marcas vão durar?"
+  }
+ },
+ {
+  "name": "castle",
+  "photo": "ZL0_0989_0754737892_054ECM_N0470000ZCAM03821_1100LMJ",
+  "arrival": "13-stones.webp",
+  "wide": 400,
+  "phrase": {
+   "en": "A castle of stones, with no king and no door.",
+   "pt": "Um castelo de pedras, sem rei e sem porta."
+  },
+  "alt": {
+   "en": "A mound of large rounded rocks",
+   "pt": "Um monte de grandes rochas arredondadas"
+  },
+  "question": {
+   "en": "What would you call this place?",
+   "pt": "Que nome você daria a este lugar?"
+  }
+ },
+ {
+  "name": "white",
+  "photo": "ZL0_0246_0688780169_568ECM_N0072440ZCAM08268_1100LMJ",
+  "arrival": "07-edge.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "Pale stones, dark stones, and sand between them.",
+   "pt": "Pedras claras, pedras escuras, e areia no meio."
+  },
+  "alt": {
+   "en": "Pale flat rocks and darker boulders on sand",
+   "pt": "Rochas claras e planas e pedras mais escuras na areia"
+  },
+  "question": {
+   "en": "Why are they not all the same colour?",
+   "pt": "Por que elas não são todas da mesma cor?"
+  }
+ },
+ {
+  "name": "dusk",
+  "photo": "ZL0_0614_0721436309_598ECM_N0301172ZCAM08621_0340LMJ",
+  "arrival": "09-swing.webp",
+  "wide": 2400,
+  "phrase": {
+   "en": "Long shadows. The Sun is still low over this hill.",
+   "pt": "Sombras compridas. O Sol ainda está baixo sobre este morro."
+  },
+  "alt": {
+   "en": "A slope with long shadows and a flat hill on the horizon",
+   "pt": "Uma encosta com sombras compridas e um morro plano no horizonte"
+  },
+  "question": {
+   "en": "Would you stay to see the Sun climb?",
+   "pt": "Você ficaria para ver o Sol subir?"
+  }
+ },
+ {
+  "name": "sharp",
+  "photo": "ZL0_1159_0769817918_473ECM_N0523018ZCAM09196_0630LMJ",
+  "arrival": "12-dunes.webp",
+  "wide": 600,
+  "phrase": {
+   "en": "A hill made only of broken stones. No path, no footprint.",
+   "pt": "Uma ladeira só de pedras quebradas. Sem trilha, sem pegada."
+  },
+  "alt": {
+   "en": "A dark slope covered with sharp stones",
+   "pt": "Uma encosta escura coberta de pedras pontudas"
+  },
+  "question": {
+   "en": "How would you walk here without falling?",
+   "pt": "Como você andaria aqui sem cair?"
+  }
+ },
+ {
+  "name": "far-mountain",
+  "photo": "ZL0_0202_0684869633_091ECM_N0071358ZCAM08224_1100LMJ",
+  "arrival": "06-craters.webp",
+  "wide": 1200,
+  "phrase": {
+   "en": "Behind the stones, a mountain almost hidden by the dust in the air.",
+   "pt": "Atrás das pedras, uma montanha quase escondida pela poeira do ar."
+  },
+  "alt": {
+   "en": "Layered stones in front and a hazy mountain behind",
+   "pt": "Pedras em camadas na frente e uma montanha enevoada atrás"
+  },
+  "question": {
+   "en": "How far away do you think it is?",
+   "pt": "A que distância você acha que ela está?"
+  }
+ },
+ {
+  "name": "view",
+  "photo": "ZL0_1337_0785636032_534ECM_N0620634ZCAM09408_0340LMJ",
+  "arrival": "11-crater-near.webp",
+  "wide": 2400,
+  "phrase": {
+   "en": "From up here you can see the valley the robot came from.",
+   "pt": "Daqui de cima dá para ver o vale de onde o robô veio."
+  },
+  "alt": {
+   "en": "A long slope with a hazy valley far below",
+   "pt": "Uma longa encosta com um vale enevoado lá embaixo"
+  },
+  "question": {
+   "en": "Is the best view on Mars from up here?",
+   "pt": "Será que a melhor vista de Marte é daqui de cima?"
+  }
+ },
+ {
+  "name": "first-walk",
+  "photo": "ZL0_0054_0671729980_150ECM_N0032046ZCAM03113_1100LUJ",
+  "arrival": "20-first.webp",
+  "wide": 2400,
+  "phrase": {
+   "en": "Two months after landing: a world with nobody, up to the horizon.",
+   "pt": "Dois meses depois de pousar: um mundo sem ninguém, até o horizonte."
+  },
+  "alt": {
+   "en": "A wide dark plain with hills on the horizon",
+   "pt": "Uma grande planície escura com morros no horizonte"
+  },
+  "question": {
+   "en": "What would you look for first?",
+   "pt": "O que você procuraria primeiro?"
+  }
+ }
+]

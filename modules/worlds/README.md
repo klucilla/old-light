@@ -55,7 +55,35 @@ uv run python -m worlds.pit                 # the small dark pit of event 2-1, a
 uv run python -m worlds.showcase            # the pictures of the other four examples
 ```
 
+## The story of the day
+
+Every day a robot asks for a story of Mars in three photos: the place **before**, from orbit, with nobody there; the **landing** of Perseverance; and what the rover sees **now**. The contract is in [docs/daily.md](../../docs/daily.md).
+
+```powershell
+uv run python -X utf8 -m worlds.daily --day 2026-12-28 --state raw/state --out raw/out   # about a minute
+uv run python -X utf8 -m worlds.arrival      # the 22 photos of the landing again, from the raw files
+uv run python -X utf8 -m worlds.shelf        # the 22 stories of the archive again
+```
+
+- **Now.** `photo.py` picks the photo with a fixed rule and no AI. The rule, its two tests and its one failure are in [daily/choice.md](daily/choice.md).
+- **Before.** The survey's position for each orbit photo is off by 110 to 340 metres. `place.py` fits the photo to the map that guided the landing, every time, and refuses a weak match. Two maps, of 25 cm and of 6 m per pixel, gave the same shift within about 15 m wherever the match was good. In six orbit photos taken after the landing (sols 6 to 406), the rover itself shows up less than 10 m from the point. That last check covers the first year of the route only.
+- **The beam.** It comes from the attitude and the camera direction written in each photo. For 1,362 photos of the colour camera it agrees with the map's own heading: the middle 80% within 1 degree, the worst 5 degrees.
+- **After.** The landing was filmed by six cameras. The list dates these photos by the day they reached Earth, so they were picked by hand, once, and carry the day of the landing.
+- **New means new.** Only photos that reached Earth after the last story count. In a replay of 4 to 28 December 2026 this gave 6 stories in 25 days. The other days belong to the archive.
+
 ## Sources
+
+### The story of the day
+
+Read on 28 December 2026.
+
+- **Photos of the rover and of the landing.** [Mars 2020 raw images](https://mars.nasa.gov/mars2020/multimedia/raw-images/), through the list the page itself uses. Each photo carries its credit, NASA/JPL-Caltech or NASA/JPL-Caltech/ASU. [NASA's rules](https://www.nasa.gov/nasa-brand-center/images-and-media/): its images are generally not under copyright, and it asks to be named as the source.
+- **The route.** The waypoints of the [Perseverance map](https://science.nasa.gov/mission/mars-2020-perseverance/location-map/).
+- **Photos from orbit.** HiRISE, prepared by the [USGS](https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_uncontrolled_observations), CC0. Credit: NASA/JPL-Caltech/UArizona.
+- **The map of the landing.** `daily/landing-map.webp` is a piece of the [Mars 2020 Terrain Relative Navigation CTX mosaic](https://doi.org/10.5066/P9GV1ND3), R. L. Fergason and others, USGS, CC0. We only made it smaller.
+- **Who did it before.** The way to unfold the colour of a grey raw photo is common knowledge among people who process these images; we learned it from [mars-raw-utils](https://github.com/MarsRaw/mars-raw-utils), MIT License. We used the idea, not the code. The form of the photo list is explained in [mars2020api](https://github.com/out-of-cheese-error/mars2020api).
+
+### The page
 
 Read on 27 December 2026. The credit lines are copied from the pages that ask for them.
 

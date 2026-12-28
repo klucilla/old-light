@@ -1,0 +1,339 @@
+[
+ {
+  "file": "01-parachute.webp",
+  "name": "EAE_0016_0668379104_558ECM_N0030578EDLC00016_0010LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00016/ids/edr/browse/edl/EAE_0016_0668379104_558ECM_N0030578EDLC00016_0010LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The arrival begins: a parachute opens over Mars.",
+   "pt": "A chegada começa: um paraquedas se abre sobre Marte."
+  },
+  "alt": {
+   "en": "A striped round parachute seen from below against a dark sky",
+   "pt": "Um paraquedas redondo e listrado visto de baixo, contra um céu escuro"
+  },
+  "crop": [
+   0.5,
+   0.5,
+   0.8
+  ],
+  "light": 1.3
+ },
+ {
+  "file": "02-sun.webp",
+  "name": "EAE_0501_0711407145_376ECM_N0261004EDLC00500_0030LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00501/ids/edr/browse/edl/EAE_0501_0711407145_376ECM_N0261004EDLC00500_0030LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The Sun, the parachute, and a robot falling below them.",
+   "pt": "O Sol, o paraquedas e um robô caindo embaixo deles."
+  },
+  "alt": {
+   "en": "A striped parachute beside the glare of the Sun",
+   "pt": "Um paraquedas listrado ao lado do brilho do Sol"
+  }
+ },
+ {
+  "file": "03-shield.webp",
+  "name": "EDE_0044_0670858568_149ECM_N0031416EDLC00044_0030LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00044/ids/edr/browse/edl/EDE_0044_0670858568_149ECM_N0031416EDLC00044_0030LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The shield that held back the fire lets go and falls.",
+   "pt": "O escudo que segurou o fogo se solta e cai."
+  },
+  "alt": {
+   "en": "A round shield full of cables, just below the camera, over pink ground",
+   "pt": "Um escudo redondo cheio de cabos, logo abaixo da câmera, sobre um chão rosado"
+  }
+ },
+ {
+  "file": "04-shield-far.webp",
+  "name": "EDE_0044_0670859020_151ECM_N0031416EDLC00044_0050LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00044/ids/edr/browse/edl/EDE_0044_0670859020_151ECM_N0031416EDLC00044_0050LUJ03.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The shield falls first. The robot is right behind it.",
+   "pt": "O escudo cai na frente. O robô vem logo atrás."
+  },
+  "alt": {
+   "en": "A small round shield falling over a wide plain",
+   "pt": "Um pequeno escudo redondo caindo sobre uma planície larga"
+  }
+ },
+ {
+  "file": "05-dot.webp",
+  "name": "EDE_0513_0712506879_476ECM_N0261222EDLC00513_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00513/ids/edr/browse/edl/EDE_0513_0712506879_476ECM_N0261222EDLC00513_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "That dark dot is the shield, already far below.",
+   "pt": "O ponto escuro é o escudo, já bem longe, lá embaixo."
+  },
+  "alt": {
+   "en": "A tiny dark dot over a wide reddish plain",
+   "pt": "Um pontinho escuro sobre uma grande planície avermelhada"
+  }
+ },
+ {
+  "file": "06-craters.webp",
+  "name": "EDE_0518_0712937191_137ECM_N0261222EDLC00518_0010LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00518/ids/edr/browse/edl/EDE_0518_0712937191_137ECM_N0261222EDLC00518_0010LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "Under the ship: craters, and no place marked to land.",
+   "pt": "Embaixo da nave: crateras, e nenhum lugar marcado para pousar."
+  },
+  "alt": {
+   "en": "Craters and low hills seen from high above",
+   "pt": "Crateras e morros baixos vistos bem do alto"
+  }
+ },
+ {
+  "file": "07-edge.webp",
+  "name": "EDE_0524_0713419234_211ECM_N0261222EDLC00523_0030LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00524/ids/edr/browse/edl/EDE_0524_0713419234_211ECM_N0261222EDLC00523_0030LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "A cliff comes into view. Falling on it would be the end.",
+   "pt": "Um paredão aparece. Cair nele seria o fim."
+  },
+  "alt": {
+   "en": "A plain with craters and the edge of a cliff in the corner",
+   "pt": "Uma planície com crateras e a beira de um paredão no canto"
+  }
+ },
+ {
+  "file": "08-delta.webp",
+  "name": "EDE_0325_0695761637_315ECM_N0090000EDLC00324_0030LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00325/ids/edr/browse/edl/EDE_0325_0695761637_315ECM_N0090000EDLC00324_0030LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "These cliffs are the mouth of a river that dried long ago.",
+   "pt": "Esses paredões são a foz de um rio que secou há muito tempo."
+  },
+  "alt": {
+   "en": "The jagged edge of an old river delta seen from above",
+   "pt": "A borda recortada de um antigo delta de rio vista de cima"
+  }
+ },
+ {
+  "file": "09-swing.webp",
+  "name": "EDE_0328_0696088931_326ECM_N0090082EDLC00328_0050LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00328/ids/edr/browse/edl/EDE_0328_0696088931_326ECM_N0090082EDLC00328_0050LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The ship looks at the ground and picks where to go, on its own.",
+   "pt": "A nave olha o chão e escolhe sozinha para onde ir."
+  },
+  "alt": {
+   "en": "Rough ground, a crater and the edge of a cliff from above",
+   "pt": "Terreno áspero, uma cratera e a beira de um paredão vistos de cima"
+  }
+ },
+ {
+  "file": "10-crater.webp",
+  "name": "EDE_0461_0707882651_150ECM_N0260630EDLC00461_0040LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00461/ids/edr/browse/edl/EDE_0461_0707882651_150ECM_N0260630EDLC00461_0040LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "Closer. Now you can see sand inside the crater.",
+   "pt": "Mais perto. Já dá para ver areia dentro da cratera."
+  },
+  "alt": {
+   "en": "A round crater with ripples of sand inside",
+   "pt": "Uma cratera redonda com ondas de areia dentro"
+  }
+ },
+ {
+  "file": "11-crater-near.webp",
+  "name": "EDE_0463_0708079203_281ECM_N0260630EDLC00463_0010LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00463/ids/edr/browse/edl/EDE_0463_0708079203_281ECM_N0260630EDLC00463_0010LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The crater slides to one side. The ground keeps coming.",
+   "pt": "A cratera fica para o lado. O chão continua chegando."
+  },
+  "alt": {
+   "en": "A crater leaving the corner of the photo",
+   "pt": "Uma cratera saindo pelo canto da foto"
+  }
+ },
+ {
+  "file": "12-dunes.webp",
+  "name": "EDE_0494_0710776831_514ECM_N0261004EDLC00492_0010LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00494/ids/edr/browse/edl/EDE_0494_0710776831_514ECM_N0261004EDLC00492_0010LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "Dunes on one side, rocks on the other. It needs flat ground.",
+   "pt": "Dunas de um lado, pedras do outro. Ele precisa de chão plano."
+  },
+  "alt": {
+   "en": "A field of dunes beside rough ground",
+   "pt": "Um campo de dunas ao lado de um terreno áspero"
+  }
+ },
+ {
+  "file": "13-stones.webp",
+  "name": "EDE_0300_0693574115_433ECM_N0090000EDLC00300_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00300/ids/edr/browse/edl/EDE_0300_0693574115_433ECM_N0090000EDLC00300_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "So close that you can count the stones.",
+   "pt": "Tão perto que dá para contar as pedras."
+  },
+  "alt": {
+   "en": "Pale stones in rows between small ridges of sand",
+   "pt": "Pedras claras em fileiras entre pequenas dunas"
+  }
+ },
+ {
+  "file": "14-jets.webp",
+  "name": "EDE_0300_0693574917_436ECM_N0090000EDLC00300_0010LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00300/ids/edr/browse/edl/EDE_0300_0693574917_436ECM_N0090000EDLC00300_0010LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The rockets blow the dust away. Nobody had been here before.",
+   "pt": "Os foguetes sopram a poeira. Ninguém nunca tinha estado aqui."
+  },
+  "alt": {
+   "en": "Dust running away over the ground in long lines",
+   "pt": "Poeira correndo pelo chão em linhas compridas"
+  }
+ },
+ {
+  "file": "15-crane.webp",
+  "name": "EUE_0028_0669421277_133ECM_N0030792EDLC00028_0030LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00028/ids/edr/browse/edl/EUE_0028_0669421277_133ECM_N0030792EDLC00028_0030LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The robot looks up: a flying crane holds it by cables.",
+   "pt": "O robô olha para cima: um guindaste voador o segura por cabos."
+  },
+  "alt": {
+   "en": "The rocket stage seen from below, with cables coming down",
+   "pt": "O estágio de foguetes visto de baixo, com cabos descendo"
+  }
+ },
+ {
+  "file": "16-lowered.webp",
+  "name": "ESE_0293_0692946078_348ECM_N0090000EDLC00293_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00293/ids/edr/browse/edl/ESE_0293_0692946078_348ECM_N0090000EDLC00293_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The crane lets out the cables. The robot starts to go down.",
+   "pt": "O guindaste solta os cabos. O robô começa a descer."
+  },
+  "alt": {
+   "en": "The rover seen from above, very close, with its wheels opening",
+   "pt": "O robô visto de cima, bem de perto, com as rodas se abrindo"
+  },
+  "crop": [
+   0.5,
+   0.45,
+   1
+  ],
+  "light": 1.0
+ },
+ {
+  "file": "17-hanging.webp",
+  "name": "ESE_0293_0692946267_346ECM_N0090000EDLC00293_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00293/ids/edr/browse/edl/ESE_0293_0692946267_346ECM_N0090000EDLC00293_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "Hanging from three cables, a few metres above another world.",
+   "pt": "Pendurado em três cabos, a poucos metros de outro mundo."
+  },
+  "alt": {
+   "en": "The rover hanging from cables over dusty ground",
+   "pt": "O robô pendurado em cabos sobre um chão de poeira"
+  },
+  "crop": [
+   0.52,
+   0.5,
+   0.8
+  ]
+ },
+ {
+  "file": "18-dust.webp",
+  "name": "ESF_0042_0670681881_121ECM_N0031392EDLC00042_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00042/ids/edr/browse/edl/ESF_0042_0670681881_121ECM_N0031392EDLC00042_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The dust rises. In a moment nobody will see the robot.",
+   "pt": "A poeira sobe. Em instantes ninguém mais vê o robô."
+  },
+  "alt": {
+   "en": "The rover hanging from cables, half hidden in dust",
+   "pt": "O robô pendurado em cabos, meio escondido na poeira"
+  },
+  "crop": [
+   0.52,
+   0.5,
+   0.8
+  ]
+ },
+ {
+  "file": "19-gone.webp",
+  "name": "ESF_0042_0670681997_130ECM_N0031392EDLC00042_0020LUJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00042/ids/edr/browse/edl/ESF_0042_0670681997_130ECM_N0031392EDLC00042_0020LUJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "Only the cables are left. Did the robot touch the ground?",
+   "pt": "Só sobraram os cabos. O robô já tocou o chão?"
+  },
+  "alt": {
+   "en": "A cloud of dust with the cables going into it",
+   "pt": "Uma nuvem de poeira com os cabos entrando nela"
+  },
+  "crop": [
+   0.6,
+   0.5,
+   0.9
+  ]
+ },
+ {
+  "file": "20-first.webp",
+  "name": "FLG_0000_0666952984_226ECM_N0010044AUT_04096_00_2I3J01",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00000/ids/edr/browse/fcam/FLG_0000_0666952984_226ECM_N0010044AUT_04096_00_2I3J01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The first look from the ground, through a dusty lens cap.",
+   "pt": "O primeiro olhar do chão, pela tampa suja de poeira."
+  },
+  "alt": {
+   "en": "A round, foggy view of flat ground with the shadow of the rover",
+   "pt": "Uma vista redonda e embaçada de chão plano, com a sombra do robô"
+  },
+  "grey": true
+ },
+ {
+  "file": "21-shadow.webp",
+  "name": "FLR_0000_0666958220_664ECM_N0010052AUT_04096_00_2I3J",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00000/ids/edr/browse/fcam/FLR_0000_0666958220_664ECM_N0010052AUT_04096_00_2I3J04.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "The cap opens, and the robot sees its own shadow.",
+   "pt": "A tampa se abre, e o robô vê a própria sombra."
+  },
+  "alt": {
+   "en": "Flat ground with the shadow of the rover and a curved horizon",
+   "pt": "Chão plano com a sombra do robô e um horizonte curvo"
+  },
+  "grey": true
+ },
+ {
+  "file": "22-wheel.webp",
+  "name": "FLF_0000_0666958329_772EBY_N0010052AUT_04096_00_0LLJ",
+  "raw": "https://mars.nasa.gov/mars2020-raw-images/pub/ods/surface/sol/00000/ids/edr/browse/fcam/FLF_0000_0666958329_772EBY_N0010052AUT_04096_00_0LLJ01.png",
+  "credit": "NASA/JPL-Caltech",
+  "phrase": {
+   "en": "A new wheel, still clean, on ground nobody had touched.",
+   "pt": "Uma roda nova, ainda limpa, num chão que ninguém tinha tocado."
+  },
+  "alt": {
+   "en": "A metal wheel on ground covered with small stones",
+   "pt": "Uma roda de metal num chão coberto de pedrinhas"
+  }
+ }
+]

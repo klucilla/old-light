@@ -165,7 +165,7 @@ def summary(rows: list[dict], cut: float) -> dict:
     before = [r for r in rows if "before" in r]
     whole = len(supernovas()) - 1
     found = {str(m): [float(np.mean((np.array(r["planted"][str(m)][0]) >= cut) & np.array(r["planted"][str(m)][1]))) for r in ready] for m in MAGNITUDES}
-    own = sum(r["before"] >= cut and r["before_fine"] for r in before)
+    own = int(sum(r["before"] >= cut and r["before_fine"] for r in before))
     return {"cut": float(cut), "films": len(rows), "ready": len(ready), "neighbors": len(score), "neighbors_that_pass": int(((score >= cut) & fine).sum()),
             "false_hits_expected_from_neighbors": round(float(((score >= cut) & fine).mean() * whole), 2),
             "first_orbits": len(before), "first_orbits_that_pass": own, "false_hits_expected_from_first_orbits": round(own / max(len(before), 1) * whole, 2),

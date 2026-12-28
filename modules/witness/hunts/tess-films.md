@@ -80,6 +80,25 @@ The practice half (5 squares, 563 spots) had no false hit in the last hours at a
 
 One warning from the practice half: at the end of the *first* orbit, 10 of the 563 spots pass. We did not look into them. Real variable stars would do that, and so would stray light. It is one more reason to check the neighbors of any hit.
 
+## The cut for the list
+
+**The cut is 5** ([tess-films-cut.json](tess-films-cut.json)), written before the last hours of any of the 112 were opened. [One line per film](tess-films-controls.csv).
+
+| | Practice | Judging |
+| --- | --- | --- |
+| Films | 56 | 56 |
+| Neighbors that pass | 42 of 6184 | 38 of 6292 |
+| First orbits that pass | 0 of 50 | 0 of 50 |
+| False hits expected in the whole list | 0.76 | 0.68 |
+| Films that show half of the planted stars of magnitude 17.5 | 35 | 40 |
+| The same, magnitude 18.5: these count as searched | 12 | 16 |
+
+**The list is mostly blind.** Scattered light and bright stars nearby hide a star of magnitude 18.5 in most films. The method did not change after the practice half: softer tests would find more planted stars, and also more false ones.
+
+About one false hit in the whole list is not a surprise, so a hit alone proves nothing. It has to pass every check of "What counts".
+
+Every control was measured twice, with the same result to the last digit. We did this because two stored films came back from the memory of the computer with one wrong bit each. The copies on the disk were right, and the check sum of the file caught both.
+
 ## Result for SN 2020cxd
 
 **The film shows the explosion, more than two days before the first record. It is already known.**

@@ -22,6 +22,7 @@ import urllib.request
 import warnings
 import zlib
 from collections import defaultdict
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -33,6 +34,7 @@ from scipy.ndimage import map_coordinates, shift
 from scipy.signal import fftconvolve
 
 from witness import key
+from witness.disk import disk
 
 HOME = Path(__file__).parents[1]
 LIST, PHOTOS = HOME / "hunts" / "nearby-supernovas-list.csv", HOME / "hunts" / "nearby-supernovas-photos.csv"
@@ -74,7 +76,7 @@ def kept(name: str, url: str) -> bytes:
         part = path.with_name(path.name + ".part")  # a file cut in the middle never passes for a whole one
         part.write_bytes(data or b"")
         part.replace(path)
-    return path.read_bytes()
+    return disk(path)
 
 
 def position(name: str, ra: float, dec: float) -> tuple[float, float]:
@@ -163,8 +165,8 @@ def address(p: dict) -> str:
     return f"{SCI}/{day[:4]}/{day[4:8]}/{day[8:]}/ztf_{day}_{int(p['field']):06d}_{p['filtercode']}_c{int(p['ccdid']):02d}_{p['imgtypecode']}_q{p['qid']}"
 
 
-def difference(p: dict, ra: float, dec: float, size: str = SIZE) -> tuple[np.ndarray, fits.Header] | None:
-    data = ask(f"{address(p)}_scimrefdiffimg.fits.fz?center={ra:.6f},{dec:.6f}&size={size}&gzip=false")
+def difference(p: dict, ra: float, dec: float, size: str = SIZE, get: Callable = ask) -> tuple[np.ndarray, fits.Header] | None:
+    data = get(f"{address(p)}_scimrefdiffimg.fits.fz?center={ra:.6f},{dec:.6f}&size={size}&gzip=false")
     if not data:
         return None
     with fits.open(io.BytesIO(data)) as f:
@@ -172,12 +174,12 @@ def difference(p: dict, ra: float, dec: float, size: str = SIZE) -> tuple[np.nda
         return hdu.data.astype("f4"), hdu.header
 
 
-def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> dict:
+def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float, get: Callable = ask) -> dict:
     mjd = float(p["obsjd"]) - 2400000.5
     row = {"name": name, "window": window, "pid": p["pid"], "exposure": p["filefracday"], "days": round(mjd - t0, 4), "mjd": round(mjd, 5), "exptime": p["exptime"],
            "band": p["filtercode"], "field": p["field"], "ccd": p["ccdid"], "q": p["qid"], "seeing": p["seeing"]}
-    found = difference(p, ra, dec)
-    shape = ask(f"{address(p)}_diffimgpsf.fits") if found else None
+    found = difference(p, ra, dec, get=get)
+    shape = get(f"{address(p)}_diffimgpsf.fits") if found else None
     if not found or not shape:
         return row | {"status": "no difference image"}
     with fits.open(io.BytesIO(shape)) as f:
@@ -187,21 +189,19 @@ def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> di
 
 
 def supernovas(path: Path = LIST) -> list[dict]:
-    with path.open(encoding="utf8") as f:
-        return [s | {"ra": float(s["ra"]), "dec": float(s["dec"]), "mjd0": float(Time(s["t0"]).mjd)} for s in csv.DictReader(f)]
+    return [s | {"ra": float(s["ra"]), "dec": float(s["dec"]), "mjd0": float(Time(s["t0"]).mjd)} for s in read(path)]
 
 
 def read(path: Path = PHOTOS) -> list[dict]:
     if not path.exists():
         return []
-    with path.open(encoding="utf8") as f:
-        return list(csv.DictReader(f))
+    return list(csv.DictReader(io.StringIO(disk(path).decode("utf8"))))
 
 
 def mend(path: Path) -> None:
     """Throws away the end of a table that was being written when the computer stopped: a line cut in the middle, or zeros."""
     if path.exists():
-        data = path.read_bytes()
+        data = disk(path)
         whole = data.split(b"\0")[0]
         whole = whole[: whole.rfind(b"\n") + 1]
         if whole != data:
@@ -210,7 +210,8 @@ def mend(path: Path) -> None:
             part.replace(path)
 
 
-def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6, fields: list[str] = FIELDS) -> None:
+def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6, fields: list[str] = FIELDS, run_id: str = "") -> int:
+    """Gives back how many photos are left without an answer."""
     mend(path)
     done = {(r["name"], r["window"], r["pid"]) for r in read(path)}
     lock, trouble = threading.Lock(), []
@@ -227,7 +228,7 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
                 trouble.append((job[0], job[1], str(error)[:120]))
                 return
             with lock:
-                out.writerow(row)
+                out.writerow(row | {"run": run_id})
                 f.flush()
                 os.fsync(f.fileno())
 
@@ -245,6 +246,7 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
             if n % 100 == 0:
                 print(n, "of", len(jobs), len(trouble), "without answer", flush=True)
     print("without answer:", len(trouble), trouble[:5])
+    return len(trouble)
 
 
 def signals(rows: list[dict]) -> list[dict]:

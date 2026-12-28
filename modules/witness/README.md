@@ -67,6 +67,7 @@ uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of t
 | `witness/tns.py`, `witness/hunt.py` | Hunt 1: reads the TNS as a guest, and measures the ZTF photos |
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
+| `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 

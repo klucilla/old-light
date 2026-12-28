@@ -2,13 +2,16 @@
 
     uv run python -m witness.hunt3 list      # the 250 and their first record, from the TNS, one page at a time
     uv run python -m witness.hunt3 key       # the answer key: SN 2023ixf
-    uv run python -m witness.hunt3 control   # windows A, B and C, then every number that decides, again
+    uv run python -m witness.hunt3 control   # windows A, B and C, then every number that decides, again, in runs of their own
     uv run python -m witness.hunt3 cut       # the cut that the false alarms allow. Commit it before the next step
     uv run python -m witness.hunt3 search    # the window before T0, then every number that decides, again
     uv run python -m witness.hunt3 judge     # one line per supernova, by the rule
     uv run python -m witness.hunt3 progress  # how much is done. It shows no brightness
 
 Any step can be stopped, even by a power cut, and started again: it goes on from the last whole line.
+
+A run never measures the same photo twice (change 2 of the rule): `control` and `search` start a new run for each turn, and
+`cut` and `judge` start two and compare them.
 """
 import csv
 import hashlib
@@ -17,6 +20,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 import warnings
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -26,12 +30,16 @@ import numpy as np
 from astropy.time import Time
 
 from witness import hunt, tns
+from witness.disk import disk, through
 
 HUNTS = Path(__file__).parents[1] / "hunts"
 RULE, LIST = HUNTS / "nearby-supernovas-2.md", HUNTS / "nearby-supernovas-2-list.csv"
 PHOTOS, AGAIN = HUNTS / "nearby-supernovas-2-photos.csv", HUNTS / "nearby-supernovas-2-again.csv"
 CUT, RESULTS, LOOSE_ENDS = HUNTS / "nearby-supernovas-2-cut.json", HUNTS / "nearby-supernovas-2-results.csv", HUNTS / "nearby-supernovas-2-loose-ends.csv"
-FIELDS, TWICE = [*hunt.FIELDS, "sum"], ["turn", *hunt.FIELDS, "sum"]
+FIELDS, TWICE = [*hunt.FIELDS, "sum", "run"], ["turn", *hunt.FIELDS, "sum", "run"]
+RUN = f"{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"  # which run of the program measured a line
+RAW = tns.HOME / "raw" / "hunt3"
+MORE = 3  # what a run answers when another turn may be needed
 FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 2021wlw: when the film has light, and what a ZTF photo must see to deny it
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
 BTS, BTS_SUM = tns.HOME / "cache" / "tess" / "bts.csv", "df2891059cd2"
@@ -145,44 +153,92 @@ def doubts(rows: list[dict]) -> set[tuple]:
     return {key_of(r) for r in marked if r["snr"] >= DOUBT} | {key_of(r) for r in rows if r["name"] in found and r["window"] in ("A", "hunt")}
 
 
-def second_look(targets: list[dict], hands: int = 6) -> None:
-    """Downloads and measures again, from zero, until nothing that decides is left with one measurement."""
+def from_the_disk(url: str) -> bytes | None:
+    data = hunt.ask(url)
+    return through(data, RAW) if data else data
+
+
+def second_look(targets: list[dict], hands: int = 6) -> bool:
+    """One turn, for a run of its own: downloads and measures again what still needs it. False when nothing does."""
     hunt.mend(AGAIN)
     place = {s["name"]: s for s in targets}
     lock = threading.Lock()
-    for _ in range(6):  # a zero level that changes can bring a new doubt
-        first, again = hunt.read(PHOTOS), hunt.read(AGAIN)
-        good, needs = settle(first, again)
-        have = {key_of(r) for r in again}
-        jobs = [(k, 2) for k in doubts(good) if k not in have] + list(needs.items())
-        jobs = [(k, turn) for k, turn in jobs if k[0] in place]
-        print(len(jobs), "photos to measure again", flush=True)
-        if not jobs:
+    first, again = hunt.read(PHOTOS), hunt.read(AGAIN)
+    good, needs = settle(first, again)
+    have = {key_of(r) for r in again}
+    jobs = [(k, 2) for k in doubts(good) if k not in have] + list(needs.items())
+    jobs = [(k, turn) for k, turn in jobs if k[0] in place]
+    print(len(jobs), "photos to measure again", flush=True)
+    if not jobs:
+        return False
+    new, trouble = not AGAIN.exists() or not AGAIN.stat().st_size, []
+    with AGAIN.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
+        out = csv.DictWriter(f, TWICE, lineterminator="\n", extrasaction="ignore")
+        if new:
+            out.writeheader()
+
+        def work(job: tuple) -> None:
+            (name, window, pid), turn = job
+            s = place[name]
+            try:
+                ra, dec = hunt.position(name, s["ra"], s["dec"])
+                p = next(p for p in hunt.photos(name, ra, dec, s["mjd0"], window) if p["pid"] == pid)
+                row = hunt.one(name, window, p, ra, dec, s["mjd0"], get=from_the_disk)
+            except (hunt.NoAnswer, OSError) as error:
+                trouble.append((name, window, str(error)[:120]))
+                return
+            with lock:
+                out.writerow(row | {"turn": turn, "run": RUN})
+                f.flush()
+                os.fsync(f.fileno())
+
+        list(pool.map(work, jobs))
+    print("without answer:", len(trouble), trouble[:3], flush=True)
+    return True
+
+
+def another_run(*args: str) -> int:
+    """A new run of this program, on the same processors."""
+    return subprocess.run([sys.executable, "-X", "utf8", "-m", "witness.hunt3", *args], cwd=tns.HOME).returncode
+
+
+def measure(step: str, windows: list[str]) -> None:
+    """The first measurement here, and each of the others in a run of its own, until nothing that decides is left with one."""
+    for _ in range(3):
+        if not hunt.run(windows, targets_of(step), PHOTOS, fields=FIELDS, run_id=RUN):
+            break
+    for _ in range(12):  # a zero level that changes can bring a new doubt
+        if (code := another_run("again", step)) == 0:
             return
-        new, trouble = not AGAIN.exists() or not AGAIN.stat().st_size, []
-        with AGAIN.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
-            out = csv.DictWriter(f, TWICE, lineterminator="\n", extrasaction="ignore")
-            if new:
-                out.writeheader()
+        if code != MORE:
+            raise SystemExit("A repeated measurement stopped with an error")
+    raise SystemExit("Some photos still have no second measurement. Run this step again")
 
-            def work(job: tuple) -> None:
-                (name, window, pid), turn = job
-                s = place[name]
-                try:
-                    ra, dec = hunt.position(name, s["ra"], s["dec"])
-                    p = next(p for p in hunt.photos(name, ra, dec, s["mjd0"], window) if p["pid"] == pid)
-                    row = hunt.one(name, window, p, ra, dec, s["mjd0"])
-                except (hunt.NoAnswer, OSError) as error:
-                    trouble.append((name, window, str(error)[:120]))
-                    return
-                with lock:
-                    out.writerow(row | {"turn": turn})
-                    f.flush()
-                    os.fsync(f.fileno())
 
-            list(pool.map(work, jobs))
-        if trouble:
-            raise SystemExit(f"{len(trouble)} without answer, run this step again: {trouble[:3]}")
+def twice(step: str, *files: Path) -> None:
+    """Two runs have to write the same files, byte by byte."""
+    seen = []
+    for _ in range(2):
+        if another_run(step, "once"):
+            raise SystemExit(f"{step} did not finish")
+        seen.append([disk(f) if f.exists() else None for f in files])
+    if seen[0] != seen[1]:
+        raise SystemExit(f"Two runs of {step} gave different answers. Neither can be used")
+    print("Two separate runs gave the same answer")
+
+
+def separate(first: list[dict], again: list[dict]) -> None:
+    """Change 2 of the rule: no run measured the same photo twice."""
+    seen = set()
+    for r in [*first, *again]:
+        if (mark := (key_of(r), r["run"])) in seen or not r["run"]:
+            raise SystemExit(f"{mark} was measured twice by the same run")
+        seen.add(mark)
+
+
+def targets_of(step: str) -> list[dict]:
+    restless = json.loads(disk(CUT))["restless_spots"] if step == "search" else []
+    return [*(s for s in supernovas() if s["name"] not in restless), *loose_ends()]
 
 
 def missing(targets: list[dict], windows: list[str]) -> list[str]:
@@ -217,6 +273,7 @@ def alarms(rows: list[dict], names: list[str], size: dict[str, int]) -> dict:
 def choose_cut() -> None:
     if any(r["window"] == "hunt" for r in hunt.read(PHOTOS)):
         raise SystemExit("The hunt window is already open. The cut had to come first")
+    separate(hunt.read(PHOTOS), hunt.read(AGAIN))
     unsure = hopeless(hunt.read(PHOTOS), hunt.read(AGAIN))
     targets = [s for s in supernovas() if s["name"] not in unsure]
     if lacking := missing(targets, CONTROL):
@@ -250,7 +307,8 @@ def film_verdict(photos: list[dict]) -> str:
 
 
 def judge() -> None:
-    chosen = json.loads(CUT.read_text(encoding="utf8"))
+    chosen = json.loads(disk(CUT))
+    separate(hunt.read(PHOTOS), hunt.read(AGAIN))
     cut, restless, windows = chosen["cut"], set(chosen["restless_spots"]), [*CONTROL, "hunt"]
     good, _ = settle(hunt.read(PHOTOS), hunt.read(AGAIN))
     targets = supernovas()
@@ -287,18 +345,21 @@ if __name__ == "__main__":
             hunt.answer_key()
         case ["control"]:
             committed(RULE, LIST)
-            hunt.run(CONTROL, [*supernovas(), *loose_ends()], PHOTOS, fields=FIELDS)
-            second_look([*supernovas(), *loose_ends()])
-        case ["cut"]:
-            committed(RULE, LIST)
-            choose_cut()
+            measure("control", CONTROL)
         case ["search"]:
             committed(RULE, LIST, CUT)
-            restless = json.loads(CUT.read_text(encoding="utf8"))["restless_spots"]
-            targets = [*(s for s in supernovas() if s["name"] not in restless), *loose_ends()]
-            hunt.run(["hunt"], targets, PHOTOS, fields=FIELDS)
-            second_look(targets)
+            measure("search", ["hunt"])
+        case ["again", "control" | "search" as step]:
+            committed(RULE, LIST, *([CUT] if step == "search" else []))
+            raise SystemExit(MORE if second_look(targets_of(step)) else 0)
+        case ["cut"]:
+            committed(RULE, LIST)
+            twice("cut", CUT)
+        case ["cut", "once"]:
+            choose_cut()
         case ["judge"]:
+            twice("judge", RESULTS, LOOSE_ENDS)
+        case ["judge", "once"]:
             judge()
         case ["progress"]:
             progress()

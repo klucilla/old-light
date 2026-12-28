@@ -152,19 +152,19 @@ The first six count as searched.
 
 ![The same place on four plates: nothing clear in 1979 and 1981, a small smudge on 19 October 1982, nothing in December](2026-12-before-discovery/1982R.png)
 
-Plate dsb00973, of 19 October 1982 at 12:54 UT, passes by "new": 5.4 times the noise, and only one of 400 other places is as high. A. Muller and O. Pizarro reported the supernova on [24 October](https://www.cbat.eps.harvard.edu/iauc/03700/03739.html), and its spectrum said it was already some 20 days past its brightest. So it was in the sky that night, and bright enough for this plate.
+Plate dsb00973, of 19 October 1982 at 12:54 UT, passes by "new": 5.4 times the noise, and only one of 400 other places is as high. A. Muller and O. Pizarro reported the supernova on [24 October](https://www.cbat.eps.harvard.edu/iauc/03700/03739.html), and its spectrum said it was already some 20 days past its brightest. So it was in the sky that night. The numbers pass, but the rest is against it:
 
-That makes the smudge plausible. It does not make it a find:
-
-- **No later plate proves the method there.** The only one, 45 days after, shows nothing. The rule then asks for two plates, and there is one.
+- **The eye sees no star.** On the picture the smudge is hard to tell from the texture around it.
+- **We cannot promise the plate would show it.** Real stars planted at that place pass down to magnitude 14.0. The circulars give V 14.4 and a B near 14.9 on 24 and 25 October, so five days before it was perhaps near 14.5 in blue.
+- **It looks too bright.** The smudge stands as high as stars of 13.2, about a magnitude more than expected, though the comparison stars disagree by 1.3.
 - **The place is noisy.** It sits against the rim of the galaxy. Another plate, of 1979, reaches 4.6 at the same place with no supernova.
-- **We cannot give a brightness.** The comparison stars disagree by 1.3 magnitudes.
+- **There is no control.** The only later plate is from 45 days after, when the supernova was too faint for it. The rule then asks for two plates in the window, and there is one.
 
-The image is round (4.0 by 4.3 pixels) and 4.7 arcseconds from the place. SkyBoT has no known asteroid closer than 21 arcminutes. We did not check the date of the plate.
+The image is 4.7 arcseconds from the place and round (4.0 by 4.3 pixels), and SkyBoT has no known asteroid closer than 21 arcminutes. We did not check the date of the plate. So it stays undecided, as SN 1983U did, and nothing was drafted.
 
 ### The known ones of this group
 
-- **1939C:** passes on two plates 13.7 days before the date and on one 5.7 days before (bm01365, bm01366 and rl02481). Harvard Announcement Card 502, of 1939, has it from 15 days before.
+- **1939C:** passes on two plates 13.7 days before the date and on one 5.7 days before (bm01365, bm01366 and rl02481). The image on bm01366 is stretched. Harvard Announcement Card 502, of 1939, has it from 15 days before.
 - **1936B:** passes on a18893, 13.0 days before the date. Harvard Bulletin 910, of 1939, starts on that same day. The dot is also there on mf22397 and mf22470, where the method missed it because the plates it compared with have trails. It is gone three years later.
 
 Both come from the Open Supernova Catalog, which quotes the card and the bulletin. We did not open the originals.
@@ -173,9 +173,11 @@ Both come from the Open Supernova Catalog, which quotes the card and the bulleti
 
 The method sees these three on later plates, so an empty place means something:
 
-- **1979B:** not there 6.8 days before, when a star of 14.4 would pass.
-- **1945B:** not there 11.2 days before, when a star of 14.1 would pass. The list gives it 14.2 at best, so this says little. It was found in 1990 on plates of Harvard.
-- **1940B:** not there 23.8 days before, when a star of 14.0 would pass. The other 12 plates of its window could not be used, and a compilation of 1965 has it from 2.6 days before.
+- **1979B:** not there 6.8 days before, when a star of 14.4 would pass. This adds nothing: a photo from the day after, already published, has it at 18.5, far fainter than our plate can show.
+- **1945B:** not there 11.2 days before, when a star of 14.1 would pass. The list gives it 14.2 at best, so this says little. The four plates that show it later are from a deeper camera, and the later plate of the same camera (am24944) does not. It was found in 1990 on plates of Harvard.
+- **1940B:** not there 23.8 days before, when a star of 14.0 would pass. The other 12 plates of its window could not be used, and a compilation of 1965 has it from 2.6 days before. The plates that show it later are from other cameras.
+
+**1934A stays "not tested".** One later plate, mf19941, has extra light at the place, as it should, but it melts into the galaxy and has no peak of its own, so the method does not pass it.
 
 ## False alarm
 
@@ -183,9 +185,9 @@ The method sees these three on later plates, so an empty place means something:
 | --- | --- | --- |
 | Same place, plates from 1 to 15 years before | 0 of 90 pass | 0 of 118 pass |
 | Neighbours on the tested plates (159 and 202), only the first cut of 5 times the noise | 340 of 63,600 (0.5%) | 600 of 80,800 (0.7%) |
-| Plates of the window that pass the numbers and fail the eye | 1 of 9: dnb04706 | 0 of 5 |
+| Plates of the window that pass the numbers and fail the eye | 1 of 9: dnb04706 | 1 of 5: dsb00973, SN 1982R |
 
-The zero is kinder than the truth. Of the 9 plates that pass, the eye threw out one: dnb04706, 27.9 days before SN 1985L, where the picture shows nothing at the place. It is the alarm we expected from a plate a month early. It passed by the second way, "grew", the same way by which 1986G passes. So the later checks of 1986G matter more than the zero.
+The zeros are kinder than the truth. Of the 9 plates of the first group that pass, the eye threw out one: dnb04706, 27.9 days before SN 1985L, where the picture shows nothing at the place. It is the alarm we expected from a plate a month early. It passed by the second way, "grew", the same way by which 1986G passes. So the later checks of 1986G matter more than the zero.
 
 ## What was not read
 

@@ -13,6 +13,15 @@ data:
     retrieved: 2026-12-27
     detail: First detection on 2024-01-16 20:26:13 UTC, reported by Hidehiko Okoshi
 reproduce: uv run python -m witness.hunt search
+checks:
+  - date: 2026-12-28
+    what: >-
+      A second measurement by this project, made separately, on the same photos in the ZTF archive. The star is at the right
+      place, with a signal of 12.7 times the noise in exposure 20240114525150. The earlier exposure 20240110570961 does not show it (1.3).
+      Aperture with a radius equal to the seeing, and 300 empty spots in each photo. No empty spot is above the signal.
+    limits: >-
+      Same project and same photos, so it does not count as confirmed by other people. The code of this
+      second measurement is not in this repository.
 could_be_wrong:
   - It is a single photo, just above our limit of 10 for one photo alone. A second archive with a photo of that night would test it
   - A slow asteroid that is on no list could sit there by chance. SkyBoT knows none within 10 arcseconds

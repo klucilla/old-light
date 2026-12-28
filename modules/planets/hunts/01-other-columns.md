@@ -149,10 +149,10 @@ Flags against what the published errors alone would give (half A + half B):
 | [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | Exoplanet.eu | The wobble of the star in place of the distance between star and companion | 17 |
 | [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | Exoplanet.eu | Gravity in m/s2 in a column of logarithms | 2 |
 | [planets-solar-radii](../../../claims/planets-solar-radii.yaml) | NASA, Exoplanet.eu and one paper | Orbits in radii of the Sun in a column of star radii | 16 |
-| [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 6 |
+| [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 7 |
 | [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | four papers, copied by NASA and the Open Exoplanet Catalogue | One number that does not fit the rest of its own table | 5 |
 
-The last two may be ten separate slips. Two of the six single numbers came later, from rows seen before [hunt 2](02-density.md). We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
+The last two may be eleven separate slips. Two of the seven single numbers came later, from rows seen before [hunt 2](02-density.md). A third, the mass of TOI-2374 b, was flagged by this hunt with a ratio of 6.15 and was only read on 27 December 2026. We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
 
 **Two more did not come out of the rule.** They showed up while the papers were being checked again, so they count as possible errors of the module and not of this hunt.
 
@@ -195,7 +195,7 @@ The last two may be ten separate slips. Two of the six single numbers came later
 - **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. [Hunt 2](02-density.md) runs the density in the other two catalogs.
 - **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
 - **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
-- **Flags after the 10th of each check** were read only when they share the cause of a claim.
+- **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`, and the other flags are being read.
 - **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
 - **TOI-2374 in Exoplanet.eu** joins two objects in one entry: the planet TOI-2374 b and the variable star SBSS 1108+574. Not counted, but it is in the message.

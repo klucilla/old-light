@@ -18,6 +18,7 @@ data:
     detail: 'The right sizes: 2.50 ± 0.06, 3.16 ± 0.09 and 1.258 ± 0.040 Earth radii. The first ones were too large by the size of the star'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'This is an old value and not a slip of the catalog. It was right to copy it in July 2021, seven months before the correction.'
   - 'TOI-2076 c comes from the same paper but has another problem too, the wrong unit. It is in planets-oec-earth-units.'
   - 'This find did not come out of the rule of hunt 1. The owner of the project found the erratum while checking TOI-2076 c.'

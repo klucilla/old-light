@@ -190,7 +190,7 @@ Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv
 | Source of the number not found | 15 |
 | Not read | 61 |
 
-- **Most of the verdicts did not come from opening a paper.** The note of each row says so. For 161 flags of NASA, the row shown joins numbers of different papers. For 86, the Kepler table fits the orbit apart from the star. For others, the same number is in an older row of NASA, or the angle fits an older distance.
+- **Most of the verdicts did not come from opening a paper.** The note of each row says so. For 161 flags of NASA, the row shown joins numbers of different papers. For 87, the Kepler table fits the orbit apart from the star. For others, the same number is in an older row of NASA, or the angle fits an older distance.
 - **27 new flags are 26 planets.** One is Kepler-538 b, which is in [hunt 3](03-errata.md). The other 25 are in `01-rest-errors.csv`, with the number listed, the number of the paper and what the listed one seems to be.
 - **Still there on 28 December 2026:** all the rows of Exoplanet.eu and of the Open Exoplanet Catalogue. The one of NASA was seen in the file of 27 December.
 - **A digit or a decimal point:** BEBOP-3 (AB)b has a period of 347 days, and the paper has 547. WASP-91 b has 1.798581, and the paper has 2.798581. HD 134113 b has an eccentricity of 0.0891, and the paper has 0.891. HD 164922 d has 0.12292 au, one digit more than 0.2292.

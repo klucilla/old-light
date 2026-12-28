@@ -1,0 +1,96 @@
+{
+ "day": "2026-12-28",
+ "project": "asteroids",
+ "kind": "archive",
+ "name": "ceres",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1951-11",
+   "file": "54c7404ce49b3902.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 101574,
+   "plate": true,
+   "phrase": {
+    "en": "In 1801 a new dot went by here. This photo of the place is from 1951.",
+    "pt": "Em 1801, um ponto novo passou por aqui. Esta foto do lugar é de 1951."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white and a ring in the middle.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "date": "2015",
+   "file": "f83716adf0f70286.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 27554,
+   "phrase": {
+    "en": "Up close in 2015: a round world, all on its own, full of craters.",
+    "pt": "De perto, em 2015: um mundo redondo, inteiro, cheio de crateras."
+   },
+   "alt": {
+    "en": "A round grey-brown world, half in shadow, covered with small craters.",
+    "pt": "Um mundo redondo, marrom acinzentado, meio na sombra, coberto de pequenas crateras."
+   },
+   "source": {
+    "name": "NASA Photojournal, PIA21079",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA21079",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-12-28",
+   "file": "217569579f404cf5.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 23392,
+   "phrase": {
+    "en": "On 28 December 2026 it was 250 million km from us, the blue dot.",
+    "pt": "Em 28 de dezembro de 2026, estava a 250 milhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is on a path of its own.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja está no caminho dele."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "For two centuries it was only a dot. What do other dots hide?",
+  "pt": "Por dois séculos foi só um ponto. O que os outros pontos escondem?"
+ },
+ "how": [
+  {
+   "en": "The dot is Ceres. Giuseppe Piazzi noticed it on 1 January 1801. It is about 940 km wide, and today it is called a dwarf planet.",
+   "pt": "O ponto é Ceres. Giuseppe Piazzi o notou em 1º de janeiro de 1801. Ele tem uns 940 km de largura, e hoje é chamado de planeta anão."
+  },
+  {
+   "en": "The first photo is a glass plate of November 1951. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 1 January 1801. When the plate was taken it was about 79 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de novembro de 1951. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 1º de janeiro de 1801. Quando a chapa foi feita, ele estava a uns 79 graus dali, então não está nesta foto."
+  },
+  {
+   "en": "The second picture was made with photos that the Dawn spacecraft took in 2015. The colours are close to what the eye would see.",
+   "pt": "A segunda imagem foi feita com fotos que a sonda Dawn tirou em 2015. As cores são próximas das que o olho veria."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 28 December 2026. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was 250 million km from the Earth and 390 million km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 28 de dezembro de 2026. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a 250 milhões de km da Terra e a 390 milhões de km do Sol, pelo Horizons, da NASA/JPL."
+  }
+ ]
+}

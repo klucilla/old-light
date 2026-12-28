@@ -48,7 +48,6 @@ One way to fix it: skip the mass when `pl_bmassprov` is "M-R relationship", and 
 Four notes:
 
 - EPIC 22881391 b (K2-137 b): the mass of 0.7 is the upper limit in the first version of [Smith et al. 2018](https://arxiv.org/abs/1707.04549). The published one has 0.5. The name of the planet also seems to have lost digits: the star is EPIC 228813918.
-
 - The mass of TOI-1411 b, 2.5, looks like Earth masses too. In Jupiter masses it would be 0.0079. I did not find it in a paper.
 - The orbits of Kepler-445 and Kepler-446 seem to be the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. With the masses of the stars in your files, Kepler's third law gives 0.023, 0.032 and 0.045 au for Kepler-445 b, c and d, and 0.016, 0.025 and 0.035 au for Kepler-446 b, c and d.
 - The temperatures of LHS 1140 b and c, 378.9 and 708.9 K, are copied correctly from [Lillo-Box et al. 2020](https://arxiv.org/abs/2010.06928). The star and the orbits in that paper give about 215 and 403 K.

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2022-04-02",
+   "phrase": {
+    "en": "The Sun seen from Mars. Something passed in front of it.",
+    "pt": "O Sol visto de Marte. Alguma coisa passou na frente dele."
+   },
+   "alt": {
+    "en": "An orange Sun with a dark lump shaped like a potato in front of it",
+    "pt": "Um Sol laranja com um caroço escuro, em forma de batata, na frente"
+   },
+   "source": {
+    "name": "NASA, Perseverance",
+    "url": "https://images.nasa.gov/details/PIA25179",
+    "credit": "NASA/JPL-Caltech/ASU/MSSS/SSI"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2024-02-08",
+   "phrase": {
+    "en": "It came back two years later, and left in less than a minute.",
+    "pt": "Voltou dois anos depois, e foi embora em menos de um minuto."
+   },
+   "alt": {
+    "en": "An orange Sun with the dark lump on its left side",
+    "pt": "Um Sol laranja com o caroço escuro do lado esquerdo"
+   },
+   "source": {
+    "name": "NASA, Perseverance",
+    "url": "https://images.nasa.gov/details/PIA26248",
+    "credit": "NASA/JPL-Caltech/ASU/MSSS/SSI"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-09-30",
+   "phrase": {
+    "en": "And again. This time it seemed to bite the Sun.",
+    "pt": "E de novo. Desta vez, parecia morder o Sol."
+   },
+   "alt": {
+    "en": "An orange Sun with a dark piece missing at the bottom",
+    "pt": "Um Sol laranja com um pedaço escuro faltando embaixo"
+   },
+   "source": {
+    "name": "NASA, Perseverance",
+    "url": "https://images.nasa.gov/details/PIA26380",
+    "credit": "NASA/JPL-Caltech/ASU/MSSS"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What potato is this in front of the Sun?",
+  "pt": "Que batata é esta na frente do Sol?"
+ },
+ "how": [
+  {
+   "en": "It is a moon of Mars. It is called Phobos, and it is only about 22 km wide. It is too small to become a ball, so it kept the shape of a potato.",
+   "pt": "É uma lua de Marte. Ela se chama Fobos e tem só uns 22 km de largura. É pequena demais para virar uma bola, por isso ficou com cara de batata."
+  },
+  {
+   "en": "Our Moon can cover the whole Sun. This one cannot: it is small, and it passes very fast.",
+   "pt": "A nossa Lua consegue tampar o Sol inteiro. Esta não consegue: ela é pequena e passa bem depressa."
+  },
+  {
+   "en": "The three were taken by the Perseverance robot, from the ground of Mars, with a dark filter, like the glasses people wear to look at an eclipse. Never look at the Sun without them.",
+   "pt": "As três foram tiradas pelo robô Perseverance, do chão de Marte, com um filtro escuro, como os óculos que as pessoas usam para ver um eclipse. Não olhe para o Sol sem eles."
+  }
+ ]
+}

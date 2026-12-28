@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016-07-18",
+   "phrase": {
+    "en": "In the three circles there is the same explosion, three times.",
+    "pt": "Nos três círculos está a mesma explosão, três vezes."
+   },
+   "alt": {
+    "en": "White galaxies and golden arcs on black, with three thin circles around tiny dots.",
+    "pt": "Galáxias brancas e arcos dourados no preto, com três círculos finos em volta de pontinhos."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo2130a/",
+    "credit": "NASA, ESA, Steve A. Rodney (University of South Carolina), Gabriel Brammer (Cosmic Dawn Center/Niels Bohr Institute/University of Copenhagen), Joseph DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2019-07-13",
+   "phrase": {
+    "en": "Three years later the dots were gone. Only then did someone notice them.",
+    "pt": "Três anos depois, os pontinhos sumiram. Só aí alguém reparou neles."
+   },
+   "alt": {
+    "en": "The same galaxies and arcs. The three circles are empty, and there is a fourth one, yellow.",
+    "pt": "As mesmas galáxias e arcos. Os três círculos estão vazios, e há um quarto, amarelo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo2130a/",
+    "credit": "NASA, ESA, Steve A. Rodney (University of South Carolina), Gabriel Brammer (Cosmic Dawn Center/Niels Bohr Institute/University of Copenhagen), Joseph DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-11",
+   "phrase": {
+    "en": "And another star exploded in that same galaxy.",
+    "pt": "E outra estrela explodiu naquela mesma galáxia."
+   },
+   "alt": {
+    "en": "The same scene with softer light and pink arcs, with two circles on the lower arc.",
+    "pt": "A mesma cena com luz mais suave e arcos rosados, com dois círculos no arco de baixo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/supernova-encore2/",
+    "credit": "Hubble image: NASA, ESA, STScI, Steve A. Rodney (University of South Carolina) and Gabriel Brammer (Cosmic Dawn Center/Niels Bohr Institute/University of Copenhagen); Webb image: NASA, ESA, CSA, STScI, Justin Pierel (STScI) and Andrew Newman (Carnegie Institution for Science) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, only the Webb half, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "These lights went out. Why do we know that they will come back?",
+  "pt": "Estas luzes se apagaram. Por que já se sabe que elas vão voltar?"
+ },
+ "how": [
+  {
+   "en": "The big galaxies in the middle are so heavy that they bend light, like a lens. The light of one star that exploded far behind them came to us by several paths. Three were shorter. The fourth is longer, and that light is still on its way.",
+   "pt": "As galáxias grandes do meio são tão pesadas que entortam a luz, como uma lente. A luz de uma estrela que explodiu lá atrás veio até nós por vários caminhos. Três eram mais curtos. O quarto é mais longo, e essa luz ainda está vindo."
+  },
+  {
+   "en": "The team calculated that it arrives around 2037, two years more or less, inside the yellow circle. It is a calculation, not a certainty: another page of the space agency says 2035.",
+   "pt": "A equipe calculou que ela chega por volta de 2037, dois anos a mais ou a menos, dentro do círculo amarelo. É uma conta, não uma certeza: outra página da agência espacial fala em 2035."
+  },
+  {
+   "en": "Hubble photographed the three dots on 18 and 19 July 2016. Nobody noticed them until the same place was photographed again, on 13 and 14 July 2019, and the two photos were compared. The explosion was called Requiem. Webb saw the second one, called Encore, in November 2023.",
+   "pt": "O Hubble fotografou os três pontinhos em 18 e 19 de julho de 2016. Ninguém reparou neles até o mesmo lugar ser fotografado de novo, em 13 e 14 de julho de 2019, e as duas fotos serem comparadas. A explosão ganhou o nome de Requiem. O Webb viu a segunda, chamada Encore, em novembro de 2023."
+  },
+  {
+   "en": "The circles were drawn by the authors of the photos. All three photos use light that our eyes do not see, so the colors were chosen. We only cut them. Papers: Rodney and others (2021), https://arxiv.org/abs/2106.08935, and Pierel and others (2024), https://arxiv.org/abs/2404.02139.",
+   "pt": "Os círculos foram desenhados pelos autores das fotos. As três usam luz que o olho não vê, então as cores foram escolhidas. Nós só cortamos. Artigos: Rodney e outros (2021), https://arxiv.org/abs/2106.08935, e Pierel e outros (2024), https://arxiv.org/abs/2404.02139."
+  }
+ ]
+}

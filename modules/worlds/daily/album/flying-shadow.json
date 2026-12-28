@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "left-behind",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2021-04-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA24584/PIA24584~orig.jpg",
+   "crop": [
+    0.49,
+    0.45,
+    0.75
+   ],
+   "phrase": {
+    "en": "Something was in the air, above the ground of Mars.",
+    "pt": "Alguma coisa estava no ar, acima do chão de Marte."
+   },
+   "alt": {
+    "en": "The shadow of a machine with four blades on grey ground",
+    "pt": "A sombra de uma máquina de quatro pás em um chão cinza"
+   },
+   "source": {
+    "name": "NASA, Ingenuity",
+    "url": "https://images.nasa.gov/details/PIA24584",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2021-04-25",
+   "raw": "https://images-assets.nasa.gov/image/PIA24644/PIA24644~orig.jpg",
+   "crop": [
+    0.55,
+    0.36,
+    1
+   ],
+   "phrase": {
+    "en": "Six days later it went higher and farther. The shadow became small.",
+    "pt": "Seis dias depois, foi mais alto e mais longe. A sombra ficou pequena."
+   },
+   "alt": {
+    "en": "A small black cross, the shadow of the machine, over sand and stones",
+    "pt": "Uma cruz preta e pequena, a sombra da máquina, sobre areia e pedras"
+   },
+   "source": {
+    "name": "NASA, Ingenuity",
+    "url": "https://images.nasa.gov/details/PIA24644",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2024-01-18",
+   "raw": "https://images-assets.nasa.gov/image/PIA26243/PIA26243~orig.jpg",
+   "crop": [
+    0.62,
+    0.6,
+    0.75
+   ],
+   "phrase": {
+    "en": "After 72 flights, the shadow showed a broken blade. It never flew again.",
+    "pt": "Depois de 72 voos, a sombra mostrou uma pá quebrada. Ele não voou mais."
+   },
+   "alt": {
+    "en": "The shadow of a blade with a broken tip on brown sand",
+    "pt": "A sombra de uma pá com a ponta quebrada em uma areia marrom"
+   },
+   "source": {
+    "name": "NASA, Ingenuity",
+    "url": "https://images.nasa.gov/details/PIA26243",
+    "credit": "NASA/JPL-Caltech"
+   }
+  }
+ ],
+ "question": {
+  "en": "Whose shadow is this on Mars?",
+  "pt": "De quem é esta sombra em Marte?"
+ },
+ "how": [
+  {
+   "en": "It is from a little helicopter called Ingenuity. It took the photo itself, with a camera that looks down. It was the first machine with a motor to fly on another planet.",
+   "pt": "É de um helicóptero pequeno, chamado Ingenuity. Foi ele mesmo que tirou a foto, com uma câmera que olha para baixo. Foi a primeira máquina com motor a voar em outro planeta."
+  },
+  {
+   "en": "The plan was to fly five times. It flew 72. In the last landing a blade broke, and it stays there, standing on the sand.",
+   "pt": "O plano era voar cinco vezes. Ele voou 72. No último pouso uma pá quebrou, e ele continua lá, de pé na areia."
+  },
+  {
+   "en": "The first two are real photos in black and white. The blades turn more than 2,000 times a minute, and the camera is so fast that they look still.",
+   "pt": "As duas primeiras são fotos de verdade, em preto e branco. As pás giram mais de 2.000 vezes por minuto, e a câmera é tão rápida que elas parecem paradas."
+  }
+ ]
+}

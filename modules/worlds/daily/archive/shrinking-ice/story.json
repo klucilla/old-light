@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changed-earth",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1989-06-26",
+   "phrase": {
+    "en": "A river of ice comes down from the mountains and touches the sea.",
+    "pt": "Um rio de gelo desce das montanhas e encosta no mar."
+   },
+   "alt": {
+    "en": "Bright blue ice between green mountains, reaching down to dark water",
+    "pt": "Gelo azul-claro entre montanhas verdes, descendo até a água escura"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+    "credit": "NASA images by Jesse Allen and Robert Simmon, using Landsat 4, 5, 7, and 8 data from the USGS Global Visualization Viewer"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2009-07-04",
+   "phrase": {
+    "en": "Twenty years later, the end of the river is a soup of loose ice.",
+    "pt": "Vinte anos depois, o fim do rio é uma sopa de gelo solto."
+   },
+   "alt": {
+    "en": "The same mountains, with the ice broken into pieces in the valley",
+    "pt": "As mesmas montanhas, com o gelo em pedaços no vale"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+    "credit": "NASA images by Jesse Allen and Robert Simmon, using Landsat 4, 5, 7, and 8 data from the USGS Global Visualization Viewer"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2022-07-24",
+   "phrase": {
+    "en": "Now there is water where there was ice.",
+    "pt": "Agora tem água onde tinha gelo."
+   },
+   "alt": {
+    "en": "The same valley full of dark blue water, with the ice far behind",
+    "pt": "O mesmo vale cheio de água azul-escura, com o gelo lá atrás"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/columbia-glacier/",
+    "credit": "NASA images by Jesse Allen and Robert Simmon, using Landsat 4, 5, 7, and 8 data from the USGS Global Visualization Viewer"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who ate this river of ice?",
+  "pt": "Quem comeu este rio de gelo?"
+ },
+ "how": [
+  {
+   "en": "The sea. The end of the ice rested on the bottom of the bay. When it came loose from there, around 1980, the water began to break it into pieces, which float away and melt.",
+   "pt": "O mar. A ponta do gelo ficava apoiada no fundo da baía. Quando ela se soltou dali, por volta de 1980, a água começou a quebrar o gelo em pedaços, que saem boiando e derretem."
+  },
+  {
+   "en": "It is the Columbia Glacier, in Alaska. In some parts the ice went back more than 20 km. It had stood in the same place for almost two hundred years.",
+   "pt": "É a geleira Columbia, no Alasca. Em uma parte, o gelo recuou mais de 20 km. Antes disso, ele tinha ficado no mesmo lugar por quase duzentos anos."
+  },
+  {
+   "en": "They are real satellite photos with changed colours: ice is light blue, plants are green and water is dark blue. We cut the three in the same place.",
+   "pt": "São fotos reais de satélite, com cores trocadas: o gelo é azul-claro, as plantas são verdes e a água é azul-escura. Nós cortamos as três no mesmo lugar."
+  }
+ ]
+}

@@ -50,6 +50,8 @@ def whole(one: dict, get=picture.get) -> np.ndarray:
     full = cv2.imdecode(np.frombuffer(get(one["raw"]), np.uint8), cv2.IMREAD_COLOR)
     if full is None:
         raise ValueError(f"{one['raw']} is not a photo")
+    if one.get("turned"):  # taken upside down: north goes to the top
+        full = cv2.rotate(full, cv2.ROTATE_180)
     if "alone" in one:  # a picture with two photos side by side, on black: one of them, with black sky around it
         left, right = (int(x * full.shape[1]) for x in one["alone"])
         side = max(0, round(full.shape[0] * 1.5) - (right - left)) // 2
@@ -67,7 +69,7 @@ def piece(one: dict, full: np.ndarray) -> bytes:
 
 def story(plan: dict) -> dict:
     """What the page reads: the plan without where the photos came from, one by one."""
-    return plan | {"photos": [{k: v for k, v in p.items() if k not in ("raw", "crop", "rows", "mirror", "alone")} | {"file": f"{p['when']}.webp"} for p in plan["photos"]]}
+    return plan | {"photos": [{k: v for k, v in p.items() if k not in ("raw", "crop", "rows", "mirror", "alone", "turned")} | {"file": f"{p['when']}.webp"} for p in plan["photos"]]}
 
 
 def build(name: str, get=picture.get) -> Path:

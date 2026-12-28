@@ -20,7 +20,7 @@ from .alone import main, slug
 from .disk import SUMS, disk
 
 AGAIN = "cuts-again"  # the photos of the second run, deleted when the two agree
-PROCESSORS = 21, 23  # this session has 20 to 23, and 20 is in this computer's log of faults
+PROCESSORS = 23, 26  # two cores that are not the same one, among the four this session has. A matter of this computer, not of the measure
 
 
 def run(name: str, turn: int) -> None:

@@ -145,7 +145,7 @@ def candidates() -> list[dict]:
 
 def path(r: dict) -> np.ndarray:
     """Every 4 days, from the first photo of the archive to the day before the first report: JD, then what `horizons` gives."""
-    file = WORK / "paths" / f"{r['pdes'].replace(' ', '_')}.npy"
+    file = WORK / r.get("paths", "paths") / f"{r['pdes'].replace(' ', '_')}.npy"
     if not file.exists():
         file.parent.mkdir(parents=True, exist_ok=True)
         text = ask(HORIZONS, {
@@ -164,7 +164,7 @@ def path(r: dict) -> np.ndarray:
     return np.load(file)
 
 
-def photos_of(r: dict, t: dict, middle: np.ndarray) -> list[dict]:
+def photos_of(r: dict, t: dict, middle: np.ndarray, most: int = MOST) -> list[dict]:
     """The photos the rule allows for one asteroid, from the archive's list. No photo is opened."""
     p = path(r)
     if not len(p):
@@ -186,7 +186,7 @@ def photos_of(r: dict, t: dict, middle: np.ndarray) -> list[dict]:
     colour = np.array([COLOUR[k] for k in FILTERS])[t["filter"][rows]]
     signal = 5 * 10 ** (0.4 * (t["maglimit"][rows] - now[:, 4] - colour))
     ok = (where >= 0) & (now[:, 5] <= REACH) & (np.hypot(now[:, 2], now[:, 3]) <= FASTEST) & (signal >= EACH) & (t["exptime"][rows] <= 60)
-    best = np.flatnonzero(ok)[np.argsort(-signal[ok], kind="stable")][:MOST]
+    best = np.flatnonzero(ok)[np.argsort(-signal[ok], kind="stable")][:most]
     return [{"filefracday": str(t["filefracday"][rows[k]]), "field": int(t["field"][rows[k]]), "filtercode": list(FILTERS)[t["filter"][rows[k]]],
              "ccdid": CAMERA[where[k]]["ccd"], "qid": CAMERA[where[k]]["quadrant"], "imgtypecode": "o", "seeing": float(t["seeing"][rows[k]]),
              "maglimit": float(t["maglimit"][rows[k]]), "jd": float(jd[k]), "V": float(now[k, 4]), "expected": float(signal[k]),

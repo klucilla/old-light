@@ -146,14 +146,26 @@ def separate(hits, reach: float) -> list[dict]:
     left = np.asarray(hits, "f8").reshape(-1, 7)
     left = left[np.lexsort(left.T[::-1])[::-1]]
     times = np.linspace(-reach, reach, 25)
-    while len(left):
-        snr, x, y, vx, vy, a, b = left[0].tolist()
+    path = left[:, 1:5].T.astype("f4")  # x, y and speed again, small, for the quick test
+    alive, first = np.ones(len(left), bool), 0
+    while first < len(left):
+        snr, x, y, vx, vy, a, b = left[first].tolist()
         kept.append({"snr": snr, "x": int(x), "y": int(y), "vx": vx, "vy": vy, "first": a, "second": b})
         # the same light if the two tracks come within a few pixels at any time of the night
-        near = np.full(len(left), np.inf)
+        px, py, pu, pv = path[:, first:]
+        px, py, pu, pv = px - np.float32(x), py - np.float32(y), pu - np.float32(vx), pv - np.float32(vy)
+        t = np.clip(-(px * pu + py * pv) / np.maximum(pu * pu + pv * pv, np.float32(1e-9)), -reach, reach).astype("f4")
+        close = first + np.flatnonzero((px + pu * t) ** 2 + (py + pv * t) ** 2 < 25.5)  # at their closest: nothing else can be near
+        close = close[alive[close]]
+        near = np.full(len(close), np.inf)
         for t in times:
-            np.minimum(near, np.hypot(left[:, 1] - x + (left[:, 3] - vx) * t, left[:, 2] - y + (left[:, 4] - vy) * t), out=near)
-        left = left[near >= 5]
+            np.minimum(near, np.hypot(left[close, 1] - x + (left[close, 3] - vx) * t, left[close, 2] - y + (left[close, 4] - vy) * t), out=near)
+        alive[close[near < 5]] = False
+        rest = np.flatnonzero(alive[first:])
+        first = first + int(rest[0]) if len(rest) else len(left)
+        if len(rest) < 0.7 * (len(left) - first):  # drop what is gone, so that the next rounds are shorter
+            left, path = left[first:][alive[first:]], path[:, first:][:, alive[first:]]
+            alive, first = np.ones(len(left), bool), 0
     return kept
 
 

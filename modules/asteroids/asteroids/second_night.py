@@ -1,4 +1,4 @@
-"""Looks for the candidate of 14 January 2020 on 19 December 2019. The plan is in second-night.md.
+"""Looks for the candidate of 14 January 2020 on 19 December 2019. The plan is in hunts/second-night.md.
 
     uv run --group build python -m asteroids.second_night plan      # no photo needed
     uv run --group build python -m asteroids.second_night fetch     # resumes where it stopped
@@ -287,7 +287,7 @@ def hunt() -> None:
     g = np.random.default_rng(SEED)
     fakes = np.c_[lanes[g.choice(len(lanes), PLANTS, replace=False)], np.where(np.arange(PLANTS) % 2, 22.5, 23.0)]
     begin, done = time.time(), []
-    with ProcessPoolExecutor(4) as pool:
+    with ProcessPoolExecutor(2) as pool:
         for out in pool.map(one, [(t, fakes) for t in tiles()]):
             done.append(out)
             real = [h for h in out["real"]]

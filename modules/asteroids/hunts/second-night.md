@@ -81,4 +81,33 @@ uv run --group build python -m asteroids.second_night search
 
 ## What came out
 
-Nothing yet.
+**So far, on 27 December 2026: 15 of the 21 squares are searched, and one dot passes the rule.** The other six are running. The result is not final: a second dot
+that passes would change it.
+
+| | |
+| --- | --- |
+| Middle of the night | JD 2458836.820909 |
+| Place | RA 100.8615, Dec +22.1389 |
+| Motion | 30.16 arcseconds an hour west, 1.24 north |
+| Brightness | about magnitude 22.8 |
+| Signal | 12.8, where about 12 was expected; 9.9 and 8.0 in the two halves of the night |
+
+- **It is not carried by a few photos.** The signal is there in all six parts of the night (3.0, 5.4, 5.6, 4.4, 3.7 and 3.6), and no single photo passes 3.6.
+- **It is not on SkyBoT's list.** The nearest known asteroid is 349 arcseconds away.
+- **The controls pass too, and that weakens the result.** Everything that passes the rule, in the 15 squares:
+
+| | Real photos | Ten shuffles | Negative |
+| --- | --- | --- | --- |
+| The square of the dot | 1 (12.8) | 3 (highest 7.1) | 5 (highest 8.5) |
+| Its two neighbours, on the same edge of the chip | 0 | 15 (highest 10.6) | 3 (highest 8.7) |
+| Three squares ruined by a very bright star, around RA 101.68 | 0 | 1,210 (highest 29.0) | 1 (7.4) |
+| The other nine | 0 | 1 (10.8) | 0 |
+
+  Shuffled tracks were not measured, so their brightness was not asked: these are upper limits. The dot is stronger than all that passes in its own square, but the rule had no limit of that kind.
+  We do not call this "seen on a second night" on December alone.
+- **After the fact.** Three of the five false tracks of the negative live on a few very bright photos and lose a good part of the night. Our dot does not. This difference was not part of the
+  rule: we saw it after finding the dot.
+- **What changed while it ran.** The search ran out of memory in a noisy square, so it went on with two processes instead of four. Later we wrote a faster way of grouping neighbouring hits,
+  which gives the same tracks. No limit changed.
+
+The next test, on other nights, is in `hunts/third-night.md`.

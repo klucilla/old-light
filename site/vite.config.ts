@@ -28,7 +28,7 @@ export default defineConfig({
   build: {
     target: 'es2023',
     chunkSizeWarningLimit: 900, // Three.js, loaded only by the scenes that use it
-    rolldownOptions: { input: [resolve(root, 'index.html'), ...MODULES.map((id) => resolve(root, id, 'index.html'))] },
+    rolldownOptions: { input: ['', ...MODULES, 'adopt'].map((page) => resolve(root, page, 'index.html')) },
   },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

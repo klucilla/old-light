@@ -4,7 +4,7 @@ A Cloudflare Worker and a D1 database. It has one job: to know how many people h
 
 **On air since 28 December 2026**, with the owner's yes: https://old-light-adopt.old-light.workers.dev. Nobody publishes a new version without asking the owner.
 
-**The version on air is the first one.** `looks` and `look` are written and tested here, and wait for the owner. Until then the page says nothing about how many people have looked.
+**The second version is on air since 28 December 2026, 14:04 UTC**, also with the owner's yes. It says how many people have looked (`looks` and `look`). If it breaks, the first one is version `1750535e-8ca9-48a1-a15b-066b45bf2cdc`, and `npx wrangler rollback` brings it back. A login needs only `account:read`, `user:read` and `workers_scripts:write`, unless the database changes.
 
 ## What it keeps
 

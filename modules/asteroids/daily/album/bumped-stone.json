@@ -18,8 +18,8 @@
     "pt": "Faltam dois minutos e meio. O alvo é a pequena."
    },
    "alt": {
-    "en": "A grey stone at the lower left and a much smaller one near the middle, on black",
-    "pt": "Uma pedra cinza embaixo, à esquerda, e outra bem menor perto do meio, no preto"
+    "en": "A grey stone at the lower left and a much smaller one at the upper right, on black",
+    "pt": "Uma pedra cinza embaixo, à esquerda, e outra bem menor em cima, à direita, no preto"
    },
    "source": {
     "name": "NASA, DART",
@@ -72,7 +72,7 @@
    "source": {
     "name": "ESA/Hubble",
     "url": "https://esahubble.org/images/opo22056a/",
-    "credit": "NASA, ESA, Jian-Yang Li (PSI), Joe Depasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+    "credit": "NASA, ESA, Jian-Yang Li (PSI), Joe Depasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
    }
   }
  ],

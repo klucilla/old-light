@@ -1,7 +1,7 @@
 {
  "label": "story",
  "idea": "strange-ground",
- "cover": "after",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -34,7 +34,7 @@
    },
    "source": {
     "name": "NASA/JPL, OSIRIS-REx",
-    "url": "https://www.jpl.nasa.gov/images/pia23554-asteroid-bennu-particles/",
+    "url": "https://science.nasa.gov/photojournal/asteroid-bennu-particles/",
     "credit": "NASA/Goddard/University of Arizona/Lockheed Martin"
    },
    "file": "after.webp"
@@ -47,8 +47,8 @@
     "pt": "Mais duas semanas, e ela fez de novo."
    },
    "alt": {
-    "en": "The edge of a dark rocky world, with small specks above it",
-    "pt": "A beirada de um mundo escuro de pedra, com pontinhos acima dela"
+    "en": "The edge of a dark rocky world, with bright specks flying away from its tip",
+    "pt": "A beirada de um mundo escuro de pedra, com pontinhos brilhantes voando para longe da ponta"
    },
    "source": {
     "name": "NASA, OSIRIS-REx",

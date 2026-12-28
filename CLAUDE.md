@@ -100,7 +100,8 @@ Para pôr um exemplo no desfile:
 O que ajuda:
 
 - A mesma função desenha a página, o cartão (`where === 'home'`) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
-- O cartão é pequeno, cerca de 378 por 260 no celular, sem controles e com `wide` falso. Mantenha leve e confira se nada fica cortado.
+- A barra do topo (Hoje, Projetos, Ajudar e a língua) está em todas as páginas. A altura dela é `--top`, no CSS, e o palco começa embaixo dela: `h` já vem sem ela. No modo "Contemplar" ela some.
+- O cartão é pequeno, cerca de 350 por 233 no celular, sem controles e com `wide` falso. Mantenha leve e confira se nada fica cortado.
 - Só o exemplo da tela e os vizinhos ficam acordados. Os outros param, e a cena recomeça do zero quando volta.
 - Controle próprio da cena, como a seta dos asteroides: ponha em `host` e tire em `dispose`. Se ele mudar algo com movimento reduzido, chame `repaint()`.
 - Botão extra não fica na tela do exemplo: ponha em `tools`, a fileira de botões de "Como sabemos?".
@@ -125,7 +126,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm
 Antes do PR, com o `preview` no ar:
 
 - `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura. Os testes da página principal pedem antes `npm run build:sample`, que põe histórias inventadas no lugar das do dia.
-- `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. O cartão da home: `npm run capture -- home`. Abra e olhe.
+- `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. A página principal, com os cartões: `npm run capture -- home`. Abra e olhe.
 - `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR. Ele transforma fotos e vídeos em WebP de até 500 KB. Não ponha nada nessa branch por outro caminho: nem MP4, nem GIF, nem arquivo maior.
 
 ## Git

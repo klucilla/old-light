@@ -59,3 +59,65 @@ Before a find goes to `claims/`: the erratum of the paper, also searched by titl
 ## The scoreboard
 
 Only planets that hunt 1 did not check are added to "searched". A planet that is in more than one catalog counts once, joined by name and place in the sky as in hunt 1. Nothing found also goes to the scoreboard.
+
+## Results, 27 December 2026
+
+Run once, with the rule above and no change. The table is `02-density.csv.gz` and the verdicts are in `02-sources.csv`.
+
+| Catalog | Checked | Too dense | Never seen before | Too light | Errors alone, as listed | Errors alone, worst case |
+| --- | --- | --- | --- | --- | --- | --- |
+| Exoplanet.eu | 2,589 | 16 | 1 | 0 | 2.1 + 0.5 | 3.1 + 16.5 |
+| Open Exoplanet Catalogue | 1,355 | 4 | 3 | 0 | 1.3 + 0.0 | 2.8 + 2.9 |
+| NASA, only a ruler | 2,282 | 1 | 1 | 0 | 0.6 + 0.1 | 3.4 + 11.8 |
+
+The last two columns are for too dense + too light. **The four new flags are about as many as errors alone would make, 3.9.** What makes two of them a find is the source, not the count.
+
+Planted slips that were caught:
+
+| Slip | Exoplanet.eu | Open Exoplanet Catalogue | NASA |
+| --- | --- | --- | --- |
+| Mass in Earths | 18% | 30% | 21% |
+| Radius in Earths | 72% | 92% | 82% |
+| Mass divided twice | 52% | 73% | 59% |
+| Radius divided twice | 90% | 96% | 91% |
+| Both in Earths | 0% | 0% | 0% |
+
+**So the check is weak where hunt 1 found most: it misses about four of five masses written in the wrong unit.** Most planets with a mass and a size are giants, and a giant 318 times heavier still passes. The five known rows that should have a flag have one, and the two that should not do not.
+
+### The verdicts
+
+| Verdict | New | Seen before |
+| --- | --- | --- |
+| Possible error | 2 | 7 |
+| Explained by an upper limit or two objects in one entry | 2 | 5 |
+| Already known | 0 | 1 |
+| Source of the number not found | 0 | 1 |
+| Not read | 0 | 2 |
+
+### One find: the labels that the copy lost
+
+[planets-oec-nasa-labels](../../../claims/planets-oec-nasa-labels.yaml). Kepler-1984 b has 0.117 Jupiter masses in the Open Exoplanet Catalogue. The paper that it cites gives no mass. The number is an estimate that NASA makes from the size alone, and from another size of the same planet. K2-416 b has 5.2, which in the paper is an upper limit.
+
+NASA labels both kinds. The [program that imports the planets](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/master/generate_exoplanetarchive_systems.py#L237) reads the mass and not the label. We then compared every planet imported from NASA with NASA's table: **318 estimates and 25 upper limits** are listed as ordinary masses. They are in `02-oec-labels.csv`. This count came after the find, to see how far the cause goes. It is not part of the blind check.
+
+### Rows that we had seen before
+
+HIP 41378 b (0.054 Jupiter radii, 0.2315 in the paper) and V1298 Tau c (0.0428, 0.44 to 0.50 in the papers) join [planets-single-cells](../../../claims/planets-single-cells.yaml). They are not a find of this check.
+
+### Is it known?
+
+- No erratum in Crossref, by title, for the papers behind the rows: Howard et al. 2025, Feinstein et al. 2022, Incha et al. 2023 and Valizadegan et al. 2023.
+- The proposed corrections of the Open Exoplanet Catalogue: six since 2021 are not in the catalog yet, and none touches these 343 planets. No issue or proposal in the other repositories of the project is about it.
+- ADS: 14 results for papers that name the catalog together with estimated masses, upper limits or inconsistencies. We read only the titles, and the text of [Exo-MerCat 2](https://arxiv.org/abs/2502.08473), which merges the same catalogs and does not mention it.
+- NASA explains its [estimated values](https://exoplanetarchive.ipac.caltech.edu/docs/pscp_calc.html). The problem is in the copy.
+
+### What was not read
+
+- **The two companions of neutron stars** in Exoplanet.eu, ZTF J1406+1222 A b and 4U 1543-62 b.
+- **The papers behind the other 341 planets** in `02-oec-labels.csv`. There the label comes from NASA.
+- **Estimated masses that changed at NASA after the import.** They would not match today, so they are not counted.
+- **The one flag at NASA,** Kepler-450 d. NASA is only the ruler here.
+
+### The scoreboard
+
+8,200 planets in hunt 1 and 3,099 here, 8,626 different ones together.

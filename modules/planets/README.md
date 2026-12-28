@@ -27,10 +27,14 @@ A flag means a possible error. The table joins numbers from different papers, so
 
 [hunts/01-other-columns.md](hunts/01-other-columns.md) has the rule, written before looking, the false alarm and the results. 8,200 planets, 56,924 checks in three catalogs, nine possible errors, and two more found while checking the papers again. The sources of the largest flags are in [hunts/01-sources.csv](hunts/01-sources.csv).
 
+[hunts/02-density.md](hunts/02-density.md) asks if a planet with that mass and that size can exist. 426 more planets, one more possible error: [planets-oec-nasa-labels](../../claims/planets-oec-nasa-labels.yaml).
+
 ```powershell
 uv run python -m planets.catalogs        # downloads today's three catalogs into raw/, about 9 MB
 uv run python -m planets.hunt --half A   # every check on half of the stars, with the false alarm. B is the other half
 uv run python -m planets.slips           # the rows behind the claims, beside their papers. Needs no download
+uv run python -m planets.density         # hunt 2, with its false alarm
+uv run python -m planets.labels          # masses that lost their label on the way from NASA
 uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
 ```
 

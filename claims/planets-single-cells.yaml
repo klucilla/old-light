@@ -2,12 +2,12 @@ id: planets-single-cells
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Four numbers in two catalogs do not match the paper: the wobble speed of TOI-677 b and TOI-2379 b and the temperature of TOI-402 b in Exoplanet.eu, and the temperature of the star TOI-2445 in the Open Exoplanet Catalogue.'
+claim: 'Six numbers in two catalogs do not match the paper: the wobble speed of TOI-677 b and TOI-2379 b, the temperature of TOI-402 b and the sizes of HIP 41378 b and V1298 Tau c in Exoplanet.eu, and the temperature of the star TOI-2445 in the Open Exoplanet Catalogue.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'TOI-677 b (k 0.2 m/s), TOI-2379 b (k 10002 m/s) and TOI-402 Ab (temp_calculated 3109 K). Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'TOI-677 b (k 0.2 m/s), TOI-2379 b (k 10002 m/s), TOI-402 Ab (temp_calculated 3109 K), HIP 41378 b (radius 0.054) and K2-309 Ac, another name of V1298 Tau c (radius 0.0428). Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Open Exoplanet Catalogue, gzip file of the whole catalog'
     url: https://github.com/OpenExoplanetCatalogue/oec_gzip
     retrieved: 2026-12-27
@@ -28,8 +28,17 @@ data:
     url: https://arxiv.org/abs/2201.12661
     retrieved: 2026-12-27
     detail: 'Star TOI-2445, 3333 ± 157 K'
+  - source: 'Howard et al. 2025, planets from the K2 mission'
+    url: https://arxiv.org/abs/2502.04436
+    retrieved: 2026-12-27
+    detail: 'Radius of HIP 41378 b, 2.595 ± 0.036 Earths, which is 0.2315 ± 0.0032 Jupiters. The catalog has the right error, 0.00321, and another value'
+  - source: 'Feinstein et al. 2022, V1298 Tau with TESS'
+    url: https://arxiv.org/abs/2111.08660
+    retrieved: 2026-12-27
+    detail: 'Radius of V1298 Tau c, 0.45 Jupiters in the copy at NASA. The other two papers that the catalog cites have about 0.44 and 0.499'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'These may be four separate slips. We count them as one find, to be careful.'
-  - 'We did not find where 3109 K comes from. It may be in a source that we did not read.'
+  - 'These may be six separate slips. We count them as one find, to be careful.'
+  - 'We did not find where 3109 K, 0.054 and 0.0428 come from. They may be in a source that we did not read.'
+  - 'HIP 41378 b and V1298 Tau c are planets that we had looked at before the rule of hunt 2, so they are not a find of that hunt.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

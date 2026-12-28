@@ -53,10 +53,11 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | 17 companheiros de estrelas em que a distância até a estrela, no Exoplanet.eu, é na verdade o tamanho do pequeno balanço da própria estrela | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-wobble-angle.yaml) |
 | Dois planetas com a unidade de gravidade trocada no mesmo catálogo. Um deles puxaria com uma força maior que tudo o que existe na natureza | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-gravity-units.yaml) |
 | Nove planetas com a órbita, na tabela da NASA, em raios do Sol, em uma coluna que conta raios da própria estrela. Em sete deles o escorregão já está no artigo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-solar-radii.yaml) |
-| Quatro números soltos, em dois catálogos, que não são os do artigo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-single-cells.yaml) |
+| Seis números soltos, em dois catálogos, que não são os do artigo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-single-cells.yaml) |
 | Quatro artigos com um número que não combina com o resto da própria tabela, repetido por um catálogo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-paper-tables.yaml) |
 | Quatro planetas pequenos que o Exoplanet.eu mostra com 8 a 9 vezes a massa de Júpiter. O artigo dá essa massa a outro companheiro, muito mais longe de cada estrela | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-other-companion.yaml) |
 | Três planetas com o tamanho antigo no Open Exoplanet Catalogue. Os autores corrigiram em 2022, e a correção nunca chegou lá | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-old-radii.yaml) |
+| 343 planetas em que o peso, no Open Exoplanet Catalogue, é só uma estimativa ou um limite máximo, sem aviso. A NASA avisa, e a cópia perdeu o aviso | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmados por outras pessoas até agora: 0.** Enquanto ninguém de fora do projeto conferir, dizemos "candidato" ou "possível erro", nunca "descoberta".
 

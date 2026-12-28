@@ -37,6 +37,8 @@ In my first message, four of the seven hints were wrong or unclear, and I am sor
 | TOI-677 b | k | 0.2 m/s | 112.9 m/s, Hu et al. 2024. The next line of the table has 0.199 |
 | TOI-2379 b | k | 10002 m/s | 1002.5 m/s, Bryant et al. 2024 |
 | TOI-402 Ab | calculated temperature | 3109 K | 1006 K, Dumusque et al. 2019 |
+| HIP 41378 b | radius | 0.054 ± 0.00321 | 2.595 ± 0.036 Earth radii, Howard et al. 2025, which is 0.2315 ± 0.0032 Jupiter radii. The error is right and the value is not |
+| K2-309 Ac (V1298 Tau c) | radius | 0.0428 | 0.45 Jupiter radii, Feinstein et al. 2022. The other two papers cited have about 0.44 and 0.499 |
 
 **7. Orbits that are too small.** Table 1 of Hedges et al. 2019 labels the orbits a/R*, but the values equal the orbit in radii of the Sun. The orbits in your table seem to come from there. Kepler's third law gives 0.037 and 0.027 au for K2-43 b and c, 0.118 and 0.075 for K2-168 b and c, and 0.120, 0.041 and 0.069 for K2-198 b, c and d.
 

@@ -1,8 +1,12 @@
 """The answer key of hunt 2, with planets that everybody knows and slips that we plant. No catalog is opened."""
 
+import csv
+from collections import Counter
+
 import pytest
 
 from planets import density as d
+from planets import labels
 from planets.catalogs import Planet
 from planets.hunt import run
 
@@ -65,3 +69,21 @@ def test_what_we_saw_before_the_rule_is_marked():
     known = d.known_names()
     for name in ("K2-123 b", "K2-153 b", "K2-174 b", "K2-321 b", "K2-166 c", "HD 110113 b", "TOI-1411 b"):
         assert d.catalogs.key(name) in known, name
+
+
+def test_the_masses_that_lost_their_label():
+    rows = list(csv.DictReader(labels.TABLE.open(encoding="utf-8")))
+    assert Counter(r["nasa_label"] for r in rows) == {"estimate": 318, "upper limit": 25}
+    assert len({r["planet"] for r in rows}) == 343
+    for r in rows:
+        assert float(r["mass"]) == pytest.approx(float(r["nasa_mass"]), rel=labels.SAME), r["planet"]
+    # Kepler-1984 b: the listed mass is the estimate for another size, 6.81 Earth radii, and not for the listed one, 0.81
+    mass = next(float(r["mass"]) for r in rows if r["planet"] == "Kepler-1984 b") * d.EARTHS_IN_JUPITER_MASS
+    assert labels.estimate(6.81) == pytest.approx(mass, rel=0.01)
+    assert labels.estimate(0.81) < 1
+
+
+def test_every_flag_has_a_verdict():
+    rows = list(csv.DictReader((d.hunt.OUT / "02-sources.csv").open(encoding="utf-8")))
+    assert len(rows) == 20
+    assert Counter(r["verdict"] for r in rows if r["seen_before"] == "0") == {"possible error": 2, "explained": 2}

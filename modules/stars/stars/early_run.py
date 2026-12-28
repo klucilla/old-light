@@ -2,6 +2,7 @@
 
 uv run --group build python -X utf8 -m stars.early_run key       # the answer key, SN 1895B
 uv run --group build python -X utf8 -m stars.early_run 3         # the supernovae with a plate in the last 3 days
+uv run --group build python -X utf8 -m stars.early_run 10        # and those whose nearest plate is 3 to 10 days before
 """
 import csv
 import json
@@ -20,6 +21,7 @@ LOOK = HERE / "cache" / "look"
 YEAR = 365.25
 # Cameras whose plates have a similar scale (arcseconds for each millimetre), used only when the same camera has no other plate
 ALIKE = [{"dsb", "dnb", "dsy", "dny", "dsr", "dnr"}, {"ac", "am", "ai", "ax", "ay", "ak", "me", "ca", "aco", "aca"}, {"bm", "rb", "rh", "rl", "bi", "bo"}, {"b", "i", "ir", "mf", "mc", "a"}]
+DONE = {"3": -1, "10": 3, "30": 10}  # each group leaves out the one before it
 KEY = {"yes": ["b13965", "b14018", "b14072"], "no": ["b13482", "b13524", "b13298", "b13234", "i12756", "i12577"]}
 
 
@@ -166,7 +168,7 @@ def main() -> None:
             continue
         if what != "key":
             near = [p for p in plates(s, 30) if p["jd"] < s.found and p["limit"] >= s.mag]
-            if not near or not s.found - near[-1]["jd"] <= int(what):
+            if not near or not DONE[what] < s.found - near[-1]["jd"] <= int(what):
                 continue
         exact = s.exact
         if s.name in spot:

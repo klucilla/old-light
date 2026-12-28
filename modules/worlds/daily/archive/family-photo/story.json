@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1972-04-21",
+   "phrase": {
+    "en": "An astronaut jumps and salutes. His friend takes the photo.",
+    "pt": "Um astronauta pula e bate continência. O amigo dele tira a foto."
+   },
+   "alt": {
+    "en": "An astronaut in the air on the Moon, next to a flag and the spaceship",
+    "pt": "Um astronauta no ar, na Lua, ao lado de uma bandeira e da nave"
+   },
+   "source": {
+    "name": "NASA, Apollo 16",
+    "url": "https://images.nasa.gov/details/as16-113-18339",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1972-04-23",
+   "phrase": {
+    "en": "Before going home, the friend left a photo on the ground.",
+    "pt": "Antes de ir embora, o amigo deixou uma foto no chão."
+   },
+   "alt": {
+    "en": "A small colour photo of a family, in a plastic bag, lying on the grey ground of the Moon",
+    "pt": "Uma pequena foto colorida de uma família, em um saco plástico, no chão cinza da Lua"
+   },
+   "source": {
+    "name": "Apollo Lunar Surface Journal",
+    "url": "https://apollojournals.org/alsj/a16/images16.html#18841",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2011-11-06",
+   "phrase": {
+    "en": "Seen from above, almost 40 years later: the base of the ship and the tracks.",
+    "pt": "Vista de cima, quase 40 anos depois: a base da nave e as marcas dos passos."
+   },
+   "alt": {
+    "en": "The ground of the Moon from above, with a small bright machine and dark lines of tracks",
+    "pt": "O chão da Lua visto de cima, com uma máquina pequena e brilhante e linhas escuras de rastros"
+   },
+   "source": {
+    "name": "LROC",
+    "url": "https://lroc.im-ldi.com/posts/520",
+    "credit": "NASA/GSFC/Arizona State University"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who left a family photo on the Moon?",
+  "pt": "Quem deixou uma foto de família na Lua?"
+ },
+ "how": [
+  {
+   "en": "Charles Duke, the tenth person to walk on the Moon, in April 1972. In the photo are him, his wife and their two sons. He put it in a plastic bag, laid it on the ground and took this picture.",
+   "pt": "Charles Duke, a décima pessoa a andar na Lua, em abril de 1972. Na foto estão ele, a mulher e os dois filhos. Ele a pôs em um saco plástico, deixou no chão e tirou esta foto."
+  },
+  {
+   "en": "It stayed there. Nobody has gone back to see it. The Sun without air is very strong, so the colours have probably faded long ago.",
+   "pt": "Ela ficou lá. Ninguém voltou para ver. O Sol sem ar é muito forte, então as cores provavelmente já sumiram há muito tempo."
+  },
+  {
+   "en": "In the last photo, taken by a probe, the family picture is too small to be seen. What shows is the base of the ship, the car parked on the right, and the dark lines where the two astronauts walked and drove. With no wind or rain, the marks stay.",
+   "pt": "Na última foto, tirada por uma sonda, o retrato é pequeno demais para aparecer. O que se vê é a base da nave, o carro estacionado à direita e as linhas escuras por onde os dois astronautas passaram, a pé e de carro. Sem vento nem chuva, as marcas ficam."
+  }
+ ]
+}

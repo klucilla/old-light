@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2000-08-25",
+   "phrase": {
+    "en": "A sea in the middle of the desert, seen from space.",
+    "pt": "Um mar no meio do deserto, visto do espaço."
+   },
+   "alt": {
+    "en": "A large green and dark blue sea surrounded by sand",
+    "pt": "Um mar grande, verde e azul-escuro, cercado de areia"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2014-08-19",
+   "phrase": {
+    "en": "Fourteen years later. Where there was water, there is sand and salt.",
+    "pt": "Catorze anos depois. Onde tinha água, tem areia e sal."
+   },
+   "alt": {
+    "en": "The same place almost dry, with a thin strip of water on the left",
+    "pt": "O mesmo lugar quase seco, com uma tira fina de água à esquerda"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2018-08-21",
+   "phrase": {
+    "en": "A little water came back, from the snow of the mountains.",
+    "pt": "Um pouco de água voltou, da neve das montanhas."
+   },
+   "alt": {
+    "en": "The same place with a small green lake in the middle of the salt",
+    "pt": "O mesmo lugar com um pequeno lago verde no meio do sal"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/aral-sea/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Where did this sea go?",
+  "pt": "Para onde foi este mar?"
+ },
+ "how": [
+  {
+   "en": "To the farms. In the 1960s, the two big rivers that filled this sea were turned to water cotton and other crops in the desert. With no river, the water dried up under the Sun.",
+   "pt": "Para as plantações. Nos anos 1960, os dois grandes rios que enchiam este mar foram desviados para regar algodão e outras plantas no deserto. Sem rio, a água secou no Sol."
+  },
+  {
+   "en": "It is the Aral Sea, between Kazakhstan and Uzbekistan, in Asia. It was once the fourth largest lake in the world. In the first photo it had already lost most of its water.",
+   "pt": "É o Mar de Aral, entre o Cazaquistão e o Uzbequistão, na Ásia. Já foi o quarto maior lago do mundo. Na primeira foto ele já tinha perdido a maior parte da água."
+  },
+  {
+   "en": "The three photos are of the same place, in the same month, August, by the same satellite. The size of the water changes from year to year: in 2014 the big part on the right dried completely, and in 2018 a little came back after the snow melted in the mountains.",
+   "pt": "As três fotos são do mesmo lugar, no mesmo mês, agosto, pelo mesmo satélite. O tamanho da água muda de ano para ano: em 2014 a parte grande, à direita, secou inteira, e em 2018 um pouco voltou, depois que a neve derreteu nas montanhas."
+  }
+ ]
+}

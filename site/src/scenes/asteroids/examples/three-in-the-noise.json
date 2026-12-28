@@ -61,7 +61,7 @@
   "limits": [
     { "en": "The three asteroids with names were already known. The search also found a fourth moving dot that is in neither of the two lists we checked. It is only a candidate.", "pt": "Os três asteroides com nome já eram conhecidos. A busca também achou um quarto ponto em movimento, que não está em nenhuma das duas listas que consultamos. É só um candidato." },
     { "en": "Try enough paths and noise alone can make a dot. Ten tries without a false alarm make that rare here, not impossible.", "pt": "Testando rumos demais, o próprio ruído pode formar um ponto. Dez tentativas sem alarme falso mostram que isso é raro aqui, não impossível." },
-    { "en": "This is one night. The fourth dot may be a known asteroid whose path is poorly measured. To know, it has to be found again on another night.", "pt": "Isto é uma noite só. O quarto ponto pode ser um asteroide conhecido com o caminho mal medido. Para saber, é preciso achar o ponto de novo em outra noite." },
+    { "en": "This is one night. We looked for the fourth dot on three other nights, and none of them confirms it. It may be a known asteroid whose path is poorly measured.", "pt": "Isto é uma noite só. Procuramos o quarto ponto em outras três noites, e nenhuma confirma. Ele pode ser um asteroide conhecido com o caminho mal medido." },
     { "en": "Two of the three come close to showing in a few of the best photos. Only the faintest is hidden in all of them.", "pt": "Dois dos três chegam a despontar em algumas das melhores fotos. Só o mais fraco está escondido em todas." }
   ],
   "sources": [

@@ -3,9 +3,9 @@ module: asteroids
 status: candidate
 date: 2026-12-27
 claim: >-
-  A faint dot, about magnitude 22, moves among the stars in 144 photos of the night of 14 January 2020 and matches no asteroid
+  A faint dot, about magnitude 22.5, moves among the stars in 144 photos of the night of 14 January 2020 and matches no asteroid
   in the two lists we checked. In the middle of the night (07:00 UT) it was near RA 95.179, Dec +22.321, moving 28 arcseconds
-  per hour west and 1 north. We saw it on one night only.
+  per hour west and 1 north. We looked for it on three other nights and none of them confirms it.
 data:
   - source: Zwicky Transient Facility difference photos, IRSA archive
     url: https://irsa.ipac.caltech.edu/Missions/ztf.html
@@ -19,12 +19,47 @@ data:
     url: https://ssd-api.jpl.nasa.gov/doc/sb_ident.html
     retrieved: 2026-12-27
     detail: Field of 0.15 degrees each way around RA 06 20 31.20, Dec +22 17 24.0, observer I41, JD 2458862.791921, two passes
+  - source: Zwicky Transient Facility difference photos, IRSA archive
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-27
+    detail: Field 564, r band, 60 exposures of 19 December 2019 (CCD 16 quadrant 1 and CCD 15 quadrant 2) and 39 of 18 December 2019 (CCD 15 quadrant 2)
+  - source: Dark Energy Camera, NOIRLab Astro Data Archive
+    url: https://astroarchive.noirlab.edu/
+    retrieved: 2026-12-27
+    detail: Program 2018B-0122, VR band, 30 January 2020, files c4d_200130_025913_ooi_VR_v1 and c4d_200130_030211_ooi_VR_v1
+checks:
+  - date: 2026-12-27
+    what: >-
+      A second calculation, written from scratch by another Claude session with other code, on the same files the site uses. It found
+      the dot with a signal of 15.9 in the sum and 3.7 in the best single photo, present in all six parts of the night and on a
+      straight line. With the times shuffled, ten times over, the highest signal was 6.2. With the photos in negative it was 6.1.
+    limits: >-
+      It checks our arithmetic, not the photos: a flaw in the archive's files would fool both calculations. Its code is not in
+      this repository, so these numbers cannot be reproduced from here.
+  - date: 2026-12-27
+    what: >-
+      A search on 19 December 2019, with the area, the speeds and the limits published before the photos were downloaded. Two dots pass the rule, so by that
+      rule we cannot tell. The better one is at RA 100.8615, Dec +22.1389 at JD 2458836.820909, moves 30.2 arcseconds per hour west and 1.2 north, has magnitude 22.8 and a
+      signal of 12.8, and one main belt orbit fits it together with the dot of January.
+    limits: >-
+      Part of the area is ruined by very bright stars, and there the photos in negative and in shuffled order pass the same rule. A real asteroid that is not this
+      one also passes by accident 0.3 times. Details in modules/asteroids/hunts/second-night.md.
+  - date: 2026-12-27
+    what: >-
+      Two deeper photos taken from Chile on 30 January 2020, 178 seconds apart. On the line of the better dot of December one thing passes the numbers, and by the rule that means we cannot tell. We do
+      not take it for ours: it is a wide smudge that Pan-STARRS had already photographed there years before. On the line of the other dot, nothing passes. The same test finds 168 of 187 known asteroids.
+    limits: >-
+      It had a 56% chance of seeing the first and 76% of seeing the second. Both lines rest on a dot of December being the same thing as the one of January. If neither is, this test says nothing about the dot
+      of January. The test of the second dot was added after the look at the first line. Details in modules/asteroids/hunts/third-night.md.
+  - date: 2026-12-27
+    what: >-
+      The loose reports of the Minor Planet Center, seen by somebody but tied to no orbit: 29,195 within 45 days, 6 near the forecast, and none that one of our orbits explains.
+    limits: Few telescopes report things this faint, and none of them had to be looking there.
 reproduce: cd modules/asteroids; uv run pytest -k without_being_told; uv run python -m asteroids.second_list
 could_be_wrong:
   - >-
-    It may be a known asteroid with a poor orbit, far from where the lists put it. JPL puts 2023 TW38 about 100 arcseconds away,
-    at another speed (30 west, 5 north), and SkyBoT gives that orbit an error of many degrees. A second night would tell.
-  - Other people may have reported the same dot without an orbit, and such reports are not in the two lists. We did not look there.
+    It may be a known asteroid with a poor orbit, far from where the lists put it. 67 of them have this place inside their error, which is many degrees long, and 35 of those move
+    at a similar speed. 2023 TW38, the nearest one, is not it: it is probably another dot of the same photos.
   - >-
     It may be a flaw left by the archive when it takes the stars out. Against this, its signal is spread over the whole night
-    (9.6 and 10.3 in the two halves) and nothing stands still along its path. No other night was checked.
+    (9.6 and 10.3 in the two halves) and nothing stands still along its path. No other night confirms it.

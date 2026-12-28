@@ -1,5 +1,21 @@
 # Próxima fase
 
+## Depois da queda de energia (28/12/2026)
+
+Texto do dono, copiado sem mudar nada.
+
+> A energia caiu por volta das 12h06 e o PC religou às 12h10. Conferi git, arquivos e tabelas, e não achei nada estragado.
+>
+> 1. Cada sessão confirma que retomou de onde parou. Foto baixada entre 11h55 e 12h06 é baixada de novo antes de virar número.
+> 2. luz-1: confirme que apagar g-261-6, lhs-1478 e lhs-3154 do acervo foi de propósito. Se não foi, recupere do git.
+> 3. Sim, podem apagar captures/mpc, os três arquivos. Mandem para a Lixeira do Windows, sem apagar de vez.
+> 4. O pedido ao MPC está encerrado. A terceira prova fica publicada como está, com o motivo.
+> 5. O robô diário ainda não disparou nenhuma vez pelo relógio. Resolvam antes da PARADA 5.
+>
+> Sigam para a PARADA 5.
+
+O relógio próprio do robô está em [daily.md](daily.md), em "O relógio".
+
 ## Respostas do dono (28/12/2026)
 
 Texto do dono, copiado sem mudar nada.

@@ -15,7 +15,7 @@ One table, `answers`, with three columns: which asteroid (`piece`), yes or no (`
 | `GET /done` | `{"done": ["2019-pj"]}`, the asteroids with five answers |
 | `POST /answer` with `{"piece": "2019-pj", "seen": true}` | `{"kept": true}`, or `false` when it already had five |
 
-It takes only the asteroids in `src/pieces.json` (the 93 near Earth, then the 42 of the main belt, which the page opens by itself when the 93 are complete), and only requests from the site. In `npm run dev` it also takes requests from this PC.
+It takes only the asteroids in `src/pieces.json` (the 89 near Earth, then the 42 of the main belt, which the page opens by itself when the 89 are complete), and only requests from the site. In `npm run dev` it also takes requests from this PC.
 
 ## Try it
 
@@ -38,4 +38,4 @@ Then open the site with `VITE_ADOPT_API=http://localhost:8787`. With no address,
 ## Known limits
 
 - Without keeping IP addresses, the server cannot tell five people from one person who answers five times. One device does it only once, but a program could do it. An answer is only a clue: every "yes" is tested before anything goes to `claims/`.
-- Each visit reads the whole table of answers. With 135 asteroids and five answers each, that is at most 675 rows a visit.
+- Each visit reads the whole table of answers. With 131 asteroids and five answers each, that is at most 655 rows a visit.

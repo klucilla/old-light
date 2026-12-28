@@ -30,7 +30,7 @@ data:
     detail: 'Minimum mass of planet d, 3.82 ± 0.13 Jupiter masses, with a wobble of 45.63 m/s. Divided by 317.8 it gives 0.01202'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'Sent to the catalog on 27 December 2026, no answer yet.'
+  - 'Sent to the catalog on 27 December 2026. On 28 December 2026 the five rows were still the same.'
   - 'The catalog may use a mass from another paper that we did not find. For TOI-1444 c and Kepler-104 d its own wobble speed, 3.12 and 1.09 m/s, gives a mass near the one in Earths.'
   - 'The row of Kepler-104 Ad changed on 24 December 2026, three days before our copy. Somebody may still be working on it.'
   - 'TOI-139 b is listed with 6.6119 and the paper has 6.8, so that number may come from another version of the prediction. Its row also changed on 24 December 2026.'

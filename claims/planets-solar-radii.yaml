@@ -21,8 +21,31 @@ data:
     retrieved: 2026-12-27
     detail: 'Table 1, row a/R*. The seven values equal the orbit in solar radii to the last digit. The radius ratios in the same table are close to the planet size in solar radii too'
 reproduce: uv run python -m planets.slips
+confirmed_by:  # one page for each planet, all read on 28 December 2026
+  - who: Exoplanet.eu, page of K2-43 b
+    url: https://exoplanet.eu/catalog/k2_43_b--7312/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-43 c
+    url: https://exoplanet.eu/catalog/k2_43_c--7313/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-168 b
+    url: https://exoplanet.eu/catalog/k2_168_b--7314/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-168 c
+    url: https://exoplanet.eu/catalog/k2_168_c--7315/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-198 b
+    url: https://exoplanet.eu/catalog/k2_198_b--7316/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-198 c
+    url: https://exoplanet.eu/catalog/k2_198_c--7317/
+    date: 2026-12-28
+  - who: Exoplanet.eu, page of K2-198 d
+    url: https://exoplanet.eu/catalog/k2_198_d--7318/
+    date: 2026-12-28
 could_be_wrong:
-  - 'The part about Exoplanet.eu was sent to the catalog on 27 December 2026, no answer yet. The part about NASA is not sent: it waits for the answer to the first message.'
+  - 'The part about Exoplanet.eu was sent to the catalog on 27 December 2026. On 28 December the page of each of the seven K2 planets had a note with the same cause, the a/R* of Hedges et al. 2019, and the orbit from the law of Kepler. The column semi_major_axis of the csv still has the old numbers, so no row counts as corrected.'
+  - 'The part about NASA is not sent: it waits for the answer to the first message.'
   - 'For the seven K2 planets the authors may have used another definition of a/R* that the paper does not explain.'
   - 'The numbers of the two white dwarfs are right in the paper. Only the column is another one.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

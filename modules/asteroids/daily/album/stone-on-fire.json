@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "comet-up-close",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2004-01-02",
+   "raw": "https://images-assets.nasa.gov/image/PIA05578/PIA05578~orig.jpg",
+   "box": [
+    0.05,
+    0.05,
+    0.95,
+    0.95
+   ],
+   "phrase": {
+    "en": "A spacecraft flew by here and caught some of the dust.",
+    "pt": "Uma nave passou por aqui e pegou um pouco da poeira."
+   },
+   "alt": {
+    "en": "A dark stone full of holes, with a golden glow all around it",
+    "pt": "Uma pedra escura cheia de buracos, com um brilho dourado em volta"
+   },
+   "source": {
+    "name": "NASA, Stardust",
+    "url": "https://images.nasa.gov/details/PIA05578",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2006-01-15",
+   "raw": "https://images-assets.nasa.gov/image/PIA03668/PIA03668~orig.jpg",
+   "box": [
+    0.2,
+    0.05,
+    1,
+    0.85
+   ],
+   "phrase": {
+    "en": "Two years later, the dust came home, falling like a star.",
+    "pt": "Dois anos depois, a poeira chegou em casa, caindo como uma estrela."
+   },
+   "alt": {
+    "en": "A ball of white light with a long straight trail in a dark sky",
+    "pt": "Uma bola de luz branca com um rastro comprido e reto no céu escuro"
+   },
+   "source": {
+    "name": "NASA, Stardust",
+    "url": "https://images.nasa.gov/details/PIA03668",
+    "credit": "NASA/Ames Research Center"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2006",
+   "raw": "https://images-assets.nasa.gov/image/PIA02188/PIA02188~orig.jpg",
+   "box": [
+    0.02,
+    0.05,
+    0.98,
+    0.95
+   ],
+   "phrase": {
+    "en": "In the laboratory: the tunnels that two grains dug when they were caught.",
+    "pt": "No laboratório: os túneis que dois grãos cavaram quando foram pegos."
+   },
+   "alt": {
+    "en": "Two dark marks shaped like carrots, with long thin tips, inside clear glass",
+    "pt": "Duas marcas escuras em forma de cenoura, com pontas finas e compridas, dentro de um vidro claro"
+   },
+   "source": {
+    "name": "NASA, Stardust",
+    "url": "https://images.nasa.gov/details/PIA02188",
+    "credit": "NASA/JPL-Caltech/University of Washington"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this stone on fire?",
+  "pt": "Esta pedra está pegando fogo?"
+ },
+ "how": [
+  {
+   "en": "No. It is a comet, and it is very cold. The glow is gas and dust leaving it and shining in the light of the Sun. The gold was added to the picture: to the eye, the comet would be grey.",
+   "pt": "Não. É um cometa, e ele é muito frio. O brilho é gás e poeira saindo dele e brilhando na luz do Sol. O dourado foi posto na imagem: para o olho, o cometa seria cinza."
+  },
+  {
+   "en": "The comet is Wild 2, about 5 km wide. The first picture joins two photos of the Stardust spacecraft: a short one, for the stone, and a long one, taken 10 seconds later, for the jets.",
+   "pt": "O cometa é o Wild 2, com uns 5 km de largura. A primeira imagem junta duas fotos da sonda Stardust: uma curta, para a pedra, e uma longa, tirada 10 segundos depois, para os jatos."
+  },
+  {
+   "en": "The dust was caught in aerogel, a kind of glass that is almost all air. The capsule fell in the United States on 15 January 2006, and an airplane of NASA photographed it. They were the first pieces of a comet that a spacecraft brought to the Earth. We only cut the photos and changed their size.",
+   "pt": "A poeira foi pega em aerogel, um tipo de vidro que é quase todo ar. A cápsula caiu nos Estados Unidos em 15 de janeiro de 2006, e um avião da NASA a fotografou. Foram os primeiros pedaços de um cometa que uma nave trouxe para a Terra. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2007-01-16",
+   "raw": "https://cdn.eso.org/images/large/eso0705a.jpg",
+   "box": [
+    0.15,
+    0.05,
+    0.9,
+    0.95
+   ],
+   "phrase": {
+    "en": "At sunset, a small scratch of light above the telescopes.",
+    "pt": "No pôr do sol, um risquinho de luz em cima dos telescópios."
+   },
+   "alt": {
+    "en": "An orange sky at sunset, two dark telescopes and a small bright line above them",
+    "pt": "Um céu laranja no pôr do sol, dois telescópios escuros e um risquinho brilhante acima deles"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso0705a/",
+    "credit": "ESO/H.H.Heyer (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2007-01",
+   "raw": "https://cdn.eso.org/images/large/mc_naught34.jpg",
+   "box": [
+    0.1,
+    0.15,
+    0.62,
+    0.97
+   ],
+   "phrase": {
+    "en": "When the sky got dark, the whole tail appeared over the sea.",
+    "pt": "Quando o céu escureceu, o rabo inteiro apareceu em cima do mar."
+   },
+   "alt": {
+    "en": "A huge curved plume of white light over the sea, like a feather",
+    "pt": "Uma pluma enorme e curva de luz branca sobre o mar, como uma pena"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/mc_naught34/",
+    "credit": "S. Deiries/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2007-01-18",
+   "raw": "https://cdn.eso.org/images/large/eso0705c.jpg",
+   "box": [
+    0,
+    0.2,
+    0.47,
+    1
+   ],
+   "phrase": {
+    "en": "Another evening, already going down behind the ocean.",
+    "pt": "Em outra noite, já descendo atrás do oceano."
+   },
+   "alt": {
+    "en": "A pale plume rising from an orange horizon",
+    "pt": "Uma pluma clara subindo de um horizonte laranja"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso0705c/",
+    "credit": "ESO/H.H.Heyer (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this a feather or a comet?",
+  "pt": "Isto é uma pena ou um cometa?"
+ },
+ "how": [
+  {
+   "en": "It is a comet. The bright tip, near the sea, is the head. The feather is dust that it left along the way, and the light of the Sun pushed the dust and opened it like a fan.",
+   "pt": "É um cometa. A ponta brilhante, perto do mar, é a cabeça. A pena é a poeira que ele deixou pelo caminho, e a luz do Sol empurrou a poeira e a abriu como um leque."
+  },
+  {
+   "en": "It is comet McNaught, seen in January 2007 from the Paranal observatory, in Chile, over the Pacific Ocean. It could be seen without a telescope.",
+   "pt": "É o cometa McNaught, visto em janeiro de 2007 do observatório do Paranal, no Chile, sobre o oceano Pacífico. Dava para ver sem telescópio."
+  },
+  {
+   "en": "The first photo is from 16 January and the last one from 18 January. For the one in the middle, the observatory gives only the month. We only cut the photos and changed their size.",
+   "pt": "A primeira foto é de 16 de janeiro e a última, de 18 de janeiro. Da foto do meio, o observatório só informa o mês. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

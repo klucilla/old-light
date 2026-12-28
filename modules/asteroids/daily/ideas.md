@@ -7,6 +7,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 - Ours: asteroids and comets, and who visited them. The comet that hit Jupiter belongs to Planets (`who-hit-jupiter`). Stars has a comet on its list, `comet-that-came-back`, seen by the telescopes that watch the Sun: we do not use those photos.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
+- Ready on 28 December 2026: 31 of the 60. The ones that came from the list have their name at the end of the line.
 - Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
 
 | Idea | Ready before | New in the list | Total |
@@ -42,8 +43,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## strange-ground
 
-1. The bright salt of Ceres: "Quem deixou a luz acesa aqui?"
-2. Bennu throwing pebbles into space, 2019: "Por que esta pedra cospe pedrinhas?"
+1. The bright salt of Ceres: "Quem deixou a luz acesa aqui?" **Ready: `light-left-on`**
+2. Bennu throwing pebbles into space, 2019: "Por que esta pedra cospe pedrinhas?" **Ready: `spitting-stone`**
 3. The mountain at the south pole of Vesta, more than twice as high as Everest: "Que montanha é esta?"
 4. The lonely mountain of Ceres, Ahuna Mons: "Quem fez este monte sozinho?"
 5. The long grooves around Vesta: "Quem passou o arado nesta pedra?"
@@ -52,8 +53,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## comet-up-close
 
-8. Hartley 2 and its jets, 2010: "Por que esta pedra solta fumaça?"
-9. Wild 2 with its light around it, 2004, and the grains that came home: "Esta pedra está pegando fogo?"
+8. Hartley 2 and its jets, 2010: "Por que esta pedra solta fumaça?" **Ready: `smoking-stone`**
+9. Wild 2 with its light around it, 2004, and the grains that came home: "Esta pedra está pegando fogo?" **Ready: `stone-on-fire`**
 10. Comet 67P: "Isto é um pato ou um cometa?" *The photos of ESA have a license of their own: ask the maestro first.*
 11. The cliff of 67P: "O que tem no alto deste paredão?" *The same license.*
 12. The dust that looks like snow on 67P: "Está nevando neste cometa?" *The same license.*
@@ -63,8 +64,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## tail
 
-16. Comet Lovejoy seen from the Space Station, 2011: "Isto é um foguete ou um cometa?"
-17. Comet McNaught over the Pacific, 2007: "Isto é uma pena ou um cometa?"
+16. Comet Lovejoy seen from the Space Station, 2011: "Isto é um foguete ou um cometa?" **Ready: `rocket-or-comet`**
+17. Comet McNaught over the Pacific, 2007: "Isto é uma pena ou um cometa?" **Ready: `feather-in-the-sky`**
 18. Hale-Bopp, one tail blue and one white, 1997: "Por que este cometa tem um rabo azul e outro branco?"
 19. The green comet, 2014 and 2015: "Por que este cometa é verde?"
 20. NEOWISE over a city, 2020: "Dá para ver um cometa da janela?"
@@ -73,8 +74,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## hit
 
-23. The machine that hit Tempel 1, 2005: "Que clarão é este no cometa?"
-24. DART and Dimorphos, 2022: "Por que jogaram uma nave nesta pedra?"
+23. The machine that hit Tempel 1, 2005: "Que clarão é este no cometa?" **Ready: `flash-on-a-comet`**
+24. DART and Dimorphos, 2022: "Por que jogaram uma nave nesta pedra?" **Ready: `bumped-stone`**
 25. The X left by a crash between two rocks, 2010: "Quem desenhou um X no céu?"
 26. The hole that Hayabusa2 made on Ryugu, 2019: "Quem fez este buraco?" *Read the terms of JAXA.*
 
@@ -87,14 +88,14 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## scar-on-earth
 
-31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?"
+31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?" **Ready: `ring-lake`**
 32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?"
 33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
 34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?"
 
 ## brought-home
 
-35. The capsule with pieces of Bennu, 2023: "O que caiu do céu neste deserto?"
+35. The capsule with pieces of Bennu, 2023: "O que caiu do céu neste deserto?" **Ready: `what-fell-here`**
 36. The first grains of an asteroid, Itokawa, 2010: "Cabe um asteroide na ponta do dedo?" *Read the terms of JAXA.*
 37. The black pebbles of Ryugu, 2020: "Isto é carvão?" *Read the terms of JAXA.*
 

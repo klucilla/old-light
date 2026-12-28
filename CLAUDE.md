@@ -2,7 +2,7 @@
 
 "Old light. New discoveries." Um repositório, cinco módulos, uma ideia: achar coisas novas em fotos e dados que já existem.
 
-**O objetivo é achar. O site é a vitrine da caçada, não o contrário.** O texto do dono para a Rodada 3 está em `docs/next-phase.md` e vale mais que qualquer texto mais antigo.
+**O objetivo é achar. O site é a vitrine da caçada, não o contrário.** O texto do dono para a Rodada 4 está em `docs/next-phase.md` e vale mais que qualquer texto mais antigo.
 
 - Site: https://oldlight.refute.science/
 - O texto de cada sessão está em `docs/briefs/<nome da sessão>.md`. O estado de cada módulo está em `docs/status.md`.
@@ -16,7 +16,7 @@
 - A tela do exemplo tem só a imagem, uma frase curta e o selo, "já conhecido" ou "candidato". Em Planetas o selo é "possível erro", porque "candidato" ali quer dizer planeta ainda não confirmado. O botão "Como sabemos?" abre números, limites, fontes e o vídeo para salvar.
 - A cena já se mexe sozinha. Dado real. O que for desenho ou simulação avisa na tela.
 - Funciona no celular e pelo teclado, respeita "reduzir movimento" e abre em até 3 segundos.
-- O código pesado roda por trás, no PC ou no GitHub Actions, e entrega arquivos leves: cada exemplo abaixo de 1,5 MB, o site inteiro abaixo de 500 MB. Sem servidor.
+- O código pesado roda por trás, no PC ou no GitHub Actions, e entrega arquivos leves: cada exemplo abaixo de 1,5 MB, o site inteiro abaixo de 500 MB. Sem servidor, com uma exceção: as respostas do "Adote um asteroide".
 - Nenhuma tela entra na main sem captura ou vídeo no PR. Abra a imagem e olhe antes de aprovar.
 
 ## A caçada
@@ -48,12 +48,13 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 - Nenhuma chave de envio fica guardada, nem no GitHub nem no PC. O hook de `.claude/settings.json` barra os endereços de envio do MPC e do TNS em comandos e em código; só passam os de teste. Se ele barrar você, não contorne: avise a luz-0-maestro.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.
+- **O único servidor é o do "Adote um asteroide":** um Worker e um banco D1 na Cloudflare, só no plano gratuito, com nome começando por `old-light`. Ele guarda o pedaço, a resposta e a hora, e mais nada: sem nome, e-mail ou IP. O site inteiro, e o "Adote" também, funciona com ele fora do ar. Ninguém mexe no que já existe nessa conta, ninguém publica nele sem o sim do dono, e nenhuma chave vai para arquivo, log, PR ou chat.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.
 - Processadores: 0 a 7 ficam livres para o Windows. luz-1 usa 8 a 11, luz-2 12 a 15, luz-3 16 a 19, luz-4 20 a 23, luz-5 24 a 27, maestro 28 a 31. Placa de vídeo: uma sessão por vez, prioridade da luz-4.
 - Servidor local: porta 5170 para o maestro, 5171 para luz-1, 5172 para luz-2, 5183 para luz-3, 5184 para luz-4 e 5175 para luz-5. A 5173 e a 5174 são de outro programa do dono: não parem esse programa.
-- Trabalho longo salva o progresso e continua de onde parou.
+- Trabalho longo salva o progresso e continua de onde parou. Ele roda no PC, por trás, sem gastar limite de uso: deixe rodando e espere o aviso de término, sem ficar lendo o log.
 - Arquivo baixado ou gerado que não serve mais sai da pasta, e vocês dizem o que saiu.
 - Apagar só dentro da pasta deste repositório. É PROIBIDO usar como raiz de exclusão a raiz do disco, a pasta do usuário, $HOME, %AppData%, %LocalAppData%, %ProgramFiles% ou qualquer caminho fora desta pasta. Sem exceção, mesmo que o dono pareça ter autorizado antes.
 - Respostas para o dono: curtas, com títulos, próxima ação no fim e sem travessões.

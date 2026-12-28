@@ -1,8 +1,45 @@
 # Próxima fase
 
+## Rodada 4: mais caçadas e o "Adote"
+
+Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer texto mais antigo, aqui e no `CLAUDE.md`.** O item A foi feito no mesmo dia.
+
+> A. JUNTAR
+> 1. Pode juntar, nesta ordem: #28, #31, #30 e #22. Os números novos foram conferidos por fora, nos catálogos originais, e os 291 testes passam com os quatro juntos. O único conflito é docs/status.md: fique com a linha mais nova de cada módulo.
+> 2. O #14 continua aberto até a regra dele terminar.
+> 3. Troque modules/witness/partnership-astrobin.md por captures/partnership-astrobin.md (pedido enviado, protocolo #14180). Depois apague captures/partnership-astrobin.md e captures/exoplanet-eu.md.
+>
+> B. CAÇADAS (regra com commit antes de abrir qualquer foto)
+> 4. luz-4, prioridade máxima: terminar a noite de 19/12/2019 e fazer o teste da terceira noite, 30/01/2020. Se o ponto passar, me avisem na hora e preparem o pacote do MPC, sem enviar.
+> 5. luz-2: terminar as 50 supernovas. Depois, procurar no filme do satélite TESS o que ele gravou antes do primeiro registro:
+>    - Comecem pela SN 2020cxd. O filme do setor 21 acaba em 18/02/2020 às 06:29 UT, 30 horas antes do primeiro registro (JD 2458899.0306). O último "nada lá" é de JD 2458896.01. Yang et al. 2021 e Valerin et al. 2022 não citam o TESS.
+>    - Depois, a lista pública do ZTF (BTS). Contei 82 supernovas com filme que acaba até 5 dias antes do primeiro registro, 28 delas com pico até mag 18. Refaçam a conta e digam se bate.
+>    - A página TESS Transients, do MIT, só mostra o que foi descoberto durante o filme. Confiram lá e nos artigos de cada uma se já é conhecido.
+>    - Armadilha: a luz espalhada cresce no fim da órbita, justamente nas horas que interessam. Meçam o alarme falso nas mesmas horas, em lugares vizinhos.
+> 6. luz-3: chapas de Harvard de antes da descoberta. Na lista antiga (https://www.cbat.eps.harvard.edu/lists/Supernovae.html), até 1989 e até mag 15, são 180 supernovas. Contei 57 com chapa digitalizada e funda o bastante nos 30 dias anteriores, 34 em 10 dias e 18 em 3 dias. Comecem pelas 18. Gabarito: SN 1895B. Muita chapa já foi conferida na época: procurem circulares e artigos de cada uma antes de chamar de candidato.
+> 7. luz-1: as erratas que não chegaram aos catálogos, como está no brief. Primeiro, meçam quantos artigos têm errata.
+> 8. luz-5: 50 faixas novas da Lua, com foto mais nítida e pelo menos duas fotos anteriores. Baixem, confiram e apaguem par a par, com retomada.
+>
+> C. ADOTE UM ASTEROIDE
+> 9. Deu 10 de 10, então a ideia segue. luz-4, depois do item 4: só pela lista, sem abrir foto, digam quantos dos 2.309 entram na mesma regra (10 em 288 sugere uns 80). Se der menos de 100, contem também asteroides do cinturão principal. As fotos da fila ficam fechadas: quem olha primeiro é o visitante.
+> 10. Já tenho conta na Cloudflare. Usem só o que é gratuito e confirmem que o Workers está no plano gratuito antes de publicar. Façam o Worker e o D1 funcionarem no PC primeiro. Na hora de publicar, rodem npx wrangler login e eu autorizo no navegador. Não mexam em nada que já exista nessa conta: criem só um Worker e um banco, com nome começando por old-light. Nenhuma chave em arquivo do repositório, log, PR ou chat.
+> 11. O servidor guarda só o pedaço, a resposta e a hora. Sem nome, e-mail ou IP. O site continua no GitHub Pages e funciona mesmo com o servidor fora do ar. Atualizem a regra "Sem servidor" do CLAUDE.md.
+>
+> D. SITE (maestro)
+> 12. Aparelho em português abre o site em português. Os outros, em inglês. A escolha no botão vale mais.
+> 13. Diário dos catálogos: um robô do GitHub Actions compara todo dia NASA, Exoplanet.eu e Open Exoplanet Catalogue e guarda só o que mudou. Se um catálogo corrigir uma linha dos nossos achados, o robô abre um PR para o maestro conferir e contar em "confirmados por outras pessoas".
+> 14. "A estrela da sua idade", com curvas prontas e sem servidor: só se sobrar limite.
+>
+> E. LIMITE DE USO
+> 15. O anel desta sessão marca 70%. Conta longa roda no PC sem gastar limite: deixem rodando e esperem o aviso de término, sem ficar lendo log. Se apertar, a ordem é: item 4, item 5, item 9, item 6 e depois o resto.
+>
+> Fora desta rodada: "Procura-se testemunha", Las Cumbres, Wikimedia Commons, Flickr e AstroBin.
+>
+> PARADA 3: quando o candidato tiver a resposta da terceira noite, as 50 supernovas fecharem e o "Adote" abrir no PC. Parem antes de publicar o servidor.
+
 ## Rodada 3: caçar de verdade
 
-Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer texto mais antigo, aqui e no `CLAUDE.md`.**
+Texto do dono, 27/12/2026, copiado sem mudar nada. A PARADA 2B aconteceu em 27/12/2026. O que a Rodada 4 não mudou continua valendo.
 
 > Resposta à PARADA 2: aprovada. As cinco sessões caçam ao mesmo tempo, cada uma nos processadores que já tem. A placa de vídeo fica com a luz-4.
 >
@@ -49,7 +86,7 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
 
 ---
 
-O que vem abaixo foi decidido antes, no mesmo dia. **Continua só registro: nada daqui começa antes de a Rodada 3 pedir.** Os trechos que a Rodada 3 derrubou já saíram.
+O que vem abaixo foi decidido antes, no mesmo dia. **Continua só registro: nada daqui começa antes de uma rodada pedir.** O "Adote um asteroide" já foi pedido, na Rodada 4. Os trechos que as rodadas derrubaram já saíram.
 
 ## Primeira ferramenta para visitantes: "Adote um asteroide"
 
@@ -87,9 +124,9 @@ Antes de entrar na fila, confira no MPC e nos nossos registros se alguém já ac
 - **De onde vem a fila:** o mesmo artigo conta 2.676 asteroides próximos da Terra com chance de estar nessas fotos. Não achamos a lista publicada, então refaça a conta com a base da NASA/JPL. A receita dele: descobertos depois do começo do ZTF, com 5 fotos ou mais em que o brilho basta para entrar nos catálogos de sinal fraco.
 - **"Confira um achado" é o motor:** todo ponto passa pelos testes de real, já conhecido ou acaso antes de entrar em `claims/`.
 
-**Primeiro passo, da luz-4-asteroides**, já na Rodada 3, depois do candidato e da placa de vídeo: pegar 10 asteroides da fila com órbita boa o bastante para a busca caber em poucos MB e medir quantos aparecem. Esse número decide se a ideia funciona.
+**Primeiro passo, da luz-4-asteroides**, já na Rodada 3, depois do candidato e da placa de vídeo: pegar 10 asteroides da fila com órbita boa o bastante para a busca caber em poucos MB e medir quantos aparecem. Esse número decide se a ideia funciona. **Feito em 27/12/2026: aparecem 10 de 10** ([adopt-10.md](../modules/asteroids/hunts/adopt-10.md)).
 
-**Onde guardar as respostas.** Decidido: Cloudflare Workers com D1, só depois da medida dos 10 asteroides. O dono cria a conta. Nada foi criado. Limites lidos nas páginas oficiais em 27/12/2026:
+**Onde guardar as respostas.** Decidido: Cloudflare Workers com D1. O dono já tem a conta, e as regras estão nos itens 10 e 11 da Rodada 4. Nada foi criado lá. Limites lidos nas páginas oficiais em 27/12/2026:
 
 | Opção | De graça | Pede cartão? | Se passar do limite | Ponto fraco |
 | --- | --- | --- | --- | --- |
@@ -159,7 +196,6 @@ O dono do projeto, ORCID [0009-0002-4519-5457](https://orcid.org/0009-0002-4519-
 
 Notas da luz-0-maestro, 27/12/2026.
 
-- **A regra "Sem servidor" do `CLAUDE.md`** muda quando as respostas dos visitantes começarem a ser guardadas.
 - **CC BY 4.0 vale só para o que é nosso.** Fotos e tabelas de Harvard, NASA, ESA, Pan-STARRS e outros seguem os termos de cada um. As estrelas do globo da Testemunha são do catálogo Hipparcos, da ESA, que não permite uso comercial (CC BY-NC 3.0 IGO). A base precisa dizer o que é de quem. O código continua em Apache 2.0.
 - **O MPC verifica quem envia.** Sem essa verificação, ele não processa achados em arquivos públicos. É um pedido do dono, com antecedência. Ver [asteroids.md](research/asteroids.md).
 - **PR aberto pelo robô espera um clique.** Com o token padrão do Actions, os testes desse PR ficam parados até alguém com acesso clicar em "Approve workflows to run" ([regra do GitHub](https://docs.github.com/en/actions/concepts/security/github_token)).

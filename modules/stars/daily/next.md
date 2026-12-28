@@ -2,7 +2,7 @@
 
 Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 18 stories ready make 24, so 36 are missing. Here are 37, one line each, in groups by idea with 8 at most. That is only one to spare, and some will not have good photos, so new ideas are welcome.
 
-The first idea, a star that lights up and goes out, is full with 8: `bt-mon`, `cz-ori`, `v0384-gem`, `w-aur` and four of the six examples of the page. The other two examples are explosions, and count in that group. Names that are gone are never used again: `al-mon`, `asas-j065158-1452-0`, `cc-cnc`, `dt-aur`, `eu-ori`, `fz-gem`, `gz-cnc`, `ty-lep`, `v0631-mon`, `v0653-ori`, `v1258-tau` and `x-leo`.
+The first idea, a star that lights up and goes out (`star-that-fades`), is full with 8: `bt-mon`, `cz-ori`, `v0384-gem`, `w-aur` and four of the six examples of the page. The other two examples are explosions, and count in that group. Names that are gone are never used again: `al-mon`, `asas-j065158-1452-0`, `cc-cnc`, `dt-aur`, `eu-ori`, `fz-gem`, `gz-cnc`, `ty-lep`, `v0631-mon`, `v0653-ori`, `v1258-tau` and `x-leo`.
 
 The Sun is told here. Venus in front of the Sun belongs to Planets.
 
@@ -10,7 +10,7 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## Clouds that look like something
 
-Ready: `horse-in-the-sky`, `towers-of-dust`.
+`idea`: `cloud-shape`. Ready: `horse-in-the-sky`, `towers-of-dust`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Ready: `horse-in-the-sky`, `towers-of-dust`.
 
 ## Stars that exploded
 
-Ready: `star-that-blew-up`, `broken-star`.
+`idea`: `star-that-explodes`. Ready: `star-that-blew-up`, `broken-star`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Ready: `star-that-blew-up`, `broken-star`.
 
 ## Tricks of light
 
-Ready: `flash-in-the-dust`.
+`idea`: `trick-of-light`. Ready: `flash-in-the-dust`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -45,7 +45,7 @@ Ready: `flash-in-the-dust`.
 
 ## Stars that move
 
-Ready: `stars-that-race`, `baby-star-spits`.
+`idea`: `star-that-moves`. Ready: `stars-that-race`, `baby-star-spits`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ Ready: `stars-that-race`, `baby-star-spits`.
 
 ## The Sun
 
-Ready: `smiling-sun`, `bite-out-of-the-sun`.
+`idea`: `the-sun`. Ready: `smiling-sun`, `bite-out-of-the-sun`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ Ready: `smiling-sun`, `bite-out-of-the-sun`.
 
 ## The face of a star
 
-Ready: `star-that-lost-its-light`, `star-that-boils`.
+`idea`: `face-of-a-star`. Ready: `star-that-lost-its-light`, `star-that-boils`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Ready: `star-that-lost-its-light`, `star-that-boils`.
 
 ## Families of stars
 
-Ready: `ball-of-stars`.
+`idea`: `family-of-stars`. Ready: `ball-of-stars`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ Ready: `ball-of-stars`.
 
 ## What a star breathes out
 
-Ready: `star-in-a-cocoon`, `last-breath`.
+`idea`: `breath-of-a-star`. Ready: `star-in-a-cocoon`, `last-breath`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |

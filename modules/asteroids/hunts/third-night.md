@@ -64,18 +64,30 @@ as in `hunts/adopt-10.md`, compare with 48 empty places 20 to 250 arcseconds nor
 
 The loose reports of the Minor Planet Center and the orbits of all known asteroids are searched again, now with a much narrower orbit. Nothing is sent to anyone.
 
+## Added after the look at the first line, before the second
+
+The search of December ended after this rule was public, and it left **two** dots, not one. Everything above was built on the first. The second is at RA 100.6505, Dec +22.1351, moves 29.65
+arcseconds an hour west and 1.27 north, magnitude 23.0. We now test it in the same two photos with the same program, the same limits and the same controls, and with nothing else changed. Its line crosses
+sky that the first test partly saw, so this is not a fresh look. The words for the result are the same.
+
+The result is at the end.
+
 ## What came out
 
-**Not found on 30 January 2020, from Chile.** 85% of the orbits fall on a chip and 35 of the 53 fakes there came back (66%), so this look had a 56% chance of seeing it. Around the brightness we expected
+**30 January 2020, from Chile, first dot: not confirmed.** Three readings, in this order:
+
+1. *By the rule as it was published,* nothing passes. The only dot on the line was taken for the known asteroid 2015 RJ230, by a mistake of ours in point 5. We took "three times the error SkyBoT gives" without
+   a ceiling, and the error of 2015 RJ230 is 85 degrees. It was 1.8 degrees away.
+2. *With a ceiling of 60 arcseconds,* added after the look, one dot passes: RA 92.9366, Dec +22.3885, magnitude 23.2, signals 8.6 and 7.8. The wrong lines give 5 such dots in 20, or 0.25 a line. That is
+   above the 0.2 of the rule, so the words are "we cannot tell yet".
+3. *Outside the rule,* we looked at the place. It is a wide smudge beside a star, and it is in the same place in the photos of Pan-STARRS from years before (r, i and z filters). Something that was already there years before is
+   not our asteroid. Its motion also misses the one of the orbit by 0.28 arcseconds, more than three times its error.
+
+So nothing on the line can be the candidate. 85% of the orbits fall on a chip and 35 of the 53 fakes there came back (66%), so this look had a 56% chance of seeing it. Around the brightness we expected
 (22.5 to 23.4) 20 of 24 fakes came back. This counts against the candidate, or against the December dot being the same thing. It does not settle it.
 
 - **Gate:** 168 of the 187 known asteroids came back (90%, the gate was 80%), down to magnitude 22.5.
-- **One dot passes the numbers of the rule, and it is not an asteroid.** RA 92.9366, Dec +22.3885, magnitude 23.2, signals 8.6 and 7.8. In the picture it is a wide smudge beside a star, in both photos: a faint
-  galaxy. Its motion misses the one of the orbit by 0.28 arcseconds, inside the 0.3 we allowed but more than three times its own error. The wrong lines give 5 such dots in 20, or 0.25 a line, so by the
-  rule one of these means nothing by itself.
 - **The wrong way:** 1 dot passes there, where we wrote that nothing would.
-- **A mistake of ours, fixed after the look.** Point 5 of the rule took "three times the error SkyBoT gives" without a ceiling. 2015 RJ230 has an error of 85 degrees, so the program called this
-  dot 2015 RJ230, which is 1.8 degrees away. Now the ceiling is 60 arcseconds, and the dot counts as unknown. The other numbers did not change.
 
 **18 December 2019, from Palomar: this says nothing.** The 39 photos add up to a signal of 3.8, where 4.1 was expected from their noise. But 29 of the 48 empty places shine more than that, up to 77: the
 line runs close to the bright stars that ruined part of the search of December. The same number would come out with no asteroid at all.

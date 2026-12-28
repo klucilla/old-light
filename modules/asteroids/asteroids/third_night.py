@@ -22,6 +22,7 @@ from .orbit import look as seen_from
 
 # ---- Fixed before any of these photos was opened ----
 DECEMBER = Dot(2458836.820909, 100.86145, 22.13893, -30.16, 1.24)  # what the search of 19 December 2019 found
+SECOND = Dot(2458836.820909, 100.65053, 22.13511, -29.65, 1.27)  # the other dot of that search
 RED = (22.5, 22.8)  # magnitude in the red filter in January and in December
 FIELD, CCD, QUADRANT, NIGHT = 564, 15, 2, 2458835.5  # 18 December 2019
 SIDE = 800  # arcseconds of each cut
@@ -112,10 +113,10 @@ def palomar() -> list[dict]:
     return json.loads(file.read_text("utf8"))
 
 
-def ours():
-    orbits, chi = cloud(CANDIDATE, DECEMBER)
-    far = places(orbits[:1], CANDIDATE.jd, [CANDIDATE.jd, DECEMBER.jd])[0]
-    size = float(np.mean([m - bright(f[2], f[3], jd)[0] for m, f, jd in zip(RED, far, (CANDIDATE.jd, DECEMBER.jd))]))
+def ours(december: Dot = DECEMBER, red=RED):
+    orbits, chi = cloud(CANDIDATE, december)
+    far = places(orbits[:1], CANDIDATE.jd, [CANDIDATE.jd, december.jd])[0]
+    size = float(np.mean([m - bright(f[2], f[3], jd)[0] for m, f, jd in zip(red, far, (CANDIDATE.jd, december.jd))]))
     return orbits, chi, size
 
 

@@ -3,6 +3,7 @@
     uv run --group build python -m asteroids.chile fetch   # two files, 334 MB each
     uv run --group build python -m asteroids.chile gate    # known asteroids only, away from the line. Used to try the program out
     uv run --group build python -m asteroids.chile look    # the line, the fakes, the wrong lines and the wrong way
+    uv run --group build python -m asteroids.chile second  # the same, from the other dot of December
 
 The rule is in hunts/third-night.md. Stars stay, asteroids move by about two pixels between the two photos.
 """
@@ -17,7 +18,7 @@ import numpy as np
 from . import fetch
 from .adopt import offsets, shifted
 from .orbit import CANDIDATE
-from .third_night import DECEMBER, NEAR, SEED, SHOTS, bright, cloud, ours, places
+from .third_night import DECEMBER, NEAR, RED, SECOND, SEED, SHOTS, bright, cloud, ours, places
 
 # ---- Fixed before any of the two photos was downloaded ----
 FILES = ["db3be0cbab3d543c8963430d1afa9cf7", "031f26079e287457c1601686e9ab00f9"]
@@ -216,13 +217,15 @@ def listed() -> list[dict]:
     return json.loads(path.read_text("utf8"))
 
 
-def line():
-    """The 3,000 orbits: place in the first photo, motion to the second and brightness."""
-    path = FOLDER / "line.npz"
+def line(second=False):
+    """The 3,000 orbits: place in the first photo, motion to the second and brightness. `second` starts from the other dot of December."""
+    path = FOLDER / ("line-second.npz" if second else "line.npz")
     if not path.exists():
         FOLDER.mkdir(parents=True, exist_ok=True)
-        size = ours()[2]
-        orbits, _ = cloud(CANDIDATE, DECEMBER, n=ORBITS)
+        december, red = (SECOND, (22.5, 23.0)) if second else (DECEMBER, RED)
+        size = ours(december, red)[2]
+        orbits, chi = cloud(CANDIDATE, december, n=ORBITS)
+        print(f"chi squared {chi:.1f}, H in red {size:.1f}")
         p = places(orbits, CANDIDATE.jd, SHOTS, "ctio")
         np.savez(path, orbits=orbits, places=p[:, 0, :2], moves=offsets(p[:, 1, :2], p[:, 0, :2]), mags=size + bright(p[:, 0, 2], p[:, 0, 3], SHOTS[0]))
     d = np.load(path)
@@ -282,8 +285,8 @@ def gate() -> None:
     print(f"gate: {sum(good)} of {len(good)}")
 
 
-def look() -> None:
-    _, sky, moves, mags = line()
+def look(second=False) -> None:
+    _, sky, moves, mags = line(second)
     g = np.random.default_rng([SEED, 9])
     known_ones, result = listed(), {"line": [], "wrong": [[] for _ in WRONG], "back": [], "fakes": []}
     chosen, inside = g.choice(len(sky), FAKES, replace=False), np.zeros(len(sky), bool)
@@ -335,7 +338,7 @@ def look() -> None:
         near = [o["name"] for far, o in d if far < max(KNOWN, min(3 * o["error"], LOST)) and np.abs(np.array(o["move"]) - m["move"]).max() < MOVE]
         m["known"] = near[0] if near else None
     result["inside"] = float(inside.mean())
-    (FOLDER / "result.json").write_text(json.dumps(result, indent=1), "utf8")
+    (FOLDER / ("result-second.json" if second else "result.json")).write_text(json.dumps(result, indent=1), "utf8")
     free = [m for m in result["line"] if not m["known"]]
     print(f"{inside.mean():.0%} of the orbits are inside a chip; fakes back: {sum(f[1] for f in result['fakes'])} of {len(result['fakes'])}")
     print("on the line:", len(result["line"]), "of which known", len(result["line"]) - len(free))
@@ -346,4 +349,4 @@ def look() -> None:
 
 
 if __name__ == "__main__":
-    {"fetch": download, "gate": gate, "look": look}[sys.argv[1]]()
+    {"fetch": download, "gate": gate, "look": look, "second": lambda: look(second=True)}[sys.argv[1]]()

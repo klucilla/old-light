@@ -91,8 +91,8 @@ uv run --group build python -m asteroids.second_night search
 | Signal in the night, and in each half | 12.8 (9.9 and 8.0) | 12.8 (4.2 and 12.1) |
 | Where it is | edge of CCD 15, a noisy place | beside a very bright star, a ruined place |
 
-**The search itself worked.** It found 26 of the 27 known asteroids brighter than 22 that cross the area (96%, the gate was 90%; Kayor was missed), 21 of 21 fakes at magnitude 22.5 and
-19 of 20 at 23.0.
+**The search itself worked.** It found 26 of the 27 known asteroids brighter than 22 that cross the area (96%, the gate was 90%; Kayor was missed), all 20 fakes at magnitude 22.5 and
+19 of 20 at 23.0. (One at 22.5 sits on the border of two squares, and the program printed it twice, as 21 of 21.)
 
 **Part of the area is ruined, and the controls say so.** Very bright stars leave light in six of the 21 squares. Everything that passes the rule:
 

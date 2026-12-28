@@ -25,7 +25,8 @@ def device():
         adapter = wgpu.gpu.request_adapter_sync(power_preference="high-performance")
         if adapter is None or adapter.info["adapter_type"] == "CPU":
             return None
-        return adapter.request_device_sync()
+        most = {k: adapter.limits[k] for k in ("max-storage-buffer-binding-size", "max-buffer-size")}  # a night of whole squares is large
+        return adapter.request_device_sync(required_limits=most)
     except (ImportError, RuntimeError, OSError):
         return None
 
@@ -96,8 +97,11 @@ class Card:
             self.round(len(part), floor)
             self.run("search", {0: self.job, 2: self.soft, 3: self.order, 4: self.shifts, 5: self.hits}, len(part))
             count = int(np.frombuffer(queue.read_buffer(self.hits, 0, 4), "u4")[0])
-            if count > ROOM:
-                raise RuntimeError(f"{count} hits do not fit in the list")
+            if count > ROOM:  # too much light at once: the same speeds again, a few at a time
+                if len(part) == 1:
+                    raise RuntimeError(f"{count} hits do not fit in the list")
+                found += self.above(speeds[i : i + at_once], hours, dx, dy, floor, max(1, len(part) // 4))
+                continue
             if count:
                 for h in np.frombuffer(queue.read_buffer(self.hits, 4, HIT.itemsize * count), HIT):
                     vx, vy = speeds[i + h["speed"]]

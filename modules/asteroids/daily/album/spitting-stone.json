@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "strange-ground",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2018-12-02",
+   "raw": "https://www.nasa.gov/wp-content/uploads/2020/09/asteroid20200909-main-16.jpg",
+   "box": [
+    0.15,
+    0,
+    0.85,
+    1
+   ],
+   "phrase": {
+    "en": "A spacecraft arrived at a pile of stones that floats in space.",
+    "pt": "Uma nave chegou a um monte de pedras que flutua no espaço."
+   },
+   "alt": {
+    "en": "A grey world shaped like a spinning top, covered with stones",
+    "pt": "Um mundo cinza com forma de pião, coberto de pedras"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://www.nasa.gov/solar-system/why-is-asteroid-bennu-ejecting-particles-into-space/",
+    "credit": "NASA/Goddard/University of Arizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2019-01-06",
+   "raw": "https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA23554.jpg",
+   "box": [
+    0.08,
+    0.1,
+    0.72,
+    0.92
+   ],
+   "phrase": {
+    "en": "A month later, bright specks were leaving it. They were not stars.",
+    "pt": "Um mês depois, saíam pontinhos brilhantes dela. Não eram estrelas."
+   },
+   "alt": {
+    "en": "Half of a rocky world, lit from below, with many specks flying away to the left",
+    "pt": "Metade de um mundo de pedra, iluminado por baixo, com muitos pontinhos voando para a esquerda"
+   },
+   "source": {
+    "name": "NASA/JPL, OSIRIS-REx",
+    "url": "https://science.nasa.gov/photojournal/asteroid-bennu-particles/",
+    "credit": "NASA/Goddard/University of Arizona/Lockheed Martin"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2019-01-19",
+   "raw": "https://www.nasa.gov/wp-content/uploads/2019/03/3_lauretta_bennu_particle_jets_0.jpg",
+   "box": [
+    0.2,
+    0.3,
+    0.6,
+    0.98
+   ],
+   "phrase": {
+    "en": "Two weeks more, and it did it again.",
+    "pt": "Mais duas semanas, e ela fez de novo."
+   },
+   "alt": {
+    "en": "The edge of a dark rocky world, with bright specks flying away from its tip",
+    "pt": "A beirada de um mundo escuro de pedra, com pontinhos brilhantes voando para longe da ponta"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://www.nasa.gov/news-release/nasa-mission-reveals-asteroid-has-big-surprises/",
+    "credit": "NASA/Goddard/University of Arizona/Lockheed Martin"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why does this rock spit little stones?",
+  "pt": "Por que esta pedra cospe pedrinhas?"
+ },
+ "how": [
+  {
+   "en": "The Sun heats it by day and the night freezes it. Stones that heat and cool crack, and small pieces jump off. Tiny grains that fall from space may help too. Nobody is sure yet which one does more.",
+   "pt": "O Sol esquenta a pedra de dia, e a noite congela. Pedra que esquenta e esfria racha, e pedacinhos pulam para fora. Grãozinhos que caem do espaço também podem ajudar. Ninguém sabe ainda ao certo qual dos dois faz mais."
+  },
+  {
+   "en": "The rock is the asteroid Bennu. The largest piece seen was about 10 cm wide, and the fastest flew at 3 metres per second. In the biggest burst there were about 200. Some went around Bennu and fell back.",
+   "pt": "A pedra é o asteroide Bennu. O maior pedaço visto tinha uns 10 cm, e o mais rápido voou a 3 metros por segundo. Na maior das vezes foram uns 200. Alguns deram a volta em Bennu e caíram de novo."
+  },
+  {
+   "en": "The photos are from the OSIRIS-REx spacecraft. The first one joins 12 photos. In the other two, NASA joined a short photo, which shows the rock, with a long one, which shows the little stones. We only cut the photos and changed their size.",
+   "pt": "As fotos são da sonda OSIRIS-REx. A primeira junta 12 fotos. Nas outras duas, a NASA juntou uma foto curta, que mostra a pedra, com uma longa, que mostra as pedrinhas. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "comet-up-close",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2010-10",
+   "phrase": {
+    "en": "From far away, it was a ball of mist among the stars.",
+    "pt": "De longe, era uma bola de névoa no meio das estrelas."
+   },
+   "alt": {
+    "en": "A round misty light among many small stars",
+    "pt": "Uma luz redonda e enevoada no meio de muitas estrelinhas"
+   },
+   "source": {
+    "name": "NASA, EPOXI",
+    "url": "https://images.nasa.gov/details/PIA13547",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2010-11-04",
+   "phrase": {
+    "en": "Inside the mist there was a stone with a thin waist.",
+    "pt": "Dentro da névoa havia uma pedra de cintura fina."
+   },
+   "alt": {
+    "en": "A grey stone with two round ends and a smooth middle",
+    "pt": "Uma pedra cinza com duas pontas redondas e o meio liso"
+   },
+   "source": {
+    "name": "NASA, EPOXI",
+    "url": "https://images.nasa.gov/details/PIA13579",
+    "credit": "NASA/JPL-Caltech/UMD"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2010-11-04",
+   "phrase": {
+    "en": "One minute later, from the other side: something comes out of the tip.",
+    "pt": "Um minuto depois, do outro lado: alguma coisa sai da ponta."
+   },
+   "alt": {
+    "en": "A long grey stone, standing at an angle, with bright jets at the lower end",
+    "pt": "Uma pedra cinza e comprida, inclinada, com jatos brilhantes na ponta de baixo"
+   },
+   "source": {
+    "name": "NASA, EPOXI",
+    "url": "https://images.nasa.gov/details/PIA13600",
+    "credit": "NASA/JPL-Caltech/UMD"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why is this stone smoking?",
+  "pt": "Por que esta pedra solta fumaça?"
+ },
+ "how": [
+  {
+   "en": "It is not smoke. It is a comet, made of ice and dust. When the Sun heats it, the ice turns into gas and leaves in jets, taking dust and bits of ice along.",
+   "pt": "Não é fumaça. É um cometa, feito de gelo e poeira. Quando o Sol esquenta, o gelo vira gás e sai em jatos, levando junto poeira e pedacinhos de gelo."
+  },
+  {
+   "en": "The comet is Hartley 2. In it, the gas that pushes the jets is carbon dioxide, the same one that makes the bubbles in soda.",
+   "pt": "O cometa é o Hartley 2. Nele, o gás que empurra os jatos é o gás carbônico, o mesmo que faz as bolhas do refrigerante."
+  },
+  {
+   "en": "The photos are from the EPOXI mission of NASA. The first one is from the approach, in October 2010. The other two are from 4 November 2010, one minute apart, from 816 and 849 km away. We only cut the photos and changed their size.",
+   "pt": "As fotos são da missão EPOXI, da NASA. A primeira é da chegada, em outubro de 2010. As outras duas são de 4 de novembro de 2010, com um minuto entre elas, a 816 e a 849 km de distância. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

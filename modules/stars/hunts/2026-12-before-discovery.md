@@ -1,6 +1,6 @@
 # Hunt 2: supernovae on a plate before anybody noticed
 
-**Where it stands, 27 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One weak candidate, SN 1986G: a faint smudge on a single plate. Nothing is sent to anybody until a second photo confirms it. The results are [below](#result-of-the-first-22). The 10-day and 30-day groups are still to do.
+**Where it stands, 27 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One weak candidate, SN 1986G: a faint smudge on a single plate. Nothing is sent to anybody until a second photo confirms it. We [looked for one](2026-12-second-photo-1986g.md) in ten archives and found none. The results are [below](#result-of-the-first-22). The 10-day and 30-day groups are still to do.
 
 **The rule. Written on 27 December 2026, before opening any plate.** What had been seen until then: the list of supernovae, the dates and depths of the plates, the first published measurements of eight of the supernovae (1895B, 1937C, 1939A, 1939B, 1939C, 1940B, 1941A, 1950B), and four rows of the Asiago catalogue. No picture.
 
@@ -106,7 +106,7 @@ Plate dsb01964, middle of the exposure on 2 May 1986 at 11:09 UT, shows a faint 
 - **Same shape as a star.** Round, 3.7 by 4.0 pixels. The later one has 4.0 by 4.2.
 - **It fits the light curve.** On our scale the later image stands as high as stars of B 13.5, when the published curve gives about 12.7: the dust lane and the colour push our scale by 0.8. With the same push, the image of 2 May is near 13.4, with an uncertainty of about half a magnitude. That is what a supernova on the rise to 13.23 should show. This is a check, not a measurement to use.
 - **Not an asteroid.** SkyBoT has 11 known ones within a degree. The nearest is 18 arcminutes away and the brightest has magnitude 19.9.
-- **The date is right.** Plate dsb01960, from the same night, shows four asteroids (Diana, Tercidina, Dejopeja and Sophrosyne) within 6 arcseconds of their places on 2 May, and not at their places of the day before or after. Two others that we tried, Boliviana and Hypatia, are not seen on any of the three days, probably too faint for the plate. The plate itself, dsb01964, has no asteroid to test: its date rests on being four numbers and two hours later in the same series.
+- **The date is right.** Plate dsb01960, from the same night, shows four asteroids (Diana, Tercidina, Dejopeja and Sophrosyne) within 6 arcseconds of their places on 2 May, and not at their places of the day before or after. Two others that we tried, Boliviana and Hypatia, are not seen on any of the three days, probably too faint for the plate. The plate itself, dsb01964, has no asteroid to test: its date rests on being four numbers and two hours later in the same series, and on its paper envelope, where the observer wrote 2 May 1986, 10:54 to 11:24 UT.
 - **Was it already there?** Nothing on 15 April, when the supernova would show down to about B 14.2 (stars show down to 15.0, moved by the same 0.8). Evans saw nothing brighter than 15.5 by eye on [24.55 April](https://www.cbat.eps.harvard.edu/iauc/04200/04254.html).
 
 It is **weak** in the words of the rule: one plate of the window. We also asked the archive for any other plate of that place from 28 April to 3 May, measured or not. There is none.
@@ -148,7 +148,7 @@ The zero is kinder than the truth. Of the 9 plates that pass, the eye threw out 
 
 - **SN 1985L:** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
 - **SN 1983U:** Barbon et al. 1989, Tsvetkov 1988, Pronik 1986 and De Robertis and Pinto 1985. We read the circulars 3886 to 3934: none has an earlier image.
-- **SN 1986G:** the visual estimates of amateur groups (AAVSO, RASNZ), the notes of the plate itself, and Leibundgut's thesis of 1988. Papers after 1995 were searched by their summary only.
+- **SN 1986G:** the visual estimates of amateur groups (AAVSO, RASNZ), the logbook of the plate (its envelope was read: no note about the galaxy), and Leibundgut's thesis of 1988. Papers after 1995 were searched by their summary only.
 - **Miller 2014, *The 100 year DASCH Transient Search*:** we know only the title and the summary's existence, not a list of what it found.
 - Circulars 683, 737, 774, 789, 1018, 1161 and 1453 are not online. None is about the five above.
 

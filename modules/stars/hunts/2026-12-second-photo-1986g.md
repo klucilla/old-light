@@ -1,5 +1,7 @@
 # A second photo of SN 1986G
 
+**Where it stands, 28 December 2026:** no second photo in the lists we could read, and none that knocks the claim down. SN 1986G stays a weak candidate, and nothing is sent. The result is [at the end](#the-result).
+
 **The rule. Written on 28 December 2026, before asking any archive about this place and these dates.** Until then we had only checked which archives answer.
 
 [Hunt 2](2026-12-before-discovery.md) found a faint smudge where SN 1986G appeared, on Harvard plate dsb01964, of 2 May 1986 at 11:09 UT. One smudge on one plate can be a flaw. This search tries to confirm it or knock it down.
@@ -31,3 +33,37 @@ A photo from 2.0 to 3.4 May that would show a star of magnitude 14.5 at that pla
 ## What decides nothing
 
 A plate that exists only as glass, or only as a line in a list. We write down its number and where it is kept, and the owner decides if somebody should be asked. We do not write to anybody.
+
+---
+
+## The result
+
+Written after the search. The rule above did not change.
+
+**No archive we could read lists a second photo of that place from 1 May to 3 May at 12:00 UT.** So nothing confirms the smudge, and nothing knocks it down. The [table](2026-12-second-photo-1986g.csv) says how each archive was asked.
+
+- **Six lists say no:** Harvard, the UK Schmidt, the ESO Schmidt, Kiso and the north, APPLAUSE and GAVO.
+- **Four could not be asked:** the plates of the Anglo-Australian Telescope, the Canadian archive, the raw data of ESO, and the plates of ESO's 40 cm, CTIO and Uppsala's southern station.
+
+### The nearest miss
+
+UK Schmidt plate B 11090 covers the galaxy in blue light. By the catalogue it began on 3 May at 16:25 UT, four and a half hours after Robert Evans found the supernova. It is outside the window, so it does not count.
+
+The [discovery circular](https://www.cbat.eps.harvard.edu/iauc/04200/04208.html) measures a UK Schmidt exposure of 3.605 May, which is 14:31 UT. The catalogue has no plate of this galaxy at that hour. Either one of the two times is wrong or there was another exposure that is not in the list. So a "no" from this list is good, but not perfect.
+
+### Two plates worth asking about
+
+David Malin's colour picture of this galaxy used Anglo-Australian Telescope plates 2462 and 2472, taken [when the supernova "had just appeared"](https://web.archive.org/web/2010/http://www.aao.gov.au/images/captions/aat007.html). The [table of exposures](https://web.archive.org/web/20050715223211/http://www.aao.gov.au/images/general/aat_table_1_24.html) gives 90 and 85 minutes, but no date. They are most likely from after 3 May. Whoever keeps the logbook of that telescope can say. The owner decides if somebody should be asked.
+
+### What we learned about our own plate
+
+Harvard photographed the paper envelope of dsb01964. In handwriting it says 2 May 1986, from 10:54 to 11:24 UT, observer M. Clark, sky hazy. This is a second source for the date, besides the asteroids. Haze would also dim the stars and the supernova alike, so it does not explain the smudge.
+
+Everything else from that night, plates dsb01959 to dsb01963, points somewhere else. There is no second glass from Harvard to look for.
+
+### What was not read
+
+- The logbooks of the Anglo-Australian Telescope, CTIO, Uppsala's southern station and ESO's 40 cm telescope.
+- Photos by amateurs. Centaurus A was high in the southern sky in those nights, and somebody may have a negative.
+
+**Files:** `cache/` holds the raw lists and stays out of the repository. The UK Schmidt list is [here](https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html).

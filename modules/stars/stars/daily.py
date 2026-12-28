@@ -403,7 +403,7 @@ WHAT = {
 # The questions of each kind, with the answer that opens "How do we know?". Each one is asked once, in the archive or here. When a kind has none left, its stars are passed over; when no kind has, the archive gives the story.
 ASKS = {
     "mira": [
-        ({"en": "Will our Sun be like this one day?", "pt": "O nosso Sol vai ficar assim um dia?"}, {"en": "Yes, in about five billion years: old, red and swollen.", "pt": "Vai, daqui a uns cinco bilhões de anos: velho, vermelho e inchado."}),
+        ({"en": "How big can a star get?", "pt": "De que tamanho uma estrela pode ficar?"}, {"en": "A star like this one can be so big that, in the place of our Sun, it would reach the Earth.", "pt": "Uma como esta pode ser tão grande que, no lugar do nosso Sol, chegaria até a Terra."}),
         ({"en": "Who painted this star red?", "pt": "Quem pintou esta estrela de vermelho?"}, {"en": "Old age did: it swelled and cooled, and a cooler star shines red.", "pt": "A velhice: ela inchou e esfriou, e estrela mais fria brilha vermelha."}),
         ({"en": "Could we live near this star?", "pt": "Dava para morar perto desta estrela?"}, {"en": "It would be hard: its light changes so much that no season would be like the last.", "pt": "Seria difícil: a luz dela muda tanto que nenhuma estação seria igual à outra."}),
     ],
@@ -411,8 +411,8 @@ ASKS = {
         ({"en": "Do stars steal?", "pt": "Estrela rouba?"}, {"en": "Some do, and this is one of them.", "pt": "Algumas roubam, e esta é uma delas."}),
         ({"en": "What happens when a star eats too much?", "pt": "O que acontece quando uma estrela come demais?"}, {"en": "It flashes.", "pt": "Ela dá um clarão."}),
     ],
-    "nova": [({"en": "How many times can a star blow up?", "pt": "Quantas vezes uma estrela pode explodir?"}, {"en": "One like this, many times, but it can take thousands of years between one and the next.", "pt": "Uma como esta, muitas vezes, mas pode levar milhares de anos entre uma e outra."})],
-    "pair": [({"en": "Can a giant and a dwarf live together?", "pt": "Um gigante e um anão podem morar juntos?"}, {"en": "Yes, and these two do.", "pt": "Podem, e estes dois moram."})],
+    "nova": [({"en": "Can a dead star wake up?", "pt": "Uma estrela morta pode acordar?"}, {"en": "This one did.", "pt": "Esta acordou."})],
+    "pair": [({"en": "Can a tiny star bother a giant one?", "pt": "Uma estrela pequenina pode incomodar uma gigante?"}, {"en": "Yes: the small one here takes gas from the giant.", "pt": "Pode: aqui a pequena tira gás da gigante."})],
     "soot": [({"en": "Can a star get dirty?", "pt": "Uma estrela pode ficar suja?"}, {"en": "Yes, with soot, like a chimney.", "pt": "Pode, de fuligem, como uma chaminé."})],
 }
 
@@ -488,7 +488,7 @@ def words(choice: dict, archive: bool = False) -> dict:
          "pt": f"O círculo da última foto é da câmera ZTF, na Califórnia, em {said(days[2], 'pt')}, tirado dos alertas públicos dela pelo ALeRCE. Entre {said(mjd_day(base['mjd']), 'pt')} e essa noite, a estrela foi da magnitude {dot(base['mag'])} à {dot(seen['mag'])} na mesma cor: {much['pt']}. As estrelas em volta do círculo são uma foto mais antiga, o Digitized Sky Survey, feita com chapas de {FIELD[1]} a {FIELD[2]}."},
         {k: chosen[k] + colours[k] for k in chosen},
     ]
-    ask, answer = next((x for x in ASKS[star["family"]] if x[0]["en"] == choice.get("ask")), ASKS[star["family"]][0])
+    ask, answer = next((x for x in ASKS[star["family"]] if x[0]["en"] == choice["ask"]))
     how[0] = {k: f"{answer[k]} {how[0][k]}" for k in answer}
     photos = [plate(first, "before", days[0], old[0]), plate(second, "after", days[1], old[1]),
               {"when": "now", "file": "now.webp", "date": f"{days[2]}", "phrase": now,
@@ -584,6 +584,8 @@ def run(day: str, state: Path, out: Path) -> str:
     told, poor = (json.loads(f.read_text("utf-8")) if f.is_file() else [] for f in (state / "told.json", state / "poor.json"))
     again = next((t for t in told if t["day"] == day), None)
     if again:
+        if "ask" not in again:  # told before the questions were kept: another question would not be the same story
+            raise Nothing(f"{day} was already told, with a question that was not kept")
         choice = again | {"photos": drawn(again)}
     else:
         now = (dt.date.fromisoformat(day) - dt.date(1858, 11, 17)).days  # the alerts before this day, so the same day gives the same ones

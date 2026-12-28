@@ -1,6 +1,7 @@
 """The daily story, without the internet: every answer here is small and made up in the form the real ones have."""
 import datetime as dt
 import io
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -111,10 +112,10 @@ def test_the_look_at_one_plate():
     assert daily.look(sky(light=0), 417, 417)["strong"] < daily.CLEAR / daily.RATIO * 2
 
 
-def choice(kind="mira", up=True, lit_first=True, photos=True, days=300):
+def choice(kind="mira", up=True, lit_first=True, photos=True, days=300, ask=0):
     lit = {"plate": "mc00001", "solution": 0, "jd": 2425000.5 + (0 if lit_first else days), "limit": 16.0, "mag": 9.5, "scan": {"a": sky(), "x": 417.0, "y": 417.0}}
     dim = {"plate": "mc00002", "solution": 0, "jd": 2425000.5 + (days if lit_first else 0), "limit": 16.0, "mag": None, "scan": {"a": sky(light=0), "x": 417.0, "y": 417.0}}
-    c = {"star": star() | {"family": kind, "name": "ASASSN-V J060535.05+135854.2"}, "lit": lit, "dim": dim, "pool": 1137, "none": 11,
+    c = {"star": star() | {"family": kind, "name": "ASASSN-V J060535.05+135854.2"}, "lit": lit, "dim": dim, "pool": 1137, "none": 11, "ask": daily.ASKS[kind][ask][0]["en"],
          "change": daily.changed([point(NOW - 8, 14.3), point(NOW - 1, 13.8 if up else 16.9)], NOW)}
     if photos:
         first, second = (lit, dim) if lit_first else (dim, lit)
@@ -129,9 +130,10 @@ def test_every_wording_passes_the_robot(tmp_path):
     for kind in daily.WHAT:
         for up in (True, False):
             for lit_first in (True, False):
-                for archive in (True, False):
+                for archive, ask in itertools.product((True, False), range(len(daily.ASKS[kind]))):
                     for days in (2, 300, 20000):
-                        story = daily.words(choice(kind, up, lit_first, False, days), archive)
+                        story = daily.words(choice(kind, up, lit_first, False, days, ask), archive)
+                        assert story["question"] == daily.ASKS[kind][ask][0]
                         (tmp_path / "story.json").write_text(json.dumps(story | ({} if archive else {"day": DAY})), "utf-8")
                         robot.check(tmp_path, None if archive else DAY)
 
@@ -159,7 +161,7 @@ def test_a_photo_with_holes_is_not_shown():
 
 
 def test_an_eclipse_is_told():
-    said = lambda kind: daily.words(choice(photos=False) | {"star": star("Old Nova") | {"type": kind}})["how"][0]
+    said = lambda kind: daily.words(choice("nova", photos=False) | {"star": star("Old Nova") | {"type": kind}})["how"][0]
     assert "every 7.9 hours" in said("NA+EA")["en"] and "a cada 7,9 horas" in said("NA+EA")["pt"]
     assert "eclipse" not in said("NA")["en"]
 
@@ -212,6 +214,11 @@ def test_a_whole_day_and_the_same_day_again(quiet_net, tmp_path):
     assert all((one / f.name).read_bytes() == f.read_bytes() for f in two.iterdir()) and len(list(two.iterdir())) == 4
     with pytest.raises(daily.Nothing):  # the next day it is not told again, and there is no other
         daily.run("2026-12-29", tmp_path / "state", three)
+    rows = json.loads((tmp_path / "state" / "told.json").read_text("utf-8"))
+    del rows[0]["ask"]
+    (tmp_path / "state" / "told.json").write_text(json.dumps(rows), "utf-8")
+    with pytest.raises(daily.Nothing, match="not kept"):  # a day of before the questions were kept
+        daily.run(DAY, tmp_path / "state", three)
     assert not three.exists()
 
 

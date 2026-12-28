@@ -1,6 +1,6 @@
 # Hunt 4: the supernovae that could not be tested, with better places
 
-**Where it stands, 28 December 2026: no new point and no candidate.** On the 8 supernovae with a better place, no plate from before the discovery passes. SN 1917A moves out of "not tested", to "not there yet", with [a warning](#sn-1917a-the-only-one-that-moved). The other 7 stay not tested. The place was not what held them back. [The results](#what-we-found) come after the rule, which is as it was before we looked.
+**Where it stands, 28 December 2026: no new point and no candidate.** On the 8 supernovae with a better place, no plate from before the discovery passes. SN 1917A moves out of "not tested", to "not there yet", with [a warning](#sn-1917a-the-only-one-that-moved). The other 7 stay not tested. A better place was not enough for them. [The results](#what-we-found) come after the rule, which is as it was before we looked.
 
 **The rule. Written on 28 December 2026, before opening any plate at the new places.** The owner allowed one more try at the 61 supernovae that [hunt 2](2026-12-before-discovery.md) could not test, "with better positions and a new rule written first".
 
@@ -134,17 +134,19 @@ G. W. Ritchey found it on 19 July 1917. By the table of the rule it is **not the
 **The warning: this does not say that there was nothing there.** Two things we have to tell:
 
 - **There is a weak mark on the plate of 26 June, at the same spot.** It is a true peak, 3.9 times the noise, 2.0 arcseconds from the dot of 31 July. The cut is 5, and 10 of 400 other places of that plate are as high, when the rule allows 4. So it does not pass, and it is not a point, not even an undecided one. We do not measure it again with another cut: that would be choosing the rule after seeing the picture.
-- **The test of 31 July was easier than the others.** No plate of this camera from 1 to 15 years before is deep enough to compare with, so the step "higher than all the older plates" had nothing to check.
+- **The test of 31 July was easier than the others.** The plate of 26 June is the first one that this camera, mc, has of the place. The rule compares with older plates of the same camera, so the step "higher than all the older plates" had nothing to check. Another camera, i, has five plates from 12 to 15 years before that reach 15.2 to 15.5. The rule leaves them out, and we did not measure them: adding them now would be changing the rule after seeing the picture.
 
 No other Harvard plate can settle it. In the 13 months before the discovery, mc12979 is the only measured one that goes deeper than 13.2.
 
 **What was already known.** [Ritchey](https://ui.adsabs.harvard.edu/abs/1917PASP...29..210R) looked at the earlier photos of Mount Wilson, from 1910 to 30 June 1916, and there was no star there. We found nobody who mentions a photo of June 1917. But Harvard did look at its old plates in those weeks: [Bulletin 642](https://ui.adsabs.harvard.edu/abs/1917BHarO.642....1P) does it for two other stars. The bulletin about this one, number 641, we could not read. If the mark ever matters, that is the first thing to read.
 
+The contrast of each square of the picture is set on its own, so do not compare how dark the marks are from one to another. The numbers above do that.
+
 ### The 7 that stay not tested
 
 | | Plates of the window | Why | Faintest planted star that passes |
 | --- | --- | --- | --- |
-| 1983E | 3, none passes | None of the 4 later plates shows it. On them the method only goes down to 13.1 to 13.7 at that place, and the supernova was near 15 by then: too faint, not misplaced | 13.1, 13.9 and 14.0 |
+| 1983E | 3, none passes | None of the 4 later plates shows it. On them the method only goes down to 13.1 to 13.7 at that place, so they cannot say if the place is right | 13.1, 13.9 and 14.0 |
 | 1980L | 1, does not pass | The later plate does not show it. The mark that we knew is still there, 4.1 where the cut is 5 | None. The bright ones fail |
 | 1945A | 1 of 4, does not pass | The method is blind there, beside the bright NGC 5195. Plate i59037, with 5.1 at the old place, can no longer be tied to the stars when the cutout has the new centre: 5 stars where 6 are needed | None |
 | 1970J | 1, does not pass | No later plate, and the method is blind | None |
@@ -176,5 +178,5 @@ Better places changed 1 of 61. The two real walls are others. Most of these supe
 
 ### What was not read
 
-- **SN 1917A:** Harvard Bulletin 641, of 1917 (ADS refuses it). D. Hoffleit's notebook *Observations of supernovae*, of 1936, a scan without text that we did not open.
+- **SN 1917A:** Harvard Bulletin 641, of 1917 (ADS refuses it). D. Hoffleit's notebook *Observations of supernovae*, of 1936, a scan without text that we did not open. We also asked Gaia for faint stars at the place, and got no valid answer, so that is not checked.
 - **SN 1971R and SN 1968E:** circulars 2359 and 2061, not on the net.

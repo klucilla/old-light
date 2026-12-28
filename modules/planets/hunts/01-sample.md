@@ -55,7 +55,8 @@ Read on 28 December 2026, after the commit of the rule (fdaef82). [`01-sample.cs
 
 - **What it says:** the 302 verdicts stay. The share of hidden slips is between 0 and 11.6% (95%), so up to about 35 rows of the 302 could still have one.
 - **117 numbers** were compared in the 30 rows. The program that compares ran twice, and the two tables are equal.
-- **Not read:** CoRoT-2 Ab, number 29 of the draw. Its flag is the angle in Exoplanet.eu, 0.000094 arcseconds. The page cites no paper for it. With the orbit of the row, that angle needs a star at 299 parsecs, and the row says 213. None of the 8 papers that we opened prints a distance near 300. If we had called it "unknown", the result would be 1 in 31, still below the limit of the rule. Kepler-60 c, number 31, took its place.
+- **Not read:** CoRoT-2 Ab, number 29 of the draw. Its flag is the angle in Exoplanet.eu, 0.000094 arcseconds. The page cites no paper for it. With the orbit of the row, that angle needs a star at 299 parsecs, and the row says 213. None of the 8 papers that we opened prints a distance near 300, but the page lists about 127, and we did not open the others. Kepler-60 c, number 31, took its place.
+- **If that row were "unknown",** the result would be 1 in 30. That is exactly the most that the rule allows, and the range would go up to 17.2%.
 
 ## The draw did find a mistake of ours
 
@@ -79,4 +80,4 @@ These 5 planets went from "already known" to "mixed" in the two tables of the hu
 
 ## To repeat the draw
 
-`planets/sample.py` gives the same order today. The rows read because of the draw changed from `numbers` to `sample` in `01-sources-rest.csv`, and the program takes both.
+`planets/sample.py` gives the order. The 302 rows are frozen in [`01-sample-list.csv`](01-sample-list.csv), because the rows that were read changed from `numbers` to `sample` in `01-sources-rest.csv`.

@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2019-01-29",
+   "phrase": {
+    "en": "2019: on foot, you would cross this whole photo in 5 minutes.",
+    "pt": "2019: a pé, você atravessaria esta foto inteira em 5 minutos."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_058640_1985_RED/ESP_058640_1985_RED.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-02-18",
+   "phrase": {
+    "en": "So close that you can count the stones.",
+    "pt": "Tão perto que dá para contar as pedras."
+   },
+   "alt": {
+    "en": "Pale stones in rows between small ridges of sand",
+    "pt": "Pedras claras em fileiras entre pequenas dunas"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/EDE_0300_0693574115_433ECM_N0090000EDLC00300_0020LUJ",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-12-01",
+   "phrase": {
+    "en": "A castle of stones, with no king and no door.",
+    "pt": "Um castelo de pedras, sem rei e sem porta."
+   },
+   "alt": {
+    "en": "A mound of large rounded rocks",
+    "pt": "Um monte de grandes rochas arredondadas"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_0989_0754737892_054ECM_N0470000ZCAM03821_1100LMJ",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "What would you call this place?",
+  "pt": "Que nome você daria a este lugar?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 29 January 2019. It shows 400 metres of ground from side to side. It was taken in black and white. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. We fit the photo to the map that guided the landing. The point can be off by about 20 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 29 de janeiro de 2019. Ela mostra 400 metros de chão, de um lado ao outro. Ela foi tirada em preto e branco. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. Encaixamos a foto no mapa que guiou o pouso. O ponto pode errar por uns 20 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 13. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 13. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 1 December 2023, at 12:21 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. This one was chosen by eye.",
+   "pt": "Agora: foto de 1 de dezembro de 2023, às 12:21 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Esta foi escolhida a olho."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 22.17 km since it landed. The photo from orbit is 4 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 22,17 km desde o pouso. A foto da órbita é 4 anos mais velha do que a última."
+  }
+ ]
+}

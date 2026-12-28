@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2020-07-11",
+   "phrase": {
+    "en": "2020: an empty corner of Mars. Remember where the ring is.",
+    "pt": "2020: um canto vazio de Marte. Guarde bem onde está o anel."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_065431_1985_COLOR/ESP_065431_1985_COLOR.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-02-18",
+   "phrase": {
+    "en": "A cliff comes into view. Falling on it would be the end.",
+    "pt": "Um paredão aparece. Cair nele seria o fim."
+   },
+   "alt": {
+    "en": "A plain with craters and the edge of a cliff in the corner",
+    "pt": "Uma planície com crateras e a beira de um paredão no canto"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/EDE_0524_0713419234_211ECM_N0261222EDLC00523_0030LUJ",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2021-10-29",
+   "phrase": {
+    "en": "Pale stones, dark stones, and sand between them.",
+    "pt": "Pedras claras, pedras escuras, e areia no meio."
+   },
+   "alt": {
+    "en": "Pale flat rocks and darker boulders on sand",
+    "pt": "Rochas claras e planas e pedras mais escuras na areia"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_0246_0688780169_568ECM_N0072440ZCAM08268_1100LMJ",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why are they not all the same colour?",
+  "pt": "Por que elas não são todas da mesma cor?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 11 July 2020. It shows 600 metres of ground from side to side. Its colours include infrared, which our eyes do not see. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. We fit the photo to the map that guided the landing. The point can be off by about 20 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 11 de julho de 2020. Ela mostra 600 metros de chão, de um lado ao outro. As cores incluem o infravermelho, que o olho não vê. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. Encaixamos a foto no mapa que guiou o pouso. O ponto pode errar por uns 20 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 7. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 7. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 29 October 2021, at 12:50 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. This one was chosen by eye.",
+   "pt": "Agora: foto de 29 de outubro de 2021, às 12:50 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Esta foi escolhida a olho."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 2.66 km since it landed. The photo from orbit is 1 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 2,66 km desde o pouso. A foto da órbita é 1 anos mais velha do que a última."
+  }
+ ]
+}

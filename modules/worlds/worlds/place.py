@@ -18,7 +18,9 @@ from worlds import orbit, picture
 
 HERE = Path(__file__).parents[1] / "daily"
 X0, Y0, STEP, TOP = 4573663.250853, 1109693.140188, 6.0, 1800  # corner of the full map; TOP: first row we kept
-SIDE, LOOK, SURE = 1200, 420, 0.5  # metres fitted, metres searched, the weakest match we accept
+# metres fitted, metres searched, the weakest match we accept. Against 1,920 wrong places the best match was 0.16, and
+# the best was never more than 0.04 above the second, so 0.4 and 0.1 leave room on both sides
+SIDE, LOOK, SURE = 1200, 420, 0.4
 STAC = "https://stac.astrogeology.usgs.gov/api/collections/mro_hirise_uncontrolled_observations/items"
 CREDIT = "NASA/JPL-Caltech/UArizona"
 
@@ -113,7 +115,7 @@ def tone(ground: np.ndarray) -> np.ndarray:
     return cv2.cvtColor(out[..., 0].astype(np.uint8), cv2.COLOR_GRAY2BGR) if out.shape[2] == 1 else out[..., ::-1].astype(np.uint8)
 
 
-def before(lon: float, lat: float, items: list[dict], wide: float, side: float, angle: float, most: int = 6) -> dict | None:
+def before(lon: float, lat: float, items: list[dict], wide: float, side: float, angle: float, most: int = 8) -> dict | None:
     """The first photo of the list that fits the map and covers the whole piece, in colour when there is colour.
     When none covers it, a smaller piece. Never more than `most` photos, so a hard place does not take all day."""
     chart_ = chart()

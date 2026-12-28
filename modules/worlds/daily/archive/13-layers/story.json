@@ -1,0 +1,81 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2018-05-07",
+   "phrase": {
+    "en": "2018: from up here, nobody could tell what was inside the ring.",
+    "pt": "2018: lá de cima, ninguém sabia o que havia dentro do anel."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_055211_1985_COLOR/ESP_055211_1985_COLOR.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-02-18",
+   "phrase": {
+    "en": "The cap opens, and the robot sees its own shadow.",
+    "pt": "A tampa se abre, e o robô vê a própria sombra."
+   },
+   "alt": {
+    "en": "Flat ground with the shadow of the rover and a curved horizon",
+    "pt": "Chão plano com a sombra do robô e um horizonte curvo"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/FLR_0000_0666958220_664ECM_N0010052AUT_04096_00_2I3J",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-05-26",
+   "phrase": {
+    "en": "A stone in folds, like a blanket thrown on the ground.",
+    "pt": "Uma pedra em dobras, como um cobertor jogado no chão."
+   },
+   "alt": {
+    "en": "A large folded, layered rock",
+    "pt": "Uma grande rocha dobrada, em camadas"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_1871_0833043810_519ECM_N0881214ZCAM04386_1100LMJ",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "What bends a stone without breaking it?",
+  "pt": "O que dobra uma pedra sem quebrar?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 7 May 2018. It shows 600 metres of ground from side to side. Its colours include infrared, which our eyes do not see. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. We fit the photo to the map that guided the landing. The point can be off by about 20 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 7 de maio de 2018. Ela mostra 600 metros de chão, de um lado ao outro. As cores incluem o infravermelho, que o olho não vê. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. Encaixamos a foto no mapa que guiou o pouso. O ponto pode errar por uns 20 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 21. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 21. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 26 May 2026, at 14:11 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. This one was chosen by eye.",
+   "pt": "Agora: foto de 26 de maio de 2026, às 14:11 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Esta foi escolhida a olho."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 41.99 km since it landed. The photo from orbit is 8 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 41,99 km desde o pouso. A foto da órbita é 8 anos mais velha do que a última."
+  }
+ ]
+}

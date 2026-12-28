@@ -21,3 +21,19 @@ It chose a photo on 20 of the 60 days. I looked at the 20: all passed. But a pho
 - Test on the 60 days after those in the same draw, sols nobody opened. Each day uses the photos of three sols, up to 24 of them, spread in time.
 - I look at every winner. It passes if it is the landscape of Mars, sharp, with no piece of the rover in the part we show, nothing black or burnt, and it makes you want to know where that is.
 - The rule does not change after this test. If it does, the test starts again on other days.
+
+### Result
+
+Run twice, in separate processes, with the same answer both times.
+
+| | Days |
+| --- | --- |
+| Days in the test | 60 |
+| Days with a photo above the limit | 45 (35 from the colour camera, 10 from the wide one) |
+| Of those, passed when looked at | 44 |
+| Failed | 1: sol 293, a piece of the rover at the bottom |
+| Days with no photo, left to the archive | 15 |
+
+About 37 of the 44 are striking. The other 7 are plain slopes, such as sols 1408 and 1836: they pass, and they are not memorable. One person looked, the same one who wrote the rule, so read 44 of 45 as kind.
+
+The rule stays as it was. We did not patch it for sol 293, because then this would no longer be a test.

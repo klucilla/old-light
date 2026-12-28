@@ -66,7 +66,7 @@ uv run python -X utf8 -m worlds.shelf        # the 22 stories of the archive aga
 ```
 
 - **Now.** `photo.py` picks the photo with a fixed rule and no AI. The rule, its two tests and its one failure are in [daily/choice.md](daily/choice.md).
-- **Before.** The survey's position for each orbit photo is off by 110 to 340 metres. `place.py` fits the photo to the map that guided the landing, every time, and refuses a weak match. Two maps, of 25 cm and of 6 m per pixel, gave the same shift within about 15 m wherever the match was good. In six orbit photos taken after the landing (sols 6 to 406), the rover itself shows up less than 10 m from the point. That last check covers the first year of the route only.
+- **Before.** The survey's position for each orbit photo is off by 110 to 340 metres. `place.py` fits the photo to the map that guided the landing, every time, and refuses a weak match. In 1,920 tries at wrong places it accepted none: the best wrong match was 0.16, and the limit is 0.4. In nine orbit photos taken after the landing, between sols 6 and 1889, the rover itself shows up within 12 metres of the point. The page says 20, to be safe.
 - **The beam.** It comes from the attitude and the camera direction written in each photo. For 1,362 photos of the colour camera it agrees with the map's own heading: the middle 80% within 1 degree, the worst 5 degrees.
 - **After.** The landing was filmed by six cameras. The list dates these photos by the day they reached Earth, so they were picked by hand, once, and carry the day of the landing.
 - **New means new.** Only photos that reached Earth after the last story count. In a replay of 4 to 28 December 2026 this gave 6 stories in 25 days. The other days belong to the archive.

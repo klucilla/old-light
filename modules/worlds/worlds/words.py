@@ -107,8 +107,8 @@ def how(f: dict) -> list[dict[str, str]]:
             + " O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. Encaixamos a foto no mapa que guiou o pouso. O ponto pode errar por uns 20 metros.",
         ),
         both(
-            f"After: the landing of Perseverance, on 18 February 2021, filmed by its own cameras. We tell it in {f['chapters']} photos, one at a time. This is number {f['chapter']}. We adjusted the light and the colour.",
-            f"Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, filmado pelas câmeras dele mesmo. Contamos a chegada em {f['chapters']} fotos, uma de cada vez. Esta é a número {f['chapter']}. Acertamos a luz e a cor.",
+            f"After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in {f['chapters']} photos, one at a time. This is number {f['chapter']}. We adjusted the light and the colour.",
+            f"Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em {f['chapters']} fotos, uma de cada vez. Esta é a número {f['chapter']}. Acertamos a luz e a cor.",
         ),
         both(
             f"Now: taken on {new['en']}, at {f['clock'][:5]} by the clock of that place on Mars, by the {'navigation camera' if wide_camera else 'colour camera on the mast'}. It is a raw photo, as NASA receives it. "

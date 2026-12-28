@@ -306,21 +306,21 @@
   }
  },
  {
-  "name": "dusk",
+  "name": "split-stone",
   "photo": "ZL0_0614_0721436309_598ECM_N0301172ZCAM08621_0340LMJ",
   "arrival": "09-swing.webp",
   "wide": 2400,
   "phrase": {
-   "en": "Long shadows. The Sun is still low over this hill.",
-   "pt": "Sombras compridas. O Sol ainda está baixo sobre este morro."
+   "en": "One stone on this slope is split into pieces. Can you see it?",
+   "pt": "Nesta ladeira tem uma pedra partida em pedaços. Você achou?"
   },
   "alt": {
-   "en": "A slope with long shadows and a flat hill on the horizon",
-   "pt": "Uma encosta com sombras compridas e um morro plano no horizonte"
+   "en": "A stony slope with a split boulder in front and a flat hill on the horizon",
+   "pt": "Uma encosta de pedras, com uma rocha partida na frente e um morro plano no horizonte"
   },
   "question": {
-   "en": "Would you stay to see the Sun climb?",
-   "pt": "Você ficaria para ver o Sol subir?"
+   "en": "What breaks a stone where nobody lives?",
+   "pt": "O que quebra uma pedra onde não mora ninguém?"
   }
  },
  {
@@ -365,12 +365,12 @@
   "arrival": "11-crater-near.webp",
   "wide": 2400,
   "phrase": {
-   "en": "From up here you can see the valley the robot came from.",
-   "pt": "Daqui de cima dá para ver o vale de onde o robô veio."
+   "en": "From up here, the ground goes down until it disappears in the dust.",
+   "pt": "Daqui de cima, o chão desce até sumir na poeira."
   },
   "alt": {
-   "en": "A long slope with a hazy valley far below",
-   "pt": "Uma longa encosta com um vale enevoado lá embaixo"
+   "en": "A long slope and hazy ground far below",
+   "pt": "Uma longa encosta e, lá embaixo, um chão enevoado"
   },
   "question": {
    "en": "Is the best view on Mars from up here?",

@@ -7,12 +7,12 @@
    "file": "before.webp",
    "date": "1994",
    "phrase": {
-    "en": "Look at the blobs and at the thin white lines.",
-    "pt": "Olhe as bolinhas e as linhas brancas e finas."
+    "en": "Look at the bright blob. A thin line goes through it.",
+    "pt": "Olhe a bolinha brilhante. Uma linha fina passa por ela."
    },
    "alt": {
-    "en": "A row of glowing orange blobs on black, crossed by thin white upright lines.",
-    "pt": "Uma fila de bolinhas laranja e brilhantes no preto, cortada por linhas brancas finas, em pé."
+    "en": "Glowing orange and white blobs in a row, on black. A thin upright white line goes through the brightest one.",
+    "pt": "Bolinhas laranja e brancas, brilhantes, em fila, no preto. Uma linha branca fina, em pé, passa pela mais forte."
    },
    "source": {
     "name": "NASA/ESA Hubble Space Telescope",
@@ -25,12 +25,12 @@
    "file": "after.webp",
    "date": "2007",
    "phrase": {
-    "en": "Years later, every blob had moved to the right.",
-    "pt": "Anos depois, todas as bolinhas andaram para a direita."
+    "en": "Thirteen years later, the blob had run away from the line.",
+    "pt": "Treze anos depois, a bolinha fugiu da linha."
    },
    "alt": {
-    "en": "The same row of orange blobs. They are now farther to the right of the white lines.",
-    "pt": "A mesma fila de bolinhas laranja. Agora elas estão mais à direita das linhas brancas."
+    "en": "The same row of blobs. The brightest one is now to the right of the white line.",
+    "pt": "A mesma fila de bolinhas. A mais forte agora está à direita da linha branca."
    },
    "source": {
     "name": "NASA/ESA Hubble Space Telescope",

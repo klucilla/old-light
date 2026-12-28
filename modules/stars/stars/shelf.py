@@ -43,7 +43,7 @@ STORIES = {
     "star-that-blew-up": [(("a00195", 83.633, 22.0145, 6.4, 0, 1), WHOLE), (HUBBLE.format("heic2607b"), WHOLE), (HUBBLE.format("heic2607a"), WHOLE)],
     "towers-of-dust": [(HUBBLE.format("opo9544a"), (0, 0.27, 0.72, 1)), (HUBBLE.format("heic1501a"), (0.08, 0.04, 0.92, 0.96)), (WEBB.format("weic2216b"), (0, 0.1, 1, 0.72))],
     # the same piece of the three strips of one picture: the thin lines are of the team, and show what moved
-    "baby-star-spits": [(HUBBLE.format("heic1113b"), (0.458, 0.116, 0.808, 0.379)), (HUBBLE.format("heic1113b"), (0.458, 0.623, 0.808, 0.886)), (HUBBLE.format("potw2210a"), WHOLE)],
+    "baby-star-spits": [(HUBBLE.format("heic1113b"), (0.594, 0.112, 0.835, 0.375)), (HUBBLE.format("heic1113b"), (0.594, 0.623, 0.835, 0.886)), (HUBBLE.format("potw2210a"), WHOLE)],
     "star-that-lost-its-light": [(ESO.format("eso2109a"), (n / 4 + 0.012, 0.14, n / 4 + 0.238, 0.8)) for n in (0, 1, 3)],
     "star-that-boils": [(ESO.format("eso2412b"), (x - 0.095, 0.2, x + 0.095, 0.8)) for x in (0.176, 0.5, 0.824)],
     "ball-of-stars": [(("b25712", 201.697, -47.4795, 15, 0, 0.8), WHOLE), (("mf39985", 201.697, -47.4795, 15, 0, 0.8), WHOLE), (HUBBLE.format("heic0910g"), (0.36, 0.12, 0.64, 0.68))],

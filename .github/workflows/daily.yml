@@ -136,7 +136,7 @@ jobs:
           cd ../state
           git add -A
           git diff --cached --quiet && exit 0
-          git diff --cached --quiet -- stories nights || echo 'stories=yes' >> "$GITHUB_OUTPUT"
+          git diff --cached --quiet -- stories nights opens.json || echo 'stories=yes' >> "$GITHUB_OUTPUT"
           git commit -q -m "Daily stories, $(date -u '+%F %H:%M') UTC, woken by $BY"
           git push -q origin HEAD:refs/heads/daily
       - name: Ask for a new site

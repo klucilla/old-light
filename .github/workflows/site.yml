@@ -28,6 +28,7 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: The daily stories, from their own branches
         working-directory: .
         run: bash tools/daily/for-site.sh
@@ -43,7 +44,6 @@ jobs:
       - name: What the next release would hold
         working-directory: .
         run: python3 tools/release.py
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: The robot of the daily stories
         working-directory: .
         run: uv run --no-project --with pillow==13.0.0 python -m unittest discover -b -s tools/daily -p "test_*.py"

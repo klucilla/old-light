@@ -3,7 +3,8 @@
     opens.py [--state <branch daily>] [--from 2027-01-05] [--days 14]     the days ahead, and what is left in stock
 
 The past never changes, and neither does today: everybody meets the same story, from midnight to midnight in Brasília.
-A story is known by where it comes from: `archive/<name>`, `example/<name>`, or `day/<date>` when the robot found it.
+A story is known by where it comes from: `archive/<name>` or `example/<name>`. What the robot finds is not here: it is told on
+the page "Today" of its own day, and goes to the top of the deck of its project.
 """
 import argparse
 import collections
@@ -21,12 +22,11 @@ LOW = 20  # fewer than this never seen, and somebody has to make more
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
 
 
-def ready(project: str, state: Path | None = None) -> list[str]:
+def ready(project: str) -> list[str]:
     home = ROOT / "modules" / project / "daily" / "archive"
     kept = [f"archive/{f.parent.name}" for f in home.glob("*/story.json")]
     page = json.loads((ROOT / "site/src/scenes" / project / "content.json").read_text(encoding="utf-8"))
-    found = [f for f in state.glob(f"stories/*/{project}.json")] if state else []
-    return kept + [f"example/{n}" for n in page["examples"]] + [f"day/{f.parent.name}" for f in found if json.loads(f.read_text(encoding="utf-8"))["kind"] == "new"]
+    return sorted(kept) + [f"example/{n}" for n in page["examples"]]
 
 
 def ideas(project: str) -> dict[str, str]:
@@ -43,15 +43,13 @@ def mixed(name: str) -> str:
 
 
 def choose(opened: dict[str, str], names: list[str], day: str, about: dict[str, str] | None = None) -> str | None:
-    """News first, then what never opened, then what rested the most. None when nothing has rested enough.
+    """First what never opened, then what rested the most. None when nothing has rested enough.
     Among the ones that never opened, the idea with more stories left goes first, unless it opened a moment ago."""
     idea = lambda n: (about or {}).get(n, n)  # noqa: E731
     lately = {idea(n) for d, n in opened.items() if d < day and (dt.date.fromisoformat(day) - dt.date.fromisoformat(d)).days <= APART}
     last = {name: d for d, name in sorted(opened.items()) if d < day}
     new = [n for n in names if n not in last]
-    if news := [n for n in new if n.startswith("day/") and n[4:] <= day]:
-        return max(news)
-    if new := [n for n in new if not n.startswith("day/")]:
+    if new:
         left = collections.Counter(map(idea, new))
         return min(new, key=lambda n: (idea(n) in lately, -left[idea(n)], mixed(n)))
     rested = [n for n in names if n in last and (dt.date.fromisoformat(day) - dt.date.fromisoformat(last[n])).days >= REST]
@@ -59,13 +57,47 @@ def choose(opened: dict[str, str], names: list[str], day: str, about: dict[str, 
 
 
 def ahead(opened: dict[str, str], names: list[str], today: str, days=AHEAD, about: dict[str, str] | None = None) -> dict[str, str]:
-    """The days that passed, today, and the ones to come. What was planned gives way to news. A story that left gives its place."""
+    """The days that passed, today, and the ones to come, planned again each time. A story that left gives its place."""
     plan = {d: n for d, n in opened.items() if d < today or (d == today and n in names)}
     for i in range(days + 1):
         day = f"{dt.date.fromisoformat(today) + dt.timedelta(days=i)}"
         if day not in plan and (name := choose(plan, names, day, about)):
             plan[day] = name
     return dict(sorted(plan.items()))
+
+
+def today(now: dt.datetime | None = None) -> str:
+    return f"{(now or dt.datetime.now(dt.UTC)).astimezone(BRASILIA):%Y-%m-%d}"
+
+
+def calendar(state: Path, day: str) -> dict[str, dict[str, str]]:
+    """What opened each project on each day, and the days ahead. It starts with what the page "Today" already took from the archive."""
+    file = state / "opens.json"
+    kept = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    out = {}
+    for project in PROJECTS:
+        opened = kept.get(project)
+        if opened is None:
+            opened = {}
+            for f in state.glob(f"stories/*/{project}.json"):
+                try:
+                    told = json.loads(f.read_text(encoding="utf-8"))
+                    if told["kind"] == "archive" and f.parent.name <= day:
+                        opened[f.parent.name] = f"archive/{told['name']}"
+                except (ValueError, KeyError):
+                    continue  # one broken day does not stop the calendar
+        out[project] = ahead(opened, ready(project), day, AHEAD, ideas(project))
+    return out
+
+
+def spread(names: list[str], about: dict[str, str]) -> list[str]:
+    """All of them once, with the ones that look alike far from each other."""
+    return list(ahead({}, names, "2000-01-01", len(names) - 1, about).values())
+
+
+def held(names: list[str]) -> int:
+    """How many of the days ahead stay out of the deck, so that "there is more tomorrow" is true."""
+    return max(1, min(AHEAD, len(names) // 4))
 
 
 def never_seen(opened: dict[str, str], names: list[str], today: str) -> list[str]:
@@ -75,13 +107,14 @@ def never_seen(opened: dict[str, str], names: list[str], today: str) -> list[str
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--state", type=Path)
-    parser.add_argument("--from", dest="today", default=f"{dt.datetime.now(BRASILIA):%Y-%m-%d}")
+    parser.add_argument("--from", dest="today", default=today())
     parser.add_argument("--days", type=int, default=AHEAD)
     a = parser.parse_args()
     for project in PROJECTS:
-        names = ready(project, a.state)
+        names = ready(project)
         about = ideas(project)
-        plan = ahead({}, names, a.today, a.days - 1, about)
+        opened = calendar(a.state, a.today)[project] if a.state else {}
+        plan = {d: n for d, n in ahead(opened, names, a.today, a.days - 1, about).items() if d >= a.today}
         left = len(never_seen(plan, names, max(plan, default=a.today)))
         print(f"\n{project}: {len(names)} stories, {len(plan)} of {a.days} days with one, {left} never seen after that{'. LOW' if left < LOW else ''}")
         for day, name in plan.items():

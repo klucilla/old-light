@@ -36,7 +36,7 @@
    "source": {
     "name": "NASA/ESA Hubble",
     "url": "https://esahubble.org/images/heic1410b/",
-    "credit": "NASA, ESA, and A. Simon (Goddard Space Flight Center). Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley). Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
+    "credit": "Image Credit: NASA, ESA, and A. Simon (Goddard Space Flight Center) Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley) Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
    }
   },
   {
@@ -54,7 +54,7 @@
    "source": {
     "name": "NASA/ESA Hubble",
     "url": "https://esahubble.org/images/heic1410b/",
-    "credit": "NASA, ESA, and A. Simon (Goddard Space Flight Center). Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley). Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
+    "credit": "Image Credit: NASA, ESA, and A. Simon (Goddard Space Flight Center) Science Credit: A. Simon (Goddard Space Flight Center), G. Orton (Jet Propulsion Laboratory), J. Rogers (University of Cambridge, UK), and M. Wong and I. de Pater (University of California, Berkeley) Acknowledgment: C. Go, H. Hammel (SSI and AURA) and R. Beebe (NMSU)"
    }
   }
  ],
@@ -68,12 +68,12 @@
    "pt": "É uma tempestade em Júpiter, maior que a Terra inteira. Ela gira ali há mais de cem anos, e Júpiter não tem chão para fazer ela parar."
   },
   {
-   "en": "It is shrinking. In the 1800s, three Earths fit side by side in it. In these photos, it went from 21 thousand kilometers in 1995 to 18 thousand in 2009 and 16 thousand in 2014. In 2014, nobody knew why.",
-   "pt": "Ela está encolhendo. No século 19, cabiam três Terras lado a lado dentro dela. Nestas fotos, ela foi de 21 mil quilômetros em 1995 para 18 mil em 2009 e 16 mil em 2014. Em 2014, ninguém sabia o motivo."
+   "en": "It is shrinking. In the 1800s, three Earths fit side by side in it. The Hubble telescope measured 21 thousand kilometers in 1995, 18 thousand in 2009 and 16 thousand in 2014. In 2014, nobody knew why.",
+   "pt": "Ela está encolhendo. No século 19, cabiam três Terras lado a lado dentro dela. O telescópio Hubble mediu 21 mil quilômetros em 1995, 18 mil em 2009 e 16 mil em 2014. Em 2014, ninguém sabia o motivo."
   },
   {
-   "en": "The three photos are real, from the Hubble telescope. The last two have the same scale, so you can compare them. The colors of the photos were made stronger. We only cut a piece of the last two. Their license: CC BY 4.0.",
-   "pt": "As três fotos são reais, do telescópio Hubble. As duas últimas estão na mesma escala, então dá para comparar. As cores das fotos foram reforçadas. Nós só cortamos um pedaço das duas últimas. Licença delas: CC BY 4.0."
+   "en": "The three photos are real, from the Hubble telescope. The last two have almost the same scale, so you can compare them. We only cut a piece of the last two. Their license: CC BY 4.0.",
+   "pt": "As três fotos são reais, do telescópio Hubble. As duas últimas estão quase na mesma escala, então dá para comparar. Nós só cortamos um pedaço das duas últimas. Licença delas: CC BY 4.0."
   }
  ]
 }

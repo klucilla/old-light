@@ -211,7 +211,7 @@ def build(slug: str) -> None:
     seen = "found" if count == 1 else "the first one found"
     story = {
         "label": "story",
-        "idea": "stars-that-moved",
+        "idea": "moving-stars",
         "photos": [{"when": w, "file": f"{w}.webp", "date": days[w] if w == "now" else days[w][:7], "phrase": phrases[w], "alt": alts[w], "source": ztf if w == "now" else plates} for w in days],
         "question": question,
         "how": [

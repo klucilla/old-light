@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-28",
+ "project": "planets",
+ "kind": "new",
+ "label": "story",
+ "claim": "planets-oec-earth-units",
+ "seal": "possible-error",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2022-01",
+   "file": "343d140be0140c12.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 13636,
+   "phrase": {
+    "en": "The paper: 1.4 times as wide as Earth.",
+    "pt": "O artigo: 1,4 vezes a largura da Terra."
+   },
+   "alt": {
+    "en": "A drawn planet beside the Earth, over a real photo of the sky. The paper: 1.4 times as wide as Earth.",
+    "pt": "Um planeta desenhado ao lado da Terra, sobre uma foto real do céu. O artigo: 1,4 vezes a largura da Terra."
+   },
+   "source": {
+    "name": "Giacalone et al. 2022",
+    "url": "https://arxiv.org/abs/2201.12661",
+    "credit": "NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "after",
+   "date": "2022-01-30",
+   "file": "b53cb015a97b1097.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 11398,
+   "phrase": {
+    "en": "A list of planets: 15 times as wide as Earth.",
+    "pt": "Uma lista de planetas: 15 vezes a largura da Terra."
+   },
+   "alt": {
+    "en": "A drawn planet beside the Earth, over a real photo of the sky. A list of planets: 15 times as wide as Earth.",
+    "pt": "Um planeta desenhado ao lado da Terra, sobre uma foto real do céu. Uma lista de planetas: 15 vezes a largura da Terra."
+   },
+   "source": {
+    "name": "Open Exoplanet Catalogue",
+    "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue",
+    "credit": "Open Exoplanet Catalogue, copyright (C) 2012 Hanno Rein, MIT licence. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "date": "2026-12-28",
+   "file": "63a73326ff382af8.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 12418,
+   "phrase": {
+    "en": "Today the list still says so. The dashed ring is the paper's.",
+    "pt": "Hoje a lista ainda diz isso. O anel tracejado é o do artigo."
+   },
+   "alt": {
+    "en": "A drawn planet beside the Earth, over a real photo of the sky. Today the list still says so. The dashed ring is the paper's.",
+    "pt": "Um planeta desenhado ao lado da Terra, sobre uma foto real do céu. Hoje a lista ainda diz isso. O anel tracejado é o do artigo."
+   },
+   "source": {
+    "name": "Open Exoplanet Catalogue",
+    "url": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue",
+    "credit": "Open Exoplanet Catalogue, copyright (C) 2012 Hanno Rein, MIT licence. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "Can one swapped word make a world 11 times wider?",
+  "pt": "Uma palavra trocada pode deixar um mundo 11 vezes mais largo?"
+ },
+ "how": [
+  {
+   "en": "TOI-1411 b, in the column \"radius\" of Open Exoplanet Catalogue: 1.36 Jupiter radii when we looked, and 1.36 Jupiter radii in the copy of 2026-12-28. In the paper, Giacalone et al. 2022: 1.36 Earth radii.",
+   "pt": "TOI-1411 b, na coluna \"radius\" do catálogo Open Exoplanet Catalogue: 1,36 raios de Júpiter quando olhamos, e 1,36 raios de Júpiter na cópia de 2026-12-28. No artigo, Giacalone et al. 2022: 1,36 raios da Terra."
+  },
+  {
+   "en": "It looks like a swapped unit: the paper counts in Earths, and the list has the number in a column of Jupiters. Jupiter is 11 Earths wide.",
+   "pt": "Parece uma unidade trocada: o artigo conta em Terras, e a lista tem o número em uma coluna de Júpiteres. Júpiter tem 11 Terras de largura."
+  },
+  {
+   "en": "The planet, its star and the lines are drawings, to scale in the numbers of the story. The sky behind is real: the star of this planet is in the middle of the photo, made from plates taken between 1975 and 1999.",
+   "pt": "O planeta, a estrela dele e as linhas são desenhos, com a escala certa nos números da história. O céu atrás é real: a estrela deste planeta está no meio da foto, feita com chapas tiradas entre 1975 e 1999."
+  },
+  {
+   "en": "This is a possible error, and not a confirmed one. A catalog brings together thousands of numbers from many papers, and a few slips are to be expected.",
+   "pt": "Isto é um possível erro, e não um erro confirmado. Um catálogo junta milhares de números de muitos artigos, e alguns enganos são de esperar."
+  }
+ ]
+}

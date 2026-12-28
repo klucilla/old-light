@@ -30,12 +30,12 @@
   {
    "when": "after",
    "date": "2010-11-04",
-   "raw": "https://images-assets.nasa.gov/image/PIA13579/PIA13579~orig.jpg",
+   "raw": "https://images-assets.nasa.gov/image/PIA13577/PIA13577~orig.jpg",
    "box": [
-    0.15,
-    0.22,
-    0.9,
-    0.82
+    0.245,
+    0.05,
+    0.594,
+    0.46
    ],
    "phrase": {
     "en": "Inside the mist there was a stone with a thin waist.",
@@ -47,23 +47,23 @@
    },
    "source": {
     "name": "NASA, EPOXI",
-    "url": "https://images.nasa.gov/details/PIA13579",
+    "url": "https://images.nasa.gov/details/PIA13577",
     "credit": "NASA/JPL-Caltech/UMD"
    }
   },
   {
    "when": "now",
    "date": "2010-11-04",
-   "raw": "https://images-assets.nasa.gov/image/PIA13600/PIA13600~orig.jpg",
+   "raw": "https://images-assets.nasa.gov/image/PIA13577/PIA13577~orig.jpg",
    "box": [
-    0.12,
-    0.14,
-    0.86,
-    0.84
+    0.61,
+    0.27,
+    0.984,
+    0.75
    ],
    "phrase": {
-    "en": "One minute later, from the other side: something comes out of the tip.",
-    "pt": "Um minuto depois, do outro lado: alguma coisa sai da ponta."
+    "en": "A little later, from another side: something comes out of the tip.",
+    "pt": "Um pouco depois, de outro lado: alguma coisa sai da ponta."
    },
    "alt": {
     "en": "A long grey stone, standing at an angle, with bright jets at the lower end",
@@ -71,7 +71,7 @@
    },
    "source": {
     "name": "NASA, EPOXI",
-    "url": "https://images.nasa.gov/details/PIA13600",
+    "url": "https://images.nasa.gov/details/PIA13577",
     "credit": "NASA/JPL-Caltech/UMD"
    }
   }
@@ -90,8 +90,8 @@
    "pt": "O cometa é o Hartley 2. Nele, o gás que empurra os jatos é o gás carbônico, o mesmo que faz as bolhas do refrigerante."
   },
   {
-   "en": "The photos are from the EPOXI mission of NASA. The first one is from the approach, in October 2010. The other two are from 4 November 2010, one minute apart, from 816 and 849 km away. We only cut the photos and changed their size.",
-   "pt": "As fotos são da missão EPOXI, da NASA. A primeira é da chegada, em outubro de 2010. As outras duas são de 4 de novembro de 2010, com um minuto entre elas, a 816 e a 849 km de distância. Nós só recortamos as fotos e mudamos o tamanho."
+   "en": "The photos are from the EPOXI mission of NASA. The first one is from the approach, in October 2010. The other two are from 4 November 2010, when the spacecraft flew under the comet, and come from a montage by NASA with five views. We only cut the photos and changed their size.",
+   "pt": "As fotos são da missão EPOXI, da NASA. A primeira é da chegada, em outubro de 2010. As outras duas são de 4 de novembro de 2010, quando a nave passou por baixo do cometa, e vêm de uma montagem da NASA com cinco vistas. Nós só recortamos as fotos e mudamos o tamanho."
   }
  ]
 }

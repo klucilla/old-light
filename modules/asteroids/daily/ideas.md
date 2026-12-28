@@ -1,13 +1,14 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 49, so 10 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 50, so 11 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
 - Ours: asteroids and comets, and who visited them. The comet that hit Jupiter belongs to Planets (`who-hit-jupiter`). Stars has a comet on its list, `comet-that-came-back`, seen by the telescopes that watch the Sun: we do not use those photos.
+- Changed on 28 December 2026: lines 20 to 22 tell other stories than before. The asteroid with six tails left, because all its photos come from one picture.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
-- Ready on 28 December 2026: 31 of the 60. The ones that came from the list have their name at the end of the line.
+- Ready on 28 December 2026: 40 of the 60. The ones that came from the list have their name at the end of the line.
 - Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
 
 | Idea | Ready before | New in the list | Total |
@@ -24,9 +25,9 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `comet-up-close` | 0 | 8 | 8 |
 | `falling-apart` | 0 | 4 | 4 |
 | `scar-on-earth` | 0 | 4 | 4 |
-| `brought-home` | 0 | 3 | 3 |
+| `brought-home` | 0 | 4 | 4 |
 | `falling-stone` | 0 | 5 | 5 |
-| All | 21 | 49 | 70 |
+| All | 21 | 50 | 71 |
 
 ## Ready before
 
@@ -66,38 +67,39 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 16. Comet Lovejoy seen from the Space Station, 2011: "Isto é um foguete ou um cometa?" **Ready: `rocket-or-comet`**
 17. Comet McNaught over the Pacific, 2007: "Isto é uma pena ou um cometa?" **Ready: `feather-in-the-sky`**
-18. Hale-Bopp, one tail blue and one white, 1997: "Por que este cometa tem um rabo azul e outro branco?"
-19. The green comet, 2014 and 2015: "Por que este cometa é verde?"
-20. NEOWISE over a city, 2020: "Dá para ver um cometa da janela?"
-21. The asteroid with six tails, 2013: "Quantos rabos você conta?"
-22. Halley in 1910 and in 1986: "Seu bisavô viu este mesmo cometa?"
+18. Hale-Bopp, one tail blue and one white, 1997: "Por que este cometa tem um rabo azul e outro branco?" **Ready: `blue-tail`**
+19. The green comet, 2014 and 2015: "Por que este cometa é verde?" **Ready: `green-comet`**
+20. NEOWISE with the Space Station passing over it, 2020: "Que risco é este em cima do cometa?" **Ready: `line-over-the-comet`**
+21. Halley, 1986 and 1991: "Quando este cometa volta?" **Ready: `halley`**
+22. Tsuchinshan-ATLAS at sunset, 2024: "Faz quanto tempo que este cometa passou aqui?" **Ready: `comet-at-sunset`**
 
 ## hit
 
 23. The machine that hit Tempel 1, 2005: "Que clarão é este no cometa?" **Ready: `flash-on-a-comet`**
 24. DART and Dimorphos, 2022: "Por que jogaram uma nave nesta pedra?" **Ready: `bumped-stone`**
-25. The X left by a crash between two rocks, 2010: "Quem desenhou um X no céu?"
+25. The X left by a crash between two rocks, 2010: "Quem desenhou um X no céu?" *Tried on 28 December 2026: cut upright for a phone, the X turns into blue grain.*
 26. The hole that Hayabusa2 made on Ryugu, 2019: "Quem fez este buraco?" *Read the terms of JAXA.*
 
 ## falling-apart
 
 27. An asteroid in pieces, 2013: "Quem quebrou esta pedra?"
-28. The comet that became a necklace of pieces, 2006: "Um cometa pode virar muitos?"
+28. The comet that became a necklace of pieces, 2006: "Um cometa pode virar muitos?" **Ready: `comet-in-pieces`**
 29. ISON, which went too close to the Sun, 2013: "O que o Sol fez com este cometa?" *SOHO allows public education without profit: ask the maestro first.*
 30. ATLAS, which broke in April 2020: "Quantos pedaços sobraram?"
 
 ## scar-on-earth
 
 31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?" **Ready: `ring-lake`**
-32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?"
+32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?" **Ready: `hole-in-the-desert`**
 33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
-34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?"
+34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?" *Two good photos, May 1996 and May 2003. A third one with a sure date is missing: nobody says when Landsat took the one of 2002.*
 
 ## brought-home
 
 35. The capsule with pieces of Bennu, 2023: "O que caiu do céu neste deserto?" **Ready: `what-fell-here`**
 36. The first grains of an asteroid, Itokawa, 2010: "Cabe um asteroide na ponta do dedo?" *Read the terms of JAXA.*
 37. The black pebbles of Ryugu, 2020: "Isto é carvão?" *Read the terms of JAXA.*
+50. The heart made with gloves, in the laboratory of Bennu, 2023: "Por que esta pessoa está fazendo um coração?" **Ready: `dust-heart`**
 
 ## falling-stone
 
@@ -123,5 +125,5 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 
 ## moving-dot
 
-48. An asteroid that crossed a photo of a galaxy: "Quem riscou esta galáxia?"
+48. An asteroid that crossed a photo of a galaxy: "Quem riscou esta galáxia?" **Ready: `scratched-galaxy`**
 49. Halley very far away, 2003: "Você acha o cometa neste chuvisco?"

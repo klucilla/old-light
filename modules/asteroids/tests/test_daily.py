@@ -58,7 +58,8 @@ def test_the_archive_says_what_its_makers_say():
     for name in album.plans():
         plan = json.loads((album.PLANS / f"{name}.json").read_text("utf8"))
         assert json.loads((album.ARCHIVE / name / "story.json").read_text("utf8")) == album.story(plan), f"build {name} again"
-        raws += [p["raw"] for p in plan["photos"]]
+        assert len({(p["raw"], *p["box"]) for p in plan["photos"]}) == 3, f"{name} shows the same view twice"
+        raws += {p["raw"] for p in plan["photos"]}  # one montage may give two views to the same story
     assert len(raws) == len(set(raws)), "a photo is in two stories"
 
 

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1997-03-14",
+   "phrase": {
+    "en": "A comet showed up with two tails, each one of a colour.",
+    "pt": "Apareceu um cometa com dois rabos, cada um de uma cor."
+   },
+   "alt": {
+    "en": "A comet with a long blue tail and a short white one, among many stars",
+    "pt": "Um cometa com um rabo azul e comprido e outro branco e curto, no meio de muitas estrelas"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/phot-mar14-hbs-2/",
+    "credit": "ESO/E. Slawik (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1997-03-31",
+   "phrase": {
+    "en": "Two weeks later, in Florida, the white one was what you saw most.",
+    "pt": "Duas semanas depois, na Flórida, o que mais se via era o branco."
+   },
+   "alt": {
+    "en": "A bright comet with a wide cream-coloured tail on a dark sky",
+    "pt": "Um cometa brilhante com um rabo largo, cor de creme, num céu escuro"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-97pc558",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "1997-05",
+   "phrase": {
+    "en": "In May, astronauts saw it over the edge of the Earth.",
+    "pt": "Em maio, astronautas viram o cometa por cima da beirada da Terra."
+   },
+   "alt": {
+    "en": "The curved edge of the Earth, white and blue, with a small comet above it",
+    "pt": "A beirada curva da Terra, branca e azul, com um cometa pequeno acima dela"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/sts084-389-024",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why does this comet have one blue tail and one white tail?",
+  "pt": "Por que este cometa tem um rabo azul e outro branco?"
+ },
+ "how": [
+  {
+   "en": "Because each tail is made of a different thing. The white one is dust, which shines with the light of the Sun. The blue one is gas, which glows blue and is blown by the wind that comes from the Sun.",
+   "pt": "Porque cada rabo é feito de uma coisa. O branco é poeira, que brilha com a luz do Sol. O azul é gás, que brilha azul e é soprado pelo vento que sai do Sol."
+  },
+  {
+   "en": "The comet is Hale-Bopp. People could see it without a telescope for 18 months, in 1996 and 1997. It takes about 2,534 years to go around the Sun.",
+   "pt": "O cometa é o Hale-Bopp. Dava para ver sem telescópio, e isso durou 18 meses, em 1996 e 1997. Ele leva uns 2.534 anos para dar uma volta no Sol."
+  },
+  {
+   "en": "The first photo was taken with a telephoto lens. The second is from near the Kennedy Space Center. The last one is from the space shuttle Atlantis, with the camera open for eight seconds. We only cut the photos and changed their size.",
+   "pt": "A primeira foto foi tirada com uma teleobjetiva. A segunda é de perto do Centro Espacial Kennedy. A última é do ônibus espacial Atlantis, com a câmera aberta por oito segundos. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

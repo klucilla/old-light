@@ -64,6 +64,7 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | Seis planetas com um dígito errado ou com a vírgula no lugar errado, em dois catálogos. Um deles aparece com um ano de 347 dias, e o artigo tem 547 | **Possível erro.** Ainda não enviado. [Confira](claims/planets-digits.yaml) |
 | 12 planetas, em três catálogos, com um número que é de outra coisa. Um tem a massa do vizinho. Em outro, o tamanho foi parar no lugar da massa | **Possível erro.** Ainda não enviado. [Confira](claims/planets-other-line.yaml) |
 | Dois planetas com um número de antes da correção no Open Exoplanet Catalogue. Um aparece 32% mais longe da estrela do que devia. No outro, o ano está errado em só meio segundo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-before-errata.yaml) |
+| Três planetas da mesma estrela com números de antes da correção no Exoplanet.eu. O mais próximo aparece com 684 °C, e o artigo corrigido diz 442 °C | **Possível erro.** Ainda não enviado. [Confira](claims/planets-eu-before-erratum.yaml) |
 | 343 planetas em que o peso, no Open Exoplanet Catalogue, é só uma estimativa ou um limite máximo, sem aviso. A NASA avisa, e a cópia perdeu o aviso | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmados por outras pessoas até agora: 0.** Enquanto ninguém de fora do projeto conferir, dizemos "candidato" ou "possível erro", nunca "descoberta".

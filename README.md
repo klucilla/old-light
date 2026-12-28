@@ -64,6 +64,7 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | Six planets with one wrong digit or with the decimal point in the wrong place, in two catalogs. One of them has a year of 347 days, and the paper has 547 | **Possible error.** Not sent yet. [Check it](claims/planets-digits.yaml) |
 | 12 planets, in three catalogs, with a number that belongs to something else. One has the mass of its neighbor. In another, the size went into the box of the mass | **Possible error.** Not sent yet. [Check it](claims/planets-other-line.yaml) |
 | Two planets with a number from before a correction in the Open Exoplanet Catalogue. One is listed 32% too far from its star. The other has a year that is wrong by only half a second | **Possible error.** Not sent yet. [Check it](claims/planets-oec-before-errata.yaml) |
+| Three planets of one star with numbers from before a correction in Exoplanet.eu. The nearest one is listed at 684 °C, and the corrected paper says 442 °C | **Possible error.** Not sent yet. [Check it](claims/planets-eu-before-erratum.yaml) |
 | 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".

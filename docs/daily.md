@@ -6,6 +6,7 @@ Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos 
 
 - Roda no GitHub Actions, só com código: `.github/workflows/daily.yml` e `tools/daily/robot.py`. Sem IA, sem custo e sem chave nova.
 - Tenta várias vezes por dia, e de novo depois de cada atualização do site, porque o GitHub atrasa ou perde horários marcados. O projeto que já saiu hoje não roda outra vez.
+- Tem um relógio próprio, `.github/workflows/clock.yml`, explicado abaixo.
 - Cada projeto roda separado, com o próprio limite de tempo. Se uma fonte cair, as outras quatro saem.
 - Confere cada história antes de publicar. A que não passar fica fora, e o site continua com a última, com a data dela.
 - Guarda as tabelas e as histórias na branch `daily`, com histórico, e as fotos na branch `daily-photos`, sempre em um commit só, reescrito. Nada disso entra na `main`. **Só o robô escreve nessas duas.**
@@ -13,6 +14,26 @@ Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos 
 - As fotos guardadas somam no máximo 200 MB. Quando passar disso, saem as fotos dos dias mais antigos. O texto, as datas e os links desses dias ficam.
 
 As fontes já provadas de dentro do GitHub estão em `tools/daily/probe.py`. Fonte nova entra lá primeiro, e o coletor só é escrito depois que ela responder.
+
+## O relógio
+
+O agendador do GitHub (`schedule`) não disparou nenhuma vez no primeiro dia: até as 15h40 UTC de 28/12/2026 venceram três horários (09h23, 14h13 e 14h27), sem aviso na página de estado deles. As linhas de `cron` continuam nos arquivos, para o dia em que ele acordar.
+
+Por isso o robô tem um relógio feito só com peças do GitHub, sem chave nova, sem custo e sem depender do PC do dono:
+
+1. Uma rodada de `clock.yml` espera 3 horas no ambiente `clock`. A espera não ocupa máquina e [não conta como uso](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments#wait-timer).
+2. Quando a espera acaba, ela primeiro deixa a próxima esperando e só depois acorda o `daily` e o `catalog-diary`.
+3. Se o relógio parar, a próxima atualização do site ou o próximo `cron` dá corda de novo. Se dois rodarem por engano, só o mais novo deixa sucessor, e volta a ser um.
+
+A espera é um ajuste do repositório, e não um arquivo. Para criar de novo ou mudar o intervalo, em minutos:
+
+```powershell
+gh api -X PUT repos/klucilla/old-light/environments/clock -F wait_timer=180
+```
+
+O intervalo tem de ficar abaixo de 4 horas: a história do acervo só entra entre 20h e meia-noite UTC. Para parar tudo, cancele a rodada que está esperando e desligue o workflow: `gh workflow disable clock.yml`.
+
+Cada coleta diz no commit da branch `daily` quem acordou o robô: `clock`, `schedule`, `workflow_run` (o site mudou) ou `workflow_dispatch` (uma pessoa).
 
 ## A noite que se abriu hoje
 

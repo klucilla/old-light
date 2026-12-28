@@ -157,4 +157,4 @@ No computador, use **Cite this repository**, no lado direito da página do proje
 
 ## Licença
 
-[Apache 2.0](LICENSE) para o código. Fotos e dados seguem a licença da fonte, com link em cada página do site.
+[Apache 2.0](LICENSE) para o código, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) para as nossas tabelas e textos. Fotos e dados seguem a licença da fonte. [O que é de quem](DATA.md), em inglês.

@@ -136,3 +136,9 @@ Every photo is one line in the table, written as soon as it is measured. The pro
    - The tables are read from the disk in the same way. The cut and the final table are also worked out twice, in separate runs, and have to come out equal.
 
    Only the way of repeating changes. The formula, the windows, the cut, the list, what gets measured twice and what happens when two measurements differ stay as they were.
+
+## While it runs
+
+- **28 December 2026: the photo archive stopped answering.** IRSA gave error 502 from about 13:17 UTC, in the middle of the control. All 375 photo lists of windows A, B and C had arrived before that, the last one at 12:47 UTC.
+  - A photo without an answer gets no line in the table, so it is asked for again. The cut can't be chosen while one is missing. This was already in the program.
+  - "No difference image" is different: the archive did answer, saying that the file does not exist, and the program does not ask again. An archive in trouble could say that by mistake. So, before the cut, we ask once more whether each of those files exists. If one does, its line leaves the table and the photo is measured like any other. The same check comes after the hunt window.

@@ -27,3 +27,9 @@ planets-single-cells,Exoplanet.eu,V1298 Tau c,K2-309 Ac,radius,0.0428,Jupiter ra
 planets-single-cells,Open Exoplanet Catalogue,TOI-2445 b,TOI-2445,star temperature,333,K,,3333,K,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
 planets-oec-before-errata,Open Exoplanet Catalogue,Kepler-538 b,Kepler-538 b,semimajoraxis,0.466900,au,2019-09-26,0.3548,au,Mayo et al. 2019 (erratum),https://doi.org/10.3847/1538-3881/ab5e5e,paper
 planets-oec-before-errata,Open Exoplanet Catalogue,TOI-1408 b,TOI-1408 b,period,4.42471100,days,2023-10-15,4.4247173,days,Galazutdinov et al. 2023 (erratum),https://doi.org/10.1093/mnrasl/slae027,paper
+planets-digits,Exoplanet.eu,BEBOP-3 (AB)b,BEBOP-3 (AB)b,orbital_period,347.0,days,2025-06-18,547.0,days,Baycroft et al. 2025,https://arxiv.org/abs/2506.14615,paper
+planets-digits,Exoplanet.eu,HD 134113 b,HD 134113 b,eccentricity,0.0891,no unit,2024-07-03,0.891,no unit,Wilson et al. 2016,https://arxiv.org/abs/1602.02749,paper
+planets-digits,Exoplanet.eu,SCR J1214-2345 b,SCR J1214-2345 b,semi_major_axis,370.0,au,2026-11-23,37.7,au,"Scholz 2021, 3.5 arcseconds at 10.77 parsecs",https://arxiv.org/abs/2103.00144,paper
+planets-digits,Exoplanet.eu,WASP-63 b,WASP-63 b,angular_distance,0.001739,arcseconds,2013-03-22,0.0001739,arcseconds,"Hellier et al. 2012, 0.0574 au at 330 parsecs",https://arxiv.org/abs/1204.5095,paper
+planets-digits,Exoplanet.eu,Ross 458 (AB)b,Ross 458 (AB)b,angular_distance,10.245614,arcseconds,2026-09-21,102,arcseconds,Goldman et al. 2010,https://arxiv.org/abs/1002.2637,paper
+planets-digits,Open Exoplanet Catalogue,WASP-91 b,WASP-91 b,period,1.798581,days,2017-01-17,2.798581,days,Anderson et al. 2017,https://arxiv.org/abs/1701.03776,paper

@@ -46,3 +46,17 @@ planets-eu-other-companion,Exoplanet.eu,K2-321 b,K2-321 b,mass,7.8,2026-08-18,"m
 planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 b,TOI-2076 b,radius,0.2928,2021-07-13,size before the erratum,3.282,"Earth radii, before the erratum",0.2230,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477
 planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 d,TOI-2076 d,radius,0.3693,2021-07-13,size before the erratum,4.14,"Earth radii, before the erratum",0.2819,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477
 planets-oec-old-radii,Open Exoplanet Catalogue,TOI-1807 b,TOI-1807 b,radius,0.16496,2021-07-13,size before the erratum,1.849,"Earth radii, before the erratum",0.1122,Hedges et al. 2021,https://doi.org/10.3847/1538-3881/ac4477
+planets-other-line,Exoplanet.eu,HD 164922 d,HD 164922 d,semi_major_axis,0.12292,2023-06-28,"orbit of planet e, with a digit more",0.2292,"au, planet e",0.103,Rosenthal et al. 2021,https://arxiv.org/abs/2105.11583
+planets-other-line,Exoplanet.eu,HD 164922 d,HD 164922 d,mass_sini,0.0331,2023-06-28,mass of planet e,0.0331,"Jupiter masses, planet e",0.0126,Rosenthal et al. 2021,https://arxiv.org/abs/2105.11583
+planets-other-line,Exoplanet.eu,TOI-2537 c,TOI-2537 c,mass_sini,1.3,2024-12-26,mass of planet b,1.307,"Jupiter masses, planet b",7.23,Heidari et al. 2025,https://arxiv.org/abs/2412.08527
+planets-other-line,Exoplanet.eu,HD 219134 c,HD 219134 c,mass_sini,0.004754,2021-02-16,size of the planet,1.511,Earth radii,0.01372,Gillon et al. 2017,https://arxiv.org/abs/1703.01430
+planets-other-line,Exoplanet.eu,TOI-5734 b,TOI-5734 b,k,20.2,2026-02-23,gravity of the planet,20.2,m/s2,3.9,Filomeno et al. 2026,https://arxiv.org/abs/2602.18108
+planets-other-line,Exoplanet.eu,TOI-2796 b,TOI-2796 b,semi_major_axis,0.04089,2022-10-31,length of the edge of the transit,0.04089,days,0.0569,Yee et al. 2023,https://arxiv.org/abs/2210.15473
+planets-other-line,Exoplanet.eu,WASP-13 b,WASP-13 b,k,137.7,2026-10-12,speed of the planet and not of the star,137.7,km/s,56.89,Sicilia et al. 2026,https://arxiv.org/abs/2610.12677
+planets-other-line,Exoplanet.eu,PSR J1555-2908 b,PSR J1555-2908 b,k,397.0,2024-06-23,speed of the companion and not of the pulsar,397,km/s,14263,Kennedy et al. 2022,https://arxiv.org/abs/2202.05111
+planets-other-line,Exoplanet.eu,G 123-45 b,G 123-45 b,k,209.03,2024-07-11,smallest mass ratio,0.20903,mass ratio,7388,Winters et al. 2020,https://arxiv.org/abs/2004.11225
+planets-other-line,Exoplanet.eu,HD 89839 b,HD 89839 b,star_distance,17.65,2026-07-22,parallax,17.65,mas,57,Moutou et al. 2011,https://arxiv.org/abs/1012.3830
+planets-other-line,Open Exoplanet Catalogue,WASP-60 b,WASP-60 b,star mass,0.514,2011-09-13,mass of the planet,0.514,Jupiter masses,1.078,Hebrard et al. 2013,https://arxiv.org/abs/1211.0810
+planets-other-line,Open Exoplanet Catalogue,LTT 1445 A c,LTT 1445 A c,semimajoraxis,0.0396,2021-08-02,size of the planet divided by the size of the star,0.0396,size ratio,0.02661,Winters et al. 2022,https://arxiv.org/abs/2107.14737
+planets-other-line,NASA Exoplanet Archive,TIC 279401253 c,TIC 279401253 c,pl_ratdor,75.2,,second fit of planet b,75.2,"radii of the star, planet b",119.9,Bozhilov et al. 2023,https://arxiv.org/abs/2302.10838
+planets-eu-wobble-angle,Exoplanet.eu,LHS 1610 b,LHS 1610 b,angular_distance,0.001294,2025-03-19,wobble of the star,1.294,mas,0.005687,Fitzmaurice et al. 2023,https://arxiv.org/abs/2310.07827

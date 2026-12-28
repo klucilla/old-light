@@ -12,6 +12,7 @@ from unittest import mock
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
+import night  # noqa: E402
 import robot  # noqa: E402
 
 DAY = "2026-12-29"
@@ -121,6 +122,9 @@ class OneDay(unittest.TestCase):
         self.collector("planets", "(state / 'half.txt').write_text('x'); sys.exit('The archive answered 503')")
         self.collector("stars", "(state / 'seen.csv').write_text('a'); sys.exit(3)")
         self.collector("witness", "ready(); s = json.loads((out / 'story.json').read_text()); s['question']['en'] = 'A new candidate?'; (out / 'story.json').write_text(json.dumps(s))")
+        self.night = {"night": f"{night.newest(NOON)}", "camera": "ZTF", "photos": 2, "windows": [[[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1]]], "shots": [[120, 0], [180, 0]],
+                      "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}]}
+        self.collector("night", f"(out / 'night.json').write_text({json.dumps(json.dumps(self.night))})")
         for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(robot, "command", self.command)):
             patch.start()
             self.addCleanup(patch.stop)
@@ -134,7 +138,9 @@ def ready():
     s = json.loads((out / 'story.json').read_text()); s['day'] = day; (out / 'story.json').write_text(json.dumps(s))
 {body}
 """
-        (self.root / "modules" / project / project / "daily.py").write_text(code, encoding="utf-8")
+        file = self.root / "modules" / project / project / "daily.py"
+        file.parent.mkdir(parents=True, exist_ok=True)
+        file.write_text(code, encoding="utf-8")
 
     def command(self, project, day, state, out):
         return [sys.executable, str(self.root / "modules" / project / project / "daily.py"), "--day", day, "--state", str(state), "--out", str(out)]
@@ -168,6 +174,7 @@ def ready():
     def test_the_second_try_only_asks_who_owes(self):
         self.slot(NOON)
         self.assertEqual(robot.plan(self.state, NOON)["projects"], ["planets", "witness", "stars"])
+        self.assertEqual(robot.plan(self.state, NOON.replace(hour=14))["projects"], ["planets", "witness", "stars", "night"])  # one more night has opened
         self.slot(NOON.replace(hour=15))
         self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "publish": False})
@@ -207,6 +214,21 @@ def ready():
         self.assertEqual(robot.for_site(self.root / "nowhere", self.photos, out), 0)
         self.assertFalse(out.exists())
 
+    def test_the_night(self):
+        self.assertEqual(self.slot(NOON)["night"], "new")
+        out = self.root / "site"
+        robot.for_site(self.state, self.photos, out)
+        shown = json.loads((out / "night.json").read_text(encoding="utf-8"))
+        self.assertEqual((shown["night"], shown["opened"]), ("2026-10-29", "2026-12-28"))  # at noon the night of the 30th is not whole yet
+        folder = self.root / "bad"
+        folder.mkdir()
+        for change, why in (({"night": "2026-10-31"}, "not open yet"), ({"shots": [[180, 0], [120, 0]]}, "order"), ({"shots": [[120, 0], [180, 1]]}, "order"),
+                            ({"windows": [[[0, 0], [9, 0], [0, 0], [0, 0]]]}, "four places"), ({"later": [{"name": "SN2026abc<script>", "type": "SN Ia", "at": [0, 0], "days": 2}]}, "the name"),
+                            ({"extra": 1}, "other fields")):
+            (folder / "night.json").write_text(json.dumps(self.night | change), encoding="utf-8")
+            with self.assertRaisesRegex(robot.Refused, why):
+                robot.check_night(folder, NOON)
+
     def test_the_photos_are_one_commit_and_the_oldest_leave_first(self):
         git = lambda *a: subprocess.run(["git", "-C", str(self.root / "repo"), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
         (self.root / "repo").mkdir()
@@ -225,6 +247,31 @@ def ready():
         with mock.patch.object(robot, "SHELF", last_day):
             third = robot.rewrite_photos(self.state, self.photos, self.root / "repo", second)
         self.assertEqual(len(git("ls-tree", third).splitlines()), 3)
+
+
+class TheSky(unittest.TestCase):
+    def test_the_map_of_the_site(self):
+        self.assertEqual(night.on_map(123, 90), (0, 0))
+        self.assertEqual(night.on_map(0, 90 - night.EDGE), (0, -1))  # up
+        self.assertEqual(night.on_map(90, 90 - night.EDGE), (1, 0))  # to the right
+
+    def test_there_and_back(self):
+        for ra, dec in ((359.9, 1), (120, 88), (45, -28), (200, 60)):
+            r, d = night.curved(*night.flat(ra, dec, ra + 2, dec - 1.5), ra + 2, dec - 1.5)
+            self.assertAlmostEqual(r % 360, ra, 8)
+            self.assertAlmostEqual(d, dec, 8)
+
+    def test_a_night(self):
+        day = dt.date(2026, 10, 28)
+        start = (dt.datetime(2026, 10, 28, tzinfo=dt.UTC) - night.EPOCH).days
+        grid = [(359.6 + i * 0.86, 10 + j * 0.86) for i in range(3) for j in range(3)]
+        pieces = [{"photo": p, "field": "7", "at": start + 0.1 * p, "ra": ra % 360, "dec": dec} for p in (2, 1) for ra, dec in grid]
+        known = [{"name": n, "ztf": n, "ra": ra, "dec": dec, "type": "SN Ia"} for n, ra, dec in (("later", 0.3, 10.8), ("before", 0.3, 10.8), ("away", 50, 10.8), ("no alert", 0.3, 10.8))]
+        n = night.tell(day, pieces, known, {"later": start + 4.05, "before": start - 3, "away": start + 4})
+        self.assertEqual((n["photos"], len(n["windows"]), n["shots"]), (2, 1, [[144, 0], [288, 0]]))
+        self.assertEqual([(s["name"], s["days"]) for s in n["later"]], [("later", 4)])
+        self.assertEqual(night.newest(dt.datetime(2026, 12, 28, 13, 59, tzinfo=dt.UTC)), dt.date(2026, 10, 28))
+        self.assertEqual(night.newest(dt.datetime(2026, 12, 28, 14, 0, tzinfo=dt.UTC)), dt.date(2026, 10, 29))
 
 
 if __name__ == "__main__":

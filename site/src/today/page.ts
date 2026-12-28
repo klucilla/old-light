@@ -1,5 +1,6 @@
 /** The days before: `/today/#2026-12-28`. The newest day when the address says none. */
 import { initLang } from '../shared/i18n';
+import { nightHtml } from './night';
 import { daysHtml, headHtml, inOrder, storyHtml, type DailyIndex, type Day } from './story';
 import { initStories, initToday } from './today';
 
@@ -14,9 +15,10 @@ const get = async <T>(file: string): Promise<T> => {
 async function show(index: DailyIndex): Promise<void> {
   const asked = location.hash.slice(1);
   const day = index.days.includes(asked) ? asked : index.days[0]!;
-  const { stories } = await get<Day>(`${day}.json`);
+  const { stories, night } = await get<Day>(`${day}.json`);
   main.innerHTML = headHtml(day, index.last)
     + inOrder(stories).map((s, i) => storyHtml(s, { base, day, first: !i })).join('')
+    + (night ? nightHtml(night) : '')
     + daysHtml(index.days.filter((d) => d !== day).map((d) => ({ day: d })), base, { en: 'Other days', pt: 'Outros dias' });
   initStories(main);
   scrollTo(0, 0);

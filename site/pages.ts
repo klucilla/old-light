@@ -4,6 +4,7 @@ import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { parse } from 'yaml';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
+import { nightHtml, type Night } from './src/today/night.ts';
 import { both, daysHtml, esc, headHtml, inOrder, storyHtml, type DailyIndex, type Day, type Story } from './src/today/story.ts';
 
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
@@ -41,14 +42,15 @@ export function score(id: Id, claims = readClaims()): Score {
 
 const DAILY = 'public/daily';
 /** The latest story of each project. Null when the robot has brought nothing: then the home page opens with the sky, as before. */
-export function readToday(): { day: string; last: string | null; stories: Story[]; before: { day: string; file?: string }[] } | null {
+export function readToday(): { day: string; last: string | null; stories: Story[]; night: Night | null; before: { day: string; file?: string }[] } | null {
   if (!existsSync(resolve(root, DAILY, 'index.json'))) return null;
   const { days, last } = JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex;
   const all = days.slice(0, 13).map((day) => JSON.parse(read(`${DAILY}/${day}.json`)) as Day);
   if (!all.length) return null;
   const stories = MODULES.flatMap((id) => all.flatMap((d) => d.stories).find((s) => s.project === id) ?? []);
   const thumb = (d: Day) => d.stories.map((s) => s.photos[2]).find((p) => !p.gone)?.file;
-  return { day: days[0]!, last, stories: inOrder(stories), before: all.slice(1).map((d) => ({ day: d.day, file: thumb(d) })) };
+  const night = existsSync(resolve(root, DAILY, 'night.json')) ? (JSON.parse(read(`${DAILY}/night.json`)) as Night) : null;
+  return { day: days[0]!, last, night, stories: inOrder(stories), before: all.slice(1).map((d) => ({ day: d.day, file: thumb(d) })) };
 }
 
 const LANG = `<button class="pill lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">Português</span><span data-l="pt" lang="en">English</span></button>`;
@@ -147,6 +149,7 @@ function home(): string {
   ${headHtml(today.day, today.last)}
   <div class="bar">${LANG}</div>
   ${today.stories.map((s, i) => storyHtml(s, { base: '/daily/', day: today.day, first: !i })).join('\n  ')}
+  ${today.night ? nightHtml(today.night) : ''}
 </section>
 ${today.before.length ? daysHtml(today.before.slice(0, 6), '/daily/', { en: 'The days before', pt: 'Os dias anteriores' }) : ''}
 `;

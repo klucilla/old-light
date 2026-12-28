@@ -20,8 +20,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent))
+import night  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = ("planets", "witness", "stars", "asteroids", "worlds")
+NIGHT = "night"  # not a project: the whole night of photos that opened today. Its collector is night.py
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
 PATIENCE = 12 * 60  # seconds for one collector
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
@@ -146,6 +150,25 @@ def check(folder: Path, day: str | None = None) -> dict:
     return story
 
 
+def check_night(folder: Path, now: dt.datetime) -> dict:
+    """The map of one night. It goes into the page, so every value is looked at."""
+    try:
+        n = json.loads((folder / "night.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Refused(f"night.json does not open ({type(e).__name__})") from None
+    need(isinstance(n, dict) and set(n) == {"night", "camera", "photos", "windows", "shots", "later"}, "night: other fields than the ones of the contract")
+    need(len(real_date(n["night"], "night")) == 10 and n["night"] <= f"{night.newest(now)}", f"night: {n['night']} is not open yet")
+    need(re.fullmatch(r"[\w ]{2,20}", str(n["camera"])), "night: the name of the camera")
+    place = lambda p: isinstance(p, list) and len(p) == 2 and all(isinstance(x, (int, float)) and abs(x) <= 1.2 for x in p)  # noqa: E731
+    need(isinstance(n["windows"], list) and 1 <= len(n["windows"]) <= 1500 and all(isinstance(w, list) and len(w) == 4 and all(map(place, w)) for w in n["windows"]), "night: a window is not four places on the map")
+    minutes = [s[0] for s in n["shots"] if isinstance(s, list) and len(s) == 2 and all(isinstance(x, int) for x in s) and 0 <= s[0] < 1440 and 0 <= s[1] < len(n["windows"])]
+    need(len(minutes) == len(n["shots"]) == n["photos"] and minutes == sorted(minutes), "night: the photos are not in order")
+    for s in n["later"]:
+        need(set(s) == {"name", "type", "at", "days"} and place(s["at"]) and isinstance(s["days"], int) and 1 <= s["days"] <= 90, "night: a supernova without its place or its days")
+        need(re.fullmatch(r"SN ?\d{4}[A-Za-z]{1,8}", s["name"]) and re.fullmatch(r"[\w .?/+-]{2,24}", s["type"]), f"night: the name {s['name']!r}, {s['type']!r}")
+    return n
+
+
 # ---------------------------------------------------------------- the state: the branch `daily`
 
 def load(path: Path, empty):
@@ -154,11 +177,16 @@ def load(path: Path, empty):
 
 def save(path: Path, value) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    look = {"separators": (",", ":")} if isinstance(value, dict) and "windows" in value else {"indent": 1}  # thousands of numbers, one line
+    path.write_text(json.dumps(value, ensure_ascii=False, **look) + "\n", encoding="utf-8", newline="\n")
 
 
 def kept(state: Path, day: str, project: str) -> Path:
     return state / "stories" / day / f"{project}.json"
+
+
+def night_file(state: Path, date) -> Path:
+    return state / "nights" / f"{date}.json"
 
 
 def shelf(project: str) -> Path:
@@ -171,6 +199,8 @@ def plan(state: Path, now: dt.datetime) -> dict:
         return {"projects": [], "publish": False}
     owe = [p for p in PROJECTS if not kept(state, day, p).is_file()]
     collect = [p for p in owe if (ROOT / "modules" / p / p / "daily.py").is_file()]
+    if not night_file(state, night.newest(now)).is_file():
+        collect.append(NIGHT)
     old = [p for p in owe if now.hour >= LAST_CALL and shelf(p).is_dir()]
     return {"projects": collect, "publish": bool(collect or old)}
 
@@ -178,7 +208,8 @@ def plan(state: Path, now: dt.datetime) -> dict:
 # ---------------------------------------------------------------- collecting: one project, on its own machine
 
 def command(project: str, day: str, state: Path, out: Path) -> list[str]:
-    return ["uv", "run", "--locked", "python", "-X", "utf8", "-m", f"{project}.daily", "--day", day, "--state", str(state), "--out", str(out)]
+    code = [str(Path(night.__file__).resolve())] if project == NIGHT else ["-m", f"{project}.daily"]
+    return ["uv", "run", "--no-project" if project == NIGHT else "--locked", "python", "-X", "utf8", *code, "--day", day, "--state", str(state), "--out", str(out)]
 
 
 def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
@@ -191,7 +222,7 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
     mine.mkdir(exist_ok=True)
     out.mkdir()
     try:
-        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT / "modules" / project,
+        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project,
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=PATIENCE)
         code, text = run.returncode, run.stdout + "\n" + run.stderr
     except subprocess.TimeoutExpired as e:
@@ -248,7 +279,7 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
     for file in sorted(results.glob("*/result.json")):
         r = json.loads(file.read_text(encoding="utf-8"))
         project, folder = r["project"], file.parent
-        if project not in PROJECTS or r["day"] != day or kept(state, day, project).is_file():
+        if project not in (*PROJECTS, NIGHT) or r["day"] != day or (project != NIGHT and kept(state, day, project).is_file()):
             continue
         line = index["projects"].setdefault(project, {"day": None, "read": None})
         line["problem"] = None
@@ -256,7 +287,11 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
             need(r["code"] in (0, NOTHING_NEW), r["said"] or f"the collector ended with {r['code']}")
             size = sum(f.stat().st_size for f in (folder / "state").rglob("*") if f.is_file())
             need(size <= STATE, f"its tables have {size // 1000} kB, the limit is {STATE // 1000}")
-            if r["code"] == 0:
+            if r["code"] == 0 and project == NIGHT:
+                n = check_night(folder / "out", now)
+                save(night_file(state, n["night"]), n)
+                line["day"] = n["night"]
+            elif r["code"] == 0:
                 story = check(folder / "out", day)
                 need(story["photos"][2]["file"] not in told_before(state, project), "now: this photo was already shown")
                 take(state, photos, folder / "out", project, day, {"day": day, "project": project, "kind": "new", **story})
@@ -331,8 +366,17 @@ def for_site(state: Path, photos: Path, out: Path) -> int:
             days.setdefault(file.parent.name, {})[file.stem] = story
         except (Refused, ValueError, KeyError, TypeError) as e:
             print(f"::warning::{file.parent.name}, {file.name}: {type(e).__name__} {e}")
+    nights = {}
+    for file in sorted(state.glob("nights/*.json")):
+        try:
+            opened = dt.date.fromisoformat(file.stem) + dt.timedelta(days=night.WAIT)
+            nights[f"{opened}"] = {"opened": f"{opened}", **json.loads(file.read_text(encoding="utf-8"))}
+        except (ValueError, TypeError) as e:
+            print(f"::warning::{file.name}: {type(e).__name__} {e}")
     for day, stories in days.items():
-        save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories]})
+        save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories], "night": nights.get(day)})
+    if days and nights:
+        save(out / "night.json", nights[max(nights)])
     if days:
         index = load(state / "index.json", {})
         save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True)})
@@ -345,7 +389,7 @@ def main() -> int:
     parser.add_argument("folder", type=Path, nargs="?")
     for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
-    parser.add_argument("--project", choices=PROJECTS)
+    parser.add_argument("--project", choices=(*PROJECTS, NIGHT))
     parser.add_argument("--old", default=None)
     parser.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
     a = parser.parse_args()

@@ -3,6 +3,7 @@
 Run by .github/workflows/probe-sources.yml, inside GitHub, and by hand on a PC: python tools/daily/probe.py
 One worker per site, one request at a time in each, so no site ever sees more than one connection.
 """
+import base64
 import concurrent.futures as cf
 import csv
 import datetime as dt
@@ -108,7 +109,11 @@ def starglass():
     row = dict(zip(lines[0].split(','), lines[1].split(',')))
     curve = js(base + 'lightcurve', data={'refcat': 'apass', 'gsc_bin_index': int(row['gsc_bin_index']), 'ref_number': int(row['ref_number'])})
     plates = js(base + 'queryexps', data={'ra_deg': 239.87567, 'dec_deg': 25.92017})
-    return f'{len(lines) - 1} stars, light curve of {len(curve) - 1} rows, {len(plates) - 1} plates of T CrB'
+    head = plates[0].split(',')
+    good = [p for p in (dict(zip(head, line.split(','))) for line in plates[1:]) if p['wcssource'] == 'imwcs' and p['mosdate']]
+    p = good[len(good) // 2]
+    cut = js(base + 'cutout', data={'plate_id': f"{p['series']}{int(p['platenum']):05d}", 'solution_number': int(p['solnum']), 'center_ra_deg': 239.87567, 'center_dec_deg': 25.92017})
+    return f"{len(lines) - 1} stars, light curve of {len(curve) - 1} rows, {len(plates) - 1} plates of T CrB, photo of plate {p['series']}{p['platenum']}: {picture(base64.b64decode(cut))}"
 
 
 def sbdb():

@@ -1,6 +1,7 @@
 /** What moves on the daily stories: the light that sweeps the three photos, the big photo, the notes, and the clock of the robot. */
 import { getLang, onLang } from '../shared/i18n';
 import type { Text } from '../shared/types';
+import { initNight } from './night';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const HOURS = 3_600_000;
@@ -42,6 +43,7 @@ function speak(root: ParentNode): void {
     img.dataset.en ??= img.alt;
     img.alt = (getLang() === 'pt' ? img.dataset.pt : img.dataset.en)!;
   }
+  for (const c of root.querySelectorAll<HTMLElement>('canvas[data-pt]')) c.ariaLabel = (getLang() === 'pt' ? c.dataset.pt : c.dataset.en)!;
 }
 
 let big: HTMLDialogElement | undefined;
@@ -93,13 +95,15 @@ export function initStories(root: HTMLElement): void {
     if (!reduced.matches) story.classList.add('dark');
     eye.observe(story);
   }
+  // the map of the night is the last thing to load: without it, the words still tell the story
+  for (const night of root.querySelectorAll<HTMLElement>('.open-night')) void initNight(night, reduced.matches).catch(() => night.classList.add('no-map'));
 }
 export function initToday(root: HTMLElement): void {
   initStories(root);
   onLang(() => speak(root));
   setInterval(() => clock(root), 60_000);
   root.addEventListener('click', (e) => {
-    const target = e.target as Element, story = target.closest<HTMLElement>('.day-story');
+    const target = e.target as Element, story = target.closest<HTMLElement>('.day-story, .open-night');
     if (!story) return;
     const how = story.querySelector<HTMLDialogElement>('dialog.how')!;
     const what = target.closest<HTMLElement>('[data-action]')?.dataset;

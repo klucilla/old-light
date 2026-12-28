@@ -1,5 +1,6 @@
 /** The daily stories as HTML. The same words on the home page, written at build time, and on the page of past days, written by the browser. */
 import type { Seal, Text } from '../shared/types';
+import type { Night } from './night';
 
 export interface Photo {
   when: 'before' | 'after' | 'now';
@@ -35,6 +36,8 @@ export interface Story {
 export interface Day {
   day: string;
   stories: Story[];
+  /** The night whose photos opened on that day. */
+  night?: Night | null;
 }
 export interface DailyIndex {
   /** The last time the robot read a source, in UTC. */

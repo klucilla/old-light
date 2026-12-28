@@ -108,3 +108,14 @@ def test_what_the_photos_say_about_the_film_of_2021wlw():
     assert hunt3.film_verdict([shot(late, False, 20.0)]) == "not settled"
     assert hunt3.film_verdict([shot(early, True, 21.0)]) == "not settled"  # outside the hours of the film's light
     assert hunt3.film_verdict([]) == "not settled"
+
+
+def test_the_list_follows_the_rule():
+    with hunt3.LIST.open(encoding="utf8") as f:
+        rows = list(csv.DictReader(f))
+    names = {r["name"] for r in rows}
+    assert len(rows) == len(names) == 250 and not names & hunt3.OUT
+    with (hunt3.HUNTS / "nearby-supernovas-list.csv").open(encoding="utf8") as f:
+        assert not names & {r["name"] for r in csv.DictReader(f)}  # none of hunt 1
+    assert rows == sorted(rows, key=lambda r: (float(r["redshift"]), r["name"]))
+    assert len(hunt3.supernovas()) == 132 and not any("ZTF" in s["t0_from"] for s in hunt3.supernovas())

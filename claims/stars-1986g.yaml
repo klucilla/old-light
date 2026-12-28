@@ -15,6 +15,10 @@ data:
     url: https://www.cbat.eps.harvard.edu/iauc/04200/04208.html
     retrieved: 2026-12-27
     detail: Discovery by R. Evans on May 3.5 UT, and B = 13.23 on May 3.605 UT with the UK Schmidt Telescope
+  - source: StarGlass, Harvard Plate Stacks
+    url: https://starglass.cfa.harvard.edu/plate/dsb01964
+    retrieved: 2026-12-28
+    detail: Photo of the paper envelope of the plate. Handwritten, 2 May 1986, 10:54 to 11:24 UT, sky hazy, observer M. Clark
   - source: SkyBoT, IMCCE
     url: https://ssp.imcce.fr/webservices/skybot/
     retrieved: 2026-12-27

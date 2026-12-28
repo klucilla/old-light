@@ -42,8 +42,8 @@ Written after the search. The rule above did not change.
 
 **No archive we could read lists a second photo of that place from 1 May to 3 May at 12:00 UT.** So nothing confirms the smudge, and nothing knocks it down. The [table](2026-12-second-photo-1986g.csv) says how each archive was asked.
 
-- **Six lists say no:** Harvard, the UK Schmidt, the ESO Schmidt, Kiso and the north, APPLAUSE and GAVO.
-- **Four could not be asked:** the plates of the Anglo-Australian Telescope, the Canadian archive, the raw data of ESO, and the plates of ESO's 40 cm, CTIO and Uppsala's southern station.
+- **Six lists say no:** Harvard, the [UK Schmidt](https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html), the ESO Schmidt and Kiso with the northern telescopes (both in the [Wide-Field Plate Database](https://cdsarc.cds.unistra.fr/viz-bin/cat/VI/90)), [APPLAUSE](https://www.plate-archive.org/) and [GAVO](https://dc.g-vo.org/). GAVO has 15 plates that ESO's 40 cm telescope took in those nights for the [Münster Flare Survey](https://dc.g-vo.org/flare_survey/q/web/info), all pointed somewhere else.
+- **Four could not be asked:** the plates of the Anglo-Australian Telescope, the Canadian archive, the raw data of ESO, and the plates of CTIO, Uppsala's southern station and the rest of ESO's 40 cm.
 
 ### The nearest miss
 
@@ -57,13 +57,13 @@ David Malin's colour picture of this galaxy used Anglo-Australian Telescope plat
 
 ### What we learned about our own plate
 
-Harvard photographed the paper envelope of dsb01964. In handwriting it says 2 May 1986, from 10:54 to 11:24 UT, observer M. Clark, sky hazy. This is a second source for the date, besides the asteroids. Haze would also dim the stars and the supernova alike, so it does not explain the smudge.
+Harvard photographed the paper envelope of dsb01964, and [StarGlass](https://starglass.cfa.harvard.edu/plate/dsb01964) shows it. In handwriting it says 2 May 1986, from 10:54 to 11:24 UT, observer M. Clark, sky hazy. This is a second source for the date, besides the asteroids. Haze would also dim the stars and the supernova alike, so it does not explain the smudge.
 
 Everything else from that night, plates dsb01959 to dsb01963, points somewhere else. There is no second glass from Harvard to look for.
 
 ### What was not read
 
-- The logbooks of the Anglo-Australian Telescope, CTIO, Uppsala's southern station and ESO's 40 cm telescope.
+- The logbooks of the Anglo-Australian Telescope, CTIO, Uppsala's southern station and ESO's 40 cm telescope, besides the Münster plates.
 - Photos by amateurs. Centaurus A was high in the southern sky in those nights, and somebody may have a negative.
 
-**Files:** `cache/` holds the raw lists and stays out of the repository. The UK Schmidt list is [here](https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html).
+**Files:** the raw lists were deleted after the check. Each can be downloaded again from the links above.

@@ -1,6 +1,6 @@
 # Hunt 2: supernovae on a plate before anybody noticed
 
-**Where it stands, 28 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One weak candidate, SN 1986G: a faint smudge on a single plate. Nothing is sent to anybody until a second photo confirms it. We [looked for one](2026-12-second-photo-1986g.md) in ten archives and found none. The results are [below](#result-of-the-first-22). The 23 of the 10-day group are done too: no candidate, one undecided, SN 1982R ([results](#result-of-the-10-day-group)). The 30 of the last group are done as well: no candidate, and one undecided that deserves a new test, SN 1981A ([results](#result-of-the-30-day-group)). That closes the list of 75.
+**Where it stands, 28 December 2026:** the 22 supernovae with a plate in the last 3 days are done. One weak candidate, SN 1986G: a faint smudge on a single plate. Nothing is sent to anybody until a second photo confirms it. We [looked for one](2026-12-second-photo-1986g.md) in ten archives and found none. The results are [below](#result-of-the-first-22). The 23 of the 10-day group are done too: no candidate, one undecided, SN 1982R ([results](#result-of-the-10-day-group)). The 30 of the last group are done as well: no candidate ([results](#result-of-the-30-day-group)). One of them, SN 1981A, was undecided and got [a test of its own](2026-12-sn-1981a.md), which it did not pass. It counts as not tested. That closes the list of 75.
 
 **The rule. Written on 27 December 2026, before opening any plate.** What had been seen until then: the list of supernovae, the dates and depths of the plates, the first published measurements of eight of the supernovae (1895B, 1937C, 1939A, 1939B, 1939C, 1940B, 1941A, 1950B), and four rows of the Asiago catalogue. No picture.
 
@@ -186,14 +186,16 @@ These are the last 30 supernovae, whose nearest plate is 10 to 30 days before th
 | Verdict | Supernovae |
 | --- | --- |
 | Candidate | None |
-| Undecided | 1981A |
+| Undecided | None. It was 1981A until [hunt 3](2026-12-sn-1981a.md) |
 | Known | 1966B |
 | Not there yet, down to a limit | 1980K, 1983N |
-| Not tested, in the sense of the rule | The other 26 |
+| Not tested, in the sense of the rule | The other 27, with 1981A |
 
-The first four count as searched.
+The three named in the table as known or not there yet count as searched.
 
 ### SN 1981A in NGC 1532: undecided, outside our circle
+
+**Later the same day:** [a new test](2026-12-sn-1981a.md), with a rule written first, compared the dot with a photo by other people. The dot did not pass, so this supernova went back to "not tested" and left the count. The text below is from before that test.
 
 ![The same place on four plates: nothing in 1972 and 1979, a dot on 8 February 1981, the same dot, fainter, on 28 February](2026-12-before-discovery/1981A.png)
 
@@ -234,7 +236,7 @@ Both say little. These explosions take 2 to 3 weeks to rise, so nobody expected 
 
 ### What this teaches about the method
 
-The circle of 15 arcseconds is too small for a place that comes from a rounded galaxy and an offset measured by eye. Some of the 60 supernovae marked "not tested" may have failed for this reason. Better places, from other catalogues, need a new rule before anybody looks again.
+The circle of 15 arcseconds is too small for a place that comes from a rounded galaxy and an offset measured by eye. Some of the 61 supernovae marked "not tested" may have failed for this reason. Better places, from other catalogues, need a new rule before anybody looks again.
 
 ## False alarm
 
@@ -253,7 +255,7 @@ Of the 9 plates of the first group that pass, the eye threw out one: dnb04706, 2
 ## What was not read
 
 - **SN 1985L:** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
-- **SN 1981A:** we read circulars 3578 to 3585, 3589 and 3594, and Evans's [own account](http://www.astrosurf.com/re/sn1.html). ADS lists some 20 papers with the name, and we did not read them. SkyBoT did not answer about asteroids.
+- **SN 1981A:** we read circulars 3578 to 3585, 3589 and 3594, and Evans's [own account](http://www.astrosurf.com/re/sn1.html). The papers came later, in [hunt 3](2026-12-sn-1981a.md). SkyBoT had not answered about asteroids then. In hunt 3 it did: none.
 - **SN 1980K and SN 1983N:** we read the first circulars, not the papers.
 - **SN 1982R:** we read circulars 3739, 3740 and 3749. Of the later papers that name it, we saw only the titles. The archive of ESO may hold earlier photos.
 - **SN 1983U:** Barbon et al. 1989, Tsvetkov 1988, Pronik 1986 and De Robertis and Pinto 1985. We read the circulars 3886 to 3934: none has an earlier image.

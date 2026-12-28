@@ -33,7 +33,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 | Hunt | Searched | Candidates |
 | --- | --- | --- |
 | [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 ([table](hunts/2026-12-500-stars/table.csv)) | 0 |
-| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 15 of 75: 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)), 6 of the next 23 ([table](hunts/2026-12-before-discovery/verdicts-10.csv)) and 4 of the last 30 ([table](hunts/2026-12-before-discovery/verdicts-30.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
+| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 14 of 75: 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)), 6 of the next 23 ([table](hunts/2026-12-before-discovery/verdicts-10.csv)) and 3 of the last 30 ([table](hunts/2026-12-before-discovery/verdicts-30.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
+| [Is the dot SN 1981A?](hunts/2026-12-sn-1981a.md) | A second look at one supernova of the hunt above, so it adds nothing to the count | 0. The dot did not pass the test against a photo by other people, of October 1981. The file says why that photo is weak evidence |
 
 ## What to know about the curve
 
@@ -62,6 +63,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - List of supernovae, Central Bureau for Astronomical Telegrams (CBAT), <https://www.cbat.eps.harvard.edu/lists/Supernovae.html>, and its circulars. They may be linked but not copied, so they stay out of the repository
 - Asiago Supernova Catalogue, Barbon et al., VizieR B/sn, <https://cdsarc.cds.unistra.fr/viz-bin/cat/B/sn>
 - Open Supernova Catalog, Guillochon et al. 2017, <https://doi.org/10.3847/1538-4357/835/1/64>
+- Gaia DR3 positions (SN 1981A), through the copy at GAVO, <https://dc.g-vo.org/tap>, with the same credit to ESA and DPAC as above
+- The photo of NGC 1532 of October 1981: Sandage and Fomalont 1993, <https://ui.adsabs.harvard.edu/abs/1993ApJ...407...14S>, measured and not copied here. Its reference is a UK Schmidt plate of the Digitized Sky Survey, credited above, with Chi Cygni
 - APASS, AAVSO, through DASCH. SkyBoT, IMCCE, <https://ssp.imcce.fr/webservices/skybot/>
 - Lists of plates asked for a second photo of SN 1986G: UK Schmidt Telescope, <https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html>. Wide-Field Plate Database, Tsvetkov et al. 1997, VizieR VI/90. APPLAUSE DR4, <https://www.plate-archive.org/>. Münster Flare Survey through GAVO, <https://dc.g-vo.org/flare_survey/q/web/info>. StarGlass, Harvard, <https://starglass.cfa.harvard.edu/>. We found no fixed credit sentence on the pages of these lists that we opened
 - VSX, AAVSO, <https://vsx.aavso.org/>. The site did not answer on 27 December 2026, so its credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>

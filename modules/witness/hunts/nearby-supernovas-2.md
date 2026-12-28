@@ -126,3 +126,13 @@ Every photo is one line in the table, written as soon as it is measured. The pro
    **We chose the 100 days after seeing these numbers.** The next longest gap in the list is 43 days (SN 2021aess), so any limit between 43 and 258 days gives the same groups. SN 2021aess and SN 2023fyq (23 days) stay in the search. In hunt 1 the longest gap was 10 days.
 
    We do not move the T0 of the 9 to their second record: that would be another rule. And we do not say that the old records are wrong. One could be an earlier outburst of the same star. We did not look into it.
+
+2. **28 December 2026: the second measurement moves to a separate run, and reads from the disk.** The owner of the project asked for this in every module, after the wrong bits of that day. **No photo of the list had been opened.**
+
+   Until now the same run measured the first and the second time, from what it had in memory. Now:
+
+   - **Each repeated measurement is a separate run of the program.** The run that measured a photo once never measures it again. That goes for the third and the fourth time too.
+   - A repeated measurement downloads the photo and its point shape again, writes them to the disk, and reads them back from the disk itself, with Windows told not to hand over the copy it keeps in memory. The file is deleted once it is read.
+   - The tables are read from the disk in the same way. The cut and the final table are also worked out twice, in separate runs, and have to come out equal.
+
+   Only the way of repeating changes. The formula, the windows, the cut, the list, what gets measured twice and what happens when two measurements differ stay as they were.

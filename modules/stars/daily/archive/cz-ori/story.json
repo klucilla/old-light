@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -57,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "How long will this light last?",
-  "pt": "Quanto tempo esta luz vai durar?"
+  "en": "Who lights this star all of a sudden?",
+  "pt": "Quem acende esta estrela de repente?"
  },
  "how": [
   {
-   "en": "The star is CZ Ori. They are two stars very close together. One steals gas from the other, and now and then the gas lights up all at once. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 12.1 to 17.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é CZ Ori. São duas estrelas muito juntas. Uma rouba gás da outra, e de vez em quando o gás se acende de uma vez. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 12,1 à 17,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "Its neighbour does, with the gas that is taken from it. The star is CZ Ori. They are two stars very close together. One steals gas from the other, and now and then the gas lights up all at once. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 12.1 to 17.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "É a vizinha, com o gás que é tirado dela. A estrela é CZ Ori. São duas estrelas muito juntas. Uma rouba gás da outra, e de vez em quando o gás se acende de uma vez. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 12,1 à 17,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
    "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 24 December 1918, plate mc15587: magnitude 12.2. On 31 December 1918, plate mc15611: magnitude 16.0. The numbers are from DASCH, the project that scanned the plates.",

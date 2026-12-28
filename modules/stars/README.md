@@ -23,6 +23,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 | `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |
+| `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the list of the stories still to make |
 
 ## The answer key
 
@@ -64,6 +65,8 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - There is nothing between 1989 and 2014 here.
 - None of this is new. Schaefer measured this star on the same plates.
 
+**The archive** has two kinds of story. Eight are stars like the ones above, kept from old days. The others come from Hubble, ESO, the Solar Dynamics Observatory and Harvard plates: `stars/shelf.py` downloads, turns and cuts their photos, and the words are written by hand. Each question is asked once, and its answer opens "How do we know?".
+
 ## Sources
 
 - DASCH, Harvard: <https://dasch.cfa.harvard.edu/>, cited as they ask in <https://dasch.cfa.harvard.edu/citing/>. This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.
@@ -76,6 +79,13 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - Digitized Sky Survey colour picture (Chi Cygni), with the credit given by the CDS. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory.
 - Hubble, SN 1987A in 2017, <https://esahubble.org/images/heic1704a/>. NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics)
 - Hubble, the ring of SN 1987A in 2006, <https://esahubble.org/images/heic0704a/>. NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics)
+- Hubble, V838 Monocerotis in May, September and December 2002, <https://esahubble.org/news/heic0304/>. NASA, European Space Agency, and H.E. Bond (STScI)
+- Hubble, the Horsehead Nebula in 2012, <https://esahubble.org/images/heic1307a/>. NASA, ESA, and the Hubble Heritage Team (AURA/STScI). The dates of the photo are from the [archive of STScI](https://archive.stsci.edu/prepds/heritage/horsehead)
+- Hubble, the Crab Nebula in 1999 and 2024, <https://esahubble.org/news/heic2607/>. NASA, ESA, STScI, W. Blair (JHU). Image Processing: J. DePasquale (STScI)
+- VLT, the Horsehead Nebula in 2000, <https://www.eso.org/public/images/eso0202a/>. ESO
+- VLT, the stars around Sagittarius A* in 2021, <https://www.eso.org/public/news/eso2119/>. ESO/GRAVITY collaboration
+- Solar Dynamics Observatory, the Sun on 24, 26 and 28 October 2022, credited as they ask in the [rules for data use](https://sdo.gsfc.nasa.gov/data/rules.php). Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. What the dark places are: <https://svs.gsfc.nasa.gov/5102/>
+- Williamina Fleming and plate B2312: <https://en.wikipedia.org/wiki/Horsehead_Nebula>. The page of the Harvard plate stacks refused our program, so it was not read
 - Sloan Digital Sky Survey colour picture (SN 1979C), Data Release 9 through the CDS, credited as they ask in the [image use policy](https://www.sdss.org/collaboration/image-use-policy/) and the [SDSS-III acknowledgment](https://www.sdss3.org/collaboration/boiler-plate.php). Funding for SDSS-III has been provided by the Alfred P. Sloan Foundation, the Participating Institutions, the National Science Foundation, and the U.S. Department of Energy Office of Science. The SDSS-III web site is http://www.sdss3.org/. SDSS-III is managed by the Astrophysical Research Consortium for the Participating Institutions of the SDSS-III Collaboration including the University of Arizona, the Brazilian Participation Group, Brookhaven National Laboratory, Carnegie Mellon University, University of Florida, the French Participation Group, the German Participation Group, Harvard University, the Instituto de Astrofisica de Canarias, the Michigan State/Notre Dame/JINA Participation Group, Johns Hopkins University, Lawrence Berkeley National Laboratory, Max Planck Institute for Astrophysics, Max Planck Institute for Extraterrestrial Physics, New Mexico State University, New York University, Ohio State University, Pennsylvania State University, University of Portsmouth, Princeton University, the Spanish Participation Group, University of Tokyo, University of Utah, Vanderbilt University, University of Virginia, University of Washington, and Yale University.
 - Discovery of SN 1979C: IAU Circular 3348, 23 April 1979, <https://www.cbat.eps.harvard.edu/iauc/03300/03348.html>
 - Clayton 2012, on SU Tauri and its kind, <https://arxiv.org/abs/1206.3448>
@@ -99,6 +109,8 @@ Read on 27 December 2026.
 - **Colour photo:** the CDS version is under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), with credit to the PS1 Science Consortium and the CDS.
 
 - **Hubble photos:** [CC BY 4.0](https://esahubble.org/copyright/). The credit must stay visible with the picture and unchanged, so the scene draws it on the photo.
+- **ESO photos:** [CC BY 4.0](https://www.eso.org/public/outreach/copyright/), with the full credit, unchanged and in sight. Read on 28 December 2026.
+- **Solar Dynamics Observatory photos:** [not copyrighted unless noted](https://sdo.gsfc.nasa.gov/data/rules.php), with the credit above. Read on 28 December 2026.
 - **SDSS photo:** [CC BY](https://www.sdss.org/collaboration/image-use-policy/), credited to the Sloan Digital Sky Survey. The CDS version is under ODbL 1.0.
 - **SkyMapper and DSS photos:** the CDS versions, with the credits above. The [DSS colour version](https://alasky.cds.unistra.fr/DSS/DSSColor/properties) is under ODbL 1.0.
 - **ZTF alert photos:** the alerts are public, and we found no separate licence for them. The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) covers the images on its own sites, with credit.

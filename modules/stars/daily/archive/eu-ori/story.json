@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -57,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "When will it light up again?",
-  "pt": "Quando ela vai se acender de novo?"
+  "en": "Did this star die?",
+  "pt": "Esta estrela morreu?"
  },
  "how": [
   {
-   "en": "The star is EU Ori. It is an old red star that swells and shrinks, over and over. The cycle takes about 328 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 9.0 to 16.5. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é EU Ori. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 328 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 9,0 à 16,5. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "No. It was only in its faint days. The star is EU Ori. It is an old red star that swells and shrinks, over and over. The cycle takes about 328 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 9.0 to 16.5. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "Não. Ela só estava nos dias fracos dela. A estrela é EU Ori. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 328 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 9,0 à 16,5. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
    "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 17 January 1903, plate b31259: magnitude 11.6. On 18 November 1908, plate b39736: not seen, on a plate that reaches magnitude 16.1. The numbers are from DASCH, the project that scanned the plates.",

@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -57,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "How bright will it get this time?",
-  "pt": "Até onde ela vai brilhar desta vez?"
+  "en": "Do stars get old too?",
+  "pt": "Estrela também fica velha?"
  },
  "how": [
   {
-   "en": "The star is DT Aur. It is an old red star that swells and shrinks, over and over. The cycle takes about 169 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 13.3 to 17.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é DT Aur. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 169 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 13,3 à 17,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "Yes, and when they get old many of them turn red and swell. The star is DT Aur. It is an old red star that swells and shrinks, over and over. The cycle takes about 169 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 13.3 to 17.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "Fica, e muitas, quando ficam velhas, viram vermelhas e incham. A estrela é DT Aur. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 169 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 13,3 à 17,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
    "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 6 December 1928, plate md23862: not seen, on a plate that reaches magnitude 16.3. On 13 February 1929, plate md24078: magnitude 13.2. The numbers are from DASCH, the project that scanned the plates.",

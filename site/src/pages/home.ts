@@ -54,9 +54,10 @@ const near = new IntersectionObserver(
 );
 const cards = new Map<Element, Mounted>();
 for (const section of document.querySelectorAll<HTMLElement>('.card')) {
-  const { scene: id, example } = section.dataset;
-  if (!isModule(id) || !example) continue;
-  cards.set(section, mountStage({ section, where: 'home', example, load: async () => (await loadScene[id]()).default }));
+  const { scene: id, example = '' } = section.dataset;
+  const scene = id === 'adopt' ? () => import('../scenes/adopt/card') : isModule(id) ? loadScene[id] : undefined;
+  if (!scene) continue;
+  cards.set(section, mountStage({ section, where: 'home', example, load: async () => (await scene()).default }));
   near.observe(section);
 }
 initLang();

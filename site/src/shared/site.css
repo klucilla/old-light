@@ -76,8 +76,8 @@ button{font:inherit;cursor:pointer}
 .txt,.ex .old :is(h1,h2){font-family:var(--antique);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
 .ex .new :is(h1,h2){font-family:var(--modern);font-weight:800;letter-spacing:-.03em;line-height:1.16;text-wrap:balance}
 
-/* home: five glass plates on a dark table */
-.cards{background:var(--night);display:grid;gap:8px;padding:8px;height:200svh;min-height:1180px;grid-auto-rows:minmax(0,1fr)}
+/* home: six glass plates on a dark table */
+.cards{background:var(--night);display:grid;gap:8px;padding:8px;height:240svh;min-height:1416px;grid-auto-rows:minmax(0,1fr)}
 .card{display:grid;grid-template-rows:minmax(0,1fr) auto;color:var(--silver);text-decoration:none}
 .card .stage{cursor:pointer}
 .card .txt{padding:11px 16px 14px;font-size:23px}
@@ -85,9 +85,7 @@ button{font:inherit;cursor:pointer}
 .card:focus-visible{outline:4px solid #aebcff;outline-offset:-4px;border-radius:0;z-index:1}
 .total{background:var(--night);color:var(--white);padding:34px max(5vw,20px) 10px;font-size:clamp(17px,1.25vw,21px);line-height:1.5}
 @media(min-width:760px){
- .cards{height:100svh;min-height:560px;grid-template:repeat(2,minmax(0,1fr))/repeat(6,minmax(0,1fr));grid-auto-rows:auto}
- .cards .card{grid-column:span 2}
- .cards .card:nth-child(n+4){grid-column:span 3}
+ .cards{height:100svh;min-height:560px;grid-template:repeat(2,minmax(0,1fr))/repeat(3,minmax(0,1fr));grid-auto-rows:auto}
  .card .txt{padding:14px 20px 17px;font-size:clamp(20px,1.85vw,29px)}
 }
 

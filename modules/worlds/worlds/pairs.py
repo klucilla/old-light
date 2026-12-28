@@ -17,14 +17,14 @@ from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, dataclass
 from functools import cache
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
 import cv2
 import numpy as np
 
 from .align import Alignment, align
 from .change import changes, is_event
-from .sources import RAW, Strip, lro
+from .sources import RAW, Strip, lro, patient
 
 HERE = Path(__file__).resolve().parent.parent
 CACHE = HERE / "cache" / "pairs"
@@ -41,7 +41,7 @@ MIRROR = ("https://pds.lroc.im-ldi.com/data/LRO-L-LROC-3-CDR-V1.0/", "https://pd
 def ask(address: str, tries: int = 4) -> bytes:
     for k in range(tries):
         try:
-            with urlopen(Request(address, headers={"User-Agent": "crater-hunt/1.0"}), timeout=180) as reply:
+            with patient(Request(address, headers={"User-Agent": "crater-hunt/1.0"}), 180) as reply:
                 return reply.read()
         except OSError:
             if k == tries - 1:
@@ -129,8 +129,11 @@ def turn_between(a: float, b: float) -> float:
 @cache
 def header(url: str) -> int:
     """Bytes before the first pixel, from the label."""
-    label = ask(url.replace(".IMG", ".xml")).decode()
-    return int(re.findall(r'<offset unit="byte">(\d+)</offset>', label)[-1])
+    keep = HERE / "cache" / "labels" / f"{Path(url).stem}.xml"
+    if not keep.exists():
+        keep.parent.mkdir(parents=True, exist_ok=True)
+        keep.write_bytes(ask(url.replace(".IMG", ".xml")))
+    return int(re.findall(r'<offset unit="byte">(\d+)</offset>', keep.read_text(encoding="utf8"))[-1])
 
 
 @dataclass(frozen=True)

@@ -9,6 +9,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from .disk import disk
+
 BASE = "https://api.starglass.cfa.harvard.edu/public/dasch/dr7/"
 CACHE = Path(__file__).resolve().parent.parent / "cache" / "dasch"
 
@@ -29,15 +31,21 @@ def save(call: str, body: dict, answer) -> None:
 def ask(call: str, **body):
     file = _file(call, body)
     if file.exists():
-        return json.loads(gzip.decompress(file.read_bytes()))
+        return json.loads(gzip.decompress(disk(file)))  # past the memory of Windows, which has changed a bit before
+    answer = get(call, body)
+    save(call, body, answer)
+    return answer
+
+
+def get(call: str, body: dict):
+    """Asks Harvard, whatever is saved here."""
     request = urllib.request.Request(
         BASE + call, json.dumps(body).encode(), {"Content-Type": "application/json", "User-Agent": "old-light/0.1"}
     )
     for attempt in range(6):
         try:
             with urllib.request.urlopen(request, timeout=90) as r:
-                answer = json.load(r)
-            break
+                return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
                 raise
@@ -45,8 +53,6 @@ def ask(call: str, **body):
             if attempt == 5:
                 raise
         time.sleep(4 * 2**attempt)  # the limit is per IP address: wait, then go on
-    save(call, body, answer)
-    return answer
 
 
 def many(jobs, workers: int = 4):

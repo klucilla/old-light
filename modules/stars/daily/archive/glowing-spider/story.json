@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1904-12-06",
+   "phrase": {
+    "en": "An old photo already showed the threads.",
+    "pt": "Uma foto antiga já mostrava os fios."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a white glow with threads coming out of it, among many stars.",
+    "pt": "Uma foto antiga em preto e branco: um brilho branco com fios saindo dele, entre muitas estrelas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a07101",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2011-10",
+   "phrase": {
+    "en": "From space, you see that the web is made of clouds.",
+    "pt": "Do espaço, dá para ver que a teia é feita de nuvens."
+   },
+   "alt": {
+    "en": "White, brown and blue clouds, tangled like a web, with thousands of small stars.",
+    "pt": "Nuvens brancas, marrons e azuis, enroscadas como uma teia, com milhares de estrelinhas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1206a/",
+    "credit": "NASA, ESA, ESO, D. Lennon and E. Sabbi (ESA/STScI), J. Anderson, S. E. de Mink, R. van der Marel, T. Sohn, and N. Walborn (STScI), N. Bastian (Excellence Cluster, Munich), L. Bedin (INAF, Padua), E. Bressert (ESO), P. Crowther (Sheffield), A. de Koter (Amsterdam), C. Evans (UKATC/STFC, Edinburgh), A. Herrero (IAC, Tenerife), N. Langer (AifA, Bonn), I. Platais (JHU) and H. Sana (Amsterdam) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-06-02",
+   "phrase": {
+    "en": "Another telescope showed who lives in the middle.",
+    "pt": "Outro telescópio mostrou quem mora no meio."
+   },
+   "alt": {
+    "en": "Grey and rust-coloured clouds around a dark hollow. Inside it, a crowd of small, bright, blue stars.",
+    "pt": "Nuvens cinza e cor de ferrugem em volta de um vão escuro. Dentro dele, um monte de estrelinhas azuis e brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2212a/",
+    "credit": "NASA, ESA, CSA, and STScI (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who lives in the middle of this web?",
+  "pt": "Quem mora no meio desta teia?"
+ },
+ "how": [
+  {
+   "en": "A crowd of new stars: the little blue dots. They were born from this same cloud, and their light and wind opened the hollow where they live. The threads of the web are the gas and dust that were pushed to the edges.",
+   "pt": "Um monte de estrelas novas: os pontinhos azuis. Elas nasceram desta mesma nuvem, e a luz e o vento delas abriram o vão onde moram. Os fios da teia são o gás e a poeira que foram empurrados para as bordas."
+  },
+  {
+   "en": "It is called the Tarantula Nebula, because someone thought that it looked like a big spider. It is in another galaxy, a small neighbour of ours, about 170,000 light-years away. Some of the most massive stars ever seen live there.",
+   "pt": "Ela se chama Nebulosa da Tarântula, porque alguém achou parecida com uma aranha grande. Fica em outra galáxia, uma vizinha pequena da nossa, a uns 170 mil anos-luz. Algumas das estrelas mais pesadas já vistas moram ali."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 6 December 1904, exposed for two hours. The second is from the Hubble Space Telescope, in October 2011, with some light from a telescope in Chile. The third is from the Webb telescope, on 2 June 2022, in infrared light, which our eyes do not see. The colours were chosen by the teams. We cut the last two. The three do not show the same amount of sky.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 6 de dezembro de 1904, com duas horas de luz. A segunda é do telescópio espacial Hubble, em outubro de 2011, com um pouco de luz de um telescópio no Chile. A terceira é do telescópio Webb, em 2 de junho de 2022, em luz infravermelha, que o nosso olho não vê. As cores foram escolhidas pelas equipes. Nós cortamos as duas últimas. As três não mostram o mesmo tanto de céu."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1206/ and https://esawebb.org/images/weic2212a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1206/ e https://esawebb.org/images/weic2212a/"
+  }
+ ]
+}

@@ -35,7 +35,7 @@ A sua está no fim do seu brief. Vale para todas:
 
 O placar de cada página tem três números reais: quantos foram procurados, quantos candidatos, quantos confirmados por outras pessoas. Reencontrar o que já é conhecido não conta como candidato. Zero aparece.
 
-PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-maestro quando abrir. Quem faz o merge é ela.
+PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Leva de histórias do acervo não mexe em `docs/status.md`, porque as levas brigam ali: o estado vai no texto do PR, e a luz-0-maestro atualiza a tabela. Avise a luz-0-maestro quando abrir. Quem faz o merge é ela.
 
 ## Regras comuns
 

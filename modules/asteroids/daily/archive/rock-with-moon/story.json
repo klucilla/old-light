@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "idea": "moon-of-a-rock",
  "photos": [
   {
    "when": "before",
@@ -58,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "What would it be like to see that moon from down there?",
-  "pt": "Como seria ver essa lua lá de baixo?"
+  "en": "What is that little bright dot next to the rock?",
+  "pt": "O que é o pontinho claro ao lado da pedra?"
  },
  "how": [
   {

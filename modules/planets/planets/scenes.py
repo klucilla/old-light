@@ -136,7 +136,7 @@ def ellipse(cx: float, cy: float, a: float, b: float, n: int = 720) -> np.ndarra
 
 def line(picture: Image.Image, points: np.ndarray, color: tuple, width: float, dashed: float = 0) -> Image.Image:
     """A smooth line. `dashed` is the length of a dash, in pixels of the final picture."""
-    over = Image.new("RGBA", (W * FINE, H * FINE), (*color[:3], 0))
+    over = Image.new("RGBA", (picture.width * FINE, picture.height * FINE), (*color[:3], 0))
     pen = ImageDraw.Draw(over)
     p = points * FINE
     if dashed:
@@ -147,7 +147,7 @@ def line(picture: Image.Image, points: np.ndarray, color: tuple, width: float, d
             pen.line([(np.interp(v, far, p[:, 0]), np.interp(v, far, p[:, 1])) for v in s], fill=(*color[:3], 255), width=round(width * FINE))
     else:
         pen.line([tuple(q) for q in p], fill=(*color[:3], 255), width=round(width * FINE), joint="curve")
-    return Image.alpha_composite(picture.convert("RGBA"), over.resize((W, H), Image.LANCZOS)).convert("RGB")
+    return Image.alpha_composite(picture.convert("RGBA"), over.resize(picture.size, Image.LANCZOS)).convert("RGB")
 
 
 # ---------------------------------------------------------------- the seven kinds of picture

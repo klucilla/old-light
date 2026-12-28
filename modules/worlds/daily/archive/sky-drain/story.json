@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2003-09-15",
+   "phrase": {
+    "en": "A hole opened in the clouds, and an astronaut was passing above.",
+    "pt": "Um buraco se abriu nas nuvens, e um astronauta passava por cima."
+   },
+   "alt": {
+    "en": "White clouds turning around a dark hole, over the blue Earth",
+    "pt": "Nuvens brancas girando em volta de um buraco escuro, sobre a Terra azul"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss007e14883",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2010-09-14",
+   "phrase": {
+    "en": "From farther away: it is a wheel of clouds that turns.",
+    "pt": "De mais longe: é uma roda de nuvens que gira."
+   },
+   "alt": {
+    "en": "A huge white spiral of clouds over the sea",
+    "pt": "Uma espiral branca e enorme de nuvens sobre o mar"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss024e014559",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-10-09",
+   "phrase": {
+    "en": "This one was on its way to a place full of people.",
+    "pt": "Esta estava a caminho de um lugar cheio de gente."
+   },
+   "alt": {
+    "en": "A white spiral of clouds with a small centre, over the curved Earth",
+    "pt": "Uma espiral branca de nuvens com um centro pequeno, sobre a Terra curva"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss072e031398",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who opened this drain in the sky?",
+  "pt": "Quem abriu este ralo no céu?"
+ },
+ "how": [
+  {
+   "en": "A hurricane, a giant storm. The clouds turn around the hole just like water in a drain. The hole is called the eye.",
+   "pt": "Um furacão, uma tempestade gigante. As nuvens giram em volta do buraco como a água no ralo. Esse buraco se chama olho."
+  },
+  {
+   "en": "Inside the eye there is almost no wind. All around it is where the wind is strongest.",
+   "pt": "Dentro do olho quase não venta. Bem em volta dele é onde o vento é mais forte."
+  },
+  {
+   "en": "They are three hurricanes: Isabel, Igor and Milton, photographed by astronauts. Photos and satellites help to warn people in time to leave.",
+   "pt": "São três furacões: Isabel, Igor e Milton, fotografados por astronautas. Fotos e satélites ajudam a avisar as pessoas a tempo de sair."
+  }
+ ]
+}

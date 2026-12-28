@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "moving-dot",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2004",
+   "phrase": {
+    "en": "Someone seems to have drawn a white line on this galaxy.",
+    "pt": "Parece que alguém passou uma caneta branca nesta galáxia."
+   },
+   "alt": {
+    "en": "A blue spiral of stars with a dashed white line across the top",
+    "pt": "Uma espiral azul de estrelas com um risco branco, em pedaços, na parte de cima"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/heic2407a/",
+    "credit": "NASA, ESA, P. G. Martín (Autonomous University of Madrid), J. DePasquale (STScI). Acknowledgment: A. Filippenko (University of California, Berkeley) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2016",
+   "phrase": {
+    "en": "In another place in the sky, there are lines everywhere.",
+    "pt": "Em outro canto do céu, tem risco para todo lado."
+   },
+   "alt": {
+    "en": "Many small coloured galaxies with curved white lines among them",
+    "pt": "Muitas galáxias pequenas e coloridas, com riscos brancos e curvos no meio delas"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/opo1733a/",
+    "credit": "NASA, ESA, and B. Sunnquist and J. Mack (STScI) Acknowledgment: NASA, ESA, and J. Lotz (STScI) and the HFF Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2021-08-08",
+   "phrase": {
+    "en": "This line came in four pieces, two blue and two orange.",
+    "pt": "Este risco saiu em quatro pedaços, dois azuis e dois laranja."
+   },
+   "alt": {
+    "en": "A thin line in four pieces, blue and orange, on a dark sky with small galaxies",
+    "pt": "Uma linha fina em quatro pedaços, azuis e laranja, num céu escuro com galáxias pequenas"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/potw2303a/",
+    "credit": "ESA/Hubble & NASA, R. Tully (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who scratched this galaxy?",
+  "pt": "Quem riscou esta galáxia?"
+ },
+ "how": [
+  {
+   "en": "Nobody. It was an asteroid, a rock of our own Solar System, passing in front while the telescope took the photo. The rock moved, so it came out as a line.",
+   "pt": "Ninguém. Foi um asteroide, uma pedra aqui do nosso Sistema Solar, que passou na frente enquanto o telescópio tirava a foto. A pedra andou, e por isso saiu como um risco."
+  },
+  {
+   "en": "The line has gaps because each picture joins several photos, one after the other. It is curved because the Hubble telescope was also moving, around the Earth. The rock is about 10 trillion times closer than the galaxy.",
+   "pt": "O risco tem falhas porque cada imagem junta várias fotos, uma depois da outra. Ele é curvo porque o telescópio Hubble também andava, em volta da Terra. A pedra está uns 10 trilhões de vezes mais perto do que a galáxia."
+  },
+  {
+   "en": "The photos are from the Hubble telescope: the galaxy UGC 12158, a field of far galaxies near Abell 370, and the surroundings of the galaxy UGC 7983. The second one joins photos of 2015 and 2016. The dates come from the public archive of the telescope. We only cut the photos and changed their size.",
+   "pt": "As fotos são do telescópio Hubble: a galáxia UGC 12158, um campo de galáxias distantes perto de Abell 370 e os arredores da galáxia UGC 7983. A segunda junta fotos de 2015 e 2016. As datas vêm do arquivo público do telescópio. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

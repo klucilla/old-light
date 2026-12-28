@@ -171,7 +171,7 @@ def facts(**more):
 def test_every_sentence_fits_in_every_case():
     for n in range(40):
         for f in (facts(), facts(sky=False, parked=0, moved=0), facts(clock="05:01:00", side=315.0, parked=120), facts(camera="wide", orbit_kind="RED", among=0)):
-            said = [words.before(n, 2019, f["wide"]), words.now(n, f), words.question(n, f)]
+            said = [words.before(n, f["wide"]), words.now(n, f), words.question(n, f)]
             for one in said:
                 assert set(one) == {"en", "pt"} and all(0 < len(t) <= 90 for t in one.values()), one
             assert all(t.endswith("?") for t in said[2].values())
@@ -180,7 +180,7 @@ def test_every_sentence_fits_in_every_case():
 
 def test_two_days_in_a_row_do_not_read_the_same():
     for n in range(40):
-        for tell in (lambda k: words.before(k, 2019, 600), lambda k: words.now(k, facts()), lambda k: words.question(k, facts())):
+        for tell in (lambda k: words.before(k, 600), lambda k: words.now(k, facts()), lambda k: words.question(k, facts())):
             assert tell(n) != tell(n + 1)
 
 

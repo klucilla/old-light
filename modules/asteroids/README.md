@@ -125,7 +125,7 @@ Every day the robot of [docs/daily.md](../../docs/daily.md) asks `asteroids/dail
 
 On 28 December 2026 there were 862 in the group of the stories. How many become good each day is still to be seen.
 
-`daily/archive/` has sixteen stories for days without news, made by `asteroids/shelf.py`: worlds that a spacecraft or a radar has seen from close by. All of them were known before September 2018. On a wide screen the page cuts the sides of the pictures, so the subject stays in the middle 500 of the 960 pixels.
+`daily/archive/` has 35 stories for days without news. Sixteen are made by `asteroids/shelf.py`: worlds that a spacecraft or a radar has seen from close by, all of them known before September 2018. The others are made by `asteroids/album.py` from a plan in `daily/album/`, which says where each whole photo is and which piece of it we show: comets, stones that were hit or visited, asteroids that crossed a photo of something else, the dust that came home, and the marks of the ones that fell here. The ideas for the 60 stories are in [daily/ideas.md](daily/ideas.md). On a wide screen the page cuts the sides of the pictures, so the subject stays in the middle 500 of the 960 pixels.
 
 ## Sources
 
@@ -150,3 +150,7 @@ The sentences are the official ones, copied unchanged on 27 December 2026 from t
 - **Old plates of the daily story:** Digitized Sky Survey, <https://archive.stsci.edu/dss/>, with the acknowledgment of <https://archive.stsci.edu/dss/acknowledging.html>. The sentence goes with each photo, in `asteroids/daily.py`. The plates belong to the observatories: <https://archive.stsci.edu/dss/copyright.html>
 - **The same sky in colour:** Digitized Sky Survey through hips2fits, <https://alasky.cds.unistra.fr/hips-image-services/hips2fits>. This research made use of hips2fits, a service provided by CDS.
 - **Asteroids from close by, in the archive of the daily story:** NASA Photojournal, <https://science.nasa.gov/photojournal/>. The credit of each picture is the one on its page, and goes with it in `asteroids/shelf.py`. JPL's image policy, read on 28 December 2026, allows any use with the credit. A picture that belongs to somebody else says so in its caption, and has limits for commercial use: <https://www.jpl.nasa.gov/jpl-image-use-policy/>
+- **Comets, visits, asteroid trails and craters, in the archive of the daily story:** the credit of each photo is the one on its page, and goes with it in `daily/album/`. Terms read on 28 December 2026.
+  - NASA: the [Image and Video Library](https://images.nasa.gov/), with the photos of astronauts, of the Photojournal and of the landing of the capsule, and the pages of OSIRIS-REx and DART on nasa.gov. <https://www.nasa.gov/nasa-brand-center/images-and-media/>
+  - ESO: CC BY 4.0, with the full credit where it can be seen. <https://www.eso.org/public/outreach/copyright/>
+  - ESA/Hubble: CC BY 4.0, with the full credit. <https://esahubble.org/copyright/>

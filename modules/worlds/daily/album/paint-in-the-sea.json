@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "wind-and-water",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2010-08-09",
+   "raw": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001997/GSFC_20171208_Archive_e001997~orig.jpg",
+   "crop": [
+    0.62,
+    0.42,
+    0.72
+   ],
+   "phrase": {
+    "en": "A blue stain appeared in the sea, so big that it is seen from space.",
+    "pt": "Uma mancha azul apareceu no mar, tão grande que dá para ver do espaço."
+   },
+   "alt": {
+    "en": "Light blue swirls in a dark sea, between clouds",
+    "pt": "Redemoinhos azul-claros em um mar escuro, entre nuvens"
+   },
+   "source": {
+    "name": "NASA, Terra",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001997",
+    "credit": "NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2010-08-31",
+   "raw": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001969/GSFC_20171208_Archive_e001969~orig.jpg",
+   "crop": [
+    0.55,
+    0.5,
+    0.85
+   ],
+   "phrase": {
+    "en": "In the same month, another sea turned green and blue.",
+    "pt": "No mesmo mês, outro mar ficou verde e azul."
+   },
+   "alt": {
+    "en": "A sea with green and blue stains that mix, and some clouds",
+    "pt": "Um mar com manchas verdes e azuis que se misturam, e algumas nuvens"
+   },
+   "source": {
+    "name": "NASA, Aqua",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001969",
+    "credit": "NASA image courtesy Norman Kuring, NASA Ocean Color Group"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2011-12-26",
+   "raw": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001794/GSFC_20171208_Archive_e001794~orig.jpg",
+   "crop": [
+    0.5,
+    0.5,
+    0.9
+   ],
+   "phrase": {
+    "en": "And here it looks as if somebody stirred it with a spoon.",
+    "pt": "E aqui parece que alguém mexeu com uma colher."
+   },
+   "alt": {
+    "en": "A blue spiral in a very dark sea",
+    "pt": "Uma espiral azul em um mar muito escuro"
+   },
+   "source": {
+    "name": "NASA, Terra",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e001794",
+    "credit": "NASA/GSFC/Jeff Schmaltz/MODIS Land Rapid Response Team"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who spilled paint in the sea?",
+  "pt": "Quem derramou tinta no mar?"
+ },
+ "how": [
+  {
+   "en": "Nobody. It is alive: millions and millions of tiny living things, a little like plants, floating together. Each one is too small to see, but together they can be seen from space.",
+   "pt": "Ninguém. É vida: milhões e milhões de seres minúsculos, parecidos com plantas, boiando juntos. Cada um é pequeno demais para ver, mas juntos eles aparecem até do espaço."
+  },
+  {
+   "en": "They grow when there is a lot of sun and food in the water. The sea turns and pulls them, and that makes the drawings. They are food for many animals of the sea.",
+   "pt": "Eles crescem quando tem bastante sol e comida na água. O mar gira e puxa todos, e assim aparecem os desenhos. Eles são a comida de muitos bichos do mar."
+  },
+  {
+   "en": "The photos show three different seas: near Canada, north of Norway and south of Africa. They were taken by satellites.",
+   "pt": "As fotos mostram três mares diferentes: perto do Canadá, ao norte da Noruega e ao sul da África. Foram tiradas por satélites."
+  }
+ ]
+}

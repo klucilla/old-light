@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1932-07-14",
+   "phrase": {
+    "en": "On an old plate, there was only a star.",
+    "pt": "Numa chapa antiga, havia só uma estrela."
+   },
+   "alt": {
+    "en": "An old photo, grey and grainy, with one white dot in the middle.",
+    "pt": "Uma foto antiga, cinza e granulada, com um ponto branco no meio."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a16149",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2011-10",
+   "phrase": {
+    "en": "Other telescopes saw a spiral of gas around it.",
+    "pt": "Outros telescópios viram um caracol de gás em volta."
+   },
+   "alt": {
+    "en": "A line of red light that goes round and round a bright dot, like a snail shell, inside a bigger ring, on a black sky.",
+    "pt": "Uma linha de luz vermelha que dá voltas em um ponto brilhante, como a casca de um caracol, dentro de um anel maior, no céu preto."
+   },
+   "source": {
+    "name": "ALMA (ESO/NAOJ/NRAO)",
+    "url": "https://www.eso.org/public/images/eso1239a/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/M. Maercker et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2014",
+   "phrase": {
+    "en": "This is the star itself, in the middle of it all.",
+    "pt": "Esta é a própria estrela, no meio de tudo."
+   },
+   "alt": {
+    "en": "A blurred ball in orange and red, not quite round, with a yellow spot on the right.",
+    "pt": "Uma bola borrada, laranja e vermelha, meio torta, com uma mancha amarela à direita."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/potw1807a/",
+    "credit": "ESO/M. Wittkowski (ESO) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who drew this snail shell?",
+  "pt": "Quem desenhou este caracol?"
+ },
+ "how": [
+  {
+   "en": "Probably two stars. We see only one, which is old and lets its gas escape all the time. The other one is hidden and goes around it. As it goes, it stirs the gas, and the gas makes a spiral. It works like a garden hose that turns while the water comes out.",
+   "pt": "Provavelmente duas estrelas. A gente só vê uma, que é velha e deixa o gás escapar o tempo todo. A outra está escondida e gira em volta dela. Enquanto gira, ela mexe o gás, e o gás faz um caracol. É como uma mangueira de jardim que roda enquanto a água sai."
+  },
+  {
+   "en": "The star is called R Sculptoris. The big ring outside came from a stronger puff, about 1,800 years ago, that lasted some 200 years. Our Sun may do something like this too, but only in a few billion years.",
+   "pt": "A estrela se chama R Sculptoris. O anel grande, por fora, veio de um sopro mais forte, há uns 1.800 anos, que durou uns 200 anos. O nosso Sol também pode fazer uma coisa parecida, mas só daqui a alguns bilhões de anos."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 14 July 1932, exposed for three hours. The second was made with the antennas of ALMA, in Chile, in October 2011. They see a kind of light that our eyes do not see, and the red was chosen by the team. It is one slice of the gas, like a slice of an onion. The last one, of 2014, joins several telescopes of ESO to see the face of the star, which is much smaller than the spiral. We cut the second one.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 14 de julho de 1932, com três horas de luz. A segunda foi feita com as antenas do ALMA, no Chile, em outubro de 2011. Elas veem um tipo de luz que o nosso olho não vê, e o vermelho foi escolhido pela equipe. É uma fatia do gás, como a fatia de uma cebola. A última, de 2014, junta vários telescópios do ESO para ver o rosto da estrela, que é muito menor que o caracol. Cortamos a segunda."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/news/eso1239/ and https://www.eso.org/public/images/potw1807a/",
+   "pt": "Para ler mais: https://www.eso.org/public/news/eso1239/ e https://www.eso.org/public/images/potw1807a/"
+  }
+ ]
+}

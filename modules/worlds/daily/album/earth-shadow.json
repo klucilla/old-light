@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2016-03-09",
+   "raw": "https://epic.gsfc.nasa.gov/archive/natural/2016/03/09/png/epic_1b_20160309014104.png",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "A dark stain passed over the sea.",
+    "pt": "Uma mancha escura passou por cima do mar."
+   },
+   "alt": {
+    "en": "The whole Earth with a dark stain over the ocean, above Australia",
+    "pt": "A Terra inteira com uma mancha escura no oceano, acima da Austrália"
+   },
+   "source": {
+    "name": "NASA, EPIC camera",
+    "url": "https://epic.gsfc.nasa.gov/?date=2016-03-09",
+    "credit": "NASA EPIC Team"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2017-08-21",
+   "raw": "https://epic.gsfc.nasa.gov/archive/natural/2017/08/21/png/epic_1b_20170821181450.png",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "The next year, it passed over North America.",
+    "pt": "No ano seguinte, passou por cima da América do Norte."
+   },
+   "alt": {
+    "en": "The whole Earth with a dark stain over North America",
+    "pt": "A Terra inteira com uma mancha escura na América do Norte"
+   },
+   "source": {
+    "name": "NASA, EPIC camera",
+    "url": "https://epic.gsfc.nasa.gov/?date=2017-08-21",
+    "credit": "NASA EPIC Team"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2024-04-08",
+   "raw": "https://epic.gsfc.nasa.gov/archive/natural/2024/04/08/png/epic_1b_20240408183250.png",
+   "crop": [
+    0.5,
+    0.5,
+    1
+   ],
+   "phrase": {
+    "en": "There it is again. Down there, the day became night for some minutes.",
+    "pt": "Olha ela de novo. Lá embaixo, o dia virou noite por alguns minutos."
+   },
+   "alt": {
+    "en": "The whole Earth with a dark stain over North America",
+    "pt": "A Terra inteira com uma mancha escura na América do Norte"
+   },
+   "source": {
+    "name": "NASA, EPIC camera",
+    "url": "https://epic.gsfc.nasa.gov/?date=2024-04-08",
+    "credit": "NASA EPIC Team"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who stained the Earth?",
+  "pt": "Quem manchou a Terra?"
+ },
+ "how": [
+  {
+   "en": "The Moon. It passed in front of the Sun, and its shadow fell on the Earth. People who were inside the stain looked up and saw an eclipse.",
+   "pt": "A Lua. Ela passou na frente do Sol, e a sombra dela caiu na Terra. Quem estava dentro da mancha olhou para o céu e viu um eclipse."
+  },
+  {
+   "en": "The shadow does not stay: it runs over the Earth and leaves a few hours later.",
+   "pt": "A sombra não fica: ela corre por cima da Terra e vai embora em poucas horas."
+  },
+  {
+   "en": "They are real photos of three eclipses. The camera is on a probe that stays about 1.5 million km away, on the side of the Sun, so it sees the half of the Earth where it is day.",
+   "pt": "São fotos de verdade de três eclipses. A câmera está em uma sonda a mais ou menos 1,5 milhão de quilômetros daqui, do lado do Sol, e por isso vê a metade da Terra onde é dia."
+  }
+ ]
+}

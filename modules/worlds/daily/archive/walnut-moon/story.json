@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "strange-moon",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2004-12-31",
+   "phrase": {
+    "en": "On the last night of the year, a probe saw a ball with a seam.",
+    "pt": "Na última noite do ano, uma sonda viu uma bola com uma costura."
+   },
+   "alt": {
+    "en": "A grey moon with a ridge along its middle, like a walnut",
+    "pt": "Uma lua cinza com uma crista no meio, como uma noz"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA06166",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2007-09-10",
+   "phrase": {
+    "en": "From close, the seam is a row of mountains.",
+    "pt": "De perto, a costura é uma fila de montanhas."
+   },
+   "alt": {
+    "en": "Rounded grey mountains covered with craters",
+    "pt": "Montanhas cinza e arredondadas, cobertas de crateras"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA08372",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2007-09-10",
+   "phrase": {
+    "en": "The other side of it is white, as if somebody had stopped painting.",
+    "pt": "O outro lado dela é branco, como se alguém tivesse parado de pintar."
+   },
+   "alt": {
+    "en": "A pale moon with dark stains on its right side",
+    "pt": "Uma lua clara com manchas escuras do lado direito"
+   },
+   "source": {
+    "name": "NASA, Cassini",
+    "url": "https://images.nasa.gov/details/PIA08384",
+    "credit": "NASA/JPL/Space Science Institute"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Which moon looks like a walnut?",
+  "pt": "Que lua parece uma noz?"
+ },
+ "how": [
+  {
+   "en": "Iapetus, a moon of Saturn. It has a line of mountains right around its waist, like the seam of a walnut. Nobody knows for sure how it was born.",
+   "pt": "Jápeto, uma lua de Saturno. Ela tem uma fila de montanhas bem na cintura, como a emenda da casca de uma noz. Ninguém sabe ao certo como ela nasceu."
+  },
+  {
+   "en": "The mountains reach about 10 km, higher than Mount Everest. And the moon has two colours: one side is dark like coal, and the other is white with ice.",
+   "pt": "As montanhas chegam a uns 10 km, mais do que o monte Everest. E a lua tem duas cores: um lado é escuro como carvão, e o outro é branco de gelo."
+  },
+  {
+   "en": "The three were taken by the Cassini probe. The last one joins many photos, and its colours were made stronger.",
+   "pt": "As três foram tiradas pela sonda Cassini. A última junta muitas fotos, e as cores dela foram reforçadas."
+  }
+ ]
+}

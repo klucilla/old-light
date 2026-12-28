@@ -1,6 +1,7 @@
 {
   "phrase": { "en": "Is there an asteroid in this noise?", "pt": "Tem um asteroide neste chuvisco?" },
   "seal": "known",
+  "idea": "moving-dot",
   "kind": "real",
   "glass": "#cdcfd3",
   "clipSeconds": 16,

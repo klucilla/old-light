@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1938-06-24",
+   "phrase": {
+    "en": "It looked like a round star.",
+    "pt": "Parecia uma estrela redonda."
+   },
+   "alt": {
+    "en": "An old photo in black and white: one big white dot in the middle and small stars around it.",
+    "pt": "Uma foto antiga em preto e branco: uma bola branca e grande no meio e estrelinhas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc29618",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-05-04",
+   "phrase": {
+    "en": "Hubble looked closer, and the eye looked back.",
+    "pt": "O Hubble olhou mais de perto, e o olho olhou de volta."
+   },
+   "alt": {
+    "en": "A shape like an eye, blue in the middle and golden at the tips, with thin round rings of pale light around it.",
+    "pt": "Uma forma de olho, azul no meio e dourada nas pontas, com anéis finos e redondos de luz clara em volta."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0414a/",
+    "credit": "ESA, NASA, HEIC and The Hubble Heritage Team (STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-07",
+   "phrase": {
+    "en": "From farther away, there is a broken ring around the eye.",
+    "pt": "Mais de longe, tem um anel quebrado em volta do olho."
+   },
+   "alt": {
+    "en": "The eye, now small and inside a thin square, with a blue glow, a broken ring of red and blue clouds far around it, and many stars.",
+    "pt": "O olho, agora pequeno e dentro de um quadradinho, com um brilho azul, um anel quebrado de nuvens vermelhas e azuis bem em volta e muitas estrelas."
+   },
+   "source": {
+    "name": "ESA Euclid and NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potm2602a/",
+    "credit": "ESA/Hubble & NASA, ESA Euclid/Euclid Consortium/NASA/Q1-2025, J.-C. Cuillandre & E. Bertin (CEA Paris-Saclay), Z. Tsvetanov (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is there a cat looking at us?",
+  "pt": "Tem um gato olhando para nós?"
+ },
+ "how": [
+  {
+   "en": "No, but it looks like one of its eyes. It is an old star that is throwing its gas away. The star is the little dot in the middle, and what looks like an eye is the gas around it. People call it the Cat's Eye.",
+   "pt": "Não, mas parece um olho dele. É uma estrela velha que está jogando o seu gás fora. A estrela é o pontinho do meio, e o que parece um olho é o gás em volta. O apelido é Olho de Gato."
+  },
+  {
+   "en": "Before the eye, the star had already thrown out other layers, like the ones of an onion. That is why there are eleven rings or more around it. It seems that there was a new one every 1,500 years, and nobody is sure why. The eye is about 4,400 light-years from here.",
+   "pt": "Antes do olho, a estrela já tinha soltado outras camadas, como as de uma cebola. Por isso existem onze anéis ou mais em volta. Parece que saía um a cada 1.500 anos, e ninguém sabe direito por quê. O olho fica a uns 4.400 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 24 June 1938, exposed for three hours. The second is from the Hubble telescope, of 4 May 2002. The last one is from the Euclid telescope, of July 2024, with a piece of Hubble in the middle. It shows a much bigger piece of sky than the second. The small square was drawn by the team that made it. We cut the last two.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 24 de junho de 1938, com três horas de luz. A segunda é do telescópio Hubble, de 4 de maio de 2002. A última é do telescópio Euclid, de julho de 2024, com um pedaço do Hubble no meio. Ela mostra um pedaço de céu muito maior que o da segunda. O quadradinho foi desenhado pela equipe que fez a foto. Cortamos as duas últimas."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic0414/ and https://esahubble.org/images/potm2602a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic0414/ e https://esahubble.org/images/potm2602a/"
+  }
+ ]
+}

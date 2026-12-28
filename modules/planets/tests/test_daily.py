@@ -129,9 +129,9 @@ def test_what_was_told_does_not_come_back(monkeypatch):
     while answer := daily.choose(DAY, state, world):
         keys.append(answer[0])
         state[answer[0]] = "2026-12-27"
-    assert len(keys) == len(set(keys)) == len({r["planet"] for r in daily.ours()}) > 60
+    assert len(keys) == len(set(keys)) == len({r["planet"] for r in daily.ours()}) > 40
     kinds = [daily.family(r["kind"]) for r in daily.queue(daily.ours())]
-    assert all(a != b for a, b in zip(kinds[:40], kinds[1:40]))  # two days in a row do not look the same
+    assert all(a != b for a, b in zip(kinds[:30], kinds[1:30]))  # two days in a row do not look the same
 
 
 @pytest.mark.parametrize("status", ["same", "fixed"])

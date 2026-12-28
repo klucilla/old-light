@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1938-08-30",
+   "phrase": {
+    "en": "In an old photo, it was only a bright star.",
+    "pt": "Numa foto antiga, era só uma estrela brilhante."
+   },
+   "alt": {
+    "en": "An old photo in black and white: one big white dot in the middle and small stars around it.",
+    "pt": "Uma foto antiga em preto e branco: uma bola branca e grande no meio e estrelinhas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc29681",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-07-27",
+   "phrase": {
+    "en": "A newer telescope saw rings around it.",
+    "pt": "Um telescópio mais novo viu anéis em volta."
+   },
+   "alt": {
+    "en": "A white point of light on a dark sky, with many thin golden rings around it, one inside the other, like a fingerprint.",
+    "pt": "Um ponto de luz branca no céu escuro, com muitos anéis finos e dourados em volta, um dentro do outro, como uma impressão digital."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2501e/",
+    "credit": "NASA, ESA, CSA, STScI, E. Lieb (University of Denver), R. Lau (NSF NOIRLab), J. Hoffman (University of Denver) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-09",
+   "phrase": {
+    "en": "A year later, every ring was a little bigger.",
+    "pt": "Um ano depois, cada anel estava um pouco maior."
+   },
+   "alt": {
+    "en": "The same golden rings around the white point, almost in the same place.",
+    "pt": "Os mesmos anéis dourados em volta do ponto branco, quase no mesmo lugar."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2501d/",
+    "credit": "NASA, ESA, CSA, STScI, E. Lieb (University of Denver), R. Lau (NSF NOIRLab), J. Hoffman (University of Denver) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who left this fingerprint in the sky?",
+  "pt": "Quem deixou esta impressão digital no céu?"
+ },
+ "how": [
+  {
+   "en": "Two stars did, together. They go around each other, and both blow a very strong wind. Every eight years they come close, the two winds crash, and dust is made. The dust goes away in a ring. Then it all starts again. It works like the rings of a tree: each one is one more turn.",
+   "pt": "Foram duas estrelas, juntas. Uma gira em volta da outra, e as duas sopram um vento muito forte. A cada oito anos elas chegam perto, os dois ventos batem e nasce poeira. A poeira vai embora num anel. Depois começa tudo de novo. É como nos anéis de uma árvore: cada um é mais uma volta."
+  },
+  {
+   "en": "There are 17 rings here. They run away from the stars at more than 2,600 kilometres per second. From so far away, about 5,000 light-years, even that looks slow: between the two photos, they moved only a little. The pair is called WR 140.",
+   "pt": "Aqui tem 17 anéis. Eles fogem das estrelas a mais de 2.600 quilômetros por segundo. De tão longe, uns 5.000 anos-luz, até isso parece devagar: entre as duas fotos, eles andaram só um pouquinho. A dupla se chama WR 140."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 30 August 1938, exposed for three hours. It covers a much bigger piece of sky than the others. The other two are from the Webb telescope, on 27 July 2022 and in September 2023, in infrared light, which our eyes do not see. The colours were chosen by the team, and the straight rays are made by the telescope. We cut the two.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 30 de agosto de 1938, com três horas de luz. Ela mostra um pedaço de céu muito maior que o das outras. As outras duas são do telescópio Webb, em 27 de julho de 2022 e em setembro de 2023, em luz infravermelha, que o nosso olho não vê. As cores foram escolhidas pela equipe, e os raios retos são feitos pelo próprio telescópio. Nós cortamos as duas."
+  },
+  {
+   "en": "Read more: https://esawebb.org/images/weic2501d/",
+   "pt": "Para ler mais: https://esawebb.org/images/weic2501d/"
+  }
+ ]
+}

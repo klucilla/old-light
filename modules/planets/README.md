@@ -80,13 +80,13 @@ It tells the first of these that has not been told yet:
 1. A number of our own findings that a catalog has corrected.
 2. A new planet at NASA: a real plate of its star from the 1950s, or later in the far south, the planet beside the Earth, and its orbit beside the Earth's.
 3. A number that changed enough to be seen in a picture. Limits, and numbers that NASA calculates from others, are left out.
-4. One of our possible errors: what the paper says, what the catalog wrote, and what the catalog has today. There are 65, one for each planet that can be drawn. When they are over it ends with code 3, and the robot takes a story from the archive.
+4. One of our possible errors: what the paper says, what the catalog wrote, and what the catalog has today. There are 42, one for each planet that can be drawn. When they are over it ends with code 3, and the robot takes a story from the archive.
 
 It downloads no catalog. The changes and today's values come from the branch `catalogs`, which the catalog diary keeps. If the diary stops for more than two days, the collector says so and tells nothing.
 
 The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
 
-`daily/archive/` has the stories for the days without news. Fourteen of them show whole planets, seen from far away. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
+`daily/archive/` has the stories for the days without news. Twenty of them show planets, or the dust where planets are born, in photos of telescopes and spacecraft. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
 
 The other 8 are stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
 
@@ -121,7 +121,7 @@ The other 8 are stars with planets that moved across the sky in 70 years, with t
 - Zwicky Transient Facility, public photos at IRSA, <https://irsa.ipac.caltech.edu/Missions/ztf.html>. Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.
 - Photos of the stories in `daily/archive/`, with the credit of each one in its `story.json`:
   - NASA, <https://images.nasa.gov/>, free to use with credit: <https://www.nasa.gov/nasa-brand-center/images-and-media/>
-  - NASA Photojournal, for the photos of Voyager, Mariner 10, Magellan, Cassini, Juno and MESSENGER: <https://photojournal.jpl.nasa.gov/>, with the credit of each page, under the same rules of NASA. The south pole of Jupiter was enhanced by Roman Tkachenko, CC BY
+  - NASA Photojournal, for the photos of Voyager, Mariner 10, Magellan, Galileo, Cassini, Juno and MESSENGER: <https://photojournal.jpl.nasa.gov/>, with the credit of each page, under the same rules of NASA. The south pole of Jupiter was enhanced by Roman Tkachenko, CC BY
   - ESA/Hubble and ESA/Webb, CC BY 4.0: <https://esahubble.org/copyright/> and <https://esawebb.org/copyright/>
   - Venus in 2018: Akatsuki, JAXA/ISAS/DARTS/Kevin M. Gill, CC BY 2.0: <https://commons.wikimedia.org/wiki/File:Venus_-_November_27_2018_-_50495187752.png>
   - ESO, and ALMA by way of ESO, CC BY 4.0: <https://www.eso.org/public/copyright/>

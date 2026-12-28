@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2024-09-22",
+   "phrase": {
+    "en": "From the Space Station, an astronaut saw a comet arriving.",
+    "pt": "Da Estação Espacial, um astronauta viu um cometa chegando."
+   },
+   "alt": {
+    "en": "A small bright comet above bands of green, brown and violet light",
+    "pt": "Um cometa pequeno e brilhante acima de faixas de luz verde, marrom e violeta"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss071e700447",
+    "credit": "NASA/Matthew Dominick"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2024-10-01",
+   "phrase": {
+    "en": "Days later, it was next to the light of the sunrise.",
+    "pt": "Dias depois, ele estava coladinho na luz do Sol nascendo."
+   },
+   "alt": {
+    "en": "The bright curved edge of the Earth with a comet tail rising from it, in a red sky",
+    "pt": "A beirada curva e brilhante da Terra, com o rabo de um cometa saindo dela, num céu avermelhado"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss072e010127",
+    "credit": "NASA/Don Pettit"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-10-13",
+   "phrase": {
+    "en": "Then anyone could see it from the ground, after sunset.",
+    "pt": "Aí deu para ver do chão, depois do pôr do sol."
+   },
+   "alt": {
+    "en": "A comet with a long tail in a blue and orange sky, above dark trees",
+    "pt": "Um cometa de rabo comprido num céu azul e laranja, acima de árvores escuras"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/EPB_Comet-TsuchinchanATLAS-C2023A3",
+    "credit": "NASA/Eric Bordelon"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "How long ago did this comet last pass by?",
+  "pt": "Faz quanto tempo que este cometa passou aqui?"
+ },
+ "how": [
+  {
+   "en": "About 80 thousand years. There were already people on the Earth, but nobody knew how to write yet. If someone saw it, they left no message.",
+   "pt": "Uns 80 mil anos. Já existia gente na Terra, mas ninguém sabia escrever. Se alguém viu, não deixou recado."
+  },
+  {
+   "en": "The comet is Tsuchinshan-ATLAS. The 80 thousand years are the number given by NASA. For a comet that comes from so far away, this kind of number is an estimate.",
+   "pt": "O cometa é o Tsuchinshan-ATLAS. Os 80 mil anos são o número dado pela NASA. Para um cometa que vem de tão longe, esse tipo de número é uma estimativa."
+  },
+  {
+   "en": "The first two photos were taken from the International Space Station. The last one is from Louisiana, in the United States. We only cut the photos and changed their size.",
+   "pt": "As duas primeiras fotos foram tiradas da Estação Espacial Internacional. A última é da Louisiana, nos Estados Unidos. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

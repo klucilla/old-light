@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "look-alike",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2010-10-28",
+   "phrase": {
+    "en": "A flower of light, seen from space, at night.",
+    "pt": "Uma flor de luz, vista do espaço, à noite."
+   },
+   "alt": {
+    "en": "Golden lights in the shape of a flower with a long stem, on the dark Earth",
+    "pt": "Luzes douradas em forma de flor com um caule comprido, na Terra escura"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss025e009858",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2012-02-25",
+   "phrase": {
+    "en": "From closer, the stem is a crooked line of lights.",
+    "pt": "Mais de perto, o caule é uma linha torta de luzes."
+   },
+   "alt": {
+    "en": "A crooked line of lights on black ground",
+    "pt": "Uma linha torta de luzes em um chão preto"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss030e112823",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-06-30",
+   "phrase": {
+    "en": "The same flower, with the lights whiter than before.",
+    "pt": "A mesma flor, com as luzes mais brancas do que antes."
+   },
+   "alt": {
+    "en": "White lights in the shape of a flower and its stem, on the dark Earth",
+    "pt": "Luzes brancas em forma de flor com o caule, na Terra escura"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss071e256968",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What lit flower is this?",
+  "pt": "Que flor acesa é esta?"
+ },
+ "how": [
+  {
+   "en": "It is the lights of people's houses and streets. They live beside a river, the Nile, in Egypt. The river is the stem. The flower is where it opens into many arms, close to the sea.",
+   "pt": "São as luzes das casas e das ruas de muita gente. Elas moram ao lado de um rio, o Nilo, no Egito. O rio é o caule. A flor é onde ele se abre em vários braços, perto do mar."
+  },
+  {
+   "en": "Around it there is desert, with almost no water. That is why the lights hold on to the river: nearly everybody in Egypt lives in that strip.",
+   "pt": "Em volta é deserto, quase sem água. Por isso as luzes ficam agarradas no rio: quase todo mundo no Egito mora nessa faixa."
+  },
+  {
+   "en": "The three photos were taken by astronauts. The colour of the lights also depends on the camera, so the photos alone do not prove that the lamps were changed.",
+   "pt": "As três fotos foram tiradas por astronautas. A cor das luzes também depende da câmera, então só as fotos não provam que as lâmpadas foram trocadas."
+  }
+ ]
+}

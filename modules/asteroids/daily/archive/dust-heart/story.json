@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "brought-home",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2023-09-26",
+   "phrase": {
+    "en": "They opened a box that came from space. There was black dust in it.",
+    "pt": "Abriram uma caixa que veio do espaço. Tinha poeira preta nela."
+   },
+   "alt": {
+    "en": "A round metal container, open, with its lid standing behind it",
+    "pt": "Um recipiente redondo de metal, aberto, com a tampa de pé atrás"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://images.nasa.gov/details/jsc2024e023024",
+    "credit": "NASA/Erika Blumenfeld & Joseph Aebersold"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2023-09-27",
+   "phrase": {
+    "en": "The next day, someone cleaning it made a heart with their hands.",
+    "pt": "No dia seguinte, quem limpava a caixa fez um coração com as mãos."
+   },
+   "alt": {
+    "en": "A person in a mask and blue cap, making a heart with long white gloves, behind a glass",
+    "pt": "Uma pessoa de máscara e touca azul faz um coração com luvas brancas e compridas, atrás de um vidro"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://images.nasa.gov/details/jsc2024e011323",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-01",
+   "phrase": {
+    "en": "Months later, the last of the dust was shared out like a pizza.",
+    "pt": "Meses depois, o resto da poeira foi repartido como uma pizza."
+   },
+   "alt": {
+    "en": "A round tray with eight slices, each one with black dust and little stones",
+    "pt": "Uma bandeja redonda com oito fatias, cada uma com poeira preta e pedrinhas"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://images.nasa.gov/details/jsc2024e011609",
+    "credit": "NASA/Erika Blumenfeld & Joseph Aebersold"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why is this person making a heart?",
+  "pt": "Por que esta pessoa está fazendo um coração?"
+ },
+ "how": [
+  {
+   "en": "Because of a surprise. While sweeping up the dust of an asteroid, this person did not notice that the dust had made the shape of a heart. The person working on the other side saw it and pointed it out.",
+   "pt": "Por causa de uma surpresa. Varrendo a poeira de um asteroide, esta pessoa nem percebeu que a poeira tinha formado um coração. Quem trabalhava do outro lado viu e mostrou."
+  },
+  {
+   "en": "The dust came from the asteroid Bennu, brought by the OSIRIS-REx spacecraft on 24 September 2023. In all, 121.6 grams arrived. The long gloves are part of the box: the hands go in, and the dirt of the Earth stays out.",
+   "pt": "A poeira veio do asteroide Bennu, trazida pela sonda OSIRIS-REx em 24 de setembro de 2023. Ao todo, chegaram 121,6 gramas. As luvas compridas fazem parte da caixa: a mão entra, e a sujeira da Terra fica de fora."
+  },
+  {
+   "en": "The photos were taken at the Johnson Space Center of NASA, in Houston. The heart made of dust does not appear in them. We only cut the photos and changed their size.",
+   "pt": "As fotos foram tiradas no Centro Espacial Johnson, da NASA, em Houston. O coração de poeira não aparece nelas. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

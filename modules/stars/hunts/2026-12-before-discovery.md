@@ -87,8 +87,8 @@ There were 105 plates in the 30 days before the dates, and 36 of them could be t
 | Verdict | Supernovae |
 | --- | --- |
 | Weak candidate | 1986G |
-| Undecided | 1983U, 1985L |
-| Known | 1937D, 1939B |
+| Undecided | 1983U |
+| Known | 1937D, 1939B, 1985L |
 | Not tested, in the sense of the rule | The other 17 |
 
 Only the first five count as searched. For the other 17 the rule does not let us say "it was not there yet": no later plate proves that the method sees that supernova, or no plate could be used.
@@ -113,7 +113,9 @@ It is **weak** in the words of the rule: one plate of the window. We also asked 
 
 **Read, with no earlier image in any:** every note on this supernova in IAUC 4207 to 4261, and 4421. Phillips et al. 1987. Cristiani et al. 1992, whose table collects the published magnitudes and starts on 3 May. Galletta 1986, di Serego Alighieri 1986 and the note in the JBAA of 1986. Phillips, Frogel, Hough and Schaefer were only searched for words, not read whole. The Open Supernova Catalog starts on 3.6 May. ADS has nothing that joins this supernova and the plates of Harvard, and Crossref lists no correction for Phillips et al.
 
-### SN 1985L in NGC 5033: undecided
+### SN 1985L in NGC 5033: known
+
+**Corrected on 28 December 2026.** We first left it undecided. Then, reading the circulars for [hunt 4](2026-12-better-places.md), we found the line we had missed. In [IAUC 4080](https://www.cbat.eps.harvard.edu/iauc/04000/04080.html), of July 1985, C.-Y. Shao gives magnitude 12.3 on a Harvard patrol plate of 11.12 June, before the discovery. That is our plate dnb04736. The credit is theirs. What follows is what we wrote before.
 
 ![The same place on four plates: nothing in March 1984, a dark dot on 11 June 1985, and again on 19 June and 9 July](2026-12-before-discovery/1985L.png)
 
@@ -236,7 +238,7 @@ Both say little. These explosions take 2 to 3 weeks to rise, so nobody expected 
 
 ### What this teaches about the method
 
-The circle of 15 arcseconds is too small for a place that comes from a rounded galaxy and an offset measured by eye. Some of the 61 supernovae marked "not tested" may have failed for this reason. Better places, from other catalogues, need a new rule before anybody looks again.
+The circle of 15 arcseconds is too small for a place that comes from a rounded galaxy and an offset measured by eye. Some of the 61 supernovae marked "not tested" may have failed for this reason. Better places, from other catalogues, need a new rule before anybody looks again. That was done in [hunt 4](2026-12-better-places.md): it moved 1 of the 61, SN 1917A.
 
 ## False alarm
 
@@ -254,7 +256,7 @@ Of the 9 plates of the first group that pass, the eye threw out one: dnb04706, 2
 
 ## What was not read
 
-- **SN 1985L:** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
+- **SN 1985L (known since the correction above):** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
 - **SN 1981A:** we read circulars 3578 to 3585, 3589 and 3594, and Evans's [own account](http://www.astrosurf.com/re/sn1.html). The papers came later, in [hunt 3](2026-12-sn-1981a.md). SkyBoT had not answered about asteroids then. In hunt 3 it did: none.
 - **SN 1980K and SN 1983N:** we read the first circulars, not the papers.
 - **SN 1982R:** we read circulars 3739, 3740 and 3749. Of the later papers that name it, we saw only the titles. The archive of ESO may hold earlier photos.

@@ -1,6 +1,7 @@
 [
  {
   "name": "boulders",
+  "idea": "strange-stone",
   "photo": "ZL0_0106_0676351381_534ECM_N0040592ZCAM08072_110085J",
   "arrival": "17-hanging.webp",
   "wide": 600,
@@ -19,6 +20,7 @@
  },
  {
   "name": "knife",
+  "idea": "strange-stone",
   "photo": "ZL0_1256_0778444393_785ECM_N0590204ZCAM03970_0630LMJ",
   "arrival": "14-jets.webp",
   "wide": 400,
@@ -37,6 +39,7 @@
  },
  {
   "name": "slabs",
+  "idea": "strange-stone",
   "photo": "ZL0_0317_0695080760_957ECM_N0090000ZCAM03290_1100LMJ",
   "arrival": "03-shield.webp",
   "wide": 600,
@@ -63,6 +66,7 @@
  },
  {
   "name": "gate",
+  "idea": "wind-and-water",
   "photo": "ZL0_0492_0710608967_178ECM_N0261004ZCAM08517_0340LMJ",
   "arrival": "22-wheel.webp",
   "wide": 1200,
@@ -81,6 +85,7 @@
  },
  {
   "name": "big-block",
+  "idea": "strange-stone",
   "photo": "ZL0_1507_0800718435_019ECM_N0731522ZCAM09564_1100LMJ",
   "arrival": "16-lowered.webp",
   "wide": 600,
@@ -99,6 +104,7 @@
  },
  {
   "name": "lone-stone",
+  "idea": "strange-stone",
   "photo": "ZL0_0732_0731937001_520ECM_N0363294ZCAM08741_0340LMJ",
   "arrival": "05-dot.webp",
   "wide": 2400,
@@ -125,6 +131,7 @@
  },
  {
   "name": "gravel",
+  "idea": "wind-and-water",
   "photo": "ZL0_0288_0692488133_415ECM_N0090000ZCAM08312_1100LMJ",
   "arrival": "02-sun.webp",
   "wide": 1200,
@@ -143,6 +150,7 @@
  },
  {
   "name": "holes",
+  "idea": "strange-stone",
   "photo": "ZL0_0274_0691264635_856ECM_N0080000ZCAM03260_1100LMJ",
   "arrival": "10-crater.webp",
   "wide": 400,
@@ -161,6 +169,7 @@
  },
  {
   "name": "layers",
+  "idea": "strange-stone",
   "photo": "ZL0_1871_0833043810_519ECM_N0881214ZCAM04386_1100LMJ",
   "arrival": "21-shadow.webp",
   "wide": 600,
@@ -179,6 +188,7 @@
  },
  {
   "name": "old-river",
+  "idea": "wind-and-water",
   "photo": "ZL0_0951_0751360951_409ECM_N0461870ZCAM08970_0630LMJ",
   "arrival": "19-gone.webp",
   "wide": 1200,
@@ -197,6 +207,7 @@
  },
  {
   "name": "tracks",
+  "idea": "wind-and-water",
   "photo": "ZL0_0528_0713812586_909ECM_N0261222ZCAM03425_0340LMJ",
   "arrival": "04-shield-far.webp",
   "wide": 2400,
@@ -223,6 +234,7 @@
  },
  {
   "name": "split-stone",
+  "idea": "strange-stone",
   "photo": "ZL0_0614_0721436309_598ECM_N0301172ZCAM08621_0340LMJ",
   "arrival": "09-swing.webp",
   "wide": 2400,

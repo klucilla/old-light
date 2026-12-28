@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "look-alike",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1965-06",
+   "raw": "https://images-assets.nasa.gov/image/s65-34670/s65-34670~orig.jpg",
+   "crop": [
+    0.42,
+    0.5,
+    0.8
+   ],
+   "phrase": {
+    "en": "Two astronauts flew over the desert and saw this through the window.",
+    "pt": "Dois astronautas passaram por cima do deserto e viram isto pela janela."
+   },
+   "alt": {
+    "en": "Dark rings on pale sand, with the edge of a spaceship in a corner",
+    "pt": "Anéis escuros na areia clara, com a borda de uma nave no canto"
+   },
+   "source": {
+    "name": "NASA, Gemini 4",
+    "url": "https://images.nasa.gov/details/s65-34670",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2001-04-19",
+   "raw": "https://images-assets.nasa.gov/image/iss002e5693/iss002e5693~orig.jpg",
+   "crop": [
+    0.48,
+    0.46,
+    0.85
+   ],
+   "phrase": {
+    "en": "Thirty-six years later, it had not blinked.",
+    "pt": "Trinta e seis anos depois, ele não tinha piscado."
+   },
+   "alt": {
+    "en": "Rings of rock in a pink desert",
+    "pt": "Anéis de pedra em um deserto rosado"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss002e5693",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-11-14",
+   "raw": "https://images-assets.nasa.gov/image/iss075e0274930/iss075e0274930~orig.jpg",
+   "crop": [
+    0.45,
+    0.5,
+    0.95
+   ],
+   "phrase": {
+    "en": "A better camera: the eye is made of stone.",
+    "pt": "Com uma câmera melhor: o olho é de pedra."
+   },
+   "alt": {
+    "en": "A giant eye made of rings of rock, seen from above",
+    "pt": "Um olho gigante feito de anéis de pedra, visto de cima"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss075e0274930",
+    "credit": "NASA/Luke Delaney"
+   }
+  }
+ ],
+ "question": {
+  "en": "Does the Earth have an eye?",
+  "pt": "A Terra tem um olho?"
+ },
+ "how": [
+  {
+   "en": "It looks like one, but it is stone. Long ago, the ground swelled there like a bubble. Wind and water cut the top of the bubble, and the layers inside appeared as rings, as in an onion cut in half.",
+   "pt": "Parece, mas é pedra. Há muito tempo, o chão inchou ali como uma bolha. O vento e a água cortaram o alto da bolha, e as camadas de dentro apareceram como anéis, como em uma cebola cortada."
+  },
+  {
+   "en": "It is in the Sahara desert, in Mauritania, in Africa, and it is about 40 km wide. People call it the Eye of the Sahara. Standing on it, you would not notice: you only see the eye from very high.",
+   "pt": "Fica no deserto do Saara, na Mauritânia, na África, e tem uns 40 km de largura. As pessoas o chamam de Olho do Saara. De pé em cima dele, você não perceberia: só se vê o olho de bem alto."
+  },
+  {
+   "en": "The three were taken by astronauts. The first is from June 1965, between the 3rd and the 7th. The colours change because the light, the film and the camera changed.",
+   "pt": "As três foram tiradas por astronautas. A primeira é de junho de 1965, entre os dias 3 e 7. As cores mudam porque a luz, o filme e a câmera mudaram."
+  }
+ ]
+}

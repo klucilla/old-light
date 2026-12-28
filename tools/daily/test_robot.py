@@ -78,6 +78,19 @@ class OneStory(unittest.TestCase):
         name = next(f.stem for f in (robot.ROOT / "claims").glob("planets-*.yaml") if "status: possible-error" in f.read_text(encoding="utf-8"))
         self.assertEqual(robot.check(story(self.dir, claim=name, how=[TWO("A possible error.", "Um possível erro.")]), DAY)["seal"], "possible-error")
 
+    def test_corrected_needs_a_catalog_that_corrected_rows(self):
+        files = {"open": "status: possible-error\n", "note": "status: possible-error\nconfirmed_by:\n  - who: A\n    url: b\ncould_be_wrong:\n  - 'rows: 3'\n",
+                 "fixed": "status: possible-error\nconfirmed_by:\n  - who: A\n    url: b\n  - who: A\n    rows: 4\n    of: 7\n"}
+        (self.dir / "claims").mkdir(parents=True)
+        for name, text in files.items():
+            (self.dir / "claims" / f"{name}.yaml").write_text(text, encoding="utf-8")
+        with mock.patch.object(robot, "ROOT", self.dir):
+            self.assertEqual([robot.claim_status(n) for n in files], ["possible-error"] * 3)
+            self.assertEqual(robot.corrected("fixed"), "corrected")
+            for name in ("open", "note"):
+                with self.assertRaisesRegex(robot.Refused, "names no catalog"):
+                    robot.corrected(name)
+
     def test_dates(self):
         self.refused("go back", photos__1__date="2008")
         self.refused("does not exist", photos__0__date="2009-13")
@@ -130,6 +143,19 @@ class TheShelves(unittest.TestCase):
             self.assertEqual(found["ready"], ["a", "d"])
             self.assertIn("stars/b, now looks like stars/a, after", found["again"][0])
             self.assertIn("stars/c asks the same as stars/a", found["again"][1])
+
+
+    def test_two_skies_that_go_from_dark_to_light_are_two_photos(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            looks = []
+            for name, colour in (("saturn", (90, 90, 90)), ("mars", (230, 170, 90))):
+                sky = Image.new("RGB", (900, 600))
+                sky.putdata([tuple(v * x // 900 for v in colour) for _ in range(600) for x in range(900)])
+                sky.save(Path(tmp) / f"{name}.webp", quality=80)
+                sky.save(Path(tmp) / f"{name}-again.webp", quality=30)
+                looks += [robot.look(Path(tmp) / f"{name}.webp"), robot.look(Path(tmp) / f"{name}-again.webp")]
+            self.assertTrue(robot.alike(looks[0], looks[1]) and robot.alike(looks[2], looks[3]))
+            self.assertFalse(robot.alike(looks[0], looks[2]))
 
 
 class OneDay(unittest.TestCase):

@@ -97,6 +97,7 @@ Regras:
 | --- | --- |
 | `label` | `story`, ou `lead` para "pista automática, ainda não conferida". O robô nunca escreve "candidato", "possível erro" ou "descoberta" por conta própria |
 | `claim` | Só para contar um achado que já tem arquivo em `claims/`: o nome do arquivo, sem `.yaml`. Aí o selo é o do arquivo |
+| `corrected` | `true` quando a história conta uma linha que o catálogo corrigiu depois do nosso aviso. O arquivo em `claims/` precisa ter `confirmed_by` com `rows`. O selo vira "corrigido pelo catálogo depois do nosso aviso" |
 | `photos` | Sempre três, nesta ordem. As datas andam para a frente |
 | `date` | O dia em que a foto foi tirada, e não o de hoje. Vale `1898`, `1898-05` ou `1898-05-12`. No cartão desenhado com números, é o dia em que o número foi publicado ou lido |
 | `file` | WebP, de 400 a 1.200 pixels de largura e **até 120 KB**. Foto lisa, sem nada para ver, não passa |

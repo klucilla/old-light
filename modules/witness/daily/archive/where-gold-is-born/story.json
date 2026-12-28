@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "crash-of-stars",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2017-08",
+   "phrase": {
+    "en": "The dot in the circle is what was left of two stars that crashed.",
+    "pt": "O ponto no círculo é o que restou de duas estrelas que bateram."
+   },
+   "alt": {
+    "en": "A big pale galaxy, like a lamp in the fog, with a tiny orange dot inside a circle.",
+    "pt": "Uma galáxia grande e pálida, como uma lâmpada na neblina, com um pontinho laranja dentro de um círculo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1717c/",
+    "credit": "NASA and ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, and the circle is ours)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-08-22",
+   "phrase": {
+    "en": "Five days after the crash, the dot still shone.",
+    "pt": "Cinco dias depois da batida, o ponto ainda brilhava."
+   },
+   "alt": {
+    "en": "A round white light on a dark grey background.",
+    "pt": "Uma luz branca e redonda num fundo cinza escuro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1717a/",
+    "credit": "NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, one of its three small photos, cut and enlarged)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2017-08-28",
+   "phrase": {
+    "en": "Six more days, and it was almost out.",
+    "pt": "Mais seis dias, e ele estava quase apagado."
+   },
+   "alt": {
+    "en": "The same light, small and weak.",
+    "pt": "A mesma luz, pequena e fraca."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1717a/",
+    "credit": "NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, one of its three small photos, cut and enlarged)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where does the gold in a ring come from?",
+  "pt": "De onde vem o ouro de um anel?"
+ },
+ "how": [
+  {
+   "en": "A part of it comes from crashes like this one. Two dead stars, very small and very heavy, fell on each other. The crash made gold, platinum and other heavy things and threw them into space. Much later, dust like that becomes part of new planets. It is probably not the only place where gold is made.",
+   "pt": "Uma parte vem de batidas como esta. Duas estrelas mortas, muito pequenas e muito pesadas, caíram uma na outra. A batida fez ouro, platina e outras coisas pesadas e jogou tudo no espaço. Muito depois, uma poeira dessas entra em planetas novos. Provavelmente não é o único lugar onde se faz ouro."
+  },
+  {
+   "en": "Who noticed it first was not a camera. On 17 August 2017, detectors built for this felt space itself shake a little. Telescopes all over the world ran to look, and that same night there was a new dot in the galaxy NGC 4993, 130 million light-years away.",
+   "pt": "Quem percebeu primeiro não foi uma câmera. Em 17 de agosto de 2017, detectores feitos para isso sentiram o próprio espaço tremer um pouquinho. Telescópios do mundo todo correram para olhar, e naquela noite havia um ponto novo na galáxia NGC 4993, a 130 milhões de anos-luz."
+  },
+  {
+   "en": "The circle in the first photo is ours. Its page does not give the day. The two photos of the dot are small pieces of another picture, with the day written on it. We cut the letters out and enlarged the photos, and that is why they look so soft.",
+   "pt": "O círculo da primeira foto é nosso. A página dela não diz o dia. As duas fotos do ponto são pedaços pequenos de outra imagem, com o dia escrito nela. Nós deixamos as letras de fora e aumentamos as fotos, e por isso elas parecem tão macias."
+  },
+  {
+   "en": "Source: https://esahubble.org/news/heic1717/",
+   "pt": "Fonte: https://esahubble.org/news/heic1717/"
+  }
+ ]
+}

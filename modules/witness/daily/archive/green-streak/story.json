@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2010-08",
+   "phrase": {
+    "en": "The camera spent the night on its own, and a streak fell into the photo.",
+    "pt": "A câmera passou a noite sozinha, e um risco caiu dentro da foto."
+   },
+   "alt": {
+    "en": "A thin white streak in a sky full of stars, above a big orange telescope building.",
+    "pt": "Um risco branco fino num céu cheio de estrelas, sobre o prédio laranja de um grande telescópio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1033a/",
+    "credit": "ESO/S. Guisard (sguisard.astrosurf.com) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2014",
+   "phrase": {
+    "en": "On another night, a green one.",
+    "pt": "Em outra noite, um verde."
+   },
+   "alt": {
+    "en": "A bright green streak falls behind a row of big white dishes, at night.",
+    "pt": "Um risco verde brilhante cai atrás de uma fila de grandes antenas brancas, à noite."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1414a/",
+    "credit": "ESO/C. Malin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-05",
+   "phrase": {
+    "en": "These are crumbs that a famous comet left on the way.",
+    "pt": "Estes são farelos que um cometa famoso deixou no caminho."
+   },
+   "alt": {
+    "en": "Several thin streaks, white and green, cross the Milky Way.",
+    "pt": "Vários riscos finos, brancos e verdes, cruzam a Via Láctea."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2227a/",
+    "credit": "ESO/P. Horalek (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this green streak in the sky?",
+  "pt": "O que é este risco verde no céu?"
+ },
+ "how": [
+  {
+   "en": "A shooting star. It is not a star: it is a small grain of rock from space, burning up as it enters our air very fast. Most of them are smaller than a grain of sand.",
+   "pt": "Uma estrela cadente. Ela não é uma estrela: é um grãozinho de pedra do espaço, queimando ao entrar muito depressa no nosso ar. A maioria é menor que um grão de areia."
+  },
+  {
+   "en": "The color comes from what is burning. The streak is gone in seconds, so the best way to get one is to leave the camera on and wait. The first photo is one of 8,000 taken in two nights. The second one was also part of a long sequence.",
+   "pt": "A cor vem do que está queimando. O risco some em segundos, então o melhor jeito de pegar um é deixar a câmera ligada e esperar. A primeira foto é uma de 8 mil, tiradas em duas noites. A segunda também fazia parte de uma sequência longa."
+  },
+  {
+   "en": "They are three different nights in the desert of Chile, over the telescopes of ESO and near them. The first is from the night of 13 to 14 August 2010. The page of the second does not give the day, only that it was in the weeks before 7 April 2014. The last one was taken in early May 2022, when the Earth crosses the dust of comet Halley, and its page does not say if it joins more than one shot.",
+   "pt": "São três noites diferentes no deserto do Chile, sobre os telescópios do ESO e perto deles. A primeira é da noite de 13 para 14 de agosto de 2010. A página da segunda não diz o dia, só que foi nas semanas antes de 7 de abril de 2014. A última é do começo de maio de 2022, quando a Terra cruza a poeira do cometa Halley, e a página não diz se ela junta mais de um clique."
+  },
+  {
+   "en": "We cut the photos and made them smaller. We did not touch the colors.",
+   "pt": "Nós cortamos e diminuímos as fotos. Não mexemos nas cores."
+  }
+ ]
+}

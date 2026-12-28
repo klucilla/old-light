@@ -101,7 +101,7 @@ Para duas sessões não contarem a mesma história:
 
 | Assunto | De quem |
 | --- | --- |
-| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Planetas de outras estrelas | luz-1 |
+| Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Marte, Vênus e Mercúrio inteiros, vistos de longe. Planetas de outras estrelas, e os discos e casulos onde eles nascem | luz-1 |
 | Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
 | O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
 | Asteroides e cometas, e quem os visitou | luz-4 |
@@ -127,3 +127,17 @@ Rascunho da luz-0-maestro, 28/12/2026. Só entra no ar depois da PARADA 5. A con
 5. **O baralho.** O aparelho guarda, por projeto, os nomes do que já foi visto. Nada sai dele. As novidades vêm primeiro.
 6. **"Atualizado há 2 horas".** Conta a partir da última coleta de verdade, mesmo sem novidade, e mostra a hora. A página aberta pergunta de novo de tempos em tempos, só quando está na tela, e avisa quando chega história.
 7. **Estoque.** Inédita é a que nunca abriu a página. Menos de 20 em um projeto vira aviso no repositório.
+
+# A caixa de saída (depois da PARADA 6)
+
+O texto do dono, de 28/12/2026, sem mudar nada:
+
+> Objetivo: o dono abre um lugar só, lê o que está pronto e decide.
+>
+> 1. FILTRO DIÁRIO, sem IA e sem custo. O robô aplica as regras de caçada já escritas só ao que é novo no dia: linhas que mudaram nos catálogos, noites do ZTF que se abriram, respostas do "Adote" que concordam. Sai uma lista de pistas, com o alarme falso conhecido de cada regra.
+> 2. CONFERÊNCIA, por sessão do Claude. Cada pista é medida duas vezes, lida no artigo e no catálogo do dia, e alguém tenta derrubá-la. O que cair fica registrado.
+> 3. docs/outbox.md: uma linha por mensagem, com destino, motivo, provas, texto pronto, o que falta e estado (em conferência, pronta, enviada, respondida, corrigida). Comecem pelos rascunhos que já existem.
+> 4. LIMITES: uma mensagem por destino de cada vez. A segunda espera a resposta da primeira. Cada linha é relida no dia do envio.
+> 5. AVISO: quando algo ficar pronto, abrir um aviso no GitHub para o dono.
+> 6. NADA É ENVIADO SOZINHO. Nenhuma chave de envio guardada.
+> 7. Antes de agendar a conferência, digam a frequência e o custo estimado e esperem o sim do dono.

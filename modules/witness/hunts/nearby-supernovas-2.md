@@ -126,3 +126,21 @@ Every photo is one line in the table, written as soon as it is measured. The pro
    **We chose the 100 days after seeing these numbers.** The next longest gap in the list is 43 days (SN 2021aess), so any limit between 43 and 258 days gives the same groups. SN 2021aess and SN 2023fyq (23 days) stay in the search. In hunt 1 the longest gap was 10 days.
 
    We do not move the T0 of the 9 to their second record: that would be another rule. And we do not say that the old records are wrong. One could be an earlier outburst of the same star. We did not look into it.
+
+2. **28 December 2026: the second measurement moves to a separate run, and reads from the disk.** The owner of the project asked for this in every module, after the wrong bits of that day. **No photo of the list had been opened.**
+
+   Until now the same run measured the first and the second time, from what it had in memory. Now:
+
+   - **Each repeated measurement is a separate run of the program.** The run that measured a photo once never measures it again. That goes for the third and the fourth time too.
+   - A repeated measurement downloads the photo and its point shape again, writes them to the disk, and reads them back from the disk itself, with Windows told not to hand over the copy it keeps in memory. The file is deleted once it is read.
+   - The tables are read from the disk in the same way. The cut and the final table are also worked out twice, in separate runs, and have to come out equal.
+
+   Only the way of repeating changes. The formula, the windows, the cut, the list, what gets measured twice and what happens when two measurements differ stay as they were.
+
+## While it runs
+
+- **28 December 2026: the photo archive stopped answering.** IRSA gave error 502 from about 13:17 UTC, in the middle of the control. All 375 photo lists of windows A, B and C had arrived before that, the last one at 12:47 UTC.
+  - A photo without an answer gets no line in the table, so it is asked for again. The cut can't be chosen while one is missing. This was already in the program.
+  - "No difference image" is different: the archive did answer, saying that the file does not exist, and the program does not ask again. An archive in trouble could say that by mistake. So, before the cut, we ask once more whether each of those files exists. If one does, its line leaves the table and the photo is measured like any other. The same check comes after the hunt window.
+  - By order of the owner, the program stopped at 13:59 UTC with 1,486 photos in the table, and got more patient: no more than two connections, and when the archive goes down, one light question after 1, 2, 5, 10, 20, 30 and 60 minutes, and then every hour. It starts again where it stopped. The rule, the formula and the cuts stay as they were.
+- **28 December 2026: the power went out**, at about 15:06 UTC, while the program was measuring. The table came back whole. By order of the owner, every photo measured by the run that was cut (it began at 14:56 UTC) is downloaded and measured again from the disk, in a separate run, before the cut is chosen: 163 lines. If the two measurements differ, the line does not count, and the photo goes through the turns written above. How many changed: written here once they are done.

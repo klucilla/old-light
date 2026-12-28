@@ -85,8 +85,8 @@
   "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2643c.jpg", "box": [200, 50, 2400, 2252]}
  },
  "one-star-too-many": {
-  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/gemini0607a.jpg", "box": [419, 395, 2182, 2158], "turn": -141.9},
-  "after": {"url": "https://cdn.eso.org/images/large/potw1335a.jpg", "box": [20, 22, 960, 962]},
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/gemini0607a.jpg", "box": [734, 504, 2145, 2267], "turn": -141.9},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1335a.jpg", "box": [20, 22, 772, 962]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2208a.jpg", "box": [380, 0, 1510, 1130]}
  },
  "one-of-these-dots": {

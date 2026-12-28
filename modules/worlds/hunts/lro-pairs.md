@@ -72,9 +72,16 @@ Same light does not come back in less than 148 days, so the quiet pairs are half
 - **Two look like small impacts, and we cannot confirm either.**
   - 5-6, at 11.18 N, 151.79 E: a bright dot of about 3 m in a dark halo with rays. It is missing in 2009, 2010 and 2018, and present in May 2025 and March 2026. A photo of 6 April 2025 with a low Sun does not settle it: at the dot there is a dark and a bright side, but less than 3 pixels wide in all, next to stripes of the same size that come from the image compression. We cannot tell from it whether there is a hole, or whether the dot was there yet.
   - 5-4, at 11.11 N, 151.80 E: the same look. Missing in August 2009, present since September 2010. There is only one earlier photo, so the rule could not make it a candidate anyway.
-- No event is less than 112 km from a crater of the public list. That proves nothing: the list stops in 2015 and the team knows far more changes than it lists. We did not search papers for the marks, because marks are not candidates.
+- No event is less than 112 km from a crater of the public list. That proves nothing: the list stops in 2015 and the team knows far more changes than it lists.
 - The places are good to a few hundred metres.
 - The words `mark` and `false` come from one look at each picture by Claude, the AI that ran this hunt. No person has checked them yet.
+
+### What was not read
+
+- **Papers and ADS:** no search for any of the 19 places, because marks are not candidates. That includes 5-4 and 5-6. If a sharper photo ever shows a hole there, this search comes first.
+- **Corrections:** we did not look for errata of the papers behind the public list of craters.
+- **The team's own list:** more than 600 craters and 47,000 marks, of which only 222 craters are public. Any of the 19 may already be in it.
+- **Other photos of 4-8, 5-7, 5-8 and 5-9:** nothing beyond the pair tells more about 4-8, and we did not open other dates for the other three.
 
 ### What counts as a hole, written while the hunt ran
 

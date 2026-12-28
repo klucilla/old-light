@@ -44,12 +44,14 @@ Twenty stars are a check on the method, not a measure of its error rate.
 Every day the robot of [docs/daily.md](../../docs/daily.md) asks `stars/daily.py` for one star that changed this week, in three photos: two Harvard plates and the alert. It is a story and not a hunt: only stars that VSX already lists as variable get in, so the label is always `story` and nothing here counts as searched.
 
 1. The latest alerts of ZTF, through ALeRCE, are matched by place (2 arcseconds) with the variables of VSX that change by 3 magnitudes or more.
-2. In one filter, the last alert of the week has to differ from one 3 to 10 days older by 0.15 magnitude and by 5 times the error. Measures with an error of 0.1 or more are left out.
-3. DASCH gives every plate of the star. The two plates come from the same camera, with 2.5 magnitudes between them, or with the star missing from a plate that goes that deep.
+2. In one filter, the last alert of the week has to differ from one 3 to 10 days older by 5 times the error, and by 0.15 magnitude for the red stars that pulse or 0.5 for the others, which flicker every night. Measures with an error of 0.1 or more are left out.
+3. DASCH gives every plate of the star, looked up within 2 arcseconds, so that the numbers are never those of a neighbour. The two plates come from the same camera, with 2.5 magnitudes between them, or with the star missing from a plate that goes that deep.
 4. The two plates are opened and measured: on one the star is round and at least 12 times the noise, and on the other at least 4 times weaker, with nothing that clear beside it in the circle.
-5. An alert photo with more than 5% missing is not used. The star that fails gives its place to the next, and the text says how many were passed over for want of plates.
+5. An alert photo with more than 5% missing is not used. The star that fails gives its place to the next, and the text says how many were passed over for want of plates. Those are written down and not opened again on other days.
 
 The circle in the middle of each photo shows 63 arcseconds, the size of a ZTF alert photo. It is the same photo enlarged on the plates. In the last one, the circle is this week's alert, and the field around it is the Digitized Sky Survey, from plates of 1975 to 1998.
+
+BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its explosion under a star 3.7 arcseconds away, so the rule above would leave it out, and the text gives no magnitude for that plate.
 
 **Rubin** does not replace ZTF here yet. On 28 December 2026 none of 25 bright long-period variables of the south, picked at random, was in its alerts, and none of 5,924 recent alerts of variable stars was one of our stars. Its photos have about 30 pixels, some 6 arcseconds, and are not turned to the north. If the ZTF alerts stop, the collector ends with "nothing new" and the robot uses the archive.
 

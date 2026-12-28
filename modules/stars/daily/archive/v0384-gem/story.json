@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1946-11-21",
+   "date": "1913-11-27",
    "phrase": {
     "en": "One night, this star shone strong.",
     "pt": "Numa noite, esta estrela brilhava forte."
@@ -14,7 +14,7 @@
     "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco. Um círculo no meio mostra o lugar da estrela 4 vezes maior: um ponto preto forte."
    },
    "source": {
-    "name": "Harvard, DASCH, plate mc35087",
+    "name": "Harvard, DASCH, plate mc04398",
     "url": "https://dasch.cfa.harvard.edu/",
     "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
    }
@@ -22,17 +22,17 @@
   {
    "when": "after",
    "file": "after.webp",
-   "date": "1946-12-19",
+   "date": "1914-04-14",
    "phrase": {
-    "en": "28 days later, there is almost nothing in the same place.",
-    "pt": "28 dias depois, quase nada no mesmo lugar."
+    "en": "5 months later, there is almost nothing in the same place.",
+    "pt": "5 meses depois, quase nada no mesmo lugar."
    },
    "alt": {
     "en": "An old glass plate, with the stars in black on white. A circle in the middle shows the place of the star 4 times larger: almost nothing.",
     "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco. Um círculo no meio mostra o lugar da estrela 4 vezes maior: quase nada."
    },
    "source": {
-    "name": "Harvard, DASCH, plate mc35184",
+    "name": "Harvard, DASCH, plate mc05318",
     "url": "https://dasch.cfa.harvard.edu/",
     "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
    }
@@ -40,38 +40,38 @@
   {
    "when": "now",
    "file": "now.webp",
-   "date": "2026-12-27",
+   "date": "2026-12-21",
    "phrase": {
-    "en": "In December 2026, fainter than a few days before.",
-    "pt": "Em dezembro de 2026, mais fraca que poucos dias antes."
+    "en": "In December 2026, it was getting fainter.",
+    "pt": "Em dezembro de 2026, ela estava ficando mais fraca."
    },
    "alt": {
-    "en": "A night sky in colour, from 1975 to 1998. A circle in the middle shows the star 4 times larger, as the white dot in the very middle, in a photo of 27 December 2026.",
-    "pt": "Um céu noturno em cores, de 1975 a 1998. Um círculo no meio mostra a estrela 4 vezes maior, como o ponto branco bem no centro, numa foto de 27 de dezembro de 2026."
+    "en": "A night sky in colour, from 1975 to 1998. A circle in the middle shows the star 4 times larger, as the white dot in the very middle, in a photo of 21 December 2026.",
+    "pt": "Um céu noturno em cores, de 1975 a 1998. Um círculo no meio mostra a estrela 4 vezes maior, como o ponto branco bem no centro, numa foto de 21 de dezembro de 2026."
    },
    "source": {
     "name": "ZTF, through ALeRCE. Around it, the Digitized Sky Survey",
-    "url": "https://alerce.online/object/ZTF17aaagyuc",
+    "url": "https://alerce.online/object/ZTF18aabhwox",
     "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
    }
   }
  ],
  "question": {
-  "en": "When will it light up again?",
-  "pt": "Quando ela vai se acender de novo?"
+  "en": "Will it vanish again?",
+  "pt": "Será que ela vai sumir de novo?"
  },
  "how": [
   {
-   "en": "The star is BI Ori. They are two stars very close together. One steals gas from the other, and now and then the gas lights up all at once. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 13.9 to 17.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é BI Ori. São duas estrelas muito juntas. Uma rouba gás da outra, e de vez em quando o gás se acende de uma vez. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 13,9 à 17,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "The star is V0384 Gem. It is an old red star that swells and shrinks, over and over. The cycle takes about 327 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 13.0 to 18.1. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "A estrela é V0384 Gem. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 327 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 13,0 à 18,1. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
-   "en": "The two old photos are glass plates from Harvard, taken with the same camera. On 21 November 1946, plate mc35087: magnitude 14.5. On 19 December 1946, plate mc35184: not seen, on a plate that reaches magnitude 17.3. The numbers are from DASCH, the project that scanned the plates.",
-   "pt": "As duas fotos antigas são chapas de vidro de Harvard, feitas com a mesma câmera. Em 21 de novembro de 1946, chapa mc35087: magnitude 14,5. Em 19 de dezembro de 1946, chapa mc35184: não aparece, numa chapa que chega à magnitude 17,3. Os números são do DASCH, o projeto que digitalizou as chapas."
+   "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 27 November 1913, plate mc04398: magnitude 13.0. On 14 April 1914, plate mc05318: not seen, on a plate that reaches magnitude 16.1. The numbers are from DASCH, the project that scanned the plates.",
+   "pt": "Nas três fotos, o círculo mostra o mesmo lugar, o centro da foto, cerca de 4 vezes maior. As duas fotos antigas são chapas de vidro de Harvard, feitas com a mesma câmera. Em 27 de novembro de 1913, chapa mc04398: magnitude 13,0. Em 14 de abril de 1914, chapa mc05318: não aparece, numa chapa que chega à magnitude 16,1. Os números são do DASCH, o projeto que digitalizou as chapas."
   },
   {
-   "en": "The circle of the last photo is from the ZTF camera, in California, on 27 December 2026, from its public alerts through ALeRCE. Between 20 December 2026 and that night the star went from magnitude 16.8 to 17.3 in the same colour: only 64% of the light was left. The stars around the circle are an older photo, the Digitized Sky Survey, made of plates from 1975 to 1998.",
-   "pt": "O círculo da última foto é da câmera ZTF, na Califórnia, em 27 de dezembro de 2026, tirado dos alertas públicos dela pelo ALeRCE. Entre 20 de dezembro de 2026 e essa noite, a estrela foi da magnitude 16,8 à 17,3 na mesma cor: sobrou só 64% da luz. As estrelas em volta do círculo são uma foto mais antiga, o Digitized Sky Survey, feita com chapas de 1975 a 1998."
+   "en": "The circle of the last photo is from the ZTF camera, in California, on 21 December 2026, from its public alerts through ALeRCE. Between 15 December 2026 and that night the star went from magnitude 12.1 to 12.2 in the same colour: only 86% of the light was left. The stars around the circle are an older photo, the Digitized Sky Survey, made of plates from 1975 to 1998.",
+   "pt": "O círculo da última foto é da câmera ZTF, na Califórnia, em 21 de dezembro de 2026, tirado dos alertas públicos dela pelo ALeRCE. Entre 15 de dezembro de 2026 e essa noite, a estrela foi da magnitude 12,1 à 12,2 na mesma cor: sobrou só 86% da luz. As estrelas em volta do círculo são uma foto mais antiga, o Digitized Sky Survey, feita com chapas de 1975 a 1998."
   },
   {
    "en": "We picked this star from the known variable stars in the alerts of that month, and looked at the three photos before keeping them. The plates and the new camera see different colours of light, so their magnitudes should not be compared with each other.",

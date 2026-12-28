@@ -81,6 +81,15 @@ def test_a_star_is_told_once_and_the_kinds_take_turns(tmp_path, monkeypatch):
     assert "Old Nova" not in [s["name"] for s in daily.queue(stars, [])]
 
 
+def test_the_numbers_are_never_of_a_neighbour(monkeypatch):
+    mine, other = {"ra_deg": "81.7274", "dec_deg": "36.9031", "num_matches": "3"}, {"ra_deg": "81.7274", "dec_deg": "36.9042", "num_matches": "900"}
+    monkeypatch.setattr(api, "catalog", lambda ra, dec: [other, mine])
+    assert daily.entry(star()) is mine
+    monkeypatch.setattr(api, "catalog", lambda ra, dec: [other])
+    with pytest.raises(LookupError):
+        daily.entry(star())
+
+
 def test_two_plates_of_the_same_camera_with_ten_times_the_light_between_them():
     found = daily.pairs(ROWS, star())
     assert [(a["plate"], b["plate"]) for a, b in found] == [("mc00001", "mc00002")]  # not the shallow one, and not the other camera
@@ -134,6 +143,12 @@ def test_a_photo_with_holes_is_not_shown():
         daily.tonight(a, Image.new("RGB", (daily.WIDE, daily.TALL)))
 
 
+def test_an_eclipse_is_told():
+    said = lambda kind: daily.words(choice(photos=False) | {"star": star("Old Nova") | {"type": kind}})["how"][0]
+    assert "every 7.9 hours" in said("NA+EA")["en"] and "a cada 7,9 horas" in said("NA+EA")["pt"]
+    assert "eclipse" not in said("NA")["en"]
+
+
 def test_the_gap_between_the_plates_in_words():
     assert daily.later(1) == {"en": "1 day later", "pt": "1 dia depois"}
     assert daily.later(300) == {"en": "10 months later", "pt": "10 meses depois"}
@@ -167,7 +182,7 @@ def quiet_net(monkeypatch, tmp_path):
         monkeypatch.setattr(api, name, getattr(api, name))  # run() changes them, and the test puts them back
     monkeypatch.setattr(daily, "ARCHIVE", tmp_path / "none")
     monkeypatch.setattr(daily, "get", web())
-    monkeypatch.setattr(api, "star", lambda ra, dec: {})
+    monkeypatch.setattr(api, "catalog", lambda ra, dec: [{"ra_deg": "81.72737", "dec_deg": "36.90311", "num_matches": "9"}])
     monkeypatch.setattr(api, "lightcurve", lambda entry: ROWS)
     monkeypatch.setattr(before, "cutout", lambda plate, ra, dec: sky(light=60 if plate["plate"] == "mc00001" else 0))
     monkeypatch.setattr(before, "anchor", lambda a, plate, ra, dec: (np.zeros(2), 20, 1.0))
@@ -182,6 +197,15 @@ def test_a_whole_day_and_the_same_day_again(quiet_net, tmp_path):
     with pytest.raises(daily.Nothing):  # the next day it is not told again, and there is no other
         daily.run("2026-12-29", tmp_path / "state", three)
     assert not three.exists()
+
+
+def test_a_star_without_plates_is_not_opened_again(quiet_net, tmp_path, monkeypatch):
+    monkeypatch.setattr(api, "lightcurve", lambda entry: ROWS[2:])
+    for _ in range(2):
+        with pytest.raises(daily.Nothing):
+            daily.run(DAY, tmp_path / "state", tmp_path / "out")
+        monkeypatch.setattr(api, "lightcurve", lambda entry: pytest.fail("asked again"))
+    assert json.loads((tmp_path / "state" / "poor.json").read_text("utf-8")) == ["W Aur"]
 
 
 def ends(monkeypatch, tmp_path):
@@ -200,7 +224,9 @@ def test_how_it_ends(quiet_net, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(daily, "get", down)
     assert ends(monkeypatch, tmp_path) == 1
     assert capsys.readouterr().out.strip().splitlines()[-1] == "It did not work: TimeoutError, no answer"
-    assert not (tmp_path / "s").exists()
+    monkeypatch.setattr(daily, "get", lambda url, *a, **k: VSX.encode() if "vizier" in url else down())  # only the alerts are down: not "nothing new"
+    assert ends(monkeypatch, tmp_path) == 1
+    assert not (tmp_path / "s" / "told.json").exists()
 
 
 SHELF = sorted(f for f in daily.ARCHIVE.glob("*") if f.is_dir())
@@ -211,6 +237,11 @@ def test_there_are_enough_old_stories():
 
 
 @pytest.mark.parametrize("folder", SHELF, ids=lambda f: f.name)
-def test_an_old_story_passes_the_robot(folder):
+def test_an_old_story_passes_the_robot(folder, monkeypatch):
+    files = {"story.json", "before.webp", "after.webp", "now.webp"}
+    if not any(daily.ARCHIVE.glob("*/*.webp")):  # the file of a release has the texts and none of the photos: see DATA.md
+        monkeypatch.setattr(robot, "picture", lambda path, where: {})
+        files = {"story.json"}
     story = robot.check(folder)
-    assert dt.date.fromisoformat(story["photos"][2]["date"]) and {f.name for f in folder.iterdir()} == {"story.json", "before.webp", "after.webp", "now.webp"}
+    assert dt.date.fromisoformat(story["photos"][2]["date"]) and {f.name for f in folder.iterdir()} == files
+    assert any("times larger" in p["en"] and "vezes maior" in p["pt"] for p in story["how"])

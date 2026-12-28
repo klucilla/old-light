@@ -24,8 +24,10 @@ from . import api, before, curve
 
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 ARCHIVE = Path(__file__).resolve().parent.parent / "daily" / "archive"
-TIME = 450  # seconds. The robot stops everything at 720, and one last question can take a while
+TIME = 390  # seconds. The robot stops everything at 720, and one last question can take a while
 CAMERA = "ztf"
+FAST = 0.5  # magnitudes: the same for the stars that flicker every night, all but the red ones that pulse
+SAME = 2  # arcseconds between VSX and another list for the two to mean the same star
 WEEK, LEAST, SURE = 7, 0.15, 0.1  # days, magnitudes, and the largest error of a measure: what "changed this week" means, in the same filter
 AMPLITUDE = 3.0  # magnitudes between the brightest and the faintest in VSX. Less than this does not show on a plate
 STEP = 2.5  # magnitudes between the two plates: ten times the light
@@ -151,12 +153,12 @@ def matched(seen: list[dict], stars: list[dict]) -> list[dict]:
     for a in seen:
         k = int(np.floor(a["dec"] * 20))
         for s in (s for j in (k - 1, k, k + 1) for s in rows.get(j, [])):
-            if apart(a["ra"], a["dec"], s["ra"], s["dec"]) < 2 and s["vsx"] not in out:
+            if apart(a["ra"], a["dec"], s["ra"], s["dec"]) < SAME and s["vsx"] not in out:
                 out[s["vsx"]] = s | {"oid": a["oid"]}
     return list(out.values())
 
 
-def changed(points: list[dict], now: float) -> dict | None:
+def changed(points: list[dict], now: float, least: float = LEAST) -> dict | None:
     """The last alert of this week before `now`, and one of the same filter from 3 to 10 days before it, if the star really changed."""
     points = [p for p in points if p["mjd"] < now and p["err"] < SURE]
     best = None
@@ -170,7 +172,7 @@ def changed(points: list[dict], now: float) -> dict | None:
             continue
         old = min(past, key=lambda p: abs(last["mjd"] - p["mjd"] - WEEK))
         step = last["mag"] - old["mag"]
-        if abs(step) >= max(LEAST, 5 * np.hypot(last["err"], old["err"])) and (not best or abs(step) > abs(best["step"])):
+        if abs(step) >= max(least, 5 * np.hypot(last["err"], old["err"])) and (not best or abs(step) > abs(best["step"])):
             best = {"last": last, "old": old, "step": step}
     return best
 
@@ -179,9 +181,9 @@ def slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
-def queue(stars: list[dict], told: list[dict]) -> list[dict]:
-    """The order in which the stars are looked at: never one already told, first the kinds not told lately, then those that change most."""
-    names = {slug(t["star"]["name"]) for t in told} | {f.name for f in ARCHIVE.glob("*")}
+def queue(stars: list[dict], told: list[dict], poor: list[str] = ()) -> list[dict]:
+    """The order in which the stars are looked at: never one already told or without good plates, first the kinds not told lately, then those that change most."""
+    names = {slug(t["star"]["name"]) for t in told} | {f.name for f in ARCHIVE.glob("*")} | {slug(p) for p in poor}
     lately = [t["star"]["family"] for t in told[-2:]]
     return sorted((s for s in stars if slug(s["name"]) not in names), key=lambda s: (lately.count(s["family"]), 2 * s["max"] - s["min"], s["vsx"]))
 
@@ -190,6 +192,15 @@ def queue(stars: list[dict], told: list[dict]) -> list[dict]:
 
 def number(text: str) -> float:
     return float(text) if text and float(text) < 90 else np.nan
+
+
+def entry(star: dict) -> dict:
+    """The star in the catalogue of the plates: the nearest one, and only if it is the same. A neighbour would give the numbers of another star."""
+    near = [e for e in api.catalog(star["ra"], star["dec"]) if int(e["num_matches"] or 0)]
+    off = lambda e: apart(star["ra"], star["dec"], float(e["ra_deg"]), float(e["dec_deg"]))
+    if not near or off(min(near, key=off)) > SAME:
+        raise LookupError(f"{star['name']} is not in the catalogue of the plates")
+    return min(near, key=off)
 
 
 def pairs(rows: list[dict], star: dict) -> list[tuple[dict, dict]]:
@@ -263,9 +274,11 @@ def look(a: np.ndarray, x: float, y: float) -> dict:
 def plates(star: dict, clock: Clock) -> tuple[dict, dict] | None:
     """The bright plate and the faint one that show it best, with their pictures. None if no pair is good."""
     best, score = None, 0.0
-    for lit, dim in pairs(api.lightcurve(api.star(star["ra"], star["dec"])), star):
-        if clock.left() < (60 if best else 0):
+    for lit, dim in pairs(api.lightcurve(entry(star)), star):
+        if best and clock.left() < 60:
             break
+        if clock.left() < 0:
+            raise OSError("no time left")  # and not a star without plates
         a = scan(lit, star)
         if not a or a["strong"] < CLEAR or a["round"] < ROUND:
             continue
@@ -413,6 +426,11 @@ def words(choice: dict, archive: bool = False) -> dict:
     else:
         old = [{"en": "One night, there was almost nothing here.", "pt": "Numa noite, não havia quase nada aqui."},
                {"en": f"{gap['en']}, a star shines in the same place.", "pt": f"{gap['pt']}, uma estrela brilha no mesmo lugar."}]
+    if star["period"] and re.search(r"(^|[+|/])E[ABW]?([+|/:]|$)", star["type"]):
+        hours = star["period"] * 24
+        way_past = {"en": f" One passes in front of the other every {hours:.1f} hours, so part of a change can be an eclipse.", "pt": f" Uma passa na frente da outra a cada {hours:.1f} horas, então parte da mudança pode ser um eclipse.".replace(".", ",", 1)}
+    else:
+        way_past = {"en": "", "pt": ""}
     month = {"en": f"In {MONTHS['en'][days[2].month - 1]} {days[2].year}", "pt": f"Em {MONTHS['pt'][days[2].month - 1]} de {days[2].year}"} if archive else {"en": "This week", "pt": "Nesta semana"}
     if star["family"] == "mira":  # slow: a few nights apart say where it is going
         is_, esta = ("was", "estava") if archive else ("is", "está")
@@ -451,10 +469,10 @@ def words(choice: dict, archive: bool = False) -> dict:
         chosen = {"en": f"A program chose this star, among {choice['pool']} known variable stars in the latest alerts." + (f" It passed over {none} before this one, for want of two good Harvard plates that show a change." if none else ""),
                   "pt": f"Um programa escolheu esta estrela, entre {choice['pool']} variáveis conhecidas nos alertas mais recentes." + (f" Antes desta, ele passou por {none}, por falta de duas chapas boas de Harvard que mostrem a mudança." if none else "")}
     how = [
-        {"en": f"The star is {star['name']}. {WHAT[star['family']]['en']}{cycle['en']} It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude {star['max']:.1f} to {star['min']:.1f}. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-         "pt": f"A estrela é {star['name']}. {WHAT[star['family']]['pt']}{cycle['pt']} Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude {dot(star['max'])} à {dot(star['min'])}. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."},
-        {"en": f"The two old photos are glass plates from Harvard, taken with the same camera. On {said(days[0], 'en')}, plate {first['plate']}: {light(first, 'en')}. On {said(days[1], 'en')}, plate {second['plate']}: {light(second, 'en')}. The numbers are from DASCH, the project that scanned the plates.",
-         "pt": f"As duas fotos antigas são chapas de vidro de Harvard, feitas com a mesma câmera. Em {said(days[0], 'pt')}, chapa {first['plate']}: {light(first, 'pt')}. Em {said(days[1], 'pt')}, chapa {second['plate']}: {light(second, 'pt')}. Os números são do DASCH, o projeto que digitalizou as chapas."},
+        {"en": f"The star is {star['name']}. {WHAT[star['family']]['en']}{cycle['en']}{way_past['en']} It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude {star['max']:.1f} to {star['min']:.1f}. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+         "pt": f"A estrela é {star['name']}. {WHAT[star['family']]['pt']}{cycle['pt']}{way_past['pt']} Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude {dot(star['max'])} à {dot(star['min'])}. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."},
+        {"en": f"In all three photos, the circle shows the same place, the middle of the photo, about {zoom} times larger. The two old photos are glass plates from Harvard, taken with the same camera. On {said(days[0], 'en')}, plate {first['plate']}: {light(first, 'en')}. On {said(days[1], 'en')}, plate {second['plate']}: {light(second, 'en')}. The numbers are from DASCH, the project that scanned the plates.",
+         "pt": f"Nas três fotos, o círculo mostra o mesmo lugar, o centro da foto, cerca de {zoom} vezes maior. As duas fotos antigas são chapas de vidro de Harvard, feitas com a mesma câmera. Em {said(days[0], 'pt')}, chapa {first['plate']}: {light(first, 'pt')}. Em {said(days[1], 'pt')}, chapa {second['plate']}: {light(second, 'pt')}. Os números são do DASCH, o projeto que digitalizou as chapas."},
         {"en": f"The circle of the last photo is from the ZTF camera, in California, on {said(days[2], 'en')}, from its public alerts through ALeRCE. Between {said(mjd_day(base['mjd']), 'en')} and that night the star went from magnitude {base['mag']:.1f} to {seen['mag']:.1f} in the same colour: {much['en']}. The stars around the circle are an older photo, the Digitized Sky Survey, made of plates from {FIELD[1]} to {FIELD[2]}.",
          "pt": f"O círculo da última foto é da câmera ZTF, na Califórnia, em {said(days[2], 'pt')}, tirado dos alertas públicos dela pelo ALeRCE. Entre {said(mjd_day(base['mjd']), 'pt')} e essa noite, a estrela foi da magnitude {dot(base['mag'])} à {dot(seen['mag'])} na mesma cor: {much['pt']}. As estrelas em volta do círculo são uma foto mais antiga, o Digitized Sky Survey, feita com chapas de {FIELD[1]} a {FIELD[2]}."},
         {k: chosen[k] + colours[k] for k in chosen},
@@ -472,40 +490,44 @@ def words(choice: dict, archive: bool = False) -> dict:
 
 def gather(since: float, clock: Clock) -> list[dict]:
     """The known variables in the latest alerts."""
-    stars, seen, page = variables(), [], 0
+    stars, seen, page, failed = variables(), [], 0, None
     while clock.left() > TIME * 0.55:  # the other half of the time is for the plates
         try:
             more = alert(CAMERA, "list", since=since, page=page)
-        except OSError:  # one page of the list failed, and the others may answer
-            more = []
+        except OSError as e:  # one page of the list failed, and the others may answer
+            more, failed = [], e
         if more is None:
             break
         seen += more
         page += 1
+    if not seen and failed:
+        raise failed
     if not seen:
         raise Nothing("no star in the alerts of this week")
     return matched(seen, stars)
 
 
-def choose(pool: list[dict], told: list[dict], now: float, clock: Clock) -> dict:
-    """The first star of the queue with a real change this week and two plates that show it."""
+def choose(pool: list[dict], told: list[dict], now: float, clock: Clock, poor: list[str]) -> dict:
+    """The first star of the queue with a real change this week and two plates that show it. Writes in `poor` the ones without plates: the plates are old, and that does not change."""
     none, broken = 0, 0
-    for star in queue(pool, told):
+    for star in queue(pool, told, poor):
         if clock.left() < 60:
             break
         try:
-            change = changed(alert(CAMERA, "curve", star["oid"]), now)
+            change = changed(alert(CAMERA, "curve", star["oid"]), now, LEAST if star["family"] == "mira" else FAST)
             if not change:
                 continue
             pair = plates(star, clock)
             if not pair:
                 none += 1
+                poor.append(star["name"])
                 continue
             choice = {"star": star, "change": change, "lit": pair[0], "dim": pair[1], "pool": len(pool), "none": none}
             choice["photos"] = drawn(choice)
             return choice
         except LookupError:  # no entry in the catalogue of the plates, or no photo of the field
             none += 1
+            poor.append(star["name"])
         except (OSError, ValueError) as e:  # this star did not answer, or its photo has holes
             broken += 1
             print(f"{star['name']}: {type(e).__name__} {e}")
@@ -535,21 +557,27 @@ def kept(choice: dict, day: str) -> dict:
     return {"day": day} | plain | {k: {a: b for a, b in choice[k].items() if a != "scan"} for k in ("lit", "dim")}
 
 
+def remember(file: Path, rows: list) -> None:
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text(json.dumps(rows, ensure_ascii=False, indent=0) + "\n", "utf-8", newline="\n")
+
+
 def run(day: str, state: Path, out: Path) -> str:
     api.AGENT, api.TRIES, api.WAIT, api.PAUSE = AGENT, 2, 40, 0.5
     clock = Clock(TIME)
-    memory = state / "told.json"
-    told = json.loads(memory.read_text("utf-8")) if memory.is_file() else []
+    told, poor = (json.loads(f.read_text("utf-8")) if f.is_file() else [] for f in (state / "told.json", state / "poor.json"))
     again = next((t for t in told if t["day"] == day), None)
     if again:
         choice = again | {"photos": drawn(again)}
     else:
         now = (dt.date.fromisoformat(day) - dt.date(1858, 11, 17)).days  # the alerts before this day, so the same day gives the same ones
-        choice = choose(gather(now - WEEK, clock), [t for t in told if t["day"] < day], now, clock)
+        try:
+            choice = choose(gather(now - WEEK, clock), [t for t in told if t["day"] < day], now, clock, poor)
+        finally:
+            remember(state / "poor.json", poor)
     write(choice, out, day)
     if not again:
-        state.mkdir(parents=True, exist_ok=True)
-        memory.write_text(json.dumps([*told, kept(choice, day)], ensure_ascii=False, indent=0) + "\n", "utf-8", newline="\n")
+        remember(state / "told.json", [*told, kept(choice, day)])
     return f"{choice['star']['name']}, {round(TIME - clock.left())} s"
 
 

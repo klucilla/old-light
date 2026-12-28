@@ -92,7 +92,7 @@ The other 8 are stars with planets that moved across the sky in 70 years, with t
 
 ## What is where
 
-- `planets/daily.py`: the daily story. `scenes.py`: its drawings. `moving.py` and `gallery.py`: the archive. `places.py`: where the star of each possible error is, and since when the catalog has the number (`daily/places.csv`).
+- `planets/daily.py`: the daily story. `scenes.py`: its drawings. `moving.py`, `gallery.py` and `corrected.py`: the archive. `places.py`: where the star of each possible error is, and since when the catalog has the number (`daily/places.csv`).
 
 - `planets/rules.py`: the physics. `check.py`: the rules on the whole table. `cause.py`: the likely reasons.
 - `planets/sizes.py`: the size of eight planets, year by year, from the git history of the Open Exoplanet Catalogue (MIT licence).

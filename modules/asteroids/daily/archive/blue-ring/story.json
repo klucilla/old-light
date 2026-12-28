@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1970",
+   "phrase": {
+    "en": "People were trying out a new kind of engine.",
+    "pt": "Estavam testando um tipo novo de motor."
+   },
+   "alt": {
+    "en": "A metal machine shaped like a drum, with a round grid of small holes, on a red background",
+    "pt": "Uma máquina de metal em forma de tambor, com uma grade redonda de furinhos, num fundo vermelho"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/GRC-1970-C-02492",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2020-05-20",
+   "phrase": {
+    "en": "Fifty years later, another one was switched on in the dark.",
+    "pt": "Cinquenta anos depois, ligaram um outro no escuro."
+   },
+   "alt": {
+    "en": "A bright blue ring glowing in the dark, with a faint blue light to its left",
+    "pt": "Um anel azul brilhando no escuro, com uma luz azul fraca à esquerda"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA23879",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2021-07",
+   "phrase": {
+    "en": "Then four like it, under red lids, were ready to go on a spacecraft.",
+    "pt": "Depois, quatro iguais, com tampa vermelha, ficaram prontos para uma nave."
+   },
+   "alt": {
+    "en": "Round engines under red lids on a table, with a person in white behind them",
+    "pt": "Motores redondos com tampas vermelhas numa mesa, com uma pessoa de branco atrás"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA24788",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is this blue ring?",
+  "pt": "Que anel azul é este?"
+ },
+ "how": [
+  {
+   "en": "It is the engine of a spacecraft, switched on. It pushes very softly, but it can stay on for a very long time. So, little by little, the spacecraft gets very fast.",
+   "pt": "É o motor de uma nave, ligado. Ele empurra bem de leve, mas pode ficar ligado por muito, muito tempo. Assim, de pouquinho em pouquinho, a nave fica muito rápida."
+  },
+  {
+   "en": "The engine uses electricity, made with the light of the Sun, to throw out a gas called xenon. The gas shines blue. Four engines like this one push a spacecraft, launched in 2023, to the asteroid Psyche.",
+   "pt": "O motor usa eletricidade, feita com a luz do Sol, para jogar para fora um gás chamado xenônio. O gás brilha azul. Quatro motores iguais a este empurram uma nave, lançada em 2023, até o asteroide Psyche."
+  },
+  {
+   "en": "The blue photo was taken with a phone, through the thick window of a chamber without air, at a NASA laboratory in California. The engine of 1970 is of another, older type. We only cut the photos and changed their size.",
+   "pt": "A foto azul foi tirada com um celular, pela janela grossa de uma câmara sem ar, num laboratório da NASA na Califórnia. O motor de 1970 é de outro tipo, mais antigo. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

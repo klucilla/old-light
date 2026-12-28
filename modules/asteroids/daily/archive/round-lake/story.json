@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2002-08-17",
+   "phrase": {
+    "en": "Among many crooked lakes, one is perfectly round.",
+    "pt": "No meio de muitos lagos tortos, um é bem redondo."
+   },
+   "alt": {
+    "en": "Brown land full of dark crooked lakes, with one small round lake",
+    "pt": "Uma terra marrom cheia de lagos escuros e tortos, com um lago pequeno e redondo"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/pingualuit-crater-canada-8472/",
+    "credit": "NASA image created by Jesse Allen, using Landsat data provided by the University of Maryland’s Global Land Cover Facility"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2021-10-01",
+   "phrase": {
+    "en": "From closer, you can see a pale edge all around it.",
+    "pt": "Mais de perto, dá para ver uma borda clara em volta."
+   },
+   "alt": {
+    "en": "A round black lake with a pale rim, on orange and green ground",
+    "pt": "Um lago preto e redondo, com a borda clara, num chão laranja e verde"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA25276",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2025-10-12",
+   "phrase": {
+    "en": "Also in Canada, someone looked for a place to camp on a map and found another crash.",
+    "pt": "Também no Canadá, alguém procurou no mapa onde acampar e achou outra batida."
+   },
+   "alt": {
+    "en": "Dark green land with a long lake, and a faint round shape beside it",
+    "pt": "Uma terra verde-escura com um lago comprido e uma forma redonda e fraca ao lado"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/an-accidental-impact-crater-discovery/",
+    "credit": "NASA Earth Observatory/Lauren Dauphin"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who dug this round lake?",
+  "pt": "Quem cavou este lago redondo?"
+ },
+ "how": [
+  {
+   "en": "A stone that fell from space. It hit so hard that it dug a round hole, and today the hole is full of water.",
+   "pt": "Uma pedra que caiu do espaço. Ela bateu com tanta força que cavou um buraco redondo, e hoje o buraco está cheio de água."
+  },
+  {
+   "en": "It is the Pingualuit crater, in the north of Canada. The Inuit call it the Crystal Eye. It is about 3.4 kilometres wide and 1.4 million years old, and its lake is about 267 metres deep. The crew of a plane noticed it in 1943.",
+   "pt": "É a cratera Pingualuit, no norte do Canadá. Os inuítes a chamam de Olho de Cristal. Tem uns 3,4 quilômetros de largura e 1,4 milhão de anos, e o lago tem uns 267 metros de fundura. A tripulação de um avião reparou nela em 1943."
+  },
+  {
+   "en": "The last photo shows Uhackatik, a much older and larger crater, 25 kilometres wide. An amateur astronomer found it on satellite maps, and scientists went there in October 2025 and found marks of the crash in the rocks. The three photos were taken by satellites. We only cut the photos and changed their size.",
+   "pt": "A última foto mostra Uhackatik, uma cratera muito mais velha e maior, com 25 quilômetros. Um astrônomo amador a achou em mapas de satélite, e cientistas foram até lá em outubro de 2025 e acharam marcas da batida nas rochas. As três fotos são de satélites. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

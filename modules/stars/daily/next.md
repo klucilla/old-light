@@ -1,8 +1,8 @@
 # The stories of the archive still to make
 
-Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). 13 are ready and 47 are here, one line each, in groups by idea with 8 at most.
+Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 13 stories ready make 19, so 41 are missing. Here are 47, one line each, in groups by idea with 8 at most: six more than needed, because some will not have good photos.
 
-The first idea, a star that lights up and goes out, is full: `al-mon`, `bt-mon`, `cz-ori`, `dt-aur`, `eu-ori`, `gz-cnc`, `v0384-gem` and `w-aur`.
+The first idea, a star that lights up and goes out, is full: `al-mon`, `bt-mon`, `cz-ori`, `dt-aur`, `eu-ori`, `gz-cnc`, `v0384-gem` and `w-aur`. They are also the plainest covers, so they are the first to go when there are better ones to spare.
 
 The last column is what was done on 28 December 2026. **Seen:** the photos, the dates and the credit were opened. **Part:** some of them. **To look for:** only the idea, and the dates here are from memory. A story whose photos do not turn up with a clear licence leaves, and another takes its place.
 

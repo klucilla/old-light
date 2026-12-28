@@ -1,6 +1,6 @@
 # The 60 stories of Planets
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. Fourteen of the 47 are ready. This is the list of the other 33.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. Fifteen of the 47 are ready. This is the list of the other 32.
 
 - The questions are drafts. A line in the list is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - The Earth, all the moons, the ground of the worlds, Saturn against the Sun, and the hexagon and the rose of Saturn belong to luz-5. The Sun belongs to luz-3, except Venus and Mercury passing in front of it, which are ours.
@@ -10,7 +10,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | Idea | Ready | To do | Total |
 | --- | --- | --- | --- |
 | `moving-stars` | 8 | 0 | 8 |
-| `wrong-numbers` | 5, the fixed examples | 2 | 7 |
+| `wrong-numbers` | 6, five of them the fixed examples | 1 | 7 |
 | `giant-storms` | 4 | 4 | 8 |
 | `crashes` | 1 | 1 | 2 |
 | `rings` | 3 | 5 | 8 |
@@ -18,7 +18,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `crossings` | 2 | 1 | 3 |
 | `distant-worlds` | 1 | 7 | 8 |
 | `planet-nursery` | 1 | 7 | 8 |
-| All | 27 | 33 | 60 |
+| All | 28 | 32 | 60 |
 
 ## giant-storms
 
@@ -75,7 +75,6 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 ## wrong-numbers
 
 32. One more of our findings, through `claim`, if it fits in three pictures: "Quem mediu este planeta com a régua errada?"
-33. Another one of our findings, through `claim`: "Este planeta encolheu ou alguém mediu de novo?"
 
 ## The 8 stars that left
 

@@ -1,5 +1,6 @@
 """Hunt 3: who is searched, what is measured twice, who sets the cut, and what happens when the computer stops."""
 import csv
+import io
 
 import pytest
 
@@ -175,3 +176,60 @@ def test_two_runs_that_disagree_give_no_answer(tmp_path, monkeypatch):
     hunt3.twice("cut", path)
     with pytest.raises(SystemExit, match="different"):
         hunt3.twice("cut", path)
+
+
+@pytest.fixture
+def asking(tmp_path, monkeypatch):
+    fresh = hunt.Asking()
+    fresh.stop, fresh.hands = tmp_path / "stop", 1
+    monkeypatch.setattr(hunt, "ASKING", fresh)
+    return fresh
+
+
+def test_it_stops_asking_when_the_archive_is_down_or_by_hand(tmp_path, monkeypatch, asking):
+    asked = []
+
+    def down(name, window, p, *_):
+        asked.append(p["pid"])
+        raise hunt.NoAnswer("502")
+
+    monkeypatch.setattr(hunt, "position", lambda name, ra, dec: (ra, dec))
+    monkeypatch.setattr(hunt, "photos", lambda *_: [{"pid": str(n)} for n in range(20)])
+    monkeypatch.setattr(hunt, "one", down)
+    target = [{"name": "x", "ra": 1.0, "dec": 1.0, "mjd0": 59000.0}]
+    assert hunt.run(["A"], target, tmp_path / "t.csv", fields=hunt3.FIELDS) == 20 and len(asked) == 3
+    assert hunt.read(tmp_path / "t.csv") == []  # no photo is written down as a bad one
+    asking.failed = 0
+    asking.stop.touch()
+    assert hunt.run(["A"], target, tmp_path / "t.csv", fields=hunt3.FIELDS) and len(asked) == 3
+    with pytest.raises(SystemExit, match="by hand"):
+        hunt3.wait_for_the_archive()
+
+
+def test_the_pauses_grow(monkeypatch, asking):
+    slept, answers = [], iter([OSError()] * 8 + [io.BytesIO(b"here")])
+
+    def answer(*_, **__):
+        if isinstance(a := next(answers), OSError):
+            raise a
+        return a
+
+    monkeypatch.setattr(hunt3.urllib.request, "urlopen", answer)
+    monkeypatch.setattr(hunt3.time, "sleep", slept.append)
+    asking.failed = 3
+    hunt3.wait_for_the_archive()
+    assert sum(slept) / 60 == 1 + 2 + 5 + 10 + 20 + 30 + 60 + 60 and not asking.paused()
+
+
+def test_a_file_that_is_there_after_all_leaves_the_table(tmp_path, monkeypatch):
+    monkeypatch.setattr(hunt3, "PHOTOS", tmp_path / "photos.csv")
+    monkeypatch.setattr(hunt3, "supernovas", lambda: [{"name": "x", "ra": 1.0, "dec": 1.0, "mjd0": 59000.0}])
+    monkeypatch.setattr(hunt, "position", lambda name, ra, dec: (ra, dec))
+    monkeypatch.setattr(hunt, "photos", lambda *_: [{"pid": n} for n in "123"])
+    monkeypatch.setattr(hunt, "difference", lambda p, *_: p["pid"] == "2")
+    monkeypatch.setattr(hunt, "address", lambda p: p["pid"])
+    monkeypatch.setattr(hunt, "ask", lambda url: b"psf")
+    gone = {"status": "no difference image", "run": "r"}
+    hunt3.write(hunt3.PHOTOS, [photo("x", "A", "1", 1, run="r"), photo("x", "A", "2", 0, **gone), photo("x", "A", "3", 0, **gone)])
+    hunt3.absent()
+    assert [r["pid"] for r in hunt.read(hunt3.PHOTOS)] == ["1", "3"]

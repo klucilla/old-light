@@ -6,21 +6,27 @@
     uv run python -m witness.hunt3 cut       # the cut that the false alarms allow. Commit it before the next step
     uv run python -m witness.hunt3 search    # the window before T0, then every number that decides, again
     uv run python -m witness.hunt3 judge     # one line per supernova, by the rule
+    uv run python -m witness.hunt3 absent    # asks again for the files that the archive said it does not have
     uv run python -m witness.hunt3 progress  # how much is done. It shows no brightness
 
 Any step can be stopped, even by a power cut, and started again: it goes on from the last whole line.
 
 A run never measures the same photo twice (change 2 of the rule): `control` and `search` start a new run for each turn, and
 `cut` and `judge` start two and compare them.
+
+It asks the archive for two things at a time. When the archive goes down it waits, longer each time, and goes on by itself.
+To stop it cleanly, make an empty file cache/hunt/stop. Delete the file before starting again.
 """
 import csv
 import hashlib
+import http.client
 import json
 import os
 import subprocess
 import sys
 import threading
 import time
+import urllib.request
 import warnings
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -39,6 +45,7 @@ CUT, RESULTS, LOOSE_ENDS = HUNTS / "nearby-supernovas-2-cut.json", HUNTS / "near
 FIELDS, TWICE = [*hunt.FIELDS, "sum", "run"], ["turn", *hunt.FIELDS, "sum", "run"]
 RUN = f"{time.strftime('%Y%m%dT%H%M%S')}-{os.getpid()}"  # which run of the program measured a line
 RAW = tns.HOME / "raw" / "hunt3"
+LIGHT = f"{hunt.SCI}/2023/0519/322986/ztf_20230519322986_000792_zg_c07_o_q2_diffimgpsf.fits"  # the answer key, a small file
 MORE = 3  # what a run answers when another turn may be needed
 FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 2021wlw: when the film has light, and what a ZTF photo must see to deny it
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
@@ -158,7 +165,7 @@ def from_the_disk(url: str) -> bytes | None:
     return through(data, RAW) if data else data
 
 
-def second_look(targets: list[dict], hands: int = 6) -> bool:
+def second_look(targets: list[dict]) -> bool:
     """One turn, for a run of its own: downloads and measures again what still needs it. False when nothing does."""
     hunt.mend(AGAIN)
     place = {s["name"]: s for s in targets}
@@ -172,7 +179,7 @@ def second_look(targets: list[dict], hands: int = 6) -> bool:
     if not jobs:
         return False
     new, trouble = not AGAIN.exists() or not AGAIN.stat().st_size, []
-    with AGAIN.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
+    with AGAIN.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hunt.ASKING.hands) as pool:
         out = csv.DictWriter(f, TWICE, lineterminator="\n", extrasaction="ignore")
         if new:
             out.writeheader()
@@ -180,11 +187,16 @@ def second_look(targets: list[dict], hands: int = 6) -> bool:
         def work(job: tuple) -> None:
             (name, window, pid), turn = job
             s = place[name]
+            if hunt.ASKING.paused():
+                trouble.append((name, window, "not asked"))
+                return
             try:
                 ra, dec = hunt.position(name, s["ra"], s["dec"])
                 p = next(p for p in hunt.photos(name, ra, dec, s["mjd0"], window) if p["pid"] == pid)
                 row = hunt.one(name, window, p, ra, dec, s["mjd0"], get=from_the_disk)
+                hunt.ASKING.answered(True)
             except (hunt.NoAnswer, OSError) as error:
+                hunt.ASKING.answered(False)
                 trouble.append((name, window, str(error)[:120]))
                 return
             with lock:
@@ -202,17 +214,72 @@ def another_run(*args: str) -> int:
     return subprocess.run([sys.executable, "-X", "utf8", "-m", "witness.hunt3", *args], cwd=tns.HOME).returncode
 
 
+def wait_for_the_archive() -> None:
+    """One light question, about a photo of the answer key. While it fails, wait 1, 2, 5, 10, 20, 30 and 60 minutes, then an hour each time."""
+    pauses = iter([1, 2, 5, 10, 20, 30])
+    while True:
+        if hunt.ASKING.stop.exists():
+            raise SystemExit("Stopped by hand. Everything measured so far is in the tables")
+        try:
+            with urllib.request.urlopen(urllib.request.Request(LIGHT, headers=hunt.AGENT), timeout=60) as r:
+                if r.read():
+                    hunt.ASKING.failed = 0
+                    return
+        except (OSError, http.client.HTTPException):
+            pass
+        minutes = next(pauses, 60)
+        print(time.strftime("%H:%M"), "the archive is down, next question in", minutes, "minutes", flush=True)
+        for _ in range(minutes * 12):
+            if hunt.ASKING.stop.exists():
+                break
+            time.sleep(5)
+
+
+def lines() -> int:
+    return len(hunt.read(PHOTOS)) + len(hunt.read(AGAIN))
+
+
 def measure(step: str, windows: list[str]) -> None:
     """The first measurement here, and each of the others in a run of its own, until nothing that decides is left with one."""
-    for _ in range(3):
-        if not hunt.run(windows, targets_of(step), PHOTOS, fields=FIELDS, run_id=RUN):
-            break
-    for _ in range(12):  # a zero level that changes can bring a new doubt
+    idle, left = 0, True
+    while left:
+        wait_for_the_archive()
+        before = lines()
+        left = hunt.run(windows, targets_of(step), PHOTOS, fields=FIELDS, run_id=RUN)
+        idle = idle + 1 if left and lines() == before else 0
+        if idle == 5:  # the archive is up and these photos still give no answer
+            raise SystemExit("Some photos give no answer. Run this step again")
+    while True:  # a zero level that changes can bring a new doubt
+        wait_for_the_archive()
+        before = lines()
         if (code := another_run("again", step)) == 0:
             return
         if code != MORE:
             raise SystemExit("A repeated measurement stopped with an error")
-    raise SystemExit("Some photos still have no second measurement. Run this step again")
+        idle = idle + 1 if lines() == before else 0
+        if idle == 5:
+            raise SystemExit("Some photos give no second measurement. Run this step again")
+
+
+def absent() -> None:
+    """Asks once more for each file that the archive said it does not have. A photo that is there after all leaves the table and is measured by the next run."""
+    hunt.mend(PHOTOS)
+    rows, place = hunt.read(PHOTOS), {s["name"]: s for s in [*supernovas(), *loose_ends()]}
+    back = set()
+    asked = [r for r in rows if r["status"] == "no difference image"]
+    for r in asked:
+        spot = hunt.position(r["name"], place[r["name"]]["ra"], place[r["name"]]["dec"])
+        p = next(p for p in hunt.photos(r["name"], *spot, place[r["name"]]["mjd0"], r["window"]) if p["pid"] == r["pid"])
+        if hunt.difference(p, *spot) and hunt.ask(f"{hunt.address(p)}_diffimgpsf.fits"):
+            back.add(key_of(r))
+    print(len(asked), "files asked for again,", len(back), "are there after all:", sorted(back))
+    if back:
+        part = PHOTOS.with_suffix(".part")
+        with part.open("w", encoding="utf8", newline="") as f:
+            out = csv.DictWriter(f, FIELDS, lineterminator="\n")
+            out.writeheader()
+            out.writerows(r for r in rows if key_of(r) not in back)
+        part.replace(PHOTOS)
 
 
 def twice(step: str, *files: Path) -> None:
@@ -338,6 +405,7 @@ def progress() -> None:
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
+    hunt.ASKING.hands, hunt.ASKING.tries = 2, 4  # the owner's order of 28 December 2026: no more than two connections
     match sys.argv[1:]:
         case ["list"]:
             make_list()
@@ -352,6 +420,8 @@ if __name__ == "__main__":
         case ["again", "control" | "search" as step]:
             committed(RULE, LIST, *([CUT] if step == "search" else []))
             raise SystemExit(MORE if second_look(targets_of(step)) else 0)
+        case ["absent"]:
+            absent()
         case ["cut"]:
             committed(RULE, LIST)
             twice("cut", CUT)

@@ -10,6 +10,7 @@ Nothing is written in raw/: each cutout is measured in memory and only the numbe
 It picks up where it stopped.
 """
 import csv
+import http.client
 import io
 import json
 import os
@@ -53,16 +54,33 @@ class NoAnswer(Exception):
     """The archive did not answer. It is not the same as answering that it has nothing."""
 
 
-def ask(url: str, tries: int = 9) -> bytes | None:
+class Asking:
+    """How this program treats the archive. It stops asking after 3 photos in a row without an answer, or when the file `stop` exists."""
+
+    def __init__(self) -> None:
+        self.tries, self.hands, self.failed = 9, 6, 0
+        self.stop = CACHE / "stop"
+
+    def answered(self, yes: bool) -> None:
+        self.failed = 0 if yes else self.failed + 1
+
+    def paused(self) -> bool:
+        return self.failed >= 3 or self.stop.exists()
+
+
+ASKING = Asking()
+
+
+def ask(url: str) -> bytes | None:
     """None when the archive says there is no such file. It answers 503 when it is busy, so wait and ask again."""
-    for n in range(tries):
+    for n in range(ASKING.tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=90) as r:
                 return r.read()
         except urllib.error.HTTPError as error:
             if error.code == 404:
                 return None
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
+        except (urllib.error.URLError, TimeoutError, ConnectionError, http.client.HTTPException):
             pass
         time.sleep(min(3 * 1.6**n, 45))
     raise NoAnswer(url)
@@ -210,21 +228,26 @@ def mend(path: Path) -> None:
             part.replace(path)
 
 
-def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6, fields: list[str] = FIELDS, run_id: str = "") -> int:
-    """Gives back how many photos are left without an answer."""
+def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, fields: list[str] = FIELDS, run_id: str = "") -> int:
+    """Gives back how many photos, or lists of photos, are left without an answer."""
     mend(path)
     done = {(r["name"], r["window"], r["pid"]) for r in read(path)}
     lock, trouble = threading.Lock(), []
     new = not path.exists() or not path.stat().st_size
-    with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
+    with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(ASKING.hands) as pool:
         out = csv.DictWriter(f, fields, lineterminator="\n", extrasaction="ignore")
         if new:
             out.writeheader()
 
         def work(job: tuple) -> None:
+            if ASKING.paused():
+                trouble.append((job[0], job[1], "not asked"))
+                return
             try:
                 row = one(*job)
+                ASKING.answered(True)
             except (NoAnswer, OSError) as error:
+                ASKING.answered(False)
                 trouble.append((job[0], job[1], str(error)[:120]))
                 return
             with lock:
@@ -234,12 +257,16 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
 
         jobs = []
         for s in targets:
+            if ASKING.paused():
+                trouble.append((s["name"], "list of photos", "not asked"))
+                continue
             try:
                 ra, dec = position(s["name"], s["ra"], s["dec"])
                 for w in windows:
                     rows = photos(s["name"], ra, dec, s["mjd0"], w)
                     jobs += [(s["name"], w, p, ra, dec, s["mjd0"]) for p in rows if (s["name"], w, p["pid"]) not in done]
             except NoAnswer as error:
+                ASKING.answered(False)
                 trouble.append((s["name"], "list of photos", str(error)[:120]))
         print(len(jobs), "photos to measure", flush=True)
         for n, _ in enumerate(pool.map(work, jobs), 1):

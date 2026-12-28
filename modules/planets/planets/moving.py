@@ -57,6 +57,8 @@ STARS = {
     "gj-3988": ("GJ 3988", pick("Would the shapes of the constellations last forever?", "O desenho das constelações dura para sempre?")),
 }  # fmt: skip
 
+BRIGHT = {"gj-687", "gl-725-a", "gl-686"}  # they fill the pixels of the camera, and the light runs along the column
+
 
 def kept(name: str, url: str) -> bytes:
     file = CACHE / name
@@ -202,6 +204,8 @@ def build(slug: str) -> None:
     apart = years_of(days["now"]) - years_of(days["before"])
     moved, first_gap = speed * apart / 1000, round(years_of(days["after"]) - years_of(days["before"]))
     light = float(first["sy_dist"]) * 3.26156
+    bar = pick(" The white bar across the star is made by the camera, because the star is very bright.",
+               " A barra branca que atravessa a estrela é da câmera, porque a estrela é muito brilhante.") if slug in BRIGHT else pick("", "")  # fmt: skip
     count, lap = int(first["sy_pnum"]), float(first["pl_orbper"])
     found = int(first["disc_year"])
     phrases = {
@@ -233,8 +237,8 @@ def build(slug: str) -> None:
                  f"A estrela é {host}, a {say(light, 'pt')} anos-luz de nós. {planets_pt}, {'achado' if count == 1 else 'o primeiro achado'} em {found}. {first['pl_name']} dá uma volta na estrela em {say(lap, 'pt')} dias."),
             pick(f"In the {apart:.0f} years between the first photo and the last, it moved {minutes['en']} {unit['en']} on the sky. The full Moon is {moons['en']} times as wide as that. The other stars move too, but they are much farther away and we do not notice it.",
                  f"Nos {apart:.0f} anos entre a primeira foto e a última, ela andou {minutes['pt']} {unit['pt']} no céu. A Lua cheia tem {moons['pt']} vezes essa largura. As outras estrelas também andam, mas estão muito mais longe e a gente não nota."),
-            pick("The three photos are real and show the same piece of sky, with north up. The first two are glass plates, where the stars are black. We added the rings, at the place that the catalog of NASA gives for each date.",
-                 "As três fotos são reais e mostram o mesmo pedaço de céu, com o norte para cima. As duas primeiras são chapas de vidro, em que as estrelas são pretas. Os anéis são nossos, no lugar que o catálogo da NASA dá para cada data."),
+            pick("The three photos are real and show the same piece of sky, with north up. The first two are glass plates, where the stars are black. We added the rings, at the place that the catalog of NASA gives for each date." + bar["en"],
+                 "As três fotos são reais e mostram o mesmo pedaço de céu, com o norte para cima. As duas primeiras são chapas de vidro, em que as estrelas são pretas. Os anéis são nossos, no lugar que o catálogo da NASA dá para cada data." + bar["pt"]),
             pick("The planets cannot be seen in any of them. They were found by what they do to the light of the star. That this star moves has been known for a long time: this is not a find of ours.",
                  "Os planetas não aparecem em nenhuma delas. Foram achados pelo que fazem com a luz da estrela. Que esta estrela anda já se sabe há muito tempo: não é um achado nosso."),
         ],

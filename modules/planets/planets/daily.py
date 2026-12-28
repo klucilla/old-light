@@ -746,7 +746,8 @@ def choose(day: dt.date, told: dict[str, str], ask=fetch) -> tuple[str, dict, di
     diary = Diary(ask)
     if not any(fresh(diary.day(c), day) for c in FILES):
         raise ValueError(f"the diary of the catalogs was last read on {max(diary.read.values())}")
-    free = lambda key: told.get(key, f"{day}") == f"{day}"  # noqa: E731
+    today = {key for key, when in told.items() if when == f"{day}"}  # the robot is running again: the same story, or none
+    free = lambda key: key in today if today else key not in told  # noqa: E731
     changes = [c for c in diary.changes(day) if fresh(diary.day(c["catalog"]), day)]
     rows = ours()
 

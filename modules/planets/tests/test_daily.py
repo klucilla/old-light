@@ -112,6 +112,10 @@ def test_the_same_day_gives_the_same_story(tmp_path):
         assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
 
 
+def test_a_second_run_never_tells_another_story():
+    assert daily.choose(DAY, {"new/Test b": "2026-12-28"}, World()) is None  # it was told today, and now it does not come
+
+
 def test_what_was_told_does_not_come_back(monkeypatch):
     monkeypatch.setattr(daily, "draw", lambda *_: None)
     world, state, keys = World(), {}, []

@@ -86,7 +86,7 @@ It downloads no catalog. The changes and today's values come from the branch `ca
 
 The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
 
-`daily/archive/` has the stories for the days without news: stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". Where STScI did not answer, the same plates came from the copy at ESO. The two give the same pixels, and days that differ by one, so the plates show only the month.
+`daily/archive/` has the stories for the days without news: stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". Where STScI did not answer, the same plates came from the copy at ESO: 10 of the 32, for `gj-687`, `gl-686`, `gj-1289`, `gj-3378`, `lhs-1478`, `lhs-3154` and `g-261-6`. The two give the same pixels, and days that differ by one, so the plates show only the month.
 
 ## What is where
 

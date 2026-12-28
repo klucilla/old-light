@@ -1,25 +1,9 @@
-/** What moves on the daily stories: the light that sweeps the three photos, the big photo, the notes, and the clock of the robot. */
+/** What moves on the daily stories: the light that sweeps the three photos, the big photo and the notes. */
 import { getLang, onLang } from '../shared/i18n';
-import type { Text } from '../shared/types';
+import { initFresh, tellTime } from '../shared/fresh';
 import { initNight } from './night';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const HOURS = 3_600_000;
-/** How long the robot may be silent before the page says so. */
-const PATIENCE = 36 * HOURS;
-
-/** The words under the title. Worked out here, and not when the site is built: if the robot stops, nobody builds the site again. */
-export function collectedWords(last: string, now: Date): { late: boolean; text: Text } {
-  const then = new Date(last);
-  const late = now.getTime() - then.getTime() > PATIENCE;
-  const say = (locale: string) => new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(then);
-  return {
-    late,
-    text: late
-      ? { en: `The robot has brought nothing since ${say('en-US')}.`, pt: `O robô não traz nada desde ${say('pt-BR')}.` }
-      : { en: `Last collected on ${say('en-US')}.`, pt: `Última coleta: ${say('pt-BR')}.` },
-  };
-}
 /** "Today" only when it is that day where the visitor is, or in the robot's own clock. */
 export function isToday(day: string, now: Date): boolean {
   const two = (n: number) => String(n).padStart(2, '0');
@@ -29,12 +13,6 @@ export function isToday(day: string, now: Date): boolean {
 function clock(root: ParentNode): void {
   const now = new Date();
   for (const h of root.querySelectorAll<HTMLElement>('[data-day]')) h.classList.toggle('is-now', isToday(h.dataset.day!, now));
-  for (const p of root.querySelectorAll<HTMLElement>('.collected')) {
-    if (!p.dataset.last) continue;
-    const { late, text } = collectedWords(p.dataset.last, now);
-    p.classList.toggle('late', late);
-    for (const l of ['en', 'pt'] as const) p.querySelector(`[data-l="${l}"]`)!.textContent = text[l];
-  }
 }
 
 /** The words that screen readers hear cannot be written twice in the page, so they follow the language here. */
@@ -84,6 +62,7 @@ function look(story: HTMLElement, i: number): void {
 /** Wires the stories inside `root`. Safe to call again after the page writes other stories. */
 export function initStories(root: HTMLElement): void {
   clock(root);
+  tellTime();
   speak(root);
   const eye = new IntersectionObserver(
     (all) => {
@@ -102,6 +81,7 @@ export function initToday(root: HTMLElement): void {
   initStories(root);
   onLang(() => speak(root));
   setInterval(() => clock(root), 60_000);
+  initFresh();
   root.addEventListener('click', (e) => {
     const target = e.target as Element, story = target.closest<HTMLElement>('.day-story, .open-night');
     if (!story) return;

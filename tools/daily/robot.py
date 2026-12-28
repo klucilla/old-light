@@ -528,7 +528,8 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
         save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories], "night": nights.get(day)})
     if days:
         index = load(state / "index.json", {})
-        save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True)})
+        news = {p: day for day, stories in sorted(days.items()) for p, s in stories.items() if s.get("kind") == "new"}  # the last day with news of each one
+        save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True), "news": news})
     (out / "photos").mkdir(parents=True, exist_ok=True)
     for project in PROJECTS:
         try:

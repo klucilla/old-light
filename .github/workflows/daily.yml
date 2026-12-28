@@ -97,6 +97,7 @@ jobs:
     permissions:
       contents: write
       actions: write # to ask for a new site
+      issues: write # to say that a project has few stories left
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -142,3 +143,16 @@ jobs:
       - name: Ask for a new site
         if: steps.keep.outputs.stories == 'yes'
         run: gh workflow run site.yml --ref main
+      - name: Say when a project has few stories left
+        # One issue for all of them. It is rewritten in silence, and closed when every project has enough
+        continue-on-error: true
+        env:
+          TITLE: Few new stories left
+        run: |
+          python3 tools/daily/opens.py --low --state ../state | tee ../low.md "$GITHUB_STEP_SUMMARY"
+          number=$(gh issue list --state open --author 'app/github-actions' --json number,title --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ ! -s ../low.md ]; then
+            [ -z "$number" ] || gh issue close "$number" --comment 'Every project has 20 or more again.'
+          elif [ -n "$number" ]; then gh issue edit "$number" --body-file ../low.md
+          else gh issue create --title "$TITLE" --body-file ../low.md
+          fi

@@ -113,3 +113,30 @@ test('without the deck the page shows its examples', async ({ page }) => {
   await expect(page.locator('.tale')).toHaveCount(0);
   expect((await ids(page)).length).toBeGreaterThan(2);
 });
+
+test('an open page says that news arrived, and shows them first', async ({ page }) => {
+  await page.clock.install({ time: new Date('2027-01-05T15:00:00Z') });
+  let news = '2027-01-03';
+  await page.route('**/daily/index.json', (route) => route.fulfill({ json: { last: '2027-01-05T14:00Z', projects: {}, days: [news], news: { stars: news } } }));
+  await page.route(/\/stars\/(#.*)?$/, async (route) => {
+    const answer = await route.fetch();
+    const html = await answer.text();
+    example = [...html.matchAll(/data-example="([^"]+)"/g)].at(1)![1]!;
+    await route.fulfill({ response: answer, body: html.replace('data-project="stars"', 'data-project="stars" data-deck="/daily/deck/stars.json"') });
+  });
+  await page.route(DECK, (route) => route.fulfill({ json: deck(example) }));
+  const asked = page.waitForResponse('**/daily/index.json');
+  await page.goto('stars/');
+  await page.waitForSelector('.ex[data-ready="true"]');
+  await page.clock.runFor(4000);
+  await asked;
+  await expect(page.locator('.score .collected')).toHaveText(/^Updated 1 hour ago, at /, { useInnerText: true });
+  await page.clock.runFor(11 * 60_000);
+  await expect(page.locator('.fresh')).toHaveCount(0); // nothing new
+  news = '2027-01-04';
+  await page.clock.runFor(11 * 60_000);
+  await expect(page.locator('.fresh p')).toHaveText('Something new has just arrived.', { useInnerText: true });
+  await page.locator('.fresh .pill').click();
+  await expect.poll(() => page.locator('.ex').first().getAttribute('id')).toBe('2027-01-04');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+});

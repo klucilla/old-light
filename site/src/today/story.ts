@@ -166,7 +166,7 @@ export const daysHtml = (days: { day: string; file?: string }[], base: string, t
 
 /** When the robot last worked. The browser says it in the clock of the visitor, and warns when the robot stops. */
 export const collectedHtml = (last: string | null): string =>
-  `<p class="collected" data-last="${last ?? ''}">${last ? both({ en: `Last collected on ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC`, pt: `Última coleta em ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC` }) : ''}</p>`;
+  `<p class="collected" data-last="${last ?? ''}">${last ? both({ en: `Updated on ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC`, pt: `Atualizado em ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC` }) : ''}</p>`;
 
 /** The line above the stories of a day. The browser adds "Today" when it is true. */
 export const headHtml = (day: string, last: string | null): string => `<header class="day-head">

@@ -114,6 +114,9 @@ class Opens(unittest.TestCase):
             self.assertEqual(first["stars"]["2027-01-05"], "archive/sun")  # the page "Today" told it, so it opens that day and rests
             self.assertEqual(sorted(first["stars"].values()), ["archive/cocoon", "archive/horse", "archive/sun", "example/mira"])
             self.assertEqual(first["worlds"], {})
+            self.assertEqual(opens.low(state, "2027-01-05"), {p: 3 if p == "stars" else 0 for p in opens.PROJECTS})
+            with mock.patch.object(opens, "LOW", 1):
+                self.assertNotIn("stars", opens.low(state, "2027-01-05"))
             (state / "opens.json").write_text(json.dumps(first), encoding="utf-8")
             self.assertEqual(opens.calendar(state, "2027-01-05"), first)
             self.assertEqual(opens.calendar(state, "2027-01-06"), first)

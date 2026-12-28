@@ -51,6 +51,7 @@ const DAILY = 'public/daily';
 /** The stories of a project, when the robot has brought them. */
 const deckOf = (id: Id) => (existsSync(resolve(root, DAILY, `deck/${id}.json`)) ? `/daily/deck/${id}.json` : null);
 /** The latest story of each project. Null when the robot has brought nothing: then the home page goes from the first screen to the projects. */
+const lastRead = () => (existsSync(resolve(root, DAILY, 'index.json')) ? (JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex).last : null);
 export function readToday(): { day: string; last: string | null; stories: Story[]; night: Night | null } | null {
   if (!existsSync(resolve(root, DAILY, 'index.json'))) return null;
   const { days, last } = JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex;
@@ -272,6 +273,7 @@ ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 <section class="end" id="end">
   <div class="score">
     <h2>${both({ en: 'You have seen it all.', pt: 'Você já viu tudo.' })} <span class="tomorrow">${both({ en: 'There is more tomorrow.', pt: 'Amanhã tem mais.' })}</span></h2>
+    ${collectedHtml(lastRead())}
     ${scoreboard(score(id), c.hunt.what, foundIn(id)).map((t) => `<p>${both(t)}</p>`).join('\n    ')}
     <p class="more"><a href="${REPO}/blob/main/${c.hunt.record}">${both({ en: 'Everything we searched', pt: 'Tudo o que procuramos' })}</a> <a href="${REPO}">${both({ en: 'Code and data', pt: 'Código e dados' })}</a></p>
   </div>

@@ -30,6 +30,8 @@ button{font:inherit;cursor:pointer}
 .note{position:absolute;z-index:1;top:18px;right:18px;padding:6px 11px;background:rgba(19,14,22,.86);color:var(--white);font-size:14px;line-height:1.35;pointer-events:none}
 .pill{display:inline-block;min-height:44px;padding:9px 18px;border:1.5px solid var(--ink);border-radius:22px;background:var(--white);color:var(--silver);font:600 16px/1.4 var(--modern);text-decoration:none}
 .pill:hover{background:#fff}
+.pill.main{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.pill.main:hover{background:#33468a}
 .help-stop{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill[aria-disabled="true"]{cursor:progress}
 .bar{position:fixed;z-index:3;top:calc(var(--top) + 14px);right:max(18px,env(safe-area-inset-right));display:flex;gap:10px}
@@ -72,6 +74,16 @@ button{font:inherit;cursor:pointer}
 .card .txt{padding:11px 16px 14px;font-size:23px}
 .card:hover .txt{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .card:focus-visible{outline:4px solid #aebcff;outline-offset:-4px;border-radius:0;z-index:1}
+
+/* when the robot last looked, and the news that arrive while the page is open */
+.collected{font-size:15px;line-height:1.4}
+.collected.late{padding:5px 11px;background:#ffe9b8;color:var(--night)}
+.fresh{position:fixed;z-index:6;top:calc(var(--top) + 8px);left:50%;translate:-50% 0;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:28px;background:var(--night);color:var(--white);box-shadow:0 0 0 2px var(--white),0 8px 30px rgba(19,14,22,.45);font-size:17px;line-height:1.25;animation:drop .5s ease-out}
+.fresh .pill{flex:none}
+.fresh .x{flex:none;width:40px;height:44px;border:0;background:none;color:inherit;font-size:28px;line-height:1;cursor:pointer}
+.watching .fresh{display:none}
+@keyframes drop{from{translate:-50% -80px;opacity:0}}
+@media(prefers-reduced-motion:reduce){.fresh{animation:none}}
 
 /* a page: one example per screen */
 .wait{visibility:hidden;animation:late 0s 3s forwards} /* until the stories are in order, or if they never come */
@@ -145,6 +157,7 @@ body:has(.parade){overflow:hidden}
 .score{padding:34px 20px 18px;font-size:clamp(17px,1.4vw,21px);line-height:1.4}
 .score h2{margin-bottom:.45em;font-size:clamp(31px,4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.03em;text-wrap:balance}
 .no-more .tomorrow{display:none}
+.score .collected{font-size:inherit;margin-bottom:.5em}
 .score .more{margin-top:12px;font-size:16px;display:flex;flex-wrap:wrap;gap:4px 22px}
 .score a{color:inherit;padding:10px 0;text-underline-offset:4px;text-decoration-color:#a08d92}
 .end :focus-visible{outline-color:#aebcff}

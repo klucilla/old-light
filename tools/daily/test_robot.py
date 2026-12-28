@@ -297,6 +297,7 @@ def ready():
         self.assertEqual(robot.for_site(self.state, self.photos, out, NOON + dt.timedelta(days=1)), 2)
         index = json.loads((out / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(index["days"], ["2026-12-30", DAY])
+        self.assertEqual(index["news"], {"worlds": "2026-12-30"})
         day = json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))
         self.assertEqual([p.get("gone", False) for p in day["stories"][0]["photos"]], [False, False, True])
         self.assertEqual(robot.for_site(self.root / "nowhere", self.photos, out, NOON), 0)

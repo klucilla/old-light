@@ -1,4 +1,5 @@
 import { initClipButton } from '../shared/clip-button';
+import { initFresh } from '../shared/fresh';
 import { initLang } from '../shared/i18n';
 import { isModule, loadScene, type ModuleId } from '../shared/modules';
 import { initParade, type Slide } from '../shared/parade';
@@ -90,3 +91,4 @@ slides.push({ section: end, seconds: 10, near: () => void invitation.wake() });
 parade.classList.remove('wait');
 const go = initParade(parade, slides);
 initLang();
+initFresh(project);

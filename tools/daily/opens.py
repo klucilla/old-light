@@ -104,12 +104,24 @@ def never_seen(opened: dict[str, str], names: list[str], today: str) -> list[str
     return sorted(set(names) - {n for d, n in opened.items() if d <= today})
 
 
+def low(state: Path, day: str) -> dict[str, int]:
+    """The projects with few stories that never opened a page, and how many each one has."""
+    plan = calendar(state, day)
+    left = {p: len(never_seen(plan[p], ready(p), day)) for p in PROJECTS}
+    return {p: n for p, n in left.items() if n < LOW}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--from", dest="today", default=today())
     parser.add_argument("--days", type=int, default=AHEAD)
+    parser.add_argument("--low", action="store_true", help="only the projects with few stories left, for the notice of the robot")
     a = parser.parse_args()
+    if a.low:
+        for project, n in low(a.state, a.today).items():
+            print(f"- **{project}**: {n} stories that never opened its page")
+        return
     for project in PROJECTS:
         names = ready(project)
         about = ideas(project)

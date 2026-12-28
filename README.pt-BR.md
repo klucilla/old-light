@@ -61,6 +61,7 @@ Arraste a faixa de luz para o lado: à esquerda fica o registro antigo, à direi
 | Quatro artigos com um número que não combina com o resto da própria tabela, repetido por um catálogo | **Possível erro.** Enviado em parte em 27 de dezembro de 2026. A mensagem à NASA espera a resposta da primeira. [Confira](claims/planets-paper-tables.yaml) |
 | Quatro planetas pequenos que o Exoplanet.eu mostra com 8 a 9 vezes a massa de Júpiter. O artigo dá essa massa a outro companheiro, muito mais longe de cada estrela | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-eu-other-companion.yaml) |
 | Três planetas com o tamanho antigo no Open Exoplanet Catalogue. Os autores corrigiram em 2022, e a correção nunca chegou lá | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-old-radii.yaml) |
+| Dois planetas com um número de antes da correção no mesmo catálogo. Um aparece 32% mais longe da estrela do que devia. No outro, o ano está errado em só meio segundo | **Possível erro.** Ainda não enviado. [Confira](claims/planets-oec-before-errata.yaml) |
 | 343 planetas em que o peso, no Open Exoplanet Catalogue, é só uma estimativa ou um limite máximo, sem aviso. A NASA avisa, e a cópia perdeu o aviso | **Possível erro.** Enviado em 27 de dezembro de 2026. [Confira](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmados por outras pessoas até agora: 0.** Enquanto ninguém de fora do projeto conferir, dizemos "candidato" ou "possível erro", nunca "descoberta".

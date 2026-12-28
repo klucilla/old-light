@@ -1,0 +1,38 @@
+id: planets-oec-before-errata
+module: planets
+status: possible-error
+date: 2026-12-28
+claim: 'The Open Exoplanet Catalogue still lists two numbers from before an erratum: the distance of Kepler-538 b to its star, 0.4669 au and not 0.3548, and the period of TOI-1408 b, half a second shorter than the corrected one.'
+data:
+  - source: 'Open Exoplanet Catalogue, the files Kepler-538.xml and TOI-1408.xml on GitHub'
+    url: https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue
+    retrieved: 2026-12-28
+    detail: 'Kepler-538 b, semimajoraxis 0.466900 au. TOI-1408 b, period 4.42471100 ± 0.00000160 days. Exact rows in modules/planets/hunts/01-slips.csv'
+  - source: 'Mayo et al. 2019, Kepler-538 b, first and second version on arXiv'
+    url: https://arxiv.org/abs/1908.08585
+    retrieved: 2026-12-28
+    detail: 'Table of the planet: 0.4669 +0.0087 -0.0090 au in version 1 and 0.3548 +0.0066 -0.0068 au in version 2'
+  - source: 'Erratum of Mayo et al. 2019'
+    url: https://doi.org/10.3847/1538-3881/ab5e5e
+    retrieved: 2026-12-28
+    detail: 'The orbit of 0.3548 au'
+  - source: 'The same file of the catalogue, Kepler-538.xml'
+    url: https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/blob/master/systems/Kepler-538.xml
+    retrieved: 2026-12-28
+    detail: 'A proof that does not need the erratum: with the period, 81.73778 days, and the mass of the star, 0.89 Suns, of this very file, the third law of Kepler gives 0.355 au'
+  - source: 'Galazutdinov et al. 2023, TOI-1408 b'
+    url: https://arxiv.org/abs/2309.03009
+    retrieved: 2026-12-28
+    detail: 'Table 3, period 4.4247110 ± 0.0000016 days, the number of the catalogue'
+  - source: 'Erratum of Galazutdinov et al. 2023'
+    url: https://doi.org/10.1093/mnrasl/slae027
+    retrieved: 2026-12-28
+    detail: 'Table 3 corrected, period 4.4247173 ± 0.0000012 days'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'Not sent to the catalogue yet.'
+  - 'These are old values and not slips of the catalogue. TOI-1408 b came in in October 2023, before the erratum of March 2024.'
+  - 'For TOI-1408 b the change is only half a second in 4.4 days. We count it because it is 3.9 times the error that the catalogue shows.'
+  - 'The erratum is not the last word on TOI-1408 b. Another planet pulls it, and its transits come up to about 8 minutes early or late. Korth et al. 2024 (https://arxiv.org/abs/2407.17798) has a mean period of 4.424703 days and, in its full model, 4.42587. NASA uses this second one.'
+  - 'NASA has the same two old numbers in its table, but no longer as the main row, so we do not count them.'
+  - 'We looked for somebody who had noticed: the list of errors in papers of NASA, all the proposals of the catalogue on GitHub, its issues, the page of NASA about Kepler-538, a web search, and ADS. We found nobody. Somebody may have told the catalogue in private.'

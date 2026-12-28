@@ -15,6 +15,8 @@ OWN_FACTOR = {
     "TOI-2445 b": 0.1,
     "55 Cnc d": 1 / 317.83,  # the opposite slip
     "TOI-2076 c": 11.209 * 4.438 / 3.38,  # the wrong unit on top of the size before the erratum
+    "Kepler-538 b": 0.4669 / 0.3548,
+    "TOI-1408 b": 1,  # half a second in 4.4 days, see the test below
 }
 
 
@@ -48,6 +50,15 @@ def test_a_number_of_another_quantity_equals_the_one_in_the_paper():
             assert listed / expected == pytest.approx(float(ratio["listed"]) / float(ratio["expected"]), rel=0.02)
         else:
             assert listed == pytest.approx(paper, rel=0.005), r["planet"]
+
+
+def test_the_two_numbers_from_before_an_erratum():
+    old = {r["planet"]: r for r in rows() if r["claim"] == "planets-oec-before-errata"}
+    period, sun = 81.73778 / 365.25, 0.89  # Kepler-538 in the same file of the catalogue
+    assert (sun * period**2) ** (1 / 3) == pytest.approx(float(old["Kepler-538 b"]["published"]), rel=0.01)
+    late = float(old["TOI-1408 b"]["published"]) - float(old["TOI-1408 b"]["listed"])
+    assert late * 86400 == pytest.approx(0.54, abs=0.01)  # seconds
+    assert late / 0.0000016 == pytest.approx(3.9, abs=0.1)  # times the error that the catalogue shows
 
 
 def test_the_large_flags_all_have_a_verdict():

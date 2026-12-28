@@ -1,0 +1,24 @@
+sn,window_plates,window_tested,window_passing,control,verdict,why
+1982R,1,1,1,fails,undecided,"A smudge on dsb00973, 4.5 days before the date, passes the numbers, but the eye sees no star. The plate is proven only down to 14.0 and no later plate serves as control"
+1939C,7,5,3,fails,known,Passes 13.7 and 5.7 days before the date. Harvard Announcement Card 502 of 1939 has it from 15 days before
+1936B,6,6,1,fails,known,Passes 13.0 days before the date. Harvard Bulletin 910 of 1939 has it from that same day
+1979B,2,2,0,passes,nothing,"Clear on dnb02285, 23 days after the date. Not there 6.8 days before, when a star of 14.4 would pass. A published photo of the day after has it at 18.5"
+1945B,2,2,0,passes,nothing,"Found in 1990 on plates of Harvard, and clear on four of them after the date. Not there 11.2 days before, when a star of 14.1 would pass, but it only reached 14.2"
+1940B,13,1,0,passes,nothing,"Clear on two plates after the date. Only one of 13 window plates could be used, 23.8 days before: not there, when a star of 14.0 would pass"
+1986I,3,0,0,no later plate,not tested,No plate of the window could be used
+1986E,2,0,0,none could be used,not tested,No plate of the window could be used
+1985A,1,1,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing"
+1984M,3,1,0,none could be used,not tested,"No later plate could be used, so an empty place in the window proves nothing"
+1983R,2,2,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing"
+1983I,4,0,0,none could be used,not tested,No plate of the window could be used
+1980L,3,1,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing"
+1976C,3,3,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing"
+1976B,2,0,0,fails,not tested,No plate of the window could be used
+1971R,5,4,0,no later plate,not tested,"There is no later plate, so an empty place in the window proves nothing"
+1941A,6,0,0,fails,not tested,No plate of the window could be used. A compilation of 1965 already has earlier magnitudes
+1940E,2,1,0,none could be used,not tested,"No later plate could be used, so an empty place in the window proves nothing"
+1940A,3,0,0,none could be used,not tested,No plate of the window could be used. A compilation of 1965 already has earlier magnitudes
+1936A,1,1,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing"
+1935C,1,0,0,passes the numbers only,not tested,"The only plate of the window could not be tied to the sky. Two later plates pass the numbers, but the pictures show only the edge of the galaxy"
+1934A,5,5,0,fails,not tested,"No later plate shows it to the method, so an empty place in the window proves nothing. Found at Harvard. mf19941 has extra light, but no peak of its own"
+1926A,2,0,0,fails,not tested,No plate of the window could be used

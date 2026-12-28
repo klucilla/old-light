@@ -44,6 +44,7 @@ uv sync
 uv run pytest                          # the answer key, offline
 uv run pytest -m live                  # the same question, asked to the archive now
 uv run python -X utf8 -m witness.archives   # asks the 54 archives that share the ObsTAP index
+uv run python -X utf8 -m witness.zfps test  # what the owner would ask the photometry service of ZTF. It sends nothing
 uv run python -X utf8 -m witness.build      # downloads the frames and draws the photos for the site
 uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of the globe
 uv run python -X utf8 -m witness.examples   # the five other known cases of the parade
@@ -59,6 +60,7 @@ uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of t
 | File | What it does |
 | --- | --- |
 | `witness/find.py` | The search: which photos cover this point, between two moments |
+| `witness/zfps.py` | The three candidates in the photometry service of ZTF: the request, which only the owner sends, and [the rule of the comparison](hunts/zfps-three.md) |
 | `witness/key.py` | What the papers say, with the DOI of each number |
 | `witness/irsa.py` | Questions and downloads, IRSA archive (ZTF) |
 | `witness/photos.py` | Puts frames on one grid and measures the star |

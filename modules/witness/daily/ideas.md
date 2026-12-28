@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 5 stories ready and the 49 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 9 stories ready and the 45 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -18,6 +18,10 @@ The archive needs 60: 6 fixed examples, 5 stories ready and the 49 below. No ide
 | necklace-of-light | years-after | Quem acendeu este colar no céu? |
 | green-streak | caught-by-chance | O que é este risco verde no céu? |
 | where-gold-is-born | crash-of-stars | De onde vem o ouro de um anel? |
+| red-and-dusty | star-before-the-blast | Quem fotografou esta estrela pouco antes de ela explodir? |
+| survivor | star-before-the-blast | Uma estrela pode explodir e sobrar um pedaço dela? |
+| red-ghosts | caught-by-chance | O que são estes fantasmas vermelhos no céu? |
+| scratched-sky | caught-by-chance | Quem riscou o céu? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -37,7 +41,7 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| brightest-flash | Quem apagou a luz mais forte de todas? | GRB 221009A, ESO potw2313a, 10, 20 and 27 October 2022, seen |
+| brightest-flash | Quem apagou a luz mais forte de todas? | GRB 221009A, ESO potw2313a, 10, 20 and 27 October 2022, seen. The photos are small and grey: it needs a better first photo |
 | year-of-fading | Quanto tempo leva para uma explosão se apagar? | SN 2018gv in NGC 2525, Hubble 2018 and 2019. The film of ESA is an animation without dates: it needs the photos themselves |
 | ten-nights | Quem fotografou a mesma galáxia noite após noite? | SN 2012fr in NGC 1365, ESO potw1323a, ten dates in 2012 and 2013, seen. The photos are small |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
@@ -54,14 +58,12 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | five-stars | Destas cinco luzes, quantas são de verdade? | A quasar in five copies, Hubble heic0606, seen in the search |
 | farthest-star | Dá para ver uma estrela sozinha do outro lado do universo? | Hubble heic1807, seen in the search |
 
-### star-before-the-blast: 1 ready and 7 to do
+### star-before-the-blast: 3 ready and 5 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| survivor | Uma estrela pode explodir e sobrar um pedaço dela? | SN 2012Z in NGC 1309, Hubble opo1432b, c and d, 2005 to 2013, seen |
 | blue-giant | Qual destes pontos ia explodir? | SN 2017ein in NGC 3938, Hubble opo1847b, 2007 and 2017, seen |
-| months-before | Quem fotografou esta estrela pouco antes do fim? | SN 2008bk in NGC 7793, ESO sn2008bk2, seen |
-| red-and-dusty | Por que quase ninguém via esta estrela? | SN 2025pht in NGC 1637, Webb weic2604a, 2024 and 2025, seen. Not in the list of hunt 3 |
+| months-before | Quem achou esta estrela depois que ela sumiu? | SN 2008bk in NGC 7793, ESO sn2008bk2, seen |
 | star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
 | fireworks | Por que esta galáxia solta tantos fogos? | NGC 6946, Hubble potw2101a, seen. Two to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
@@ -78,14 +80,12 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 1 ready and 7 to do
+### caught-by-chance: 3 ready and 5 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| red-ghosts | O que são estes fantasmas vermelhos? | Red sprites over La Silla, ESO potw1505a, 20 January 2015, seen. Ask luz-5 first |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem riscou esta foto do espaço? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
-| string-of-lights | Que fila de luzes é esta? | Satellites over an observatory, to look for |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 | lucky-telescope | O que passou na frente do telescópio? | A meteor in the middle of a measurement, ESO eso0424, seen in the search |
 | green-visitor | O que acende uma pedra de verde? | Meteors over the VLT, ESO potw2525a, seen. Too close to `green-streak` for the same month |

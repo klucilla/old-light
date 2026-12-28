@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "years-after",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1994",
+   "phrase": {
+    "en": "Seven years after a star exploded, a quiet ring around it.",
+    "pt": "Sete anos depois de uma estrela explodir, um anel quieto em volta."
+   },
+   "alt": {
+    "en": "A blurry orange ring with a lilac ball of light in the middle.",
+    "pt": "Um anel laranja borrado com uma bola de luz lilás no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1704b/",
+    "credit": "NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, one of its six photos, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2016",
+   "phrase": {
+    "en": "The blast reached the ring, and it lit up bead by bead.",
+    "pt": "O estrondo chegou ao anel, e ele acendeu conta por conta."
+   },
+   "alt": {
+    "en": "The same ring, now lilac and full of white bright beads. The ball in the middle has faded.",
+    "pt": "O mesmo anel, agora lilás e cheio de contas brancas brilhantes. A bola do meio se apagou."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1704b/",
+    "credit": "NASA, ESA, and R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, one of its six photos, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-09-01",
+   "phrase": {
+    "en": "Now there are lights outside the ring too.",
+    "pt": "Agora há luzes também do lado de fora do anel."
+   },
+   "alt": {
+    "en": "A ring of golden beads around a blue heart, inside a red cloud, among stars.",
+    "pt": "Um anel de contas douradas em volta de um coração azul, dentro de uma nuvem vermelha, entre estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/SN1987a-1/",
+    "credit": "NASA, ESA, CSA, M. Matsuura (Cardiff University), R. Arendt (NASA’s Goddard Spaceflight Center & University of Maryland, Baltimore County), C. Fransson (Stockholm University), J. Larsson (KTH Royal Institute of Technology), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who lit up this necklace in the sky?",
+  "pt": "Quem acendeu este colar no céu?"
+ },
+ "how": [
+  {
+   "en": "A star did, when it exploded. The ring was already there: the star itself had blown it out about 20,000 years before. The light of the explosion got here in February 1987.",
+   "pt": "Foi uma estrela, quando explodiu. O anel já estava lá: a própria estrela o soprou uns 20 mil anos antes. A luz da explosão chegou aqui em fevereiro de 1987."
+  },
+  {
+   "en": "What the star threw out took years to cross the empty space up to the ring. The first bead lit up in the 1990s, and later there were dozens. Each bead is a denser lump of gas being hit. It is supernova 1987A, in a small galaxy next to ours.",
+   "pt": "O que a estrela jogou para fora levou anos para atravessar o vazio até o anel. A primeira conta acendeu nos anos 1990, e depois foram dezenas. Cada conta é um caroço de gás mais denso levando a pancada. É a supernova 1987A, numa galáxia pequena vizinha da nossa."
+  },
+  {
+   "en": "The bright dot on the lower right of the ring in 1994 is another star, in front of it. The first two photos are from Hubble, blurry because the ring is very far away, and we cut them from a picture that shows six years side by side. The last one is from Webb, taken on 1 and 2 September 2022 in light that our eyes do not see, so its colors were chosen.",
+   "pt": "O ponto brilhante embaixo, à direita do anel de 1994, é outra estrela, que está na frente. As duas primeiras fotos são do Hubble, borradas porque o anel está muito longe, e nós as cortamos de uma imagem que mostra seis anos lado a lado. A última é do Webb, feita em 1 e 2 de setembro de 2022 com luz que o olho não vê, então as cores foram escolhidas."
+  },
+  {
+   "en": "The date of the Webb photo is in Matsuura and others (2024), https://arxiv.org/abs/2404.10042.",
+   "pt": "A data da foto do Webb está em Matsuura e outros (2024), https://arxiv.org/abs/2404.10042."
+  }
+ ]
+}

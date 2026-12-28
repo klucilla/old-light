@@ -50,6 +50,7 @@ uv run python -X utf8 -m witness.examples   # the five other known cases of the 
 uv run python -X utf8 -m witness.hunt judge # hunt 1. The other steps are at the top of witness/hunt.py
 uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of them can be stopped and started again
+uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily/archive/
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -68,6 +69,8 @@ uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of t
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
+| `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
+| `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 
@@ -84,6 +87,7 @@ uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of t
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
 - Color photos of NGC 5253, NGC 2770 and NGC 6395: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
+- Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/) and [ESO](https://www.eso.org/public/copyright/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
 
 The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.
 
@@ -96,4 +100,5 @@ Read on 27 December 2026.
 - **Harvard plates:** same terms as in `modules/stars/README.md`: credit and citation, and no licence of our own on the pictures.
 - **Hubble:** STScI says its material may be freely used as in the public domain, with credit to NASA and STScI.
 - **Legacy Surveys:** [CC BY 4.0](https://www.legacysurvey.org/acknowledgment/). The credit has to be on the picture, word for word.
+- **ESA/Hubble, ESA/Webb and ESO**, read on 28 December 2026: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the full credit in a clear place, and a note of what we changed.
 - **Amateur photos:** none is copied here.

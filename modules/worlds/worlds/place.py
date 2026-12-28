@@ -2,13 +2,17 @@
 
 The survey says where each orbit photo is, but with an error of 100 to 350 metres. So every photo is fitted, each time,
 to the map that the robot itself carried to land (6 metres per pixel, kept here as a small file). Checked in another way
-too: in photos taken after the landing, the robot shows up less than 10 metres from the point this gives.
+too: in nine photos taken after the landing, the robot shows up less than 12 metres from the point this gives.
+
+    python -m worlds.place      keeps new copies of the ground around the robot, for the days when the survey is down
 """
 
 from __future__ import annotations
 
 import json
 import math
+import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import cv2
@@ -73,6 +77,54 @@ def listed(lon: float, lat: float, landed: str) -> list[dict]:
     return sorted((i for i in found.values() if "RED" in i), key=lambda i: (i["date"], i["id"]), reverse=True)
 
 
+@dataclass
+class Copy:
+    """A piece of an orbit photo that we keep, read like the real one. It has the position the survey gave, not corrected."""
+
+    image: np.ndarray
+    x0: float
+    y0: float
+    scale: float
+
+    def piece(self, x: float, y: float, wide: float, tall: float, scale: float) -> np.ndarray:
+        cols, rows = round(wide / self.scale), round(tall / self.scale)
+        left, top = round((x - wide / 2 - self.x0) / self.scale), round((self.y0 - y - tall / 2) / self.scale)
+        out = np.full((rows, cols), np.nan, np.float32)
+        a, b, c, d = max(0, top), max(0, left), min(self.image.shape[0], top + rows), min(self.image.shape[1], left + cols)
+        if a < c and b < d:
+            part = self.image[a:c, b:d].astype(np.float32)
+            out[a - top : c - top, b - left : d - left] = np.where(part < 20, np.nan, part)  # 0 is no photo, and the ground starts at 50
+        size = (round(wide / scale), round(tall / scale))
+        return cv2.resize(out, size, interpolation=cv2.INTER_AREA)[..., None]
+
+
+def copies() -> list[dict]:
+    return json.loads((HERE / "orbit" / "copies.json").read_text(encoding="utf-8"))
+
+
+def keep(lon: float, lat: float, items: list[dict], side: float = 5000, scale: float = 2.0) -> None:
+    """Copies of the ground around the robot, `side` metres wide. They serve until it leaves that ground."""
+    folder = HERE / "orbit"
+    folder.mkdir(exist_ok=True)
+    x, y = math.radians(lon) * orbit.MARS, math.radians(lat) * orbit.MARS
+    kept = []
+    for item in items:
+        ground = opened(item, "RED").piece(x, y, side, side, scale)[..., 0]
+        low, high = np.nanpercentile(ground, (0.2, 99.8))
+        image = np.nan_to_num(np.clip((ground - low) / (high - low), 0, 1) * 205 + 50).astype(np.uint8)
+        file = f"{item['id']}.webp"
+        cv2.imwrite(str(folder / file), image, [cv2.IMWRITE_WEBP_QUALITY, 72])
+        kept.append({"id": item["id"], "date": item["date"], "file": file, "x0": x - side / 2, "y0": y + side / 2, "scale": scale, "page RED": item["page RED"]})
+    (folder / "copies.json").write_text(json.dumps(kept, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def opened(item: dict, kind: str) -> orbit.Photo | Copy:
+    if "file" in item:
+        image = cv2.imread(str(HERE / "orbit" / item["file"]), cv2.IMREAD_GRAYSCALE)
+        return Copy(image, item["x0"], item["y0"], item["scale"])
+    return orbit.open_photo(orbit.web(item[kind], picture.AGENT))
+
+
 def look(item: dict) -> tuple[float, float]:
     """Where the camera was looking: compass direction in degrees, and how wide it sees."""
     w, a, b, c = (float(v) for v in item["attitude"].strip("()").split(","))
@@ -126,7 +178,7 @@ def before(lon: float, lat: float, items: list[dict], wide: float, side: float, 
         yield from fits
         for item in items[len(tried) : most]:
             tried.append(item)
-            photo = orbit.open_photo(orbit.web(item["RED"], picture.AGENT))
+            photo = opened(item, "RED")
             found = fit(photo.piece(x, y, SIDE, SIDE, STEP)[..., 0], chart_, x, y)
             if found:
                 fits.append((item, photo, found))
@@ -136,9 +188,11 @@ def before(lon: float, lat: float, items: list[dict], wide: float, side: float, 
     for wide in (w for w in (wide, 1200, 600) if w <= wide):
         for item, grey, (east, north, match) in all_fits():
             for kind in ("COLOR", "RED"):
-                if kind not in item:
+                if kind == "COLOR" and kind not in item:
                     continue
-                photo = grey if kind == "RED" else orbit.open_photo(orbit.web(item[kind], picture.AGENT))
+                photo = grey if kind == "RED" else opened(item, kind)
+                if wide / photo.scale < 400:
+                    continue  # too few pixels: our copies are coarser than the real photos
                 if np.isnan(photo.piece(x + east, y + north, wide, wide * 2 / 3, 8)).any(axis=2).mean() > 0:
                     continue  # a quick look first
                 piece = photo.piece(x + east, y + north, wide, wide * 2 / 3, max(photo.scale, wide / 1200))
@@ -146,3 +200,11 @@ def before(lon: float, lat: float, items: list[dict], wide: float, side: float, 
                     view = mark(tone(piece), side, angle)
                     return {"id": item["id"], "date": item["date"], "kind": kind, "url": item["page " + kind], "picture": view, "off": math.hypot(east, north), "match": match, "wide": wide}
     return None
+
+
+if __name__ == "__main__":
+    from worlds import arrival, daily
+
+    here = max(daily.path().values(), key=lambda p: p["sol"])
+    keep(here["lon"], here["lat"], listed(here["lon"], here["lat"], arrival.LANDED)[:2])
+    sys.exit(0)

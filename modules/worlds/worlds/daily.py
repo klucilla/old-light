@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import shutil
 import sys
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from worlds import arrival, photo, picture, place, words
 
 LIST = "https://mars.nasa.gov/rss/api/?feed=raw_images&category=mars2020&feedtype=json&ver=1.2&num=100"
 PATH = "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json"
+LAST = PATH.replace(".json", "_current.json")  # only the place where it is now
 LANDING = dt.datetime(2021, 2, 18, 20, 44, tzinfo=dt.UTC)
 SOL = 88775.244  # seconds
 BACK, SOLS, MOST, OLD = 9, 3, 24, 30  # sols asked, sols judged, photos judged, days a photo is still "now"
@@ -36,7 +38,11 @@ class Nothing(Exception):
 
 def path() -> dict[tuple[int, int], dict]:
     """Every point where the robot stopped, by the two counters that each photo also carries."""
-    points = [f["properties"] for f in json.loads(picture.get(PATH))["features"]]
+    try:
+        body = json.loads(picture.get(PATH))
+    except (OSError, ValueError):
+        body = json.loads(picture.get(LAST))  # shorter, and enough for a photo of today
+    points = [f["properties"] for f in body["features"]]
     return {(int(p["site"]), int(p["drive"])): p for p in points}
 
 
@@ -104,11 +110,19 @@ def tell(item: dict, m: dict, stops: dict, told: list[dict], among: int, out: Pa
     stop = stops[int(item["site"]), int(item["drive"])]
     n = len(told)
     side, angle = place.look(item)
-    old = place.listed(stop["lon"], stop["lat"], arrival.LANDED)
-    if not old:
-        raise RuntimeError("there is no photo from orbit of this place before the landing")
-    turn = (n + n // 3) % len(old)  # another photo, and another distance, each time
-    ground = place.before(stop["lon"], stop["lat"], old[turn:] + old[:turn], wide or WIDTHS[n % len(WIDTHS)], side, angle)
+
+    def seen(old: list[dict], wide: float) -> dict | None:
+        if not old:
+            raise ValueError("the list has no photo of this place before the landing")
+        turn = (n + n // 3) % len(old)  # another photo, and another distance, each time
+        return place.before(stop["lon"], stop["lat"], old[turn:] + old[:turn], wide, side, angle)
+
+    wide = wide or WIDTHS[n % len(WIDTHS)]
+    try:
+        ground = seen(place.listed(stop["lon"], stop["lat"], arrival.LANDED), wide)
+    except (OSError, ValueError, KeyError, zlib.error) as e:
+        print(f"the photos from orbit did not come ({type(e).__name__}: {e}), so we use the copies we keep")
+        ground = seen(place.copies(), max(wide, 1200))
     if not ground:
         raise Nothing("there is a new photo, but no photo from orbit fits the map where the robot is now")
     chapters = arrival.chapters()
@@ -118,7 +132,7 @@ def tell(item: dict, m: dict, stops: dict, told: list[dict], among: int, out: Pa
         "old": ground["date"], "new": taken(item), "wide": ground["wide"], "orbit_kind": ground["kind"], "camera": kind,
         "km": stop["dist_total_m"] / 1000, "moved": stop["dist_total_m"] - told[-1]["driven"] if told else 0,
         "parked": int(item["sol"]) - int(stop["sol"]), "sky": m["sky"] >= 0.06, "clock": item["date_taken_mars"].split("M")[1],
-        "side": side, "chapter": n % len(chapters) + 1, "chapters": len(chapters), "among": among,
+        "side": side, "off": ground["off"], "chapter": n % len(chapters) + 1, "chapters": len(chapters), "among": among,
     }  # fmt: skip
     (out / "before.webp").write_bytes(picture.webp(ground["picture"]))
     shutil.copyfile(arrival.HERE / chapter["file"], out / "after.webp")

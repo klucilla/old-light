@@ -94,6 +94,7 @@ def question(n: int, f: dict) -> dict[str, str]:
 
 def how(f: dict) -> list[dict[str, str]]:
     old, new, wide, km = date(f["old"]), date(f["new"]), number(f["wide"]), number(f["km"], 2)
+    off = number(f["off"])
     colour = f["orbit_kind"] == "COLOR"
     wide_camera = f["camera"] == "wide"
     since = (int(f["new"][:4]) - int(f["old"][:4]))
@@ -101,10 +102,10 @@ def how(f: dict) -> list[dict[str, str]]:
         both(
             f"Before: HiRISE, a camera that orbits Mars, took this photo on {old['en']}. It shows {wide['en']} metres of ground from side to side."
             + (" Its colours include infrared, which our eyes do not see." if colour else " It was taken in black and white.")
-            + " We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. We fit the photo to the map that guided the landing. The point can be off by about 30 metres.",
+            + f" We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. The survey's position for this photo is off by {off['en']} metres here, so we fitted it to the map that guided the landing. We tested this in nine photos taken after the landing: the robot showed up within 12 metres of our ring. Count on an error of up to 30 metres.",
             f"Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em {old['pt']}. Ela mostra {wide['pt']} metros de chão, de um lado ao outro."
             + (" As cores incluem o infravermelho, que o olho não vê." if colour else " Ela foi tirada em preto e branco.")
-            + " O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. Encaixamos a foto no mapa que guiou o pouso. O ponto pode errar por uns 30 metros.",
+            + f" O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. A posição que veio com a foto erra por {off['pt']} metros aqui, então a encaixamos no mapa que guiou o pouso. Testamos isso em nove fotos tiradas depois do pouso: o robô apareceu a até 12 metros do nosso anel. Conte com um erro de até 30 metros.",
         ),
         both(
             f"After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in {f['chapters']} photos, one at a time. This is number {f['chapter']}. We adjusted the light and the colour.",

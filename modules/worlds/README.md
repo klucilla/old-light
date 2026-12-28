@@ -63,10 +63,12 @@ Every day a robot asks for a story of Mars in three photos: the place **before**
 uv run python -X utf8 -m worlds.daily --day 2026-12-28 --state raw/state --out raw/out   # about a minute
 uv run python -X utf8 -m worlds.arrival      # the 22 photos of the landing again, from the raw files
 uv run python -X utf8 -m worlds.shelf        # the 22 stories of the archive again
+uv run python -X utf8 -m worlds.place        # new copies of the ground around the robot
 ```
 
 - **Now.** `photo.py` picks the photo with a fixed rule and no AI. The rule, its two tests and its one failure are in [daily/choice.md](daily/choice.md).
 - **Before.** The survey's position for each orbit photo is off by 110 to 340 metres. `place.py` fits the photo to the map that guided the landing, every time, and refuses a weak match. The limit was 0.5 at first. One place of the archive missed it by a hair, and we lowered it to 0.4 after that. What covers the lower limit: in 1,920 tries at wrong places it accepts none, and the best wrong match was 0.16. The four weakest matches of the archive, 0.40 to 0.57, were compared with other orbit photos of the same ground, each fitted on its own: they agree within 4 to 26 metres. In nine orbit photos taken after the landing, between sols 6 and 1889, the rover itself shows up within 12 metres of the point, three of them after sol 1300, where the ground is harder. The page says about 30 metres.
+- **When the survey does not answer.** `daily/orbit/` keeps pieces of two HiRISE photos, of 21 and 26 February 2019, 5 km wide, around the place where the rover was in December 2026. They serve until it leaves that ground. Then run `worlds.place` again. An answer that is not a piece (HTTP 206) is refused before it is read: a whole photo has 907 MB.
 - **The beam.** It comes from the attitude and the camera direction written in each photo. For 1,362 photos of the colour camera it agrees with the map's own heading: the middle 80% within 1 degree, the worst 5 degrees.
 - **After.** The landing was filmed by six cameras. The list dates these photos by the day they reached Earth, so they were picked by hand, once, and carry the day of the landing.
 - **New means new.** Only photos that reached Earth after the last story count. In a replay of 4 to 28 December 2026 this gave 6 stories in 25 days. The other days belong to the archive.

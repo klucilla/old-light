@@ -73,7 +73,12 @@
   "alt": {
    "en": "A tiny dark dot over a wide reddish plain",
    "pt": "Um pontinho escuro sobre uma grande planície avermelhada"
-  }
+  },
+  "crop": [
+   0.226,
+   0.28,
+   0.46
+  ]
  },
  {
   "file": "06-craters.webp",
@@ -101,7 +106,12 @@
   "alt": {
    "en": "A plain with craters and the edge of a cliff in the corner",
    "pt": "Uma planície com crateras e a beira de um paredão no canto"
-  }
+  },
+  "crop": [
+   0.8,
+   0.15,
+   0.5
+  ]
  },
  {
   "file": "08-delta.webp",
@@ -157,7 +167,12 @@
   "alt": {
    "en": "A crater leaving the corner of the photo",
    "pt": "Uma cratera saindo pelo canto da foto"
-  }
+  },
+  "crop": [
+   0.75,
+   0.35,
+   0.6
+  ]
  },
  {
   "file": "12-dunes.webp",

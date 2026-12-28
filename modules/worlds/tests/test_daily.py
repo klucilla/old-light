@@ -165,7 +165,7 @@ def test_the_beam_points_where_the_camera_looked():
 
 def facts(**more):
     return {"old": "2019-02-26", "new": "2026-12-22", "wide": 1200, "orbit_kind": "COLOR", "camera": "colour", "km": 45.28, "moved": 1234.0, "parked": 9,
-            "sky": True, "clock": "14:23:11.0", "side": 200.0, "chapter": 3, "chapters": 22, "among": 24} | more  # fmt: skip
+            "sky": True, "clock": "14:23:11.0", "side": 200.0, "off": 193.0, "chapter": 3, "chapters": 22, "among": 24} | more  # fmt: skip
 
 
 def test_every_sentence_fits_in_every_case():
@@ -235,6 +235,53 @@ def test_a_story_from_start_to_end_and_the_same_day_twice(offline, tmp_path):
     with pytest.raises(daily.Nothing):  # the next day, with nothing new, there is no story
         daily.run(f"{came + dt.timedelta(days=2)}", state, tmp_path / "c")
     assert (state / "told.json").read_text(encoding="utf-8") == told
+
+
+def test_when_the_survey_is_down_our_own_copies_serve(offline, tmp_path, monkeypatch, capsys):
+    def down(*_, **__):
+        raise OSError("the survey is down")
+
+    monkeypatch.setattr(place, "listed", down)
+    monkeypatch.setattr(orbit, "web", down)
+    x, y = math.radians(77.23274418) * orbit.MARS, math.radians(18.43556365) * orbit.MARS
+    for item in place.copies():
+        assert item["date"] < arrival.LANDED
+        found = place.fit(place.opened(item, "RED").piece(x, y, place.SIDE, place.SIDE, place.STEP)[..., 0], place.chart(), x, y)
+        assert found and found[2] > 0.55 and 100 < math.hypot(*found[:2]) < 350
+    day = f"{dt.date.fromisoformat(offline['date_received'][:10]) + dt.timedelta(days=1)}"
+    daily.run(day, tmp_path / "state", tmp_path / "out")
+    assert "the copies we keep" in capsys.readouterr().out
+    assert json.loads((tmp_path / "out" / "story.json").read_text(encoding="utf-8"))["photos"][0]["date"] in ("2019-02-26", "2019-02-21")
+    assert cv2.imread(str(tmp_path / "out" / "before.webp")).shape[1] >= 400
+
+
+def test_the_short_list_of_the_path_serves_when_the_long_one_fails(monkeypatch):
+    def get(url, **_):
+        if url == daily.PATH:
+            raise OSError("no")
+        return json.dumps({"features": [{"properties": {"site": 94, "drive": 0, "sol": 2072}}]}).encode()
+
+    monkeypatch.setattr(picture, "get", get)
+    assert list(daily.path()) == [(94, 0)]
+
+
+def test_an_answer_that_is_not_a_piece_is_never_read(monkeypatch):
+    class Whole:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return None
+
+        def read(self, *_):
+            pytest.fail("it began to read the whole photo")
+
+    monkeypatch.setattr(orbit, "urlopen", lambda *a, **k: Whole())
+    monkeypatch.setattr(orbit.time, "sleep", lambda s: None)
+    with pytest.raises(OSError, match="range"):
+        orbit.web("https://x/orbit.tif", "test")(0, 100)
 
 
 def test_a_place_that_no_orbit_photo_fits_is_not_a_failure(offline, tmp_path, monkeypatch):

@@ -1,0 +1,20 @@
+[
+ {
+  "id": "ESP_058996_1985",
+  "date": "2019-02-26",
+  "file": "ESP_058996_1985.webp",
+  "x0": 4575447.5501643885,
+  "y0": 1095262.459025409,
+  "scale": 2.0,
+  "page RED": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_058996_1985_RED/ESP_058996_1985_RED.jpg"
+ },
+ {
+  "id": "ESP_058930_1985",
+  "date": "2019-02-21",
+  "file": "ESP_058930_1985.webp",
+  "x0": 4575447.5501643885,
+  "y0": 1095262.459025409,
+  "scale": 2.0,
+  "page RED": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_058930_1985_RED/ESP_058930_1985_RED.jpg"
+ }
+]

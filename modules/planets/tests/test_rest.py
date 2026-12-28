@@ -38,7 +38,7 @@ def test_every_possible_error_is_in_a_claim() -> None:
 
 def test_a_verdict_without_a_paper_says_so() -> None:
     rest = rows("01-sources-rest.csv")
-    assert {r["read"] for r in rest} == {"claim", "paper", "catalog", "numbers", "no"}
+    assert {r["read"] for r in rest} == {"claim", "paper", "catalog", "numbers", "sample", "no"}
     assert all(r["source"].startswith("https://") for r in rest if r["read"] == "paper")
     assert not [r for r in rest if r["read"] == "numbers" and r["verdict"] in ("possible error", "source not found")]
 

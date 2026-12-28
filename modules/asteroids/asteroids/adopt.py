@@ -7,7 +7,12 @@
 The rule is in hunts/adopt-10.md.
 """
 
+import hashlib
+import http.client
+import io
+import itertools
 import json
+import os
 import random
 import sys
 import time
@@ -15,17 +20,20 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import numpy as np
 from astropy.io import fits
 from astropy.wcs import WCS
 
+from .disk import disk
 from .exposures import CAMERA, FILTERS, centres, plane, square, table
 from .fetch import CACHE, IBE
 from .stack import smooth
 
 WORK = CACHE / "adopt"
 HUNTS = CACHE.parent / "hunts"
+CUTS = WORK / os.environ.get("CUTS", "cuts")  # twice.py gives its second run a folder of its own
 SBDB, HORIZONS = "https://ssd-api.jpl.nasa.gov/sbdb.api", "https://ssd.jpl.nasa.gov/api/horizons.api"
 
 # --- the rule, fixed before any photo ---
@@ -42,6 +50,10 @@ SEEN, WITHOUT_BEST = 5.0, 4.0  # signal of the sum, and of the sum without its s
 SAMPLES = 300  # orbits drawn from JPL's own errors, to follow each through all the photos
 SIDE = 120  # arcseconds of each cut
 SHIFTS = [(dx, dy) for dx in range(-45, 46, 15) for dy in range(-45, 46, 15) if max(abs(dx), abs(dy)) >= 15]  # 48 empty places
+
+PAUSES = 1, 2, 5, 10, 20, 30, 60  # minutes, when the archive does not answer. Then once an hour
+KNOWN = (f"{IBE}/data/ztf/products/sci/2018/0820/486435/ztf_20180820486435_000510_zr_c13_o_q2_scimrefdiffimg.fits.fz?center=81.044045,14.722493&size=120arcsec&gzip=false",
+         "ef231988bfcf04f2ffec820373e2c8c9f5106ea04124652d5e87ab0d5f4933f0")  # fmt: skip
 
 
 def ask(url: str, params: dict | None = None) -> str:
@@ -141,7 +153,7 @@ def candidates() -> list[dict]:
 
 def path(r: dict) -> np.ndarray:
     """Every 4 days, from the first photo of the archive to the day before the first report: JD, then what `horizons` gives."""
-    file = WORK / "paths" / f"{r['pdes'].replace(' ', '_')}.npy"
+    file = WORK / r.get("paths", "paths") / f"{r['pdes'].replace(' ', '_')}.npy"
     if not file.exists():
         file.parent.mkdir(parents=True, exist_ok=True)
         text = ask(HORIZONS, {
@@ -160,7 +172,7 @@ def path(r: dict) -> np.ndarray:
     return np.load(file)
 
 
-def photos_of(r: dict, t: dict, middle: np.ndarray) -> list[dict]:
+def photos_of(r: dict, t: dict, middle: np.ndarray, most: int = MOST) -> list[dict]:
     """The photos the rule allows for one asteroid, from the archive's list. No photo is opened."""
     p = path(r)
     if not len(p):
@@ -182,7 +194,7 @@ def photos_of(r: dict, t: dict, middle: np.ndarray) -> list[dict]:
     colour = np.array([COLOUR[k] for k in FILTERS])[t["filter"][rows]]
     signal = 5 * 10 ** (0.4 * (t["maglimit"][rows] - now[:, 4] - colour))
     ok = (where >= 0) & (now[:, 5] <= REACH) & (np.hypot(now[:, 2], now[:, 3]) <= FASTEST) & (signal >= EACH) & (t["exptime"][rows] <= 60)
-    best = np.flatnonzero(ok)[np.argsort(-signal[ok], kind="stable")][:MOST]
+    best = np.flatnonzero(ok)[np.argsort(-signal[ok], kind="stable")][:most]
     return [{"filefracday": str(t["filefracday"][rows[k]]), "field": int(t["field"][rows[k]]), "filtercode": list(FILTERS)[t["filter"][rows[k]]],
              "ccdid": CAMERA[where[k]]["ccd"], "qid": CAMERA[where[k]]["quadrant"], "imgtypecode": "o", "seeing": float(t["seeing"][rows[k]]),
              "maglimit": float(t["maglimit"][rows[k]]), "jd": float(jd[k]), "V": float(now[k, 4]), "expected": float(signal[k]),
@@ -222,33 +234,61 @@ def choose() -> None:
 # --- looking ---
 
 
+def opened(url: str) -> bytes:
+    """What the archive sends. A page that says it is closed is not a photo, and neither is half of one."""
+    with urllib.request.urlopen(url, timeout=60) as answer:
+        data = answer.read()
+    if ".fits" in url and (data[:6] != b"SIMPLE" or len(data) % 2880):
+        raise ConnectionError("what came is not a whole photo")
+    return data
+
+
+def awake() -> bool:
+    """The archive still sends a photo that we know it has, byte for byte."""
+    try:
+        return hashlib.sha256(opened(KNOWN[0])).hexdigest() == KNOWN[1]
+    except (OSError, http.client.HTTPException):
+        return False
+
+
 def patient(url: str) -> bytes:
-    """Nothing when the archive has no such photo. When it is busy (503), waits longer each time."""
-    for attempt in range(40):
+    """Nothing when the archive has no such photo, and only while it is awake. With no answer it waits longer each time, and never gives up."""
+    for turn in itertools.count():
         try:
-            with urllib.request.urlopen(url, timeout=60) as answer:
-                return answer.read()
+            return opened(url)
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            why = e.code
+            if why == 404 and awake():
                 return b""
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            pass
-        time.sleep(random.uniform(1, 2) * min(3 + attempt, 20))
-    raise RuntimeError(f"the archive did not answer: {url}")
+            if 400 <= why < 500 and why not in (404, 408, 429):
+                raise  # the question is wrong, and waiting does not help
+        except (OSError, http.client.HTTPException) as e:
+            why = e
+        pause = PAUSES[min(turn, len(PAUSES) - 1)]
+        print(f"the archive did not answer ({why}). Next try in {pause} minutes", flush=True)
+        time.sleep(pause * 60)
+
+
+def keep(file: Path, data: bytes) -> None:
+    """The whole file or none: a run that is stopped in the middle leaves no half photo behind."""
+    file.parent.mkdir(parents=True, exist_ok=True)
+    part = file.with_suffix(".part")
+    part.write_bytes(data)
+    part.replace(file)
 
 
 def cut(x: dict, ra: float, dec: float, side: int = SIDE):
     """A square of the archive's difference photo, or None when the archive has none."""
-    file = WORK / "cuts" / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
+    file = CUTS / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
     if not file.exists():
-        file.parent.mkdir(parents=True, exist_ok=True)
         day = x["filefracday"]
         name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_{x['imgtypecode']}_q{x['qid']}_scimrefdiffimg.fits.fz"
         url = f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={side}arcsec&gzip=false"
-        file.write_bytes(patient(url))
-    if not file.stat().st_size:
+        keep(file, patient(url))
+    data = disk(file)
+    if not data:
         return None
-    with fits.open(file) as hdus:
+    with fits.open(io.BytesIO(data)) as hdus:
         hdu = next(h for h in hdus if h.data is not None)
         return np.asarray(hdu.data, float), hdu.header.copy()
 

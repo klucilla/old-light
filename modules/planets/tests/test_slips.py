@@ -9,6 +9,8 @@ OWN_FACTOR = {
     "TOI-677 b": 0.2 / 112.9,
     "TOI-2379 b": 10,
     "TOI-402 Ab": 3.09,
+    "HIP 41378 b": 0.054 / 0.2315,
+    "V1298 Tau c": 0.0428 / 0.45,
     "TOI-2445 b": 0.1,
     "55 Cnc d": 1 / 317.83,  # the opposite slip
     "TOI-2076 c": 11.209 * 4.438 / 3.38,  # the wrong unit on top of the size before the erratum

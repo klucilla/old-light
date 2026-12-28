@@ -4,11 +4,22 @@
 
 ---
 
-**Subject:** Nine values that do not seem to match the papers
+**Subject:** Estimated masses without a label, and nine values that do not seem to match the papers
 
 Hello,
 
-Thank you for keeping the catalogue open. Nine values in the files of 27 December 2026 do not fit the papers. The last column is ready for the file, in the unit of the element.
+Thank you for keeping the catalogue open. I found one thing in the import from NASA and nine single values, all in the files of 27 December 2026.
+
+**1. Estimated masses and upper limits without a label**
+
+[generate_exoplanetarchive_systems.py](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/b0337fc54924d0200ff2d156afae16b17a79a7df/generate_exoplanetarchive_systems.py#L237) copies `pl_bmassj` from `pscomppars`, but not `pl_bmassprov` or `pl_bmassjlim`. So 318 planets have as `mass` a value that NASA only estimates from the radius ("M-R relationship"), and 25 have an upper limit written as a plain value. Two examples:
+
+- Kepler-1984 b: 0.117. That is NASA's estimate for a radius of 6.81 Earths, while the file has a radius of 0.072 Jupiters.
+- K2-416 b: 5.2. In Incha et al. 2023 it is an upper limit.
+
+One way to fix it: skip the mass when `pl_bmassprov` is "M-R relationship", and write `<mass upperlimit="..." />` when `pl_bmassjlim` is 1. The [full list](https://github.com/klucilla/old-light/blob/main/modules/planets/hunts/02-oec-labels.csv) is public.
+
+**2. Nine values that do not fit the papers.** The last column is ready for the file, in the unit of the element.
 
 **Earth radii in a column of Jupiter radii**
 
@@ -34,7 +45,9 @@ Thank you for keeping the catalogue open. Nine values in the files of 27 Decembe
 | TOI-2236 b | temperature | 6248 K, the one of the star | 1688 K, [Yee et al. 2022](https://arxiv.org/abs/2205.09728) |
 | TOI-2445 | temperature of the star | 333 K | 3333 K, [Giacalone et al. 2022](https://arxiv.org/abs/2201.12661) |
 
-Three notes:
+Four notes:
+
+- EPIC 22881391 b (K2-137 b): the mass of 0.7 is the upper limit in the first version of [Smith et al. 2018](https://arxiv.org/abs/1707.04549). The published one has 0.5. The name of the planet also seems to have lost digits: the star is EPIC 228813918.
 
 - The mass of TOI-1411 b, 2.5, looks like Earth masses too. In Jupiter masses it would be 0.0079. I did not find it in a paper.
 - The orbits of Kepler-445 and Kepler-446 seem to be the a/R* of [Muirhead et al. 2015](https://arxiv.org/abs/1501.01305) turned into au without the size of the star. With the masses of the stars in your files, Kepler's third law gives 0.023, 0.032 and 0.045 au for Kepler-445 b, c and d, and 0.016, 0.025 and 0.035 au for Kepler-446 b, c and d.

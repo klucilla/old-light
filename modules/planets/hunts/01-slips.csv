@@ -21,4 +21,6 @@ planets-oec-star-temperature,Open Exoplanet Catalogue,TOI-2236 b,TOI-2236 b,temp
 planets-single-cells,Exoplanet.eu,TOI-677 b,TOI-677 b,k,0.2,m/s,2024-02-13,112.9,m/s,Hu et al. 2024,https://arxiv.org/abs/2402.07346,paper
 planets-single-cells,Exoplanet.eu,TOI-2379 b,TOI-2379 b,k,10002.0,m/s,2024-08-30,1002.5,m/s,Bryant et al. 2024,https://arxiv.org/abs/2409.01239,paper
 planets-single-cells,Exoplanet.eu,TOI-402 Ab,TOI-402 Ab,temp_calculated,3109.0,K,2025-02-11,1006,K,Dumusque et al. 2019,https://arxiv.org/abs/1903.05419,paper
+planets-single-cells,Exoplanet.eu,HIP 41378 b,HIP 41378 b,radius,0.054,Jupiter radii,2025-02-10,2.595,Earth radii,Howard et al. 2025,https://arxiv.org/abs/2502.04436,paper
+planets-single-cells,Exoplanet.eu,V1298 Tau c,K2-309 Ac,radius,0.0428,Jupiter radii,2024-08-06,0.45,Jupiter radii,Feinstein et al. 2022,https://arxiv.org/abs/2111.08660,paper
 planets-single-cells,Open Exoplanet Catalogue,TOI-2445 b,TOI-2445,star temperature,333,K,,3333,K,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper

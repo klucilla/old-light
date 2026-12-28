@@ -113,6 +113,8 @@ The flags of half A are recounted with this rule and stay apart from half B.
 
 ## Results so far, 27 December 2026
 
+[Hunt 2](02-density.md) adds 426 planets to the 8,200 below. The scoreboard of the page shows the sum, 8,626.
+
 Half B was opened once, with the final rule. Counted over both halves: 56924 checks 8200 planets 629 flags. The tables are `01-half-a.csv.gz`, `01-half-b.csv.gz` and the two `-two-catalogs` files.
 
 Flags against what the published errors alone would give (half A + half B):
@@ -147,10 +149,10 @@ Flags against what the published errors alone would give (half A + half B):
 | [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) | Exoplanet.eu | The wobble of the star in place of the distance between star and companion | 17 |
 | [planets-eu-gravity-units](../../../claims/planets-eu-gravity-units.yaml) | Exoplanet.eu | Gravity in m/s2 in a column of logarithms | 2 |
 | [planets-solar-radii](../../../claims/planets-solar-radii.yaml) | NASA, Exoplanet.eu and one paper | Orbits in radii of the Sun in a column of star radii | 16 |
-| [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 4 |
+| [planets-single-cells](../../../claims/planets-single-cells.yaml) | Exoplanet.eu and Open Exoplanet Catalogue | Single numbers that are not the ones in the paper | 6 |
 | [planets-paper-tables](../../../claims/planets-paper-tables.yaml) | four papers, copied by NASA and the Open Exoplanet Catalogue | One number that does not fit the rest of its own table | 5 |
 
-The last two may be eight separate slips. We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
+The last two may be ten separate slips. Two of the six single numbers came later, from rows seen before [hunt 2](02-density.md). We count them as two, to be careful. The rows of the first four and of `planets-single-cells` are in `01-slips.csv`, the others in `01-other-quantity.csv`.
 
 **Two more did not come out of the rule.** They showed up while the papers were being checked again, so they count as possible errors of the module and not of this hunt.
 
@@ -190,7 +192,7 @@ The last two may be eight separate slips. We count them as two, to be careful. T
 
 - **Errata were not checked in the first pass,** although the rule asked for them. That is how the old size of TOI-2076 c got into our table. Checked on 27 December 2026 for all the papers behind the claims, in Crossref (`updated-by`, and then by title, because it does not always link an erratum) and against NASA's copy of the same papers (`ps`). Two have corrections that matter to look at: Hedges et al. 2021, with [new sizes](https://doi.org/10.3847/1538-3881/ac4477), and Cañas et al. 2023, where the [correction](https://doi.org/10.3847/1538-4365/acfb7e) touches other stars. Not in Crossref, or too new to have an erratum: Bell et al. 2024, Kalinowski et al. 2026, Barbato et al. 2026, Marcussen et al. 2026, Thomas et al. 2026 and Pagés Navarrete 2026.
 - **The proposals on GitHub were not checked either.** Now all 713 of the Open Exoplanet Catalogue were searched by file. Only HD 110113 and HD 39392 were there.
-- **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. A hunt of its own runs the density in the other two catalogs.
+- **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. [Hunt 2](02-density.md) runs the density in the other two catalogs.
 - **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
 - **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
 - **Flags after the 10th of each check** were read only when they share the cause of a claim.

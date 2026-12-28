@@ -53,10 +53,11 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 | 17 companions of stars whose distance from the star, in Exoplanet.eu, is really the size of the star's own small wobble | **Possible error.** Not sent yet. [Check it](claims/planets-eu-wobble-angle.yaml) |
 | Two planets with the wrong unit of gravity in the same catalog. One would pull with a force beyond anything in nature | **Possible error.** Not sent yet. [Check it](claims/planets-eu-gravity-units.yaml) |
 | Nine planets whose orbit NASA lists in radii of the Sun, in a column that counts radii of their own star. For seven of them the slip is already in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-solar-radii.yaml) |
-| Four single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-single-cells.yaml) |
+| Six single numbers, in two catalogs, that are not the ones in the paper | **Possible error.** Not sent yet. [Check it](claims/planets-single-cells.yaml) |
 | Four papers with a number that does not fit the rest of their own table, repeated by a catalog | **Possible error.** Not sent yet. [Check it](claims/planets-paper-tables.yaml) |
 | Four small planets that Exoplanet.eu lists with 8 to 9 times the mass of Jupiter. The paper gives that mass to another companion, much farther from each star | **Possible error.** Not sent yet. [Check it](claims/planets-eu-other-companion.yaml) |
 | Three planets with old sizes in the Open Exoplanet Catalogue. The authors corrected them in 2022, and the correction never got there | **Possible error.** Not sent yet. [Check it](claims/planets-oec-old-radii.yaml) |
+| 343 planets whose mass, in the Open Exoplanet Catalogue, is only an estimate or an upper limit, with no warning. NASA has the warning, and the copy lost it | **Possible error.** Not sent yet. [Check it](claims/planets-oec-nasa-labels.yaml) |
 
 **Confirmed by other people so far: 0.** Until someone outside this project checks it, we say "candidate" or "possible error", never "discovery".
 

@@ -17,3 +17,5 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 | SN 2021smj | 2021-07-07 05:10 | 59402.2154 | r | 19.04 | 0.08 | 20210707215405 |
 
 **Before sending:** ask the ZTF forced photometry service for the same three positions, and compare. It needs an account, so it is the owner's step.
+
+**Second measurement, recorded on 28 December 2026.** The project measured the three supernovas again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. The numbers of that second measurement are not in this repository. It is the same project and the same photos, so do not present it as an independent confirmation.

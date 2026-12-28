@@ -13,6 +13,14 @@ data:
     retrieved: 2026-12-27
     detail: First detection on 2021-06-23 06:10:04 UTC, reported by ATLAS. The same page lists a ZTF photo of 2021-06-22 06:43:12 as a non-detection, with a limit of 18.4
 reproduce: uv run python -m witness.hunt search
+checks:
+  - date: 2026-12-28
+    what: >-
+      A second measurement by this project, made separately, on the same photos in the ZTF archive. The star is at the right
+      place, and a photo from days before does not show it.
+    limits: >-
+      Same project and same photos, so it does not count as confirmed by other people. This file got the result without the
+      numbers, so it cannot be reproduced from here.
 could_be_wrong:
   - The core of the galaxy NGC 4442 is close and does not subtract well. The star is a separate point in all four photos
   - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

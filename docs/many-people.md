@@ -104,7 +104,7 @@ Para duas sessões não contarem a mesma história:
 | Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Planetas de outras estrelas | luz-1 |
 | Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
 | O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
-| Asteroides e cometas pequenos | luz-4 |
+| Asteroides e cometas, e quem os visitou | luz-4 |
 | Luas, o chão dos mundos, a Terra, e em Saturno o hexágono, a tempestade em rosa e a noite | luz-5 |
 
 Os exemplos fixos contam no limite de 8 por ideia, porque a pessoa vê tudo no mesmo baralho. História que sai não deixa o nome para outra.

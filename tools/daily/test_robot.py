@@ -111,11 +111,9 @@ class OneStory(unittest.TestCase):
 class TheShelves(unittest.TestCase):
     """The real ones, in `modules/<project>/daily/archive/`: nobody may meet the same photo or the same question twice."""
 
-    REPEATS = {"stars": 10}  # what was there on 28 December 2026. It only goes down
-
     def test_nothing_is_there_twice(self):
         for project, found in robot.stock().items():
-            self.assertLessEqual(len(found["again"]), self.REPEATS.get(project, 0), found["again"])
+            self.assertEqual(found["again"], [], project)
 
     def test_a_repeat_is_seen(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(robot, "ROOT", Path(tmp)):

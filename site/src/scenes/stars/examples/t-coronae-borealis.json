@@ -1,6 +1,7 @@
 {
   "phrase": { "en": "What has this star done in 130 years?", "pt": "O que esta estrela fez em 130 anos?" },
   "seal": "known",
+  "idea": "star-that-fades",
   "kind": "real",
   "note": { "en": "Real plates, drawn glow", "pt": "Chapas reais, brilho desenhado" },
   "glass": "#d8d6cc",

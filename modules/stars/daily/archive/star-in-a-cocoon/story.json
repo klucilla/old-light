@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1906-07-24",
+   "phrase": {
+    "en": "Look at the dot in the middle. It looks like any star.",
+    "pt": "Olhe o ponto do meio. Parece uma estrela qualquer."
+   },
+   "alt": {
+    "en": "An old photo in black and white with a few white dots. One of them is in the middle.",
+    "pt": "Uma foto antiga em preto e branco com alguns pontos brancos. Um deles está no meio."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a07885",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1997-03",
+   "phrase": {
+    "en": "From space, look at what was around it.",
+    "pt": "Do espaço, olha o que havia em volta."
+   },
+   "alt": {
+    "en": "A bright white star inside a ball of orange clouds, like fire, on a black sky.",
+    "pt": "Uma estrela branca e forte dentro de uma bola de nuvens laranja, como fogo, num céu preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw1533a/",
+    "credit": "ESA/Hubble & NASA Acknowledgement: Judy Schmidt (geckzilla.com) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-06",
+   "phrase": {
+    "en": "Another telescope sees the cocoon in pink.",
+    "pt": "Outro telescópio vê o casulo em cor-de-rosa."
+   },
+   "alt": {
+    "en": "The same star, with long white spikes, inside a pink and purple cloud with many threads, among stars.",
+    "pt": "A mesma estrela, com pontas brancas e compridas, dentro de uma nuvem rosa e roxa cheia de fios, entre estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2307a/",
+    "credit": "NASA, ESA, CSA, STScI, Webb ERO Production Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this star inside a cocoon?",
+  "pt": "Esta estrela está dentro de um casulo?"
+ },
+ "how": [
+  {
+   "en": "It looks like one, but nothing will be born from it. The star made it with its own gas: it is so hot and so strong that it blows its outside away. One day it should explode.",
+   "pt": "Parece, mas daí não vai nascer nada. A estrela fez o casulo com o próprio gás: ela é tão quente e tão forte que sopra para longe a parte de fora. Um dia ela deve explodir."
+  },
+  {
+   "en": "The star is WR 124, about 15,000 light-years away. It weighs as much as 30 Suns and has already thrown out as much gas as 10 Suns. The cloud is no more than about 10,000 years old, which is very little for a star.",
+   "pt": "A estrela é WR 124, a cerca de 15 mil anos-luz. Ela pesa como 30 Sóis e já jogou fora tanto gás quanto 10 Sóis. A nuvem não tem mais que uns 10 mil anos, o que é muito pouco para uma estrela."
+  },
+  {
+   "en": "The first photo is a glass plate of Harvard, A7885, of 24 July 1906. It shows a wider piece of sky than the others, and in it the cloud is too faint to see. The second is from the Hubble Space Telescope, in March 1997, and was worked on again in 2015. The third is from the Webb telescope, on 2 and 10 June 2022, in infrared light, which our eyes do not see. The colours were chosen by who made each picture.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, a A7885, de 24 de julho de 1906. Ela mostra um pedaço de céu maior que as outras, e nela a nuvem é fraca demais para aparecer. A segunda é do telescópio espacial Hubble, em março de 1997, e foi trabalhada de novo em 2015. A terceira é do telescópio Webb, em 2 e 10 de junho de 2022, em luz infravermelha, que o nosso olho não vê. As cores foram escolhidas por quem fez cada imagem."
+  },
+  {
+   "en": "Read more: https://esawebb.org/news/weic2307/ and https://esahubble.org/images/potw1533a/",
+   "pt": "Para ler mais: https://esawebb.org/news/weic2307/ e https://esahubble.org/images/potw1533a/"
+  }
+ ]
+}

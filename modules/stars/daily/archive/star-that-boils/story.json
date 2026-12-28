@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "face-of-a-star",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2023-07-18",
+   "phrase": {
+    "en": "This star has bubbles on its face.",
+    "pt": "Esta estrela tem bolhas no rosto."
+   },
+   "alt": {
+    "en": "A round yellow ball with bright and dark patches, on a dark background.",
+    "pt": "Uma bola redonda e amarela, com manchas claras e escuras, num fundo escuro."
+   },
+   "source": {
+    "name": "ALMA (ESO/NAOJ/NRAO)",
+    "url": "https://www.eso.org/public/images/eso2412b/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023-07-27",
+   "phrase": {
+    "en": "Nine days later, the bubbles were others.",
+    "pt": "Nove dias depois, as bolhas eram outras."
+   },
+   "alt": {
+    "en": "The same yellow ball. The bright patches have another shape.",
+    "pt": "A mesma bola amarela. As manchas claras têm outra forma."
+   },
+   "source": {
+    "name": "ALMA (ESO/NAOJ/NRAO)",
+    "url": "https://www.eso.org/public/images/eso2412b/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-08-02",
+   "phrase": {
+    "en": "Six more days, and they had changed again.",
+    "pt": "Mais seis dias, e elas mudaram de novo."
+   },
+   "alt": {
+    "en": "The same yellow ball, with the bright patches in other places.",
+    "pt": "A mesma bola amarela, com as manchas claras em outros lugares."
+   },
+   "source": {
+    "name": "ALMA (ESO/NAOJ/NRAO)",
+    "url": "https://www.eso.org/public/images/eso2412b/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can a star boil?",
+  "pt": "Uma estrela pode ferver?"
+ },
+ "how": [
+  {
+   "en": "It can, in its own way, like a pot of thick soup. Hot gas comes up from the inside in giant bubbles, cools down at the top and sinks again. Each bubble here is about 75 times the size of the Sun.",
+   "pt": "Pode, do jeito dela, como uma panela de sopa grossa. O gás quente sobe lá de dentro em bolhas gigantes, esfria em cima e afunda de novo. Cada bolha aqui tem cerca de 75 vezes o tamanho do Sol."
+  },
+  {
+   "en": "Our Sun does this too, with much smaller bubbles. This star is R Doradus, an old red giant about 350 times as wide as the Sun, 180 light-years away.",
+   "pt": "O nosso Sol também faz isso, com bolhas bem menores. Esta estrela é R Doradus, uma gigante vermelha e velha, umas 350 vezes mais larga que o Sol, a 180 anos-luz."
+  },
+  {
+   "en": "The pictures are from ALMA, a group of antennas in Chile, on 18 July, 27 July and 2 August 2023. ALMA sees radio waves, which our eyes do not see, and a computer puts the picture together from what all the antennas heard. The yellow was chosen by the team. We cut the three in the same way.",
+   "pt": "As imagens são do ALMA, um conjunto de antenas no Chile, em 18 de julho, 27 de julho e 2 de agosto de 2023. O ALMA vê ondas de rádio, que o nosso olho não vê, e um computador monta a imagem a partir do que todas as antenas ouviram. O amarelo foi escolhido pela equipe. Nós cortamos as três do mesmo jeito."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/news/eso2412/",
+   "pt": "Para ler mais: https://www.eso.org/public/news/eso2412/"
+  }
+ ]
+}

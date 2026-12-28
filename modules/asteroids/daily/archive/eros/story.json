@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "idea": "looks-like",
  "photos": [
   {
    "when": "before",
@@ -58,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "What food does it look like to you?",
-  "pt": "Com que comida ela se parece para você?"
+  "en": "Is this a potato or a rock in the sky?",
+  "pt": "Isto é uma batata ou uma pedra do céu?"
  },
  "how": [
   {

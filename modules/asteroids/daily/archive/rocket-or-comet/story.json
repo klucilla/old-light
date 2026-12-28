@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2011-12-21",
+   "phrase": {
+    "en": "From the Space Station, somebody saw a line of light above the Earth.",
+    "pt": "Da Estação Espacial, alguém viu um risco de luz em cima da Terra."
+   },
+   "alt": {
+    "en": "The bright blue edge of the Earth, with a thin line of light standing above it",
+    "pt": "A beirada azul e brilhante da Terra, com um risco fino de luz em pé acima dela"
+   },
+   "source": {
+    "name": "NASA, Space Station",
+    "url": "https://images.nasa.gov/details/iss030e014379",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2011-12-22",
+   "phrase": {
+    "en": "One day later, it was still there, standing on its head.",
+    "pt": "Um dia depois, ele continuava lá, de cabeça para baixo."
+   },
+   "alt": {
+    "en": "A tall white plume over the curved edge of the Earth, in a purple sky full of stars",
+    "pt": "Uma pluma branca e alta sobre a beirada curva da Terra, em um céu roxo cheio de estrelas"
+   },
+   "source": {
+    "name": "NASA, Space Station",
+    "url": "https://images.nasa.gov/details/iss030e015472",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2011-12-22",
+   "phrase": {
+    "en": "On the same day, from the ground, in a desert of Chile.",
+    "pt": "No mesmo dia, visto do chão, em um deserto do Chile."
+   },
+   "alt": {
+    "en": "A small white plume near the horizon, under a sky full of stars",
+    "pt": "Uma pluma branca pequena perto do horizonte, embaixo de um céu cheio de estrelas"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso1153a/",
+    "credit": "G. Blanchard(eso.org/~gblancha)/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Is this a rocket or a comet?",
+  "pt": "Isto é um foguete ou um cometa?"
+ },
+ "how": [
+  {
+   "en": "It is a comet. The bright tip is the head, and it points down, towards the Sun, which is hidden behind the Earth. The tail always points away from the Sun, so here it goes up.",
+   "pt": "É um cometa. A ponta brilhante é a cabeça, e ela aponta para baixo, para o Sol, que está escondido atrás da Terra. O rabo aponta sempre para longe do Sol, e por isso aqui ele sobe."
+  },
+  {
+   "en": "It is comet Lovejoy. The amateur astronomer Terry Lovejoy, of Australia, found it on 27 November 2011. In December it passed about 140,000 km above the surface of the Sun, and came out on the other side.",
+   "pt": "É o cometa Lovejoy. O astrônomo amador Terry Lovejoy, da Austrália, o achou em 27 de novembro de 2011. Em dezembro ele passou a uns 140 mil km da superfície do Sol, e saiu do outro lado."
+  },
+  {
+   "en": "The astronaut Dan Burbank took the first two photos from the International Space Station. Guillaume Blanchard took the third one at the Paranal observatory. We only cut the photos and changed their size.",
+   "pt": "O astronauta Dan Burbank tirou as duas primeiras fotos da Estação Espacial Internacional. Guillaume Blanchard tirou a terceira no observatório do Paranal. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

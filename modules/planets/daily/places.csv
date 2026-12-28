@@ -31,6 +31,7 @@ Exoplanet.eu,HD 48948 c,temp_calculated,102.4875,60.33553,2024-06-27
 Exoplanet.eu,HD 48948 d,eccentricity,102.4875,60.33553,2024-06-27
 Exoplanet.eu,HD 48948 d,temp_calculated,102.4875,60.33553,2024-06-27
 Exoplanet.eu,HD 89839 b,star_distance,155.17083,-53.66417,2026-07-22
+Exoplanet.eu,HD 99706 c,orbital_period,172.125,43.96667,2018-11-16
 Exoplanet.eu,HIP 105707 b,angular_distance,321.15251,32.12299,2026-09-09
 Exoplanet.eu,HIP 41378 b,radius,126.61667,10.08028,2025-02-10
 Exoplanet.eu,HIP 60865 b,angular_distance,187.12858,35.27689,2026-06-30
@@ -64,6 +65,7 @@ Exoplanet.eu,TIC 65910228 b,log_g,108.71467,-29.43053,2026-02-17
 Exoplanet.eu,TOI-139 b,mass,336.40417,-34.90972,2026-12-24
 Exoplanet.eu,TOI-1422 b,log_g,354.24082,39.63927,2025-11-17
 Exoplanet.eu,TOI-1444 c,mass_sini,305.475,70.94361,2021-05-20
+Exoplanet.eu,TOI-2374 Bb,k,319.49792,-22.04981,2026-12-28
 Exoplanet.eu,TOI-2374 Bb,mass,319.49792,-22.04981,2025-09-16
 Exoplanet.eu,TOI-2379 b,k,358.34204,-53.04316,2024-08-30
 Exoplanet.eu,TOI-2530 b,k,16.77291,-68.36805,2026-03-29

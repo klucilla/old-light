@@ -63,11 +63,11 @@ jobs:
       - name: Collect
         env:
           PROJECT: ${{ matrix.project }}
-        run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result ../result
+        run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: daily-${{ matrix.project }}
-          path: ../result
+          path: ${{ runner.temp }}/result # this action refuses a path with ".."
           include-hidden-files: true
           retention-days: 3
 

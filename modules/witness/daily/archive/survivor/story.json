@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2005",
+   "phrase": {
+    "en": "In the ring, a faint light that nobody was looking at.",
+    "pt": "No anel, uma luz fraquinha que ninguém estava olhando."
+   },
+   "alt": {
+    "en": "A very close view: blurry blue and red spots on black. A thin ring marks a faint bluish one.",
+    "pt": "Uma vista muito de perto: manchas azuis e vermelhas no preto. Um anel fino marca uma azulada, bem fraca."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1432c/",
+    "credit": "NASA, ESA, C. McCully and S. Jha (Rutgers University), R. Foley (University Illinois), and Z. Levay (STScI). Acknowledgment: Hubble Heritage Team (STScI/AURA), and A. Riess (JHU/STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013",
+   "phrase": {
+    "en": "It exploded, and became the brightest one there.",
+    "pt": "Ela explodiu, e virou a mais brilhante dali."
+   },
+   "alt": {
+    "en": "The same place, with a big white and blue light in the middle.",
+    "pt": "O mesmo lugar, com uma grande luz branca e azul no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1432d/",
+    "credit": "NASA, ESA, C. McCully and S. Jha (Rutgers University), R. Foley (University Illinois), and Z. Levay (STScI). Acknowledgment: Hubble Heritage Team (STScI/AURA), and A. Riess (JHU/STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not changed)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-08",
+   "phrase": {
+    "en": "This is its galaxy. A piece of the star may still be shining here.",
+    "pt": "Esta é a galáxia dela. Um pedaço da estrela talvez ainda brilhe aqui."
+   },
+   "alt": {
+    "en": "A round blue spiral with a golden heart, and many tiny galaxies far behind it.",
+    "pt": "Uma espiral redonda e azul, de coração dourado, com muitas galáxias pequeninas lá atrás."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2530a/",
+    "credit": "ESA/Hubble & NASA, L. Galbany, S. Jha, K. Noll, A. Riess (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can a star blow up and leave a piece of itself?",
+  "pt": "Uma estrela pode explodir e sobrar um pedaço dela?"
+ },
+ "how": [
+  {
+   "en": "It seems so. When this one went off, in 2012, Hubble already had it in photos taken years before, for other reasons. So it was possible to compare the before and the after.",
+   "pt": "Parece que sim. Quando esta explodiu, em 2012, o Hubble já tinha fotos dela, feitas anos antes por outros motivos. Assim deu para comparar o antes e o depois."
+  },
+  {
+   "en": "An explosion fades little by little. This one faded and then almost stopped: years later, the place was still about twice as bright as before the blast. ESA calls what stayed there a zombie star.",
+   "pt": "Uma explosão vai se apagando aos poucos. Esta se apagou e depois quase parou: anos mais tarde, o lugar ainda brilhava cerca de duas vezes mais que antes da explosão. A ESA chama o que ficou ali de estrela zumbi."
+  },
+  {
+   "en": "The astronomers are not sure. A leftover piece explains the extra light, but part of it may come from gas around it, or from the partner star, which turned around it and was heated by the blast. The bright blue dot beside the ring is another star. The study is by McCully and others: https://arxiv.org/abs/2106.04602",
+   "pt": "Os astrônomos não têm certeza. Um pedaço que sobrou explica a luz a mais, mas parte dela pode vir do gás em volta, ou da estrela companheira, que girava junto e esquentou com a explosão. O ponto azul forte ao lado do anel é outra estrela. O estudo é de McCully e outros: https://arxiv.org/abs/2106.04602"
+  },
+  {
+   "en": "The explosion is SN 2012Z, in the galaxy NGC 1309. The first photo joins images of 2005 and 2006, and the ring is ours. The last one shows the whole galaxy and joins images of several years. In the public archive of Hubble, the newest from the teams in its credit is from August 2022. We cut it and made it smaller.",
+   "pt": "A explosão é a SN 2012Z, na galáxia NGC 1309. A primeira foto junta imagens de 2005 e 2006, e o anel é nosso. A última mostra a galáxia inteira e junta imagens de vários anos. No arquivo público do Hubble, a mais nova das equipes do crédito é de agosto de 2022. Nós cortamos e diminuímos essa foto."
+  }
+ ]
+}

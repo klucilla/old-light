@@ -23,5 +23,25 @@
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717c.jpg", "box": [260, 260, 1000, 1140], "ring": [562, 638, 34]},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [232, 1040, 460, 1300]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [900, 1040, 1128, 1300]}
+ },
+ "red-and-dusty": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 1365, 5310, 2185]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 2420, 5310, 3240]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 3590, 5310, 4410]}
+ },
+ "survivor": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1432c.jpg", "ring": [261, 239, 24]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1432d.jpg"},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw2530a.jpg", "box": [200, 300, 4200, 4300]}
+ },
+ "red-ghosts": {
+  "before": {"url": "https://cdn.eso.org/images/publicationjpg/potw1505b.jpg", "box": [400, 740, 1100, 1340]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2108a.jpg", "box": [2300, 700, 3888, 2300]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2151a.jpg", "box": [1700, 900, 3300, 2300]}
+ },
+ "scratched-sky": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw1946a.jpg", "box": [3800, 500, 6300, 3000]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/ann22033a.jpg", "box": [2600, 0, 6960, 4300]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2607a.jpg", "box": [200, 300, 5000, 4024]}
  }
 }

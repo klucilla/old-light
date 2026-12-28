@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2024-08-03",
+   "phrase": {
+    "en": "Nothing between the two lines. Is there really nothing there?",
+    "pt": "Nada entre os dois risquinhos. Será que não tem nada mesmo?"
+   },
+   "alt": {
+    "en": "Blue and white dots of light on a grainy sky. Two short white lines point to an empty spot.",
+    "pt": "Pontos de luz azuis e brancos num céu granulado. Dois risquinhos brancos apontam para um lugar vazio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esawebb.org/images/weic2604a/",
+    "credit": "NASA, ESA, CSA, STScI, C. Kilpatrick (Northwestern), A. Suresh (Northwestern); Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-10-08",
+   "phrase": {
+    "en": "Another telescope looked, and a red star was there.",
+    "pt": "Outro telescópio olhou, e havia uma estrela vermelha."
+   },
+   "alt": {
+    "en": "The same place seen by another telescope: an orange star shines where the two lines point.",
+    "pt": "O mesmo lugar visto por outro telescópio: uma estrela laranja brilha onde os dois risquinhos apontam."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2604a/",
+    "credit": "NASA, ESA, CSA, STScI, C. Kilpatrick (Northwestern), A. Suresh (Northwestern); Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-07-31",
+   "phrase": {
+    "en": "The next year, that star blew up.",
+    "pt": "No ano seguinte, essa estrela explodiu."
+   },
+   "alt": {
+    "en": "The blue dots again, and now a strong white light where the two lines point.",
+    "pt": "Os pontos azuis de novo, e agora uma luz branca forte onde os dois risquinhos apontam."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esawebb.org/images/weic2604a/",
+    "credit": "NASA, ESA, CSA, STScI, C. Kilpatrick (Northwestern), A. Suresh (Northwestern); Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who photographed this star just before it blew up?",
+  "pt": "Quem fotografou esta estrela pouco antes de ela explodir?"
+ },
+ "how": [
+  {
+   "en": "The Webb telescope did, without knowing. In 2024 it photographed a whole galaxy. The light of the explosion reached us on 29 June 2025. Then astronomers went back to the old photos and found the star in the exact place.",
+   "pt": "O telescópio Webb, sem saber. Em 2024 ele fotografou uma galáxia inteira. A luz da explosão chegou aqui em 29 de junho de 2025. Então os astrônomos voltaram às fotos antigas e acharam a estrela no lugar exato."
+  },
+  {
+   "en": "Why is it missing in the first photo? It was wrapped in dust. Dust hides most of the light that our eyes see, and lets through more of the heat glow that Webb sees. Old photos by Hubble, from 2001, still show the star, very faint.",
+   "pt": "Por que ela falta na primeira foto? Ela estava enrolada em poeira. A poeira esconde quase toda a luz que os nossos olhos veem, e deixa passar mais do brilho de calor que o Webb vê. Fotos antigas do Hubble, de 2001, ainda mostram a estrela, bem fraquinha."
+  },
+  {
+   "en": "The three photos show the same small piece of the galaxy NGC 1637. The explosion is called SN 2025pht, and ESA says that its light took about 40 million years to arrive. The days of the photos come from the study, by Kilpatrick and others: https://arxiv.org/abs/2508.10994",
+   "pt": "As três fotos mostram o mesmo pedacinho da galáxia NGC 1637. A explosão se chama SN 2025pht, e a ESA diz que a luz dela levou uns 40 milhões de anos para chegar. Os dias das fotos vêm do estudo, de Kilpatrick e outros: https://arxiv.org/abs/2508.10994"
+  },
+  {
+   "en": "The two short lines come from the original picture. The colors were chosen by the team of the telescopes: part of this light is invisible to our eyes. We only cut the photos and made them smaller.",
+   "pt": "Os dois risquinhos já vêm na imagem original. As cores foram escolhidas pela equipe dos telescópios: parte dessa luz é invisível para os nossos olhos. Nós só cortamos e diminuímos as fotos."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2019-11",
+   "phrase": {
+    "en": "They wanted to photograph the stars. The photo came out scratched.",
+    "pt": "Queriam fotografar as estrelas. A foto saiu riscada."
+   },
+   "alt": {
+    "en": "Black and white pieces of a starry sky, crossed by long straight white lines.",
+    "pt": "Pedaços de céu estrelado em preto e branco, cortados por riscos brancos longos e retos."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw1946a/",
+    "credit": "CTIO/NOIRLab/NSF/AURA/DECam DELVE Survey (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-11-20",
+   "phrase": {
+    "en": "This scratch is a single thing passing by.",
+    "pt": "Este risco é uma coisa só, passando."
+   },
+   "alt": {
+    "en": "One long broken line of light crosses the Milky Way, beside a white telescope dome.",
+    "pt": "Uma linha comprida de luz, com falhas, cruza a Via Láctea ao lado da cúpula branca de um telescópio."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/ann22033a/",
+    "credit": "KPNO/NOIRLab/IAU/SKAO/NSF/AURA/R. Sparks (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-10-15",
+   "phrase": {
+    "en": "And this is one hour of sky.",
+    "pt": "E esta é uma hora de céu."
+   },
+   "alt": {
+    "en": "Hundreds of thin lines of light cross each other over a dark hill, in front of the Milky Way.",
+    "pt": "Centenas de riscos finos de luz se cruzam sobre um morro escuro, na frente da Via Láctea."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso2607a/",
+    "credit": "F. Kamphues, ESO/M. Kornmesser (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who scratched the sky?",
+  "pt": "Quem riscou o céu?"
+ },
+ "how": [
+  {
+   "en": "We did. They are satellites: machines that we put around the Earth, for internet, maps and phones. Up there they still catch the light of the Sun when it is already night down here. The camera stays open for a long time, so each one becomes a line.",
+   "pt": "Fomos nós. São satélites: máquinas que pusemos em volta da Terra, para internet, mapas e telefone. Lá em cima eles ainda pegam a luz do Sol quando aqui já é noite. A câmera fica aberta por muito tempo, e por isso cada um vira um risco."
+  },
+  {
+   "en": "The first photo stayed open for less than 6 minutes and got at least 19 lines. The astronomers soon guessed what it was: a new group of Starlink satellites, launched a little earlier. The black strips are the gaps between the pieces of the camera.",
+   "pt": "A primeira foto ficou aberta por menos de 6 minutos e pegou pelo menos 19 riscos. Os astrônomos logo imaginaram o que era: um grupo novo de satélites da Starlink, lançado pouco antes. As faixas pretas são os vãos entre as peças da câmera."
+  },
+  {
+   "en": "The second line is the satellite BlueWalker 3, over Arizona. The gaps are the pauses between four photos of 20 seconds, joined. The last picture joins a film of one hour in the desert of Chile, and a few of its lines are planes. The beams that rise from the hill are the lasers of a telescope.",
+   "pt": "O segundo risco é o satélite BlueWalker 3, sobre o Arizona. As falhas são as pausas entre quatro fotos de 20 segundos, juntas. A última imagem junta um filme de uma hora no deserto do Chile, e alguns dos riscos são aviões. Os feixes que sobem do morro são os lasers de um telescópio."
+  },
+  {
+   "en": "Only the first photo was scratched by chance. The other two were made to show the satellites. They are three places and three kinds of photo, so the number of lines cannot be compared. The day of the second is written inside the file of the photo. We cut the photos and made them smaller.",
+   "pt": "Só a primeira foto foi riscada por acaso. As outras duas foram feitas para mostrar os satélites. São três lugares e três tipos de foto, então não dá para comparar o número de riscos. O dia da segunda está escrito dentro do arquivo da foto. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

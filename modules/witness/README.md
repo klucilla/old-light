@@ -89,7 +89,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
 - Color photos of NGC 5253, NGC 2770 and NGC 6395: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
-- Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/) and [ESO](https://www.eso.org/public/copyright/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
+- Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/), [ESO](https://www.eso.org/public/copyright/) and [NOIRLab](https://noirlab.edu/public/copyright/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
 
 The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.
 

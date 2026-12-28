@@ -123,7 +123,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File ../tools/cores.ps1 luz-1 npm
 
 Antes do PR, com o `preview` no ar:
 
-- `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura.
+- `npm run typecheck`, `npm test` e `npx playwright test --grep planets` (com `$env:PORT=5171`). Rode os dois primeiros juntos e o do navegador sozinho, porque ele mede o tempo de abertura. Os testes da página principal pedem antes `npm run build:sample`, que põe histórias inventadas no lugar das do dia.
 - `npm run capture -- planets --port 5171` tira as fotos de cada exemplo, em computador e celular, e salva os vídeos em `captures/`. Um exemplo só: `--example <nome>`. O cartão da home: `npm run capture -- home`. Abra e olhe.
 - `node tools/pr-media.mjs planets <arquivos>`, na raiz do repositório, põe as imagens na branch `captures` e imprime o Markdown para colar no PR. Ele transforma fotos e vídeos em WebP de até 500 KB. Não ponha nada nessa branch por outro caminho: nem MP4, nem GIF, nem arquivo maior.
 

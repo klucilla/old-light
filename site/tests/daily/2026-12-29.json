@@ -1,0 +1,254 @@
+{
+ "day": "2026-12-29",
+ "stories": [
+  {
+   "day": "2026-12-29",
+   "project": "planets",
+   "kind": "new",
+   "label": "story",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "planets-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4362,
+     "phrase": {
+      "en": "A made-up planet, before.",
+      "pt": "Um exemplo inventado de planeta."
+     },
+     "alt": {
+      "en": "A blurred planet",
+      "pt": "Exemplo borrado de planeta"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "planets-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4518,
+     "phrase": {
+      "en": "A made-up planet, after.",
+      "pt": "Um exemplo inventado de planeta."
+     },
+     "alt": {
+      "en": "A blurred planet",
+      "pt": "Exemplo borrado de planeta"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "now",
+     "date": "2026-12-29",
+     "file": "planets-now-29.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4656,
+     "phrase": {
+      "en": "A made-up planet, now.",
+      "pt": "Um exemplo inventado de planeta."
+     },
+     "alt": {
+      "en": "A blurred planet",
+      "pt": "Exemplo borrado de planeta"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     },
+     "drawn": true
+    }
+   ],
+   "question": {
+    "en": "Where does this planet go?",
+    "pt": "Para onde vai este exemplo de planeta?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ],
+   "claim": "planets-digits",
+   "seal": "possible-error"
+  },
+  {
+   "day": "2026-12-29",
+   "project": "stars",
+   "kind": "new",
+   "label": "lead",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "stars-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 2140,
+     "phrase": {
+      "en": "A made-up star, before.",
+      "pt": "Um exemplo inventado de estrela."
+     },
+     "alt": {
+      "en": "A blurred star",
+      "pt": "Exemplo borrado de estrela"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     },
+     "plate": true
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "stars-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 2158,
+     "phrase": {
+      "en": "A made-up star, after.",
+      "pt": "Um exemplo inventado de estrela."
+     },
+     "alt": {
+      "en": "A blurred star",
+      "pt": "Exemplo borrado de estrela"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     },
+     "plate": true
+    },
+    {
+     "when": "now",
+     "date": "2026-12-29",
+     "file": "stars-now-29.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4564,
+     "phrase": {
+      "en": "A made-up star, now.",
+      "pt": "Um exemplo inventado de estrela."
+     },
+     "alt": {
+      "en": "A blurred star",
+      "pt": "Exemplo borrado de estrela"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    }
+   ],
+   "question": {
+    "en": "Where does this star go?",
+    "pt": "Para onde vai este exemplo de estrela?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ]
+  },
+  {
+   "day": "2026-12-29",
+   "project": "worlds",
+   "kind": "new",
+   "label": "story",
+   "photos": [
+    {
+     "when": "before",
+     "date": "1953",
+     "file": "worlds-before-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4374,
+     "phrase": {
+      "en": "A made-up hill, before.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "after",
+     "date": "2021-02",
+     "file": "worlds-after-0.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4628,
+     "phrase": {
+      "en": "A made-up hill, after.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    },
+    {
+     "when": "now",
+     "date": "2026-12-29",
+     "file": "worlds-now-29.webp",
+     "w": 600,
+     "h": 400,
+     "bytes": 4434,
+     "phrase": {
+      "en": "A made-up hill, now.",
+      "pt": "Um exemplo inventado de morro."
+     },
+     "alt": {
+      "en": "A blurred hill",
+      "pt": "Exemplo borrado de morro"
+     },
+     "source": {
+      "name": "A test",
+      "url": "https://example.org/",
+      "credit": "Made for the tests"
+     }
+    }
+   ],
+   "question": {
+    "en": "Where does this hill go?",
+    "pt": "Para onde vai este exemplo de morro?"
+   },
+   "how": [
+    {
+     "en": "This is a test & nothing more.",
+     "pt": "Isto é um teste, e mais nada."
+    }
+   ]
+  }
+ ],
+ "night": null
+}

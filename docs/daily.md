@@ -13,6 +13,14 @@ Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos 
 
 As fontes já provadas de dentro do GitHub estão em `tools/daily/probe.py`. Fonte nova entra lá primeiro, e o coletor só é escrito depois que ela responder.
 
+## A noite que se abriu hoje
+
+É a única coleta do próprio robô: `tools/daily/night.py`. Toda tarde, ele pega no IRSA a lista das fotos do ZTF que se abriram, na ordem em que foram tiradas, e cruza com as supernovas do Bright Transient Survey que estão dentro delas e que o ZTF só notou depois. O resultado fica em `nights/<noite>.json`, na branch `daily`, e o site desenha.
+
+- Só listas. Nenhuma foto é aberta, e a página diz "nós ainda não olhamos". Abrir as fotos é trabalho da Testemunha.
+- Noite sem foto nenhuma: ele volta até seis noites, e a página mostra a data certa.
+- Quem trocar o ZTF por outro levantamento mexe só na classe `Camera`.
+
 ## O coletor de cada módulo
 
 É um arquivo, `modules/<pasta>/<pasta>/daily.py`. O robô roda assim, de dentro de `modules/<pasta>/`:
@@ -77,6 +85,25 @@ Regras:
 | `how` | De um a quatro parágrafos curtos para "Como sabemos?", com os números e os limites |
 
 Teste da avó: em 3 segundos, sem ler nada, as três fotos dão vontade de perguntar "o que é isso?". Na página, elas ficam lado a lado no computador e uma embaixo da outra no celular, então cada uma precisa funcionar pequena, com cerca de 350 por 220 pixels. Deixe o assunto no meio.
+
+## O site
+
+`tools/daily/for-site.sh` traz as histórias antes da montagem. Sem elas, o site é montado do mesmo jeito. A página principal mostra a história mais nova de cada projeto, e `/today/#<dia>` mostra os dias guardados.
+
+Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/daily/`: `npm run build:sample`, de dentro de `site/`. Para as fotos do PR, com as histórias no lugar: `npm run capture -- today`.
+
+## Depois do ZTF
+
+Conferido em 28/12/2026, nas páginas oficiais:
+
+- **ZTF:** a fase atual vai [até 31/12/2026](https://www.ztf.caltech.edu/ztf-public-releases.html), com verba para [2025 e 2026](https://www.ztf.caltech.edu/new/nsf-funds-ztf-to-work-with-vera-rubin.html). Um [parceiro novo](https://www.ztf.caltech.edu/new/dza-joins-ztf.html) entrou em abril de 2026. Não achamos nenhum texto oficial sobre 2027. Mesmo que o telescópio pare, as noites já fotografadas continuam se abrindo até 1º de março de 2027.
+- **Rubin:** os alertas são públicos, com o recorte em volta de cada um. [As fotos inteiras ficam fechadas por dois anos](https://rubinobservatory.org/for-scientists/data-policy), e o Rubin não dá acesso a quem não tem direito aos dados, nem depois disso.
+
+| O que usa o ZTF hoje | O Rubin pode entrar no lugar? |
+| --- | --- |
+| Testemunha e Estrelas, a foto de "agora" | Sim, pelos alertas. A fonte já está provada |
+| A noite que se abriu, e a busca da Testemunha nas fotos inteiras | Não. Vai precisar de outro arquivo aberto, ainda não escolhido |
+| Asteroides, a busca nas fotos antigas | Não precisa: o que o ZTF já abriu continua aberto |
 
 ## O acervo
 

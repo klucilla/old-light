@@ -65,6 +65,18 @@ STORIES = {
     "bubble-that-grows": [(HUBBLE.format(n).replace("large", "screen"), WHOLE) for n in ("opo0032d", "opo0032e", "opo0032f")],
     "ring-of-fire": [(("mc26423", 187.7059, 12.3911, 9, 0, 1), WHOLE), (HUBBLE.format("opo0020a"), WHOLE), (ESO.format("eso1907a"), (0.22, 0, 0.78, 1))],
     "glowing-spider": [(("a07101", 84.676, -69.101, 17, 0, 1), WHOLE), (HUBBLE.format("heic1206a"), (0, 0, 0.75, 1)), (WEBB.format("weic2212a"), (0.22, 0, 0.78, 1))],
+    "searchlights": [(("mc37132", 315.578, 36.694, 4, 0, 1), WHOLE), (HUBBLE.format("opo0309a"), (0.14, 0, 0.8, 1)), (HUBBLE.format("heic2604a"), WHOLE)],
+    "cat-in-the-sky": [(("mc29618", 269.639, 66.633, 6, 0, 1), WHOLE), (HUBBLE.format("heic0414a"), (0.08, 0.08, 0.92, 0.92)), (HUBBLE.format("potm2602a"), (0.07, 0.03, 0.47, 0.9))],
+    "hourglass": [(ESO.format("potw1850b"), (0.2, 0.05, 0.8, 0.95)), (ESO.format("potw1850a"), (0.2, 0.05, 0.8, 0.95)), (HUBBLE.format("heic2413a"), WHOLE)],
+    "spiral-around-a-star": [(("a16149", 21.744, -32.543, 5, 0, 1), WHOLE), (ESO.format("eso1239a"), (0.2, 0.03, 0.82, 1)), (ESO.format("potw1807a"), WHOLE)],
+    "flash-on-the-sun": [(SUN.format(f"2024/10/03/20241003_{n}_2048_0131.jpg"), DISK) for n in ("113556", "121545", "125520")],
+    "colours-of-the-sun": [(SUN.format(f"2023/12/14/20231214_{n}.jpg"), DISK) for n in ("120906_2048_0304", "120026_2048_0335", "120524_2048_0094")],
+    # the bright star is 52 Cygni, and the veil passes at its left, north up. The two of Hubble are small pieces of that band
+    "lace-in-the-sky": [(("a06915", 311.5, 30.72, 14, 0, 0.8), WHOLE), (HUBBLE.format("heic0712a"), (0, 0, 1, 1)), (HUBBLE.format("heic1520a"), (0.1, 0, 0.9, 1))],
+    "monster-in-the-fog": [(("mc21099", 100.3, 9.42, 14, 0, 1), WHOLE), (HUBBLE.format("heic0206c"), (0, 0, 0.92, 1)), (ESO.format("eso2215a"), WHOLE)],
+    "box-of-jewels": [(("a10690", 193.42, -60.37, 9, 0, 0.8), WHOLE), (ESO.format("eso0940a"), WHOLE), (HUBBLE.format("heic0913a"), (0.03, 0, 0.53, 1))],
+    # the upper half of the picture of GALEX, without the thin line that parts it from the lower one
+    "star-with-a-tail": [(("a25505", 34.837, -2.977, 10, 0, 1), WHOLE), ("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09961/PIA09961.jpg?w=4000&h=4000&fit=clip", (0.46, 0, 1, 0.495)), (ESO.format("potw1447a"), WHOLE)],
 }
 
 

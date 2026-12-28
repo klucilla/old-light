@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2015-01-20",
+   "phrase": {
+    "en": "It was a photo of the stars. What is that red thing far away?",
+    "pt": "Era uma foto das estrelas. O que é aquilo vermelho lá longe?"
+   },
+   "alt": {
+    "en": "A telescope dome with yellow light, at night, and a small red glow above the far mountains.",
+    "pt": "A cúpula de um telescópio com luz amarela, à noite, e um pequeno brilho vermelho sobre as montanhas ao longe."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1505b/",
+    "credit": "P. Horálek/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-07-24",
+   "phrase": {
+    "en": "This camera was only there to watch the clouds.",
+    "pt": "Esta câmera só estava ali para vigiar as nuvens."
+   },
+   "alt": {
+    "en": "A red and purple flame of light stands on top of a bright cloud, under the stars.",
+    "pt": "Uma chama de luz vermelha e roxa sobe de uma nuvem brilhante, embaixo das estrelas."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2108a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/A. Smith (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2021-12-20",
+   "phrase": {
+    "en": "The same mountain, another night, and another one.",
+    "pt": "A mesma montanha, outra noite, e mais um."
+   },
+   "alt": {
+    "en": "A small red shape floats in the evening sky, beside the very bright planet Venus.",
+    "pt": "Uma pequena forma vermelha flutua no céu do anoitecer, ao lado do planeta Vênus, muito brilhante."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2151a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What are these red ghosts in the sky?",
+  "pt": "O que são estes fantasmas vermelhos no céu?"
+ },
+ "how": [
+  {
+   "en": "They are a rare kind of lightning, called a red sprite. It happens far above a storm, 50 to 90 kilometers up, much higher than any plane. It lasts less than a second.",
+   "pt": "São um tipo raro de relâmpago, chamado duende vermelho. Ele acontece muito acima de uma tempestade, entre 50 e 90 quilômetros de altura, bem mais alto que qualquer avião. Dura menos de um segundo."
+  },
+  {
+   "en": "That is why it is so hard to photograph. In the first photo, the storm was probably more than 500 kilometers away. The other two come from a camera that watches the clouds for the Gemini North telescope, in Hawaii, night after night.",
+   "pt": "Por isso é tão difícil de fotografar. Na primeira foto, a tempestade estava provavelmente a mais de 500 quilômetros. As outras duas são de uma câmera que vigia as nuvens para o telescópio Gemini Norte, no Havaí, noite após noite."
+  },
+  {
+   "en": "They are three different nights and three different sprites. The first photo was taken at La Silla, in Chile. Its page does not give the day: 20 January 2015 is written inside the file of the photo.",
+   "pt": "São três noites diferentes e três duendes diferentes. A primeira foto foi feita em La Silla, no Chile. A página não diz o dia: 20 de janeiro de 2015 está escrito dentro do arquivo da foto."
+  },
+  {
+   "en": "We cut the photos and made them smaller. We did not touch the colors.",
+   "pt": "Nós cortamos e diminuímos as fotos. Não mexemos nas cores."
+  }
+ ]
+}

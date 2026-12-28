@@ -18,7 +18,7 @@ def story_of(photo) -> tuple[dict, dict]:
     wrong, now = float(r["listed"]) * earths, NOW * earths
     say = lambda x, lang: daily.fact("size", x, 0, lang)  # noqa: E731
     phrases = [
-        daily.both(lambda x: daily.pick("On 27 December 2026 a list says: {}.", "Em 27 de dezembro de 2026, uma lista diz: {}.")[x].format(say(wrong, x))),
+        daily.both(lambda x: daily.pick("A list of planets said: {}.", "Uma lista de planetas dizia: {}.")[x].format(say(wrong, x))),
         daily.both(lambda x: daily.pick("On the 28th, after our notice: {}.", "No dia 28, depois do nosso aviso: {}.")[x].format(say(now, x))),
         daily.pick("The planet never changed. The dashed ring is the wrong size.", "O planeta nunca mudou. O anel tracejado é o tamanho errado."),
     ]

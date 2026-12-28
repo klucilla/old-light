@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2018",
+   "phrase": {
+    "en": "Look well at this galaxy. Something is about to change.",
+    "pt": "Olhe bem esta galáxia. Alguma coisa vai mudar."
+   },
+   "alt": {
+    "en": "A pale blue spiral galaxy with a golden heart and a long bright bar across it.",
+    "pt": "Uma galáxia espiral azul-clara, de coração dourado, com uma barra comprida de luz no meio."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2628e/",
+    "credit": "Dark Energy Survey/DOE/FNAL/DECam/CTIO/NOIRLab/NSF/AURA. Acknowledgment: PIs: G. Narayan & T. Murphey (University of Illinois at Urbana-Champaign). Image processing: M. Zamani & D. de Martin (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-11-05",
+   "phrase": {
+    "en": "Did you find it? The blue light, to the right of the center.",
+    "pt": "Achou? A luz azul, à direita do centro."
+   },
+   "alt": {
+    "en": "The same galaxy, and now a bright blue dot to the right of its golden heart.",
+    "pt": "A mesma galáxia, e agora um ponto azul brilhante à direita do coração dourado."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2628b/",
+    "credit": "CTIO/NOIRLab/NSF/AURA. Acknowledgment: PIs: G. Narayan & T. Murphey (University of Illinois at Urbana-Champaign). Image processing: M. Zamani & D. de Martin (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-11",
+   "phrase": {
+    "en": "Another telescope went to see it from closer.",
+    "pt": "Outro telescópio foi ver mais de perto."
+   },
+   "alt": {
+    "en": "A closer view, full of pink clouds, with the same blue light shining beside the center.",
+    "pt": "Uma vista mais de perto, cheia de nuvens cor-de-rosa, com a mesma luz azul brilhando ao lado do centro."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2628a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgments: PI: S. Dahm (NSF NOIRLab/Gemini). Image processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), D. de Martin & M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned on a light in this galaxy?",
+  "pt": "Quem acendeu uma luz nesta galáxia?"
+ },
+ "how": [
+  {
+   "en": "A star that blew up. A robot that sweeps the sky looking for dangerous asteroids, called ATLAS, saw it first, on 2 November 2026. The light was still faint, and in a few days it became about 25 times stronger.",
+   "pt": "Uma estrela que explodiu. Um robô que varre o céu atrás de asteroides perigosos, chamado ATLAS, viu primeiro, em 2 de novembro de 2026. A luz ainda era fraca, e em poucos dias ficou umas 25 vezes mais forte."
+  },
+  {
+   "en": "The first photo already existed. The telescope had photographed this galaxy years before, between 2013 and 2018, for a study of something else: why the universe grows faster and faster. So the astronomers can compare the before and the after.",
+   "pt": "A primeira foto já existia. O telescópio tinha fotografado esta galáxia anos antes, entre 2013 e 2018, para estudar outra coisa: por que o universo cresce cada vez mais depressa. Assim os astrônomos podem comparar o antes e o depois."
+  },
+  {
+   "en": "The galaxy is NGC 1433, about 50 million light-years away, and the explosion is SN 2026ahvu. The second photo joins the new images, of 5 November, with the old ones. The page of the third does not give the day: it came out on 12 November.",
+   "pt": "A galáxia é a NGC 1433, a uns 50 milhões de anos-luz, e a explosão é a SN 2026ahvu. A segunda foto junta as imagens novas, de 5 de novembro, com as antigas. A página da terceira não diz o dia: ela saiu em 12 de novembro."
+  },
+  {
+   "en": "We cut the photos and made them smaller. We did not touch the colors.",
+   "pt": "Nós cortamos e diminuímos as fotos. Não mexemos nas cores."
+  }
+ ]
+}

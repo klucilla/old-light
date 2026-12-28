@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "other-sky",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2012-06-13",
+   "phrase": {
+    "en": "It was night down there, but these clouds were lit.",
+    "pt": "Lá embaixo era noite, mas estas nuvens estavam acesas."
+   },
+   "alt": {
+    "en": "Thin blue threads of cloud shining over the dark Earth",
+    "pt": "Fios finos de nuvem azul brilhando sobre a Terra escura"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss031e116058",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2014-07-27",
+   "phrase": {
+    "en": "Two years later, the blue threads again.",
+    "pt": "Dois anos depois, os fios azuis de novo."
+   },
+   "alt": {
+    "en": "A blue and white line of light on the edge of the dark Earth",
+    "pt": "Uma linha de luz azul e branca na beirada da Terra escura"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss040e082384",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2026-06-29",
+   "phrase": {
+    "en": "The same season, many years later: they look like waves.",
+    "pt": "A mesma época do ano, muito depois: parecem ondas."
+   },
+   "alt": {
+    "en": "Pale blue clouds like waves above the dark Earth",
+    "pt": "Nuvens azul-claras como ondas acima da Terra escura"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss074e0784417",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why do these clouds shine at night?",
+  "pt": "Por que estas nuvens brilham à noite?"
+ },
+ "how": [
+  {
+   "en": "Because they are so high that the Sun still reaches them. Down here it is already dark, but up there it is not yet.",
+   "pt": "Porque elas ficam tão alto que o Sol ainda chega nelas. Aqui embaixo já escureceu, mas lá em cima ainda não."
+  },
+  {
+   "en": "They are the highest clouds of the Earth, about 80 km up, much higher than any plane flies. They are made of tiny grains of ice, and appear in summer, near the ends of the Earth.",
+   "pt": "São as nuvens mais altas da Terra, a uns 80 km de altura, muito acima de qualquer avião. São feitas de grãozinhos de gelo e aparecem no verão, perto das pontas da Terra."
+  },
+  {
+   "en": "The three photos were taken by astronauts, looking from the side, in June and July.",
+   "pt": "As três fotos foram tiradas por astronautas, olhando de lado, em junho e julho."
+  }
+ ]
+}

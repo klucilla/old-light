@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2020-07-08",
+   "phrase": {
+    "en": "There is a comet hidden in this sky. Can you find it?",
+    "pt": "Tem um cometa escondido neste céu. Você acha?"
+   },
+   "alt": {
+    "en": "Thin blue and white clouds, like ripples, with a tiny comet among them",
+    "pt": "Nuvens finas, azuis e brancas, como ondinhas, com um cometa bem pequeno no meio"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2028a/",
+    "credit": "R. Shida/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2020-07-12",
+   "phrase": {
+    "en": "Four days later, before sunrise, the tail was easy to see.",
+    "pt": "Quatro dias depois, antes de o Sol nascer, dava para ver bem o rabo."
+   },
+   "alt": {
+    "en": "A comet pointing down, with a long pale tail, on a dark sky",
+    "pt": "Um cometa apontando para baixo, com um rabo claro e comprido, num céu escuro"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202007120001",
+    "credit": "NASA/Bill Ingalls"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2020-07-18",
+   "phrase": {
+    "en": "One night, a straight line crossed the sky above it.",
+    "pt": "Uma noite, um risco reto cruzou o céu em cima dele."
+   },
+   "alt": {
+    "en": "A comet with a pale tail and, at the top, a long straight line of light",
+    "pt": "Um cometa de rabo claro e, no alto, uma linha de luz reta e comprida"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202007180001",
+    "credit": "NASA/Bill Ingalls"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is this line above the comet?",
+  "pt": "Que risco é este em cima do cometa?"
+ },
+ "how": [
+  {
+   "en": "It is a house in space, with five people inside: the International Space Station. The camera stayed open for ten seconds. The Station moved during that time and came out as a line.",
+   "pt": "É uma casa no espaço, com cinco pessoas dentro: a Estação Espacial Internacional. A câmera ficou aberta por dez segundos. Nesse tempo a Estação andou, e saiu como um risco."
+  },
+  {
+   "en": "The comet is NEOWISE, found in March 2020 by the space telescope of the same name. It should come back in about 6,800 years.",
+   "pt": "O cometa é o NEOWISE, achado em março de 2020 pelo telescópio espacial de mesmo nome. Ele deve voltar daqui a uns 6.800 anos."
+  },
+  {
+   "en": "The first photo is from Garching, in Germany. The clouds in it are very high and made of ice, and they shine at night. The second is from Washington, and the third from West Virginia, in the United States. We only cut the photos and changed their size.",
+   "pt": "A primeira foto é de Garching, na Alemanha. As nuvens dela ficam muito alto, são de gelo e brilham de noite. A segunda é de Washington e a terceira é da Virgínia Ocidental, nos Estados Unidos. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

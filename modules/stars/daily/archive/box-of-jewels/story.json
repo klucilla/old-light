@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1913-06-03",
+   "phrase": {
+    "en": "In 1913, they were all white.",
+    "pt": "Em 1913, eram todas brancas."
+   },
+   "alt": {
+    "en": "An old photo in black and white, with a crowd of white stars, big and small.",
+    "pt": "Uma foto antiga em preto e branco, com um monte de estrelas brancas, grandes e pequenas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a10690",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2007-04-05",
+   "phrase": {
+    "en": "In colour, almost all are blue. Can you find the orange one?",
+    "pt": "Em cores, quase todas são azuis. Você acha a laranja?"
+   },
+   "alt": {
+    "en": "Many blue stars on a black sky, and one orange star among them.",
+    "pt": "Muitas estrelas azuis no céu preto, e uma estrela laranja no meio delas."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso0940a/",
+    "credit": "ESO/Y. Beletsky (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-03",
+   "phrase": {
+    "en": "Up close, there are more colours among the small ones.",
+    "pt": "De perto, tem mais cores entre as pequenas."
+   },
+   "alt": {
+    "en": "A few very bright white stars, with long rays in the shape of a cross, and many small ones in yellow, orange and blue.",
+    "pt": "Algumas estrelas brancas muito fortes, com raios compridos em forma de cruz, e muitas pequenas em amarelo, laranja e azul."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0913a/",
+    "credit": "NASA/ESA and Jesús Maíz Apellániz (Instituto de Astrofísica de Andalucía, Spain) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What colour are the stars?",
+  "pt": "De que cor são as estrelas?"
+ },
+ "how": [
+  {
+   "en": "They have many colours. The colour tells how hot a star is: the blue ones are the hottest, and the orange and red ones are the coolest. It is the other way round from the taps at home!",
+   "pt": "Elas têm muitas cores. A cor conta a temperatura da estrela: as azuis são as mais quentes, e as laranjas e vermelhas são as mais frias. É o contrário das torneiras de casa!"
+  },
+  {
+   "en": "All of these were born together, about 16 million years ago. That is little for a star: the Sun is hundreds of times older. An astronomer, John Herschel, said that they looked like a piece of jewellery, and the name stayed: the Jewel Box. It is about 6,400 light-years from here.",
+   "pt": "Todas estas nasceram juntas, há uns 16 milhões de anos. Para uma estrela, é pouco: o Sol é centenas de vezes mais velho. Um astrônomo, John Herschel, disse que elas pareciam uma joia, e o nome ficou: Caixa de Joias. Ela fica a uns 6.400 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 3 June 1913, exposed for two hours. Those plates did not record colour. The second is from the Very Large Telescope, in Chile, of 5 April 2007, and took only a few seconds. The last one is from the Hubble telescope, of March 2009, and shows only a small piece. The long rays are made by the telescope. We cut the last one.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 3 de junho de 1913, com duas horas de luz. Aquelas chapas não guardavam cor. A segunda é do Very Large Telescope, no Chile, de 5 de abril de 2007, e levou só alguns segundos. A última é do telescópio Hubble, de março de 2009, e mostra só um pedacinho. Os raios compridos são do telescópio. Cortamos a última."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/news/eso0940/",
+   "pt": "Para ler mais: https://www.eso.org/public/news/eso0940/"
+  }
+ ]
+}

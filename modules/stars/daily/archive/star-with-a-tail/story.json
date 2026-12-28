@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-that-moves",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1946-08-07",
+   "phrase": {
+    "en": "In an old photo, no tail to be seen.",
+    "pt": "Numa foto antiga, nada de cauda."
+   },
+   "alt": {
+    "en": "An old photo in black and white: one big white dot in the middle and small stars around it.",
+    "pt": "Uma foto antiga em preto e branco: um ponto branco e grande no meio e estrelinhas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a25505",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2006",
+   "phrase": {
+    "en": "In a light that we do not see, there it was!",
+    "pt": "Numa luz que a gente não vê, lá estava ela!"
+   },
+   "alt": {
+    "en": "A long blue tail, like the one of a comet, behind a small bright star, on a sky full of stars.",
+    "pt": "Uma cauda azul e comprida, como a de um cometa, atrás de uma estrelinha brilhante, num céu cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA, Galaxy Evolution Explorer",
+    "url": "https://science.nasa.gov/photojournal/miras-tail-there-all-along/",
+    "credit": "NASA/JPL-Caltech/POSS-II/DSS"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2014",
+   "phrase": {
+    "en": "Very close to the star, the gas makes a heart.",
+    "pt": "Bem perto da estrela, o gás faz um coração."
+   },
+   "alt": {
+    "en": "Clouds of golden gas on a black sky, with a dark hole in the shape of a heart, edged in blue and white.",
+    "pt": "Nuvens de gás dourado no céu preto, com um buraco escuro em forma de coração, de borda azul e branca."
+   },
+   "source": {
+    "name": "ALMA (ESO/NAOJ/NRAO)",
+    "url": "https://www.eso.org/public/images/potw1447a/",
+    "credit": "ESO/S. Ramstedt (Uppsala University, Sweden) & W. Vlemmings (Chalmers University of Technology, Sweden) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can a star have a tail?",
+  "pt": "Estrela pode ter cauda?"
+ },
+ "how": [
+  {
+   "en": "This one has. It is called Mira. It is old and loses gas all the time, and it runs very fast. The gas stays behind, like the smoke of an old train.",
+   "pt": "Esta tem. Ela se chama Mira. É velha, perde gás o tempo todo e corre muito depressa. O gás vai ficando para trás, como a fumaça de um trem antigo."
+  },
+  {
+   "en": "The whole tail is 13 light-years long, and the end of it left the star 30,000 years ago. People had looked at Mira for 400 years, and nobody knew about it. It was found by a telescope that was making a map of the whole sky in ultraviolet light. And the heart? A second star makes it, a smaller one, that blows its own wind inside the gas of Mira.",
+   "pt": "A cauda inteira tem 13 anos-luz, e a ponta dela saiu da estrela há 30 mil anos. Muita gente olhou para Mira durante 400 anos, e ninguém sabia. Quem achou foi um telescópio que fazia um mapa do céu todo em luz ultravioleta. E o coração? Quem faz é uma segunda estrela, menor, que sopra o seu próprio vento dentro do gás de Mira."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 7 August 1946, exposed for three hours. The second is from the GALEX telescope, of November and December 2006. It shows only the beginning of the tail, because we cut it. The last one was made with the antennas of ALMA, in Chile, in 2014, and is much closer to the star. Our eyes do not see the light of the last two, and the teams chose the colours.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 7 de agosto de 1946, com três horas de luz. A segunda é do telescópio GALEX, de novembro e dezembro de 2006. Ela mostra só o começo da cauda, porque nós cortamos. A última foi feita com as antenas do ALMA, no Chile, em 2014, e é muito mais perto da estrela. O nosso olho não vê a luz das duas últimas, e as equipes escolheram as cores."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/photojournal/mira-soars-through-the-sky/ and https://www.eso.org/public/images/potw1447a/",
+   "pt": "Para ler mais: https://science.nasa.gov/photojournal/mira-soars-through-the-sky/ e https://www.eso.org/public/images/potw1447a/"
+  }
+ ]
+}

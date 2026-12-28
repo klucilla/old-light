@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2002-03",
+   "phrase": {
+    "en": "A bright galaxy, photographed years before it all.",
+    "pt": "Uma galáxia brilhante, fotografada anos antes de tudo."
+   },
+   "alt": {
+    "en": "A green and white spiral galaxy on a black sky, with a very bright center.",
+    "pt": "Uma galáxia espiral verde e branca no céu preto, com o centro muito brilhante."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0608b/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2006-02",
+   "phrase": {
+    "en": "In the ring, a star that was not there.",
+    "pt": "No anel, uma estrela que não estava ali."
+   },
+   "alt": {
+    "en": "The same galaxy in brown and gold. A thin ring marks a bright dot below its center.",
+    "pt": "A mesma galáxia em marrom e dourado. Um anel fino marca um ponto brilhante embaixo do centro."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0608a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, made smaller, and with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-11",
+   "phrase": {
+    "en": "Hubble came close. The strong light had faded away.",
+    "pt": "O Hubble chegou perto. A luz forte tinha se apagado."
+   },
+   "alt": {
+    "en": "A close view of the spiral, golden in the middle, with dark dust and blue groups of stars.",
+    "pt": "Uma vista de perto da espiral, dourada no meio, com poeira escura e grupos de estrelas azuis."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw1850a/",
+    "credit": "NASA, ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How many stars have blown up in this galaxy?",
+  "pt": "Quantas estrelas já explodiram nesta galáxia?"
+ },
+ "how": [
+  {
+   "en": "This was the fifth one that people saw there since 1900. In a galaxy as big as ours, that is a lot: each of us may live a whole life without seeing one in the Milky Way.",
+   "pt": "Esta foi a quinta que alguém viu ali desde 1900. Para uma galáxia do tamanho da nossa, é muito: cada um de nós pode passar a vida inteira sem ver uma na Via Láctea."
+  },
+  {
+   "en": "Two people found it on their own in early February 2006: Shoji Suzuki, an amateur in Japan, and Marco Migliardi, in Italy. At first it was a thousand times fainter than the galaxy. In two weeks it became 25 times brighter.",
+   "pt": "Duas pessoas acharam essa luz, cada uma por si, no começo de fevereiro de 2006: Shoji Suzuki, que faz astronomia por gosto no Japão, e Marco Migliardi, na Itália. No começo ela era mil vezes mais fraca que a galáxia. Em duas semanas, ficou 25 vezes mais brilhante."
+  },
+  {
+   "en": "The dot just above the ring is only a star of our own galaxy, standing in front. It is in the three photos. In the place of the explosion, the Hubble photo has only a tiny ring, too small to see here: its light, bouncing on dust around it (https://arxiv.org/abs/0711.2570). The galaxy is Messier 100, about 60 million light-years away, and the explosion is SN 2006X.",
+   "pt": "O ponto logo acima do anel é só uma estrela da nossa própria galáxia, que está na frente. Ela aparece nas três fotos. No lugar da explosão, a foto do Hubble tem só um anel minúsculo, pequeno demais para ver aqui: é a luz dela, batendo na poeira em volta (https://arxiv.org/abs/0711.2570). A galáxia é a Messier 100, a uns 60 milhões de anos-luz, e a explosão é a SN 2006X."
+  },
+  {
+   "en": "The colors change because each photo used different filters, and the Hubble one shows only the middle of the galaxy. Its page does not give the day: the photos with those three filters, in the public archive, are from 12 November 2009. The ring is ours. We cut the photos and made them smaller.",
+   "pt": "As cores mudam porque cada foto usou filtros diferentes, e a do Hubble mostra só o meio da galáxia. A página dela não diz o dia: no arquivo público, as fotos com aqueles três filtros são de 12 de novembro de 2009. O anel é nosso. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

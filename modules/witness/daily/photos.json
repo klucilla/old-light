@@ -23,5 +23,65 @@
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717c.jpg", "box": [260, 260, 1000, 1140], "ring": [562, 638, 34]},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [232, 1040, 460, 1300]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1717a.jpg", "box": [900, 1040, 1128, 1300]}
+ },
+ "red-and-dusty": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 1365, 5310, 2185]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 2420, 5310, 3240]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2604a.jpg", "box": [4490, 3590, 5310, 4410]}
+ },
+ "survivor": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1432c.jpg", "ring": [261, 239, 24]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1432d.jpg"},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw2530a.jpg", "box": [200, 300, 4200, 4300]}
+ },
+ "red-ghosts": {
+  "before": {"url": "https://cdn.eso.org/images/publicationjpg/potw1505b.jpg", "box": [400, 740, 1100, 1340]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2108a.jpg", "box": [2300, 700, 3888, 2300]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2151a.jpg", "box": [1700, 900, 3300, 2300]}
+ },
+ "scratched-sky": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw1946a.jpg", "box": [3800, 500, 6300, 3000]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/ann22033a.jpg", "box": [2600, 0, 6960, 4300]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2607a.jpg", "box": [200, 300, 5000, 4024]}
+ },
+ "lamp-of-november": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2628e.jpg", "box": [1080, 640, 2080, 1640]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2628b.jpg", "box": [1080, 640, 2080, 1640]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2628a.jpg", "box": [300, 200, 1700, 1600]}
+ },
+ "blue-dot": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2619e.jpg", "box": [200, 150, 1100, 1050]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2619f.jpg", "box": [200, 150, 1100, 1050]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2619g.jpg", "box": [200, 150, 1100, 1050]}
+ },
+ "cartwheel": {
+  "before": {"url": "https://cdn.eso.org/images/large/potw2210a.jpg", "box": [62, 46, 878, 922]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw2210a.jpg", "box": [926, 46, 1742, 922]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2211a.jpg", "box": [1685, 1750, 3785, 3850], "ring": [2583, 3430, 70]}
+ },
+ "three-days-in-one": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 1255, 5630, 2195]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 2430, 5630, 3420]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/potm2302b.jpg", "box": [4515, 75, 5630, 1090]}
+ },
+ "gone-without-a-bang": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1719b.jpg", "box": [4, 250, 896, 1194]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1719b.jpg", "box": [906, 250, 1796, 1194]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw2101a.jpg", "box": [150, 0, 2950, 2780]}
+ },
+ "farthest-star": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic2203a.jpg", "box": [0, 1000, 3816, 4757]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic2203b.jpg", "box": [2050, 655, 3250, 2005]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/sunrisearc2.jpg", "box": [7080, 260, 13520, 6700]}
+ },
+ "fifth-in-a-century": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso0608b.jpg", "box": [400, 300, 1400, 1300]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso0608a.jpg", "box": [1900, 1500, 4900, 4500], "ring": [3502, 3520, 75]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw1850a.jpg", "box": [400, 500, 3400, 3500]}
+ },
+ "jellyfish-of-light": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2519a.jpg", "box": [900, 0, 5000, 3479]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2643a.jpg", "box": [0, 0, 2900, 2131]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2643c.jpg", "box": [200, 50, 2400, 2252]}
  }
 }

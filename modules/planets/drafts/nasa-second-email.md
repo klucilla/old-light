@@ -28,3 +28,5 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 | HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.97. Trifonov et al. 2022 describe a typo in the same table, for HD 33142 c |
 
 We may have misread a definition. If so, we would like to know and will correct our notes.
+
+These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.

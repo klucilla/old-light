@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2024-10-03",
+   "phrase": {
+    "en": "At 11:35, the Sun looked like this.",
+    "pt": "Às 11h35, o Sol estava assim."
+   },
+   "alt": {
+    "en": "The Sun in blue-green, with bright knots in a line below the middle.",
+    "pt": "O Sol em verde-azulado, com nós brilhantes em fila, abaixo do meio."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/10/03/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-10-03",
+   "phrase": {
+    "en": "At 12:15, one point got so bright that it left a streak.",
+    "pt": "Às 12h15, um ponto brilhou tanto que deixou um risco."
+   },
+   "alt": {
+    "en": "The same Sun, now pale, with one very bright white spot and a straight line of light going up and down from it.",
+    "pt": "O mesmo Sol, agora apagado, com uma mancha branca muito forte e uma linha reta de luz que sai dela para cima e para baixo."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/10/03/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-10-03",
+   "phrase": {
+    "en": "At 12:55, the place was still glowing.",
+    "pt": "Às 12h55, o lugar ainda brilhava."
+   },
+   "alt": {
+    "en": "The Sun in blue-green again, with the place of the flash still brighter than before.",
+    "pt": "O Sol em verde-azulado de novo, com o lugar do clarão ainda mais forte do que antes."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/10/03/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "Does the Sun take photos with a flash too?",
+  "pt": "O Sol também tira foto com flash?"
+ },
+ "how": [
+  {
+   "en": "In a way, yes. It is called a solar flare. The Sun is full of invisible lines of force, like the ones of a magnet. They twist and twist, until they snap and let go of a lot of energy at once. That is the flash.",
+   "pt": "De certo jeito, sim. Isso se chama erupção solar. O Sol é cheio de linhas de força invisíveis, como as de um ímã. Elas se torcem, se torcem, até que se soltam e largam muita energia de uma vez. É esse o clarão."
+  },
+  {
+   "en": "This one was of the strongest kind, called X. It reached its peak at 12:18, three minutes after the second photo. A flare like this can disturb radios here on Earth. It does not hurt people on the ground, because the air protects us.",
+   "pt": "Este foi do tipo mais forte, chamado X. Ele chegou ao máximo às 12h18, três minutos depois da segunda foto. Um clarão assim pode atrapalhar rádios aqui na Terra. Ele não machuca quem está no chão, porque o ar nos protege."
+  },
+  {
+   "en": "The three photos are from the SDO telescope, on 3 October 2024, and the hours are the ones of London without summer time. They show very hot gas, in a light that our eyes do not see, and the blue-green was chosen by the team. The line and the pale grain of the second photo are made by the camera, which took a much shorter photo not to be dazzled. We cut the three in the same way. Never look at the Sun without protection.",
+   "pt": "As três fotos são do telescópio SDO, em 3 de outubro de 2024, e as horas são as de Londres sem horário de verão. Elas mostram gás muito quente, numa luz que o nosso olho não vê, e o verde-azulado foi escolhido pela equipe. A linha e o granulado da segunda foto são da câmera, que tirou uma foto bem mais rápida para não ficar ofuscada. Cortamos as três do mesmo jeito. Nunca olhe para o Sol sem proteção."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/blogs/solar-cycle-25/2024/10/03/sun-releases-strong-solar-flare-6 and https://www.spaceweather.gov/news/another-r3-strong-flare-erupts-region-3842-03-october-2024",
+   "pt": "Para ler mais: https://science.nasa.gov/blogs/solar-cycle-25/2024/10/03/sun-releases-strong-solar-flare-6 e https://www.spaceweather.gov/news/another-r3-strong-flare-erupts-region-3842-03-october-2024"
+  }
+ ]
+}

@@ -256,7 +256,7 @@ SHELF = sorted(f for f in daily.ARCHIVE.glob("*") if f.is_dir())
 
 
 def test_there_are_enough_old_stories():
-    assert len(SHELF) >= 27
+    assert len(SHELF) >= 37
     assert all(json.loads((f / "story.json").read_text(encoding="utf-8")).get("idea") for f in SHELF)
 
 

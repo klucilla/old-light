@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-that-explodes",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1904-09-08",
+   "phrase": {
+    "en": "In 1904, it was a pale smoke next to a star.",
+    "pt": "Em 1904, era uma fumaça clara ao lado de uma estrela."
+   },
+   "alt": {
+    "en": "An old photo in black and white, full of stars: a pale band of smoke goes from top to bottom, next to a very bright star.",
+    "pt": "Uma foto antiga em preto e branco, cheia de estrelas: uma faixa clara de fumaça desce de cima a baixo, ao lado de uma estrela muito forte."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a06915",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1997",
+   "phrase": {
+    "en": "Hubble saw that the smoke was made of threads.",
+    "pt": "O Hubble viu que a fumaça era feita de fios."
+   },
+   "alt": {
+    "en": "Fine threads of light in blue, purple and yellow, tangled like cloth in the wind.",
+    "pt": "Fios finos de luz em azul, roxo e amarelo, embolados como um pano ao vento."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0712a/",
+    "credit": "NASA, ESA, and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgment: J. Hester (Arizona State University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015-04",
+   "phrase": {
+    "en": "With a newer camera, the threads are even finer.",
+    "pt": "Com uma câmera mais nova, os fios são ainda mais finos."
+   },
+   "alt": {
+    "en": "A wide ribbon of shining threads, blue, red, yellow and green, that crosses a black sky with stars.",
+    "pt": "Uma fita larga de fios brilhantes, azuis, vermelhos, amarelos e verdes, que cruza um céu preto com estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1520a/",
+    "credit": "NASA, ESA, Hubble Heritage Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who embroidered this veil?",
+  "pt": "Quem bordou este véu?"
+ },
+ "how": [
+  {
+   "en": "A star that exploded about 8,000 years ago. It was some twenty times heavier than the Sun. The explosion still pushes the gas that is in the way, and where it hits, the gas gets hot and shines. Each thread is a bit of that wave, seen from the side.",
+   "pt": "Uma estrela que explodiu há uns 8.000 anos. Ela era umas vinte vezes mais pesada que o Sol. A explosão até hoje empurra o gás que encontra pelo caminho, e onde ela bate, o gás esquenta e brilha. Cada fio é um pedaço dessa onda, visto de lado."
+  },
+  {
+   "en": "It is called the Veil Nebula, and it is about 2,100 light-years from here. All of it is about 110 light-years wide. In these photos there is only a very small piece.",
+   "pt": "O nome é Nebulosa do Véu, e ela fica a uns 2.100 anos-luz daqui. Inteira, tem uns 110 anos-luz de largura. Nestas fotos tem só um pedaço muito pequeno."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 8 September 1904, exposed for four hours. It covers a much bigger piece of sky than the others. The other two are from the Hubble telescope, of 1997 and of April 2015. They are of the same veil, but not of exactly the same piece, and they do not have the same side up. The colours show different kinds of gas. We cut the last one.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 8 de setembro de 1904, com quatro horas de luz. Ela mostra um pedaço de céu muito maior que o das outras. As outras duas são do telescópio Hubble, de 1997 e de abril de 2015. Elas são do mesmo véu, mas não exatamente do mesmo pedaço, e não estão com o mesmo lado para cima. As cores mostram tipos diferentes de gás. Cortamos a última."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1520/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1520/"
+  }
+ ]
+}

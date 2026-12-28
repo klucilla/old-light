@@ -128,8 +128,8 @@ export function inOrder(stories: Story[]): Story[] {
   return [...stories].sort((a, b) => Number(a.kind !== 'new') - Number(b.kind !== 'new') || b.day.localeCompare(a.day) || order.indexOf(a.project) - order.indexOf(b.project));
 }
 
-/** The way to the other days. */
-export const daysHtml = (days: { day: string; file?: string }[], base: string, title: Text): string => `<nav class="days"><h2>${both(title)}</h2>
+/** The way to the other days. Nothing on the first day, when there are none. */
+export const daysHtml = (days: { day: string; file?: string }[], base: string, title: Text): string => !days.length ? '' : `<nav class="days"><h2>${both(title)}</h2>
   <ul>${days.map(({ day, file }) => `<li><a href="/today/#${day}">${file ? `<img src="${base}photos/${file}" alt="" width="300" height="225" loading="lazy" decoding="async">` : ''}${both(dayName(day))}</a></li>`).join('')}</ul></nav>`;
 
 /** The line above the stories: which day this is, and when the robot last worked. The browser adds "Today" when it is true. */

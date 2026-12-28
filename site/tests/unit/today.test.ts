@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { inside, nightHtml, openAt, type Night } from '../../src/today/night.ts';
-import { dayName, inOrder, storyHtml, type Day, type Story } from '../../src/today/story.ts';
+import { dayName, daysHtml, inOrder, storyHtml, type Day, type Story } from '../../src/today/story.ts';
 
 vi.stubGlobal('matchMedia', () => ({ matches: false }));
 const { collectedWords, isToday } = await import('../../src/today/today.ts');
@@ -32,6 +32,10 @@ describe('a daily story', () => {
   });
   it('puts news first and the archive last', () => {
     expect(inOrder([one('asteroids'), one('planets'), one('worlds')]).map((s) => s.project)).toEqual(['worlds', 'planets', 'asteroids']);
+  });
+  it('has no empty list of other days', () => {
+    expect(daysHtml([], '/daily/', { en: 'Other days', pt: 'Outros dias' })).toBe('');
+    expect(daysHtml([{ day: '2026-12-27' }], '/daily/', { en: 'Other days', pt: 'Outros dias' })).toContain('/today/#2026-12-27');
   });
   it('names the days in both languages', () => {
     expect(dayName('2026-12-28')).toEqual({ en: 'December 28', pt: '28 de dezembro' });

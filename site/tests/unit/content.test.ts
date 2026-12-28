@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { MODULES, readClaims, readContent, readExample, score } from '../../pages.ts';
+import { MODULES, readClaims, readContent, readExample, score, type Claim } from '../../pages.ts';
 import { MODULES as CLIENT_MODULES } from '../../src/shared/modules';
 
 const site = resolve(import.meta.dirname, '../..');
@@ -104,19 +104,34 @@ it('keeps the whole site under 500 MB', () => {
   expect(weight(resolve(site, 'public'))).toBeLessThan(500 * MB);
 });
 
+describe('the score', () => {
+  it('counts what a source corrected apart from the candidates', () => {
+    const fixed = (rows: number, of: number) => [{ who: 'A catalog', url: 'https://example.org', date: '2026-12-28', rows, of, which: 'some' }];
+    const ours = (status: Claim['status'], corrected_by?: Claim['corrected_by']): Claim => ({ id: 'x', module: 'planets', status, corrected_by });
+    const n = score('planets', [ours('possible-error'), ours('possible-error', fixed(17, 18)), ours('corrected', fixed(2, 2)), ours('withdrawn', fixed(5, 5))]);
+    expect(n).toMatchObject({ candidates: 2, confirmed: 0, corrected: 19 });
+  });
+});
+
 describe('claims', () => {
   const folder = resolve(site, '../claims');
   const files = readdirSync(folder).filter((f) => f.endsWith('.yaml'));
   it.each(files)('%s says what, with which data, and how it could be wrong', (file) => {
     const claim = parse(readFileSync(resolve(folder, file), 'utf8'));
     expect(MODULES).toContain(claim.module);
-    expect(['candidate', 'possible-error', 'withdrawn']).toContain(claim.status);
+    expect(['candidate', 'possible-error', 'corrected', 'withdrawn']).toContain(claim.status);
     expect(claim.claim).toBeTruthy();
     expect(claim.reproduce).toBeTruthy();
     expect(claim.data.length).toBeGreaterThan(0);
     for (const d of claim.data) for (const key of ['source', 'url', 'retrieved', 'detail']) expect(d[key], key).toBeTruthy();
     expect(claim.could_be_wrong.length).toBeGreaterThan(0);
     for (const c of claim.confirmed_by ?? []) expect(c.who && c.url).toBeTruthy();
+    const fixed = claim.corrected_by ?? [];
+    for (const c of fixed) {
+      expect(c.who && c.url && c.date && c.which).toBeTruthy();
+      expect(Number.isInteger(c.rows) && c.rows > 0 && c.rows <= c.of, `${c.rows} of ${c.of}`).toBe(true);
+    }
+    expect(claim.status === 'corrected', 'corrected means every row').toBe(fixed.length > 0 && fixed.every((c: { rows: number; of: number }) => c.rows === c.of));
     if (file !== '_template.yaml') expect(file).toBe(`${claim.id}.yaml`);
   });
 });

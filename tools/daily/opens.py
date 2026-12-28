@@ -97,7 +97,7 @@ def spread(names: list[str], about: dict[str, str]) -> list[str]:
 
 def held(names: list[str]) -> int:
     """How many of the days ahead stay out of the deck, so that "there is more tomorrow" is true."""
-    return max(1, min(AHEAD, len(names) // 4))
+    return max(1, min(AHEAD, len(names) // 2))
 
 
 def never_seen(opened: dict[str, str], names: list[str], today: str) -> list[str]:

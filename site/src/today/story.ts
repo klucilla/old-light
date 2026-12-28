@@ -94,20 +94,28 @@ export interface Options {
   first?: boolean;
 }
 
-function photo(p: Photo, i: number, { base, first }: Options): string {
+/** The year, and beside it the month or the day. */
+export function photoDate(p: Photo): string {
   const beside = rest(p.date);
+  return `<time datetime="${p.date}"><b>${p.date.slice(0, 4)}</b>${beside ? ` <span>${both(beside)}</span>` : ''}</time>`;
+}
+
+function photo(p: Photo, i: number, { base, first }: Options): string {
   const picture = p.gone
     ? `<a class="gone" href="${esc(p.source.url)}">${both({ en: 'This photo is no longer kept here. See it at the source.', pt: 'Esta foto não fica mais guardada aqui. Veja na fonte.' })}</a>`
     : `<button class="shot" type="button" data-action="look" data-i="${i}"><img src="${base}photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.alt.en)}" data-pt="${esc(p.alt.pt)}"${first ? (i ? '' : ' fetchpriority="high"') : ' loading="lazy"'} decoding="async"></button>`;
   return `<figure class="${p.when}${p.plate ? ' plate' : ''}">
       <div class="frame">${picture}${p.drawn ? `<p class="note">${both(DRAWN)}</p>` : ''}</div>
-      <figcaption><time datetime="${p.date}"><b>${p.date.slice(0, 4)}</b>${beside ? ` <span>${both(beside)}</span>` : ''}</time><p>${both(p.phrase)}</p></figcaption>
+      <figcaption>${photoDate(p)}<p>${both(p.phrase)}</p></figcaption>
     </figure>`;
 }
 
-/** What a story has to say about itself: that it is old, that nobody checked it, or which finding of ours it tells. */
+/** What nobody checked yet, and which finding of ours the story tells. */
+export const sealsOf = (s: Story): Text[] => [s.label === 'lead' && SEAL.lead, s.seal && SEAL[s.seal]].filter((x): x is Text => !!x);
+
+/** What a story has to say about itself in the page of a day. */
 function tags(s: Story, day: string): string {
-  const seals = [s.kind === 'archive' && SEAL.archive, s.label === 'lead' && SEAL.lead, s.seal && SEAL[s.seal]].filter((x): x is Text => !!x);
+  const seals = [...(s.kind === 'archive' ? [SEAL.archive] : []), ...sealsOf(s)];
   const other = s.day !== day && dayName(s.day);
   if (other) seals.push({ en: `story of ${other.en}`, pt: `história de ${other.pt}` });
   return seals.map((x) => `<span class="tag">${both(x)}</span>`).join('');
@@ -121,6 +129,19 @@ export function storyLink(s: Story, base: string, day: string): string {
   return `<li><a href="/today/#${s.day}/${s.project}"><span class="thumb">${picture || ''}</span><span class="of">${both(PROJECT[s.project])}</span><b>${both(s.question)}</b>${tags(s, day)}</a></li>`;
 }
 
+/** Everything behind "How do we know?". `old` is what it says of a story that is not news. */
+export const sheetHtml = (s: Story, id: string, old: Text): string => `<dialog class="how" aria-labelledby="${id}-how"><div class="sheet">
+      <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
+      <h2 id="${id}-how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</h2>
+      ${s.how.map((x) => `<p>${both(x)}</p>`).join('')}
+      <p>${both(s.kind === 'new'
+    ? { en: 'A program chose this story and checked the photos. No person looked at it first.', pt: 'Um programa escolheu esta história e conferiu as fotos. Nenhuma pessoa olhou antes.' }
+    : old)}</p>
+      <h3>${both({ en: 'The photos', pt: 'As fotos' })}</h3>
+      <ul>${s.photos.map((p) => `<li><a href="${esc(p.source.url)}">${both({ en: `${p.date}: ${p.source.name}`, pt: `${p.date}: ${p.source.name}` })}</a><p class="credit" lang="en">${esc(p.source.credit)}</p></li>`).join('')}</ul>
+      ${s.claim ? `<h3>${both({ en: 'Our finding', pt: 'Nosso achado' })}</h3><p><a href="https://github.com/klucilla/old-light/blob/main/claims/${esc(s.claim)}.yaml">${both({ en: 'The numbers, and how it could be wrong', pt: 'Os números, e como isto pode estar errado' })}</a></p>` : ''}
+    </div></dialog>`;
+
 export function storyHtml(s: Story, o: Options): string {
   const id = `today-${s.project}`;
   return `<article class="day-story" id="${id}" aria-labelledby="${id}-q">
@@ -129,17 +150,7 @@ export function storyHtml(s: Story, o: Options): string {
       <h2 id="${id}-q">${both(s.question)}</h2>
       <p class="tags"><a href="/${s.project}/">${both(PROJECT[s.project])}</a>${tags(s, o.day)}<button class="pill" type="button" data-action="how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</button></p>
     </div>
-    <dialog class="how" aria-labelledby="${id}-how"><div class="sheet">
-      <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
-      <h2 id="${id}-how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</h2>
-      ${s.how.map((x) => `<p>${both(x)}</p>`).join('')}
-      <p>${both(s.kind === 'new'
-    ? { en: 'A program chose this story and checked the photos. No person looked at it first.', pt: 'Um programa escolheu esta história e conferiu as fotos. Nenhuma pessoa olhou antes.' }
-    : { en: 'Nothing new came for this project on this day. This story is from our archive.', pt: 'Nada de novo chegou para este projeto neste dia. Esta história é do nosso acervo.' })}</p>
-      <h3>${both({ en: 'The photos', pt: 'As fotos' })}</h3>
-      <ul>${s.photos.map((p) => `<li><a href="${esc(p.source.url)}">${both({ en: `${p.date}: ${p.source.name}`, pt: `${p.date}: ${p.source.name}` })}</a><p class="credit" lang="en">${esc(p.source.credit)}</p></li>`).join('')}</ul>
-      ${s.claim ? `<h3>${both({ en: 'Our finding', pt: 'Nosso achado' })}</h3><p><a href="https://github.com/klucilla/old-light/blob/main/claims/${esc(s.claim)}.yaml">${both({ en: 'The numbers, and how it could be wrong', pt: 'Os números, e como isto pode estar errado' })}</a></p>` : ''}
-    </div></dialog>
+    ${sheetHtml(s, id, { en: 'Nothing new came for this project on this day. This story is from our archive.', pt: 'Nada de novo chegou para este projeto neste dia. Esta história é do nosso acervo.' })}
   </article>`;
 }
 

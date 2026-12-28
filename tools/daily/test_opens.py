@@ -68,7 +68,7 @@ class Opens(unittest.TestCase):
         about = {n: ("rocks", "moons", "sea")[i % 3] for i, n in enumerate(names[:24])}
         deck = opens.spread(names, about)
         self.assertEqual(sorted(deck), sorted(names))
-        self.assertEqual([opens.held([""] * n) for n in (0, 6, 24, 60, 200)], [1, 1, 6, 14, 14])
+        self.assertEqual([opens.held([""] * n) for n in (0, 6, 24, 60, 200)], [1, 3, 12, 14, 14])
 
     def test_a_story_that_left_does_not_open_today(self):
         shelf = [f"archive/{n}" for n in range(30)]

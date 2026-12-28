@@ -206,4 +206,4 @@ def compare(plate: dict, olds: list[dict], ra: float, dec: float, reach: float, 
     others = np.array([score(z, x, y, reach / PIXEL)[0] for x, y in spots])
     others = others[np.isfinite(others)]
     return {"fits": True, "place": place, "tied": tied, "moved": round(float(np.hypot(*place) * PIXEL), 1), "score": round(mine, 1), "off": round(off, 1), "peak": peak, "part": round(part, 3), "part_peak": top, "neighbours": len(others), "higher": int((others >= mine).sum()),
-            "false5": int((others >= 5).sum()), "used": len(maps), "olds": infos, "map": z, "picture": p}
+            "false5": int((others >= 5).sum()), "used": len(maps), "olds": infos, "map": z, "gain": d, "picture": p}

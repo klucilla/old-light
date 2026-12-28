@@ -1,5 +1,5 @@
 catalog,check,planet,ratio,verdict,note,source,read
-NASA Exoplanet Archive,temperature,TOI-7550 b,1.43,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-7550 b,1.43,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1912 b,2.51,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-735 b,1.72,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit,HD 212301 b,0.772,explained,Stassun et al. 2017 has its own mass of the star and an orbit with few digits,,numbers
@@ -11,7 +11,7 @@ NASA Exoplanet Archive,orbit-in-stars,TOI-5803 b,1.77,explained,the paper prints
 NASA Exoplanet Archive,orbit-in-stars,Kepler-626 b,1.74,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,TIC 279401253 c,0.629,possible error,planets-other-line,https://arxiv.org/abs/2302.10838,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-169 d,0.512,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,orbit-in-stars,HATS-12 b,0.641,not read,NASA has the same number in Livingston et al. 2018,,no
+NASA Exoplanet Archive,orbit-in-stars,HATS-12 b,0.641,explained,the paper prints 5.20,https://arxiv.org/abs/1810.04074,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1213 b,0.483,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-506 b,1.9,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit,Kepler-913 b,1.27,mixed,the row joins numbers of different papers,,numbers
@@ -21,7 +21,7 @@ NASA Exoplanet Archive,temperature,Kepler-577 b,0.606,mixed,the row joins number
 NASA Exoplanet Archive,orbit-in-stars,K2-285 e,1.63,explained,the paper prints this number,https://arxiv.org/abs/1808.00575,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-209 b,0.4,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1319 b,1.94,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,size,TOI-4427 b,1.26,not read,NASA has the same number in Guenther et al. 2026,,no
+NASA Exoplanet Archive,size,TOI-4427 b,1.26,possible error,planets-paper-tables,https://doi.org/10.3847/1538-3881/ae6449,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1780 b,2.13,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1069 b,0.324,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,size,K2-198 c,1.33,possible error,planets-solar-radii,,claim
@@ -57,8 +57,8 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-1048 b,0.641,explained,the Kepler t
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1064 b,1.54,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-334 d,2.05,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1931 b,0.363,explained,the Kepler table fits the orbit apart from the star,,numbers
-NASA Exoplanet Archive,temperature,TOI-2669 b,0.692,not read,NASA has the same number in ExoFOP,,no
-NASA Exoplanet Archive,temperature,TOI-2535 b,0.657,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-2669 b,0.692,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
+NASA Exoplanet Archive,temperature,TOI-2535 b,0.657,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-958 b,1.78,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-303 c,2.04,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-841 b,2.2,mixed,the row joins numbers of different papers,,numbers
@@ -99,7 +99,7 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-783 c,1.97,mixed,the row joins numb
 NASA Exoplanet Archive,orbit-in-stars,Kepler-568 b,1.9,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1078 b,0.403,mixed,the row joins numbers of different papers,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1452 b,2.25,mixed,the row joins numbers of different papers,,sample
-NASA Exoplanet Archive,orbit-in-stars,K2-174 b,0.663,not read,NASA has the same number in Livingston et al. 2019,,no
+NASA Exoplanet Archive,orbit-in-stars,K2-174 b,0.663,explained,the paper prints 26.6,https://arxiv.org/abs/1901.05855,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1677 b,1.76,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1809 b,2.39,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1214 b,1.79,explained,the Kepler table fits the orbit apart from the star,,numbers
@@ -119,7 +119,7 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-1771 b,0.501,mixed,the row joins nu
 NASA Exoplanet Archive,orbit-in-stars,Kepler-509 b,1.62,explained,the Kepler table fits the orbit apart from the star,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-633 b,0.484,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-27 d,0.62,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,TOI-6281 b,1.45,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-6281 b,1.45,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1102 b,0.393,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,size,Kepler-1676 b,1.69,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1676 b,2.16,mixed,the row joins numbers of different papers,,numbers
@@ -149,9 +149,9 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-449 b,0.607,explained,the Kepler ta
 Exoplanet.eu,angle,2MASS J0844-4814 b,0.0777,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,angle,2MASS J1926-1045 b,0.131,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,angle,2MASS J2041-0326 b,0.0702,possible error,planets-eu-wobble-angle,,claim
-Exoplanet.eu,orbit,4U 1905+000 b,0.574,not read,,,no
+Exoplanet.eu,orbit,4U 1905+000 b,0.574,source not found,"0.001828 au listed, and the page cites no paper for it",,catalog
 Exoplanet.eu,mass,55 Cnc Ad,0.00342,possible error,planets-eu-earth-masses,,claim
-Exoplanet.eu,angle,82 Eri c,0.562,not read,,,no
+Exoplanet.eu,angle,82 Eri c,0.562,mixed,the angle fits the 0.2036 au of the first paper at 6.06 parsecs,https://arxiv.org/abs/1108.3447,paper
 Exoplanet.eu,angle,82 Eri d,0.258,mixed,the angle fits an orbit of 0.3499 au that NASA has in another row,,numbers
 Exoplanet.eu,angle,BD+20 2457 b,8.35,mixed,"the two angles fit 200 parsecs, and the row now says 1670",,catalog
 Exoplanet.eu,angle,BD+20 2457 c,8.35,mixed,"the two angles fit 200 parsecs, and the row now says 1670",,catalog
@@ -159,37 +159,37 @@ Exoplanet.eu,orbit,BEBOP-3 (AB)b,1.32,possible error,planets-digits,https://arxi
 Exoplanet.eu,angle,CD-35 2722 b,0.304,source not found,"2.77 arcseconds and 204 au listed, 3.14 arcseconds in the paper",https://arxiv.org/abs/1101.2893,paper
 Exoplanet.eu,mass,CD-35 2722 b I,0.204,explained,"it goes around the brown dwarf, and the row has the star",,catalog
 Exoplanet.eu,angle,CoRoT-2 Ab,0.713,mixed,"the angle fits 298.9 parsecs, and the row now says 213.3",,numbers
-Exoplanet.eu,mass,EG Cnc b,0.186,not read,,,no
+Exoplanet.eu,mass,EG Cnc b,0.186,source not found,"20 Jupiters listed, and the page cites no paper for it",,catalog
 Exoplanet.eu,mass,G 123-45 b,39.4,possible error,planets-other-line,https://arxiv.org/abs/2004.11225,paper
-Exoplanet.eu,orbit,G 124-62 Bb,0.704,not read,,,no
-Exoplanet.eu,angle,G 259-20 b,1.83,not read,,,no
+Exoplanet.eu,orbit,G 124-62 Bb,0.704,explained,"the period in the paper is a limit, 100 years or more, and the planet goes around another brown dwarf",https://arxiv.org/abs/astro-ph/0505350,paper
+Exoplanet.eu,angle,G 259-20 b,1.83,mixed,"the angle fits the 30 arcseconds and 650 au of the paper, about 22 parsecs, and the row now says 40.09",https://arxiv.org/abs/1211.3977,paper
 Exoplanet.eu,orbit,GJ 1245 Ab,0.573,source not found,1.93 au is half of 0.8267 arcseconds at the distance of the row; the paper prints only the angle,https://arxiv.org/abs/1608.04775,paper
 Exoplanet.eu,angle,GJ 1245 Ab,2.01,source not found,1.93 au is half of 0.8267 arcseconds at the distance of the row; the paper prints only the angle,https://arxiv.org/abs/1608.04775,paper
 Exoplanet.eu,mass,GJ 229 Ba,5.35,explained,"it goes around the other brown dwarf, and the row has the star",https://arxiv.org/abs/2410.11953,paper
 Exoplanet.eu,orbit,GJ 229 Bb,0.503,explained,"the paper prints 0.0424 au: it goes around the other brown dwarf, and the row has the star",https://arxiv.org/abs/2410.11953,paper
-Exoplanet.eu,angle,GJ 317 c,5.95,not read,,,no
+Exoplanet.eu,angle,GJ 317 c,5.95,mixed,"the angle fits 30 au, and the paper gives 10 to 40 au",https://arxiv.org/abs/1111.2623,paper
 Exoplanet.eu,angle,HAT-P-24 Ab,1.32,mixed,"the angle fits 305.9 parsecs, and the row now says 405",,numbers
 Exoplanet.eu,temperature,HAT-P-26 b,0.594,explained,"the paper has 590 K, read in the air. The column takes any temperature that the authors work out",https://arxiv.org/abs/2303.03610,paper
 Exoplanet.eu,orbit,HAT-P-34 b,1.28,source not found,"0.0861 au listed, 0.0677 in the paper",https://arxiv.org/abs/1201.0659,paper
 Exoplanet.eu,angle,HD 11506 b,0.793,mixed,the two angles fit 53.8 parsecs and older orbits that NASA has,,catalog
 Exoplanet.eu,angle,HD 11506 c,0.786,mixed,the two angles fit 53.8 parsecs and older orbits that NASA has,,catalog
 Exoplanet.eu,mass,HD 134113 b,0.37,possible error,planets-digits,https://arxiv.org/abs/1602.02749,paper
-Exoplanet.eu,angle,HD 134606 Ad,0.596,not read,,,no
+Exoplanet.eu,angle,HD 134606 Ad,0.596,mixed,the angle fits the 1.157 au of an older paper at 26.5 parsecs,https://arxiv.org/abs/1109.2497,paper
 Exoplanet.eu,angle,HD 142 Ac,1.27,mixed,"the two angles fit 20.6 parsecs, and the row now says 26.2",,catalog
 Exoplanet.eu,angle,HD 142 Ad,1.26,mixed,"the two angles fit 20.6 parsecs, and the row now says 26.2",,catalog
-Exoplanet.eu,angle,HD 183263 Ac,0.7,not read,,,no
+Exoplanet.eu,angle,HD 183263 Ac,0.7,mixed,"the angle fits 4.25 au, close to the 4.35 of an older paper",https://arxiv.org/abs/0812.1582,paper
 Exoplanet.eu,mass,HD 219134 c,0.426,possible error,planets-other-line,https://arxiv.org/abs/1703.01430,paper
 Exoplanet.eu,angle,HD 253662 b,1.4,explained,"the paper only has a lower limit of the distance, 62.3 pc",https://arxiv.org/abs/1407.2938,paper
 Exoplanet.eu,orbit,HD 41004 Bb,0.795,source not found,"the paper has 0.4 solar masses for this star, a red dwarf. We did not find where 0.84 comes from",https://arxiv.org/abs/astro-ph/0206213,paper
-Exoplanet.eu,orbit,HD 47536 b,1.47,not read,,,no
-Exoplanet.eu,angle,HD 50499 c,0.443,not read,,,no
+Exoplanet.eu,orbit,HD 47536 b,1.47,mixed,"the page says that 1.61 au is for a star of 1.1 suns, and the row now has 0.94",,catalog
+Exoplanet.eu,angle,HD 50499 c,0.443,mixed,"the angle fits 4.0 au, from when the page had only a trend",,catalog
 Exoplanet.eu,mass,HD 6718 b,0.0339,mixed,"the mass is of the new paper, from 51.4 degrees, and the inclination 1.488 is of an older one",https://arxiv.org/abs/2601.09401,paper
-Exoplanet.eu,mass,HD 72659 c,2.24,not read,,,no
+Exoplanet.eu,mass,HD 72659 c,2.24,mixed,"the speed is the one of Feng et al. 2022, in the table of NASA, beside a newer mass and orbit",,catalog
 Exoplanet.eu,angle,HIP 12961 b,0.52,mixed,"the angle fits 0.13 au, which the Open Exoplanet Catalogue still has",,catalog
 Exoplanet.eu,orbit,K2-198 b,0.755,possible error,planets-solar-radii,,claim
 Exoplanet.eu,orbit,K2-198 c,0.755,possible error,planets-solar-radii,,claim
 Exoplanet.eu,orbit,K2-198 d,0.755,possible error,planets-solar-radii,,claim
-Exoplanet.eu,temperature,K2-22 Ab,1.4,not read,NASA has the same number in Sanchis-Ojeda et al. 2015,,no
+Exoplanet.eu,temperature,K2-22 Ab,1.4,explained,"the paper prints 2,100 K, and says that it depends on how it is computed",https://arxiv.org/abs/1504.04379,paper
 Exoplanet.eu,orbit,K2-285 d,1.34,explained,the paper prints this number,https://arxiv.org/abs/1808.00575,paper
 Exoplanet.eu,orbit,K2-285 e,1.63,explained,the paper prints this number,https://arxiv.org/abs/1808.00575,paper
 Exoplanet.eu,mass,Kepler-104 Ad,264,possible error,planets-eu-earth-masses,,claim
@@ -200,7 +200,7 @@ Exoplanet.eu,angle,Kepler-20 Ae,0.773,mixed,"the angle fits 365.7 parsecs, and t
 Exoplanet.eu,angle,Kepler-20 Af,0.768,mixed,"the angle fits 367.7 parsecs, and the row now says 282.6",,numbers
 Exoplanet.eu,orbit,Kepler-32 c,1.3,explained,the paper prints 0.09,https://arxiv.org/abs/1201.5415,paper
 Exoplanet.eu,angle,Kepler-41 b,1.46,mixed,"the angle fits 775.2 parsecs, and the row now says 1128",,numbers
-Exoplanet.eu,angle,Kepler-44 b,0.551,not read,,,no
+Exoplanet.eu,angle,Kepler-44 b,0.551,mixed,"the angle fits the 2,250 parsecs of the paper, and the row now has another distance",https://arxiv.org/abs/1110.5462,paper
 Exoplanet.eu,temperature,Kepler-667 b,0.649,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,temperature,Kepler-682 b,0.663,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,temperature,Kepler-784 b,0.666,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
@@ -208,15 +208,15 @@ Exoplanet.eu,temperature,Kepler-784 c,0.666,mixed,"the number is in the Kepler t
 Exoplanet.eu,orbit,Kepler-80 g,1.33,source not found,the paper prints only the orbit in star radii,https://arxiv.org/abs/1712.05044,paper
 Exoplanet.eu,temperature,Kepler-852 b,0.646,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,temperature,Kepler-913 c,1.44,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
-Exoplanet.eu,orbit,Kepler-953 Ab,0.517,not read,,,no
+Exoplanet.eu,orbit,Kepler-953 Ab,0.517,explained,"the paper prints 42.58 radii of the Sun, which is 0.198 au, from a free fit of the shadow",https://arxiv.org/abs/1206.6235,paper
 Exoplanet.eu,temperature,Kepler-959 b,1.65,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,orbit,KIC 3853259 (AB)b,1.27,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,orbit,KIC 4937217 (AB)b,1.27,explained,the planet goes around two stars and the row has the mass of one,,catalog
-Exoplanet.eu,mass,KIC 9451096 (AB)b,9.46,not read,,,no
+Exoplanet.eu,mass,KIC 9451096 (AB)b,9.46,possible error,planets-other-line,https://doi.org/10.3847/1538-3881/aea3f1,paper
 Exoplanet.eu,angle,L 386-14 b,0.0804,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,angle,LHS 1610 b,0.228,possible error,planets-eu-wobble-angle,https://arxiv.org/abs/2310.07827,paper
 Exoplanet.eu,orbit,NGTS-7 Ab,1.48,explained,the paper prints 0.0139 au,https://arxiv.org/abs/1906.08219,paper
-Exoplanet.eu,orbit,OGLE-2005-BLG-390L b,0.771,not read,,,no
+Exoplanet.eu,orbit,OGLE-2005-BLG-390L b,0.771,source not found,"2.1 au listed, and the discovery paper has 2.6",https://arxiv.org/abs/astro-ph/0601563,paper
 Exoplanet.eu,angle,OGLE-TR-113 b,0.371,mixed,"the angle fits 1500 parsecs, as those of its sisters OGLE-TR-56 b and OGLE-TR-111 b",,catalog
 Exoplanet.eu,angle,OGLE-TR-56 b,1.5,mixed,"the angle fits 1500 parsecs, and the row now says 2252",,numbers
 Exoplanet.eu,orbit,OY Car (AB)b,1.26,explained,the planet goes around two stars and the row has the mass of one,,catalog
@@ -225,15 +225,15 @@ Exoplanet.eu,angle,PSR B1257+12 b,1.42,mixed,"the angle fits 500 parsecs, and th
 Exoplanet.eu,angle,PSR B1257+12 c,1.42,mixed,"the angle fits 500 parsecs, and the row now says 710",,numbers
 Exoplanet.eu,angle,PSR B1257+12 d,1.42,mixed,"the angle fits 500 parsecs, and the row now says 710",,numbers
 Exoplanet.eu,mass,PSR J1555-2908 b,30.7,possible error,planets-other-line,https://arxiv.org/abs/2202.05111,paper
-Exoplanet.eu,orbit,PSR J1810+1744 b,1.51,not read,,,no
-Exoplanet.eu,mass,rho CrB b,0.0162,not read,,,no
+Exoplanet.eu,orbit,PSR J1810+1744 b,1.51,possible error,planets-other-line,https://arxiv.org/abs/1302.1790,paper
+Exoplanet.eu,mass,rho CrB b,0.0162,mixed,"the inclination of 0.4 degrees is of one paper, and the mass beside it is of another",https://arxiv.org/abs/1101.2227,paper
 Exoplanet.eu,angle,RX J1558.1-2405B b,0.732,mixed,"the angle fits 145.3 parsecs, and the row now says 106.4",,numbers
 Exoplanet.eu,mass,TIC 233571918 b,6.27,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 297788376 b,9.29,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 38635760 b,9.89,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 75964951 b,6.68,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TOI-1444 c,319,possible error,planets-eu-earth-masses,,claim
-Exoplanet.eu,orbit,TOI-2048 b,1.8,not read,,,no
+Exoplanet.eu,orbit,TOI-2048 b,1.8,source not found,"0.19 au listed. The paper prints the orbit only as 32.9 radii of the star, about 0.12 au",https://arxiv.org/abs/2206.06254,paper
 Exoplanet.eu,mass,TOI-5734 b,0.194,possible error,planets-other-line,https://arxiv.org/abs/2602.18108,paper
 Exoplanet.eu,mass,WASP-13 b,0.413,possible error,planets-other-line,https://arxiv.org/abs/2610.12677,paper
 Exoplanet.eu,angle,WASP-13 b,1.42,mixed,"the angle fits 161.2 parsecs, and the row now says 229.3",,numbers
@@ -248,7 +248,7 @@ Open Exoplanet Catalogue,orbit,Kepler-210 c,0.56,explained,"the paper says that 
 Open Exoplanet Catalogue,orbit,Kepler-538 b,1.32,possible error,planets-oec-before-errata,https://doi.org/10.3847/1538-3881/ab5e5e,paper
 Open Exoplanet Catalogue,orbit,LTT 1445 A c,1.49,possible error,planets-other-line,https://arxiv.org/abs/2107.14737,paper
 Open Exoplanet Catalogue,orbit,TOI-1807 b,0.681,possible error,planets-oec-old-radii,,claim
-Open Exoplanet Catalogue,orbit,TOI-2048 b,1.8,not read,,,no
+Open Exoplanet Catalogue,orbit,TOI-2048 b,1.8,source not found,"0.19 au listed, copied from Exoplanet.eu. The paper prints the orbit only as 32.9 radii of the star, about 0.12 au",https://arxiv.org/abs/2206.06254,paper
 Open Exoplanet Catalogue,orbit,WASP-60 b,1.28,possible error,planets-other-line,https://arxiv.org/abs/1211.0810,paper
 NASA Exoplanet Archive,orbit,HD 63454 b,1.37,explained,Stassun et al. 2017 has its own mass of the star and an orbit with few digits,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1713 b,0.589,explained,the Kepler table fits the orbit apart from the star,,sample
@@ -259,7 +259,7 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-1944 b,2.39,mixed,the row joins num
 NASA Exoplanet Archive,orbit-in-stars,Kepler-911 b,1.68,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-238 b,0.536,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-524 c,0.45,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,orbit-in-stars,XO-6 b,1.51,not read,NASA has the same number in Kokori et al. 2023,,no
+NASA Exoplanet Archive,orbit-in-stars,XO-6 b,1.51,explained,"the number is in the first paper too, which prints 9.08 beside an orbit of 0.0815 au",https://arxiv.org/abs/1612.02776,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-197 d,0.556,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-700 b,0.564,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-472 b,0.565,explained,the Kepler table fits the orbit apart from the star,,numbers
@@ -299,7 +299,7 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-100 c,0.589,explained,the Kepler ta
 NASA Exoplanet Archive,orbit-in-stars,Kepler-238 c,0.536,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,K2-43 c,0.542,possible error,planets-solar-radii,,claim
 NASA Exoplanet Archive,orbit-in-stars,Kepler-463 b,1.97,explained,the Kepler table fits the orbit apart from the star,,numbers
-NASA Exoplanet Archive,temperature,TOI-2337 b,0.65,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-2337 b,0.65,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-999 b,3.08,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1540 b,3.23,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1194 b,1.75,mixed,the row joins numbers of different papers,,numbers
@@ -310,8 +310,8 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-1810 b,2.09,explained,the Kepler ta
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1479 b,1.84,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-157 d,1.7,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1768 b,3.05,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,TOI-1230.01,1.48,not read,NASA has the same number in ExoFOP,,no
-NASA Exoplanet Archive,temperature,TOI-1227 b,0.69,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-1230.01,1.48,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
+NASA Exoplanet Archive,temperature,TOI-1227 b,0.69,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-49 c,0.473,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,distance,TCP J05074264+2447555 b,0.733,mixed,"the distance is from the microlensing in Fukui et al. 2019, 505 +- 47 parsecs, beside a parallax of Gaia",https://arxiv.org/abs/1909.11802,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-336 c,0.493,mixed,the row joins numbers of different papers,,numbers
@@ -340,9 +340,9 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-747 b,0.624,explained,the Kepler ta
 NASA Exoplanet Archive,orbit-in-stars,Kepler-100 d,0.589,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-654 b,0.477,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-648 b,0.627,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,TOI-7389 b,1.5,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-7389 b,1.5,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-903 c,0.352,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,K2-233 c,1.46,not read,NASA has the same number in Fardella et al. 2026,,no
+NASA Exoplanet Archive,temperature,K2-233 c,1.46,explained,"the paper gives the heat at noon, with no spreading",https://arxiv.org/abs/2610.09954,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-116 c,1.95,mixed,the row joins numbers of different papers,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1596 b,0.627,mixed,the row joins numbers of different papers,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-100 b,0.588,explained,the Kepler table fits the orbit apart from the star,,numbers
@@ -363,7 +363,7 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-957 b,2.5,explained,the Kepler tabl
 NASA Exoplanet Archive,temperature,Kepler-309 b,0.673,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-419 b,3.33,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1740 b,0.376,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,K2-403 b,1.64,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,K2-403 b,1.64,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-107 e,0.406,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-352 c,1.9,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-107 d,0.406,explained,the Kepler table fits the orbit apart from the star,,numbers
@@ -373,21 +373,21 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-315 b,0.336,mixed,the row joins num
 NASA Exoplanet Archive,orbit-in-stars,Kepler-85 b,0.383,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-939 b,0.449,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1002 b,0.638,explained,the Kepler table fits the orbit apart from the star,,numbers
-NASA Exoplanet Archive,temperature,K2-233 b,1.46,not read,NASA has the same number in Fardella et al. 2026,,no
+NASA Exoplanet Archive,temperature,K2-233 b,1.46,explained,"the paper gives the heat at noon, with no spreading",https://arxiv.org/abs/2610.09954,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-268 b,0.484,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-318 c,1.96,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-555 b,0.479,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1655 b,1.81,explained,the Kepler table fits the orbit apart from the star,,numbers
-NASA Exoplanet Archive,temperature,K2-233 d,1.46,not read,NASA has the same number in Fardella et al. 2026,,no
+NASA Exoplanet Archive,temperature,K2-233 d,1.46,explained,"the paper gives the heat at noon, with no spreading",https://arxiv.org/abs/2610.09954,paper
 NASA Exoplanet Archive,orbit-in-stars,EPIC 229004835 b,2.05,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-59 c,0.363,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1414 b,1.63,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-85 e,0.388,mixed,the row joins numbers of different papers,,sample
-NASA Exoplanet Archive,temperature,TOI-4377 b,0.622,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-4377 b,0.622,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,orbit-in-stars,Kepler-411 d,0.486,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,distance,WASP-105 b,0.67,already known,the distance of the TESS Input Catalog,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-54 c,0.618,explained,the Kepler table fits the orbit apart from the star,,numbers
-NASA Exoplanet Archive,temperature,TOI-1768.01,1.43,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-1768.01,1.43,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,size,Kepler-84 b,0.725,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-211 b,0.439,mixed,the row joins numbers of different papers,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-464 b,0.617,explained,the Kepler table fits the orbit apart from the star,,numbers
@@ -402,10 +402,10 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-197 b,0.556,explained,the Kepler ta
 NASA Exoplanet Archive,distance,Kepler-967 b,1.53,already known,the distance of the TESS Input Catalog,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-190 c,1.6,mixed,the row joins numbers of different papers,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1825 b,2.11,mixed,the row joins numbers of different papers,,sample
-NASA Exoplanet Archive,orbit-in-stars,TOI-2076 c,0.622,not read,NASA has the same number in Hedges et al. 2021,,no
-NASA Exoplanet Archive,orbit-in-stars,TOI-2076 d,0.569,not read,NASA has the same number in Hedges et al. 2021,,no
+NASA Exoplanet Archive,orbit-in-stars,TOI-2076 c,0.622,explained,"the paper prints 24.9, for a planet with few transits seen",https://arxiv.org/abs/2111.01311,paper
+NASA Exoplanet Archive,orbit-in-stars,TOI-2076 d,0.569,explained,"the paper prints 32.1, for a planet with few transits seen",https://arxiv.org/abs/2111.01311,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-167 e,0.333,mixed,the row joins numbers of different papers,,numbers
-NASA Exoplanet Archive,temperature,TOI-6109 b,0.637,not read,NASA has the same number in ExoFOP,,no
+NASA Exoplanet Archive,temperature,TOI-6109 b,0.637,already known,"temperature from ExoFOP, the source of planets-exofop-energies. The energy in the same row of ExoFOP is off by more than 2 times too",,catalog
 NASA Exoplanet Archive,temperature,BD+05 4868 A b,1.41,explained,"the paper gives the heat at noon, with no spreading",https://arxiv.org/abs/2501.05431,paper
 NASA Exoplanet Archive,orbit-in-stars,Kepler-60 c,0.502,mixed,the row joins numbers of different papers,,sample
 NASA Exoplanet Archive,orbit-in-stars,Kepler-60 d,0.502,mixed,the row joins numbers of different papers,,numbers
@@ -413,27 +413,27 @@ NASA Exoplanet Archive,orbit-in-stars,Kepler-60 b,0.502,mixed,the row joins numb
 NASA Exoplanet Archive,distance,GJ 273 b,1.56,already known,the distance of the TESS Input Catalog,,numbers
 NASA Exoplanet Archive,orbit-in-stars,Kepler-1664 b,2.3,explained,the Kepler table fits the orbit apart from the star,,numbers
 NASA Exoplanet Archive,distance,GJ 273 c,1.56,already known,the distance of the TESS Input Catalog,,numbers
-Exoplanet.eu,orbit,2MASS J0051-5913 b,0.799,not read,,,no
+Exoplanet.eu,orbit,2MASS J0051-5913 b,0.799,mixed,"the period in the paper is for a star of 0.13 suns, and the row now has 0.256",https://arxiv.org/abs/1612.02443,paper
 Exoplanet.eu,angle,2MASS J0933-5828 b,0.0532,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,mass,2MASS J1559+4403 Ab,0.303,explained,"the paper supposes another mass of the star, and its own mass does not fit its speed",https://arxiv.org/abs/2408.16328,paper
 Exoplanet.eu,angle,2MASS J1839+4424 b,0.0833,source not found,"1.84 arcseconds listed, 21.89 in the paper",https://arxiv.org/abs/2004.04132,paper
 Exoplanet.eu,angle,2MASS J2057+1406 b,0.0543,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,temperature,BD+05 4868 Ab,1.43,explained,"the paper gives the heat at noon, with no spreading",https://arxiv.org/abs/2501.05431,paper
-Exoplanet.eu,angle,[DRS2009] 1996 b,0.286,not read,,,no
+Exoplanet.eu,angle,[DRS2009] 1996 b,0.286,possible error,planets-other-line,https://arxiv.org/abs/2004.13924,paper
 Exoplanet.eu,mass,FN Lyr b,0.542,not read,,,no
 Exoplanet.eu,angle,GJ 758 b,1.99,mixed,the angle fits the 54.5 au of the first paper,https://arxiv.org/abs/0911.1127,paper
 Exoplanet.eu,mass,GU Boo (AB)b,1.73,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,orbit,GU Boo (AB)b,1.27,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,mass,HD 114082 b,0.167,mixed,the speed is of the first paper and the mass of the new one,https://arxiv.org/abs/2607.02685,paper
-Exoplanet.eu,angle,HD 154345 b,0.238,not read,,,no
+Exoplanet.eu,angle,HD 154345 b,0.238,source not found,0.0547 arcseconds listed. No orbit and distance that we saw give it,,catalog
 Exoplanet.eu,mass,HD 164922 d,2.45,possible error,planets-other-line,https://arxiv.org/abs/2005.03368,paper
-Exoplanet.eu,mass,HD 167665 b,0.469,not read,,,no
-Exoplanet.eu,mass,HD 16905 Ab,2.29,not read,,,no
-Exoplanet.eu,angle,HD 217107 b,1.3,not read,,,no
-Exoplanet.eu,angle,HD 217107 c,0.663,not read,,,no
+Exoplanet.eu,mass,HD 167665 b,0.469,possible error,planets-other-line,https://arxiv.org/abs/2508.08374,paper
+Exoplanet.eu,mass,HD 16905 Ab,2.29,mixed,"the speed is the one of Feng et al. 2022, in the table of NASA, beside a newer mass and orbit",,catalog
+Exoplanet.eu,angle,HD 217107 b,1.3,source not found,0.00498 arcseconds listed. No orbit and distance that we saw give it,,catalog
+Exoplanet.eu,angle,HD 217107 c,0.663,source not found,0.205 arcseconds listed. No orbit and distance that we saw give it,,catalog
 Exoplanet.eu,mass,HD 22946 b,0.196,explained,limits of the speed beside a mass estimated from the size,https://arxiv.org/abs/2306.04468,paper
 Exoplanet.eu,mass,HD 22946 d,0.304,explained,limits of the speed beside a mass estimated from the size,https://arxiv.org/abs/2306.04468,paper
-Exoplanet.eu,angle,HD 240237 b,0.616,not read,,,no
+Exoplanet.eu,angle,HD 240237 b,0.616,mixed,"the angle fits about 1,500 parsecs, and the row now says 933",,catalog
 Exoplanet.eu,mass,HD 30177 Ac,0.494,source not found,3.0 listed as the smallest mass; the speed is of Feng et al. 2022 and the rest of the row of a paper of 2026,,catalog
 Exoplanet.eu,angle,HD 68988 c,0.496,mixed,"the angle fits 6 au, the middle of the 5 to 7 au of the first paper",https://arxiv.org/abs/astro-ph/0611658,paper
 Exoplanet.eu,angle,HD 89839 b,1.41,possible error,planets-other-line,https://arxiv.org/abs/1012.3830,paper
@@ -445,10 +445,10 @@ Exoplanet.eu,orbit,K2-43 c,0.539,possible error,planets-solar-radii,,claim
 Exoplanet.eu,temperature,Kepler-1150 Bb,1.41,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,temperature,Kepler-1729 b,0.671,mixed,"the number is in the Kepler table, and the star is of a newer source",,sample
 Exoplanet.eu,temperature,Kepler-1772 b,0.652,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
-Exoplanet.eu,angle,Kepler-43 b,0.518,not read,,,no
+Exoplanet.eu,angle,Kepler-43 b,0.518,mixed,"the angle fits the 1,950 parsecs of the paper, and the row now has another distance",https://arxiv.org/abs/1110.5462,paper
 Exoplanet.eu,mass,Kepler-539 b,0.313,explained,"the paper prints both numbers, 0.97 Jupiters and 132.3 m/s, and they do not fit each other",https://arxiv.org/abs/1504.04625,paper
 Exoplanet.eu,temperature,Kepler-759 Ab,0.665,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
-Exoplanet.eu,orbit,Kepler-808 Ab,1.43,not read,,,no
+Exoplanet.eu,orbit,Kepler-808 Ab,1.43,possible error,planets-digits,https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html,catalog
 Exoplanet.eu,temperature,Kepler-891 b,0.659,mixed,"the number is in the Kepler table, and the star is of a newer source",,numbers
 Exoplanet.eu,angle,Kepler-8 b,0.8,mixed,"the angle fits 1317 parsecs, and the row now says 1053",,numbers
 Exoplanet.eu,orbit,Kepler-90 i,1.62,source not found,the paper prints only the orbit in star radii,https://arxiv.org/abs/1712.05044,paper
@@ -456,17 +456,17 @@ Exoplanet.eu,orbit,KIC 10916675 (AB)b,1.26,explained,the planet goes around two 
 Exoplanet.eu,orbit,KIC 2576692 (AB)b,1.26,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,angle,OGLE2-TR-L9 b,1.29,explained,the paper prints 0.0308,https://arxiv.org/abs/0812.0599,paper
 Exoplanet.eu,angle,OGLE-TR-111 b,0.705,mixed,"the angle fits 1516 parsecs, and the row now says 1068",,numbers
-Exoplanet.eu,angle,psi1 Aqr Ab,0.432,not read,,,no
+Exoplanet.eu,angle,psi1 Aqr Ab,0.432,mixed,"the angle fits 0.30 au, and the row now has 0.70",,catalog
 Exoplanet.eu,angle,Ross 458 (AB)b,0.103,possible error,planets-digits,https://arxiv.org/abs/1002.2637,paper
 Exoplanet.eu,angle,SCR J1214-2345 b,0.0981,possible error,planets-digits,https://arxiv.org/abs/2103.00144,paper
-Exoplanet.eu,temperature,SDSS J0926+3624 b,1.67,not read,,,no
+Exoplanet.eu,temperature,SDSS J0926+3624 b,1.67,source not found,"3,570 K is not in the paper that we opened, which tries 3,800 to 4,400 K",https://arxiv.org/abs/1107.1444,paper
 Exoplanet.eu,mass,TIC 149218335 b,7.19,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 149630824 b,9.6,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TIC 306736789 b,5.55,source not found,the paper is not on arXiv; another one finds five of nine at odds with Gaia,https://arxiv.org/abs/2612.37695,paper
 Exoplanet.eu,mass,TOI-139 b,318,possible error,planets-eu-earth-masses,,claim
-Exoplanet.eu,orbit,TOI-2274 b,1.56,not read,NASA has the same number in Peláez-Torres et al. 2024,,no
+Exoplanet.eu,orbit,TOI-2274 b,1.56,explained,"0.05 au is 16.91 times the size of the star. NASA has the three numbers from the same paper, whose table we did not open",,catalog
 Exoplanet.eu,mass,TOI-2379 b,0.0947,possible error,planets-single-cells,,claim
-Exoplanet.eu,temperature,TOI-248 Ab,0.621,not read,,,no
+Exoplanet.eu,temperature,TOI-248 Ab,0.621,source not found,"710 K listed, and the newest paper prints no temperature for it",https://arxiv.org/abs/2608.21560,paper
 Exoplanet.eu,mass,TOI-2537 c,0.17,possible error,planets-other-line,https://arxiv.org/abs/2412.08527,paper
 Exoplanet.eu,temperature,TOI-2580 Ab,1.42,explained,the paper prints 2410 K,https://arxiv.org/abs/2501.04383,paper
 Exoplanet.eu,orbit,TOI-262 b,1.72,explained,the paper prints an orbit that does not fit its own period and star,https://arxiv.org/abs/2301.08162,paper
@@ -476,18 +476,18 @@ Exoplanet.eu,orbit,TOI-2796 b,0.719,possible error,planets-other-line,https://ar
 Exoplanet.eu,orbit,TOI-282 b,0.796,explained,the paper prints 0.1357 au,https://arxiv.org/abs/2205.09046,paper
 Exoplanet.eu,angle,TYC 198-493-1 b,0.0624,possible error,planets-eu-wobble-angle,,claim
 Exoplanet.eu,mass,ups And Ad,2.53,source not found,"10.19 listed as the smallest mass. The speed and the period of the row give 4.03, and the true mass of McArthur et al. 2010 is 10.25",https://arxiv.org/abs/1411.1059,paper
-Exoplanet.eu,angle,UScoCTIO 66 b,0.323,not read,,,no
-Exoplanet.eu,mass,Wolf 503 b,0.0182,not read,an inclination of -2 degrees cannot be of a planet that passes in front of its star; the source was not found,,no
+Exoplanet.eu,angle,UScoCTIO 66 b,0.323,possible error,planets-other-line,https://arxiv.org/abs/astro-ph/0507453,paper
+Exoplanet.eu,mass,Wolf 503 b,0.0182,source not found,"an inclination of -2 degrees cannot be of a planet that passes in front of its star, and the paper that we opened prints none",https://arxiv.org/abs/2107.08092,paper
 Exoplanet.eu,orbit,XO-6 b,1.38,source not found,0.0742 au listed,,catalog
 Exoplanet.eu,mass,YY Gem (AB)b,1.67,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Exoplanet.eu,orbit,YY Gem (AB)b,1.28,explained,the planet goes around two stars and the row has the mass of one,,catalog
 Open Exoplanet Catalogue,orbit,HD 28109 b,0.796,explained,the paper prints 0.1357 au,https://arxiv.org/abs/2205.09046,paper
-Open Exoplanet Catalogue,orbit,HIP 70849 b,1.28,not read,,,no
-Open Exoplanet Catalogue,orbit,KOI-1860 b,0.685,not read,,,no
+Open Exoplanet Catalogue,orbit,HIP 70849 b,1.28,mixed,"10 au and 10,000 days written in 2011, when only ranges were known",,catalog
+Open Exoplanet Catalogue,orbit,KOI-1860 b,0.685,source not found,"0.0458 au listed, and the Kepler tables have 0.0658 to 0.069",,catalog
 Open Exoplanet Catalogue,orbit,OGLE2-TR-L9 b,0.746,explained,the paper prints 0.0308,https://arxiv.org/abs/0812.0599,paper
 Open Exoplanet Catalogue,orbit,TOI-198 b,1.4,explained,the paper prints an orbit that does not fit its own period and star,https://arxiv.org/abs/2301.08162,paper
 Open Exoplanet Catalogue,orbit,TOI-2076 b,0.716,possible error,planets-oec-old-radii,,claim
 Open Exoplanet Catalogue,orbit,TOI-262 b,1.72,explained,the paper prints an orbit that does not fit its own period and star,https://arxiv.org/abs/2301.08162,paper
 Open Exoplanet Catalogue,orbit,WASP-79 b,0.671,already known,"a proposal on GitHub, hirokisnd",https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/commit/8e4d24c145e1fc5c21c385065b7c9beac4e5e2c8,paper
 Open Exoplanet Catalogue,orbit,WASP-91 b,1.35,possible error,planets-digits,https://arxiv.org/abs/1701.03776,paper
-Open Exoplanet Catalogue,orbit,XO-6 b,1.51,not read,NASA has the same number in Crouzet et al. 2017,,no
+Open Exoplanet Catalogue,orbit,XO-6 b,1.51,explained,the paper prints 0.0815 au,https://arxiv.org/abs/1612.02776,paper

@@ -2,12 +2,12 @@ id: planets-digits
 module: planets
 status: possible-error
 date: 2026-12-28
-claim: 'Six planets in two catalogs have a number with one wrong digit or with the decimal point in the wrong place. In Exoplanet.eu: BEBOP-3 b, HD 134113 b, SCR J1214-2345 b, WASP-63 b and Ross 458 c. In the Open Exoplanet Catalogue: WASP-91 b.'
+claim: 'Seven planets in two catalogs have a number with one wrong digit or with the decimal point in the wrong place. In Exoplanet.eu: BEBOP-3 b, HD 134113 b, SCR J1214-2345 b, WASP-63 b, Ross 458 c and Kepler-808 b. In the Open Exoplanet Catalogue: WASP-91 b.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-28
-    detail: 'BEBOP-3 (AB)b (orbital_period 347.0 +6.2 -7.6), HD 134113 b (eccentricity 0.0891 ± 0.002), SCR J1214-2345 b (semi_major_axis 370.0), WASP-63 b (angular_distance 0.001739) and Ross 458 (AB)b (angular_distance 10.245614). Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'BEBOP-3 (AB)b (orbital_period 347.0 +6.2 -7.6), HD 134113 b (eccentricity 0.0891 ± 0.002), SCR J1214-2345 b (semi_major_axis 370.0), WASP-63 b (angular_distance 0.001739), Ross 458 (AB)b (angular_distance 10.245614) and Kepler-808 Ab (semi_major_axis 0.0166). Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Open Exoplanet Catalogue, its files on GitHub'
     url: https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue
     retrieved: 2026-12-28
@@ -36,10 +36,15 @@ data:
     url: https://arxiv.org/abs/1701.03776
     retrieved: 2026-12-28
     detail: 'Period 2.798581 ± 0.000003 days. The orbit in the same file, 0.037 au, gives about 2.8 days'
+  - source: 'Thompson et al. 2018, Kepler candidates of data release 25, in the table of NASA'
+    url: https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html
+    retrieved: 2026-12-28
+    detail: 'Table q1_q17_dr25_koi, K01300.01, koi_sma 0.0116 au. The period, the inclination, the temperature and the star of that row are the ones that the catalog lists. The other tables of the Kepler team have 0.0116 or 0.012. The period and the star give 0.0116 too'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
   - 'Not sent to the catalogs yet.'
-  - 'These are six separate slips. We count them as one find, to be careful.'
+  - 'These are seven separate slips. We count them as one find, to be careful.'
   - 'We see the numbers and not how they were typed. "One wrong digit" is how it looks from outside.'
   - 'For SCR J1214-2345 b and WASP-63 b the paper does not print the right number. We worked it out from the distance and the angle or the orbit.'
   - 'We looked for somebody who had noticed: the list of errors in papers of NASA, the proposals of the Open Exoplanet Catalogue on GitHub, and ADS, planet by planet, reading titles and searching the text of the 11 most likely papers. We found nobody. Somebody may have told the catalogs in private.'
+  - 'Kepler-808 b was added later on 28 December 2026. The same search again gave nothing about it.'

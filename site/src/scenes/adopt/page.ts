@@ -18,7 +18,6 @@ const both = (en: string, pt: string) => `<span data-l="en">${esc(en)}</span><sp
 const of = (t: Text) => both(t.en, t.pt);
 const button = (does: string, text: string, more = '') => `<button class="pill ${more}" type="button" data-do="${does}">${text}</button>`;
 const TEST = both('Test: we have already looked at these', 'Teste: estes nós já olhamos');
-const BRAND = `<a class="brand" href="${import.meta.env.BASE_URL}">Old Light</a>`;
 const HOW = both('How do we know?', 'Como sabemos?');
 
 let queue: Queue;
@@ -36,7 +35,7 @@ function show(name: string, html: string): HTMLElement {
   stage?.sleep();
   stage = undefined;
   main.dataset.step = name;
-  main.innerHTML = name === 'watch' ? html : BRAND + html;
+  main.innerHTML = html;
   scrollTo({ top: 0, behavior: 'instant' });
   const heading = main.querySelector<HTMLElement>('h1');
   if (heading && step > 1) {
@@ -112,7 +111,7 @@ function choose(): void {
 
 /* 2. Watch, and 3. answer */
 const screen = (heading: string, note: string, rest = '') => `<section class="s ex" style="--glass:${GLASS}">
-<div class="layer old">${BRAND}<div class="txt"><h1>${heading}</h1><div class="go">${rest}</div></div></div>
+<div class="layer old"><div class="txt"><h1>${heading}</h1><div class="go">${rest}</div></div></div>
 <div class="stage"><canvas aria-hidden="true"></canvas>${note ? `<p class="note">${note}</p>` : ''}</div></section>`;
 
 function play(l: Loaded, seconds: number, heading: string, note: string, ended: () => void): void {
@@ -181,8 +180,9 @@ function certificate(l: Loaded, seen: boolean): void {
 <label for="who">${both('Your name, for the certificate. It stays on this device', 'Seu nome, para a certidão. Ele fica só neste aparelho')}</label>
 <input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(who)}">
 <div class="go">${button('picture', both('Save certificate', 'Salvar certidão'))}${button('video', both('Save video', 'Salvar vídeo'))}${button('more', both('Look for another', 'Procurar outro'))}</div>
-<p>${seen ? both('You saw a dot. Now we check it. ', 'Você viu um ponto. Agora nós conferimos. ') : ''}${both('As far as we know, nobody had said if this asteroid was in these photos. A dot is a clue, not a discovery.', 'Até onde sabemos, ninguém tinha dito se este asteroide estava nestas fotos. Um ponto é uma pista, não uma descoberta.')}</p></div>`);
-  if (queue.looked) main.querySelector('.side > p')!.remove();
+<p>${seen ? both('You saw a dot. Now we test it before we say anything.', 'Você viu um ponto. Agora nós testamos antes de dizer qualquer coisa.')
+    : both('Seeing nothing is an answer too. If all five people see nothing, this asteroid goes into our list as looked for and not seen, and nobody has to look here again.', 'Não ver nada também é resposta. Se as cinco pessoas não virem nada, este asteroide entra na nossa lista como procurado e não visto, e ninguém precisa procurar aqui de novo.')}</p>
+${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this asteroid was in these photos. A dot is a clue, not a discovery.', 'Até onde sabemos, ninguém tinha dito se este asteroide estava nestas fotos. Um ponto é uma pista, não uma descoberta.')}</p>`}</div>`);
   const now = step, shown = main.querySelector('canvas')!, input = main.querySelector('input')!;
   let made = paper(l, seen, queue.looked, who, getLang());
   const draw = () => {

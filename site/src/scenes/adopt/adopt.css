@@ -1,9 +1,8 @@
 /* Adopt an asteroid. It uses the glass, the ink and the buttons of the rest of the site */
-body:has(.adopt) .bar{position:absolute}
+body:has(.adopt) :is(.bar,.brand){position:absolute;z-index:6}
+body:has(.adopt) .brand{font-family:var(--antique);font-weight:700;color:var(--silver)}
 .adopt{position:relative;min-height:100vh;min-height:100dvh;background:var(--glass)}
 .adopt .ex{height:100vh;height:100dvh}
-.adopt .brand{font-family:var(--antique);font-weight:700}
-.adopt .new .brand{font-family:var(--modern);font-weight:800}
 .adopt h1{font-family:var(--antique);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
 .adopt h1:focus-visible{outline:0}
 .adopt .big{min-width:112px;min-height:56px;border-radius:28px;font-size:20px}
@@ -34,6 +33,7 @@ body:has(.adopt) .bar{position:absolute}
 .side label{display:block;margin-top:22px;max-width:34ch}
 .side input{margin-top:8px;width:100%;max-width:420px;min-height:52px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:3px;background:var(--white);color:var(--ink);font:28px/1.2 var(--hand)}
 .side>p{margin-top:22px;max-width:46ch;font-size:15px}
+.side>p+p{margin-top:10px}
 @media(min-width:760px){
  .rocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
  .rock{padding:0 20px 18px}
@@ -43,11 +43,11 @@ body:has(.adopt) .bar{position:absolute}
  .sheetlike canvas{height:min(calc(100dvh - 116px),820px);width:auto;max-width:44vw;object-fit:contain}
 }
 @media(max-width:759px){
+ body:has(.adopt) .brand{top:18px;left:20px}
  .rock{grid-template:auto auto/42% minmax(0,1fr);column-gap:14px;padding:8px 12px 8px 0;align-content:center}
  .rock canvas{grid-row:1/3}
  .rock strong{align-self:end}
  .adopt .ex .txt{padding-right:20px;min-height:166px}
  .adopt .ex .go{margin-right:0}
  .adopt .note{top:8px}
- .adopt .brand{top:18px;left:20px}
 }

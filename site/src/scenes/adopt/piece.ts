@@ -1,13 +1,13 @@
 /** The photos of one asteroid, and their sum. Every photo is a small square with the asteroid's place in the middle. */
+import { dataUrl } from '../../shared/modules';
 import { clamp } from '../../shared/paint';
 
 export interface Piece { id: string; name: string; H: number; found: string; weights: number[]; days: string[] }
 export interface Queue { side: number; scale: number; looked: boolean; example: Piece; pieces: Piece[] }
 export interface Loaded { piece: Piece; side: number; photos: Float32Array[]; sums: Float32Array[] }
 
-const at = (file: string) => `${import.meta.env.BASE_URL}data/adopt/${file}`;
 const get = async (file: string) => {
-  const r = await fetch(at(file));
+  const r = await fetch(dataUrl('adopt', file));
   if (!r.ok) throw new Error(`${file}: ${r.status}`);
   return r;
 };

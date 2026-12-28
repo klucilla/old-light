@@ -1,7 +1,7 @@
 {
   "title": {
-    "en": "Adopt an asteroid",
-    "pt": "Adote um asteroide"
+    "en": "Adopt an asteroid | Old Light",
+    "pt": "Adote um asteroide | Old Light"
   },
   "description": {
     "en": "Choose an asteroid, watch old photos add up and say if you see a dot. As far as we know, nobody has looked for it there before.",
@@ -21,6 +21,10 @@
     {
       "en": "Five people look at each asteroid, and then it leaves the page. A dot is only a clue. We test it before we say anything, and nothing goes to an official list by itself.",
       "pt": "Cinco pessoas olham cada asteroide, e depois ele sai da página. Um ponto é só uma pista. Nós testamos antes de dizer qualquer coisa, e nada vai sozinho para uma lista oficial."
+    },
+    {
+      "en": "Seeing nothing counts as much as seeing a dot. The asteroid may be fainter than we expect, or a little off its path. If all five see nothing, it goes into our list as looked for and not seen.",
+      "pt": "Não ver nada vale tanto quanto ver um ponto. O asteroide pode ser mais fraco do que esperamos, ou estar um pouco fora do caminho. Se as cinco pessoas não virem nada, ele entra na nossa lista como procurado e não visto."
     }
   ],
   "kept": [

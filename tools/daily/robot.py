@@ -276,7 +276,8 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
     index = load(state / "index.json", {"last": None, "projects": {}})
     report = {}
-    for file in sorted(results.glob("*/result.json")):
+    # download-artifact puts each result in its own folder, except when there is only one: then it has none
+    for file in sorted([*results.glob("result.json"), *results.glob("*/result.json")]):
         r = json.loads(file.read_text(encoding="utf-8"))
         project, folder = r["project"], file.parent
         if project not in (*PROJECTS, NIGHT) or r["day"] != day or (project != NIGHT and kept(state, day, project).is_file()):

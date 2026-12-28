@@ -229,6 +229,12 @@ def ready():
             with self.assertRaisesRegex(robot.Refused, why):
                 robot.check_night(folder, NOON)
 
+    def test_a_result_that_comes_alone_has_no_folder(self):
+        story(self.root / "ready", photos__2__date=DAY)
+        alone = self.root / "alone"
+        robot.collect("worlds", self.state, alone, NOON)
+        self.assertEqual(robot.publish(self.state, alone, self.photos, NOON), {"worlds": "new"})
+
     def test_the_photos_are_one_commit_and_the_oldest_leave_first(self):
         git = lambda *a: subprocess.run(["git", "-C", str(self.root / "repo"), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
         (self.root / "repo").mkdir()

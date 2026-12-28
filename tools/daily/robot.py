@@ -85,15 +85,18 @@ def picture(path: Path, where: str) -> dict:
     return known | ({"plate": True} if look.median[0] >= 190 else {})  # black stars on white glass: the page dims it
 
 
-def claim_status(name: str, corrected=False) -> str:
+def claim_status(name: str) -> str:
     need(re.fullmatch(r"[a-z0-9-]+", name or ""), f"claim: {name!r} is not a file of claims/")
     file = ROOT / "claims" / f"{name}.yaml"
     need(file.is_file(), f"claim: there is no claims/{name}.yaml")
-    text = file.read_text(encoding="utf-8")
-    status = re.search(r"^status:\s*([a-z-]+)", text, re.M)
+    status = re.search(r"^status:\s*([a-z-]+)", file.read_text(encoding="utf-8"), re.M)
     need(status and status[1] in ("candidate", "possible-error"), f"claim: {name} is not open any more")
-    if not corrected:
-        return status[1]
+    return status[1]
+
+
+def corrected(name: str) -> str:
+    """The seal of a story about a row that a catalog corrected after our notice: the claim has to say so."""
+    text = (ROOT / "claims" / f"{name}.yaml").read_text(encoding="utf-8")
     need(re.search(r"^confirmed_by:\r?\n(?:[ -].*\n)*? +rows: *[1-9]", text, re.M), f"corrected: {name} names no catalog that corrected its rows")
     return "corrected"
 
@@ -110,7 +113,9 @@ def check(folder: Path, day: str | None = None) -> dict:
         need(raw.get("day") == day, f"day: {raw.get('day')!r}, and today is {day}")
     story = {"label": raw["label"]}
     if raw.get("claim") is not None:
-        story |= {"claim": raw["claim"], "seal": claim_status(raw["claim"], raw.get("corrected") is True)}
+        story |= {"claim": raw["claim"], "seal": claim_status(raw["claim"])}
+        if raw.get("corrected") is True:
+            story["seal"] = corrected(raw["claim"])
 
     photos = raw.get("photos")
     need(isinstance(photos, list) and [p.get("when") for p in photos if isinstance(p, dict)] == ["before", "after", "now"], "photos: three, in the order before, after, now")

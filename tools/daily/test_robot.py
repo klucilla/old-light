@@ -86,10 +86,10 @@ class OneStory(unittest.TestCase):
             (self.dir / "claims" / f"{name}.yaml").write_text(text, encoding="utf-8")
         with mock.patch.object(robot, "ROOT", self.dir):
             self.assertEqual([robot.claim_status(n) for n in files], ["possible-error"] * 3)
-            self.assertEqual(robot.claim_status("fixed", corrected=True), "corrected")
+            self.assertEqual(robot.corrected("fixed"), "corrected")
             for name in ("open", "note"):
                 with self.assertRaisesRegex(robot.Refused, "names no catalog"):
-                    robot.claim_status(name, corrected=True)
+                    robot.corrected(name)
 
     def test_dates(self):
         self.refused("go back", photos__1__date="2008")

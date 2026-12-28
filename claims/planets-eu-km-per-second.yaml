@@ -2,12 +2,12 @@ id: planets-eu-km-per-second
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Exoplanet.eu lists the wobble speed of at least three stars in metres per second with the number in kilometres per second, which makes it 1,000 times too slow.'
+claim: 'Exoplanet.eu lists the wobble speed of at least nine stars in metres per second with the number in kilometres per second, which makes it 1,000 times too slow.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'Column k of CoRoT-15 b (7.36), BD-14 3065 Ab (1.21) and WASP-59 Ab (0.1096). The planet pages show K in m/s. Exact rows in modules/planets/hunts/01-slips.csv'
+    detail: 'Column k of CoRoT-15 b (7.36), BD-14 3065 Ab (1.21), WASP-59 Ab (0.1096), TOI-2530 b (0.862), TOI-4701 b (1.915), TIC 13344668 b (4.8), HD 30774 b (5.0), Kepler-2002 b (2.0) and Gaia-15 B b (3.03). The planet pages show K in m/s. Exact rows in modules/planets/hunts/01-slips.csv'
   - source: 'Bouchy et al. 2011, CoRoT-15b'
     url: https://arxiv.org/abs/1010.0179
     retrieved: 2026-12-27
@@ -19,9 +19,25 @@ data:
   - source: 'Bonomo et al. 2017, 231 transiting planets'
     url: https://arxiv.org/abs/1704.00373
     retrieved: 2026-12-27
-    detail: 'WASP-59 b, 109.6 m/s. Read in NASA''s copy of the paper, table ps, and not in the paper itself'
+    detail: 'Table 8, WASP-59 b, 109.6 m/s'
+  - source: 'Šubjak et al. 2026'
+    url: https://arxiv.org/abs/2602.02836
+    retrieved: 2026-12-27
+    detail: 'Table A.1, TIC 52059926 (TOI-2530) 0.862, TIC 9344899 (TOI-4701) 1.915 and TIC 13344668 4.8, all in km/s'
+  - source: 'Barbato et al. 2023, CORALIE XIX'
+    url: https://arxiv.org/abs/2303.16717
+    retrieved: 2026-12-27
+    detail: 'HD 30774, 5.000 ± 0.002 km/s'
+  - source: 'Cañas et al. 2023, KOI-2513'
+    url: https://arxiv.org/abs/2302.07713
+    retrieved: 2026-12-27
+    detail: 'Table 8, Kepler-2002 b (KOI-2513), 2.0 ± 0.1 km/s'
+  - source: 'Thomas et al. 2026, Gaia-15'
+    url: https://arxiv.org/abs/2612.39110
+    retrieved: 2026-12-27
+    detail: 'Table 1, K of Gaia-15 B b, 3.03 ± 0.15 km/s. Submitted and not yet accepted'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet. HD 30774 b, Kepler-2002 b and Gaia-15 B b went as hints, because their papers had not been read for that message.'
   - 'The csv file does not name the unit of k. We took m/s from the planet pages and from the other rows.'
-  - 'Five more rows look the same, TOI-2530 b, TOI-4701 b, HD 30774 b, TIC 13344668 b and Kepler-2002 b. We did not read their sources, so they are not counted.'
-  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

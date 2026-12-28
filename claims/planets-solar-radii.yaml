@@ -1,0 +1,27 @@
+id: planets-solar-radii
+module: planets
+status: possible-error
+date: 2026-12-27
+claim: 'NASA lists the orbit of nine planets in radii of the Sun in a column that counts radii of their own star. In seven of them the slip is already in the paper, and Exoplanet.eu lists seven orbits that are too small because of it.'
+data:
+  - source: 'NASA Exoplanet Archive, table pscomppars'
+    url: https://exoplanetarchive.ipac.caltech.edu/docs/pscp_about.html
+    retrieved: 2026-12-27
+    detail: 'Column pl_ratdor of ZTF J1230-2655 b (1.4), ZTF J1828+2308 b (0.838), K2-43 b and c, K2-168 b and c, K2-198 b, c and d. Exact rows in modules/planets/hunts/01-other-quantity.csv'
+  - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
+    url: https://exoplanet.eu/catalog/csv/
+    retrieved: 2026-12-27
+    detail: 'Column semi_major_axis of the same seven K2 planets, from 17% to 46% too small'
+  - source: 'Parsons et al. 2025, two white dwarfs'
+    url: https://arxiv.org/abs/2501.14333
+    retrieved: 2026-12-27
+    detail: 'Table 2, row a, in solar radii, 1.400 and 0.838'
+  - source: 'Hedges et al. 2019, four small planets'
+    url: https://arxiv.org/abs/1907.08244
+    retrieved: 2026-12-27
+    detail: 'Table 1, row a/R*. The seven values equal the orbit in solar radii to the last digit. The radius ratios in the same table are close to the planet size in solar radii too'
+reproduce: uv run python -m planets.slips
+could_be_wrong:
+  - 'For the seven K2 planets the authors may have used another definition of a/R* that the paper does not explain.'
+  - 'The numbers of the two white dwarfs are right in the paper. Only the column is another one.'
+  - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

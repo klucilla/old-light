@@ -1,13 +1,24 @@
 claim,catalog,planet,name_in_catalog,column,listed,listed_unit,row_updated,published,published_unit,paper,url,read
 planets-eu-earth-masses,Exoplanet.eu,KMT-2023-BLG-1431L b,KMT-2023-BLG-1431L b,mass,13.5,Jupiter masses,2023-11-23,13.5,Earth masses,Bell et al. 2024,https://arxiv.org/abs/2311.13097,paper
 planets-eu-earth-masses,Exoplanet.eu,TOI-1444 c,TOI-1444 c,mass_sini,11.8,Jupiter masses,2021-05-20,11.8,Earth masses,Dai et al. 2021,https://arxiv.org/abs/2105.08844,paper
-planets-eu-earth-masses,Exoplanet.eu,Kepler-104 d,Kepler-104 Ad,mass,5.54,Jupiter masses,2026-12-24,5.54,Earth masses,Weiss et al. 2024,https://arxiv.org/abs/2304.00071,NASA's copy of the paper
+planets-eu-earth-masses,Exoplanet.eu,Kepler-104 d,Kepler-104 Ad,mass,5.54,Jupiter masses,2026-12-24,6,Earth masses,Weiss et al. 2024,https://arxiv.org/abs/2304.00071,paper
+planets-eu-earth-masses,Exoplanet.eu,TOI-139 b,TOI-139 b,mass,6.6119,Jupiter masses,2026-12-24,6.8,Earth masses,Mistry et al. 2023,https://arxiv.org/abs/2301.09865,paper
+planets-eu-earth-masses,Exoplanet.eu,55 Cnc d,55 Cnc Ad,mass_sini,0.01202,Jupiter masses,2026-12-24,3.82,Jupiter masses,Moutou et al. 2026,https://arxiv.org/abs/2510.11523,paper
 planets-eu-km-per-second,Exoplanet.eu,CoRoT-15 b,CoRoT-15 b,k,7.36,m/s,2024-09-09,7.36,km/s,Bouchy et al. 2011,https://arxiv.org/abs/1010.0179,paper
 planets-eu-km-per-second,Exoplanet.eu,BD-14 3065 b,BD-14 3065 Ab,k,1.21,m/s,2026-07-24,1.21,km/s,Šubjak et al. 2024,https://arxiv.org/abs/2403.12311,paper
-planets-eu-km-per-second,Exoplanet.eu,WASP-59 b,WASP-59 Ab,k,0.1096,m/s,2024-09-06,109.6,m/s,Bonomo et al. 2017,https://arxiv.org/abs/1704.00373,NASA's copy of the paper
-planets-oec-earth-units,Open Exoplanet Catalogue,HD 110113 b,HD 110113 b,mass,4.55,Jupiter masses,2021-01-14,4.55,Earth masses,Osborn et al. 2021,https://arxiv.org/abs/2101.04745,paper
+planets-eu-km-per-second,Exoplanet.eu,WASP-59 b,WASP-59 Ab,k,0.1096,m/s,2024-09-06,109.6,m/s,Bonomo et al. 2017,https://arxiv.org/abs/1704.00373,paper
+planets-eu-km-per-second,Exoplanet.eu,TOI-2530 b,TOI-2530 b,k,0.862,m/s,2026-03-29,0.862,km/s,Šubjak et al. 2026,https://arxiv.org/abs/2602.02836,paper
+planets-eu-km-per-second,Exoplanet.eu,TOI-4701 b,TOI-4701 b,k,1.915,m/s,2026-03-29,1.915,km/s,Šubjak et al. 2026,https://arxiv.org/abs/2602.02836,paper
+planets-eu-km-per-second,Exoplanet.eu,TIC 13344668 b,TIC 13344668 b,k,4.8,m/s,2026-02-04,4.8,km/s,Šubjak et al. 2026,https://arxiv.org/abs/2602.02836,paper
+planets-eu-km-per-second,Exoplanet.eu,HD 30774 b,HD 30774 b,k,5.0,m/s,2024-06-20,5.000,km/s,Barbato et al. 2023,https://arxiv.org/abs/2303.16717,paper
+planets-eu-km-per-second,Exoplanet.eu,Kepler-2002 b,Kepler-2002 b,k,2.0,m/s,2025-09-25,2.0,km/s,Cañas et al. 2023,https://arxiv.org/abs/2302.07713,paper
+planets-eu-km-per-second,Exoplanet.eu,Gaia-15 B b,Gaia-15 B b,k,3.03,m/s,2026-12-24,3.03,km/s,Thomas et al. 2026,https://arxiv.org/abs/2612.39110,paper
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-451 d,TOI-451 d,radius,4.03,Jupiter radii,2021-01-15,4.07,Earth radii,Newton et al. 2021,https://arxiv.org/abs/2102.06049,paper
-planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,TOI-2076 c,radius,4.438,Jupiter radii,2021-07-13,4.438,Earth radii,Hedges et al. 2021,https://arxiv.org/abs/2111.01311,paper
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,TOI-2076 c,radius,4.438,Jupiter radii,2021-07-13,3.38,Earth radii,Hedges et al. 2022 (erratum),https://doi.org/10.3847/1538-3881/ac4477,paper
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-1411 b,TOI-1411 b,radius,1.36,Jupiter radii,2022-01-30,1.36,Earth radii,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
 planets-oec-star-temperature,Open Exoplanet Catalogue,Qatar-3 b,Qatar-3 b,temperature,6007,K,2016-09-18,1681,K,Alsubai et al. 2017,https://arxiv.org/abs/1606.06882,paper
 planets-oec-star-temperature,Open Exoplanet Catalogue,TOI-2236 b,TOI-2236 b,temperature,6248,K,2022-05-24,1688,K,Yee et al. 2022,https://arxiv.org/abs/2205.09728,paper
+planets-single-cells,Exoplanet.eu,TOI-677 b,TOI-677 b,k,0.2,m/s,2024-02-13,112.9,m/s,Hu et al. 2024,https://arxiv.org/abs/2402.07346,paper
+planets-single-cells,Exoplanet.eu,TOI-2379 b,TOI-2379 b,k,10002.0,m/s,2024-08-30,1002.5,m/s,Bryant et al. 2024,https://arxiv.org/abs/2409.01239,paper
+planets-single-cells,Exoplanet.eu,TOI-402 Ab,TOI-402 Ab,temp_calculated,3109.0,K,2025-02-11,1006,K,Dumusque et al. 2019,https://arxiv.org/abs/1903.05419,paper
+planets-single-cells,Open Exoplanet Catalogue,TOI-2445 b,TOI-2445,star temperature,333,K,,3333,K,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper

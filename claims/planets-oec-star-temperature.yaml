@@ -15,10 +15,10 @@ data:
   - source: 'Yee et al. 2022, ten hot Jupiters'
     url: https://arxiv.org/abs/2205.09728
     retrieved: 2026-12-27
-    detail: 'Planet TOI-2236 b, 1688 K. The 6248 K of the star was read in NASA''s copy of the paper'
+    detail: 'Planet TOI-2236 b, 1688 K, and its star, 6248 K'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
   - 'Exoplanet.eu, which both files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'The temperatures in the papers are calculated and not measured. They assume that the planet reflects nothing, but no way of calculating them gives the temperature of the star.'
-  - 'The project keeps its issue list closed on GitHub, so there is no public place where a report would show.'
-  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. One broad ADS query had 56 results and we did not open them, so somebody may have said it before.'
+  - 'Issues and pull requests are switched off on the GitHub page of the catalog, but the proposed corrections are still in the data of the repository. We searched all of them on 27 December 2026 and none touches these rows.'
+  - 'We searched ADS, the two Exo-MerCat papers and Exo-MerCat''s list of replacements, and found no report of these rows. We also went through the 56 results of one broad ADS query. We searched the full text of 48, and had only the title of the other 8, about instruments, disks and other subjects.'

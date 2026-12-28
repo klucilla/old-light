@@ -28,8 +28,7 @@ function baseline(layer: HTMLElement): number {
   return y;
 }
 
-const today = document.querySelector<HTMLElement>('.today');
-if (today) initToday(today);
+initToday(document.body); // also the button of the first screen, which may say "today"
 
 const opening = mountStage({
   section: hero,

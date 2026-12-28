@@ -13,6 +13,8 @@ test('the home page tells one story of the day in full, and leads to the others'
   await at(page, `${DAY}T15:00:00Z`);
   await page.goto('?lang=pt');
   await expect(page.locator('#today h2').first()).toHaveText('Hoje, 29 de dezembro', { useInnerText: true });
+  await expect(page.locator('.more-today h3')).toHaveText('Também hoje', { useInnerText: true });
+  await expect(page.locator('.hero .do a:last-child').first()).toHaveText('Ver a novidade de hoje', { useInnerText: true });
   await expect(page.locator('#today .collected')).toHaveText(/^Última coleta: 29 de dezembro/, { useInnerText: true });
   const story = page.locator('.day-story');
   await expect(story).toHaveCount(1);

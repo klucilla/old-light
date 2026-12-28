@@ -132,7 +132,7 @@ for (const path of [...PAGES, 'today/', 'adopt/'])
       const all = await bar(page);
       all.forEach((x, i) => {
         expect(x.height).toBeGreaterThanOrEqual(36);
-        if (i) expect(x.left).toBeGreaterThan(all[i - 1]!.right);
+        if (i) expect(x.left - all[i - 1]!.right).toBeGreaterThanOrEqual(8); // two words, and not one phrase
       });
       expect(all.at(-1)!.right).toBeLessThanOrEqual(await page.evaluate(() => document.documentElement.clientWidth));
       expect(new Set(all.map((x) => Math.round(x.top + x.height / 2))).size).toBe(1); // one line

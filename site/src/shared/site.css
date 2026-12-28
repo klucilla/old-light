@@ -55,6 +55,11 @@ button{font:inherit;cursor:pointer}
  .top .brand{font-size:18px}
  .top .join{padding:0 10px}
 }
+@media(max-width:339px){
+ .top a,.top button{font-size:14px}
+ .top .brand{font-size:17px}
+ .top .lang{min-width:24px}
+}
 
 /* The question on a card, and the sentence under the picture on a phone: ink on the glass plate, clear of the band.
    On wide screens the sentence lies on the picture, once for each side. */

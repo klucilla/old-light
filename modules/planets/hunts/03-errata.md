@@ -128,10 +128,11 @@ Compared on 28 December 2026 with `planets/old_numbers.py`, in the files of 27 D
 | Kepler-538 b | distance to the star, au | 0.4669 | 0.3548 |
 | TOI-1408 b | period, days | 4.4247110 | 4.4247173 |
 
+- **Still there on 28 December 2026,** in the files of the catalog on GitHub.
 - **Kepler-538 b** is a change of 24%.
 - **TOI-1408 b** is a change of half a second. It counts because the new period is 3.9 times the error away from the old one.
 - **NASA does not count.** It has the same two old numbers, but in rows that are not the first any more: it shows a newer paper for both planets. The rule leaves those rows out. Our first text counted them, and that was wrong.
-- **Nobody noticed, as far as we looked.** The two are not in NASA's list of errors in papers or in the proposals of the Open Exoplanet Catalogue on GitHub. On ADS, the only papers with the old numbers are the paper itself and its erratum. No paper there names the Open Exoplanet Catalogue together with one of the two planets.
+- **Nobody noticed, as far as we looked.** The two are not in NASA's list of errors in papers or in the proposals of the Open Exoplanet Catalogue on GitHub. On ADS, a search for the two planets with the old numbers or the word "erratum" gave back only the erratum of Kepler-538 b and the paper of TOI-1408 b. No paper there names the Open Exoplanet Catalogue together with one of the two planets.
 - **Already known: TOI-2048 b.** Exoplanet.eu and the Open Exoplanet Catalogue have the old size, 2.06 Earths, and the erratum says 2.61. But NASA wrote the new size in its [list of errors in papers](https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html), told by the authors. So by the rule it does not count, and the credit is theirs.
 - **Answer key:** the four sizes of TOI-2076 and TOI-1807 were found again in the Open Exoplanet Catalogue. The first run missed TOI-2076 c, because that catalog has 4.438 Earths in a column of Jupiters. The program now looks for the number without conversion too.
 - **Old, small change:** 16 cells of TOI-1408 b, Kepler-1704 b and WASP-12 b.

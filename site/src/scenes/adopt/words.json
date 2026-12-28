@@ -90,6 +90,21 @@
     },
     {
       "label": {
+        "en": "Risk list we left out (Sentry, NASA/JPL)",
+        "pt": "Lista de risco que deixamos de fora (Sentry, NASA/JPL)"
+      },
+      "url": "https://cneos.jpl.nasa.gov/sentry/",
+      "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 27. Sentry API. https://ssd.jpl.nasa.gov"
+    },
+    {
+      "label": {
+        "en": "Risk list we left out (NEO Coordination Centre, ESA)",
+        "pt": "Lista de risco que deixamos de fora (NEO Coordination Centre, ESA)"
+      },
+      "url": "https://neo.ssa.esa.int/risk-list"
+    },
+    {
+      "label": {
         "en": "The rule, and the test with ten asteroids",
         "pt": "A regra, e o teste com dez asteroides"
       },

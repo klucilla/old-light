@@ -1,0 +1,27 @@
+{
+ "find-yourself": {
+  "before": { "url": "https://images-assets.nasa.gov/image/as17-148-22727/as17-148-22727~medium.jpg", "of": 1280, "box": [65, 73, 1215, 1223] },
+  "after": { "url": "https://images-assets.nasa.gov/image/PIA23645/PIA23645~orig.jpg", "of": 1920, "box": [951, 797, 1331, 1177] },
+  "now": { "url": "https://images-assets.nasa.gov/image/PIA17171/PIA17171~orig.jpg", "of": 838, "box": [238, 130, 838, 730] }
+ },
+ "rings-gone": {
+  "before": { "url": "https://cdn.esahubble.org/archives/images/large/opo9525a.jpg", "of": 600, "box": [-60, -195, 660, 525], "clear": [[0, 262, 160, 326, 20, 240], [0, 327, 600, 750, 20, 240]] },
+  "after": { "url": "https://cdn.esahubble.org/archives/images/large/opo9525a.jpg", "of": 600, "box": [57, 245, 537, 725], "clear": [[0, 0, 600, 331, 20, 400], [0, 575, 165, 610, 20, 550], [0, 645, 600, 750, 20, 550]] },
+  "now": { "url": "https://cdn.esawebb.org/archives/images/large/weic2606e.jpg", "of": 1313, "box": [-50, -50, 1360, 1360], "clear": [[0, 0, 1313, 180, 1200, 250]] }
+ },
+ "black-ball-on-the-sun": {
+  "before": { "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/1882_transit_of_venus.jpg", "of": 1280, "box": [330, 0, 880, 440] },
+  "after": { "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001750/GSFC_20171208_Archive_e001750~orig.jpg", "of": 1024, "box": [350, 0, 990, 512] },
+  "now": { "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e001744/GSFC_20171208_Archive_e001744~orig.jpg", "of": 1920, "box": [230, 0, 1090, 688] }
+ },
+ "count-the-worlds": {
+  "before": { "url": "https://cdn.esahubble.org/archives/images/large/opo1129b.jpg" },
+  "after": { "url": "https://cdn.esahubble.org/archives/images/large/opo1129c.jpg", "of": 1032, "box": [116, 116, 916, 916] },
+  "now": { "url": "https://cdn.esawebb.org/archives/images/large/weic2504a.jpg", "of": 718, "box": [-30, 50, 570, 650], "clear": [[110, 275, 146, 284, 40, 40], [146, 266, 166, 296, 40, 40], [425, 215, 462, 221, 40, 40], [462, 204, 488, 232, 40, 40], [423, 300, 460, 306, 40, 40], [460, 291, 486, 316, 40, 40], [384, 357, 420, 363, 40, 40], [420, 345, 535, 378, 40, 40], [474, 412, 512, 418, 40, 40], [512, 401, 536, 430, 40, 40]] }
+ },
+ "doughnut": {
+  "before": { "plate": [212.0423, -41.3979], "taken": "1995-06", "ring": 40 },
+  "after": { "url": "https://cdn.eso.org/images/large/eso1821a.jpg", "of": 2000, "box": [0, -130, 1960, 1830] },
+  "now": { "url": "https://cdn.eso.org/images/large/eso2111b.jpg", "of": 2192, "box": [250, 240, 1950, 1940] }
+ }
+}

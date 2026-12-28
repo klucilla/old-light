@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1998",
+   "phrase": {
+    "en": "In 1998, this photo showed only a mess of light.",
+    "pt": "Em 1998, esta foto só mostrava uma bagunça de luz."
+   },
+   "alt": {
+    "en": "A large white stain with orange rays on a purple background.",
+    "pt": "Uma mancha branca grande com raios laranja em um fundo roxo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo1129b/",
+    "credit": "NASA, ESA, and R. Soummer (STScI)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1998",
+   "phrase": {
+    "en": "The same photo, cleaned years later. There were worlds in it.",
+    "pt": "A mesma foto, limpa anos depois. Havia mundos nela."
+   },
+   "alt": {
+    "en": "The same place, dark. Three small orange and pink dots appear around the middle.",
+    "pt": "O mesmo lugar, escuro. Três pontinhos laranja e rosa aparecem em volta do meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo1129c/",
+    "credit": "NASA, ESA, and R. Soummer (STScI)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-11-05",
+   "phrase": {
+    "en": "The same star, with a new telescope. The little star is a drawing.",
+    "pt": "A mesma estrela, com um telescópio novo. A estrelinha é um desenho."
+   },
+   "alt": {
+    "en": "Colored balls of light in the dark, around the drawing of a small white star.",
+    "pt": "Bolinhas de luz coloridas no escuro, em volta do desenho de uma estrelinha branca."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2504a/",
+    "credit": "NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How many worlds can you see around this star?",
+  "pt": "Quantos mundos você vê em volta desta estrela?"
+ },
+ "how": [
+  {
+   "en": "Four. The blue one, on the left, is the hardest to see. They are giant planets of another sun, HR 8799, about 130 light years from us. It is very rare to see planets of other suns in a photo: almost all of them we only know by what they do to the light of the star.",
+   "pt": "Quatro. O azul, à esquerda, é o mais difícil de ver. São planetas gigantes de outro sol, HR 8799, a cerca de 130 anos-luz de nós. É muito raro ver em foto os planetas de outros sóis: quase todos a gente só conhece pelo que fazem com a luz da estrela."
+  },
+  {
+   "en": "The Hubble telescope photographed three of them in 1998, and nobody noticed. They were found from the ground, in photos of 2007 and 2008. Then astronomers went back to the old photo, removed the light of the star by computer, and there they were.",
+   "pt": "O telescópio Hubble fotografou três deles em 1998, e ninguém notou. Eles foram achados daqui do chão, em fotos de 2007 e 2008. Aí os astrônomos voltaram à foto velha, tiraram a luz da estrela com o computador, e lá estavam eles."
+  },
+  {
+   "en": "The photos are real, in a light that our eyes do not see, so the colors were chosen. The two telescopes were not turned the same way. In the last one the light of the star was covered, and the drawing marks its place. We cut the photos and erased the letters of the last one. License: CC BY 4.0.",
+   "pt": "As fotos são reais, em uma luz que o olho não vê, então as cores foram escolhidas. Os dois telescópios não estavam virados do mesmo jeito. Na última, a luz da estrela foi tampada, e o desenho marca o lugar dela. Nós cortamos as fotos e apagamos as letras da última. Licença: CC BY 4.0."
+  }
+ ]
+}

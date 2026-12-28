@@ -1,0 +1,77 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1994-12",
+   "phrase": {
+    "en": "Everybody knows Saturn by its rings.",
+    "pt": "Todo mundo conhece Saturno pelos anéis."
+   },
+   "alt": {
+    "en": "Saturn in black and white, with its wide rings tilted.",
+    "pt": "Saturno em preto e branco, com os anéis largos e inclinados."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9525a/",
+    "credit": "Reta Beebe (New Mexico State University), D. Gilmore, L. Bergeron (STScI), NASA/ESA, Amanda S. Bosh (Lowell Observatory), Andrew S. Rivkin (Univ. of Arizona/LPL), the HST High Speed Photometer Instrument Team (R.C. Bless, PI), and NASA/ESA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1995-05-22",
+   "phrase": {
+    "en": "A few months later, only a thin line was left.",
+    "pt": "Poucos meses depois, só sobrou uma linha fina."
+   },
+   "alt": {
+    "en": "The same planet without rings. A thin line crosses it from side to side.",
+    "pt": "O mesmo planeta sem os anéis. Uma linha fina passa por ele de lado a lado."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9525a/",
+    "credit": "Reta Beebe (New Mexico State University), D. Gilmore, L. Bergeron (STScI), NASA/ESA, Amanda S. Bosh (Lowell Observatory), Andrew S. Rivkin (Univ. of Arizona/LPL), the HST High Speed Photometer Instrument Team (R.C. Bless, PI), and NASA/ESA"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-08-22",
+   "phrase": {
+    "en": "They came back. And here they were getting thin again.",
+    "pt": "Eles voltaram. E aqui já estavam ficando finos de novo."
+   },
+   "alt": {
+    "en": "Saturn in color, yellow and cream, with very narrow white rings.",
+    "pt": "Saturno colorido, amarelo e creme, com anéis brancos bem estreitos."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esawebb.org/images/weic2606e/",
+    "credit": "NASA, ESA, A. Simon (NASA-GSFC), M. Wong (University of California); Image Processing: J. DePasquale (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where did the rings of Saturn go?",
+  "pt": "Para onde foram os anéis de Saturno?"
+ },
+ "how": [
+  {
+   "en": "Nowhere. The rings are very wide and very thin, like a sheet of paper. In May 1995 we saw them exactly from the side, and a sheet of paper seen from the side almost disappears.",
+   "pt": "Para lugar nenhum. Os anéis são muito largos e muito finos, como uma folha de papel. Em maio de 1995 nós os vimos bem de lado, e uma folha de papel vista de lado quase some."
+  },
+  {
+   "en": "This happens about every 15 years, because Saturn is tilted and takes 29 years to go around the Sun. The main rings are about 10 meters thick in most places.",
+   "pt": "Isso acontece a cada 15 anos, mais ou menos, porque Saturno é inclinado e leva 29 anos para dar a volta no Sol. Os anéis principais têm cerca de 10 metros de grossura na maior parte."
+  },
+  {
+   "en": "The three photos are real, from the Hubble telescope. We cut each one and covered the dates that were written on them. License of the photos: CC BY 4.0.",
+   "pt": "As três fotos são reais, do telescópio Hubble. Nós cortamos cada uma e cobrimos as datas que estavam escritas nelas. Licença das fotos: CC BY 4.0."
+  }
+ ]
+}

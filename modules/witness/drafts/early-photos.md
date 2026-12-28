@@ -18,4 +18,12 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 
 **Before sending:** ask the ZTF forced photometry service for the same three positions, and compare. It needs an account, so it is the owner's step.
 
-**Second measurement, recorded on 28 December 2026.** The project measured the three supernovas again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. The numbers of that second measurement are not in this repository. It is the same project and the same photos, so do not present it as an independent confirmation.
+**Second measurement, recorded on 28 December 2026.** The project measured the three supernovas again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. It is the same project and the same photos, so do not present it as an independent confirmation.
+
+| Supernova | Exposure | Signal over noise | Earlier exposure | Signal over noise there |
+| --- | --- | --- | --- | --- |
+| SN 2021qvv | 20210622192593 | 40.1 | 20210620214676 | -0.6 |
+| SN 2021smj | 20210707215405 | 12.8 | 20210701187801 | 1.5 |
+| SN 2024ahv | 20240114525150 | 12.7 | 20240110570961 | 1.3 |
+
+Aperture with a radius equal to the seeing, and 300 empty spots in each photo. No empty spot is above the signal.

@@ -17,10 +17,11 @@ checks:
   - date: 2026-12-28
     what: >-
       A second measurement by this project, made separately, on the same photos in the ZTF archive. The star is at the right
-      place, and a photo from days before does not show it.
+      place, with a signal of 12.8 times the noise in exposure 20210707215405. The earlier exposure 20210701187801 does not show it (1.5).
+      Aperture with a radius equal to the seeing, and 300 empty spots in each photo. No empty spot is above the signal.
     limits: >-
-      Same project and same photos, so it does not count as confirmed by other people. This file got the result without the
-      numbers, so it cannot be reproduced from here.
+      Same project and same photos, so it does not count as confirmed by other people. The code of this
+      second measurement is not in this repository.
 could_be_wrong:
   - The gain is less than two hours, on the same night. Any telescope that looked earlier that night would beat it
   - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

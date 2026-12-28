@@ -2,12 +2,12 @@ id: planets-eu-wobble-angle
 module: planets
 status: possible-error
 date: 2026-12-27
-claim: 'Exoplanet.eu lists, as the distance in the sky between 17 companions and their stars, the size of the small wobble of the star, and in five of them it is another 10 times too small.'
+claim: 'Exoplanet.eu lists, as the distance in the sky between 18 companions and their stars, the size of the small wobble of the star, and in five of them it is another 10 times too small.'
 data:
   - source: 'Exoplanet.eu, the Extrasolar Planets Encyclopaedia, csv of the whole catalog'
     url: https://exoplanet.eu/catalog/csv/
     retrieved: 2026-12-27
-    detail: 'Column angular_distance of 17 rows, from 0.00011 to 0.0027 arcseconds. Exact rows in modules/planets/hunts/01-other-quantity.csv'
+    detail: 'Column angular_distance of 18 rows, from 0.00011 to 0.0027 arcseconds. Exact rows in modules/planets/hunts/01-other-quantity.csv'
   - source: 'Exoplanet.eu, readme'
     url: https://exoplanet.eu/readme/
     retrieved: 2026-12-27
@@ -24,9 +24,13 @@ data:
     url: https://arxiv.org/abs/2609.08590
     retrieved: 2026-12-27
     detail: 'HD 30246, wobble 1.6000 and orbit 40.4 milliarcseconds'
+  - source: 'Fitzmaurice et al. 2023, LHS 1610 b'
+    url: https://arxiv.org/abs/2310.07827
+    retrieved: 2026-12-28
+    detail: 'Wobble 1.294 thousandths of an arcsecond. The orbit and the distance of the row, 0.0563 au and 9.9 parsecs, give 5.7'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
-  - 'Sent to the catalog on 27 December 2026, no answer yet.'
-  - 'For HD 30246 one paper gives both numbers. For the other 16 we worked out the separation from the orbit and the distance in the same row.'
+  - '17 of the rows were sent to the catalog on 27 December 2026, with no answer yet. LHS 1610 b was found on 28 December and was not sent.'
+  - 'For HD 30246 one paper gives both numbers. For the other 17 we worked out the separation from the orbit and the distance in the same row.'
   - 'The catalog may have chosen to store the wobble in this column. Its own readme says otherwise.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

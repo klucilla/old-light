@@ -180,28 +180,36 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv` has 492 rows:
 
-| Verdict | Flags | In a claim already | From a paper | From the rows of the catalogs | From the numbers alone |
+| Verdict | Flags | In an older claim | From a paper | From the rows of the catalogs | From the numbers alone |
 | --- | --- | --- | --- | --- | --- |
-| Possible error | 48 | 25 | 22 | 1 | 0 |
+| Possible error | 45 | 25 | 20 | 0 | 0 |
 | Mixed papers | 204 | 0 | 4 | 9 | 191 |
-| Explained | 138 | 0 | 36 | 10 | 92 |
+| Explained | 140 | 0 | 38 | 10 | 92 |
 | Already known | 20 | 0 | 1 | 0 | 19 |
-| Source of the number not found | 21 | 0 | 18 | 3 | 0 |
+| Source of the number not found | 22 | 0 | 19 | 3 | 0 |
 | Not read | 61 | 0 | 0 | 0 | 0 |
 
 **Most of these were not read in a paper.** The last column is a program, `planets/verdicts.py`. It says "mixed" when the row joins numbers of different papers, or when an angle fits an older orbit or an older distance of the planet. It says "explained" when the Kepler table fits the orbit apart from the star. A slip could still hide there. The column `read` of each row says where its verdict came from.
 
 **Flags that look like a digit, a decimal point or a unit came first.** 66 of the 629 have that look, and 12 were in the first pass. Of the other 54, 17 were settled with a paper, a claim or the catalogs, and 37 with the numbers alone. All the 37 are orbits in star radii at NASA, or the distance of the TESS catalog.
 
-**One rule for "possible error".** The paper has to show which number of the row is wrong, and we have to know what the listed number is: another quantity, another planet, a digit or a decimal point. When the paper shows another number and we do not know where the listed one came from, it is "source not found". That is the case of PPL 15 b, 2MASS J1839+4424 b, upsilon Andromedae d, HIP 12961 b and HAT-P-34 b. For WASP-63 b nobody opened a paper: the angle is ten times what the orbit and the distance of the same row give.
+**One rule for "possible error".** The paper has to show which number of the row is wrong, and we have to know what the listed number is: another quantity, another planet, a digit or a decimal point. When the paper shows another number and we do not know where the listed one came from, it is "source not found". That is the case of PPL 15 b, 2MASS J1839+4424 b, upsilon Andromedae d, HIP 12961 b, HAT-P-34 b and the star of HD 41004 Bb.
 
-**22 planets with a new possible error**, in `01-rest-errors.csv`, with what the paper prints (`published`) and the same number in the unit of the catalog (`expected`, sometimes our sum). Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
+**19 planets with a new possible error**, read again on 28 December 2026 and now in three claims:
 
+- [planets-digits](../../../claims/planets-digits.yaml): six planets with one wrong digit or with the decimal point in the wrong place.
+- [planets-other-line](../../../claims/planets-other-line.yaml): 12 planets with a number of another planet or of another quantity.
+- [planets-eu-wobble-angle](../../../claims/planets-eu-wobble-angle.yaml) grew from 17 to 18 rows, with LHS 1610 b.
+
+Kepler-538 b is one more flag, and it is in [hunt 3](03-errata.md).
+
+- **Two left the list.** WASP-3 Ab (2850 K) and HAT-P-26 b (590 K) have in Exoplanet.eu a number that is in the paper. One is the temperature of the light that arrives, and the other was read in the air of the planet. The [readme](https://exoplanet.eu/readme/) of the catalog describes the column as the temperature that the authors calculate from a model, so both may be there on purpose.
+- **A proof that does not need the paper.** For 18 of the 19 planets, other numbers of the same row already show that something is wrong. The sums are in `tests/test_slips.py`. The other one is HD 89839 b. In many rows the error bar is a proof too: it is the one of the paper, beside another value.
 - **A digit or a decimal point:** BEBOP-3 (AB)b has a period of 347 days, and the paper has 547. WASP-91 b has 1.798581, and the paper has 2.798581. HD 134113 b has an eccentricity of 0.0891, and the paper has 0.891. SCR J1214-2345 b has an orbit of 370 au, and the 3.5 arcseconds of the paper give about 37.
 - **HD 164922 d is not only a slip of the catalog.** A table of [Rosenthal et al. 2021](https://arxiv.org/abs/2105.11583) prints the numbers of planet e with the letter d. Another table of the same paper has them with the letter e.
-- **Still there on 28 December 2026:** all the rows of Exoplanet.eu and of the Open Exoplanet Catalogue. The one of NASA was seen in the file of 27 December.
+- **Still there on 28 December 2026:** all the rows, in the three catalogs. They were read twice from the disk, and once more in the copy that the catalog diary made that day.
 - **Errata:** Crossref has none for the papers that we could look up.
-- **Before any claim or message:** ADS was not asked about these planets one by one.
+- **Did somebody see it before?** We asked ADS about each planet, together with the names of the catalogs, on 28 December 2026. Only the titles were read, and at most the first 12 answers of each. Eleven of those papers use the catalogs, and we searched their text for words like "wrong" and "typo" next to our planets. Nothing. The list of errors in papers of NASA and the proposals of the Open Exoplanet Catalogue have nothing either. The Issues of that catalogue are turned off. Somebody may have told the catalogs in private.
 
 ### Already known
 

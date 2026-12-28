@@ -28,11 +28,12 @@ def test_every_flag_has_a_verdict() -> None:
     assert set(flags) <= first | rest
 
 
-def test_the_new_possible_errors_say_what_the_listed_number_is() -> None:
-    errors = rows("01-rest-errors.csv")
-    found = {r["planet"] for r in rows("01-sources-rest.csv") if r["verdict"] == "possible error"}
-    assert {r["planet"] for r in errors} <= found
-    assert all(r["seems_to_be"] and r["listed"] != r["expected"] for r in errors)
+def test_every_possible_error_is_in_a_claim() -> None:
+    tables = rows("01-slips.csv") + rows("01-other-quantity.csv")
+    claims = {(r["catalog"], r["claim"]) for r in tables}
+    for r in rows("01-sources-rest.csv"):
+        if r["verdict"] == "possible error":
+            assert (r["catalog"], r["note"]) in claims, r["planet"]
 
 
 def test_a_verdict_without_a_paper_says_so() -> None:

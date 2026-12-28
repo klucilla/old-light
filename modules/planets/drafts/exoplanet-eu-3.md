@@ -1,0 +1,38 @@
+# Third message to Exoplanet.eu
+
+**Draft, not sent.** Only the owner of the project sends it. Two messages went out on 27 December 2026 (`exoplanet-eu.md` and `exoplanet-eu-2.md`). It may be better to wait for an answer to those. Every row was read again in the catalog and in the paper on 28 December 2026. They have to be read once more on the day it goes out.
+
+---
+
+**Subject:** Re: 11 rows in the catalogue where the unit seems to be wrong
+
+Hello,
+
+This is my last list for now. It adds 16 values in 15 rows to my two messages of 27 December. They are in your file of 28 December 2026.
+
+| Planet | Column | Listed | Paper |
+| --- | --- | --- | --- |
+| BEBOP-3 (AB)b | orbital_period | 347.0 | 547.0 +6.2 -7.6 days, [Baycroft et al. 2025](https://arxiv.org/abs/2506.14615) |
+| HD 134113 b | eccentricity | 0.0891 | 0.891 ± 0.002, [Wilson et al. 2016](https://arxiv.org/abs/1602.02749) |
+| SCR J1214-2345 b | semi_major_axis | 370.0 | 3.5 arcseconds at 10.77 parsecs, which is about 37 au, [Scholz 2021](https://arxiv.org/abs/2103.00144) |
+| WASP-63 b | angular_distance | 0.001739 | 0.0574 au at 330 parsecs, which is 0.000174 arcseconds, [Hellier et al. 2012](https://arxiv.org/abs/1204.5095) |
+| Ross 458 (AB)b | angular_distance | 10.245614 | 102 arcseconds, [Goldman et al. 2010](https://arxiv.org/abs/1002.2637) |
+| HD 164922 d | semi_major_axis | 0.12292 | 0.103 ± 0.001 au, [Benatti et al. 2020](https://arxiv.org/abs/2005.03368). Planet e has 0.2292 |
+| HD 164922 d | mass_sini | 0.0331 | 4 ± 1 Earth masses, same paper. The 0.0331 is planet e. One table of [Rosenthal et al. 2021](https://arxiv.org/abs/2105.11583) prints both numbers with the letter d |
+| TOI-2537 c | mass_sini | 1.3 | 7.23 +0.52 -0.45 Jupiter masses, [Heidari et al. 2025](https://arxiv.org/abs/2412.08527). Planet b has 1.307 |
+| HD 219134 c | mass_sini | 0.004754 | 4.36 ± 0.22 Earth masses, [Gillon et al. 2017](https://arxiv.org/abs/1703.01430). The 0.004754 is 1.511 / 317.8, and 1.511 is the radius in Earths |
+| TOI-5734 b | k | 20.2 | 3.9 ± 1.1 m/s, [Filomeno et al. 2026](https://arxiv.org/abs/2602.18108). The 20.2 is the surface gravity |
+| TOI-2796 b | semi_major_axis | 0.04089 | 0.0569 au, [Yee et al. 2023](https://arxiv.org/abs/2210.15473). The 0.04089 is the duration of the ingress, in days |
+| WASP-13 b | k | 137.7 | 56.89 m/s, [Sicilia et al. 2026](https://arxiv.org/abs/2610.12677). The 137.7 km/s is the planet |
+| PSR J1555-2908 b | k | 397.0 | 397 ± 4 km/s, of the companion and not of the pulsar, [Kennedy et al. 2022](https://arxiv.org/abs/2202.05111) |
+| G 123-45 b | k | 209.03 | 7.388 ± 0.017 km/s, [Winters et al. 2020](https://arxiv.org/abs/2004.11225). The minimum mass ratio is 0.20903 |
+| HD 89839 b | star_distance | 17.65 | 57 ± 2 parsecs, [Moutou et al. 2011](https://arxiv.org/abs/1012.3830). The parallax is 17.65 mas |
+| LHS 1610 b | angular_distance | 0.001294 | 1.294 mas is the wobble of the star, [Fitzmaurice et al. 2023](https://arxiv.org/abs/2310.07827). The orbit and the distance of the row give 0.0057 arcseconds |
+
+We may be missing a source that you used. If so, please tell us and we will correct our notes.
+
+The project is at [https://github.com/klucilla/old-light](https://github.com/klucilla/old-light). These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.
+
+Best regards,  
+Klauber Lucilla  
+ORCID 0009-0002-4519-5457

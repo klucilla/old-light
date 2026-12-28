@@ -8,7 +8,7 @@ import './adopt.css';
 import { GLASS, paper, toFile } from './paper';
 import { load, loadQueue, lot, open, type Loaded, type Piece, type Queue } from './piece';
 import { compare, inWords } from './size';
-import { answer, done, flush, mine, taught, teach } from './store';
+import { answer, flush, mine, said, taught, teach, type Said } from './store';
 import { watch } from './watch';
 import words from './words.json';
 
@@ -22,6 +22,17 @@ const HOW = both('How do we know?', 'Como sabemos?');
 
 let queue: Queue;
 let taken: string[] = [];
+let looks: Said['looks'];
+const hear = (s: Said) => {
+  taken = [...new Set([...taken, ...s.done])];
+  looks = s.looks ?? looks;
+};
+/** How many people have already looked. Nothing, when the server did not say. */
+const people = (p: Piece, first: string) => {
+  if (!looks || queue.looked) return '';
+  const n = looks[p.id] ?? 0;
+  return n ? both(`${n} of 5 ${n === 1 ? 'has' : 'have'} already looked`, `${n} de 5 já ${n === 1 ? 'olhou' : 'olharam'}`) : first;
+};
 let stage: Mounted | undefined;
 let leave: (() => void) | undefined;
 /** Every step has a number, so that what arrives late from an older step is dropped. */
@@ -72,7 +83,7 @@ function choose(): void {
   const month = (p: Piece, lang: string) => new Date(`${p.found}T12:00:00Z`).toLocaleDateString(lang, { month: 'long', year: 'numeric', timeZone: 'UTC' });
   show('choose', `<header><h1>${both('Which one will you look for?', 'Qual deles você vai procurar?')}</h1></header>
 <div class="rocks">${three.map((p, i) => `<button class="rock" type="button" data-i="${i}"><canvas aria-hidden="true"></canvas>
-<strong>${of(inWords(p.H))}</strong><span>${both(`Known since ${month(p, 'en-GB')}`, `Conhecido desde ${month(p, 'pt-BR')}`)}</span></button>`).join('')}</div>
+<strong>${of(inWords(p.H))}</strong><span>${both(`Known since ${month(p, 'en-GB')}`, `Conhecido desde ${month(p, 'pt-BR')}`)}<small>${people(p, both('Nobody has looked yet', 'Ninguém olhou ainda'))}</small></span></button>`).join('')}</div>
 <footer class="foot"><p>${both('Drawings. None of them is on the risk lists of NASA or ESA.', 'Desenhos. Nenhum deles está nas listas de risco da NASA ou da ESA.')}${queue.looked ? ` ${TEST}.` : ''}</p>
 <div>${left.length > 3 ? button('others', both('Show others', 'Mostrar outros')) : ''}${button('how', HOW)}</div></footer>`);
   const rocks = [...main.querySelectorAll<HTMLButtonElement>('.rock')];
@@ -156,15 +167,15 @@ async function adopt(piece: Piece): Promise<void> {
 }
 
 function search(l: Loaded): void {
-  play(l, 9, both('The old photos are adding up', 'As fotos antigas estão se somando'), queue.looked ? TEST : '', () => {
+  play(l, 9, both('The old photos are adding up', 'As fotos antigas estão se somando'), queue.looked ? TEST : people(l.piece, both('You are the first person to look', 'Você é a primeira pessoa a olhar')), () => {
     for (const h of main.querySelectorAll('h1')) h.innerHTML = both('Do you see a dot in the circle?', 'Você vê um ponto no círculo?');
     for (const box of main.querySelectorAll('.go')) box.innerHTML = button('yes', both('Yes', 'Sim'), 'big') + button('no', both('No', 'Não'), 'big');
     for (const b of main.querySelectorAll<HTMLElement>('.layer.new button')) b.tabIndex = -1;
     const say = (seen: boolean) => {
-      answer(l.piece.id, seen);
+      const which = answer(l.piece.id, seen);
       // The list may have changed since the page opened
-      void done().then((full) => (taken = [...new Set([...taken, ...full])]));
-      certificate(l, seen);
+      void which.then(said).then(hear);
+      certificate(l, seen, which);
     };
     on('yes', () => say(true));
     on('no', () => say(false));
@@ -174,7 +185,7 @@ function search(l: Loaded): void {
 
 /* 4. The certificate */
 let who = '';
-function certificate(l: Loaded, seen: boolean): void {
+function certificate(l: Loaded, seen: boolean, which: Promise<number | undefined>): void {
   const heading = queue.looked ? both('This was a test. We had already looked here', 'Isto foi um teste. Nós já tínhamos olhado aqui')
     : both('You are among the first people to look here', 'Você está entre as primeiras pessoas a procurar aqui');
   show('paper', `<div class="sheetlike"><canvas role="img"></canvas></div>
@@ -199,6 +210,10 @@ ${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this ast
   void fontsReady(4000).then(draw);
   redraw = draw;
   leave = () => (redraw = undefined);
+  void which.then((n) => {
+    if (n && now === step && !queue.looked) main.querySelector('h1')!.innerHTML = n === 1 ? both('You are the first person to look here', 'Você é a primeira pessoa a olhar aqui')
+      : both(`You are number ${n} of the five people who look here`, `Você é a ${n}ª das cinco pessoas que olham aqui`);
+  });
   let wait: ReturnType<typeof setTimeout> | undefined;
   input.addEventListener('input', () => {
     who = input.value;
@@ -250,7 +265,9 @@ function finished(): void {
 
 async function begin(): Promise<void> {
   try {
-    [queue, taken] = await Promise.all([loadQueue(), done()]);
+    const [q, s] = await Promise.all([loadQueue(), said()]);
+    queue = q;
+    hear(s);
     choose();
   } catch (error) {
     console.error(error);

@@ -1,0 +1,93 @@
+{
+ "day": "2026-12-28",
+ "project": "worlds",
+ "kind": "new",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2019-02-26",
+   "file": "189d1eda5bc222cf.webp",
+   "w": 1200,
+   "h": 800,
+   "bytes": 117606,
+   "phrase": {
+    "en": "2019, from orbit: nobody had ever stood inside that ring.",
+    "pt": "2019, vista da órbita: ninguém nunca tinha pisado dentro desse anel."
+   },
+   "alt": {
+    "en": "The ground of Mars seen from orbit, with a small ring and a beam of light",
+    "pt": "O chão de Marte visto da órbita, com um pequeno anel e um feixe de luz"
+   },
+   "source": {
+    "name": "HiRISE, USGS Astrogeology",
+    "url": "https://astrogeo-ard.s3-us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/ESP_058996_1985_RED/ESP_058996_1985_RED.jpg",
+    "credit": "NASA/JPL-Caltech/UArizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2021-02-18",
+   "file": "918d5f57e839ccd7.webp",
+   "w": 1024,
+   "h": 683,
+   "bytes": 77280,
+   "phrase": {
+    "en": "The arrival begins: a parachute opens over Mars.",
+    "pt": "A chegada começa: um paraquedas se abre sobre Marte."
+   },
+   "alt": {
+    "en": "A striped round parachute seen from below against a dark sky",
+    "pt": "Um paraquedas redondo e listrado visto de baixo, contra um céu escuro"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/EAE_0016_0668379104_558ECM_N0030578EDLC00016_0010LUJ",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-12-22",
+   "file": "9d8b9f183427f0f4.webp",
+   "w": 1200,
+   "h": 799,
+   "bytes": 66696,
+   "phrase": {
+    "en": "4 days without leaving the ring. This is what the robot sees.",
+    "pt": "Há 4 dias o robô não sai do anel. É isto que ele vê."
+   },
+   "alt": {
+    "en": "The ground of Mars seen by the robot, with a horizon",
+    "pt": "O chão de Marte visto pelo robô, com horizonte"
+   },
+   "source": {
+    "name": "Mars 2020 raw images",
+    "url": "https://mars.nasa.gov/mars2020/multimedia/raw-images/ZL0_2076_0851235791_769ECM_N0940000ZCAM10076_0630LMJ",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "If you could pick up one of these stones, which one would you take?",
+  "pt": "Se você pudesse pegar uma dessas pedras, qual levaria?"
+ },
+ "how": [
+  {
+   "en": "Before: HiRISE, a camera that orbits Mars, took this photo on 26 February 2019. It shows 1,200 metres of ground from side to side. It was taken in black and white. We drew the ring and the beam: the ring is where the official map puts the robot, and the beam is where its camera points in the third photo. The survey's position for this photo is off by 198 metres here, so we fitted it to the map that guided the landing. We tested this in nine photos taken after the landing: the robot showed up within 12 metres of our ring. Count on an error of up to 30 metres.",
+   "pt": "Antes: a HiRISE, uma câmera que gira em volta de Marte, tirou esta foto em 26 de fevereiro de 2019. Ela mostra 1.200 metros de chão, de um lado ao outro. Ela foi tirada em preto e branco. O anel e o feixe são desenho nosso: o anel é onde o mapa oficial põe o robô, e o feixe é para onde a câmera dele aponta na terceira foto. A posição que veio com a foto erra por 198 metros aqui, então a encaixamos no mapa que guiou o pouso. Testamos isso em nove fotos tiradas depois do pouso: o robô apareceu a até 12 metros do nosso anel. Conte com um erro de até 30 metros."
+  },
+  {
+   "en": "After: the landing of Perseverance, on 18 February 2021, seen by the cameras of the spacecraft itself. We tell it in 22 photos, one at a time. This is number 1. We adjusted the light and the colour.",
+   "pt": "Depois: o pouso do Perseverance, em 18 de fevereiro de 2021, visto pelas câmeras da própria nave. Contamos a chegada em 22 fotos, uma de cada vez. Esta é a número 1. Acertamos a luz e a cor."
+  },
+  {
+   "en": "Now: taken on 22 December 2026, at 12:21 by the clock of that place on Mars, by the colour camera on the mast. It is a raw photo, as NASA receives it. It arrives grey, with the colour folded inside, and we unfold it. The colour is close, not exact. A fixed rule chose it among 24 photos, with no artificial intelligence: sharp, with light, and with rocks or a horizon.",
+   "pt": "Agora: foto de 22 de dezembro de 2026, às 12:21 no relógio daquele lugar de Marte, feita pela câmera colorida do mastro. É uma foto crua, como a NASA recebe. Ela chega cinza, com a cor dobrada dentro do arquivo, e nós a abrimos. A cor é aproximada. Uma regra fixa escolheu esta entre 24 fotos, sem inteligência artificial: nítida, com luz, e com pedras ou horizonte."
+  },
+  {
+   "en": "By the day of this photo the robot had driven 45.28 km since it landed. The photo from orbit is 7 years older than the last one.",
+   "pt": "Até o dia desta foto, o robô tinha andado 45,28 km desde o pouso. A foto da órbita é 7 anos mais velha do que a última."
+  }
+ ]
+}

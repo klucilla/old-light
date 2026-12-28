@@ -14,6 +14,8 @@ UNITS = {
     "Earth radii": 1, "Jupiter radii": 11.209,
     "m/s": 1, "km/s": 1000,
     "K": 1,
+    "au": 1,
+    "days": 1,
 }  # fmt: skip
 
 

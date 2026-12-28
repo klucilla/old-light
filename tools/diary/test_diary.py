@@ -35,6 +35,20 @@ class Findings(unittest.TestCase):
         for w in diary.watched():
             self.assertNotEqual(diary.outcome(w["listed"] + "1", w["listed"], w["right"]), "now as in the paper", w["planet"])
 
+    def test_the_right_value_always_counts_and_a_step_away_from_it_never_does(self):
+        for w in diary.watched():
+            listed, right = float(w["listed"]), w["right"]
+            self.assertEqual(diary.outcome(w["listed"], repr(right), right), "now as in the paper", w["planet"])
+            away = repr(listed - (right - listed) / 5)
+            self.assertEqual(diary.outcome(w["listed"], away, right), "changed to something else", w["planet"])
+
+    def test_a_tiny_slip_is_fixed_only_by_the_right_number(self):
+        c = as_we_saw()
+        for now, what in (("4.4247173", "now as in the paper"), ("4.424703", "changed to something else"), ("4.42587", "changed to something else")):
+            c[OEC]["TOI-1408 b"]["period"] = now
+            found = diary.look(c, [], "2026-12-28")
+            self.assertEqual([(r["planet"], r["right"], r["outcome"]) for r in found], [("TOI-1408 b", "4.4247173", what)], now)
+
     def test_nothing_to_say_while_nothing_changes(self):
         self.assertEqual(looked(as_we_saw()), [])
 

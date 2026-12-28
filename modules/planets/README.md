@@ -71,6 +71,7 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 - Findings of the hunt: [planets-eu-earth-masses](../../claims/planets-eu-earth-masses.yaml), [planets-eu-km-per-second](../../claims/planets-eu-km-per-second.yaml), [planets-oec-earth-units](../../claims/planets-oec-earth-units.yaml), [planets-oec-star-temperature](../../claims/planets-oec-star-temperature.yaml), [planets-eu-wobble-angle](../../claims/planets-eu-wobble-angle.yaml), [planets-eu-gravity-units](../../claims/planets-eu-gravity-units.yaml), [planets-solar-radii](../../claims/planets-solar-radii.yaml), [planets-single-cells](../../claims/planets-single-cells.yaml), [planets-paper-tables](../../claims/planets-paper-tables.yaml), [planets-eu-other-companion](../../claims/planets-eu-other-companion.yaml) and [planets-oec-old-radii](../../claims/planets-oec-old-radii.yaml).
 - `drafts/exoplanet-eu.md`: the message sent to Exoplanet.eu on 27 December 2026.
 - `drafts/exoplanet-eu-2.md` and `drafts/open-exoplanet-catalogue.md`: the messages sent on 27 December 2026 to Exoplanet.eu, correcting the first one, and to the Open Exoplanet Catalogue.
+- `drafts/open-exoplanet-catalogue-2.md`: a second message to the Open Exoplanet Catalogue, about [planets-oec-before-errata](../../claims/planets-oec-before-errata.yaml). Not sent.
 - `drafts/nasa-second-email.md`: the next message to NASA. Not sent: it waits for the answer to the first one.
 - `raw/` and `cache/` hold downloads. Git ignores both.
 

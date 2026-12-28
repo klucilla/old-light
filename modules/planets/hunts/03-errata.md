@@ -149,7 +149,12 @@ Compared on 28 December 2026 with `planets/old_numbers.py`, in the files of 27 D
 - The two columns of chance are how many old numbers appear each time all the pairs are shuffled, in 1,000 times. The rule asked for the first. The second is there because our list is short.
 - **A notice tied to the wrong paper:** 1, the one of Dong et al. 2025, seen in the count and before the reading. Among the ones that were read, none.
 
-**No claim was written yet,** and the scoreboard of the page did not change.
+**The claim** is [planets-oec-before-errata](../../../claims/planets-oec-before-errata.yaml), written on 28 December 2026 after both papers were read again. Two things came up then:
+
+- **Kepler-538 b has a proof that does not need the erratum.** The period and the mass of the star in the same file of the catalogue give 0.355 au.
+- **For TOI-1408 b the erratum is not the last word.** Korth et al. 2024 found that another planet moves its transits by about 8 minutes, and it has other periods, 4.424703 and 4.42587 days.
+
+**The scoreboard of the page did not change.** The 16 planets that were compared had all been counted by hunts 1 or 2, so it stays at 8,626.
 
 ## False alarm
 

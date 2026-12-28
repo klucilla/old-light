@@ -32,7 +32,8 @@ FILES = {NASA: "nasa.csv", EU: "exoplanet-eu.csv", OEC: "open-exoplanet-catalogu
 FLOOR = {NASA: 6000, EU: 8000, OEC: 5000}  # planets. A shorter answer is a broken download
 SHRINK = 0.95  # and so is one that lost more than 5% since the last copy
 PATIENCE = 7  # days without reading a catalog before the run goes red, with exit code 3
-CLOSE = 0.10  # a new value this near the right one counts as the paper's
+CLOSE = 0.10  # a new value this near the right one can count as the paper's
+HALFWAY = 0.5  # and it has to leave at least half of the slip behind, or any change to a tiny slip would look like a fix
 LABELS_LEFT = 0.90  # the lost labels are one slip of a program, so they are looked at together
 
 NASA_VALUES = (
@@ -226,7 +227,14 @@ def outcome(listed: str, now: str | None, right: float) -> str:
     value = number(now)
     if value is None:
         return "emptied"
-    return "now as in the paper" if abs(value / right - 1) <= CLOSE else "changed to something else"
+    allowed = min(CLOSE * abs(right), HALFWAY * abs(float(listed) - right))
+    return "now as in the paper" if abs(value - right) <= allowed else "changed to something else"
+
+
+def written(right: float, listed: str) -> str:
+    """The right value with 4 digits, or with as many as it takes to tell it from the listed one."""
+    enough = abs(float(listed) - right) / 100
+    return next(s for n in range(4, 18) if abs(float(s := f"{right:.{n}g}") - right) <= enough)
 
 
 def bare_labels(rows: dict[str, dict]) -> tuple[int, int]:
@@ -247,7 +255,7 @@ def look(catalogs: dict[str, dict], known: list[dict], today: str) -> list[dict]
             continue
         now = cell(catalogs[w["catalog"]], w["name_in_catalog"], w["column"])
         if what := outcome(w["listed"], now, w["right"]):
-            out.append({k: w[k] for k in FIELDS if k in w} | {"date": today, "now": now or "", "right": f"{w['right']:.4g}", "outcome": what})
+            out.append({k: w[k] for k in FIELDS if k in w} | {"date": today, "now": now or "", "right": written(w["right"], w["listed"]), "outcome": what})
     if OEC in catalogs and LABELS in possible_errors():
         left, total = bare_labels(catalogs[OEC])
         if left < LABELS_LEFT * total:

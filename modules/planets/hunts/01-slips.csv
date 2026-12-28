@@ -25,3 +25,5 @@ planets-single-cells,Exoplanet.eu,TOI-402 Ab,TOI-402 Ab,temp_calculated,3109.0,K
 planets-single-cells,Exoplanet.eu,HIP 41378 b,HIP 41378 b,radius,0.054,Jupiter radii,2025-02-10,2.595,Earth radii,Howard et al. 2025,https://arxiv.org/abs/2502.04436,paper
 planets-single-cells,Exoplanet.eu,V1298 Tau c,K2-309 Ac,radius,0.0428,Jupiter radii,2024-08-06,0.45,Jupiter radii,Feinstein et al. 2022,https://arxiv.org/abs/2111.08660,paper
 planets-single-cells,Open Exoplanet Catalogue,TOI-2445 b,TOI-2445,star temperature,333,K,,3333,K,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
+planets-oec-before-errata,Open Exoplanet Catalogue,Kepler-538 b,Kepler-538 b,semimajoraxis,0.466900,au,2019-09-26,0.3548,au,Mayo et al. 2019 (erratum),https://doi.org/10.3847/1538-3881/ab5e5e,paper
+planets-oec-before-errata,Open Exoplanet Catalogue,TOI-1408 b,TOI-1408 b,period,4.42471100,days,2023-10-15,4.4247173,days,Galazutdinov et al. 2023 (erratum),https://doi.org/10.1093/mnrasl/slae027,paper

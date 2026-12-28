@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1951-11",
+   "phrase": {
+    "en": "In 1989 a new dot went by here. This photo of the place is from 1951.",
+    "pt": "Em 1989, um ponto novo passou por aqui. Esta foto do lugar é de 1951."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white and a ring in the middle.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2012-12",
+   "phrase": {
+    "en": "In 2012 a radar saw it pass: a long rock that tumbles as it goes.",
+    "pt": "Em 2012, um radar a viu passar: uma pedra comprida que anda cambaleando."
+   },
+   "alt": {
+    "en": "A grainy grey picture of a long rock with two lumps, bright along its edge.",
+    "pt": "Uma imagem cinza e granulada de uma pedra comprida com dois calombos, brilhante na borda."
+   },
+   "source": {
+    "name": "NASA Photojournal, PIA16599",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA16599",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-12-28",
+   "drawn": true,
+   "phrase": {
+    "en": "On 28 December 2026 it was 710 million km from us, the blue dot.",
+    "pt": "Em 28 de dezembro de 2026, estava a 710 milhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is on a path of its own.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja está no caminho dele."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
+   }
+  }
+ ],
+ "question": {
+  "en": "How do you count the days on a rock that tumbles?",
+  "pt": "Como se contam os dias numa pedra que cambaleia?"
+ },
+ "how": [
+  {
+   "en": "The dot is the asteroid Toutatis. Christian Pollas noticed it on 4 January 1989.",
+   "pt": "O ponto é o asteroide Toutatis. Christian Pollas o notou em 4 de janeiro de 1989."
+  },
+  {
+   "en": "The first photo is a glass plate of November 1951. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 4 January 1989. When the plate was taken it was about 178 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de novembro de 1951. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 4 de janeiro de 1989. Quando a chapa foi feita, ele estava a uns 178 graus dali, então não está nesta foto."
+  },
+  {
+   "en": "The second picture is not a photo. NASA's antenna at Goldstone sent radio waves on 12 and 13 December 2012 and listened to the echo, from about 7 million km. The rock turns around its long axis every 5.4 days and wobbles every 7.4 days, like a badly thrown ball.",
+   "pt": "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio em 12 e 13 de dezembro de 2012 e ouviu o eco, a uns 7 milhões de km. A pedra gira no eixo comprido a cada 5,4 dias e balança a cada 7,4, como uma bola mal jogada."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 28 December 2026. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was 710 million km from the Earth and 620 million km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 28 de dezembro de 2026. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a 710 milhões de km da Terra e a 620 milhões de km do Sol, pelo Horizons, da NASA/JPL."
+  }
+ ]
+}

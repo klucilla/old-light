@@ -176,6 +176,28 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 
 "Mixed" comes from the program, from the page of the catalog, or from both. The other verdicts come from the source.
 
+### The other 495 flags
+
+Looked at on 28 December 2026. Three flags are repeated, so `01-sources-rest.csv` has 492 rows, each with a verdict:
+
+| Verdict | Flags |
+| --- | --- |
+| Possible error, in a claim that we already have | 25 |
+| Possible error, new | 27 |
+| Mixed papers | 209 |
+| Explained | 135 |
+| Already known | 20 |
+| Source of the number not found | 15 |
+| Not read | 61 |
+
+- **Most of the verdicts did not come from opening a paper.** The note of each row says so. For 161 flags of NASA, the row shown joins numbers of different papers. For 86, the Kepler table fits the orbit apart from the star. For others, the same number is in an older row of NASA, or the angle fits an older distance.
+- **27 new flags are 26 planets.** One is Kepler-538 b, which is in [hunt 3](03-errata.md). The other 25 are in `01-rest-errors.csv`, with the number listed, the number of the paper and what the listed one seems to be.
+- **Still there on 28 December 2026:** all the rows of Exoplanet.eu and of the Open Exoplanet Catalogue. The one of NASA was seen in the file of 27 December.
+- **A digit or a decimal point:** BEBOP-3 (AB)b has a period of 347 days, and the paper has 547. WASP-91 b has 1.798581, and the paper has 2.798581. HD 134113 b has an eccentricity of 0.0891, and the paper has 0.891. HD 164922 d has 0.12292 au, one digit more than 0.2292.
+- **HD 164922 d is not only a slip of the catalog.** A table of [Rosenthal et al. 2021](https://arxiv.org/abs/2105.11583) prints the numbers of planet e with the letter d. Another table of the same paper has them with the letter e.
+- **Errata:** Crossref has none for the 23 papers that we could look up.
+- **Before any claim or message:** ADS was not asked about these planets one by one, and three rows need more reading. For upsilon Andromedae d and 2MASS J1839+4424 b we do not know where the number came from. For WASP-63 b we did the sum with the numbers of the row and did not open a paper.
+
 ### Already known
 
 **Distances from the TESS Input Catalog (TIC) v8.** 29 planets of 22 stars. For GJ 411 (Lalande 21185) NASA lists 5.68 parsecs next to a parallax that gives 2.55. MAST has the same pair in the TIC itself, so the slip is there and not at NASA. [NASA's page](https://exoplanetarchive.ipac.caltech.edu/overview/GJ-411) warns that the TIC distance may be missing or incorrect. GJ 273 (Luyten's star), 5.92 against 3.80, has the same cause and no warning on its page. We count it as the same known problem and not as a find. For Gl 725 B, the TIC entry that we read has 3.52, not NASA's 6.84: not explained. For Kepler-1640, HATS-12 and WASP-103 the TIC has a distance and no parallax.
@@ -195,7 +217,7 @@ The last two may be eleven separate slips. Two of the seven single numbers came 
 - **What the checks could not see.** `mass` needs the mass of the star, and Exoplanet.eu has none for Gaia-15 B b. K2-123 b, K2-153 b, K2-174 b, K2-321 b and K2-166 c have no wobble, and `density` ran only at NASA. [Hunt 2](02-density.md) runs the density in the other two catalogs.
 - **K2-166 c, 6.0 Jupiters in Exoplanet.eu.** The page cites a [paper about a brown dwarf](https://arxiv.org/abs/2405.10841) that does not mention the planet. K2166 is there a setting of the instrument. The source of the number was not found, so it is in no claim.
 - **15 of the 133 flags have a source that we did not find**, most of them pulsars in Exoplanet.eu. One, GJ 504 b, was not read. They are named in `01-sources.csv`.
-- **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`, and the other flags are being read.
+- **Flags after the 10th of each check** were read only when they share the cause of a claim. That is how the mass of TOI-2374 b (1.194 in place of 0.194) was missed. It is now row 134 of `01-sources.csv`. The other flags are in the next section.
 - **Groups of 5 or more flags that share a source:** ExoFOP temperatures and TIC distances have a known cause. The shapes of shadows in the Kepler candidate tables were not read one by one.
 - **Swapped letters between catalogs:** HD 148164, TOI-1346, K2-352, K2-381, K2-368, GJ 3138, HD 93385, HD 160691. May be two naming habits, not mistakes.
 - **TOI-2374 in Exoplanet.eu** joins two objects in one entry: the planet TOI-2374 b and the variable star SBSS 1108+574. Not counted, but it is in the message.

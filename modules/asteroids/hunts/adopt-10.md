@@ -121,6 +121,8 @@ were not opened.
 2. Each photo limited to a signal of 10, and the strongest left out: 10.0, when photos slid at random reach 8.0 to 10.7.
 3. Each photo limited to 1.5 times what is expected there: 12.6, when photos slid at random reach 15.6.
 
+On 28 December 2026 the second one ran again with the noise measured the new way (see above): 6.3, when photos slid at random reach 8.0. Still not found.
+
 The code keeps the second one. We do not know whether the asteroid is fainter than predicted or our line misses it. The paper's other asteroid, 2025 FU24,
 was not tried: its place is uncertain by tens of thousands of arcseconds.
 

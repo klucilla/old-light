@@ -13,7 +13,7 @@ The table with all 61 is [places.csv](2026-12-better-places/places.csv): the old
 | No plate of the window could be compared | 31 | Not tied to the stars, or fewer than 2 plates to compare with. No place fixes that. Out |
 | The place was already measured on a photo | 8 | 1984L, 1985G, 1985A, 1984M, 1983R, 1989M, 1986L, 1923A. We checked each one in its circular or paper: ours agrees within 1 arcsecond. The place was not the problem. Out |
 | Better place, but inside what we already searched | 12 | 1983P, 1937F, 1950M, 1939A, 1976C, 1940E, 1936A, 1934A, 1981C, 1974G, 1969C, 1937E. A new test would be a second look at the same spot. Out |
-| Special cases | 2 | 1981A had [a test of its own](2026-12-sn-1981a.md), and the owner said not to repeat it. 1987A: the place is right, its image is too big for the method. Out |
+| Special cases | 2 | 1981A had [a test of its own](2026-12-sn-1981a.md), and luz-0-maestro asked not to repeat it with the plates already seen. 1987A: the place is right, its image is too big for the method. Out |
 | **Part of the new circle was never looked at** | **8** | **1983E, 1970J, 1945A, 1980L, 1971R, 1975G, 1968E, 1917A. In** |
 
 So the place was the problem, or part of it, for 8 of the 61.
@@ -41,7 +41,7 @@ So we use a circle of **10 arcseconds** for these 7, and 8 for the measured one,
 
 SN 1971R has two published offsets that disagree, and its circular, IAUC 2359, is not on the net. Both places are tested and both count in the false alarm.
 
-The line between in and out is one: a supernova enters if the new circle does not fit whole inside the old one. We did not use the old scores to choose it. But we had seen them.
+For the places made of a galaxy plus an offset, and for 1983E, the line between in and out is one: a supernova enters if the new circle does not fit whole inside the old one. The 8 that were already measured are outside that line. Our conversion moves them by 0.1 to 0.6 arcseconds, so their new circle also passes a little over the old one, but it is the same measured place, and that is why they stay out. We did not use the old scores to choose. But we had seen them.
 
 ## What counts as seen
 
@@ -105,3 +105,7 @@ While reading the circulars for this list we found a line we had missed. [IAUC 4
 ## Not asked
 
 Nothing was asked from Edinburgh or any other archive. SN 1986G stays a weak candidate, and nothing about it is sent.
+
+## Changes after the first commit
+
+**28 December 2026, 11:48 UTC: two changes of text, asked by luz-0-maestro.** Who asked not to repeat SN 1981A: it was luz-0-maestro, not the owner. And the line between in and out, which did not hold as written for the 8 places already measured. Neither changes who enters, nor any place, circle or cut. At that time no plate had been opened at the new places. The first run had started, but it was still asking for the lists of plates. Only the plates of the answer key, SN 1895B, had been opened with the new code.

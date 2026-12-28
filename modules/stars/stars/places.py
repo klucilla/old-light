@@ -80,7 +80,7 @@ def main() -> None:
             ra, dec, exact = old.get(sn) or (names[sn].ra, names[sn].dec, names[sn].exact)
             was = {"sn": sn, "group": group, "old_ra": round(float(ra), 5), "old_dec": round(float(dec), 5), "old_circle": 8 if exact else 15}
             if sn == "1981A":
-                rows.append(was | {"enters": "no", "why": "it had a test of its own in hunt 3, and the owner said not to test it again with the plates already seen"})
+                rows.append(was | {"enters": "no", "why": "it had a test of its own in hunt 3, and luz-0-maestro asked not to repeat it with the plates already seen"})
             elif sn == "1987A":
                 rows.append(was | {"enters": "no", "why": "the place is right. The image is bigger than what the method compares"})
             elif r["window_tested"] == "0":

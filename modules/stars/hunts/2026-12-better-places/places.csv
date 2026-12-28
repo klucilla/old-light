@@ -34,7 +34,7 @@ sn,group,enters,why,old_ra,old_dec,old_circle,ra,dec,circle,moved,how,source
 1935C,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",59.94015,-67.6375,15,,,,,,
 1934A,10,no,the old circle already held the whole new circle,278.30304,-56.73611,15,278.30141,-56.73585,10,3.3,galaxy and offset,"IC 4719 in NED (2013wise.rept....1C), offset from Asiago"
 1926A,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",185.4761,4.49278,15,,,,,,
-1981A,30,no,"it had a test of its own in hunt 3, and the owner said not to test it again with the plates already seen",63.04399,-32.87028,15,,,,,,
+1981A,30,no,"it had a test of its own in hunt 3, and luz-0-maestro asked not to repeat it with the plates already seen",63.04399,-32.87028,15,,,,,,
 1989M,30,no,hunt 2 already used this measured place,189.41967,11.82388,8,189.41981,11.82396,8,0.6,measured,"IAUC 4805, McNaught"
 1989B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",170.05796,13.00533,8,,,,,,
 1987N,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",349.76404,-8.47712,8,,,,,,

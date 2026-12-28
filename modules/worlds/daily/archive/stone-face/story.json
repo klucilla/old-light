@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1976-07-25",
+   "phrase": {
+    "en": "A probe was looking for a place to land. It found a face.",
+    "pt": "Uma sonda procurava um lugar para pousar. Achou um rosto."
+   },
+   "alt": {
+    "en": "A hill on Mars that looks like a human face, half in shadow",
+    "pt": "Um morro em Marte que parece um rosto humano, metade na sombra"
+   },
+   "source": {
+    "name": "NASA, Viking 1",
+    "url": "https://images.nasa.gov/details/PIA01141",
+    "credit": "NASA/JPL"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "1998-04-05",
+   "phrase": {
+    "en": "Twenty-two years later, a better camera came back to look.",
+    "pt": "Vinte e dois anos depois, uma câmera melhor voltou para olhar."
+   },
+   "alt": {
+    "en": "The same hill, worn out, without eyes or mouth",
+    "pt": "O mesmo morro, gasto, sem olhos nem boca"
+   },
+   "source": {
+    "name": "NASA, Mars Global Surveyor",
+    "url": "https://images.nasa.gov/details/PIA01441",
+    "credit": "NASA/JPL/Malin Space Science Systems"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2007-04",
+   "phrase": {
+    "en": "Now with every crack in sight: a hill, with slopes and stones.",
+    "pt": "Agora com cada rachadura à vista: um morro, com encostas e pedras."
+   },
+   "alt": {
+    "en": "The same hill from above, with cracks and slopes",
+    "pt": "O mesmo morro visto de cima, com rachaduras e encostas"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA09654",
+    "credit": "NASA/JPL/Univ. of Arizona"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who carved this face on Mars?",
+  "pt": "Quem esculpiu este rosto em Marte?"
+ },
+ "how": [
+  {
+   "en": "Nobody. It is a hill about 1.5 km wide, worn down over a very long time. In 1976 the Sun was low, and the shadows drew an eye, a nose and a mouth. Our brain finds faces in everything: in clouds, in stains and in power sockets.",
+   "pt": "Ninguém. É um morro de mais ou menos 1,5 km de largura, gasto com o tempo. Em 1976 o Sol estava baixo, e as sombras desenharam um olho, um nariz e uma boca. O nosso cérebro acha rosto em tudo: em nuvem, em mancha e em tomada."
+  },
+  {
+   "en": "The black dots of the first photo are not on Mars. They are pieces of the photo that were lost on the way to the Earth. One of them became a nostril.",
+   "pt": "Os pontinhos pretos da primeira foto não estão em Marte. São pedaços da foto que se perderam no caminho até a Terra. Um deles virou uma narina."
+  },
+  {
+   "en": "The three are real photos of the same hill, taken by three probes from above, with the Sun in different places. The hill did not change in these years. What changed was the camera and the light.",
+   "pt": "As três são fotos de verdade do mesmo morro, tiradas de cima por três sondas, com o Sol em lugares diferentes. O morro não mudou nesses anos. O que mudou foi a câmera e a luz."
+  }
+ ]
+}

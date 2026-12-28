@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1974-03-29",
+   "phrase": {
+    "en": "The first spacecraft at Mercury saw a gray ball.",
+    "pt": "A primeira nave que foi a Mercúrio viu uma bola cinza."
+   },
+   "alt": {
+    "en": "Mercury in gray, half lit, full of craters.",
+    "pt": "Mercúrio em cinza, metade iluminado, cheio de crateras."
+   },
+   "source": {
+    "name": "NASA Mariner 10",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA02418",
+    "credit": "NASA/JPL/Northwestern University"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2008-10-06",
+   "phrase": {
+    "en": "Another one went there and saw it gray again.",
+    "pt": "Outra foi lá e viu cinza de novo."
+   },
+   "alt": {
+    "en": "Mercury in gray, with long white rays coming out of a crater.",
+    "pt": "Mercúrio em cinza, com riscos brancos compridos saindo de uma cratera."
+   },
+   "source": {
+    "name": "NASA MESSENGER",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA11245",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2011",
+   "phrase": {
+    "en": "Then somebody turned the colors up very high.",
+    "pt": "Depois alguém aumentou muito as cores."
+   },
+   "alt": {
+    "en": "Mercury in blue, gold and brown, with bright stains.",
+    "pt": "Mercúrio em azul, dourado e marrom, com manchas claras."
+   },
+   "source": {
+    "name": "NASA MESSENGER",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA16853",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who painted this planet?",
+  "pt": "Quem pintou este planeta?"
+ },
+ "how": [
+  {
+   "en": "Scientists, with a computer. With your eyes, you would see a gray planet. But the rocks of each place are a little different, and they made these small differences very strong.",
+   "pt": "Cientistas, com um computador. Com os seus olhos, você veria um planeta cinza. Mas as pedras de cada lugar são um pouquinho diferentes, e eles deixaram essas diferenças bem fortes."
+  },
+  {
+   "en": "It works like a treasure map: each color shows another kind of rock. The light blue and white lines are fresh material, thrown far away when something hit the ground.",
+   "pt": "Funciona como um mapa do tesouro: cada cor mostra outro tipo de pedra. As linhas azul-claras e brancas são material novo, jogado longe quando alguma coisa bateu no chão."
+  },
+  {
+   "en": "The photos are real. The colored one joins many photos of the first year of the MESSENGER spacecraft around Mercury, which began in March 2011. We only cut them.",
+   "pt": "As fotos são reais. A colorida junta muitas fotos do primeiro ano da nave MESSENGER em volta de Mercúrio, que começou em março de 2011. Nós só cortamos."
+  }
+ ]
+}

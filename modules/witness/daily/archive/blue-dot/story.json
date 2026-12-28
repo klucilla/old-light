@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016-03-09",
+   "phrase": {
+    "en": "A small blue dot in a far galaxy. Nobody paid attention.",
+    "pt": "Um pontinho azul numa galáxia distante. Ninguém deu bola."
+   },
+   "alt": {
+    "en": "A small blurry galaxy on a black sky, with a blue dot near its top.",
+    "pt": "Uma galáxia pequena e borrada no céu preto, com um ponto azul perto do alto."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2619e/",
+    "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: D. de Martin & M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-03-25",
+   "phrase": {
+    "en": "Ten years later, the dot was stronger.",
+    "pt": "Dez anos depois, o ponto ficou mais forte."
+   },
+   "alt": {
+    "en": "The same galaxy, and the blue dot is now white in the middle and much brighter.",
+    "pt": "A mesma galáxia, e o ponto azul agora tem o meio branco e brilha muito mais."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2619f/",
+    "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: D. de Martin & M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-04-03",
+   "phrase": {
+    "en": "And it kept growing: a star had blown up right there.",
+    "pt": "E continuou crescendo: uma estrela tinha explodido bem ali."
+   },
+   "alt": {
+    "en": "The dot is now bigger and whiter than the heart of the galaxy.",
+    "pt": "O ponto agora é maior e mais branco que o coração da galáxia."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2619g/",
+    "credit": "CTIO/NOIRLab/DOE/NSF/AURA. Image Processing: D. de Martin & M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What was this blue dot hiding?",
+  "pt": "O que este ponto azul escondia?"
+ },
+ "how": [
+  {
+   "en": "A star near its end. On 21 March 2026, a space telescope called Einstein Probe caught a short flash of X-rays there. It was the first light of the explosion, when it breaks through the surface of the star. Almost nobody ever sees that moment.",
+   "pt": "Uma estrela perto do fim. Em 21 de março de 2026, um telescópio espacial chamado Einstein Probe pegou ali um clarão curto de raios X. Era a primeira luz da explosão, quando ela rompe a superfície da estrela. Quase ninguém consegue ver esse momento."
+  },
+  {
+   "en": "Then the astronomers opened the old photos, and there was already a blue dot in that place. It is not the star alone. Most of that light seems to come from a nursery of young stars, and the star that blew up was among them.",
+   "pt": "Então os astrônomos abriram as fotos antigas, e já havia um ponto azul naquele lugar. Ele não é só a estrela. A maior parte dessa luz parece vir de um berçário de estrelas jovens, e a estrela que explodiu estava no meio delas."
+  },
+  {
+   "en": "But the star may have given a warning. One of the studies looked at 12 years of photos and says that the place became about one and a half times brighter in the last 3 years. It was still waiting for the review of other scientists when we read it: https://arxiv.org/abs/2606.10009",
+   "pt": "Mas a estrela pode ter dado um aviso. Um dos estudos olhou 12 anos de fotos e diz que o lugar ficou cerca de uma vez e meia mais brilhante nos últimos 3 anos. Ele ainda esperava a revisão de outros cientistas quando o lemos: https://arxiv.org/abs/2606.10009"
+  },
+  {
+   "en": "The explosion is SN 2026gzf, about 500 million light-years away. The three photos come from the same telescope, in Chile. We cut them and made them smaller.",
+   "pt": "A explosão é a SN 2026gzf, a uns 500 milhões de anos-luz. As três fotos são do mesmo telescópio, no Chile. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

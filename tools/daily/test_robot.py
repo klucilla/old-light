@@ -105,6 +105,33 @@ class OneStory(unittest.TestCase):
         self.refused("credit", photos__0__source={"name": "NASA", "url": "https://nasa.gov"})
         self.refused("file name", photos__0__file="../../secret.webp")
         self.refused("three", photos=[])
+        self.refused("cover", cover="best")
+
+
+class TheShelves(unittest.TestCase):
+    """The real ones, in `modules/<project>/daily/archive/`: nobody may meet the same photo or the same question twice."""
+
+    REPEATS = {"stars": 10}  # what was there on 28 December 2026. It only goes down
+
+    def test_nothing_is_there_twice(self):
+        for project, found in robot.stock().items():
+            self.assertLessEqual(len(found["again"]), self.REPEATS.get(project, 0), found["again"])
+
+    def test_a_repeat_is_seen(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(robot, "ROOT", Path(tmp)):
+            at = lambda name: Path(tmp) / "modules" / "stars" / "daily" / "archive" / name  # noqa: E731
+            for i, name in enumerate(("a", "b", "c", "d")):
+                story(at(name), seed=1, day=None, question=TWO(f"What is this, {i}?", f"O que é isto, {i}?"))
+                for n, when in enumerate(("before", "after", "now")):
+                    photo(at(name) / f"{when}.webp", i * 10 + n)
+            photo(at("b") / "now.webp", 1, quality=40)  # the photo of the middle of "a", saved again
+            told = json.loads((at("c") / "story.json").read_text(encoding="utf-8"))
+            told["question"]["pt"] = "O que é isto, 0?"
+            (at("c") / "story.json").write_text(json.dumps(told), encoding="utf-8")
+            found = robot.stock()["stars"]
+            self.assertEqual(found["ready"], ["a", "d"])
+            self.assertIn("stars/b, now looks like stars/a, after", found["again"][0])
+            self.assertIn("stars/c asks the same as stars/a", found["again"][1])
 
 
 class OneDay(unittest.TestCase):

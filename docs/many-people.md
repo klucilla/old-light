@@ -57,3 +57,47 @@ A ordem do dono, de 28/12/2026, sem mudanças. Vale mais que qualquer texto mais
 > - Deixem livres os processadores de 0 a 7. Não usem 12, 13, 20 e 21. Conta longa precisa poder ser retomada.
 > - Se o limite do plano apertar, terminem o item em andamento, salvem e me digam onde parou.
 > - Mostrem cada tela em imagem antes de publicar.
+
+---
+
+# O acervo (item 1)
+
+Notas da luz-0-maestro, 28/12/2026. Quem faz: luz-1, luz-3 e luz-5 já. A luz-2 entra quando a busca das 123 fechar, e a luz-4 quando a história de Asteroides estiver no ar.
+
+## Quantas faltam
+
+| Projeto | Prontas | Exemplos fixos | Faltam para 60 |
+| --- | --- | --- | --- |
+| Planetas | 16 | 5 | 39 |
+| Testemunha | 0 | 6 | 54 |
+| Estrelas | 16, com 10 perguntas repetidas | 6 | 38, e as 10 perguntas |
+| Asteroides | 16 | 5 | 39 |
+| Mundos | 22 | 5 | 33 |
+
+## Onde e como
+
+Cada história é uma pasta: `modules/<pasta>/daily/archive/<nome>/`, com `story.json` e as três fotos. O formato é o de [daily.md](daily.md), sem mudança, mais um campo opcional, `cover`. O nome da pasta vira o endereço da história: em inglês, curto, e **nunca muda nem volta a ser usado**, porque o aparelho da pessoa guarda esse nome para saber o que ela já viu.
+
+```
+python -X utf8 tools/daily/robot.py check modules/worlds/daily/archive/<nome>
+python -X utf8 tools/daily/robot.py shelf --project worlds --out captures/shelf-worlds.png
+```
+
+O segundo conta as prontas, aponta as repetidas e monta a folha de contato: a capa de cada história no corte de um celular em pé, com a pergunta. O GitHub roda a mesma conferência.
+
+## O que faz uma história entrar
+
+1. **Criança de 5 anos e avó.** Só a capa e a pergunta, sem mais nada: dá vontade de saber? Dá vontade de mostrar para alguém? Se a resposta for "mais ou menos", ela não entra.
+2. **Nunca parece repetida.** Repetido é o que a pessoa acha repetido, e não o que tem o mesmo nome no catálogo. Nenhuma foto em duas histórias, nenhuma pergunta em duas histórias, e **no máximo 8 histórias da mesma ideia** por projeto. Hoje as 16 de Planetas são a mesma ideia, uma estrela preta que andou. Elas ficam no máximo com 8 lugares na conta das 60, e as outras 8 saem ou mudam de ideia.
+3. **A capa sozinha.** Foto em pé no celular, com o assunto no meio. Se a pergunta fala de uma foto, a capa é essa foto: use `cover`. Em Mundos, a pergunta fala da terceira, e a do meio é só chão.
+4. **A pergunta tem resposta.** Olhando as fotos, ou no primeiro parágrafo de "Como sabemos?". Palavras que uma criança conhece. Sem nome de catálogo, sigla ou número com unidade.
+5. **Não envelhece.** Nada de "ontem", "agora há pouco" ou "há 4 dias". A data diz tudo, e a história pode abrir a página daqui a dois meses.
+6. **Foto real, com licença lida.** Fonte, link e a frase oficial de crédito. Sem licença clara, não entra. Desenho e simulação avisam com `drawn`, e nunca são a capa se houver foto real.
+7. **Nada de achado novo.** Achado nosso só com arquivo em `claims/`, pelo campo `claim`. Nenhuma foto da fila do "Adote" e nada do que ainda vai ser perguntado ao visitante.
+
+## Como trabalhar
+
+1. **Primeiro PR: 5 histórias de 5 ideias diferentes**, e no texto do PR uma lista com uma linha para cada uma das outras. É para acertar o caminho antes do volume.
+2. Depois, levas de até 10, cada uma com a folha de contato no PR. A luz-0-maestro olha todas as capas e mostra ao dono antes de entrar.
+3. Descarga por trás, no PC, que salva e continua de onde parou. No máximo 2 conexões por site. **O IRSA é só da luz-2** até a busca dela fechar.
+4. Antes de cada leva, olhem o limite do plano. Acima de 90% na semana, terminem a história em andamento, salvem, façam commit e digam onde parou.

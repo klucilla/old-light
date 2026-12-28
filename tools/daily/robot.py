@@ -6,6 +6,7 @@
     robot.py photos  --state <branch daily> --photos <folder> --repo <clone>    one rewritten commit for `daily-photos`
     robot.py site    --state <branch daily> --photos <branch daily-photos> --out site/public/daily
     robot.py check   <folder of a story>
+    robot.py shelf   [--project worlds] [--out captures/shelf.png]   the stories ready, the repeats, and a sheet to look at
 
 Only `publish` writes to the state. It takes what the collectors left, one project at a time: a story that does not pass
 never gets in, and never takes the others down.
@@ -109,6 +110,10 @@ def check(folder: Path, day: str | None = None) -> dict:
 
     photos = raw.get("photos")
     need(isinstance(photos, list) and [p.get("when") for p in photos if isinstance(p, dict)] == ["before", "after", "now"], "photos: three, in the order before, after, now")
+    cover = raw.get("cover", "after")
+    need(cover in ("before", "after", "now"), f"cover: {cover!r} is not one of the three photos")
+    if cover != "after":
+        story["cover"] = cover  # the photo that opens the page, and goes with the link
     story["photos"] = []
     for p in photos:
         where = p["when"]
@@ -272,6 +277,66 @@ def from_archive(state: Path, photos: Path, project: str, day: str) -> str | Non
     return None
 
 
+def alike(path: Path) -> int:
+    """64 bits of how the photo looks: the same photo saved again keeps them, or changes one or two."""
+    from PIL import Image
+
+    with Image.open(path) as im:
+        p = im.convert("L").resize((9, 8)).tobytes()
+    return sum((p[r * 9 + c] > p[r * 9 + c + 1]) << (r * 8 + c) for r in range(8) for c in range(8))
+
+
+def stock() -> dict[str, dict]:
+    """The stories ready in each project, and the ones that a visitor would call a repeat: a photo or a question seen before."""
+    asked, seen, found = {}, [], {}
+    for project in PROJECTS:
+        ready, again = [], []
+        for file in sorted(shelf(project).glob("*/story.json")):
+            name = f"{project}/{file.parent.name}"
+            try:
+                story = check(file.parent)
+            except Refused as e:
+                again.append(f"{name}: refused, {e}")
+                continue
+            raw = json.loads(file.read_text(encoding="utf-8"))
+            looks = [(alike(file.parent / p["file"]), f"{name}, {p['when']}") for p in raw["photos"]]
+            twins = [f"{mine} looks like {other}" for bits, mine in looks for known, other in seen if (bits ^ known).bit_count() <= 2]
+            twins += [f"{name} asks the same as {asked[k]}" for lang, q in story["question"].items() if (k := (lang, q.strip().lower())) in asked]
+            if twins:
+                again.append(twins[0])
+                continue
+            seen += looks
+            asked |= {(lang, q.strip().lower()): name for lang, q in story["question"].items()}
+            ready.append(file.parent.name)
+        found[project] = {"ready": ready, "again": again}
+    return found
+
+
+def sheet(folders: list[Path], out: Path, across=4) -> None:
+    """The cover of each story, cut the way an upright phone cuts it, with the question under it."""
+    from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+    w, h, foot, gap = 360, 450, 132, 12
+    page = Image.new("RGB", (across * (w + gap), -(-len(folders) // across) * (h + foot + gap)), "#130e16")
+    letters = ROOT / "site/node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2"
+    size = lambda n: ImageFont.truetype(letters, n) if letters.is_file() else ImageFont.load_default(n)  # noqa: E731
+    draw, font, small = ImageDraw.Draw(page), size(24), size(15)
+    for i, folder in enumerate(folders):
+        x, y = i % across * (w + gap), i // across * (h + foot + gap)
+        story = json.loads((folder / "story.json").read_text(encoding="utf-8"))
+        cover = next(p for p in story["photos"] if p["when"] == story.get("cover", "after"))
+        with Image.open(folder / cover["file"]) as im:
+            page.paste(ImageOps.fit(im.convert("RGB"), (w, h)), (x, y))
+        lines = [""]
+        for word in story["question"]["pt"].split():
+            wider = f"{lines[-1]} {word}".strip()
+            lines = [*lines[:-1], wider] if draw.textlength(wider, font) < w - 16 else [*lines, word]
+        draw.multiline_text((x + 8, y + h + 8), "\n".join(lines), "#fff6e6", font)
+        draw.text((x + 8, y + h + foot - 18), folder.name, "#a4a9b4", small)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    page.save(out)
+
+
 def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
     index = load(state / "index.json", {"last": None, "projects": {}})
@@ -384,7 +449,7 @@ def for_site(state: Path, photos: Path, out: Path) -> int:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "site", "check"))
+    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "site", "check", "shelf"))
     parser.add_argument("folder", type=Path, nargs="?")
     for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
@@ -406,6 +471,12 @@ def main() -> int:
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
     elif a.step == "site":
         print(f"{for_site(a.state, a.photos, a.out)} days for the site")
+    elif a.step == "shelf":
+        found = stock()
+        for project, x in found.items():
+            print(f"{project}: {len(x['ready'])} ready, {len(x['again'])} not", *x["again"], sep="\n  ")
+        if a.out:
+            sheet([shelf(p) / n for p in ([a.project] if a.project else PROJECTS) for n in found[p]["ready"]], a.out)
     else:
         try:
             raw = load(a.folder / "story.json", {})

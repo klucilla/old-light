@@ -30,7 +30,7 @@ export interface Story {
   label: 'story' | 'lead';
   /** The file in `claims/`, when the story tells one of our findings, and its seal. */
   claim?: string;
-  seal?: Exclude<Seal, 'known'>;
+  seal?: Exclude<Seal, 'known'> | 'corrected';
   photos: [Photo, Photo, Photo];
   question: Text;
   how: Text[];
@@ -75,9 +75,10 @@ export const dayFull = (day: string): Text => say(day, { day: 'numeric', month: 
 /** What stands beside the year: nothing, a month, or a day and a month. */
 const rest = (date: string): Text | null => (date.length === 4 ? null : say(date, date.length === 7 ? { month: 'long' } : { day: 'numeric', month: 'short' }));
 
-const SEAL: Record<'archive' | 'lead' | 'candidate' | 'possible-error', Text> = {
+const SEAL: Record<'archive' | 'lead' | 'corrected' | 'candidate' | 'possible-error', Text> = {
   archive: { en: 'from the archive', pt: 'do acervo' },
   lead: { en: 'automatic lead, not checked yet', pt: 'pista automática, ainda não conferida' },
+  corrected: { en: 'corrected by the catalog after our notice', pt: 'corrigido pelo catálogo depois do nosso aviso' },
   candidate: { en: 'candidate', pt: 'candidato' },
   'possible-error': { en: 'possible error', pt: 'possível erro' },
 };

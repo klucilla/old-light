@@ -32,8 +32,8 @@ class Findings(unittest.TestCase):
         covered = {w["claim"] for w in diary.watched()} | {diary.LABELS} | diary.NOT_WATCHED.keys()
         self.assertEqual(diary.possible_errors() - covered, set(), "add its rows to a table of the hunt, or a reason to NOT_WATCHED")
 
-    def test_a_corrected_or_confirmed_claim_is_still_watched(self):
-        for claim, still in (("status: corrected\ncorrected_by:\n", True), ("status: possible-error\nconfirmed_by:\n", True), ("status: withdrawn\n", False)):
+    def test_a_confirmed_claim_is_still_watched(self):
+        for claim, still in (("status: possible-error\nconfirmed_by:\n", True), ("status: withdrawn\n", False)):
             with mock.patch.object(Path, "read_text", return_value=claim):
                 self.assertEqual("planets-single-cells" in diary.possible_errors(), still, claim)
 

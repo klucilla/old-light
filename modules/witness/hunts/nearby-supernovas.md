@@ -67,9 +67,34 @@ The archive answered for all the windows, even if it had no photo. The table als
 
 SN 2023ixf with T0 forced to the image that announced it, 2023-05-19 17:27:15. The search has to return ZTF exposure 20230519322986, and nothing in window B. The known check has to say "already known".
 
+## Result
+
+**50 searched. 9 have a star in the photos from before T0. 3 candidates.** The full table is in [nearby-supernovas-results.csv](nearby-supernovas-results.csv), every photo is in [nearby-supernovas-photos.csv](nearby-supernovas-photos.csv), and the check of the nine is in [nearby-supernovas-known.csv](nearby-supernovas-known.csv).
+
+- The archive answered for all 50. For 9 of them it has no usable photo in the 30 days, so 41 had a chance.
+- By the rule, 8 are "seen" and SN 2023wcr is a lead, because the spot has no older photos.
+- The nine were then looked at one by one, after opening. All are clear stars at the right place, and none was thrown out.
+- **Already known: 4.** SN 2024abfl, SN 2024iss, SN 2021gmj and SN 2023wcr are in papers. The credit is theirs.
+- **Not settled: 2.** For SN 2025mvn and SN 2021hiz a paper used the ZTF photos but the numbers are not public, so we claim nothing.
+- **Candidates: 3.**
+
+| Supernova | First photo with the star, UTC | Before T0 | Brightness | Signal over noise |
+| --- | --- | --- | --- | --- |
+| SN 2024ahv | 2024-01-14 12:36 | 55.8 hours | 17.7 (i) | 10.6, in one photo |
+| SN 2021qvv | 2021-06-22 04:37 | 25.5 hours | 17.4 (r) | 28.6, in the first of four photos |
+| SN 2021smj | 2021-07-07 04:57 | 1.9 hours | 19.3 (g) | 11.4, in the first of two photos |
+
+A candidate here means a photo that we found in no list. The supernovas themselves were found and reported by other people.
+
+**False alarms.** 0 hits in 782 control photos of window D, the only one nobody had seen when the final rule was written. That does not prove zero: with 1,067 photos searched, up to about 4 false hits would still fit. At random empty spots, 83 of 74,960 pass the cut, about 1.2 for a search of this size. Those spots get no zero level and no comparison with window A, and some fall on real stars.
+
 ## What was not read
 
-Filled in when the search ends: photos and archives without an answer, and papers or lists we could not open.
+- The full photometry of Wang et al. 2026 (SN 2025mvn) and the ZTF light curves of Dhawan et al. 2022 (SN 2021hiz).
+- Papers that name a supernova but are not on arXiv, and the long lists of Desai et al. 2026 (SN 2021qvv, SN 2021hiz and SN 2021smj). We saw their titles in ADS, not their text.
+- The erratum check in Crossref got no answer for Yete et al. 2026. The other papers we checked there show none.
+- Light curves that surveys measure on request, such as the forced photometry of ATLAS, and other telescopes' own archives.
+- The Open Supernova Catalog stopped in 2022, so it can't say anything about 2024 and 2025. Its repository of 2020 to 2024 has no proposed fixes.
 
 ## Later
 

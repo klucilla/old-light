@@ -351,7 +351,7 @@ def judge() -> None:
         table.append({
             "name": name, "t0": s["t0"], "verdict": verdict(missing, len(usable), found, bool(rocks), all(r["history"] for r in usable)), "control_photos": sum(w != "hunt" for w, _ in asked), "photos_before_t0": sum(w == "hunt" for w, _ in asked),
             "usable_before_t0": len(usable), "without_answer": missing, "restless": round(usable[0]["restless"], 1) if usable else "", "history": all(r["history"] for r in usable) if usable else "", "hits": len(found), "best_signal": round(best["snr"], 1) if best else "", "best_days": best["days"] if best else "",
-            "faintest_it_could_see": round(max(ZERO - 2.5 * np.log10(cut * float(r["noise"]) * r["restless"]) for r in usable), 1) if usable else "", "first_hit_mjd": found[0]["mjd"] if found else "",
+            "typical_limit": round(np.median([ZERO - 2.5 * np.log10(cut * float(r["noise"]) * r["restless"]) for r in usable]), 1) if usable else "", "first_hit_mjd": found[0]["mjd"] if found else "",
             "first_hit_exposure": found[0]["exposure"] if found else "", "asteroid": " ".join(rocks),
         })
     with RESULTS.open("w", encoding="utf8", newline="") as f:

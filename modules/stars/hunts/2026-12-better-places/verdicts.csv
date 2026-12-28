@@ -1,0 +1,9 @@
+sn,window_plates,window_tested,window_passing,control,verdict,why
+1917A,1,1,0,passes,not there yet,"Nothing brighter than 15.2, 22.7 days before. But there is a weak mark at the same spot, 3.9 where the cut is 5, and no older plate to compare the later one with"
+1983E,3,3,0,fails,not tested,None of the 4 later plates shows it. At that place the method only goes down to 13.1 to 13.7 on them
+1980L,3,1,0,fails,not tested,"The later plate does not show it. The mark we knew stays under the cut, 4.1 where it is 5"
+1945A,4,1,0,fails,not tested,The method is blind there: no planted star passes
+1970J,1,1,0,no later plate,not tested,The method is blind there: no planted star passes
+1971R,5,4,0,no later plate,not tested,"Two places tested, nothing at either. No later plate"
+1975G,1,1,0,no later plate,not tested,"No later plate, and the plate is too noisy: 8 of 400 empty places pass"
+1968E,2,2,0,no later plate,not tested,No later plate

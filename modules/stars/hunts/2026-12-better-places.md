@@ -1,5 +1,7 @@
 # Hunt 4: the supernovae that could not be tested, with better places
 
+**Where it stands, 28 December 2026: no new point and no candidate.** On the 8 supernovae with a better place, no plate from before the discovery passes. SN 1917A moves out of "not tested", to "not there yet", with [a warning](#sn-1917a-the-only-one-that-moved). The other 7 stay not tested. A better place was not enough for them. [The results](#what-we-found) come after the rule, which is as it was before we looked.
+
 **The rule. Written on 28 December 2026, before opening any plate at the new places.** The owner allowed one more try at the 61 supernovae that [hunt 2](2026-12-before-discovery.md) could not test, "with better positions and a new rule written first".
 
 These plates are not new to us. Hunt 2 opened all of them once, at the old places, and we know what came out. [What we already knew](#what-we-already-knew) is written below, one by one.
@@ -109,3 +111,72 @@ Nothing was asked from Edinburgh or any other archive. SN 1986G stays a weak can
 ## Changes after the first commit
 
 **28 December 2026, 11:48 UTC: two changes of text, asked by luz-0-maestro.** Who asked not to repeat SN 1981A: it was luz-0-maestro, not the owner. And the line between in and out, which did not hold as written for the 8 places already measured. Neither changes who enters, nor any place, circle or cut. At that time no plate had been opened at the new places. The first run had started, but it was still asking for the lists of plates. Only the plates of the answer key, SN 1895B, had been opened with the new code.
+
+## What we found
+
+Written on 28 December 2026, after the two measurements. [Every supernova](2026-12-better-places/verdicts.csv), [every plate](2026-12-better-places/plates.csv), [the planted stars](2026-12-better-places/limits.csv).
+
+| Verdict | Supernovae |
+| --- | --- |
+| Point | None |
+| Undecided | None |
+| Not there yet | 1917A, with a warning |
+| Not tested, again | 1983E, 1945A, 1980L, 1970J, 1971R, 1975G, 1968E |
+
+14 plates of the window could be tested. That makes 18 tests, because the 4 plates of SN 1971R were tested at two places. None passes.
+
+### SN 1917A: the only one that moved
+
+![The place of SN 1917A on four plates. A dot at the left edge of the circle on 31 July 1917 and 5 August 1917, a weak mark at the same spot on 26 June, and nothing there in 1922](2026-12-better-places/1917A.png)
+
+G. W. Ritchey found it on 19 July 1917. By the table of the rule it is **not there yet: nothing brighter than 15.2 on 26 June 1917**, 22.7 days before. The plate of that day, mc12979, does not pass. A later one, mc13074, of 31 July, does: 6.1 times the noise, a true peak, with 3 of 400 other places as high. Real stars planted there pass down to 15.2.
+
+**The warning: this does not say that there was nothing there.** Two things we have to tell:
+
+- **There is a weak mark on the plate of 26 June, at the same spot.** It is a true peak, 3.9 times the noise, 2.0 arcseconds from the dot of 31 July. The cut is 5, and 10 of 400 other places of that plate are as high, when the rule allows 4. So it does not pass, and it is not a point, not even an undecided one. We do not measure it again with another cut: that would be choosing the rule after seeing the picture.
+- **The test of 31 July was easier than the others.** The plate of 26 June is the first one that this camera, mc, has of the place. The rule compares with older plates of the same camera, so the step "higher than all the older plates" had nothing to check. Another camera, i, has five plates from 12 to 15 years before that reach 15.2 to 15.5. The rule leaves them out, and we did not measure them: adding them now would be changing the rule after seeing the picture.
+
+No other Harvard plate can settle it. In the 13 months before the discovery, mc12979 is the only measured one that goes deeper than 13.2.
+
+**What was already known.** [Ritchey](https://ui.adsabs.harvard.edu/abs/1917PASP...29..210R) looked at the earlier photos of Mount Wilson, from 1910 to 30 June 1916, and there was no star there. We found nobody who mentions a photo of June 1917. But Harvard did look at its old plates in those weeks: [Bulletin 642](https://ui.adsabs.harvard.edu/abs/1917BHarO.642....1P) does it for two other stars. The bulletin about this one, number 641, we could not read. If the mark ever matters, that is the first thing to read.
+
+The contrast of each square of the picture is set on its own, so do not compare how dark the marks are from one to another. The numbers above do that.
+
+### The 7 that stay not tested
+
+| | Plates of the window | Why | Faintest planted star that passes |
+| --- | --- | --- | --- |
+| 1983E | 3, none passes | None of the 4 later plates shows it. On them the method only goes down to 13.1 to 13.7 at that place, so they cannot say if the place is right | 13.1, 13.9 and 14.0 |
+| 1980L | 1, does not pass | The later plate does not show it. The mark that we knew is still there, 4.1 where the cut is 5 | None. The bright ones fail |
+| 1945A | 1 of 4, does not pass | The method is blind there, beside the bright NGC 5195. Plate i59037, with 5.1 at the old place, can no longer be tied to the stars when the cutout has the new centre: 5 stars where 6 are needed | None |
+| 1970J | 1, does not pass | No later plate, and the method is blind | None |
+| 1971R | 4 of 5 at each place, none passes | No later plate | 14.0 to 14.7, and none on three of the tests |
+| 1975G | 1, does not pass | No later plate. The plate is also too noisy: 8 empty places pass | 13.7 |
+| 1968E | 2, none passes | No later plate | 12.7 on one, none on the other |
+
+### The false alarm
+
+| Test | Plates | Pass |
+| --- | --- | --- |
+| Empty places, the whole test, plates of the window | 18 tests | 23 of 7,200 (0.3%) |
+| Empty places, later plates | 11 | 11 of 4,400 (0.3%) |
+| Empty places, older plates | 45 tests on 37 plates | 78 of 18,000 (0.4%) |
+| Same place, older plates | 45 tests on 37 plates | **1 of 45** |
+
+In all, 112 of 29,600 empty places pass, 0.4%. The one older plate that passes is dsb00137, from a year before SN 1971R, by "grew", at the place to the south. The picture shows a plate with double images and nothing new. At the other place of SN 1971R the same plate passes too, and only the new limit of 4 empty places throws it out. That limit was passed on 8 tests, one of them in the window: dnb01042, of SN 1975G. The older ones are dsb00677, dnb01476, dnb02178, dsb00132, dsb00137, dsb00075 and dnb00413.
+
+### The checks
+
+- **Answer key:** SN 1895B gives the same answers and the same numbers as in hunt 2, on its 19 plates.
+- **Measured twice:** two separate runs, each reading 323 files from the disk. 101 tests and 29 sets of planted stars, all equal, and every file with the same sum.
+- **Downloaded twice:** mc13074 and the 5 plates it was compared with came again from Harvard, and are the same, pixel by pixel.
+- After the two runs, the part of `stars/api.py` that downloads was split in two, for this second download. The answer key ran again from zero with the final code, with the same result.
+
+### What this teaches
+
+Better places changed 1 of 61. The two real walls are others. Most of these supernovae have no plate that can be compared, and the ones that do have no later plate that shows them. Another try with the same plates would not change that.
+
+### What was not read
+
+- **SN 1917A:** Harvard Bulletin 641, of 1917 (ADS refuses it). D. Hoffleit's notebook *Observations of supernovae*, of 1936, a scan without text that we did not open. We also asked Gaia for faint stars at the place, and got no valid answer, so that is not checked.
+- **SN 1971R and SN 1968E:** circulars 2359 and 2061, not on the net.

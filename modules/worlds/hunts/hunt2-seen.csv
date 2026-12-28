@@ -1,0 +1,70 @@
+event,lat,lon,word,last_photo_without,first_photo_with,also_with,nearest_published_km,what_we_saw
+2-1,-11.661,299.89,mark,2016-12-21,2021-10-24,2022-02-24 2023-05-04 2023-08-07 2023-09-03,455,"bright spot of about 3 m in a dark splash; with a low Sun, in 2023, a dark pit with a faint bright side"
+4-1,16.719,332.967,false,,,,66,"follows a slope, a shadow or an old crater"
+6-1,-24.736,296.938,mark,2020-05-13,2022-03-23,2024-11-24,77,bright spot of about 3 m on the rim of an old crater; in 2024 the light is different and it is faint
+6-2,-24.466,296.925,false,,,,81,nothing on the ground looks different
+7-1,-22.405,61.522,false,,,,289,"follows a slope, a shadow or an old crater"
+7-2,-22.173,61.528,false,,,,292,"follows a slope, a shadow or an old crater"
+7-3,-22.358,61.453,false,,,,292,"follows a slope, a shadow or an old crater"
+7-4,-22.514,61.548,false,,,,287,"follows a slope, a shadow or an old crater"
+8-1,-7.237,144.559,mark,2015-09-14,2019-07-03,2020-05-24,283,"dark patch, faint in 2020"
+8-2,-7.01,144.555,mark,2015-09-14,2019-07-03,2020-05-24,288,dark patch
+8-3,-7.03,144.6,mark,2015-09-14,2019-07-03,,289,ground got darker around two old craters; the photo of 2020 has too different a light to say
+8-4,-7.314,144.597,false,,,,281,"follows a slope, a shadow or an old crater"
+8-5,-7.38,144.586,false,,,,279,"follows a slope, a shadow or an old crater"
+9-1,-33.185,249.184,false,,,,201,"follows a slope, a shadow or an old crater"
+11-1,-42.306,338.541,false,,,,106,"follows a slope, a shadow or an old crater"
+11-2,-42.666,338.548,false,,,,102,"follows a slope, a shadow or an old crater"
+12-1,-15.364,221.064,mark,2016-03-03,2019-12-21,2022-09-21,258,"dark patch, about 4 m"
+12-2,-15.978,221.008,mark,2016-03-03,2019-12-21,2022-09-21,260,small faint dark dot
+13-1,-32.23,344.464,mark,2013-08-24,2019-11-14,,136,dark patch; the later photo ends before this place
+13-2,-31.871,344.466,false,,,,125,"follows a slope, a shadow or an old crater"
+15-1,-17.268,248.098,mark,2012-04-13,2017-08-14,,176,faint: ground that was already dark got darker; not clear in 2019
+15-2,-17.54,248.102,mark,2012-04-13,2017-08-14,,170,faint dark patch; not clear in 2019
+15-3,-17.585,248.094,false,,,,168,"follows a slope, a shadow or an old crater"
+17-1,9.126,32.459,mark,2021-05-21,2024-08-14,2025-12-01,634,"dark patch, about 6 m"
+17-2,9.106,32.479,mark,2021-05-21,2024-08-14,2025-11-04 2025-12-01,633,bright patch of about 8 by 4 m with a dark halo; low Sun photos of 2025 and 2026 are too coarse to show a hole
+19-1,-13.722,140.949,false,,,,147,"follows a slope, a shadow or an old crater"
+19-2,-14.117,141.009,false,,,,138,"follows a slope, a shadow or an old crater"
+20-1,-13.338,184.11,mark,2018-05-18,2023-01-24,2024-12-02,332,"dark spot, about 4 m"
+20-2,-12.868,184.01,mark,2018-05-18,2023-01-24,,334,dark patch
+20-3,-13.258,184.117,mark,2018-05-18,2023-01-24,2024-12-02,333,dark spot of about 2 m inside a faint ring in 2023; only the dark spot in 2024
+20-4,-13.767,184.11,mark,2018-05-18,2023-01-24,,328,dark patch
+20-5,-12.692,184.051,mark,2021-06-06,2023-01-24,2024-12-02 2026-04-18,338,very bright spot of about 4 m with a dim halo; no dark side in any photo
+20-6,-13.803,184.093,mark,2018-05-18,2023-01-24,,327,dark patch
+20-7,-13.724,184.104,false,,,,328,"follows a slope, a shadow or an old crater"
+20-8,-13.729,184.131,false,,,,329,"follows a slope, a shadow or an old crater"
+20-9,-12.584,184.06,false,,,,339,"follows a slope, a shadow or an old crater"
+20-10,-12.94,184.03,mark,2018-05-18,2023-01-24,,334,faint dark patch
+20-11,-13.723,184.154,false,,,,330,"follows a slope, a shadow or an old crater"
+20-12,-13.346,184.069,false,,,,331,"follows a slope, a shadow or an old crater"
+20-13,-12.624,184.009,false,,,,337,"follows a slope, a shadow or an old crater"
+21-1,-14.88,158.005,mark,2015-08-16,2019-06-05,,44,small dark spot; the later photo does not show this place
+22-1,-38.907,77.44,false,,,,111,"follows a slope, a shadow or an old crater"
+23-1,-24.923,346.098,mark,2013-07-27,2019-10-18,,96,"dark patch, about 4 m; the later photo ends before this place"
+23-2,-24.659,346.185,false,,,,104,"follows a slope, a shadow or an old crater"
+25-1,-35.241,313.431,mark,2012-04-08,2020-06-08,2022-04-18,158,dark patch on a slope
+29-1,-21.663,21.931,mark,2019-01-16,2024-08-14,,81,dark patch; no other photo of this place lines up
+32-1,-46.549,63.351,mark,2014-09-03,2018-12-17,,189,small dark patch next to a bright one; only one photo after the change
+35-1,-12.243,7.005,mark,2012-10-26,2021-11-15,,163,"dark patch, about 5 m"
+35-2,-12.084,6.98,mark,2012-10-26,2021-11-15,,161,dark patch with short rays
+35-3,-11.976,6.974,mark,2012-10-26,2021-11-15,2024-08-16,160,"dark spot, about 3 m"
+37-1,-11.629,305.096,mark,2017-06-16,2020-10-09,,315,dark patch; not clear in 2025
+41-1,-14.886,39.833,mark,2014-10-02,2024-08-13,,236,dark splash of about 40 m with a darker middle
+41-2,-14.968,39.827,mark,2014-10-02,2024-08-13,,234,"dark patch, about 9 m"
+41-3,-14.883,39.855,mark,2014-10-02,2024-08-13,,236,"dark patch, about 6 m"
+41-4,-15.002,39.775,mark,2014-10-02,2024-08-13,2025-01-09,234,small dark patch
+41-5,-14.914,39.823,mark,2014-10-02,2024-08-13,,235,dark splash with rays
+41-6,-15.255,39.822,mark,2014-10-02,2024-08-13,,227,faint dark patch; not clear in 2025
+41-7,-14.867,39.853,mark,2014-10-02,2024-08-13,,236,"dark spot, and a smaller one 20 m away"
+43-1,-20.72,41.318,mark,2019-01-15,2024-08-13,2025-07-04,78,"wide dark patch, about 15 m"
+45-1,-37.889,25.868,mark,2014-04-09,2020-06-30,2022-04-13,90,dark splash with rays
+45-2,-37.717,25.787,mark,2014-04-09,2020-06-30,2022-04-13,85,dark spot
+45-3,-37.729,25.872,mark,2014-04-09,2020-06-30,,85,faint dark spot; not clear in 2022
+46-1,-21.323,276.613,mark,2012-09-08,2019-11-19,,228,faint dark patch; the later photo does not show this place
+49-1,-10.646,355.835,mark,2017-09-02,2023-08-03,2023-08-30 2024-12-17 2026-05-02,372,very bright spot of about 3 m; no dark side in any photo
+49-2,-10.777,355.878,mark,2014-02-16,2016-12-17,2023-08-03 2023-08-30 2024-12-17 2026-05-02,375,bright spot of about 2 m; no dark side in any photo
+49-3,-10.112,355.877,mark,2014-02-16,2023-08-03,,367,dark patch
+49-4,-10.576,355.847,mark,2014-02-16,2023-08-03,2026-05-02,371,"dark spot, about 3 m"
+49-5,-10.582,355.899,mark,2014-02-16,2023-08-03,,373,faint dark spot; not clear in 2026
+49-6,-10.702,355.892,mark,2016-12-17,2023-08-03,2023-08-30 2026-05-02,374,bright spot of about 2 m next to a dark patch

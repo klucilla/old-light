@@ -102,6 +102,7 @@ Regras:
 | `file` | WebP, de 400 a 1.200 pixels de largura e **até 120 KB**. Foto lisa, sem nada para ver, não passa |
 | `phrase` | Uma frase por foto, até 90 letras, sem nome de catálogo |
 | `question` | Uma pergunta, até 90 letras. É ela que faz a pessoa voltar amanhã |
+| `cover` | Opcional: qual das três fotos abre a página e vai junto com o link: `before`, `after` ou `now`. Sem ele, é a do meio. Escolha a que mais faz perguntar "o que é isso?" |
 | `credit` | A frase oficial da fonte, sem mudar nada. Foto sem licença clara não entra |
 | `drawn` | `true` na foto que for desenho ou simulação. A página avisa |
 | `how` | De um a quatro parágrafos curtos para "Como sabemos?", com os números e os limites |

@@ -1,5 +1,15 @@
 # luz-3-estrelas (pasta stars)
 
+## Agora: o acervo de 60 histórias (28/12/2026)
+
+A ordem do dono e a regra do acervo estão em [many-people.md](../many-people.md). Leiam inteiro antes de começar: vale mais que o resto deste arquivo. O que é só de vocês:
+
+- Faltam 38, e 10 das 16 de hoje repetem a pergunta de outra: escrevam uma pergunta própria para cada uma, ou troquem a história.
+- Ideias para puxar: estrelas que explodiram e cuja nuvem cresce de uma foto para outra, como Cassiopeia A e o Caranguejo; o eco de luz de V838 Monocerotis; Eta Carinae; Betelgeuse, que escureceu em 2019 e 2020; nebulosas que mudam de forma; estrelas que correm; jatos de estrelas bebês em movimento; o centro da galáxia, com estrelas girando em volta de algo que não se vê; a primeira foto de uma estrela e a de hoje.
+- As placas de Harvard são a sua marca. Usem também cor: hoje todas as capas são um ponto preto em fundo claro.
+
+---
+
 Pergunta: o que esta estrela fez em 130 anos?
 
 Cena: T Coronae Borealis. A faixa de luz anda de 1890 até hoje, a curva se desenha à tinta e a estrela brilha conforme o ano, com som opcional. Em 1946 ela explode.

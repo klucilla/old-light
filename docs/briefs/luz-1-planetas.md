@@ -1,5 +1,15 @@
 # luz-1-planetas (pasta planets)
 
+## Agora: o acervo de 60 histórias (28/12/2026)
+
+A ordem do dono e a regra do acervo estão em [many-people.md](../many-people.md). Leiam inteiro antes de começar: vale mais que o resto deste arquivo. O que é só de vocês:
+
+- Faltam 39, e as 16 de hoje são uma ideia só, a estrela que andou.
+- Ideias para puxar: planetas fotografados de verdade, que andam em volta da estrela de um ano para outro; discos de poeira onde nascem planetas; os planetas do nosso Sol em fotos com décadas de diferença, como a mancha de Júpiter que encolhe, os anéis de Saturno que somem de lado, e as manchas de Netuno que nascem e morrem; Vênus e Mercúrio passando na frente do Sol; o eclipse que fez as pessoas verem um planeta; números errados que alguém consertou, com os seus achados pelo campo `claim`.
+- A superfície dos mundos é da luz-5. Vocês ficam com o planeta inteiro, visto de longe.
+
+---
+
 Pergunta: este planeta está com o número errado?
 
 Cena: TOI-6478 b. No lado antigo, como o catálogo da NASA o descreve, quase sem luz (0,0003 da luz que a Terra recebe). No novo, como a física manda, aceso (cerca de 0,3, cerca de mil vezes mais). Na página do módulo, mostre a faixa de 0,29 a 0,44 e explique de onde vem cada conta. Embaixo, uma fita do tempo em que os planetas do catálogo mudam de tamanho ano a ano.

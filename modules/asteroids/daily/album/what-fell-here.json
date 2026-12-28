@@ -1,0 +1,98 @@
+{
+ "label": "story",
+ "idea": "brought-home",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2020-10-20",
+   "raw": "https://www.nasa.gov/wp-content/uploads/2020/10/d_tag-2-frames.gif",
+   "box": [
+    0,
+    0.05,
+    1,
+    0.95
+   ],
+   "frame": 1,
+   "phrase": {
+    "en": "Very far from here, a robot arm touched the ground for six seconds.",
+    "pt": "Muito longe daqui, um braço de robô tocou o chão por seis segundos."
+   },
+   "alt": {
+    "en": "The end of a robot arm against a ground of dark stones",
+    "pt": "A ponta de um braço de robô encostada em um chão de pedras escuras"
+   },
+   "source": {
+    "name": "NASA, OSIRIS-REx",
+    "url": "https://www.nasa.gov/solar-system/osiris-rex-tags-surface-of-asteroid-bennu/",
+    "credit": "NASA/Goddard/University of Arizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2023-09-24",
+   "raw": "https://images-assets.nasa.gov/image/NHQ202309240003/NHQ202309240003~large.jpg",
+   "box": [
+    0.37,
+    0.3,
+    0.87,
+    1
+   ],
+   "phrase": {
+    "en": "Three years later, this fell in a desert of the United States.",
+    "pt": "Três anos depois, isto caiu em um deserto dos Estados Unidos."
+   },
+   "alt": {
+    "en": "A black object shaped like a spinning top, on the ground of a desert, between bushes",
+    "pt": "Um objeto preto em forma de pião, no chão de um deserto, entre arbustos"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202309240003",
+    "credit": "NASA/Keegan Barber"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2024-07-22",
+   "raw": "https://images-assets.nasa.gov/image/Bennu_Sample2/Bennu_Sample2~large.jpg",
+   "box": [
+    0,
+    0.25,
+    0.65,
+    1
+   ],
+   "phrase": {
+    "en": "A little of what came inside, in a small bottle.",
+    "pt": "Um pouco do que veio dentro, em um vidrinho."
+   },
+   "alt": {
+    "en": "A small glass bottle with black powder inside",
+    "pt": "Um vidrinho com um pó preto dentro"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/Bennu_Sample2",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "What fell from the sky in this desert?",
+  "pt": "O que caiu do céu neste deserto?"
+ },
+ "how": [
+  {
+   "en": "A box with pieces of an asteroid. A spacecraft went there, took a handful of stones and dust, and dropped the box here when it passed by the Earth.",
+   "pt": "Uma caixa com pedaços de um asteroide. Uma nave foi até lá, pegou um punhado de pedras e poeira, e soltou a caixa aqui quando passou pela Terra."
+  },
+  {
+   "en": "The asteroid is Bennu, and the spacecraft is OSIRIS-REx, of NASA. It touched Bennu on 20 October 2020, and the capsule landed in Utah on 24 September 2023, with 121.6 grams inside.",
+   "pt": "O asteroide é Bennu, e a nave é a OSIRIS-REx, da NASA. Ela tocou Bennu em 20 de outubro de 2020, e a cápsula pousou em Utah em 24 de setembro de 2023, com 121,6 gramas dentro."
+  },
+  {
+   "en": "The first photo is one of the two that NASA published of the moment of the touch. The last one was taken in a laboratory of NASA in Maryland. Its day is the one written by the camera in the file. We only cut the photos and changed their size.",
+   "pt": "A primeira foto é uma das duas que a NASA publicou do momento do toque. A última foi tirada em um laboratório da NASA em Maryland. O dia dela é o que a câmera gravou no arquivo. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

@@ -9,7 +9,8 @@ dependencies = ["numpy>=2.3"]
 [dependency-groups]
 # The images are only needed to rebuild the scene, not to run the answer key
 build = ["astropy>=7.1", "pillow>=11.3", "scipy>=1.16"]
-dev = ["pytest>=9"]
+# scipy is what stars/before.py measures with, and tests/test_before.py runs it
+dev = ["pytest>=9", "scipy>=1.16"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

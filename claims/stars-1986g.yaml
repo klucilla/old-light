@@ -1,0 +1,33 @@
+id: stars-1986g
+module: stars
+status: candidate
+date: 2026-12-27
+claim: >-
+  Weak candidate. A Harvard glass plate exposed on 2 May 1986 at 11:09 UT has a faint smudge where supernova 1986G appeared, in the
+  galaxy Centaurus A, 1.04 days before Robert Evans discovered it by eye on 3.5 May. It may be the supernova. It is one smudge on
+  one plate, and nothing is sent to anybody until a second photo confirms it. No source we read mentions an earlier image.
+data:
+  - source: DASCH Data Release 7, Harvard Plate Stacks
+    url: https://dasch.cfa.harvard.edu/
+    retrieved: 2026-12-27
+    detail: Plate dsb01964, solution 0, cutout around RA 201.40192, Dec -43.03171 (J2000). Later plate for comparison, dsb01975, 14 May 1986
+  - source: Discovery circular, IAUC 4208, Central Bureau for Astronomical Telegrams
+    url: https://www.cbat.eps.harvard.edu/iauc/04200/04208.html
+    retrieved: 2026-12-27
+    detail: Discovery by R. Evans on May 3.5 UT, and B = 13.23 on May 3.605 UT with the UK Schmidt Telescope
+  - source: SkyBoT, IMCCE
+    url: https://ssp.imcce.fr/webservices/skybot/
+    retrieved: 2026-12-27
+    detail: Known asteroids within 1 degree of the supernova at that time, and on plate dsb01960 of the same night to check the date
+reproduce: cd modules/stars; uv run --group build python -X utf8 -m stars.early_check 1986G
+could_be_wrong:
+  - >-
+    It rests on one faint smudge on one plate, and a flaw in the glass can look like that. The image passes only the second of our two tests, because the galaxy behind it is bright. The same test
+    let one false image through in this hunt, and the eye removed it. Against a flaw, the image is round and falls 1.2 arcseconds
+    from the supernova on the later plate.
+  - >-
+    Somebody may have noticed it before. The visual reports of amateur groups, the notes on the plate and the papers after 1995
+    were not read in full.
+  - >-
+    The date comes from the archive. Four of the six asteroids we tried confirm it on plate dsb01960, taken two hours earlier in the
+    same series, and the other two are not seen. This plate itself has no asteroid to test.

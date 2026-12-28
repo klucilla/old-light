@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "strange-ground",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2004-01",
+   "raw": "https://cdn.esahubble.org/archives/images/large/opo0527a.jpg",
+   "box": [
+    0,
+    0.5,
+    0.49,
+    1
+   ],
+   "phrase": {
+    "en": "From very far, a telescope in space saw a light spot on this ball.",
+    "pt": "De muito longe, um telescópio no espaço viu uma mancha clara nesta bola."
+   },
+   "alt": {
+    "en": "A blurred grey ball with a white spot",
+    "pt": "Uma bola cinza borrada, com uma mancha branca"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/opo0527a/",
+    "credit": "NASA, ESA, J. Parker (Southwest Research Institute), P. Thomas (Cornell University), and L. McFadden (University of Maryland, College Park) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2015-02-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA18920/PIA18920~orig.jpg",
+   "box": [
+    0,
+    0,
+    1,
+    0.99
+   ],
+   "phrase": {
+    "en": "A spacecraft came closer. There were two lights, side by side.",
+    "pt": "Uma nave chegou mais perto. Eram duas luzes, uma ao lado da outra."
+   },
+   "alt": {
+    "en": "A grey world full of craters, with two small and very bright spots",
+    "pt": "Um mundo cinza cheio de crateras, com dois pontinhos muito brilhantes"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA18920",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2015",
+   "raw": "https://images-assets.nasa.gov/image/PIA19889/PIA19889~orig.jpg",
+   "box": [
+    0.1,
+    0.15,
+    0.9,
+    0.85
+   ],
+   "phrase": {
+    "en": "From very close: a big crater, with something white on the floor.",
+    "pt": "De bem perto: uma cratera enorme, com uma coisa branca no chão."
+   },
+   "alt": {
+    "en": "A wide round crater seen from above, with white patches in the middle",
+    "pt": "Uma cratera larga e redonda vista de cima, com manchas brancas no meio"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA19889",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who left the light on here?",
+  "pt": "Quem deixou a luz acesa aqui?"
+ },
+ "how": [
+  {
+   "en": "Nobody. It is salt. Salty water came up from below, dried, and left a white crust, which shines because it reflects the light of the Sun.",
+   "pt": "Ninguém. É sal. Água salgada subiu de baixo do chão, secou e deixou uma crosta branca, que brilha porque reflete a luz do Sol."
+  },
+  {
+   "en": "The ball is Ceres, the largest world of the asteroid belt, between Mars and Jupiter. The crater is called Occator and is 92 km wide. The salt is mostly sodium carbonate, by NASA/JPL.",
+   "pt": "A bola é Ceres, o maior mundo do cinturão de asteroides, entre Marte e Júpiter. A cratera se chama Occator e tem 92 km de largura. O sal é quase todo carbonato de sódio, segundo a NASA/JPL."
+  },
+  {
+   "en": "The first photo is from the Hubble telescope, between December 2003 and January 2004. Its page does not give the day, so the date on the photo is the end of that time. The other two are from the Dawn spacecraft: 19 February 2015, from 46,000 km away, and later in the same year. The last one joins two photos, one short and one long, so that the white part does not burn out. We only cut the photos and changed their size.",
+   "pt": "A primeira foto é do telescópio Hubble, entre dezembro de 2003 e janeiro de 2004. A página dela não dá o dia, e por isso a data na foto é o fim desse período. As outras duas são da sonda Dawn: 19 de fevereiro de 2015, a 46 mil km de distância, e mais tarde no mesmo ano. A última junta duas fotos, uma curta e uma longa, para a parte branca não estourar. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

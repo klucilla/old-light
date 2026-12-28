@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from asteroids import adopt, daily, drawings, shelf
+from asteroids import adopt, album, daily, drawings, shelf
 from PIL import Image
 
 DAY = dt.date(2026, 12, 28)
@@ -43,12 +43,34 @@ def test_nobody_who_could_enter_the_queue_one_day_can_be_in_a_story():
     assert not daily.ours("x", "1990-01-01", {"x"})
 
 
-def test_the_archive_has_fourteen_stories_and_none_of_the_queue():
+def test_each_story_of_the_archive_has_one_maker_and_none_is_of_the_queue():
     queue = daily.queue_names()
     folders = sorted(p.name for p in shelf.ARCHIVE.iterdir())
-    assert folders == sorted(shelf.STORIES) and len(folders) >= 14
+    assert folders == sorted([*shelf.STORIES, *album.plans()]) and len(folders) >= 26
     assert not {s["sbdb"] for s in shelf.STORIES.values()} & queue
     assert all(s["seen"] < daily.QUEUE_BEGINS for s in shelf.STORIES.values())
+
+
+def test_the_archive_says_what_its_makers_say():
+    for name, s in shelf.STORIES.items():
+        assert json.loads((shelf.ARCHIVE / name / "story.json").read_text("utf8"))["idea"] == s["idea"], name
+    raws = []
+    for name in album.plans():
+        plan = json.loads((album.PLANS / f"{name}.json").read_text("utf8"))
+        assert json.loads((album.ARCHIVE / name / "story.json").read_text("utf8")) == album.story(plan), f"build {name} again"
+        raws += [p["raw"] for p in plan["photos"]]
+    assert len(raws) == len(set(raws)), "a photo is in two stories"
+
+
+def test_the_album_cuts_the_piece_it_was_asked_for():
+    photo = Image.new("RGB", (1000, 800), "black")
+    photo.paste("white", (500, 0, 1000, 800))
+    right = album.cut(photo, [0.5, 0, 1, 0.5])
+    assert right.size == (600, 480) and right.getextrema() == ((255, 255),) * 3
+    assert album.cut(photo, [0, 0, 1, 1]).size == (960, 768)
+    for bad in ([0, 0, 1.1, 1], [0.5, 0, 0.5, 1], [0, 0.6, 1, 0.4]):
+        with pytest.raises(ValueError):
+            album.cut(photo, bad)
 
 
 # ---------------------------------------------------------------- a whole day

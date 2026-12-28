@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "hit",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2022-09-26",
+   "phrase": {
+    "en": "Two and a half minutes to go. The target is the small one.",
+    "pt": "Faltam dois minutos e meio. O alvo é a pequena."
+   },
+   "alt": {
+    "en": "A grey stone at the lower left and a much smaller one at the upper right, on black",
+    "pt": "Uma pedra cinza embaixo, à esquerda, e outra bem menor em cima, à direita, no preto"
+   },
+   "source": {
+    "name": "NASA, DART",
+    "url": "https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/",
+    "credit": "NASA/Johns Hopkins APL"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2022-09-26",
+   "phrase": {
+    "en": "Eleven seconds to go. Nobody had ever seen it from so close.",
+    "pt": "Faltam onze segundos. Ninguém nunca tinha visto ela tão de perto."
+   },
+   "alt": {
+    "en": "An egg shaped world made of many loose stones, on black",
+    "pt": "Um mundo em forma de ovo, feito de muitas pedras soltas, no preto"
+   },
+   "source": {
+    "name": "NASA, DART",
+    "url": "https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/",
+    "credit": "NASA/Johns Hopkins APL"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2022-10",
+   "phrase": {
+    "en": "Days later, from very far: the dust became a tail, and then two.",
+    "pt": "Dias depois, de muito longe: a poeira virou um rabo, e depois dois."
+   },
+   "alt": {
+    "en": "A bright blue point with two long thin tails to the right",
+    "pt": "Um ponto azul brilhante com dois rabos finos e compridos para a direita"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/opo22056a/",
+    "credit": "NASA, ESA, Jian-Yang Li (PSI), Joe Depasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why did they throw a spacecraft at this stone?",
+  "pt": "Por que jogaram uma nave nesta pedra?"
+ },
+ "how": [
+  {
+   "en": "To learn how to push a stone. If one day a big one comes towards the Earth, we will need to know how to move it. This one was no danger to us, and it worked: its path changed.",
+   "pt": "Para aprender a empurrar uma pedra. Se um dia uma grande vier na direção da Terra, vamos precisar saber desviar. Esta não era perigo para nós, e deu certo: o caminho dela mudou."
+  },
+  {
+   "en": "The stone is Dimorphos, about 160 metres long. It goes around a bigger one, Didymos. One turn took 11 hours and 55 minutes. After the crash of the DART spacecraft, it takes 11 hours and 23 minutes, by NASA.",
+   "pt": "A pedra é Dimorphos, com uns 160 metros de comprimento. Ela gira em volta de outra maior, Didymos. Uma volta levava 11 horas e 55 minutos. Depois da batida da nave DART, leva 11 horas e 23 minutos, segundo a NASA."
+  },
+  {
+   "en": "DART took the first two photos on 26 September 2022, from 920 and 68 km away. NASA shows them as the camera saw them, as in a mirror. The last one is from the Hubble telescope, in October 2022. The blue was chosen: the camera took it in grey. We only cut the photos and changed their size.",
+   "pt": "A DART tirou as duas primeiras fotos em 26 de setembro de 2022, a 920 e a 68 km de distância. A NASA mostra as duas como a câmera viu, como em um espelho. A última é do telescópio Hubble, de outubro de 2022. O azul foi escolhido: a câmera tirou a foto em cinza. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

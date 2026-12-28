@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "idea": "how-it-turns",
  "photos": [
   {
    "when": "before",
@@ -58,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "What would you do with a day of 102 hours?",
-  "pt": "O que você faria num dia de 102 horas?"
+  "en": "How long is a day on this rock?",
+  "pt": "Quanto tempo dura um dia nesta pedra?"
  },
  "how": [
   {

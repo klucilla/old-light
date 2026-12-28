@@ -49,7 +49,7 @@ Not that we can say. The rules were published before the photos were downloaded.
 | --- | --- | --- |
 | 19 December 2019, 60 photos | Two dots pass, in a noisy part of the sky. By the rule, we cannot tell | `hunts/second-night.md` |
 | 18 December 2019, 39 photos | Too shallow and too noisy to say anything | `hunts/third-night.md` |
-| 30 January 2020, 2 deep photos from Chile | Not there, in a look with a 56% chance of seeing it | `hunts/third-night.md` |
+| 30 January 2020, 2 deep photos from Chile | Not confirmed. From the first dot of December, one smudge passes that was already there years before (56% chance of seeing ours). From the second, nothing (76%) | `hunts/third-night.md` |
 
 ```powershell
 uv run --group build python -m asteroids.second_night fetch   # then search, some hours

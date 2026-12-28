@@ -70,7 +70,7 @@ The search of December ended after this rule was public, and it left **two** dot
 arcseconds an hour west and 1.27 north, magnitude 23.0. We now test it in the same two photos with the same program, the same limits and the same controls, and with nothing else changed. Its line crosses
 sky that the first test partly saw, so this is not a fresh look. The words for the result are the same.
 
-The result is at the end.
+The result is in "What came out".
 
 ## What came out
 
@@ -81,13 +81,17 @@ The result is at the end.
 2. *With a ceiling of 60 arcseconds,* added after the look, one dot passes: RA 92.9366, Dec +22.3885, magnitude 23.2, signals 8.6 and 7.8. The wrong lines give 5 such dots in 20, or 0.25 a line. That is
    above the 0.2 of the rule, so the words are "we cannot tell yet".
 3. *Outside the rule,* we looked at the place. It is a wide smudge beside a star, and it is in the same place in the photos of Pan-STARRS from years before (r, i and z filters). Something that was already there years before is
-   not our asteroid. Its motion also misses the one of the orbit by 0.28 arcseconds, more than three times its error.
+   not our asteroid. Against that, the test measured a motion of 4.5 times its error there; on something wide beside a star that number is not worth much. It also misses the motion of the orbit by 0.28
+   arcseconds, more than three times its error.
 
-So nothing on the line can be the candidate. 85% of the orbits fall on a chip and 35 of the 53 fakes there came back (66%), so this look had a 56% chance of seeing it. Around the brightness we expected
+So by the rule we cannot tell, and we do not take that dot for the candidate. 85% of the orbits fall on a chip and 35 of the 53 fakes there came back (66%), so this look had a 56% chance of seeing it. Around the brightness we expected
 (22.5 to 23.4) 20 of 24 fakes came back. This counts against the candidate, or against the December dot being the same thing. It does not settle it.
 
 - **Gate:** 168 of the 187 known asteroids came back (90%, the gate was 80%), down to magnitude 22.5.
 - **The wrong way:** 1 dot passes there, where we wrote that nothing would.
+
+**30 January 2020, from Chile, second dot: not found.** Nothing passes on its line, known or unknown. 78% of its orbits fall on a chip and 46 of the 47 fakes there came back, so this look had a 76% chance
+of seeing it. Nothing unknown passes on the 20 wrong lines or the wrong way. One common orbit fits this dot and the one of January too (chi squared 1.0, for 2 degrees of freedom).
 
 **18 December 2019, from Palomar: this says nothing.** The 39 photos add up to a signal of 3.8, where 4.1 was expected from their noise. But 29 of the 48 empty places shine more than that, up to 77: the
 line runs close to the bright stars that ruined part of the search of December. The same number would come out with no asteroid at all.

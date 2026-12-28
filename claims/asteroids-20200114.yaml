@@ -46,11 +46,11 @@ checks:
       one also passes by accident 0.3 times. Details in modules/asteroids/hunts/second-night.md.
   - date: 2026-12-27
     what: >-
-      Two deeper photos taken from Chile on 30 January 2020, 178 seconds apart. Along the line where that orbit puts it, there is no asteroid. The same test finds 168 of 187
-      known asteroids of the same photos.
+      Two deeper photos taken from Chile on 30 January 2020, 178 seconds apart. On the line of the better dot of December one thing passes the numbers, and by the rule that means we cannot tell. We do
+      not take it for ours: it is a wide smudge that Pan-STARRS had already photographed there years before. On the line of the other dot, nothing passes. The same test finds 168 of 187 known asteroids.
     limits: >-
-      It had a 56% chance of seeing it: 15% of the possible places are outside the chips and a third of the fakes did not come back. It rests on the December dot being the same
-      thing. If it is not, this test says nothing about the dot of January. Details in modules/asteroids/hunts/third-night.md.
+      It had a 56% chance of seeing the first and 76% of seeing the second. Both lines rest on a dot of December being the same thing as the one of January. If neither is, this test says nothing about the dot
+      of January. The test of the second dot was added after the look at the first line. Details in modules/asteroids/hunts/third-night.md.
   - date: 2026-12-27
     what: >-
       The loose reports of the Minor Planet Center, seen by somebody but tied to no orbit: 29,195 within 45 days, 6 near the forecast, and none that one of our orbits explains.

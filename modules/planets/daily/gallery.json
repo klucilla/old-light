@@ -117,7 +117,7 @@
  "thin-ring-of-jupiter": {
   "before": {"url": "https://images-assets.nasa.gov/image/PIA02251/PIA02251~orig.jpg", "of": 621, "box": [0, 26, 621, 647]},
   "after": {"url": "https://images-assets.nasa.gov/image/PIA21644/PIA21644~orig.jpg", "of": 512, "box": [4, 4, 508, 508]},
-  "now": {"url": "https://cdn.esawebb.org/archives/images/large/jupiter-auroras2.jpg", "of": 3283, "box": [800, 250, 2100, 1550]}
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/jupiter-auroras2.jpg", "of": 3283, "box": [620, 150, 2120, 1650]}
  },
  "two-baby-planets": {
   "before": {"plate": [290.82096, -7.68197], "taken": "1951-08", "ring": 26},

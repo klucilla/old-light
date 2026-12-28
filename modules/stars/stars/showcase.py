@@ -31,6 +31,9 @@ FILMS = {
     "fu-orionis": dict(
         ra=86.34265, dec=9.07018, view=11, sky="CDS/P/PanSTARRS/DR1/color-i-r-g", sharp="mc18198",
         plates="mc12493 mc18198 mf11375 b60297 rh6957 b61586 rl1194 rl1227 b61718 rl1476 mf24183 rl1671 a20622 j1415 mc37794 mc40064"),
+    "supernova-1979c": dict(
+        ra=185.7288, dec=15.8223, view=11, sky="CDS/P/SDSS9/color", sharp="mc40124", square=17.6,
+        plates="mc36307 mc38395 mc40124 mc40555"),
 }
 
 
@@ -83,6 +86,33 @@ def moved(a: np.ndarray, to: np.ndarray) -> tuple[np.ndarray, tuple[int, int]]:
     return out, (dx, dy)
 
 
+def fitted(a: np.ndarray, to: np.ndarray, view: float) -> tuple[np.ndarray, float, int]:
+    """Lays one plate on another by the stars around the galaxy, to a fraction of a pixel: shift, turn and scale."""
+    from scipy.ndimage import affine_transform
+
+    from .before import images
+
+    def stars(x):
+        found = images(np.nan_to_num(x, nan=np.nanmedian(x)))[:, :2]
+        far = np.hypot(*(found - np.array(x.shape[::-1]) / 2).T) * SCALE / 60
+        return found[(far > 2.7) & (far < view)]  # the arms and the supernova play no part
+
+    p, q = stars(a), stars(to)
+    turn, move = np.eye(2), np.zeros(2)
+    for reach in (12, 8, 5, 3, 2, 2):
+        d = np.linalg.norm((q @ turn + move)[:, None] - p[None], axis=2)
+        i = np.flatnonzero((d.min(1) < reach) & (d.argmin(0)[d.argmin(1)] == np.arange(len(q))))
+        j = d[i].argmin(1)
+        # x' = a x - b y + c and y' = b x + a y + d
+        x, y, one, no = q[i, 0], q[i, 1], np.ones(len(i)), np.zeros(len(i))
+        c = np.linalg.lstsq(np.r_[np.c_[x, -y, one, no], np.c_[y, x, no, one]], np.r_[p[j, 0], p[j, 1]], rcond=None)[0]
+        turn, move = np.array([[c[0], c[1]], [-c[1], c[0]]]), c[2:]
+    off = np.linalg.norm(q[i] @ turn + move - p[j], axis=1)
+    sky, _ = levels(a)
+    out = affine_transform(np.nan_to_num(a, nan=sky), turn[::-1, ::-1].T, move[::-1], output_shape=to.shape, order=3, cval=sky)
+    return out, float(np.sqrt((off**2).mean()) * SCALE), len(i)
+
+
 def picture(a: np.ndarray, view: float, size: int = 760):
     """The plate on a light table. The contrast comes from the other stars, so a bright one does not dim the rest."""
     from PIL import Image
@@ -96,6 +126,24 @@ def picture(a: np.ndarray, view: float, size: int = 760):
     top = np.percentile(a[np.hypot(x, y) > 60], 99.6)
     dark = np.clip((a - sky - 0.5 * noise) / max(0.85 * (top - sky), 7 * noise), 0, 1) ** 0.8
     return Image.fromarray(np.uint8(255 - 245 * dark)).resize((size, size), Image.LANCZOS)
+
+
+def even(a: np.ndarray, view: float, size: int = 900):
+    """A galaxy on a light table. Every plate gets the contrast that makes the arms equally dark, so that only what is new stands out."""
+    from PIL import Image
+    from scipy.ndimage import gaussian_filter
+
+    half = int(view * 60 / SCALE / 2)
+    c = len(a) // 2
+    a = a[c - half : c + half, c - half : c + half]
+    y, x = (np.mgrid[: 2 * half, : 2 * half] - half) * SCALE / 60
+    far = np.hypot(x, y)
+    sky, noise = levels(a[far > 3.6])
+    arms = np.median(a[(far > 0.5) & (far < 1.6)]) - sky
+    a = gaussian_filter(a, float(np.clip(noise / arms / 1.6, 0.7, 1.5)))
+    top = min(4.5 * arms, 0.6 * (a[far < 0.15].max() - sky))  # the heart of the galaxy is black on every plate
+    dark = np.clip((a - sky) / top, 0, 1) ** 0.85
+    return Image.fromarray(np.uint8(250 - 240 * dark)).resize((size, size), Image.LANCZOS)
 
 
 def brightness(film: dict) -> dict[str, float]:
@@ -121,19 +169,19 @@ def build(name: str) -> None:
     measured = {} if name.startswith("supernova") else brightness(film)
     frames = []
     for p in sorted(names, key=lambda p: found[p][1]):
-        a, shift = moved(scans[p], scans[film["sharp"]])
-        picture(a, film["view"]).save(folder / f"{p}.webp", quality=52, method=6)
+        a, *shift = (fitted if "square" in film else moved)(scans[p], scans[film["sharp"]], *([film["view"]] if "square" in film else []))
+        (even if "square" in film else picture)(a, film["view"]).save(folder / f"{p}.webp", quality=52, method=6)
         mag, missing = measured.get(p, (None, None))
         frames.append({"id": p, "day": found[p][1], **({"mag": mag} if mag is not None else {}), **({"missing": True} if missing else {})})
         print(p, found[p][1], mag, "missing" if missing else "", "moved", shift)
-    wide = film["view"] * 1.9
+    wide = film.get("square", film["view"] * 1.9)
     url = HIPS + urllib.parse.urlencode({
-        "hips": film["sky"], "width": 1600, "height": 1000, "fov": round(wide / 60, 4), "projection": "TAN", "coordsys": "icrs",
+        "hips": film["sky"], "width": 1600, "height": 1600 if "square" in film else 1000, "fov": round(wide / 60, 4), "projection": "TAN", "coordsys": "icrs",
         "ra": film["ra"], "dec": film["dec"], "format": "jpg"})
     photo = retouch(name, np.asarray(Image.open(io.BytesIO(keep(f"sky/{name}.jpg", url))).convert("RGB")).astype(float))
     Image.fromarray(np.uint8(photo)).save(folder / "sky.webp", quality=62, method=6)
     data = {"view": film["view"], "sky": round(wide, 3), "plates": frames}
-    if name.startswith("supernova"):
+    if name == "supernova-1987a":
         hubble(folder)
     (folder / "film.json").write_text(json.dumps(data, separators=(",", ":")) + "\n", "utf8")
     print(name, f"{sum(f.stat().st_size for f in folder.iterdir()) / 1024:.0f} KB")

@@ -165,7 +165,7 @@ def check_night(folder: Path, now: dt.datetime) -> dict:
     need(len(minutes) == len(n["shots"]) == n["photos"] and minutes == sorted(minutes), "night: the photos are not in order")
     for s in n["later"]:
         need(set(s) == {"name", "type", "at", "days"} and place(s["at"]) and isinstance(s["days"], int) and 1 <= s["days"] <= 90, "night: a supernova without its place or its days")
-        need(re.fullmatch(r"SN ?\d{4}[A-Za-z]{1,8}", s["name"]) and re.fullmatch(r"[\w .?/+-]{2,24}", s["type"]), f"night: the name {s['name']!r}, {s['type']!r}")
+        need(re.fullmatch(r"(SN|AT) ?\d{4}[A-Za-z]{1,8}", s["name"]) and re.fullmatch(r"[\w .?/+-]{2,24}", s["type"]), f"night: the name {s['name']!r}, {s['type']!r}")
     return n
 
 

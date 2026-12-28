@@ -123,7 +123,7 @@ class OneDay(unittest.TestCase):
         self.collector("stars", "(state / 'seen.csv').write_text('a'); sys.exit(3)")
         self.collector("witness", "ready(); s = json.loads((out / 'story.json').read_text()); s['question']['en'] = 'A new candidate?'; (out / 'story.json').write_text(json.dumps(s))")
         self.night = {"night": f"{night.newest(NOON)}", "camera": "ZTF", "photos": 2, "windows": [[[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1]]], "shots": [[120, 0], [180, 0]],
-                      "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}]}
+                      "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}, {"name": "AT2026aowe", "type": "SN II", "at": [0.02, 0.05], "days": 9}]}
         self.collector("night", f"(out / 'night.json').write_text({json.dumps(json.dumps(self.night))})")
         for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(robot, "command", self.command)):
             patch.start()

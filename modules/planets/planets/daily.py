@@ -119,13 +119,20 @@ def say(x: float, lang: str) -> str:
 UNITS_PT = {
     "Earth masses": "massas da Terra", "Jupiter masses": "massas de Júpiter", "Earth radii": "raios da Terra", "Jupiter radii": "raios de Júpiter",
     "days": "dias", "years": "anos", "arcseconds": "segundos de arco", "arcseconds of the sky": "segundos de arco", "degrees": "graus",
-    "a/R* in the paper": "a/R* no artigo", "solar radii": "raios do Sol", "radius ratio": "razão entre os raios", "size ratio": "razão entre os tamanhos",
-    "mass ratio": "razão entre as massas", "Earth radii, before the erratum": "raios da Terra, antes da errata", "no unit": "",
+    "radii of its star (a/R*)": "raios da estrela dele (a/R*)", "solar radii": "raios do Sol", "(radius ratio)": "(razão entre os raios)", "(size ratio)": "(razão entre os tamanhos)",
+    "(mass ratio)": "(razão entre as massas)", "milliarcseconds": "milésimos de segundo de arco", "no unit": "",
+}  # fmt: skip
+
+
+LISTED_IN = {  # the unit of the column, for the tables that do not say it
+    "radius": "Jupiter radii", "mass": "Jupiter masses", "mass_sini": "Jupiter masses", "temperature": "K", "temp_calculated": "K", "k": "m/s",
+    "semimajoraxis": "au", "semi_major_axis": "au", "angular_distance": "arcseconds", "pl_rvamp": "m/s",
 }  # fmt: skip
 
 
 def measure(value, unit: str, lang: str) -> str:
     """A number of a table with its unit, digit by digit as it is there."""
+    unit = {"mas": "milliarcseconds", "a/R* in the paper": "radii of its star (a/R*)", "m/s2": "m/s²"}.get(unit, f"({unit})" if unit.endswith(" ratio") else unit)
     if lang == "en":
         return f"{value} {'' if unit == 'no unit' else unit}".strip()
     unit = re.sub(r"\bplanet\b", "planeta", UNITS_PT.get(unit, unit).replace("Jupiter masses", "massas de Júpiter").replace("radii of the star", "raios da estrela"))
@@ -244,13 +251,12 @@ SEEMS = {  # what the listed number seems to be, for the claims that mix several
     "angle of another star of the table": "o ângulo de outra estrela da tabela", "speed of the small body and not of its stars": "a velocidade do corpo pequeno, e não das estrelas",
 }  # fmt: skip
 # Claims whose authors published a correction: the old paper comes first, then the correction, and the list is the "now".
-# By star: the day of the paper, the day of the correction and where it is.
+# By star: the paper and its day, the correction and its day. Another star waits until somebody reads its dates.
 CORRECTED = {
-    "TOI-2076": ("2021-07-12", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
-    "TOI-1807": ("2021-07-12", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
-    "Kepler-538": ("2019-09-27", "2020-01-01", "https://doi.org/10.3847/1538-3881/ab5e5e"),
-    "TOI-1408": ("2023", "2024-03-29", "https://doi.org/10.1093/mnrasl/slae027"),
-    "HD 48948": ("2024-06-24", "2024-10-04", "https://doi.org/10.1093/mnras/stae2228"),
+    "TOI-2076": ("2021-07-12", "https://doi.org/10.3847/1538-3881/ac06cd", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
+    "TOI-1807": ("2021-07-12", "https://doi.org/10.3847/1538-3881/ac06cd", "2022-02-23", "https://doi.org/10.3847/1538-3881/ac4477"),
+    "Kepler-538": ("2019-09-27", "https://doi.org/10.3847/1538-3881/ab3e2f", "2020-01-01", "https://doi.org/10.3847/1538-3881/ab5e5e"),
+    "HD 48948": ("2024-06-24", "https://doi.org/10.1093/mnras/stae1367", "2024-10-04", "https://doi.org/10.1093/mnras/stae2228"),
 }
 WITH_ERRATUM = {"planets-oec-old-radii", "planets-oec-before-errata", "planets-eu-before-erratum"}
 # The expected mass of these four comes from a rule of thumb and not from a paper, so there is no "before" to show.
@@ -371,13 +377,15 @@ def ours() -> list[dict]:
             in_paper = (r["in_paper"], r["paper_unit"]) if "in_paper" in r else (r["published"], r["published_unit"])
             listed = float(r["listed"]) * unit
             place = places[r["catalog"], r["name_in_catalog"], r["column"]]
-            old = CORRECTED[star(r["planet"])] if r["claim"] in WITH_ERRATUM else None
+            old = CORRECTED.get(star(r["planet"])) if r["claim"] in WITH_ERRATUM else None
+            if r["claim"] in WITH_ERRATUM and not old:
+                continue
             before = old[0] if old else in_order(paper_date(r["url"], r["paper"]), place["since"])
             if not (far := visible(kind, right, listed)) or not before:
                 continue
             out.append(r | {
                 "kind": kind, "unit": unit, "right": right, "wrong": listed, "far": far, "derived": derived, "number": in_paper, "ra": float(place["ra"]),
-                "dec": float(place["dec"]), "dates": (before, old[1] if old else place["since"]), "corrected": old and old[2], "key": f"{r['claim']}/{r['planet']}",
+                "dec": float(place["dec"]), "dates": (before, old[2] if old else place["since"]), "corrected": old and (old[1], old[3]), "key": f"{r['claim']}/{r['planet']}",
             })  # fmt: skip
     return out
 
@@ -525,34 +533,46 @@ def claim_story(r: dict, now: float, status: str, read_on: str, photo: Image.Ima
         cause = CAUSES["corrected"]
     elif seems in SEEMS:
         cause = pick(f"The number in the list seems to be something else: {seems}.", f"O número da lista parece ser outra coisa: {SEEMS[seems]}.")
+    elif r["claim"] == "planets-eu-km-per-second" and r["number"][1] == "m/s":
+        cause = pick("It looks like a swapped unit: the number in kilometres per second, in a column of metres per second.",
+                     "Parece uma unidade trocada: o número em quilômetros por segundo, em uma coluna de metros por segundo.")  # fmt: skip
     else:
         cause = CAUSES.get(r["claim"], pick("We do not know where the number in the list came from.", "Não sabemos de onde veio o número da lista."))
     catalog = r["catalog"]
-    listed, today = (both(lambda x: measure(v, r.get("listed_unit", ""), x)) for v in (r["listed"], f"{now / r['unit']:.6g}"))
-    value = both(lambda x: measure(*r["number"], x))
-    likely = f"{right / r['unit']:.4g}"
+    name = r["paper"].split(",")[0].removesuffix(" (erratum)")
+    unit = r.get("listed_unit") or LISTED_IN.get(r["column"], "")
+    listed, today = (both(lambda x, v=v: measure(v, unit, x)) for v in (r["listed"], f"{now / r['unit']:.6g}"))
+    value = both(lambda x: measure(r["number"][0], r["number"][1].removesuffix(", before the erratum"), x))
+    right_there = right / r["unit"]
+    likely = both(lambda x: measure(f"{right_there:.0f}" if right_there >= 1000 else f"{right_there:.4g}", unit, x))
+    old_number = "before the erratum" in r["number"][1]
+    where = pick("In the correction", "Na correção") if r["corrected"] and not old_number else pick("In the paper", "No artigo")
     numbers = pick(
-        f"{r['planet']}, in the column \"{r['column']}\" of {catalog}: {listed['en']} when we looked, and {today['en']} in the copy of {read_on}. In the paper, {r['paper']}: {value['en']}.",
-        f"{r['planet']}, na coluna \"{r['column']}\" do catálogo {catalog}: {listed['pt']} quando olhamos, e {today['pt']} na cópia de {read_on}. No artigo, {r['paper']}: {value['pt']}.",
+        f"{r['planet']}, in the column \"{r['column']}\" of {catalog}: {listed['en']} when we looked, and {today['en']} in the copy of {read_on}. {where['en']}, {name}: {value['en']}.",
+        f"{r['planet']}, na coluna \"{r['column']}\" do catálogo {catalog}: {listed['pt']} quando olhamos, e {today['pt']} na cópia de {read_on}. {where['pt']}, {name}: {value['pt']}.",
     )
     if r["column"] == "mass_sini":
         numbers = both(lambda x: numbers[x] + pick(" Both are the smallest weight that the planet can have.", " Os dois são o menor peso que o planeta pode ter.")[x])
-    if r["derived"]:
-        numbers = both(lambda x: numbers[x] + pick(f" With the other numbers of the paper, the right value would be about {likely}.",
-                                                   f" Com os outros números do artigo, o valor certo seria perto de {likely.replace('.', ',')}.")[x])  # fmt: skip
+    if old_number:
+        numbers = both(lambda x: numbers[x] + pick(f" In the correction: {likely['en']}.", f" Na correção: {likely['pt']}.")[x])
+    elif r["derived"] and not math.isclose(float(r["number"][0]), right_there, rel_tol=0.01):
+        numbers = both(lambda x: numbers[x] + pick(f" With the other numbers of the paper, the right value would be about {likely['en']}.",
+                                                   f" Com os outros números do artigo, o valor certo seria perto de {likely['pt']}.")[x])  # fmt: skip
     fair = pick(
         "This is a possible error, and not a confirmed one. A catalog brings together thousands of numbers from many papers, and a few slips are to be expected.",
         "Isto é um possível erro, e não um erro confirmado. Um catálogo junta milhares de números de muitos artigos, e alguns enganos são de esperar.",
     )
     if status == "fixed":
         fair = pick("The number in the list is now near the one in the paper. We do not know why it changed.", "O número da lista agora está perto do artigo. Não sabemos por que mudou.")
-    paper = (r["paper"].split(",")[0], r["url"], credits(kind))
+    paper, erratum = ((name, r["url"], credits(kind)),) * 2
+    if r["corrected"]:
+        paper, erratum = (name, r["corrected"][0], credits(kind)), (f"{name}, erratum", r["corrected"][1], credits(kind))
     lists = (catalog, PAGE[catalog], credits(kind, CREDIT[catalog]))
     story = {
         "label": "story", "claim": r["claim"],
         "photos": [
             photo_line("before", r["dates"][0], phrases[0], described(kind, phrases[0]), *paper),
-            photo_line("after", r["dates"][1], phrases[1], described(kind, phrases[1]), *((paper[0] + ", erratum", r["corrected"], paper[2]) if r["corrected"] else lists)),
+            photo_line("after", r["dates"][1], phrases[1], described(kind, phrases[1]), *(erratum if r["corrected"] else lists)),
             photo_line("now", read_on, last, described(kind, last), *lists),
         ],
         "question": QUESTIONS["fixed" if status == "fixed" else "corrected" if r["corrected"] else r["claim"]],

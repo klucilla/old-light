@@ -62,15 +62,19 @@ Only planets that hunt 1 did not check are added to "searched". A planet that is
 
 ## Results, 27 December 2026
 
+**Nothing found by the rule.** Three new flags, and all three are upper limits or estimates that the catalog copied faithfully, which the rule does not count. They led to one possible error outside the rule, below.
+
 Run once, with the rule above and no change. The table is `02-density.csv.gz` and the verdicts are in `02-sources.csv`.
 
 | Catalog | Checked | Too dense | Never seen before | Too light | Errors alone, as listed | Errors alone, worst case |
 | --- | --- | --- | --- | --- | --- | --- |
 | Exoplanet.eu | 2,589 | 16 | 1 | 0 | 2.1 + 0.5 | 3.1 + 16.5 |
-| Open Exoplanet Catalogue | 1,355 | 4 | 3 | 0 | 1.3 + 0.0 | 2.8 + 2.9 |
+| Open Exoplanet Catalogue | 1,355 | 4 | 2 | 0 | 1.3 + 0.0 | 2.8 + 2.9 |
 | NASA, only a ruler | 2,282 | 1 | 1 | 0 | 0.6 + 0.1 | 3.4 + 11.8 |
 
-The last two columns are for too dense + too light. **The four new flags are about as many as errors alone would make, 3.9.** What makes two of them a find is the source, not the count.
+The last two columns are for too dense + too light. In the two catalogs together there are 20 flags, against 3.9 from errors alone.
+
+**One mistake in the marks, not in the rule.** The first run marked EPIC 22881391 b as never seen. It is K2-137 b, which was in the list that we had opened, but the Open Exoplanet Catalogue writes its name with digits missing and the program did not join them. It is now marked as seen. We compared the other 19 by hand with that list, and they are right.
 
 Planted slips that were caught:
 
@@ -88,17 +92,17 @@ Planted slips that were caught:
 
 | Verdict | New | Seen before |
 | --- | --- | --- |
-| Possible error | 2 | 7 |
-| Explained by an upper limit or two objects in one entry | 2 | 5 |
+| Possible error | 0 | 7 |
+| Explained by an upper limit, an estimate, or two objects in one entry | 3 | 6 |
 | Already known | 0 | 1 |
 | Source of the number not found | 0 | 1 |
 | Not read | 0 | 2 |
 
-### One find: the labels that the copy lost
+### Outside the rule: the labels that the copy lost
 
 [planets-oec-nasa-labels](../../../claims/planets-oec-nasa-labels.yaml). Kepler-1984 b has 0.117 Jupiter masses in the Open Exoplanet Catalogue. The paper that it cites gives no mass. The number is an estimate that NASA makes from the size alone, and from another size of the same planet. K2-416 b has 5.2, which in the paper is an upper limit.
 
-NASA labels both kinds. The [program that imports the planets](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/master/generate_exoplanetarchive_systems.py#L237) reads the mass and not the label. We then compared every planet imported from NASA with NASA's table: **318 estimates and 25 upper limits** are listed as ordinary masses. They are in `02-oec-labels.csv`. This count came after the find, to see how far the cause goes. It is not part of the blind check.
+NASA labels both kinds. The [program that imports the planets](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/b0337fc54924d0200ff2d156afae16b17a79a7df/generate_exoplanetarchive_systems.py#L237) reads the mass and not the label. We then compared every planet imported from NASA with NASA's table: **318 estimates and 25 upper limits** are listed as ordinary masses. They are in `02-oec-labels.csv`. We went after it because two of the new flags had this cause. By the rule a faithful copy is not a find, so this is a possible error of the module and not of this hunt. What is wrong is the missing label, not the number.
 
 ### Rows that we had seen before
 
@@ -120,4 +124,4 @@ HIP 41378 b (0.054 Jupiter radii, 0.2315 in the paper) and V1298 Tau c (0.0428, 
 
 ### The scoreboard
 
-8,200 planets in hunt 1 and 3,099 here, 8,626 different ones together.
+8,200 planets in [hunt 1](01-other-columns.md) and 3,099 here, 8,626 different ones together.

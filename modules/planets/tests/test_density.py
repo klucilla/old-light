@@ -67,7 +67,7 @@ def test_the_look_before_the_rule():
 
 def test_what_we_saw_before_the_rule_is_marked():
     known = d.known_names()
-    for name in ("K2-123 b", "K2-153 b", "K2-174 b", "K2-321 b", "K2-166 c", "HD 110113 b", "TOI-1411 b"):
+    for name in ("K2-123 b", "K2-153 b", "K2-174 b", "K2-321 b", "K2-166 c", "EPIC 22881391 b", "HD 110113 b", "TOI-1411 b"):
         assert d.catalogs.key(name) in known, name
 
 
@@ -86,4 +86,4 @@ def test_the_masses_that_lost_their_label():
 def test_every_flag_has_a_verdict():
     rows = list(csv.DictReader((d.hunt.OUT / "02-sources.csv").open(encoding="utf-8")))
     assert len(rows) == 20
-    assert Counter(r["verdict"] for r in rows if r["seen_before"] == "0") == {"possible error": 2, "explained": 2}
+    assert Counter(r["verdict"] for r in rows if r["seen_before"] == "0") == {"explained": 3}  # nothing found by the rule

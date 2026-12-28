@@ -15,7 +15,7 @@ EU,Kepler-37 c,0.03776,0.067,7.04,1,explained,"NASA has the same number, from Ma
 EU,Kepler-20 Af,0.045,0.08404,3.99,1,explained,"NASA has the same number, from Fressin et al. 2012, as an upper limit"
 EU,ZTF J1406+1222 Ab,50,0.292,2.76,1,not read,"Companion of a neutron star, where the iron limit may not hold"
 EU,4U 1543-62 b,41,0.3,2.36,1,not read,"Companion of a neutron star, where the iron limit may not hold"
-OEC,Kepler-1984 b,0.117,0.072,11.3,0,possible error,NASA estimate from another size. In planets-oec-nasa-labels
-OEC,K2-416 b,5.2,0.237,2.08,0,possible error,Upper limit of Incha et al. 2023 listed as a mass. In planets-oec-nasa-labels
-OEC,EPIC 22881391 b,0.7,0.079,22.2,0,explained,"K2-137 b. Upper limit of 0.7 in the first version of Smith et al. 2018, 0.5 in the published one. Imported from Exoplanet.eu, not from NASA. The name also lost digits: the star is EPIC 228813918"
+OEC,Kepler-1984 b,0.117,0.072,11.3,0,explained,"A faithful copy of an estimate that NASA makes from the size, and from another size. The label was lost: planets-oec-nasa-labels"
+OEC,K2-416 b,5.2,0.237,2.08,0,explained,"A faithful copy of an upper limit, Incha et al. 2023. The label was lost: planets-oec-nasa-labels"
+OEC,EPIC 22881391 b,0.7,0.079,22.2,1,explained,"K2-137 b. Upper limit of 0.7 in the first version of Smith et al. 2018, 0.5 in the published one. Imported from Exoplanet.eu, not from NASA. The name also lost digits: the star is EPIC 228813918"
 OEC,HD 110113 b,4.55,0.1829,4.28,1,already known,Proposal 8e4d24c of 24 December 2026

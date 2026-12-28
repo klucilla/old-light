@@ -12,7 +12,7 @@ Thank you for keeping the catalogue open. I found one thing in the import from N
 
 **1. Estimated masses and upper limits without a label**
 
-[generate_exoplanetarchive_systems.py](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/master/generate_exoplanetarchive_systems.py#L237) copies `pl_bmassj` from `pscomppars`, but not `pl_bmassprov` or `pl_bmassjlim`. So 318 planets have as `mass` a value that NASA only estimates from the radius ("M-R relationship"), and 25 have an upper limit written as a plain value. Two examples:
+[generate_exoplanetarchive_systems.py](https://github.com/OpenExoplanetCatalogue/oec_continuity/blob/b0337fc54924d0200ff2d156afae16b17a79a7df/generate_exoplanetarchive_systems.py#L237) copies `pl_bmassj` from `pscomppars`, but not `pl_bmassprov` or `pl_bmassjlim`. So 318 planets have as `mass` a value that NASA only estimates from the radius ("M-R relationship"), and 25 have an upper limit written as a plain value. Two examples:
 
 - Kepler-1984 b: 0.117. That is NASA's estimate for a radius of 6.81 Earths, while the file has a radius of 0.072 Jupiters.
 - K2-416 b: 5.2. In Incha et al. 2023 it is an upper limit.

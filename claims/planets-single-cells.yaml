@@ -35,7 +35,7 @@ data:
   - source: 'Feinstein et al. 2022, V1298 Tau with TESS'
     url: https://arxiv.org/abs/2111.08660
     retrieved: 2026-12-27
-    detail: 'Radius of V1298 Tau c, 0.45 Jupiters in the copy at NASA. The other two papers that the catalog cites have about 0.44 and 0.499'
+    detail: 'Radius of V1298 Tau c, 0.45 ± 0.01 Jupiters. The error in the catalog, 0.0009, is the one of the ratio between planet and star, 0.0337 ± 0.0009. The other two papers that the catalog cites have about 0.44 and 0.499'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
   - 'These may be six separate slips. We count them as one find, to be careful.'

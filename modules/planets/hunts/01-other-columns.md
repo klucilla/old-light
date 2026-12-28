@@ -113,6 +113,8 @@ The flags of half A are recounted with this rule and stay apart from half B.
 
 ## Results so far, 27 December 2026
 
+[Hunt 2](02-density.md) adds 426 planets to the 8,200 below. The scoreboard of the page shows the sum, 8,626.
+
 Half B was opened once, with the final rule. Counted over both halves: 56924 checks 8200 planets 629 flags. The tables are `01-half-a.csv.gz`, `01-half-b.csv.gz` and the two `-two-catalogs` files.
 
 Flags against what the published errors alone would give (half A + half B):

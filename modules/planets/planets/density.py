@@ -80,7 +80,7 @@ def looked_at(rows: list[dict]) -> set[str]:
 
 
 def known_names() -> set[str]:
-    names = {"HD 110113 b", "K2-166 c"}
+    names = {"HD 110113 b", "K2-166 c", "EPIC 22881391 b"}  # the last one is K2-137 b, with digits missing
     for table in ("01-slips.csv", "01-other-quantity.csv"):
         for r in csv.DictReader((hunt.OUT / table).open(encoding="utf-8")):
             names |= {r["planet"], r["name_in_catalog"]}

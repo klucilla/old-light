@@ -1,10 +1,10 @@
 # The stories of the archive still to make
 
-Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 27 stories ready make 33, so 27 are missing. Here are 38, one line each, in groups by idea with 8 at most. That is 11 to spare, so that the weak ones can be refused.
+Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 27 stories ready make 33, so 27 are missing. Here are 36, one line each, in groups by idea with 8 at most. That is 9 to spare, so that the weak ones can be refused.
 
 The first idea, a star that lights up and goes out (`star-that-fades`), is full with 8: `bt-mon`, `cz-ori`, `v0384-gem`, `w-aur` and four of the six examples of the page. The other two examples are explosions, and count in that group. Names that are gone are never used again: `al-mon`, `asas-j065158-1452-0`, `cc-cnc`, `dt-aur`, `eu-ori`, `fz-gem`, `gz-cnc`, `ty-lep`, `v0631-mon`, `v0653-ori`, `v1258-tau` and `x-leo`.
 
-The Sun is told here. Venus in front of the Sun belongs to Planets, and comets, even those that dive into the Sun, belong to Asteroids. The light folder of SDO photos begins in 2016, so the stories of the Sun are from then on.
+The Sun is told here. Venus in front of the Sun belongs to Planets, and comets, even those that dive into the Sun, belong to Asteroids. The discs and cocoons where planets are born belong to Planets. The light folder of SDO photos begins in 2016, so the stories of the Sun are from then on.
 
 The last column is what was done on 28 December 2026. **Part:** some of the photos, dates and credits were opened. **To look for:** only the idea, and the dates here are from memory. A story whose photos do not turn up with a clear licence leaves, and another takes its place.
 
@@ -40,7 +40,8 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 | `shadow-in-the-fan` | Quem passa na frente deste farol? | Hubble's Variable Nebula: Harvard plates and a later photo | to look for |
 | `fan-that-changes` | Este leque abre e fecha sozinho? | PV Cephei: 1952 plate, later plate, Hubble | part |
 | `echo-of-an-old-light` | Dá para ver hoje uma luz de séculos atrás? | Light echoes near Cassiopeia A: Spitzer, Webb | part |
-| `shadow-clock` | Quem passa na frente desta luz, como um ponteiro? | The disc of TW Hydrae: Hubble 2015 and 2016 (`opo1703a`), 2021 (`heic2305c`). The photos were seen, the days were not | part |
+| `searchlights` | Quem acendeu estes faróis? | The Egg Nebula: a plate, and Hubble in two years | to look for |
+| `ghost-by-a-star` | De que é feito este fantasma? | The cloud by Merope, in the Pleiades: a plate, and Hubble (`opo0036a`) | to look for |
 | `bat-in-the-sky` | Tem um morcego batendo as asas aqui? | The shadow of HBC 672, in Serpens: Hubble, two dates, and Webb or ESO | to look for |
 
 ## Stars that move
@@ -104,14 +105,4 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
 | `star-that-vanished` | Uma estrela pode sumir sem explodir? | N6946-BH1: Hubble 2007 and 2015, and Webb | to look for |
-
-## What goes around a star
-
-`idea`: `disc-of-a-star`. Ready: none.
-
-| Name | Question | Photos | |
-| --- | --- | --- | --- |
-| `stripes-around-a-star` | Quem riscou este disco? | HL Tauri: a plate, Hubble, ALMA 2014 | to look for |
-| `star-in-a-sandwich` | Tem uma estrela dentro deste sanduíche? | HH 30: Hubble 1995 to 2000, and Webb | to look for |
-| `ripples-by-a-star` | O que corre ao lado desta estrela? | AU Microscopii: Hubble 2010 and 2011, VLT 2014 | to look for |
-| `eye-of-dust` | Quem está olhando para nós? | The ring of Fomalhaut: Hubble, ALMA, Webb. Only the ring: planets belong to Planets | to look for |
+| `star-that-was-eaten` | O que acontece com a estrela que chega perto demais? | A black hole that tore a star apart: before, the flash, and after | to look for |

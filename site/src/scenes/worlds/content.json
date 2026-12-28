@@ -15,11 +15,11 @@
     "mars-ice"
   ],
   "hunt": {
-    "searched": 0,
+    "searched": 10,
     "what": {
       "en": "strips of the Moon",
       "pt": "faixas da Lua"
     },
-    "record": "modules/worlds/README.md"
+    "record": "modules/worlds/hunts/lro-pairs.md"
   }
 }

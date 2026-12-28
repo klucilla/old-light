@@ -15,7 +15,7 @@ data:
   - source: 'TESS Input Catalog, versions 7 (2018), 8 (2019) and 8.1, files of the sky between +58 and +60 degrees'
     url: https://archive.stsci.edu/tess/tic_ctl.html
     retrieved: 2026-12-28
-    detail: 'TIC 392572237, column 80, the distance: 6.8423567 in the three, with no error and no parallax. In versions 8 and 8.1 the same star is there a second time, as TIC 1717842912, from Gaia, at 3.52247. The files of 8 and 8.1 match the md5 that MAST publishes'
+    detail: 'TIC 392572237, column 80, the distance: 6.8423567 in the three, with no parallax. Versions 7 and 8 give no error for it. In versions 8 and 8.1 the same star is there a second time, as TIC 1717842912, from Gaia, at 3.52247. The file is tic_dec58_00N__60_00N.csv.gz, and it matches the md5 that MAST publishes: 2a648e7879c0b9d27e54e06b20c87df6 for version 8, cbe87f4373e7d5a56a993e732dbcfda4 for version 8.1'
   - source: 'TESS Input Catalog, the version at MAST today'
     url: https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html
     retrieved: 2026-12-28

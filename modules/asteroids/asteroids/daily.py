@@ -42,6 +42,7 @@ FRESH = 20  # days that a new good orbit is still news
 TRIES = 3  # asteroids that may fail before we give the day up
 DOTS, STEPS = 7, (48, 24, 12, 6, 3)  # the path on the sky: how many dots, and hours from one to the next
 WIDEST, TIGHTEST = 1.0, 0.4  # degrees across the picture
+SHARE = 0.46  # of the width of the picture, for the whole path: the page cuts the sides on a wide screen
 HALVES = "ABCDEFGHJKLMNOPQRSTUVWXY"  # the letter of a name is the half of the month in which the asteroid was noticed
 ALBEDO = 0.14  # a common share of light given back. With it the brightness turns into a size
 MKM = 149.597870700  # million kilometres in one astronomical unit
@@ -223,9 +224,9 @@ def walk(rows: np.ndarray, every: int = STEPS[-1]) -> dict:
         ra0, dec0 = rows[mid, 1], rows[mid, 2]
         x, y = flat(rows[k, 1], rows[k, 2], ra0, dec0)
         x0, y0 = (x.max() + x.min()) / 2, (y.max() + y.min()) / 2
-        span = max(np.ptp(x), np.ptp(y) * 1.6)
-        if span <= 0.66 * WIDEST:
-            wide = float(np.clip(span / 0.6, TIGHTEST, WIDEST))
+        span = max(np.ptp(x), np.ptp(y))
+        if span <= SHARE * WIDEST:
+            wide = float(np.clip(span / SHARE, TIGHTEST, WIDEST))
             dec1 = dec0 + y0
             return {"ra": float((ra0 + x0 / math.cos(math.radians(dec1))) % 360), "dec": float(dec1), "wide": wide, "step": step, "x": x - x0, "y": y - y0}
     raise Nothing("it moves too fast for one picture")

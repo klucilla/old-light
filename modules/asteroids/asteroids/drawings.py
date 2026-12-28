@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 960, 600
+MIDDLE, MIDDLE_NOW = 500, 640  # on a wide screen the page cuts the sides, more in the two older pictures: what matters stays in here
 FINE = 2  # thin things are drawn twice as large and then made small
 ROCK, EARTH, WHITE = (255, 176, 66), (92, 170, 255), (235, 240, 255)
 FLAT = 0.5  # the sine of how high above the paths of the planets we look from
@@ -88,7 +89,7 @@ def today(name: str, orbit: np.ndarray, rock: np.ndarray, earth: np.ndarray) -> 
     whole = np.vstack([orbit, ellipse(1, 0, 0, 0, 0), rock, earth])
     unit = 1.0
     at = seen(whole, unit) - [W / 2, H / 2]
-    unit = min((W / 2 - 50) / np.abs(at[:, 0]).max(), (H / 2 - 45) / np.abs(at[:, 1]).max())
+    unit = min((MIDDLE_NOW / 2) / np.abs(at[:, 0]).max(), (H / 2 - 45) / np.abs(at[:, 1]).max())
     dice = np.random.default_rng(zlib.crc32(name.encode()))
     picture = Image.new("RGB", (W, H), (7, 9, 22))
     stars = [(dice.uniform(0, W), dice.uniform(0, H), dice.uniform(0.5, 1.4), int(dice.uniform(50, 170))) for _ in range(230)]
@@ -118,11 +119,19 @@ def ring(picture: Image.Image, x: float, y: float, r: float, color: tuple = (214
     return over(picture, lambda pen: pen.ellipse([(x - r) * FINE, (y - r) * FINE, (x + r) * FINE, (y + r) * FINE], outline=(*color, 255), width=5 * FINE))
 
 
-def portrait(photo: Image.Image, box: tuple | None = None, fill: bool = False) -> Image.Image:
-    """A photo taken from close by, whole on black, or filling the picture. `box` is the piece to use, in pixels."""
-    photo = photo.convert("RGB").crop(box) if box else photo.convert("RGB")
-    unit = (max if fill else min)(W / photo.width, H / photo.height)
-    photo = photo.resize((round(photo.width * unit), round(photo.height * unit)), Image.LANCZOS)
+def portrait(photo: Image.Image, about: tuple, cell: tuple | None = None) -> Image.Image:
+    """A picture taken from close by. `about` is where the subject is, in pixels: it goes whole to the middle.
+    `cell` is the piece to use, when many pictures come in one."""
+    photo = photo.convert("RGB")
+    x0, y0, x1, y1 = about
+    if cell:
+        photo, x0, y0, x1, y1 = photo.crop(cell), x0 - cell[0], y0 - cell[1], x1 - cell[0], y1 - cell[1]
+    unit = min(MIDDLE / (x1 - x0), 0.95 * H / (y1 - y0))
+
+    def place(size, centre, frame):  # inside the photo if it is large enough, else on black
+        return min(0, max(frame - size, frame / 2 - centre)) if size >= frame else (frame - size) / 2 if cell else frame / 2 - centre
+
+    big = photo.resize((round(photo.width * unit), round(photo.height * unit)), Image.LANCZOS)
     picture = Image.new("RGB", (W, H), (0, 0, 0))
-    picture.paste(photo, ((W - photo.width) // 2, (H - photo.height) // 2))
+    picture.paste(big, (round(place(big.width, (x0 + x1) / 2 * unit, W)), round(place(big.height, (y0 + y1) / 2 * unit, H))))
     return picture

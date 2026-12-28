@@ -22,10 +22,10 @@ SBDB, NASA = "https://ssd-api.jpl.nasa.gov/sbdb.api", "https://images-api.nasa.g
 DAWN, RADAR = "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA", "NASA/JPL-Caltech/GSSR"
 
 # who: how the rock is called in "How do we know". seen: the day somebody noticed it. photo: the day of the picture from close by.
-# box: the piece of the picture that we use. fill: the piece fills the frame.
+# about: where the subject is in the picture, in pixels. cell: the piece to use, when many pictures come in one.
 STORIES = {
     "ceres": dict(
-        sbdb="1", seen="1801-01-01", nasa="PIA21079", credit=DAWN, photo="2015", box=(300, 40, 1020, 840),
+        sbdb="1", seen="1801-01-01", nasa="PIA21079", about=(335, 45, 955, 800), credit=DAWN, photo="2015",
         after=("Up close in 2015: a round world, all on its own, full of craters.", "De perto, em 2015: um mundo redondo, inteiro, cheio de crateras."),
         alt=("A round grey-brown world, half in shadow, covered with small craters.", "Um mundo redondo, marrom acinzentado, meio na sombra, coberto de pequenas crateras."),
         question=("For two centuries it was only a dot. What do other dots hide?", "Por dois séculos foi só um ponto. O que os outros pontos escondem?"),
@@ -35,7 +35,7 @@ STORIES = {
                "A segunda imagem foi feita com fotos que a sonda Dawn tirou em 2015. As cores são próximas das que o olho veria."),
     ),
     "vesta": dict(
-        sbdb="4", seen="1807-03-29", nasa="PIA15678", credit=DAWN, photo="2012", box=(40, 120, 660, 620),
+        sbdb="4", seen="1807-03-29", nasa="PIA15678", about=(70, 140, 630, 590), credit=DAWN, photo="2012",
         after=("Up close in 2012. Three of its craters together look like a snowman.", "De perto, em 2012. Três crateras juntas parecem um boneco de neve."),
         alt=("A grey, slightly flattened world, with three round craters in a row at the top left.", "Um mundo cinza, um pouco achatado, com três crateras redondas em fila no alto, à esquerda."),
         question=("Can you find the snowman?", "Você consegue achar o boneco de neve?"),
@@ -44,7 +44,7 @@ STORIES = {
                "A segunda imagem junta algumas das melhores fotos da sonda Dawn, que estudou Vesta de julho de 2011 a setembro de 2012. Embaixo há uma montanha com mais de duas vezes a altura do Everest."),
     ),
     "eros": dict(
-        sbdb="433", seen="1898-08-13", nasa="PIA02467", credit="NASA/JPL/JHUAPL", photo="2000-02-14",
+        sbdb="433", seen="1898-08-13", nasa="PIA02467", about=(155, 60, 880, 625), credit="NASA/JPL/JHUAPL", photo="2000-02-14",
         after=("Up close in 2000: a potato 34 km long, with a big hole in the middle.", "De perto, em 2000: uma batata de 34 km, com um buraco grande no meio."),
         alt=("A long grey rock lying across the picture, with a large crater in the middle.", "Uma pedra cinza e comprida atravessada na imagem, com uma cratera grande no meio."),
         question=("What food does it look like to you?", "Com que comida ela se parece para você?"),
@@ -53,7 +53,7 @@ STORIES = {
                "A segunda imagem junta quatro fotos da sonda NEAR, de 14 de fevereiro de 2000, logo depois de entrar em órbita. Foi a primeira imagem de um asteroide feita em órbita dele. A cratera grande tem 6 km."),
     ),
     "ida": dict(
-        sbdb="243", seen="1884-09-29", nasa="PIA00069", credit="NASA/JPL", photo="1993-08-28", box=(130, 100, 780, 506),
+        sbdb="243", seen="1884-09-29", nasa="PIA00069", about=(175, 165, 730, 480), credit="NASA/JPL", photo="1993-08-28",
         after=("Up close in 1993, a surprise: the rock has a tiny moon. It is on the right.", "De perto, em 1993, uma surpresa: a pedra tem uma luazinha. Ela está à direita."),
         alt=("A long rock full of craters. To its right, apart from it, there is a small dot of light.", "Uma pedra comprida cheia de crateras. À direita, separado dela, há um pontinho de luz."),
         question=("How many rocks up there have a moon of their own?", "Quantas pedras lá em cima têm uma lua só delas?"),
@@ -62,7 +62,7 @@ STORIES = {
                "A sonda Galileo tirou as fotos da segunda imagem em 28 de agosto de 1993, a uns 10.500 km de distância. O pontinho é Dactyl, a primeira lua de um asteroide confirmada. As cores estão mais fortes do que o olho veria."),
     ),
     "gaspra": dict(
-        sbdb="951", seen="1916-07-30", nasa="PIA00118", credit="NASA/JPL", photo="1991-10-29", box=(180, 190, 900, 820),
+        sbdb="951", seen="1916-07-30", nasa="PIA00118", about=(265, 245, 825, 780), credit="NASA/JPL", photo="1991-10-29",
         after=("Up close in 1991: a rock 18 km long, worn by hits of every size.", "De perto, em 1991: uma pedra de 18 km, marcada por batidas de todo tamanho."),
         alt=("A grey rock with sharp edges and many small craters.", "Uma pedra cinza de bordas agudas, com muitas crateras pequenas."),
         question=("What hit it so many times?", "O que bateu nela tantas vezes?"),
@@ -71,7 +71,7 @@ STORIES = {
                "A segunda imagem junta duas fotos da sonda Galileo, de 29 de outubro de 1991, a 5.300 km de distância, uns 10 minutos antes do ponto mais próximo."),
     ),
     "mathilde": dict(
-        sbdb="253", seen="1885-11-12", nasa="PIA02477", credit="NASA/JPL/JHUAPL", photo="1997-06-27", fill=True, box=(110, 50, 526, 310),
+        sbdb="253", seen="1885-11-12", nasa="PIA02477", about=(180, 90, 445, 310), credit="NASA/JPL/JHUAPL", photo="1997-06-27",
         after=("Up close in 1997: the dark bite is a hole more than 10 km deep.", "De perto, em 1997: a mordida escura é um buraco com mais de 10 km de fundo."),
         alt=("A grey rock lit from the upper right. A deep shadow takes a large bite out of it.", "Uma pedra cinza iluminada do alto, à direita. Uma sombra funda tira um grande pedaço dela."),
         question=("How did it take such a hit and not break?", "Como ela levou uma batida dessas e não quebrou?"),
@@ -81,7 +81,7 @@ STORIES = {
                "A segunda imagem junta quatro fotos da sonda NEAR, de 27 de junho de 1997, a 2.400 km de distância. A profundidade da cratera na sombra é uma estimativa."),
     ),
     "pluto": dict(
-        sbdb="134340", horizons="999", seen="1930-01-23", nasa="PIA20291", photo="2015-07-13", box=(170, 150, 860, 840),
+        sbdb="134340", horizons="999", seen="1930-01-23", nasa="PIA20291", about=(200, 170, 835, 805), photo="2015-07-13",
         credit="NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
         after=("Up close in 2015: a round world with a pale heart.", "De perto, em 2015: um mundo redondo com um coração claro."),
         alt=("A round, tan world with a large pale patch in the shape of a heart.", "Um mundo redondo, bege, com uma grande mancha clara em forma de coração."),
@@ -91,8 +91,8 @@ STORIES = {
         close=("The New Horizons spacecraft took the second photo on 13 July 2015, from 768,000 km away. The colour comes from another camera, with less detail.",
                "A sonda New Horizons tirou a segunda foto em 13 de julho de 2015, a 768 mil km de distância. A cor vem de outra câmera, com menos detalhe."),
     ),
-    "annefrank": dict(
-        sbdb="5535", seen="1942-03-23", nasa="PIA02885", credit="NASA/JPL-Caltech", photo="2002-11-02", box=(20, 70, 400, 308),
+    "diary": dict(
+        sbdb="5535", seen="1942-03-23", nasa="PIA02885", about=(80, 105, 358, 288), credit="NASA/JPL-Caltech", photo="2002-11-02",
         after=("Up close in 2002: a rock 8 km long, named after a girl who kept a diary.", "De perto, em 2002: uma pedra de 8 km com o nome de uma menina que tinha um diário."),
         alt=("A pale, blurred rock with an irregular outline, on black.", "Uma pedra clara e borrada, de contorno irregular, no preto."),
         question=("What name would you give to a rock in the sky?", "Que nome você daria a uma pedra do céu?"),
@@ -101,7 +101,7 @@ STORIES = {
                "A sonda Stardust tirou a segunda foto em 2 de novembro de 2002, a caminho de um cometa, a uns 3.300 km de distância. A borda reta à direita pode ser efeito do tratamento da foto."),
     ),
     "toutatis": dict(
-        sbdb="4179", seen="1989-01-04", nasa="PIA16599", credit="NASA/JPL-Caltech", photo="2012-12", fill=True, box=(0, 60, 876, 607),
+        sbdb="4179", seen="1989-01-04", nasa="PIA16599", about=(241, 87, 640, 545), credit="NASA/JPL-Caltech", photo="2012-12",
         after=("In 2012 a radar saw it pass: a long rock that tumbles as it goes.", "Em 2012, um radar a viu passar: uma pedra comprida que anda cambaleando."),
         alt=("A grainy grey picture of a long rock with two lumps, bright along its edge.", "Uma imagem cinza e granulada de uma pedra comprida com dois calombos, brilhante na borda."),
         question=("How do you count the days on a rock that tumbles?", "Como se contam os dias numa pedra que cambaleia?"),
@@ -110,7 +110,7 @@ STORIES = {
                "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio em 12 e 13 de dezembro de 2012 e ouviu o eco, a uns 7 milhões de km. A pedra gira no eixo comprido a cada 5,4 dias e balança a cada 7,4, como uma bola mal jogada."),
     ),
     "peanut": dict(
-        sbdb="2014 JO25", seen="2014-05-05", nasa="PIA21594", credit=RADAR, photo="2017-04", fill=True, box=(1204, 640, 1496, 822),
+        sbdb="2014 JO25", seen="2014-05-05", nasa="PIA21594", about=(1235, 625, 1467, 875), cell=(1203, 603, 1497, 897), credit=RADAR, photo="2017-04",
         after=("In 2017 a radar saw it pass: two lumps stuck together, like a peanut.", "Em 2017, um radar a viu passar: dois calombos grudados, como um amendoim."),
         alt=("A grey radar picture of a rock with two rounded lumps joined together.", "Uma imagem cinza de radar de uma pedra com dois calombos arredondados, unidos."),
         question=("Two rocks that met, or one that almost broke?", "Duas pedras que se encontraram, ou uma que quase quebrou?"),
@@ -119,7 +119,7 @@ STORIES = {
                "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio e ouviu o eco. É uma das 30 imagens publicadas em abril de 2017."),
     ),
     "slow-day": dict(
-        sbdb="2007 PA8", seen="2007-08-09", nasa="PIA16474", credit="NASA/JPL-Caltech", photo="2012-11-05", fill=True, box=(1480, 262, 1940, 550),
+        sbdb="2007 PA8", seen="2007-08-09", nasa="PIA16474", about=(1561, 270, 1868, 540), cell=(1480, 262, 1940, 550), credit="NASA/JPL-Caltech", photo="2012-11-05",
         after=("In 2012 a radar saw it pass. One day on this rock lasts four of ours.", "Em 2012, um radar a viu passar. Um dia nesta pedra dura quatro dos nossos."),
         alt=("A grey radar picture of a rounded rock, bright on top and dark below.", "Uma imagem cinza de radar de uma pedra arredondada, clara em cima e escura embaixo."),
         question=("What would you do with a day of 102 hours?", "O que você faria num dia de 102 horas?"),
@@ -129,7 +129,7 @@ STORIES = {
                "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio e ouviu o eco. Naquele dia, 5 de novembro de 2012, a pedra passou a 6,5 milhões de km de nós."),
     ),
     "halloween": dict(
-        sbdb="2015 TB145", seen="2015-10-10", nasa="PIA20043", credit="NASA/JPL-Caltech/GSSR/NRAO/GB", photo="2015-10-31", fill=True, box=(8, 118, 530, 444),
+        sbdb="2015 TB145", seen="2015-10-10", nasa="PIA20043", about=(100, 100, 455, 500), cell=(8, 8, 514, 580), credit="NASA/JPL-Caltech/GSSR/NRAO/GB", photo="2015-10-31",
         after=("Halloween, 2015: a radar saw this rock pass by the Earth.", "Dia das Bruxas de 2015: um radar viu esta pedra passar perto da Terra."),
         alt=("A grey radar picture of a round rock with dark hollows, a little like a skull.", "Uma imagem cinza de radar de uma pedra redonda com covas escuras, um pouco como uma caveira."),
         question=("Do you see a face in it too?", "Você também vê um rosto nela?"),
@@ -139,7 +139,7 @@ STORIES = {
                "A segunda imagem não é uma foto. Em 31 de outubro de 2015, uma antena na Califórnia mandou ondas de rádio, e um radiotelescópio na Virgínia Ocidental ouviu o eco. A pedra passou sem perigo, a 480 mil km, um pouco mais longe que a Lua."),
     ),
     "corners": dict(
-        sbdb="2017 BQ6", seen="2017-01-26", nasa="PIA21452", credit=RADAR, photo="2017-02-07", fill=True, box=(1160, 610, 1510, 829),
+        sbdb="2017 BQ6", seen="2017-01-26", nasa="PIA21452", about=(1236, 605, 1466, 865), cell=(1157, 594, 1530, 876), credit=RADAR, photo="2017-02-07",
         after=("In 2017 a radar saw it pass: a rock 200 metres wide, all corners.", "Em 2017, um radar a viu passar: uma pedra de 200 metros, cheia de quinas."),
         alt=("A grey radar picture of a rock with straight edges and sharp corners.", "Uma imagem cinza de radar de uma pedra com lados retos e quinas."),
         question=("Most of these rocks are rounded. Why is this one not?", "Muitas dessas pedras são arredondadas. Por que esta não é?"),
@@ -149,7 +149,7 @@ STORIES = {
                "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio em 7 de fevereiro de 2017 e ouviu o eco. A pedra dá uma volta a cada três horas, mais ou menos."),
     ),
     "rock-with-moon": dict(
-        sbdb="1998 QE2", seen="1998-08-19", nasa="PIA17235", credit=RADAR, photo="2013-06-01", fill=True, box=(560, 240, 1360, 740),
+        sbdb="1998 QE2", seen="1998-08-19", nasa="PIA17235", about=(690, 270, 1295, 760), credit=RADAR, photo="2013-06-01",
         after=("In 2013 a radar saw it pass. The bright dot on top is its moon.", "Em 2013, um radar a viu passar. O ponto claro em cima é a lua dela."),
         alt=("A grey radar picture: the faint curved edge of a large round rock, with a small bright dot above it.", "Uma imagem cinza de radar: a borda curva e fraca de uma grande pedra redonda, com um ponto claro acima dela."),
         question=("What would it be like to see that moon from down there?", "Como seria ver essa lua lá de baixo?"),
@@ -159,7 +159,7 @@ STORIES = {
                "A segunda imagem não é uma foto. A antena da NASA em Goldstone mandou ondas de rádio em 1º de junho de 2013 e ouviu o eco, a 6 milhões de km. A lua tem uns 600 metros e dá a volta na pedra em cerca de 32 horas."),
     ),
     "dog-bone": dict(
-        sbdb="216", seen="1880-04-10", nasa="PIA02454", credit="NASA/JPL", photo="2000-05", drawn=True, fill=True, box=(330, 10, 490, 110),
+        sbdb="216", seen="1880-04-10", nasa="PIA02454", about=(334, 20, 484, 100), cell=(330, 10, 490, 110), credit="NASA/JPL", photo="2000-05", drawn=True,
         after=("In 2000, radio echoes showed its shape: a dog bone 217 km long.", "Em 2000, ecos de rádio mostraram a forma dela: um osso de cachorro de 217 km."),
         alt=("A computer model of a grey rock, thin in the middle and thick at both ends, like a bone.", "Um modelo de computador de uma pedra cinza, fina no meio e grossa nas pontas, como um osso."),
         question=("Who left a bone up there?", "Quem deixou um osso lá em cima?"),
@@ -168,7 +168,7 @@ STORIES = {
                "A segunda imagem é um modelo de computador, publicado em maio de 2000. O telescópio de Arecibo mandou ondas de rádio, a 171 milhões de km, e os ecos deram a forma. Ela pode errar em uns 15 km."),
     ),
     "fast-spin": dict(
-        sbdb="2011 UW158", seen="2011-10-25", nasa="PIA19644", credit="NASA/JPL-Caltech/NRAO", photo="2015-07", fill=True, box=(60, 170, 533, 466),
+        sbdb="2011 UW158", seen="2011-10-25", nasa="PIA19644", about=(145, 200, 430, 440), credit="NASA/JPL-Caltech/NRAO", photo="2015-07",
         after=("In 2015 a radar saw it pass. It spins once every 37 minutes.", "Em 2015, um radar a viu passar. Ela dá uma volta a cada 37 minutos."),
         alt=("A grainy radar picture of a long rock with bright straight lines along it.", "Uma imagem granulada de radar de uma pedra comprida, com linhas claras e retas ao longo dela."),
         question=("How does it spin so fast and not fall apart?", "Como ela gira tão rápido e não se desmancha?"),
@@ -239,7 +239,7 @@ def make(name: str, day: dt.date) -> None:
     out.mkdir(parents=True, exist_ok=True)
     pictures = {
         "before": drawings.ring(drawings.plate(pixels), drawings.W / 2, drawings.H / 2, 46),
-        "after": drawings.portrait(close_photo(s["nasa"]), s.get("box"), s.get("fill", False)),
+        "after": drawings.portrait(close_photo(s["nasa"]), s["about"], s.get("cell")),
         "now": daily.solar_system(row, now, day),
     }
     for file, picture in pictures.items():

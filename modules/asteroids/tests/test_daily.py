@@ -193,3 +193,14 @@ def test_what_the_numbers_say():
 def test_the_drawn_orbit_has_the_sun_in_its_place():
     r = np.linalg.norm(drawings.ellipse(2.5, 0.4, 30, 80, 200), axis=1)
     assert r.min() == pytest.approx(1.5, abs=1e-3) and r.max() == pytest.approx(3.5, abs=1e-3)
+
+
+def test_a_wide_screen_does_not_cut_what_matters():
+    rows = daily.horizons("x", {"START_TIME": "'2026-06-16'", "STOP_TIME": "'2026-07-01'"}, Sites([]))
+    w = daily.walk(rows)
+    assert np.ptp(w["x"]) * drawings.W / w["wide"] <= drawings.MIDDLE and abs(w["x"].max() + w["x"].min()) < 1e-9
+    subject = Image.new("RGB", (900, 300))
+    subject.paste((255, 255, 255), (600, 100, 800, 160))
+    seen = np.asarray(drawings.portrait(subject, (600, 100, 800, 160)).convert("L")) > 128
+    columns = np.flatnonzero(seen.any(axis=0))
+    assert abs(columns.mean() - drawings.W / 2) < 2 and len(columns) <= drawings.MIDDLE + 2

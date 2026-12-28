@@ -116,6 +116,31 @@ The rows go to a table with the same columns as `01-slips.csv`, plus the number 
 - **An erratum published after 27 October 2026.** The catalogs did not have two months yet. It goes to the table as "too recent".
 - **What somebody has already noticed:** the list of errors in papers of NASA, the proposals of the Open Exoplanet Catalogue on GitHub, and ADS. It goes to the table as "already known", with credit.
 
+## Result of part 3: two planets with the old number, in two catalogs
+
+Compared on 28 December 2026 with `planets/old_numbers.py`, in the files of 27 December. `03-compared.csv` has every row.
+
+| Planet | Number | Catalog has | Erratum says | Where |
+| --- | --- | ---: | ---: | --- |
+| Kepler-538 b | distance to the star, au | 0.4669 | 0.3548 | NASA, in the row of Mayo et al. 2019, and the Open Exoplanet Catalogue |
+| TOI-1408 b | period, days | 4.4247110 | 4.4247173 | NASA, in the row of Galazutdinov et al. 2023, and the Open Exoplanet Catalogue |
+
+- **Kepler-538 b** is a change of 24%. NASA shows a newer paper by default, with 0.3554, and the old number is in one of the other rows. In the Open Exoplanet Catalogue the old number is the only one.
+- **TOI-1408 b** counts because the new period is 3.9 times the error away from the old one. The change is half a second. Here too NASA shows a newer paper by default.
+- **Already known: TOI-2048 b.** Exoplanet.eu and the Open Exoplanet Catalogue have the old size, 2.06 Earths, and the erratum says 2.61. But NASA wrote the new size in its [list of errors in papers](https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html), told by the authors. So by the rule it does not count, and the credit is theirs.
+- **Answer key:** the four sizes of TOI-2076 and TOI-1807 were found again in the Open Exoplanet Catalogue. The first run missed TOI-2076 c, because that catalog has 4.438 Earths in a column of Jupiters. The program now looks for the number without conversion too.
+- **Old, small change:** 13 more cells of TOI-1408 b and Kepler-1704 b.
+- **Waiting: HD 48948 b, c and d.** Exoplanet.eu has 957, 553 and 349 K, and the erratum says 715, 413 and 261 K. NASA gives those same three numbers to the first version of the paper. But we did not read that version, so nothing here counts yet.
+- **NASA had already changed the others:** 26 cells of the rows that cite these papers have the new number.
+- **On GitHub** no proposal for the Open Exoplanet Catalogue touches Kepler-538 or TOI-1408. ADS was not asked yet, and it has to be before any claim.
+
+**The false alarm:**
+
+- **Shuffled:** with the pairs given to planets drawn from the whole catalog, the old number appears by chance 0.075 times at NASA, 0.062 at Exoplanet.eu and 0.062 in the Open Exoplanet Catalogue, each time the whole list is shuffled. The rule said "another planet of the list". We drew from the whole catalog, which has thousands and not 15.
+- **A notice tied to the wrong paper:** 1, the one of Dong et al. 2025, seen in the count and before the reading. Among the 36 that were read, none.
+
+**The scoreboard:** 15 planets had a number compared. None was added to the page yet.
+
 ## False alarm
 
 - **Shuffled:** each pair of old and new numbers is given to another planet of the list, 1,000 times. How many times does the catalog have the old number of a planet that is not that one?

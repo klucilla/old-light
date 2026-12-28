@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
-import { MODULES, readClaims, readContent, readExample, score } from '../../pages.ts';
+import { MODULES, readClaims, readContent, readExample, score, type Claim } from '../../pages.ts';
 import { MODULES as CLIENT_MODULES } from '../../src/shared/modules';
 
 const site = resolve(import.meta.dirname, '../..');
@@ -104,6 +104,15 @@ it('keeps the whole site under 500 MB', () => {
   expect(weight(resolve(site, 'public'))).toBeLessThan(500 * MB);
 });
 
+describe('the score', () => {
+  it('counts the rows that a catalog corrected on a line of their own', () => {
+    const fixed = (rows: number, of: number) => [{ who: 'A catalog', url: 'https://example.org', date: '2026-12-28', rows, of, which: 'some' }];
+    const ours = (status: Claim['status'], confirmed_by?: Claim['confirmed_by']): Claim => ({ id: 'x', module: 'planets', status, confirmed_by });
+    const n = score('planets', [ours('possible-error'), ours('possible-error', fixed(17, 18)), ours('possible-error', [{ who: 'A catalog', url: 'https://example.org' }]), ours('withdrawn', fixed(5, 5))]);
+    expect(n).toMatchObject({ candidates: 3, confirmed: 2, corrected: 17 });
+  });
+});
+
 describe('claims', () => {
   const folder = resolve(site, '../claims');
   const files = readdirSync(folder).filter((f) => f.endsWith('.yaml'));
@@ -116,7 +125,13 @@ describe('claims', () => {
     expect(claim.data.length).toBeGreaterThan(0);
     for (const d of claim.data) for (const key of ['source', 'url', 'retrieved', 'detail']) expect(d[key], key).toBeTruthy();
     expect(claim.could_be_wrong.length).toBeGreaterThan(0);
-    for (const c of claim.confirmed_by ?? []) expect(c.who && c.url).toBeTruthy();
+    expect(claim).not.toHaveProperty('corrected_by'); // it is in `confirmed_by`, with `rows`
+    for (const c of claim.confirmed_by ?? []) {
+      expect(c.who && c.url).toBeTruthy();
+      if (c.rows === undefined) continue;
+      expect(c.date && c.which).toBeTruthy();
+      expect(Number.isInteger(c.rows) && c.rows > 0 && c.rows <= c.of, `${c.rows} of ${c.of}`).toBe(true);
+    }
     if (file !== '_template.yaml') expect(file).toBe(`${claim.id}.yaml`);
   });
 });

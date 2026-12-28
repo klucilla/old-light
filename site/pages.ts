@@ -21,8 +21,8 @@ export interface Claim {
   id: string;
   module: string;
   status: 'candidate' | 'possible-error' | 'withdrawn';
-  /** Who confirmed it, outside this project, with a link. */
-  confirmed_by?: { who: string; url: string }[];
+  /** Who confirmed it, outside this project, with a link. When a catalog corrected its numbers after our notice: how many rows, of how many in the claim, and which. */
+  confirmed_by?: { who: string; url: string; date?: string | Date; rows?: number; of?: number; which?: string }[];
 }
 export const readClaims = (): Claim[] =>
   readdirSync(resolve(root, '../claims'))
@@ -33,11 +33,18 @@ export interface Score {
   searched: number;
   candidates: number;
   confirmed: number;
+  /** Rows, not findings: a catalog may correct a part. */
+  corrected: number;
 }
-/** The three numbers of a page. Only the first one is typed by hand: the other two are counted from `claims/`. */
+/** The numbers of a page. Only the first one is typed by hand: the others are counted from `claims/`. */
 export function score(id: Id, claims = readClaims()): Score {
   const ours = claims.filter((c) => c.module === id && c.status !== 'withdrawn');
-  return { searched: readContent(id).hunt.searched, candidates: ours.length, confirmed: ours.filter((c) => c.confirmed_by?.length).length };
+  return {
+    searched: readContent(id).hunt.searched,
+    candidates: ours.length,
+    confirmed: ours.filter((c) => c.confirmed_by?.length).length,
+    corrected: ours.flatMap((c) => c.confirmed_by ?? []).reduce((n, x) => n + (x.rows ?? 0), 0),
+  };
 }
 
 const DAILY = 'public/daily';
@@ -144,6 +151,10 @@ const scoreboard = (n: Score, what: Text, found: Text): Text[] => [
   { en: `We searched ${number(n.searched).en} ${what.en}.`, pt: `Procuramos em ${number(n.searched).pt} ${what.pt}.` },
   { en: `${found.en}:\u00a0${number(n.candidates).en}.`, pt: `${found.pt}:\u00a0${number(n.candidates).pt}.` },
   { en: `Confirmed by other people:\u00a0${number(n.confirmed).en}.`, pt: `Confirmados por outras pessoas:\u00a0${number(n.confirmed).pt}.` },
+  ...(n.corrected ? [{
+    en: `Corrected by the catalog after our notice: ${number(n.corrected).en}\u00a0${n.corrected === 1 ? 'row' : 'rows'}.`,
+    pt: `Corrigido pelo catálogo depois do nosso aviso: ${number(n.corrected).pt}\u00a0${n.corrected === 1 ? 'linha' : 'linhas'}.`,
+  }] : []),
 ];
 
 const link = (label: Text, url: string, credit?: string) =>
@@ -152,7 +163,7 @@ const link = (label: Text, url: string, credit?: string) =>
 function home(): string {
   const claims = readClaims(), scores = Object.fromEntries(MODULES.map((id) => [id, score(id, claims)])) as Record<Id, Score>;
   const sum = Object.values(scores).reduce((x, y) => ({
-    searched: x.searched + y.searched, candidates: x.candidates + y.candidates, confirmed: x.confirmed + y.confirmed,
+    searched: x.searched + y.searched, candidates: x.candidates + y.candidates, confirmed: x.confirmed + y.confirmed, corrected: x.corrected + y.corrected,
   }));
   // Only what has been searched so far
   const searched = MODULES.filter((id) => readContent(id).hunt.searched).map((id) => MANY[id]);

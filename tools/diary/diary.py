@@ -191,9 +191,10 @@ def table(path: Path) -> list[dict]:
 
 
 def possible_errors() -> set[str]:
-    """The claims about planets that still stand and that nobody has confirmed."""
+    """The claims about planets to keep an eye on: all but the withdrawn. A confirmed one stays, because the cell may still be
+    wrong, and because its correction has to be written down even when a person was faster."""
     texts = {p.stem: p.read_text(encoding="utf-8") for p in (ROOT / "claims").glob("planets-*.yaml")}
-    return {name for name, t in texts.items() if re.search(r"^status: *possible-error", t, re.M) and not re.search(r"^confirmed_by:", t, re.M)}
+    return {name for name, t in texts.items() if re.search(r"^status: *possible-error", t, re.M)}
 
 
 def watched() -> list[dict]:
@@ -219,7 +220,7 @@ def cell(rows: dict[str, dict], name: str, column: str) -> str | None:
 
 
 def outcome(listed: str, now: str | None, right: float) -> str:
-    """Four answers that are never mixed. Only the first can count as a confirmation."""
+    """Four answers that are never mixed. Only the first counts as a correction, and "emptied" when the number did not belong there."""
     if now is None:
         return "not found"
     if same(listed, now):
@@ -285,7 +286,7 @@ def pull_request(rows: list[dict]) -> str:
 **For the maestro, before merging**
 
 1. Open the page of each planet in the catalog and the paper in the claim. Is it fixed, or did the number only change?
-2. "Now as in the paper" can count as a confirmation: add `confirmed_by` to the claim, with the name of the catalog and a link. When only some of the cells of a claim are fixed, say how many in `could_be_wrong`, and wait for the rest.
+2. "Now as in the paper" counts as a correction, if we had told the catalog: add `confirmed_by` to the claim, with the date, how many `rows` `of` how many, and `which`. "Emptied" counts when the number did not belong in that column. What is still open goes to `could_be_wrong`.
 3. "Not found" is often a new name. Then change `name_in_catalog` in the table of the hunt.
 4. This pull request only adds lines to `tools/diary/corrections.csv`. The scoreboard changes when `confirmed_by` does.
 5. Merge it even if nothing was fixed. The robot asks again every day until these lines are in the main branch.

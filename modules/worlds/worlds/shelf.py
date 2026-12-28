@@ -32,6 +32,7 @@ def build(k: int, one: dict, stops: dict) -> str:
     story["photos"][0]["phrase"] = words.before(k, int(story["photos"][0]["date"][:4]), kept["wide"])
     story["photos"][2] |= {"phrase": one["phrase"], "alt": one["alt"]}
     story["question"] = one["question"]
+    story = {"label": story["label"], "idea": one["idea"]} | story
     (out / "story.json").write_text(json.dumps(story, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     return f"{out.name}: {kept['orbit']}, {story['photos'][0]['date']}"
 

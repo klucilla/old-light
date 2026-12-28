@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changed-earth",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2001-08-11",
+   "phrase": {
+    "en": "A forest seen from space. A few thin lines appeared on it.",
+    "pt": "Uma floresta vista do espaço. Apareceram nela umas linhas finas."
+   },
+   "alt": {
+    "en": "Dark green forest with some thin pale lines",
+    "pt": "Floresta verde-escura com algumas linhas claras e finas"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2006-07-17",
+   "phrase": {
+    "en": "Five years later, each line had grown many small arms.",
+    "pt": "Cinco anos depois, cada linha tinha ganhado muitos bracinhos."
+   },
+   "alt": {
+    "en": "The same forest with pale stripes like the bones of a fish",
+    "pt": "A mesma floresta com listras claras, como espinhas de peixe"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2012-07-18",
+   "phrase": {
+    "en": "Six more years: the stripes are wider, and there are more of them.",
+    "pt": "Mais seis anos: as listras estão mais largas, e há mais delas."
+   },
+   "alt": {
+    "en": "The same forest with wide pale stripes and little green between them",
+    "pt": "A mesma floresta com listras claras e largas e pouco verde entre elas"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/world-of-change/amazon-deforestation/",
+    "credit": "NASA Earth Observatory"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Why does this forest have stripes?",
+  "pt": "Por que esta floresta tem listras?"
+ },
+ "how": [
+  {
+   "en": "Because of the roads. First somebody opens a road. Then people cut the trees on both sides of it, to plant and to raise cattle. From above, it looks like the bones of a fish.",
+   "pt": "Por causa das estradas. Primeiro alguém abre uma estrada. Depois as pessoas cortam as árvores dos dois lados dela, para plantar e criar gado. De cima, parece uma espinha de peixe."
+  },
+  {
+   "en": "It is the Amazon, in Rondônia, in Brazil. The dark green is the forest that was still standing on that day.",
+   "pt": "É a Amazônia, em Rondônia, no Brasil. O verde-escuro é a floresta que ainda estava de pé naquele dia."
+  },
+  {
+   "en": "They are real photos from the Terra satellite, and we cut the three in the same place.",
+   "pt": "São fotos reais do satélite Terra, e nós cortamos as três no mesmo lugar."
+  }
+ ]
+}

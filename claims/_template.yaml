@@ -16,3 +16,8 @@ could_be_wrong:
 # confirmed_by:
 #   - who: Name of the person or team
 #     url: https://example.org/what-they-published
+#     date: 2026-12-28
+#     # Only when a catalog corrected rows after our notice. A row that changed to another wrong value does not count.
+#     rows: 17
+#     of: 18
+#     which: Which rows, and what changed in them. What is still open goes to `could_be_wrong`

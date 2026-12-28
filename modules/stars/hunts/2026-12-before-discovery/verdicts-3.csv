@@ -1,7 +1,7 @@
 sn,window_plates,window_tested,window_passing,control,verdict,why
 1986G,4,4,1,passes,candidate,"Image on dsb01964, 1.04 days before the discovery. No source we read has an earlier one. One plate of the window: weak"
 1985L,2,2,2,none could be used,undecided,"Clear image on dnb04736, but no later plate passed the method and three sources could not be read. dnb04706 passes the numbers and the picture shows nothing"
-1983U,1,1,1,not valid,not tested,"The supernova melts into the middle of the galaxy, 17 arcseconds away. The picture shows no star of its own"
+1983U,1,1,1,passes,undecided,"The middle of the galaxy stretches towards the supernova on dnb03813, 1.7 days before the first measurement, but the eye sees no separate star"
 1939B,32,10,3,none could be used,known,"Measured at Harvard in 1939 on plates from 39 days before"
 1937D,2,2,2,passes,known,"Harvard Bulletin 910 has a measurement from 9.5 days before"
 1984L,1,1,0,does not pass,not tested,"Nothing brighter than 14.6 on dsb01438, 2.3 days before, but no later plate shows it either"

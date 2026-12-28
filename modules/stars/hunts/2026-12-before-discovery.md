@@ -87,11 +87,11 @@ There were 105 plates in the 30 days before the dates, and 36 of them could be t
 | Verdict | Supernovae |
 | --- | --- |
 | Candidate | 1986G |
-| Undecided | 1985L |
+| Undecided | 1983U, 1985L |
 | Known | 1937D, 1939B |
-| Not tested, in the sense of the rule | The other 18 |
+| Not tested, in the sense of the rule | The other 17 |
 
-Only the first four count as searched. For the other 18 the rule does not let us say "it was not there yet": no later plate proves that the method sees that supernova, or no plate could be used.
+Only the first five count as searched. For the other 17 the rule does not let us say "it was not there yet": no later plate proves that the method sees that supernova, or no plate could be used.
 
 ### SN 1986G in Centaurus A: a candidate
 
@@ -105,9 +105,9 @@ Plate dsb01964, middle of the exposure on 2 May 1986 at 11:09 UT, shows an image
 - **It fits the light curve.** On our scale the later image stands as high as stars of B 13.5, when the published curve gives about 12.7: the dust lane and the colour push our scale by 0.8. With the same push, the image of 2 May is near 13.4, with an uncertainty of about half a magnitude. That is what a supernova on the rise to 13.23 should show. This is a check, not a measurement to use.
 - **Not an asteroid.** SkyBoT has 11 known ones within a degree. The nearest is 18 arcminutes away and the brightest has magnitude 19.9.
 - **The date is right.** Plate dsb01960, from the same night, shows four asteroids (Diana, Tercidina, Dejopeja and Sophrosyne) within 6 arcseconds of their places on 2 May, and not at their places of the day before or after. Two others that we tried, Boliviana and Hypatia, are not seen on any of the three days, probably too faint for the plate. The plate itself, dsb01964, has no asteroid to test: its date rests on being four numbers and two hours later in the same series.
-- **Was it already there?** Nothing on 15 April (stars down to 15.0 would show). Evans saw nothing brighter than 15.5 by eye on [24.55 April](https://www.cbat.eps.harvard.edu/iauc/04200/04254.html).
+- **Was it already there?** Nothing on 15 April, when the supernova would show down to about B 14.2 (stars show down to 15.0, moved by the same 0.8). Evans saw nothing brighter than 15.5 by eye on [24.55 April](https://www.cbat.eps.harvard.edu/iauc/04200/04254.html).
 
-It is **weak** in the words of the rule: one plate of the window.
+It is **weak** in the words of the rule: one plate of the window. We also asked the archive for any other plate of that place from 28 April to 3 May, measured or not. There is none.
 
 **Read, with no earlier image in any:** every note on this supernova in IAUC 4207 to 4261, and 4421. Phillips et al. 1987. Cristiani et al. 1992, whose table collects the published magnitudes and starts on 3 May. Galletta 1986, di Serego Alighieri 1986 and the note in the JBAA of 1986. Phillips, Frogel, Hough and Schaefer were only searched for words, not read whole. The Open Supernova Catalog starts on 3.6 May. ADS has nothing that joins this supernova and the plates of Harvard, and Crossref lists no correction for Phillips et al.
 
@@ -119,9 +119,17 @@ Plate dnb04736, of 11 June 1985 at 02:53 UT, shows a clear image, 8.6 times the 
 
 To the eye there is no doubt: the plates of 19 June and 9 July show the same dot. But the method could not use those two plates, so the rule says "undecided", and we do not change the rule after seeing the picture. There is a better reason to wait. The Berkeley search photographed this galaxy with a robot in those same weeks, and a thesis of 1985 describes it. We could not read it. An earlier image may well be there.
 
+### SN 1983U in NGC 3227: undecided
+
+![The middle of the galaxy on four plates: round in April 1982, stretched to the west on 2 and 10 November 1983, round again on 30 November](2026-12-before-discovery/1983U.png)
+
+Plate dnb03813, of 2 November 1983 at 09:15 UT, passes by "grew". V. Pronik's discovery gives a magnitude for [4.04 November](https://www.cbat.eps.harvard.edu/iauc/03800/03887.html), 1.7 days later. The supernova is 17 arcseconds west of the middle of the galaxy, so on these plates the two melt together. The middle is stretched towards the supernova on 2 and 10 November, with the extra light 1.0 arcsecond apart on the two plates, and not in 1982 or on 30 November. That is what a real supernova would do. But the rule asks the eye for an image like that of a star, and there is none on its own, so it stays undecided.
+
+We first wrote this one off as a false alarm of the bright middle, and corrected it before publishing: the middle is outside the circle where we search.
+
 ### The known ones
 
-- **1939B:** passes on 13 and 16 May 1939 (bm01318 and bm01328) and 17 May (rl02400). Harvard measured this supernova on its own plates in 1939, from 39 days before the date.
+- **1939B:** passes on 13 and 16 May 1939 (bm01318 and bm01328) and 17 May (rl02400). Harvard measured this supernova on its own plates in 1939, from 39 days before the date. Four other plates reach 5 times the noise and fail the rest of the rule. We looked at them: ac34905, i56914 and i56915 show something near the place, and rh08805 only the rim of the galaxy.
 - **1937D:** passes on two plates, 2.7 days before. Harvard Bulletin 910, of 1939, has it from 9.5 days before.
 
 ## False alarm
@@ -130,21 +138,19 @@ To the eye there is no doubt: the plates of 19 June and 9 July show the same dot
 | --- | --- |
 | Same place, plates from 1 to 15 years before | 0 of 90 pass |
 | Neighbours on the 159 tested plates, only the first cut of 5 times the noise | 340 of 63,600 (0.5%) |
-| Plates of the window that pass the numbers and fail the eye | 2 of 9: dnb04706 and dnb03813 |
+| Plates of the window that pass the numbers and fail the eye | 1 of 9: dnb04706 |
 
-The zero is kinder than the truth. Of the 9 plates that pass, the eye threw out 2, both by the second way, "grew". It is the same way by which 1986G passes, so its later checks matter more than the number:
-
-- **1985L, 27.9 days before (dnb04706).** The picture shows nothing at the place. It is the alarm we expected from a plate a month early.
-- **1983U, 1.6 days before (dnb03813).** The supernova is 17 arcseconds from the middle of NGC 3227 and melts into it. The plate of 6 days after, which also passes, shows the same thing, so it proves nothing.
+The zero is kinder than the truth. Of the 9 plates that pass, the eye threw out one: dnb04706, 27.9 days before SN 1985L, where the picture shows nothing at the place. It is the alarm we expected from a plate a month early. It passed by the second way, "grew", the same way by which 1986G passes. So the later checks of 1986G matter more than the zero.
 
 ## What was not read
 
 - **SN 1985L:** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
+- **SN 1983U:** Barbon et al. 1989, Tsvetkov 1988, Pronik 1986 and De Robertis and Pinto 1985. We read the circulars 3886 to 3934: none has an earlier image.
 - **SN 1986G:** the visual estimates of amateur groups (AAVSO, RASNZ), the notes of the plate itself, and Leibundgut's thesis of 1988. Papers after 1995 were searched by their summary only.
 - **Miller 2014, *The 100 year DASCH Transient Search*:** we know only the title and the summary's existence, not a list of what it found.
-- Circulars 683, 737, 774, 789, 1018, 1161 and 1453 are not online. None is about the four above.
+- Circulars 683, 737, 774, 789, 1018, 1161 and 1453 are not online. None is about the five above.
 
 ## Files
 
-- `2026-12-before-discovery/key.csv`: the answer key. `plates-3.csv`, `limits-3.csv`, `verdicts-3.csv`: the first 22.
+- `2026-12-before-discovery/key.csv`: the answer key. `plates-3.csv`, `limits-3.csv`, `verdicts-3.csv`: the first 22. `asteroids.csv`: how far the nearest image is from the place of each asteroid, on the date and a day earlier and later.
 - `stars/early.py` counts, `stars/before.py` compares two plates, `stars/early_run.py` runs a group, `stars/early_check.py` checks one image, `stars/published.py` lists what was already measured.

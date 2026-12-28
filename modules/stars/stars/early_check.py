@@ -19,6 +19,7 @@ MIDDLE = (before.BOX - 1) / 2
 CASES = {
     "1986G": {"plate": "dsb01964", "later": "dsb01975", "show": ["dsb01949", "dsb01964", "dsb01975", "dsb02016"], "night": ("dsb01960", 156.9, 0.1)},
     "1985L": {"plate": "dnb04736", "later": None, "show": ["dnb04041", "dnb04736", "dnb04753", "dnb04777"], "night": ("dnb04737", 235.7, 13.2)},
+    "1983U": {"plate": "dnb03813", "later": "dnb03839", "show": ["dnb03038", "dnb03813", "dnb03839", "dnb03850"], "night": None},
 }
 
 
@@ -134,9 +135,11 @@ def main() -> None:
         move, stars, scatter = before.shift(before.images(a), before.images(b))
         print("the two images are", round(float(np.hypot(*(ca - cb - move)) * before.PIXEL), 1), "arcseconds apart, by", stars, "stars that fit within", round(scatter, 1))
     jd = todo[case["plate"]][2]["jd"]
-    near = [(np.hypot((a - sn.ra) * np.cos(np.radians(sn.dec)), d - sn.dec) * 60, m, n) for n, (a, d, m) in asteroids(sn.ra, sn.dec, jd, 1).items()]
-    print("asteroids within a degree:", len(near), "nearest:", f"{min(near)[0]:.0f} arcminutes," if near else "none,", "brightest:", min((m, n) for _, m, n in near) if near else "none")
-    night(*case["night"], jd)
+    try:
+        near = [(np.hypot((a - sn.ra) * np.cos(np.radians(sn.dec)), d - sn.dec) * 60, m, n) for n, (a, d, m) in asteroids(sn.ra, sn.dec, jd, 1).items()]
+        print("asteroids within a degree:", len(near), "nearest:", f"{min(near)[0]:.0f} arcminutes," if near else "none,", "brightest:", min((m, n) for _, m, n in near) if near else "none")
+    except (OSError, RuntimeError) as error:
+        print("the asteroid service did not answer:", error)
     sheet, half = Image.new("L", (4 * 400, 424), 255), 75
     for i, number in enumerate(case["show"]):
         plate = todo[number][2]
@@ -152,6 +155,11 @@ def main() -> None:
         ImageDraw.Draw(sheet).text((i * 400 + 6, 6), f"{Time(plate['jd'], format='jd').isot[:16].replace('T', ' ')} UT   plate {number}", 0)
     sheet.save(OUT / f"{name}.png", optimize=True)
     print("picture:", (OUT / f"{name}.png").relative_to(HERE), (OUT / f"{name}.png").stat().st_size // 1024, "KB")
+    if case["night"]:
+        try:
+            night(*case["night"], jd)
+        except (OSError, RuntimeError) as error:  # wide fields often time out. Our answers are in asteroids.csv
+            print("the asteroid service did not answer:", error)
 
 
 if __name__ == "__main__":

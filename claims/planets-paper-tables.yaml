@@ -30,6 +30,7 @@ data:
     detail: 'Table B.3, 378.9 and 708.9 K. The star and the orbits in the same paper give about 215 and 403 K'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'The part about the Open Exoplanet Catalogue was sent on 27 December 2026, no answer yet. The part about NASA is not sent: it waits for the answer to the first message.'
   - 'The catalogs copied these papers correctly. The slip, if it is one, is in the papers.'
   - 'These may be four separate slips. We count them as one find, to be careful.'
   - 'For Kepler-539 b and LHS 1140 we do not know what went wrong. The authors may have used a definition that we did not see.'

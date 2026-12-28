@@ -14,6 +14,7 @@ data:
     detail: 'Table B.1, mass of the inferred companion, the same four numbers in Jupiter masses, at 1.75 to 1.90 au. Section 4.2 says that the known planets are within 0.1 au and of Neptune size, and that Gaia shows additional companions'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'The catalog may use the number as an upper limit on purpose. For K2-321 b its page shows an error that reaches almost zero. For the other three it shows no error.'
   - 'The mass that we expect for each planet, 7 to 10 Earths, comes from a relation between size and mass, not from a measurement.'
   - 'This find did not come out of the rule of hunt 1. Three of the four planets came from the owner of the project, as a hint of wrong units. The papers showed another cause and the fourth planet.'

@@ -79,6 +79,23 @@ It starts only after the number of part 1 is written here and committed.
 - An erratum that we cannot open is "not read". One that changes no number of a planet is "no number changed".
 - An abstract is not enough to say that nothing changed.
 
+## Result of part 2: 8 errata changed numbers of 15 planets
+
+Read on 28 December 2026, before opening the catalogs for these planets. `03-notices.csv` has the 42 errata, and `03-changes.csv` has each old and new number.
+
+| Result | Errata |
+| --- | ---: |
+| Changed a number of our list | 8 |
+| No number of our list changed | 28 |
+| Not read | 6 |
+
+- **Most errata are not about numbers of planets:** an author who was missing, an affiliation, a figure, a word in the title.
+- **Not read, 6.** They are the ones of Nature and Nature Astronomy. The site gave the error 503, to the program and in the browser. The planets are Kepler-37 b, c and d, DMPP-1 b, c, d and e, TOI-1853 b, TOI-270 b, c and d, LTT 9779 b and AU Mic b.
+- **The old numbers of HD 48948 were not read.** The journal asked for a test against robots, and we stopped there. The new ones were read.
+- **The largest change is in MOA-2008-BLG-379L b.** The summary of the published paper had the numbers in the wrong places: 0.56 Jupiter masses where the table of the same paper has 4.1.
+- **Seen before the reading ended:** we already knew from hunt 1 that NASA and the Open Exoplanet Catalogue list 0.4669 au for Kepler-538 b and that arXiv has 0.3548 in its second version. And we knew the answer key, TOI-2076 and TOI-1807.
+- The orbit in star radii, the size ratio, the speed of the star and the light received are in the table too. The rule did not list them.
+
 ## Part 3: the comparison
 
 The rows go to a table with the same columns as `01-slips.csv`, plus the number of the erratum. In the same files of 27 December 2026 for NASA, Exoplanet.eu and the Open Exoplanet Catalogue.

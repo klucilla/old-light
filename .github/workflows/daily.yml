@@ -3,7 +3,7 @@
 name: daily
 
 on:
-  # GitHub may start a schedule hours late or drop it. So: six tries a day, and one more after each update of the site.
+  # GitHub may start a schedule hours late or drop it. So: six tries a day, one more after each update of the site, and clock.yml.
   # A project that already told its story today is not asked again, and a try with nothing left stops in seconds.
   schedule:
     - cron: '11 9 * * *'
@@ -17,6 +17,9 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+    inputs:
+      by:
+        description: Who asks. The clock says "clock", and a person leaves it empty
 
 permissions: {}
 
@@ -27,6 +30,21 @@ env:
   PILLOW: pillow==13.0.0
 
 jobs:
+  clock: # starts the clock again if it has stopped. Two by accident become one: see clock.yml
+    if: inputs.by != 'clock'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          waiting=$(gh run list --workflow clock.yml --limit 50 --json status --jq '[.[] | select(.status != "completed")] | length')
+          echo "Clocks waiting: $waiting" >> "$GITHUB_STEP_SUMMARY"
+          [ "$waiting" != 0 ] || gh workflow run clock.yml --ref main
+
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -111,13 +129,15 @@ jobs:
           git push -q --force origin "$new:refs/heads/daily-photos"
       - name: The stories and the tables
         id: keep
+        env:
+          BY: ${{ inputs.by || github.event_name }} # who woke the robot: the proof that it works alone
         run: |
           cp tools/daily/branch-readme.md ../state/README.md
           cd ../state
           git add -A
           git diff --cached --quiet && exit 0
           git diff --cached --quiet -- stories nights || echo 'stories=yes' >> "$GITHUB_OUTPUT"
-          git commit -q -m "Daily stories, $(date -u '+%F %H:%M') UTC"
+          git commit -q -m "Daily stories, $(date -u '+%F %H:%M') UTC, woken by $BY"
           git push -q origin HEAD:refs/heads/daily
       - name: Ask for a new site
         if: steps.keep.outputs.stories == 'yes'

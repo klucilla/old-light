@@ -2,6 +2,7 @@
 import datetime as dt
 import json
 import random
+import re
 import subprocess
 import sys
 import tempfile
@@ -263,6 +264,13 @@ class TheWorkflow(unittest.TestCase):
         paths = [line.split("path:")[1].split("#")[0] for s in steps for line in s.splitlines() if "path:" in line]
         self.assertTrue(paths)
         self.assertFalse([p for p in paths if ".." in p])
+
+    def test_the_clock_leaves_the_next_one_before_it_wakes_the_robots(self):
+        folder = Path(__file__).parents[2] / ".github/workflows"
+        started = re.findall(r"gh workflow run (\S+) --ref main(.*)", (folder / "clock.yml").read_text(encoding="utf-8"))
+        self.assertEqual(started, [("clock.yml", ""), ("daily.yml", " -f by=clock"), ("catalog-diary.yml", " -f by=clock")])
+        for name in ("daily.yml", "catalog-diary.yml"):
+            self.assertIn("\n      by:\n", (folder / name).read_text(encoding="utf-8"), name)
 
 
 class TheSky(unittest.TestCase):

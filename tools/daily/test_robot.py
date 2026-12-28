@@ -249,6 +249,16 @@ def ready():
         self.assertEqual(len(git("ls-tree", third).splitlines()), 3)
 
 
+class TheWorkflow(unittest.TestCase):
+    def test_the_upload_has_a_path_it_accepts(self):
+        """The first real run collected everything and lost it here: upload-artifact refuses a path with '..'."""
+        text = (Path(__file__).parents[2] / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+        steps = [s for s in text.split("\n      - ") if s.startswith("uses: actions/upload-artifact")]
+        paths = [line.split("path:")[1].split("#")[0] for s in steps for line in s.splitlines() if "path:" in line]
+        self.assertTrue(paths)
+        self.assertFalse([p for p in paths if ".." in p])
+
+
 class TheSky(unittest.TestCase):
     def test_the_map_of_the_site(self):
         self.assertEqual(night.on_map(123, 90), (0, 0))

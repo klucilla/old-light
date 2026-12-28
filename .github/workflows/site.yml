@@ -46,7 +46,7 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: The robot of the daily stories
         working-directory: .
-        run: uv run --no-project --with pillow==13.0.0 python tools/daily/test_robot.py -b
+        run: uv run --no-project --with pillow==13.0.0 python -m unittest discover -b -s tools/daily -p "test_*.py"
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site/dist

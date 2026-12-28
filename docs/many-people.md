@@ -76,7 +76,7 @@ Notas da luz-0-maestro, 28/12/2026. Quem faz: luz-1, luz-3 e luz-5 já. A luz-2 
 
 ## Onde e como
 
-Cada história é uma pasta: `modules/<pasta>/daily/archive/<nome>/`, com `story.json` e as três fotos. O formato é o de [daily.md](daily.md), sem mudança, mais um campo opcional, `cover`. O nome da pasta vira o endereço da história: em inglês, curto, e **nunca muda nem volta a ser usado**, porque o aparelho da pessoa guarda esse nome para saber o que ela já viu.
+Cada história é uma pasta: `modules/<pasta>/daily/archive/<nome>/`, com `story.json` e as três fotos. O formato é o de [daily.md](daily.md), sem mudança, mais dois campos: `cover`, opcional, e `idea`, que diz o grupo da história, como `strange-moon`. O calendário usa `idea` para não pôr duas parecidas seguidas, e um teste confere o limite de 8. Os exemplos fixos também levam `idea`, no arquivo do exemplo. O nome da pasta vira o endereço da história: em inglês, curto, e **nunca muda nem volta a ser usado**, porque o aparelho da pessoa guarda esse nome para saber o que ela já viu.
 
 ```
 python -X utf8 tools/daily/robot.py check modules/worlds/daily/archive/<nome>
@@ -118,10 +118,10 @@ Os exemplos fixos contam no limite de 8 por ideia, porque a pessoa vê tudo no m
 
 # Itens 2 a 5: como o site vai fazer
 
-Rascunho da luz-0-maestro, 28/12/2026. Só começa depois da PARADA 5. Muda se os testes mostrarem algo melhor.
+Rascunho da luz-0-maestro, 28/12/2026. Só entra no ar depois da PARADA 5. A conta da escolha já existe, em `tools/daily/opens.py`, com testes, e ainda não é usada pelo site: `python -X utf8 tools/daily/opens.py --days 14` mostra os dias à frente e o estoque.
 
 1. **O calendário.** O robô guarda em `opens.json`, na branch `daily`, qual história abriu cada projeto em cada dia. O passado nunca muda. O futuro tem 14 dias escolhidos, que já vão dentro do site: se o robô parar, a página continua trocando todo dia. O dia vira à meia-noite de Brasília, igual para todos.
-2. **Uma escolha só.** `from_archive`, que hoje recomeça a lista quando ela acaba, sai. Quem escolhe para a página "Hoje" e para a página do projeto é a mesma função, com esta ordem: a novidade que o robô trouxe desde a última abertura, depois a história que nunca abriu, depois a que abriu há mais tempo, se já passaram 60 dias. Entram as histórias do acervo, as do robô e os exemplos fixos.
+2. **Uma escolha só.** `from_archive`, que hoje recomeça a lista quando ela acaba, sai. Quem escolhe para a página "Hoje" e para a página do projeto é a mesma função, com esta ordem: a novidade que o robô trouxe desde a última abertura, depois a história que nunca abriu, espalhando as ideias, depois a que abriu há mais tempo, se já passaram 60 dias. Entram as histórias do acervo, as do robô e os exemplos fixos.
 3. **Somar ou tirar uma história não embaralha.** A escolha olha o que já abriu, e não uma conta com o número do dia. A simulação dos 14 dias tem uma história que chega e uma que sai no meio.
 4. **Faltou história.** Se nenhuma respeita os 60 dias, a página não finge: ela abre direto no baralho da pessoa, sem o título "história do dia".
 5. **O baralho.** O aparelho guarda, por projeto, os nomes do que já foi visto. Nada sai dele. As novidades vêm primeiro.

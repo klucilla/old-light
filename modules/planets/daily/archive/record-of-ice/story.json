@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1981-08-17",
+   "phrase": {
+    "en": "So many grooves! What is this?",
+    "pt": "Quantos risquinhos! O que é isto?"
+   },
+   "alt": {
+    "en": "Curved stripes in orange, blue, white and green, like the grooves of a record.",
+    "pt": "Listras curvas em laranja, azul, branco e verde, como os riscos de um disco."
+   },
+   "source": {
+    "name": "NASA Voyager 2",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA01486",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2007-05-09",
+   "phrase": {
+    "en": "From closer, there are even more, in shades of brown.",
+    "pt": "Mais de perto, há mais ainda, em tons de marrom."
+   },
+   "alt": {
+    "en": "Many thin stripes, side by side, brown and gray.",
+    "pt": "Muitas listras finas, lado a lado, marrons e cinzas."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA08389",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2013-10-10",
+   "phrase": {
+    "en": "And from far above you can see whose they are.",
+    "pt": "E lá do alto dá para ver de quem eles são."
+   },
+   "alt": {
+    "en": "Saturn seen from above, golden, with its rings around it.",
+    "pt": "Saturno visto do alto, dourado, com os anéis em volta."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA17474",
+    "credit": "NASA/JPL-Caltech/SSI/Cornell"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this a vinyl record?",
+  "pt": "Isto é um disco de música?"
+ },
+ "how": [
+  {
+   "en": "No, they are the rings of Saturn. They are made of billions of pieces of ice and rock. Most go from the size of dust to the size of a house.",
+   "pt": "Não, são os anéis de Saturno. Eles são feitos de bilhões de pedaços de gelo e pedra. A maioria vai do tamanho de um grão de poeira ao de uma casa."
+  },
+  {
+   "en": "From far away, the pieces look like one smooth thing. From close, you see that they go around in many separate lanes, like the grooves of a record.",
+   "pt": "De longe, os pedaços parecem uma coisa só, lisinha. De perto, dá para ver que eles giram em muitas pistas separadas, como os riscos de um disco."
+  },
+  {
+   "en": "The photos are real, from two NASA spacecraft. In the first one the colors were made much stronger, to show that the rings are not all equal. In the other two, the colors are natural. We only cut them.",
+   "pt": "As fotos são reais, de duas naves da NASA. Na primeira, as cores foram muito reforçadas, para mostrar que os anéis não são todos iguais. Nas outras duas, as cores são naturais. Nós só cortamos."
+  }
+ ]
+}

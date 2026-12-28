@@ -1,5 +1,53 @@
 # Próxima fase
 
+## Vitrine diária (28/12/2026)
+
+Texto do dono, copiado sem mudar nada. O contrato do robô com cada módulo está em [daily.md](daily.md).
+
+> Objetivo: os cinco projetos coletam sozinhos, todo dia, e o site conta uma história nova de cada um: ANTES, DEPOIS, AGORA. O visitante precisa querer voltar amanhã. Vale o teste da avó.
+>
+> A PARADA 4 e a ordem de prioridade de hoje continuam valendo. Começam agora só luz-0 e luz-5, sem conta pesada. As outras entram quando fecharem a busca atual.
+>
+> 1. O ROBÔ
+> - Um workflow diário no GitHub Actions. Só código, sem IA, custo zero e nenhuma chave nova.
+> - O catalog-diary das 09:23 UTC de hoje não tinha rodado até 11:58 UTC. Descubram por quê. O robô novo tenta mais de uma vez por dia, sem repetir trabalho, e o site mostra a data da última coleta. Mais de 36 horas sem coleta vira aviso.
+> - Cada projeto roda separado: se uma fonte cair, as outras quatro saem.
+> - Antes de construir, provem que cada fonte responde de dentro do GitHub. Eu só sei que respondem deste PC. Se alguma não responder, me contem. Não criem tarefa no Windows sem o meu sim.
+> - No máximo 2 conexões por site. Respeitem as regras de cada fonte e deem o crédito.
+> - O repositório já tem 273 MB. As fotos do dia não entram no histórico da main. Sugestão: um branch só delas, com um commit reescrito, e as tabelas guardadas à parte. O site publicado fica bem abaixo de 1 GB.
+>
+> 2. AS CINCO HISTÓRIAS
+> - Planetas: o que mudou nos três catálogos e um possível erro nosso por dia. Agora = o valor de hoje.
+> - Testemunha: as fotos públicas do ZTF abrem 60 dias depois de tiradas (campo ipac_pub_date no IRSA). Todo dia, cruzem a noite que abriu com as supernovas registradas depois dela. Agora = alerta mais recente do ZTF ou do Rubin, pelo ALeRCE.
+> - Estrelas: peguem nos alertas uma estrela que mudou de brilho nesta semana e vejam o que ela fez nas placas de Harvard. Se não houver placa dela, digam.
+> - Asteroides: descoberto ontem ainda não tem órbita boa para procurar em foto antiga. Então revejam todo dia os descobertos nos últimos 6 meses e procurem os que passarem a caber na regra. Fonte: API da NASA/JPL. Agora = onde ele está hoje.
+> - Asteroides, fila do "Adote": quem entra nela não é aberto por nós. O primeiro olhar é do visitante.
+> - Mundos: foto nova do Perseverance, o mesmo lugar visto da órbita e a chegada do robô. A Lua entra quando sair lote novo da LROC, mais ou menos uma vez por mês.
+>
+> 3. O SITE
+> - Página "Hoje", a primeira coisa que se vê: as cinco histórias do dia. Cada uma tem três fotos com data, uma frase por foto e uma pergunta no fim.
+> - "A noite que se abriu hoje": o céu daquela noite, com o que achamos e o que ninguém olhou ainda.
+> - Os dias anteriores ficam guardados, para a pessoa continuar olhando.
+> - "Adote": mostrar "Você é a primeira pessoa a olhar" ou "2 de 5 já olharam". Só quando o servidor confirmar.
+> - Botão da placa de vídeo: uma noite diferente para cada visitante, sem repetir as já feitas. Primeiro meçam se cabe no plano grátis.
+> - Nunca chamem de novo o que é velho. Sem novidade, a página diz isso e mostra uma do acervo, com a etiqueta "do acervo".
+>
+> 4. O QUE O ROBÔ PODE DIZER
+> - Sozinho, ele publica a história e, no máximo, "pista automática, ainda não conferida".
+> - "Candidato" ou "possível erro" só depois dos quatro testes de docs/next-phase.md.
+> - Nada vai para MPC, TNS, VSX, NASA ou outra equipe sem o meu sim.
+>
+> 5. PARA OS CIENTISTAS
+> - Preparem o primeiro release: tabelas, regras, resultados, buscas que não acharam nada e o que é de quem. Confiram o CITATION.cff e a ligação com o Zenodo. Deixem em rascunho: eu leio e clico em Publish. Depois, um por mês.
+> - Façam o rascunho de uma Research Note da AAS com as buscas já fechadas. Confiram antes as regras atuais, inclusive sobre uso de IA. Não enviem.
+>
+> 6. ZTF
+> - A fase atual do ZTF vai até 31/12/2026. Procurem o que vem depois. Escrevam as coletas de modo que o Rubin possa entrar no lugar.
+>
+> Valem as regras do CLAUDE.md, com pesquisa livre em internet, artigos, GitHub e fóruns.
+>
+> PARADA 5: quando a página "Hoje" estiver no ar com as cinco histórias feitas pelo robô. Mostrem no celular e no PC, com o rascunho do release, e parem. Depois disso, o robô precisa rodar 3 dias seguidos sozinho antes de vocês dizerem que está pronto.
+
 ## Rodada 4: mais caçadas e o "Adote"
 
 Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer texto mais antigo, aqui e no `CLAUDE.md`.** O item A foi feito no mesmo dia.

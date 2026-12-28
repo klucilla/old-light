@@ -1,0 +1,63 @@
+sn,group,enters,why,old_ra,old_dec,old_circle,ra,dec,circle,moved,how,source
+1984L,3,no,hunt 2 already used this measured place,38.87717,-7.15846,8,38.8773,-7.15847,8,0.5,measured,"IAUC 3985, Argyle"
+1985G,3,no,hunt 2 already used this measured place,187.16833,9.26111,8,187.16835,9.26107,8,0.2,measured,"IAUC 4050, Kiso Schmidt"
+1983P,3,no,the old circle already held the whole new circle,221.23528,1.95306,15,221.23494,1.95361,10,2.3,galaxy and offset,"NGC 5746 in NED (2014ApJ...787...24B), offset from IAUC 3841"
+1983E,3,yes,part of the new circle was never looked at,148.42473,1.57639,15,148.42851,1.57623,8,13.6,measured,"IAUC 3789, Sinclair, Royal Greenwich Observatory"
+1937F,3,no,the old circle already held the whole new circle,154.57269,41.38306,15,154.57242,41.38289,10,0.9,galaxy and offset,"NGC 3184 in NED (2006AJ....131.1163S), offset from Asiago"
+1970J,3,yes,part of the new circle was never looked at,350.05492,8.19806,15,350.05295,8.19793,10,7.0,galaxy and offset,"NGC 7619 in NED (2013wise.rept....1C), offset from IAUC 2279"
+1950M,3,no,the old circle already held the whole new circle,158.3263,64.75028,15,158.32464,64.75023,10,2.6,galaxy and offset,"NGC 3266 in NED (2006AJ....131.1163S), offset from Asiago"
+1945A,3,yes,part of the new circle was never looked at,202.49338,47.27139,15,202.49562,47.26506,10,23.4,galaxy and offset,"NGC 5195 in NED (2013wise.rept....1C), offset from Asiago"
+1939A,3,no,the old circle already held the whole new circle,190.7011,2.69361,15,190.70038,2.69336,10,2.8,galaxy and offset,"NGC 4636 in NED (2013wise.rept....1C), offset from Asiago"
+1948B,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",308.84058,60.17083,15,,,,,,
+1920A,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",128.81483,28.47556,15,,,,,,
+1985S,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",36.89173,-10.16556,15,,,,,,
+1982O,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",21.13555,1.72722,15,,,,,,
+1981D,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",50.66802,-37.23528,15,,,,,,
+1981B,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",188.62325,2.19982,8,,,,,,
+1954A,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",183.94146,36.26694,15,,,,,,
+1912A,3,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",140.48627,50.9825,15,,,,,,
+1986I,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",184.71683,14.41225,8,,,,,,
+1986E,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",185.42171,14.63195,8,,,,,,
+1985A,10,no,hunt 2 already used this measured place,138.42696,76.47328,8,138.42668,76.47332,8,0.3,measured,"IAUC 4031, Schildknecht"
+1984M,10,no,hunt 2 already used this measured place,22.08954,2.51689,8,22.08968,2.51685,8,0.5,measured,"IAUC 3989, Argyle, corrected from IAUC 3985"
+1983R,10,no,hunt 2 already used this measured place,27.55458,27.19861,8,27.55462,27.19863,8,0.1,measured,IAUC 3875
+1983I,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",180.80024,44.51694,15,,,,,,
+1980L,10,yes,part of the new circle was never looked at,345.00887,15.98139,15,345.00705,15.98152,10,6.3,galaxy and offset,"NGC 7448 in NED (2013wise.rept....1C), offset from IAUC 3547"
+1976C,10,no,the old circle already held the whole new circle,251.7644,58.41333,15,251.76446,58.41339,10,0.2,galaxy and offset,"IC 1231 in NED (2013wise.rept....1C), offset from IAUC 2959"
+1976B,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",186.5513,13.11222,15,,,,,,
+1971R,10,yes,part of the new circle was never looked at,284.59463,-62.11917,15,284.59209,-62.12076,10,7.2,galaxy and offset,"IC 4798 in NED (2013wise.rept....1C), offset from Asiago, 12 arcseconds to the south-east"
+1971R b,10,yes,part of the new circle was never looked at,284.59463,-62.11917,15,284.58704,-62.12173,10,15.8,galaxy and offset,"IC 4798 in NED (2013wise.rept....1C), offset from Central Bureau, 12 arcseconds to the south"
+1941A,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",188.97807,27.97194,15,,,,,,
+1940E,10,no,the old circle already held the whole new circle,11.87183,-25.29306,15,11.87237,-25.2928,10,2.0,galaxy and offset,"NGC 253 in NED (2016ApJS..224...18P), offset from Asiago"
+1940A,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",229.03947,56.24,15,,,,,,
+1936A,10,no,the old circle already held the whole new circle,184.98333,5.35139,15,184.9835,5.35153,10,0.8,galaxy and offset,"NGC 4273 in NED (2013wise.rept....1C), offset from Asiago"
+1935C,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",59.94015,-67.6375,15,,,,,,
+1934A,10,no,the old circle already held the whole new circle,278.30304,-56.73611,15,278.30141,-56.73585,10,3.3,galaxy and offset,"IC 4719 in NED (2013wise.rept....1C), offset from Asiago"
+1926A,10,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",185.4761,4.49278,15,,,,,,
+1981A,30,no,"it had a test of its own in hunt 3, and luz-0-maestro asked not to repeat it with the plates already seen",63.04399,-32.87028,15,,,,,,
+1989M,30,no,hunt 2 already used this measured place,189.41967,11.82388,8,189.41981,11.82396,8,0.6,measured,"IAUC 4805, McNaught"
+1989B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",170.05796,13.00533,8,,,,,,
+1987N,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",349.76404,-8.47712,8,,,,,,
+1987D,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",184.92112,2.07405,8,,,,,,
+1987A,30,no,the place is right. The image is bigger than what the method compares,83.86671,-69.26989,8,,,,,,
+1986L,30,no,hunt 2 already used this measured place,64.3725,-62.78444,8,64.37238,-62.78452,8,0.3,measured,"IAUC 4261, UK Schmidt"
+1986A,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",161.65233,13.75018,8,,,,,,
+1985B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",180.6835,1.97924,8,,,,,,
+1983V,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",53.38179,-36.14861,8,,,,,,
+1983G,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",193.08708,-1.20333,8,,,,,,
+1982B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",108.64004,84.38667,8,,,,,,
+1981C,30,no,the old circle already held the whole new circle,200.30993,-43.71056,15,200.30928,-43.71024,10,2.0,galaxy and offset,"NGC 5090 in NED (2021AJ....162..121H), offset from IAUC 3581"
+1979C,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",185.74429,15.79771,8,,,,,,
+1978B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",169.92446,59.28639,15,,,,,,
+1977B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",210.07572,38.90861,15,,,,,,
+1975G,30,yes,part of the new circle was never looked at,210.32752,54.42556,15,210.3235,54.41818,10,27.9,galaxy and offset,"MCG +09-23-025 in NED (2013wise.rept....1C), offset from Asiago. IAUC 2789 says 17 to the east, 4 arcseconds away"
+1974G,30,no,the old circle already held the whole new circle,186.62127,31.20778,15,186.62189,31.20797,10,2.0,galaxy and offset,"NGC 4414 in NED (2013wise.rept....1C), offset from Asiago"
+1969C,30,no,the old circle already held the whole new circle,175.32455,47.6925,15,175.32294,47.69247,10,3.9,galaxy and offset,"NGC 3811 in NED (2013wise.rept....1C), offset from Asiago"
+1968E,30,yes,part of the new circle was never looked at,134.33917,2.91861,15,134.33718,2.91751,10,8.2,galaxy and offset,"NGC 2713 in NED (2013wise.rept....1C), offset from Asiago"
+1954B,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",218.35054,4.44511,8,,,,,,
+1937E,30,no,the old circle already held the whole new circle,58.65538,-20.48833,15,58.6553,-20.48806,10,1.0,galaxy and offset,"NGC 1482 in NED (2013wise.rept....1C), offset from Asiago"
+1937C,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",196.47167,37.60194,8,,,,,,
+1923A,30,no,hunt 2 already used this measured place,204.28833,-29.85111,8,204.2885,-29.8512,8,0.6,measured,"Pennington, Talbot and Dufour 1982, AJ 87, 1538, on the plates of the discoverer"
+1921C,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",154.6001,41.35889,15,,,,,,
+1919A,30,no,"no plate of the window could be compared: not tied to the stars, or fewer than 2 plates to compare with. No place fixes that",187.70292,12.41778,8,,,,,,
+1917A,30,yes,part of the new circle was never looked at,308.69542,60.12472,8,308.69736,60.12474,10,3.5,galaxy and offset,"NGC 6946 in NED (2010ApJS..189...37E), offset from Curtis 1917, by way of Van Dyk 1992"

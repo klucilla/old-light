@@ -94,6 +94,8 @@ The archive refuses more than a few connections per address, so the download use
 
 Yes, 10 of 10, with 0 false alarms in 480 empty places and 240 of 240 fakes recovered. An asteroid with a badly known orbit, 2021 DG1, was not found. The rule, written before, and the result are in [`hunts/adopt-10.md`](hunts/adopt-10.md).
 
+How many more could be adopted? Counted from the lists, without opening a photo: 103 of 2,309 near-Earth asteroids fit the same rule, and 93 of them have not been looked at. In the main belt, 42 of 500 drawn by lot fit, which means about 3,500 of 41,348. See [`hunts/adopt-queue.md`](hunts/adopt-queue.md).
+
 ## The other examples of the page
 
 All of them are known objects in public ZTF photos. `asteroids/examples.py` downloads the photos and writes the small files of the site:

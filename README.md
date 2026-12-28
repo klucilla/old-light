@@ -43,7 +43,7 @@ Drag the band of light sideways: the old record is on the left, what we can see 
 
 | What | Where it stands |
 | --- | --- |
-| A faint dot that moves among the stars in 144 photos of one night, 14 January 2020. It is in neither of the two asteroid lists we checked | **Candidate.** Seen on one night only. [Check it](claims/asteroids-20200114.yaml) |
+| A faint dot that moves among the stars in 144 photos of one night, 14 January 2020. It is in neither of the two asteroid lists we checked | **Candidate.** Seen on one night only. We looked on three other nights, and none confirms it. [Check it](claims/asteroids-20200114.yaml) |
 | 150 planets whose light, in NASA's table, is more than 2 times off from what their star gives | **Possible error.** Sent to NASA's archive on 27 December 2026. [Check it](claims/planets-exofop-energies.yaml) |
 | One of them, TOI-6478 b, is listed with about a thousand times less light than its star gives | **Possible error.** Sent in the same message. [Check it](claims/planets-toi-6478-b.yaml) |
 | At least five planets with the wrong unit of mass in the catalog Exoplanet.eu. Four are 318 times too heavy, Earths in a column of Jupiters, and one is 318 times too light | **Possible error.** Sent on 27 December 2026. [Check it](claims/planets-eu-earth-masses.yaml) |

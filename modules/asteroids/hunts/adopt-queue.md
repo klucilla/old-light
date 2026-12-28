@@ -29,6 +29,10 @@ Written on 28 December 2026, before any photo of the 93, or of the 42 of the mai
 
 **Who enters.** The 93, in one group. The 42 of the main belt go in a second group of the same file. The page shows them only when all 93 have five answers. An asteroid that is in a risk list of NASA or ESA on the day of packing stays out.
 
+**Who comes first.** On 28 December 2026, with the packing already running and no picture opened, the owner asked for these 13 in front, in this order: 2021 RJ2, 2019 OA5, 2018 VN3, 2020 DM4, 2021 CN4, 2018 XC2, 2024 MR,
+2025 MA90, 2024 PJ2, 2018 XT2, 2020 NA, 2019 JL3 and 2026 BX4. They are the ones among the 93 with a forecast of 5 or more for the signal of an average photo and an orbit code of 3 or 4, so an older photo is more likely to be of use to the
+official list. The choice used only the lists. The page offers its three rocks from these 13 while any of them has fewer than five answers. A visitor who has already answered all the 13 that are open goes on to the others.
+
 **Which photos.** The ones the rule above allows. A photo is left out when:
 
 - the archive has no such photo, or more than half of the square has no measurement;

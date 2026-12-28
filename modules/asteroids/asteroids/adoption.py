@@ -29,6 +29,8 @@ HALF = 48  # arcseconds from the middle to the edge of the square: 97 pixels a s
 SIDE = 2 * HALF + 1
 SCALE = 12.0  # levels a unit of noise. 128 is empty sky and 0 is a hole
 EXAMPLE = "2018 RM2"  # the short example that shows what a dot looks like
+# The front of the queue: the forecast is a signal of 5 or more in an average photo, and JPL's orbit code is 3 or 4. Lists only, no photo
+FRONT = ("2021 RJ2", "2019 OA5", "2018 VN3", "2020 DM4", "2021 CN4", "2018 XC2", "2024 MR", "2025 MA90", "2024 PJ2", "2018 XT2", "2020 NA", "2019 JL3", "2026 BX4")
 DAY0 = datetime.date(1858, 11, 17)
 FEWEST, QUIET, LOUD, HEAVIEST = 5, 0.6, 1.5, 1.5 * 1024 * 1024
 Y, X = np.mgrid[HALF : -HALF - 1 : -1, HALF : -HALF - 1 : -1]  # north up, east to the left
@@ -72,6 +74,12 @@ def pack(r: dict, kind: str, folder: Path) -> dict:
     return {"kind": kind, "asked": len(r["photos"]), **out, "line": line}
 
 
+def in_order() -> dict[str, int]:
+    """The place of each asteroid: the front, then the rest as the lots came out, then the main belt."""
+    names = [r["pdes"] for kind in FILES for r in finished(kind).values()]
+    return {name: i for i, name in enumerate(dict.fromkeys([*FRONT, *names]))}
+
+
 def ten() -> list[dict]:
     return json.loads((WORK / "chosen.json").read_text("utf8"))["kept"]
 
@@ -91,6 +99,8 @@ def queue() -> None:
     t = table()
     middle = centres(t)
     wanted = [(kind, r) for kind in FILES for r in finished(kind).values() if fits(r) and r["pdes"] not in looked]
+    order = in_order()
+    wanted.sort(key=lambda x: order[x[1]["pdes"]])
     print({kind: sum(k == kind for k, _ in wanted) for kind in FILES}, "to pack", flush=True)
     for n, (kind, r) in enumerate(wanted, 1):
         file = PACKED / f"{name_of(r['pdes'])}.json"
@@ -135,7 +145,7 @@ def problems(line: dict, folder: Path) -> list[str]:
 def check() -> None:
     """Writes queue.json, the list of the server and the table. A file that is not in the queue leaves the site."""
     everything = [json.loads(f.read_text("utf8")) for f in sorted(PACKED.glob("*.json")) if f.stem != "example"]
-    order = {r["pdes"]: i for i, r in enumerate(r for kind in FILES for r in finished(kind).values())}
+    order = in_order()
     everything.sort(key=lambda d: order[d["line"]["name"]])
     example = json.loads((PACKED / "example.json").read_text("utf8"))["line"]
     rows, good = [], {kind: [] for kind in FILES}
@@ -154,13 +164,14 @@ def check() -> None:
     for file in SITE.iterdir():
         if file.name not in keep:
             file.unlink()
-    (SITE / "queue.json").write_text(json.dumps({"side": SIDE, "scale": SCALE, "looked": False, "example": example, "pieces": near, "later": belt},
+    (SITE / "queue.json").write_text(json.dumps({"side": SIDE, "scale": SCALE, "looked": False, "first": sum(line["name"] in FRONT for line in near), "example": example, "pieces": near, "later": belt},
                                                 separators=(",", ":"), allow_nan=False), "utf8")  # fmt: skip
     SERVER.write_text(json.dumps([line["id"] for line in near + belt]) + "\n", "utf8")
     with (HUNTS / "adopt-packed.csv").open("w", newline="", encoding="utf8") as out:
         w = csv.DictWriter(out, rows[0], lineterminator="\n")
         w.writeheader()
         w.writerows(rows)
+    print(f"in front: {[line['name'] for line in near if line['name'] in FRONT]}")
     print(f"in the queue: {len(near)} near Earth and {len(belt)} of the main belt. {sum(f.stat().st_size for f in SITE.iterdir()) / 1e6:.0f} MB in all")
     for r in rows:
         if r["in_the_queue"] == "no" or r["photos_asked"] != r["photos_in_the_list"]:

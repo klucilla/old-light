@@ -3,7 +3,7 @@ import { dataUrl } from '../../shared/modules';
 import { clamp } from '../../shared/paint';
 
 export interface Piece { id: string; name: string; H: number; found: string; weights: number[]; days: string[] }
-export interface Queue { side: number; scale: number; looked: boolean; example: Piece; pieces: Piece[]; later: Piece[] }
+export interface Queue { side: number; scale: number; looked: boolean; first: number; example: Piece; pieces: Piece[]; later: Piece[] }
 export interface Loaded { piece: Piece; side: number; photos: Float32Array[]; sums: Float32Array[] }
 
 const get = async (file: string) => {
@@ -50,10 +50,14 @@ export function enlarge(from: Float32Array, side: number): { v: Float32Array; si
   for (let y = 0; y < big; y++) for (const [k, w] of spots[y]!) for (let x = 0; x < big; x++) v[y * big + x]! += across[k * big + x]! * w;
   return { v, side: big };
 }
-/** The asteroids that are still open. The second group opens only when every one of the first has all its answers. */
+/**
+ * The asteroids to choose from: the first group that still has something for this device. The front of the queue comes first, then the rest.
+ * The last group opens only when every asteroid before it has all its answers.
+ */
 export function open(q: Queue, taken: readonly string[], mine: readonly string[]): Piece[] {
   const full = new Set(taken), gone = new Set([...taken, ...mine]);
-  return (q.pieces.every((p) => full.has(p.id)) ? q.later : q.pieces).filter((p) => !gone.has(p.id));
+  const groups = [q.pieces.slice(0, q.first), q.pieces.slice(q.first), q.pieces.every((p) => full.has(p.id)) ? q.later : []];
+  return groups.map((g) => g.filter((p) => !gone.has(p.id))).find((g) => g.length) ?? [];
 }
 /** A few of `all`, by lot. */
 export function lot<T>(all: readonly T[], n: number, random: () => number = Math.random): T[] {

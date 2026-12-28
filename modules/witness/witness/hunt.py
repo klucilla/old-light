@@ -12,6 +12,7 @@ It picks up where it stopped.
 import csv
 import io
 import json
+import os
 import sys
 import threading
 import time
@@ -19,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import warnings
+import zlib
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -69,7 +71,9 @@ def kept(name: str, url: str) -> bytes:
     if not path.exists():
         data = ask(url)
         CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(data or b"")
+        part = path.with_name(path.name + ".part")  # a file cut in the middle never passes for a whole one
+        part.write_bytes(data or b"")
+        part.replace(path)
     return path.read_bytes()
 
 
@@ -178,6 +182,7 @@ def one(name: str, window: str, p: dict, ra: float, dec: float, t0: float) -> di
         return row | {"status": "no difference image"}
     with fits.open(io.BytesIO(shape)) as f:
         psf = f[0].data.astype("f8")
+    row["sum"] = f"{zlib.crc32(psf.tobytes(), zlib.crc32(found[0].tobytes())):08x}"  # of the pixels, so that hunt 3 can compare two downloads
     return row | measure(*found, psf / psf.sum(), ra, dec, seed=int(p["pid"]) % 2**32)
 
 
@@ -193,12 +198,25 @@ def read(path: Path = PHOTOS) -> list[dict]:
         return list(csv.DictReader(f))
 
 
-def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6) -> None:
+def mend(path: Path) -> None:
+    """Throws away the end of a table that was being written when the computer stopped: a line cut in the middle, or zeros."""
+    if path.exists():
+        data = path.read_bytes()
+        whole = data.split(b"\0")[0]
+        whole = whole[: whole.rfind(b"\n") + 1]
+        if whole != data:
+            part = path.with_suffix(".part")
+            part.write_bytes(whole)
+            part.replace(path)
+
+
+def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int = 6, fields: list[str] = FIELDS) -> None:
+    mend(path)
     done = {(r["name"], r["window"], r["pid"]) for r in read(path)}
     lock, trouble = threading.Lock(), []
-    new = not path.exists()
+    new = not path.exists() or not path.stat().st_size
     with path.open("a", encoding="utf8", newline="") as f, ThreadPoolExecutor(hands) as pool:
-        out = csv.DictWriter(f, FIELDS, lineterminator="\n")
+        out = csv.DictWriter(f, fields, lineterminator="\n", extrasaction="ignore")
         if new:
             out.writeheader()
 
@@ -211,6 +229,7 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
             with lock:
                 out.writerow(row)
                 f.flush()
+                os.fsync(f.fileno())
 
         jobs = []
         for s in targets:
@@ -332,16 +351,16 @@ def verdict(missing: int, usable: int, found: list[dict], rock: bool = False, hi
     return "lead" if found and not rock else "nothing"
 
 
-def judge() -> None:
-    cut, table = json.loads(CUT.read_text(encoding="utf8"))["cut"], []
-    everything = read()
+def judged(targets: list[dict], everything: list[dict], cut: float, windows: list[str]) -> list[dict]:
+    """One line per supernova, by the rule. `everything` is what `read` gives."""
+    table = []
     rows = signals([dict(r) for r in everything])
     before = hits(rows, "hunt", cut)
-    for s in supernovas():
+    for s in targets:
         name = s["name"]
         ra, dec = position(name, s["ra"], s["dec"])
         got = {(r["window"], r["pid"]) for r in everything if r["name"] == name}
-        asked = [(w, p["pid"]) for w in WINDOWS for p in photos(name, ra, dec, s["mjd0"], w)]
+        asked = [(w, p["pid"]) for w in windows for p in photos(name, ra, dec, s["mjd0"], w)]
         usable = [r for r in rows if r["name"] == name and r["window"] == "hunt"]
         found = sorted((r for r in before if r["name"] == name), key=lambda r: float(r["mjd"]))
         missing = sum(a not in got for a in asked)
@@ -354,6 +373,11 @@ def judge() -> None:
             "typical_limit": round(np.median([ZERO - 2.5 * np.log10(cut * float(r["noise"]) * r["restless"]) for r in usable]), 1) if usable else "", "first_hit_mjd": found[0]["mjd"] if found else "",
             "first_hit_exposure": found[0]["exposure"] if found else "", "asteroid": " ".join(rocks),
         })
+    return table
+
+
+def judge() -> None:
+    table = judged(supernovas(), read(), json.loads(CUT.read_text(encoding="utf8"))["cut"], list(WINDOWS))
     with RESULTS.open("w", encoding="utf8", newline="") as f:
         out = csv.DictWriter(f, table[0], lineterminator="\n")
         out.writeheader()

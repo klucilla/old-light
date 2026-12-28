@@ -1,0 +1,91 @@
+catalog,planet,quantity,old,new,unit,listed,verdict,paper,notice
+NASA Exoplanet Archive,Kepler-538 b,semimajor axis,0.4669,0.3548,au,0.4669000000,"old, in a row that NASA replaced by a newer paper",2019AJ....158..165M,10.3847/1538-3881/ab5e5e
+Open Exoplanet Catalogue,Kepler-538 b,semimajor axis,0.4669,0.3548,au,0.466900,old,2019AJ....158..165M,10.3847/1538-3881/ab5e5e
+NASA Exoplanet Archive,TOI-2048 b,radius,2.05,2.59,Earth radii,0.23284900,new,2022AJ....164..115N,10.3847/1538-3881/acb589
+Exoplanet.eu,TOI-2048 b,radius,2.05,2.59,Earth radii,0.1838,already known,2022AJ....164..115N,10.3847/1538-3881/acb589
+Open Exoplanet Catalogue,TOI-2048 b,radius,2.05,2.59,Earth radii,0.1838,already known,2022AJ....164..115N,10.3847/1538-3881/acb589
+NASA Exoplanet Archive,TOI-2048 b,"radius, e free",2.06,2.61,Earth radii,0.23284900,new,2022AJ....164..115N,10.3847/1538-3881/acb589
+Exoplanet.eu,TOI-2048 b,"radius, e free",2.06,2.61,Earth radii,0.1838,already known,2022AJ....164..115N,10.3847/1538-3881/acb589
+Open Exoplanet Catalogue,TOI-2048 b,"radius, e free",2.06,2.61,Earth radii,0.1838,already known,2022AJ....164..115N,10.3847/1538-3881/acb589
+NASA Exoplanet Archive,TOI-2076 b,radius,3.282,2.5,Earth radii,0.22303545,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Exoplanet.eu,TOI-2076 b,radius,3.282,2.5,Earth radii,0.2266,neither,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Open Exoplanet Catalogue,TOI-2076 b,radius,3.282,2.5,Earth radii,0.2928,answer key,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-2076 b,radius ratio,0.0395,0.03009,,0.03009000,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-2076 c,radius,4.438,3.38,Earth radii,0.30154392,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Exoplanet.eu,TOI-2076 c,radius,4.438,3.38,Earth radii,0.2989,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Open Exoplanet Catalogue,TOI-2076 c,radius,4.438,3.38,Earth radii,4.438,answer key,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-2076 c,radius ratio,0.0534,0.04069,,0.04069000,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-2076 d,radius,4.14,3.16,Earth radii,0.28191680,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Exoplanet.eu,TOI-2076 d,radius,4.14,3.16,Earth radii,0.2935,neither,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Open Exoplanet Catalogue,TOI-2076 d,radius,4.14,3.16,Earth radii,0.3693,answer key,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-2076 d,radius ratio,0.0498,0.038,,0.03800000,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-1807 b,radius,1.849,1.258,Earth radii,0.11223144,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Exoplanet.eu,TOI-1807 b,radius,1.849,1.258,Earth radii,0.1222,neither,2021AJ....162...54H,10.3847/1538-3881/ac4477
+Open Exoplanet Catalogue,TOI-1807 b,radius,1.849,1.258,Earth radii,0.16496,answer key,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,TOI-1807 b,radius ratio,0.0249,0.01695,,0.01695000,new,2021AJ....162...54H,10.3847/1538-3881/ac4477
+NASA Exoplanet Archive,MOA-2008-BLG-379L b,mass,0.56,4.1,Jupiter masses,4.10000000,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Exoplanet.eu,MOA-2008-BLG-379L b,mass,0.56,4.1,Jupiter masses,2.44,neither,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Open Exoplanet Catalogue,MOA-2008-BLG-379L b,mass,0.56,4.1,Jupiter masses,4.1,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+NASA Exoplanet Archive,MOA-2008-BLG-379L b,star mass,3.3,0.56,Sun masses,0.560000,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Exoplanet.eu,MOA-2008-BLG-379L b,star mass,3.3,0.56,Sun masses,0.66,neither,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Open Exoplanet Catalogue,MOA-2008-BLG-379L b,star mass,3.3,0.56,Sun masses,0.56,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+NASA Exoplanet Archive,MOA-2008-BLG-379L b,distance,4.1,3.3,kpc,3300.00000000,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Exoplanet.eu,MOA-2008-BLG-379L b,distance,4.1,3.3,kpc,3600.0,neither,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+Open Exoplanet Catalogue,MOA-2008-BLG-379L b,distance,4.1,3.3,kpc,3300,new,2014ApJ...780..123S,10.1088/0004-637x/788/1/97
+NASA Exoplanet Archive,KOI-94 c,orbit in star radii,15.7798,15.643,,15.643000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 c,radius ratio,0.025673,0.025618,,0.02561800,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 c,period,10.4236888,10.4236892,days,10.42368920000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+Open Exoplanet Catalogue,KOI-94 c,period,10.4236888,10.4236892,days,10.423648,neither,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 d,period,22.3429698,22.3429704,days,22.34297040000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+Open Exoplanet Catalogue,KOI-94 d,period,22.3429698,22.3429704,days,22.3429890,neither,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 e,orbit in star radii,47.4400,47.69,,47.690000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 e,radius ratio,0.04137,0.04132,,0.04132000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,KOI-94 e,period,54.319849,54.319832,days,54.31983200000,new,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+Open Exoplanet Catalogue,KOI-94 e,period,54.319849,54.319832,days,54.32031,neither,2013ApJ...778..185M,10.1088/0004-637x/793/1/67
+NASA Exoplanet Archive,TOI-1408 b,period,4.4247110,4.4247173,days,4.42471100000,"old, in a row that NASA replaced by a newer paper",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Exoplanet.eu,TOI-1408 b,period,4.4247110,4.4247173,days,4.42587,neither,2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Open Exoplanet Catalogue,TOI-1408 b,period,4.4247110,4.4247173,days,4.42471100,old,2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,TOI-1408 b,semi-amplitude,178,179,m/s,178.00000,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Exoplanet.eu,TOI-1408 b,semi-amplitude,178,179,m/s,178.0,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,TOI-1408 b,semimajor axis,0.05804,0.05805,au,0.0580400000,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Exoplanet.eu,TOI-1408 b,semimajor axis,0.05804,0.05805,au,0.05778,neither,2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Open Exoplanet Catalogue,TOI-1408 b,semimajor axis,0.05804,0.05805,au,0.058040,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,TOI-1408 b,eccentricity,0.259,0.265,,0.259000,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Exoplanet.eu,TOI-1408 b,eccentricity,0.259,0.265,,0.0023,neither,2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Open Exoplanet Catalogue,TOI-1408 b,eccentricity,0.259,0.265,,0.259000,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,TOI-1408 b,inclination,84.801,84.819,deg,84.80100,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Exoplanet.eu,TOI-1408 b,inclination,84.801,84.819,deg,82.4,neither,2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+Open Exoplanet Catalogue,TOI-1408 b,inclination,84.801,84.819,deg,84.801,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,TOI-1408 b,radius ratio,0.1183,0.1182,,0.11830000,"old, small change",2023MNRAS.526L.111G,10.1093/mnrasl/slae027
+NASA Exoplanet Archive,Kepler-1704 b,period,988.88113,988.88112,days,988.88112000000,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,period,988.88113,988.88112,days,988.88112,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,period,988.88113,988.88112,days,988.88113000,"old, small change",2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,Kepler-1704 b,radius,1.065,1.066,Jupiter radii,1.06600000,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,radius,1.065,1.066,Jupiter radii,1.066,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,radius,1.065,1.066,Jupiter radii,1.065,"old, small change",2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,Kepler-1704 b,mass,4.15,4.16,Jupiter masses,4.16000000,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,mass,4.15,4.16,Jupiter masses,4.16,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,mass,4.15,4.16,Jupiter masses,4.15000,"old, small change",2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,Kepler-1704 b,semimajor axis,2.026,2.027,au,2.0270000000,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,semimajor axis,2.026,2.027,au,2.027,new,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,semimajor axis,2.026,2.027,au,2.026000,"old, small change",2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,Kepler-1704 b,inclination,89.01,89.00,deg,89.00000,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,inclination,89.01,89.00,deg,89.0,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,inclination,89.01,89.00,deg,89.010,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,Kepler-1704 b,eccentricity,0.921,0.920,,0.920000,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Exoplanet.eu,Kepler-1704 b,eccentricity,0.921,0.920,,0.92,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+Open Exoplanet Catalogue,Kepler-1704 b,eccentricity,0.921,0.920,,0.921000,too few digits to tell,2021AJ....162..154D,10.3847/1538-3881/ac9e51
+NASA Exoplanet Archive,HD 48948 b,temperature,,715,K,957.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 b,temperature,,715,K,957.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 c,temperature,,413,K,553.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 c,temperature,,413,K,553.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 d,temperature,,261,K,349.00,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 d,temperature,,261,K,349.0,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 c,eccentricity,,0.11,,0.550000,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 c,eccentricity,,0.11,,0.55,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+NASA Exoplanet Archive,HD 48948 d,eccentricity,,0.13,,0.055000,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Exoplanet.eu,HD 48948 d,eccentricity,,0.13,,0.055,"not the new one, and the old one was not read",2024MNRAS.531.4464D,10.1093/mnras/stae2228
+Open Exoplanet Catalogue,WASP-12 b,inclination,86.0,86.2,deg,86,too few digits to tell,2011AJ....141..179C,10.1088/0004-6256/144/3/90
+Open Exoplanet Catalogue,WASP-12 b,mass,1.404,1.403,Jupiter masses,1.404,"old, small change",2011AJ....141..179C,10.1088/0004-6256/144/3/90
+Open Exoplanet Catalogue,WASP-12 b,radius,1.736,1.732,Jupiter radii,1.736,"old, small change",2011AJ....141..179C,10.1088/0004-6256/144/3/90
+Open Exoplanet Catalogue,WASP-12 b,star mass,1.35,1.36,Sun masses,1.35,"old, small change",2011AJ....141..179C,10.1088/0004-6256/144/3/90

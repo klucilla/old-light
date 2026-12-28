@@ -79,6 +79,26 @@ It starts only after the number of part 1 is written here and committed.
 - An erratum that we cannot open is "not read". One that changes no number of a planet is "no number changed".
 - An abstract is not enough to say that nothing changed.
 
+## Result of part 2: 9 errata changed numbers of 16 planets
+
+Read on 28 December 2026, before opening the catalogs for these planets. `03-notices.csv` has the 42 errata, and `03-changes.csv` has each old and new number. A review of this page, after the comparison, corrected the result of three errata: WASP-18 b, WASP-5 b and Chan et al. 2011. The first text said 8 errata, 15 planets and 6 not read.
+
+| Result | Errata |
+| --- | ---: |
+| Changed a number of our list | 9 |
+| Took a number back and gave no new one | 1 |
+| No number of our list changed | 25 |
+| Not read | 7 |
+
+- **Most errata are not about numbers of planets:** an author who was missing, an affiliation, a figure, a word in the title.
+- **Not read, 7.** Six are of Nature and Nature Astronomy, and the site gave the error 503, to the program and in the browser. The planets are Kepler-37 b, c and d, DMPP-1 b, c, d and e, TOI-1853 b, TOI-270 b, c and d, LTT 9779 b and AU Mic b. The other is of WASP-5 b, in a Japanese journal. Its free extract speaks only of affiliations, and the rule says that a summary is not enough.
+- **Taken back with no new number:** WASP-18 b. The clock of the telescope was 85 seconds late, and the authors ask people not to use the times and the period of the paper. NASA has no period in that row.
+- **Another planet:** the erratum of Chan et al. 2011 is about WASP-12 b, by a tenth of the error or less. NASA cites the paper for HAT-P-3 b.
+- **The old numbers of HD 48948 were not read.** The journal asked for a test against robots, and we stopped there. The new ones were read.
+- **The largest change is in MOA-2008-BLG-379L b.** The summary of the published paper had the numbers in the wrong places: 0.56 Jupiter masses where the table of the same paper has 4.1.
+- **Seen before the reading ended:** we already knew from hunt 1 that NASA and the Open Exoplanet Catalogue list 0.4669 au for Kepler-538 b and that arXiv has 0.3548 in its second version. And we knew the answer key, TOI-2076 and TOI-1807.
+- The orbit in star radii, the size ratio, the speed of the star and the light received are in the table too. The rule did not list them.
+
 ## Part 3: the comparison
 
 The rows go to a table with the same columns as `01-slips.csv`, plus the number of the erratum. In the same files of 27 December 2026 for NASA, Exoplanet.eu and the Open Exoplanet Catalogue.
@@ -98,6 +118,38 @@ The rows go to a table with the same columns as `01-slips.csv`, plus the number 
 - **A row that the catalog changed to a newer paper.** Then nobody needs the erratum.
 - **An erratum published after 27 October 2026.** The catalogs did not have two months yet. It goes to the table as "too recent".
 - **What somebody has already noticed:** the list of errors in papers of NASA, the proposals of the Open Exoplanet Catalogue on GitHub, and ADS. It goes to the table as "already known", with credit.
+
+## Result of part 3: two planets with the old number, in one catalog
+
+Compared on 28 December 2026 with `planets/old_numbers.py`, in the files of 27 December. `03-compared.csv` has the 90 cells that were compared, of 16 planets.
+
+| Planet | Number | Open Exoplanet Catalogue | Erratum says |
+| --- | --- | ---: | ---: |
+| Kepler-538 b | distance to the star, au | 0.4669 | 0.3548 |
+| TOI-1408 b | period, days | 4.4247110 | 4.4247173 |
+
+- **Still there on 28 December 2026,** in the files of the catalog on GitHub.
+- **Kepler-538 b** is a change of 24%.
+- **TOI-1408 b** is a change of half a second. It counts because the new period is 3.9 times the error away from the old one.
+- **NASA does not count.** It has the same two old numbers, but in rows that are not the first any more: it shows a newer paper for both planets. The rule leaves those rows out. Our first text counted them, and that was wrong.
+- **Nobody noticed, as far as we looked.** The two are not in NASA's list of errors in papers or in the proposals of the Open Exoplanet Catalogue on GitHub. On ADS, a search for the two planets with the old numbers or the word "erratum" gave back only the erratum of Kepler-538 b and the paper of TOI-1408 b. No paper there names the Open Exoplanet Catalogue together with one of the two planets.
+- **Already known: TOI-2048 b.** Exoplanet.eu and the Open Exoplanet Catalogue have the old size, 2.06 Earths, and the erratum says 2.61. But NASA wrote the new size in its [list of errors in papers](https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html), told by the authors. So by the rule it does not count, and the credit is theirs.
+- **Answer key:** the four sizes of TOI-2076 and TOI-1807 were found again in the Open Exoplanet Catalogue. The first run missed TOI-2076 c, because that catalog has 4.438 Earths in a column of Jupiters. The program now looks for the number without conversion too.
+- **Old, small change:** 16 cells of TOI-1408 b, Kepler-1704 b and WASP-12 b.
+- **Waiting: HD 48948 b, c and d.** Exoplanet.eu has 957, 553 and 349 K, and the erratum says 715, 413 and 261 K. It also has an eccentricity of 0.55 for c, where the erratum says 0.11. NASA gives the same numbers to the first version of the paper. But we did not read that version, so nothing here counts yet.
+
+**The false alarm:**
+
+| Catalog | Old number by chance, other planets of the list | Old number by chance, whole catalog | Cells with the new number |
+| --- | ---: | ---: | ---: |
+| NASA | 0.038 | 0.117 | 24 |
+| Exoplanet.eu | 0.181 | 0.118 | 5 |
+| Open Exoplanet Catalogue | 0.140 | 0.105 | 3 |
+
+- The two columns of chance are how many old numbers appear each time all the pairs are shuffled, in 1,000 times. The rule asked for the first. The second is there because our list is short.
+- **A notice tied to the wrong paper:** 1, the one of Dong et al. 2025, seen in the count and before the reading. Among the ones that were read, none.
+
+**No claim was written yet,** and the scoreboard of the page did not change.
 
 ## False alarm
 

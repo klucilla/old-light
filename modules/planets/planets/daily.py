@@ -434,7 +434,7 @@ def draw(photo: Image.Image, kind: str, name: str, values: tuple[float, float], 
         return scenes.orbit(photo, name, values, world, ghost, star=1 if kind == "star orbit" else None)
     if kind == "walk":
         earths = 3.6 * hours(max(values)) / 12_742
-        return scenes.walk(photo, name, world * earths, ghost and ghost * earths)
+        return scenes.walk(photo, name, max(values) * earths, world * earths, ghost and ghost * earths)
     if kind == "shadow":
         return scenes.shadow(photo, values, world, ghost)
     return scenes.shape(photo, name, values, world, ghost)
@@ -794,7 +794,7 @@ def main() -> int:
     try:
         answer = choose(args.day, told)
     except TROUBLE as error:
-        print(f"no story: {type(error).__name__}: {str(error)[:200]}")
+        print(f"no story: {type(error).__name__}: {str(error)[:200]}", file=sys.stderr)  # the robot reads this one last, after what uv says
         return 1
     if answer is None:
         print("nothing changed in the catalogs, and every possible error has been told")

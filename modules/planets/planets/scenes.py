@@ -13,6 +13,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H = 960, 600
+LEFT, RIGHT = 228, W - 228  # on a computer the page shows only the middle of a picture: what matters stays between these two
 FINE = 2  # everything thin is drawn twice as large and then reduced
 GOLD, WHITE = (255, 200, 92), (255, 255, 255)
 EARTH = Path(__file__).parents[1] / "daily" / "earth.webp"
@@ -155,13 +156,17 @@ def line(picture: Image.Image, points: np.ndarray, color: tuple, width: float, d
 def size(photo, name: str, values: tuple[float, float], world: float, ghost: float | None = None, kelvin=None) -> Image.Image:
     """How wide the planet is, beside the Earth. `values` are the two sizes of the story, in Earths: they fix the scale."""
     small, big = min(values), max(values)
-    earth = max(min(430 / big, 170 / max(small, 1)), min(64 / small, 170))  # pixels for one Earth
+    earth = max(min(400 / big, 170 / max(small, 1)), min(64 / small, 170))  # pixels for one Earth
     picture = night(photo)
-    x, y = 590, H / 2
+    r, far = max(earth / 2, 22), big * earth / 2
+    home = np.array([LEFT + 8 + r, H - 44 - r])  # the Earth, below on the left
+    x, y = home + np.array([0.8, -0.6]) * (far + r + 18)
+    spare = max(0, min(RIGHT - x - far, y - far - 30)) / 2
+    home, x, y = home + np.array([spare, -spare]), x + spare, y - spare
     put(picture, globe(name, round(world * earth), kelvin, gas=max(values) > 2), x, y)
-    put(picture, globe("Earth", round(earth)), 130, y)
+    put(picture, globe("Earth", round(earth)), *home)
     if earth < 24:  # a dot this small would be lost among the stars
-        picture = ring(picture, 130, y, 22, WHITE, width=2)
+        picture = ring(picture, *home, 22, WHITE, width=2)
     if ghost:
         r = ghost * earth / 2 + (4 if ghost > world else 0)
         picture = line(picture, ellipse(x, y, r, r), GOLD, 4, 16)
@@ -214,7 +219,7 @@ def heat(photo, name: str, world: float, ghost: float | None = None, star: bool 
 
 def orbit(photo, name: str, values: tuple[float, float], world: float, ghost: float | None = None, star: float | None = None) -> Image.Image:
     """The path around the star, seen from the side and above. `star` is the radius of the star in the same unit, when known."""
-    unit, flat = 425 / max(values), 0.56
+    unit, flat = 236 / max(values), 0.72
     picture = night(photo)
     cx, cy = W / 2, H / 2
     if ghost:
@@ -230,7 +235,8 @@ def orbit(photo, name: str, values: tuple[float, float], world: float, ghost: fl
 
 def shape(photo, name: str, values: tuple[float, float], world: float, ghost: float | None = None) -> Image.Image:
     """Round or stretched: the path of the planet with the star in its place, off the middle."""
-    a, cx, cy = 236, W / 2, H / 2  # the star never moves: the path does
+    a = min(236, (RIGHT - LEFT - 20) / (2 + max(values)))
+    cx, cy = W / 2 - a * max(values) / 2, H / 2  # the star never moves: the path does
     picture = night(photo)
 
     def path(e):
@@ -245,11 +251,12 @@ def shape(photo, name: str, values: tuple[float, float], world: float, ghost: fl
     return picture
 
 
-def walk(photo, name: str, world: float, ghost: float | None = None) -> Image.Image:
-    """How far the star goes in some time, in widths of the Earth."""
-    earth, x0, y = 150, 330, 330
+def walk(photo, name: str, far: float, world: float, ghost: float | None = None) -> Image.Image:
+    """How far the star goes in some time, in widths of the Earth. `far` is the longest way of the story."""
+    x0, y = LEFT + 20, 400
+    earth = min(170, (RIGHT - 34 - x0) / max(world, ghost or 0, far))
     picture = night(photo)
-    put(picture, globe("Earth", earth), 150, y)
+    put(picture, globe("Earth", round(earth)), x0 + earth / 2, 190)
     if ghost:
         end = x0 + ghost * earth
         picture = line(picture, np.array([[x0, y + 62], [end, y + 62]]), GOLD, 5, 16)
@@ -268,7 +275,7 @@ def walk(photo, name: str, world: float, ghost: float | None = None) -> Image.Im
 
 def shadow(photo, values: tuple[float, float], world: float, ghost: float | None = None) -> Image.Image:
     """The planet in front of its star, as a share of the star's width."""
-    d = min(500, 560 / max(1, max(values)))
+    d = min(480, 500 / max(1, max(values)))
     picture = glow(night(photo), W / 2, H / 2, d * 0.75, (255, 170, 80), 0.9)
     put(picture, globe("star", round(d), 4600), W / 2, H / 2)
     x = W / 2 - (d * 0.2 if world < 1 else 0)

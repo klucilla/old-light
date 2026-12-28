@@ -25,7 +25,6 @@ from planets.daily import CREDIT, DSS, NASA, PLATES, TAP, both, fetch, pick, row
 
 OUT = ROOT / "daily" / "archive"
 CACHE = ROOT / "cache" / "moving"
-ESO = "https://archive.eso.org/dss/dss/image?"
 ZTF = "https://irsa.ipac.caltech.edu/ibe/"
 ZTF_CREDIT = (
     "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of "
@@ -142,25 +141,13 @@ def newest(name: str, ra: float, dec: float, wide: float) -> tuple[bytes, str]:
 
 
 def plate(slug: str, survey: str, ra: float, dec: float, wide: float) -> tuple[bytes, str]:
-    """The plate and its day. STScI made these scans, and ESO has a copy of them that answers when STScI does not."""
+    """The plate and its day. One request at a time, as STScI asks in https://archive.stsci.edu/dss/script_usage.html."""
     ask = {"v": survey, "r": f"{ra:.5f}", "d": f"{dec:.5f}", "e": "J2000", "h": f"{wide:.1f}", "w": f"{wide * 1.3:.1f}", "f": "fits", "c": "none"}
-    copy = {"ra": f"{ra:.5f}", "dec": f"{dec:.5f}", "equinox": "J2000", "x": f"{wide * 1.3:.1f}", "y": f"{wide:.1f}", "mime-type": "image/x-fits"}
-    copy["Sky-Survey"] = "DSS1" if survey == "poss1_red" else "DSS2-red"
-    file = CACHE / f"{slug}-{survey}.fits"
-    if not file.is_file():
-        try:
-            body = fetch(PLATES + urllib.parse.urlencode(ask), tries=1, timeout=60)
-        except OSError:
-            body = fetch(ESO + urllib.parse.urlencode(copy), tries=2)
-        file.write_bytes(body)
-    body = file.read_bytes()
+    body = kept(f"{slug}-{survey}.fits", PLATES + urllib.parse.urlencode(ask))
     head = open_fits(body)[1]
     if not head["REGION"].startswith("XE" if survey == "poss1_red" else "XP"):
         raise ValueError(f"{head['REGION']} is not a red plate from Palomar")
-    day = re.split("[T ]", head["DATE-OBS"].strip())[0]
-    if re.fullmatch(r"\d\d/\d\d/\d\d", day):  # the old way: day, month, year
-        day = f"19{day[6:]}-{day[3:5]}-{day[:2]}"
-    return body, day.replace("/", "-")
+    return body, head["DATE-OBS"][:10]
 
 
 def years_of(day: str) -> float:

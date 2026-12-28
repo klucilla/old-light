@@ -93,6 +93,13 @@ def passes(folder, day=DAY):
     return robot.check(folder, f"{day}")
 
 
+@pytest.fixture(autouse=True)
+def the_earth_of_a_release(monkeypatch):
+    """The file of a release has no photos (see DATA.md), and the map of the Earth is one. A blue ball is enough for these tests."""
+    if not scenes.EARTH.is_file():
+        monkeypatch.setattr(scenes, "earth_map", lambda: np.full((36, 72, 3), (60.0, 110.0, 200.0)))
+
+
 # ---------------------------------------------------------------- one of our possible errors
 
 
@@ -225,7 +232,8 @@ def test_the_way_out(tmp_path, monkeypatch, capsys):
     def run(**world):
         monkeypatch.setattr(daily.choose, "__defaults__", (World(**world),))
         monkeypatch.setattr(sys, "argv", ["daily", "--day", "2026-12-28", "--state", str(tmp_path / "state"), "--out", str(tmp_path / "out")])
-        return daily.main(), capsys.readouterr().out.strip().splitlines()[-1]
+        code, said = daily.main(), capsys.readouterr()
+        return code, (said.out + "\n" + said.err).strip().splitlines()[-1]  # as the robot reads it
 
     assert run()[0] == 0
     state = json.loads((tmp_path / "state" / "told.json").read_text(encoding="utf-8"))
@@ -246,6 +254,8 @@ def test_numbers_are_said_as_people_say_them():
 def test_the_archive_is_ready_to_be_shown():
     shelf = [p for p in (ROOT / "daily" / "archive").iterdir() if p.is_dir()]
     assert len(shelf) >= 14
+    if not any(photo for p in shelf for photo in p.glob("*.webp")):
+        pytest.skip("the file of a release has no photos: see DATA.md")
     stories = [robot.check(p) for p in shelf]
     assert len({s["question"]["en"] for s in stories}) == len(stories)
     assert not any(p.get("drawn") for s in stories for p in s["photos"]) and not any(s.get("claim") for s in stories)
@@ -253,6 +263,14 @@ def test_the_archive_is_ready_to_be_shown():
 
 def test_the_worlds_are_drawn_to_scale():
     dark = Image.new("RGB", (960, 600))
-    small, large = (np.asarray(scenes.size(dark, "x", (2, 4), v)).astype(int).sum(axis=2) for v in (2, 4))
-    wide = [np.ptp(np.flatnonzero(p[300, 300:] > 60)) for p in (small, large)]
-    assert 1.7 < wide[1] / wide[0] < 2.3
+    earth, small, large = (np.count_nonzero(np.asarray(scenes.size(dark, "x", (2, 4), v)).astype(int).sum(axis=2) > 60) for v in (0.01, 2, 4))
+    assert 1.8 < ((large - earth) / (small - earth)) ** 0.5 < 2.2
+
+
+@pytest.mark.parametrize("kind, values", [("size", (2, 4)), ("size", (1.1, 1.5)), ("orbit", (0.01, 0.1)), ("angle", (1, 2)), ("walk", (30, 1200)), ("shape", (0.05, 0.6)), ("shadow", (0.02, 0.3))])
+def test_what_matters_is_in_the_middle(kind, values):
+    """On a computer the page cuts the two sides of a picture."""
+    for world, ghost in (values, values[::-1]):
+        picture = np.asarray(daily.draw(Image.new("RGB", (960, 600)), kind, "x", values, world, ghost)).astype(int).sum(axis=2)
+        columns = np.flatnonzero((picture > 330).any(axis=0))
+        assert columns.min() >= scenes.LEFT - 4 and columns.max() <= scenes.RIGHT + 4

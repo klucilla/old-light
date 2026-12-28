@@ -7,6 +7,7 @@ uv run python -m planets.errata count --write
 
 import argparse
 import csv
+import difflib
 import functools
 import gzip
 import html
@@ -37,7 +38,7 @@ ISSN = {
 WORDS = r"(?:publisher|author)?[’'`s ]*\s*(?:errat(?:um|a)|corrigend(?:um|a)|correction|addend(?:um|a)|retraction(?: note)?)\b"
 IS_NOTICE = re.compile(
     rf"^\W*{WORDS}\s*(?:$|[:;.,\-–—(\[“\"‘']|to\b|for\b|and\b|in\b)|[(\[]\s*{WORDS}[^()\[\]]*[)\]]\W*$|[.:]\s*{WORDS}\W*$",
-    re.I,
+    re.IGNORECASE,
 )
 
 
@@ -93,7 +94,8 @@ def plain(text: str) -> str:
 
 
 def title(item: dict) -> str:
-    return (item.get("title") or [""])[0]
+    """Without the marks of italics, which hid the "(Corrigendum)" of Astronomy & Astrophysics from us once."""
+    return re.sub(r"<[^>]+>", "", (item.get("title") or [""])[0]).strip()
 
 
 def surname(name: str) -> str:
@@ -116,15 +118,25 @@ def ask(**query: str | int) -> dict:
     raise RuntimeError(f"no answer: {problem}")
 
 
-def pages(query: dict, most: int = 100) -> list[dict]:
-    """Every page of an answer, up to `most` thousand records."""
+def pages(query: dict, most: int | None = None, fields: str = FIELDS) -> list[dict]:
+    """Every page of an answer. With `most`, that many pages at most, and what came until there.
+
+    A page can come short in the middle of an answer, so we count against the total that Crossref gives.
+    """
     cursor, items = "*", []
-    for _ in range(most):
-        message = ask(**(query | {"rows": 1000}), cursor=cursor, select=FIELDS)
+    for _ in range(most or 200):
+        message = ask(**(query | {"rows": 1000}), cursor=cursor, select=fields)
         items += message["items"]
-        if len(message["items"]) < 1000:
+        if len(items) >= message["total-results"]:
+            return items
+        if not message["items"]:
             break
         cursor = message["next-cursor"]
+    if most is None:
+        short = f"only {len(items)} of {message['total-results']} came"
+        if len(items) < 0.99 * message["total-results"]:
+            raise RuntimeError(short)
+        print(query["filter"], short, flush=True)
     return items
 
 
@@ -181,9 +193,54 @@ def find(bibcode: str, name: str) -> dict:
     }
 
 
+def shelf(name: str, bibcode: str, years: dict[int, list[dict]]) -> dict:
+    """The same search as `find`, in the whole journal, which is already here. The author is the one that NASA gives."""
+    _, volume, page = place(bibcode) or ("", "", "")
+    near = [
+        i
+        for y in range(int(bibcode[:4]) - 1, int(bibcode[:4]) + 2)
+        for i in years.get(y, [])
+    ]
+    hits = [i for i in near if i.get("volume") == volume and first_page(i) == page]
+    if len({plain(title(i)) for i in hits}) == 1:
+        return found(hits) | {"authors": [surname(name)]}
+    return {
+        "status": "not checked",
+        "why": "not found in Crossref by journal, volume and page",
+    }
+
+
+def whole(journal: str, bibcodes: list[str]) -> dict[int, list[dict]] | None:
+    """All the papers of a journal in the years we need, year by year. None if some year had no answer."""
+    years, missing = {}, False
+    for year in sorted({int(b[:4]) + d for b in bibcodes for d in (-1, 0, 1)}):
+        path = CACHE / f"whole-{journal.replace('&', '')}-{year}.jsonl"
+        if not path.exists():
+            journals = ",".join(f"issn:{i}" for i in ISSN[journal])
+            query = {"filter": f"{journals},from-pub-date:{year},until-pub-date:{year}"}
+            try:
+                items = pages(
+                    query, fields="DOI,title,volume,page,article-number,updated-by"
+                )
+            except RuntimeError as error:
+                print(journal, year, error, flush=True)
+                missing = True
+                continue
+            path.write_text(
+                "".join(json.dumps(i, ensure_ascii=False) + "\n" for i in items),
+                encoding="utf-8",
+            )
+        years[year] = read(path)
+    return None if missing else years
+
+
 def read(path: Path) -> list[dict]:
     return (
-        [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+        [
+            json.loads(line)
+            for line in path.read_text(encoding="utf-8").split("\n")
+            if line
+        ]
         if path.exists()
         else []
     )
@@ -231,11 +288,27 @@ def fetch() -> None:
                 f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in lines)
     done = {r["paper"] for r in read(CACHE / "papers.jsonl")}
     with (CACHE / "papers.jsonl").open("a", encoding="utf-8") as f:
-        for key, paper in papers().items():
-            if key in done:
+        left = {k: p for k, p in papers().items() if k not in done}
+        shelves = {}
+        for journal in (
+            "A&A",
+            "AJ",
+            "ApJ",
+            "MNRAS",
+        ):  # the big ones, faster all at once
+            if mine := [k for k in left if (place(k) or [""])[0] == journal]:
+                shelves[journal] = whole(journal, mine)
+        for key, paper in left.items():
+            journal = (place(key) or [""])[0]
+            if journal in shelves and shelves[journal] is None:
+                skipped += 1
                 continue
             try:
-                answer = find(key, paper["name"])
+                answer = {"status": "not checked"}
+                if journal in shelves:
+                    answer = shelf(paper["name"], key, shelves[journal])
+                if answer["status"] == "not checked":
+                    answer = find(key, paper["name"])
             except (
                 RuntimeError
             ) as error:  # not written down, so the next run asks again
@@ -264,14 +337,24 @@ def fetch() -> None:
     )
 
 
-def matches(paper: dict, notice: dict) -> bool:
-    """By title: the notice carries the title of the paper, and shares one of its first three authors."""
-    whole = plain(paper["title"])
-    same = len(whole) >= 20 and whole in plain(title(notice))
+def share_author(paper: dict, notice: dict) -> bool:
+    """One of the first three authors in both. True too when one of the two records has no author."""
     one, other = (
         {plain(a) for a in x.get("authors") or []} - {""} for x in (paper, notice)
     )
-    return same and (not one or not other or bool(one & other))
+    return not one or not other or bool(one & other)
+
+
+def matches(paper: dict, notice: dict) -> bool:
+    """By title: the notice carries the title of the paper, or almost, as "3.35 day" for "3.35 d"."""
+    whole, text = plain(paper["title"]), plain(title(notice))
+    if len(whole) < 20 or not share_author(paper, notice):
+        return False
+    text = re.sub(r"^(erratum|corrigendum|correction)(to)?", "", text)
+    return whole in text or (
+        abs(len(whole) - len(text)) <= 0.1 * len(whole)
+        and difflib.SequenceMatcher(None, whole, text, autojunk=False).ratio() >= 0.95
+    )
 
 
 def same_doi(doi: str, notice: str) -> bool:
@@ -302,7 +385,10 @@ def link() -> tuple[list[dict], bool]:
     lines = read(CACHE / "notices.jsonl")
     ends = sum(1 for x in lines if x.get("end"))
     everything = ends == 2 * len({i for group in ISSN.values() for i in group})
-    notices = {x["DOI"].lower(): x for x in lines if not x.get("end")}
+    notices: dict[str, dict[str, dict]] = {}
+    for x in lines:
+        if not x.get("end"):
+            notices.setdefault(x["issn"], {})[x["DOI"].lower()] = x
     rows = []
     for key, paper in papers().items():
         answer = known.get(key) or {
@@ -321,7 +407,13 @@ def link() -> tuple[list[dict], bool]:
         if answer["status"] == "found":
             for u in answer["updated_by"]:
                 tied.setdefault(u["DOI"].lower(), set()).add("updated-by")
-            for doi, n in notices.items():
+            journal = (place(key) or ["Natur" if "nature.com" in key else ""])[0]
+            same_journal = {
+                d: n
+                for i in ISSN.get(journal, [])
+                for d, n in notices.get(i, {}).items()
+            }
+            for doi, n in same_journal.items():
                 if doi == answer["doi"].lower():
                     continue
                 if any(
@@ -333,12 +425,13 @@ def link() -> tuple[list[dict], bool]:
                     tied.setdefault(doi, set()).add("doi")
                 if matches(answer, n):
                     tied.setdefault(doi, set()).add("title")
-                if cites_place(answer | {"paper": key}, n):
+                if share_author(answer, n) and cites_place(answer | {"paper": key}, n):
                     tied.setdefault(doi, set()).add("place")
         row |= {
             "doi": answer.get("doi", ""),
             "notices": " ".join(sorted(tied)),
             "ways": " ".join(sorted(set().union(*tied.values()))),
+            "itself": "yes" if IS_NOTICE.search(answer.get("title", "")) else "",
         }
         rows.append(row)
     return rows, everything
@@ -352,6 +445,10 @@ def count(write: bool) -> None:
         "papers.",
         Counter(r["status"] for r in rows),
         Counter(r["why"] for r in rows if r["why"]),
+    )
+    print(
+        "cited by its correction and not by the paper:",
+        [r["paper"] for r in rows if r["itself"]],
     )
     having = [r for r in rows if r["notices"]]
     print(

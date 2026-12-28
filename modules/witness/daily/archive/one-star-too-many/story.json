@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2001-08",
+   "phrase": {
+    "en": "Look well at the stars of this photo.",
+    "pt": "Olhe bem as estrelas desta foto."
+   },
+   "alt": {
+    "en": "A spiral galaxy with a pink and white heart, full of small stars, with one red star on the left.",
+    "pt": "Uma galáxia espiral de coração branco e rosado, cheia de estrelinhas, com uma estrela vermelha à esquerda."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/gemini0607a/",
+    "credit": "International Gemini Observatory/GMOS Commissioning Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, turned and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013",
+   "phrase": {
+    "en": "One more has arrived. At the bottom, on the left.",
+    "pt": "Chegou mais uma. Embaixo, à esquerda."
+   },
+   "alt": {
+    "en": "The same galaxy in blue and gold. A very bright white star now shines in the lower left corner.",
+    "pt": "A mesma galáxia em azul e dourado. Uma estrela branca muito brilhante agora aparece no canto de baixo, à esquerda."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1335a/",
+    "credit": "ESO/PESSTO/S. Smartt (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07",
+   "phrase": {
+    "en": "The same galaxy for Webb, which sees its dust.",
+    "pt": "A mesma galáxia para o Webb, que enxerga a poeira dela."
+   },
+   "alt": {
+    "en": "The spiral seen as a web of glowing dust, brown and pink, around a blue center.",
+    "pt": "A espiral vista como uma teia de poeira brilhante, marrom e rosa, em volta de um centro azul."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/potm2208a/",
+    "credit": "ESA/Webb, NASA & CSA, J. Lee and the PHANGS-JWST Team. Acknowledgement: J. Schmidt (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which of these stars was not here before?",
+  "pt": "Qual destas estrelas não estava aqui antes?"
+ },
+ "how": [
+  {
+   "en": "The bright one in the corner. It is a star that blew up inside this galaxy, about 32 million light-years away. The other bright ones belong to our own galaxy, and are only in front.",
+   "pt": "A brilhante do canto. É uma estrela que explodiu dentro desta galáxia, a uns 32 milhões de anos-luz. As outras brilhantes são da nossa própria galáxia, e só estão na frente."
+  },
+  {
+   "en": "A robot telescope in California reported it on 25 July 2013. But the first photo that had it was older. An amateur, Christina Feliciano, was looking at that region through a telescope that is open to the public, and had the new light without anybody knowing yet.",
+   "pt": "Um telescópio robô da Califórnia deu a notícia em 25 de julho de 2013. Mas a primeira foto com ela era mais antiga. Christina Feliciano, que faz astronomia por gosto, olhava aquela região com um telescópio aberto ao público, e tinha a luz nova sem que ninguém soubesse ainda."
+  },
+  {
+   "en": "The first photo here was made in 2001, to test a new camera of the Gemini telescope. The galaxy is Messier 74, and the explosion is SN 2013ej, the third one seen there since 2000.",
+   "pt": "A primeira foto daqui foi feita em 2001, para testar uma câmera nova do telescópio Gemini. A galáxia é a Messier 74, e a explosão é a SN 2013ej, a terceira vista ali desde 2000."
+  },
+  {
+   "en": "The page of the second photo does not give the day: it came out on 2 September 2013. The day of the Webb one comes from its public archive, and its colors stand for light that our eyes cannot see. We cut the photos and made them smaller. We turned the first one, by the stars that are in both, so that it stands like the second.",
+   "pt": "A página da segunda foto não diz o dia: ela saiu em 2 de setembro de 2013. O dia da foto do Webb vem do arquivo público dele, e as cores representam uma luz que os nossos olhos não veem. Nós cortamos e diminuímos as fotos. Giramos a primeira, pelas estrelas que estão nas duas, para ela ficar igual à segunda."
+  }
+ ]
+}

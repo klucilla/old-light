@@ -2,6 +2,7 @@
 
     uv run --group build python -m stars.printed tie      # stars only, nothing of the galaxy
     uv run --group build python -m stars.printed measure  # the brightest thing that is on the photo and not on the reference
+    uv run --group build python -m stars.printed distance  # from the dot to it, after the table is committed
 
 The rule is in hunts/2026-12-sn-1981a.md, test 1, source 3. The figure and the plates are not in the repository: see that file for where they come from.
 "measure" never uses the place of the dot of the Harvard plates. "distance" does, and it reads the table that "measure" left.

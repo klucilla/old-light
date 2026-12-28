@@ -33,7 +33,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 | Hunt | Searched | Candidates |
 | --- | --- | --- |
 | [Explosions and disappearances in 500 stars](hunts/2026-12-500-stars.md) | 477 ([table](hunts/2026-12-500-stars/table.csv)) | 0 |
-| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 15 of 75: 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)), 6 of the next 23 ([table](hunts/2026-12-before-discovery/verdicts-10.csv)) and 4 of the last 30 ([table](hunts/2026-12-before-discovery/verdicts-30.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
+| [Supernovae on a plate before anybody noticed](hunts/2026-12-before-discovery.md) | 14 of 75: 5 of the first 22 ([table](hunts/2026-12-before-discovery/verdicts-3.csv)), 6 of the next 23 ([table](hunts/2026-12-before-discovery/verdicts-10.csv)) and 3 of the last 30 ([table](hunts/2026-12-before-discovery/verdicts-30.csv)) | 1, and weak: SN 1986G, a faint smudge on one plate. Nothing is sent before a second photo confirms it. We [looked in ten archives](hunts/2026-12-second-photo-1986g.md): six have none, four could not be asked |
+| [Is the dot SN 1981A?](hunts/2026-12-sn-1981a.md) | A second look at one supernova of the hunt above, so it adds nothing to the count | 0. The dot did not pass the test against a photo by other people, of October 1981. The file says why that photo is weak evidence |
 
 ## What to know about the curve
 

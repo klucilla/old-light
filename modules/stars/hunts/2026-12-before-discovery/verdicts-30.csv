@@ -1,5 +1,5 @@
 sn,window_plates,window_tested,window_passing,control,verdict,why
-1981A,1,1,0,fails,undecided,"A round dot on dsb00676, 15.6 days before the date, and the same dot on dsb00687, 4.4 days after. Not on 10 older plates. But it is 17 arcseconds from the place of the rule, outside the circle of 15, so neither plate passes"
+1981A,1,1,0,fails,not tested,"Undecided at first, and moved here by hunt 3 (2026-12-sn-1981a.md). A round dot on dsb00676, 15.6 days before the date, and the same dot on dsb00687, 4.4 days after. Not on 10 older plates. But it is 17 arcseconds from the place of the rule, outside the circle of 15, so neither plate passes"
 1966B,2,2,2,no later plate,known,Passes 17.6 and 16.6 days before the date in the list. H. S. Gates found it on a film of that same first night (Gates et al. 1967)
 1983N,2,2,0,passes,nothing,"Clear on dsb01072, 2 days after the date. Not there 28.6 days before, when a star of 14.3 would pass. The plate of 20.6 days before is less sure: its limit is 11.6"
 1980K,4,3,0,passes,nothing,"Clear on dnb02661, 4 days after the date. Not there 17.9 days before, when a star of 14.2 would pass"

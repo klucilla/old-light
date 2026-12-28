@@ -1,0 +1,18 @@
+id: witness-sn-2021smj
+module: witness
+status: candidate
+date: 2026-12-27
+claim: Two public ZTF photos show SN 2021smj 1.9 and 1.7 hours before the first detection in the Transient Name Server.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-27
+    detail: ztf_20210707206111_000525_zg_c03_o_q1, 2021-07-07 04:57 UTC, magnitude 19.3 in the g filter, 11.4 times the noise. Also exposure 20210707215405 (r), 13.3 times the noise
+  - source: Transient Name Server, page of SN 2021smj
+    url: https://www.wis-tns.org/object/2021smj
+    retrieved: 2026-12-27
+    detail: First detection on 2021-07-07 06:51:50 UTC, by Pan-STARRS
+reproduce: uv run python -m witness.hunt search
+could_be_wrong:
+  - The gain is less than two hours, on the same night. Any telescope that looked earlier that night would beat it
+  - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

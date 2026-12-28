@@ -1,8 +1,10 @@
 """The hunt of hunts/nearby-supernovas.md: is the supernova in a ZTF photo from before its first detection in the TNS?
 
-    uv run python -m witness.hunt control     # windows A and B. This comes first
+    uv run python -m witness.hunt control     # windows A to D. This comes first
     uv run python -m witness.hunt cut         # the cut that the false alarms allow, commit it before the next step
     uv run python -m witness.hunt search      # the window before T0
+    uv run python -m witness.hunt key         # the answer key: SN 2023ixf, before the image that announced it
+    uv run python -m witness.hunt judge       # one line per supernova, by the rule
 
 Nothing is written in raw/: each cutout is measured in memory and only the numbers stay, one line per photo.
 It picks up where it stopped.
@@ -28,13 +30,15 @@ from astropy.wcs import WCS
 from scipy.ndimage import map_coordinates, shift
 from scipy.signal import fftconvolve
 
+from witness import key
+
 HOME = Path(__file__).parents[1]
 LIST, PHOTOS = HOME / "hunts" / "nearby-supernovas-list.csv", HOME / "hunts" / "nearby-supernovas-photos.csv"
-CUT = HOME / "hunts" / "nearby-supernovas-cut.json"
+CUT, RESULTS = HOME / "hunts" / "nearby-supernovas-cut.json", HOME / "hunts" / "nearby-supernovas-results.csv"
 CACHE = HOME / "cache" / "hunt"
 AGENT = {"User-Agent": "Mozilla/5.0 (research script)"}
 SCI = "https://irsa.ipac.caltech.edu/ibe/data/ztf/products/sci"
-WINDOWS = {"A": (-395, -365), "B": (-425, -395), "hunt": (-30, -1 / 24)}  # days from T0
+WINDOWS = {"A": (-395, -365), "B": (-425, -395), "C": (-365, -335), "D": (-335, -305), "hunt": (-30, -1 / 24)}  # days from T0
 MOST, SIZE, ZERO = 60, "3arcmin", 25.0
 RING, NEAR, SPOTS = (8.0, 40.0), 1.5, 20  # arcseconds, arcseconds, empty spots per photo
 FAKES = (17.0, 18.0, 19.0, 20.0, 21.0)
@@ -225,16 +229,29 @@ def run(windows: list[str], targets: list[dict], path: Path = PHOTOS, hands: int
 
 
 def signals(rows: list[dict]) -> list[dict]:
-    """Adds `snr` to each usable photo: brightness minus the zero level of window A, over the noise. And `zero`, whether there was one."""
+    """Adds to each usable photo `snr`: brightness minus the zero level of window A, over the noise, over how restless the spot is.
+
+    The zero level can only take light away: below zero it counts as zero, or a few bad photos in A would invent a star.
+
+    `restless` is the spread of the signals of window A, never less than 1. It is 1 at a quiet spot and large where the
+    subtraction of a bright galaxy core fails. `zero` says if there was a zero level, `history` if A had 3 photos or more.
+    """
     rows = [r for r in rows if r["status"] == "ok"]
-    level = defaultdict(list)
+    level, quiet = defaultdict(list), defaultdict(list)
     for r in rows:
         if r["window"] == "A":
             level[r["name"], r["field"], r["ccd"], r["q"], r["band"]].append((r["pid"], float(r["flux"])))
     for r in rows:
         others = [f for pid, f in level[r["name"], r["field"], r["ccd"], r["q"], r["band"]] if pid != r["pid"]]
         r["zero"] = len(others) >= 3
-        r["snr"] = (float(r["flux"]) - (np.median(others) if r["zero"] else 0)) / float(r["noise"])
+        r["snr"] = (float(r["flux"]) - (max(0.0, float(np.median(others))) if r["zero"] else 0)) / float(r["noise"])
+        if r["window"] == "A":
+            quiet[r["name"]].append(r["snr"])
+    for r in rows:
+        a = quiet[r["name"]]
+        r["history"] = len(a) >= 3
+        r["restless"] = max(1.0, 1.4826 * float(np.median(np.abs(np.array(a) - np.median(a))))) if r["history"] else 1.0
+        r["snr"] /= r["restless"]
     return rows
 
 
@@ -248,32 +265,120 @@ def hits(rows: list[dict], window: str, cut: float) -> list[dict]:
 
 
 def choose_cut() -> None:
-    """Raises the cut until window B, scaled to the size of the hunt, promises less than one false hit."""
-    names = {s["name"] for s in supernovas()}
-    rows = signals([r for r in read() if r["name"] in names])
-    if any(r["window"] == "hunt" for r in rows):
+    """Raises the cut until window D, scaled to the size of the hunt, promises less than one false hit."""
+    everything = read()
+    if any(r["window"] == "hunt" for r in everything):
         raise SystemExit("The hunt window is already open. The cut had to come first")
-    b = [r for r in rows if r["window"] == "B"]
-    size = sum(len(photos(s["name"], *position(s["name"], s["ra"], s["dec"]), s["mjd0"], "hunt")) for s in supernovas())
+    size = 0
+    got = {(r["name"], r["window"], r["pid"]) for r in everything}
+    for s in supernovas():
+        place = position(s["name"], s["ra"], s["dec"])
+        size += len(photos(s["name"], *place, s["mjd0"], "hunt"))
+        if any((s["name"], w, p["pid"]) not in got for w in "ABCD" for p in photos(s["name"], *place, s["mjd0"], w)):
+            raise SystemExit(f"The control of {s['name']} is not complete")
+    names = {s["name"] for s in supernovas()}
+    rows = signals([r for r in everything if r["name"] in names])
+    d = [r for r in rows if r["window"] == "D"]
     cut = 5.0
-    while (false := len(hits(rows, "B", cut))) * size / len(b) >= 1:
-        print(cut, false, [(r["name"], r["exposure"], round(r["snr"], 1), r["zero"]) for r in hits(rows, "B", cut)][:8])
+    while (false := len(hits(rows, "D", cut))) * size / len(d) >= 1:
         cut += 0.5
     spots = [p for r in rows for p in json.loads(r["spots"])]
-    answer = {"cut": cut, "photos_in_b": len(b), "hits_in_b": false, "photos_to_search": size, "expected_false_hits": round(false * size / len(b), 2),
+    answer = {"cut": cut, "photos_in_d": len(d), "hits_in_d": false, "photos_to_search": size, "expected_false_hits": round(false * size / len(d), 2),
+              "hits_in_d_at_5": len(hits(rows, "D", 5.0)), "photos_in_b_and_c": sum(r["window"] in "BC" for r in rows), "hits_in_b_and_c": sum(len(hits(rows, w, cut)) for w in "BC"),
               "empty_spots": len(spots), "hits_in_empty_spots": sum(s >= cut and e <= NEAR for s, e in spots)}
     CUT.write_text(json.dumps(answer, indent=1) + "\n", encoding="utf8", newline="\n")
     print(answer)
+    print("restless spots:", {r["name"]: round(r["restless"], 1) for r in rows if r["restless"] > 2})
+    print("no history:", sorted(names - {r["name"] for r in rows if r["history"]}))
+
+
+def asteroids(ra: float, dec: float, mjd: float, radius: float = 10) -> list[str]:
+    """Known asteroids within `radius` arcseconds at that moment, seen from Palomar, from SkyBoT."""
+    query = urllib.parse.urlencode({"-ep": f"{mjd + 2400000.5:.6f}", "-ra": ra, "-dec": dec, "-rs": radius, "-mime": "text", "-output": "basic", "-observer": "I41"})
+    for wait in (5, 20, 60, 0):
+        data = ask(f"https://ssp.imcce.fr/webservices/skybot/api/conesearch.php?{query}")
+        if data == b"":  # it answers 204, with nothing inside, when there is no asteroid there
+            return []
+        text = (data or b"").decode("utf8", "replace")
+        if "# Flag: 1" in text:
+            break
+        time.sleep(wait)
+    else:
+        raise NoAnswer(f"SkyBoT: {text[:80]}")
+    return [line.split("|")[1].strip() for line in text.splitlines() if "|" in line and not line.startswith("#")]
+
+
+def answer_key(cut: float = 5.0) -> None:
+    """The search has to find the ZTF photo that saw SN 2023ixf first, and nothing a year before."""
+    path = CACHE / "key.csv"
+    run(["A", "B", "hunt"], [{"name": "2023ixf", "ra": key.RA, "dec": key.DEC, "mjd0": key.ANNOUNCED}], path)
+    rows = signals(read(path))
+    found, early = hits(rows, "hunt", cut), hits(rows, "B", cut)
+    print("before the announcement:", [(r["exposure"], r["band"], round(r["snr"], 1)) for r in found], "a year before:", len(early), "restless:", round(rows[0]["restless"], 1))
+    if {r["exposure"] for r in found} != {"20230519322986"} or early:
+        raise SystemExit("The answer key does not pass")
+
+
+def verdict(missing: int, usable: int, found: list[dict], rock: bool = False, history: bool = True) -> str:
+    """The words of the rule. Two hits must be two exposures: one exposure can be in the archive twice, where two fields overlap."""
+    if missing:
+        return "not checked"
+    if not usable:
+        return "no photo"
+    if found and not history:  # with no quiet photos from before, old light at the spot could pass for the star
+        return "lead"
+    if len({r["exposure"] for r in found}) >= 2 or (found and max(r["snr"] for r in found) >= 10 and not rock):
+        return "seen"
+    return "lead" if found and not rock else "nothing"
+
+
+def judge() -> None:
+    cut, table = json.loads(CUT.read_text(encoding="utf8"))["cut"], []
+    everything = read()
+    rows = signals([dict(r) for r in everything])
+    before = hits(rows, "hunt", cut)
+    for s in supernovas():
+        name = s["name"]
+        ra, dec = position(name, s["ra"], s["dec"])
+        got = {(r["window"], r["pid"]) for r in everything if r["name"] == name}
+        asked = [(w, p["pid"]) for w in WINDOWS for p in photos(name, ra, dec, s["mjd0"], w)]
+        usable = [r for r in rows if r["name"] == name and r["window"] == "hunt"]
+        found = sorted((r for r in before if r["name"] == name), key=lambda r: float(r["mjd"]))
+        missing = sum(a not in got for a in asked)
+        single = len({r["exposure"] for r in found}) == 1
+        rocks = asteroids(ra, dec, float(found[0]["mjd"])) if single else []
+        best = max(usable, key=lambda r: r["snr"], default=None)
+        table.append({
+            "name": name, "t0": s["t0"], "verdict": verdict(missing, len(usable), found, bool(rocks), all(r["history"] for r in usable)), "control_photos": sum(w != "hunt" for w, _ in asked), "photos_before_t0": sum(w == "hunt" for w, _ in asked),
+            "usable_before_t0": len(usable), "without_answer": missing, "restless": round(usable[0]["restless"], 1) if usable else "", "history": all(r["history"] for r in usable) if usable else "", "hits": len(found), "best_signal": round(best["snr"], 1) if best else "", "best_days": best["days"] if best else "",
+            "typical_limit": round(np.median([ZERO - 2.5 * np.log10(cut * float(r["noise"]) * r["restless"]) for r in usable]), 1) if usable else "", "first_hit_mjd": found[0]["mjd"] if found else "",
+            "first_hit_exposure": found[0]["exposure"] if found else "", "asteroid": " ".join(rocks),
+        })
+    with RESULTS.open("w", encoding="utf8", newline="") as f:
+        out = csv.DictWriter(f, table[0], lineterminator="\n")
+        out.writeheader()
+        out.writerows(table)
+    count = defaultdict(int)
+    for r in table:
+        count[r["verdict"]] += 1
+    print(dict(count))
+    for r in table:
+        if r["hits"]:
+            print(r)
 
 
 if __name__ == "__main__":
     warnings.filterwarnings("ignore")
     match sys.argv[1]:
         case "control":
-            run(["A", "B"], supernovas())
+            run(["A", "B", "C", "D"], supernovas())
         case "cut":
             choose_cut()
         case "search":
             if not CUT.exists():
                 raise SystemExit("First the control and the cut")
             run(["hunt"], supernovas())
+        case "judge":
+            judge()
+        case "key":
+            answer_key()

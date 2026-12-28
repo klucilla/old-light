@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2006-05-23",
+   "raw": "https://images-assets.nasa.gov/image/iss013e24184/iss013e24184~orig.jpg",
+   "crop": [
+    0.45,
+    0.45,
+    0.75
+   ],
+   "phrase": {
+    "en": "An astronaut looked down and saw a mountain letting out smoke.",
+    "pt": "Um astronauta olhou para baixo e viu uma montanha soltando fumaça."
+   },
+   "alt": {
+    "en": "A mountain with snow on an island, with a thick grey cloud coming out of the top",
+    "pt": "Uma montanha com neve em uma ilha, com uma nuvem cinza e grossa saindo do alto"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss013e24184",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2009-06-12",
+   "raw": "https://images-assets.nasa.gov/image/iss020e009048/iss020e009048~orig.jpg",
+   "crop": [
+    0.52,
+    0.46,
+    0.75
+   ],
+   "phrase": {
+    "en": "In another place, a ball of smoke came up through a hole in the clouds.",
+    "pt": "Em outro lugar, uma bola de fumaça subiu por um buraco nas nuvens."
+   },
+   "alt": {
+    "en": "A brown and white ball of smoke coming up through a round hole in the clouds",
+    "pt": "Uma bola de fumaça marrom e branca subindo por um buraco redondo nas nuvens"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss020e009048",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2013-11-15",
+   "raw": "https://images-assets.nasa.gov/image/iss038e003612/iss038e003612~orig.jpg",
+   "crop": [
+    0.5,
+    0.45,
+    0.8
+   ],
+   "phrase": {
+    "en": "On a calm day: the tops of mountains above the clouds.",
+    "pt": "Em um dia calmo: as pontas das montanhas acima das nuvens."
+   },
+   "alt": {
+    "en": "Four tops of mountains sticking out of a sea of clouds",
+    "pt": "Quatro pontas de montanha saindo de um mar de nuvens"
+   },
+   "source": {
+    "name": "NASA, International Space Station",
+    "url": "https://images.nasa.gov/details/iss038e003612",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is coming up through the clouds?",
+  "pt": "O que está furando as nuvens?"
+ },
+ "how": [
+  {
+   "en": "A volcano. It had just woken up, and it threw ash and steam so high that they went past the clouds. By luck, the Space Station was passing over it at that hour.",
+   "pt": "Um vulcão. Ele tinha acabado de acordar e jogou cinza e vapor tão alto que passaram das nuvens. Por sorte, a Estação Espacial estava passando por cima bem naquela hora."
+  },
+  {
+   "en": "Ash like this can stop the engine of a plane, so many planes had to take another way that day.",
+   "pt": "Uma cinza assim pode parar o motor de um avião, e por isso muitos aviões tiveram de mudar de caminho."
+  },
+  {
+   "en": "They are islands in the cold north of the Pacific Ocean. The first and the last photos show the same volcano, Cleveland, awake and calm. The one in the middle is another, Sarychev. The three were taken by astronauts.",
+   "pt": "São ilhas no norte gelado do oceano Pacífico. A primeira e a última foto mostram o mesmo vulcão, o Cleveland, acordado e calmo. O do meio é outro, o Sarychev. As três foram tiradas por astronautas."
+  }
+ ]
+}

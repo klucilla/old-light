@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1956-04",
+   "phrase": {
+    "en": "In 1880 a new dot went by here. This photo of the place is from 1956.",
+    "pt": "Em 1880, um ponto novo passou por aqui. Esta foto do lugar é de 1956."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white and a ring in the middle.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2000-05",
+   "phrase": {
+    "en": "In 2000, radio echoes showed its shape: a dog bone more than 200 km long.",
+    "pt": "Em 2000, ecos de rádio mostraram a forma dela: um osso de cachorro de mais de 200 km."
+   },
+   "alt": {
+    "en": "A computer model of a grey rock, thin in the middle and thick at both ends, like a bone.",
+    "pt": "Um modelo de computador de uma pedra cinza, fina no meio e grossa nas pontas, como um osso."
+   },
+   "source": {
+    "name": "NASA Photojournal, PIA02454",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA02454",
+    "credit": "NASA/JPL"
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-12-28",
+   "drawn": true,
+   "phrase": {
+    "en": "On 28 December 2026 it was 510 million km from us, the blue dot.",
+    "pt": "Em 28 de dezembro de 2026, estava a 510 milhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is on a path of its own.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja está no caminho dele."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who left a bone up there?",
+  "pt": "Quem deixou um osso lá em cima?"
+ },
+ "how": [
+  {
+   "en": "The dot is the asteroid Kleopatra. Johann Palisa noticed it on 10 April 1880.",
+   "pt": "O ponto é o asteroide Kleopatra. Johann Palisa o notou em 10 de abril de 1880."
+  },
+  {
+   "en": "The first photo is a glass plate of April 1956. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 10 April 1880. When the plate was taken it was about 81 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de abril de 1956. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 10 de abril de 1880. Quando a chapa foi feita, ele estava a uns 81 graus dali, então não está nesta foto."
+  },
+  {
+   "en": "The second picture is a computer model, published in May 2000. The Arecibo telescope sent radio waves from 171 million km away, and the echoes gave the shape. It can be wrong by about 15 km.",
+   "pt": "A segunda imagem é um modelo de computador, publicado em maio de 2000. O telescópio de Arecibo mandou ondas de rádio, a 171 milhões de km, e os ecos deram a forma. Ela pode errar em uns 15 km."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 28 December 2026. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was 510 million km from the Earth and 380 million km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 28 de dezembro de 2026. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a 510 milhões de km da Terra e a 380 milhões de km do Sol, pelo Horizons, da NASA/JPL."
+  }
+ ]
+}

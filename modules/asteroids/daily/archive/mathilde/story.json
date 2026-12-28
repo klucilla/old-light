@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1954-01",
+   "phrase": {
+    "en": "In 1885 a new dot went by here. This photo of the place is from 1954.",
+    "pt": "Em 1885, um ponto novo passou por aqui. Esta foto do lugar é de 1954."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white and a ring in the middle.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1997-06-27",
+   "phrase": {
+    "en": "Up close in 1997: the dark bite is a hole more than 10 km deep.",
+    "pt": "De perto, em 1997: a mordida escura é um buraco com mais de 10 km de fundo."
+   },
+   "alt": {
+    "en": "A grey rock lit from the upper right. A deep shadow takes a large bite out of it.",
+    "pt": "Uma pedra cinza iluminada do alto, à direita. Uma sombra funda tira um grande pedaço dela."
+   },
+   "source": {
+    "name": "NASA Photojournal, PIA02477",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA02477",
+    "credit": "NASA/JPL/JHUAPL"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-12-28",
+   "drawn": true,
+   "phrase": {
+    "en": "On 28 December 2026 it was 480 million km from us, the blue dot.",
+    "pt": "Em 28 de dezembro de 2026, estava a 480 milhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is on a path of its own.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja está no caminho dele."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2026, December, 28. Horizons System. https://ssd.jpl.nasa.gov"
+   }
+  }
+ ],
+ "question": {
+  "en": "How did it take such a hit and not break?",
+  "pt": "Como ela levou uma batida dessas e não quebrou?"
+ },
+ "how": [
+  {
+   "en": "The dot is the asteroid Mathilde. Johann Palisa noticed it on 12 November 1885. It is about 53 km wide, and it takes more than 17 days to turn once.",
+   "pt": "O ponto é o asteroide Mathilde. Johann Palisa o notou em 12 de novembro de 1885. Ele tem uns 53 km de largura e leva mais de 17 dias para dar uma volta em si mesmo."
+  },
+  {
+   "en": "The first photo is a glass plate of January 1954. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 12 November 1885. When the plate was taken it was about 115 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de janeiro de 1954. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 12 de novembro de 1885. Quando a chapa foi feita, ele estava a uns 115 graus dali, então não está nesta foto."
+  },
+  {
+   "en": "The second picture joins four photos taken by the NEAR spacecraft on 27 June 1997, from 2,400 km away. The depth of the crater in shadow is an estimate.",
+   "pt": "A segunda imagem junta quatro fotos da sonda NEAR, de 27 de junho de 1997, a 2.400 km de distância. A profundidade da cratera na sombra é uma estimativa."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 28 December 2026. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was 480 million km from the Earth and 330 million km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 28 de dezembro de 2026. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a 480 milhões de km da Terra e a 330 milhões de km do Sol, pelo Horizons, da NASA/JPL."
+  }
+ ]
+}

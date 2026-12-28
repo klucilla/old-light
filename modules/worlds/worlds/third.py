@@ -2,6 +2,7 @@
 
     uv run python -m worlds.third 1-1                      writes cache/third/1-1.png and says which photos it used
     uv run python -m worlds.third 5-6 M1498567311R         the same, with the photos you name
+    uv run python -m worlds.third hunt2/6-1                an event of the second hunt
 
 Each photo is laid over the later photo of the pair. From the top: 600 m of ground
 divided by the first photo of the pair (gray is no change), then 180 m, 50 m and 20 m as sharp as the photo is.
@@ -83,8 +84,9 @@ def views(other: Photo, after: Photo, spot: dict, files: list) -> list[np.ndarra
 
 
 def main(name: str, only: tuple[str, ...] = ()) -> None:
-    with (HERE / "hunts" / "hunt-events.csv").open(encoding="utf8") as f:
-        spot = next(row for row in csv.DictReader(f) if row["event"] == name)
+    hunt, _, event = name.rpartition("/")
+    with (HERE / "hunts" / f"{hunt or 'hunt'}-events.csv").open(encoding="utf8") as f:
+        spot = next(row for row in csv.DictReader(f) if row["event"] == event)
     before, after = lookup(spot["before_img"]), lookup(spot["after_img"])
     here = []
     for p in photos_at(float(spot["lon"]), float(spot["lat"])):

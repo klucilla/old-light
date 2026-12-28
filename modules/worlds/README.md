@@ -42,10 +42,16 @@ In reverse every hit is an error, because craters do not go away.
 
 A second rule compares LRO photos with later LRO photos under the same light. It was frozen, passed a blind test (10 of 12 published craters, no false alarm in 176 km2) and then searched ten strips of the Moon, 1,266 km2. **It found 19 places where the ground changed and no new crater that we can stand behind.** Ten more events were false alarms. The rule, the test and every event are in [hunts/lro-pairs.md](hunts/lro-pairs.md).
 
+The second hunt used the same rule on fifty more strips, 2,732 km2, with sharper photos and four dates for each place. It passed a new blind test (11 of 11 craters, no false alarm in 119 km2). **It found 46 places where the ground changed, 23 false alarms and no candidate.** One bright spot of about 3 m shows a small dark pit in a photo with a low Sun, but only in one photo, and our rule asks for two. All of it is in [hunts/sharp-pairs.md](hunts/sharp-pairs.md).
+
 ```powershell
 uv run python -m worlds.known run blind     # the blind test again, about 1 GB
+uv run python -m worlds.known run blind2    # the second one, in sharper photos
+uv run python -m worlds.known run still2    # and its quiet ground
 uv run python -m worlds.hunt                # the ten strips, about 7 GB. Erases each pair when it is done
-uv run python -m worlds.third 5-6           # one event in photos of other dates
+uv run python -m worlds.hunt hunt2          # the fifty strips of the second hunt
+uv run python -m worlds.third 5-6           # one event in photos of other dates. The second hunt: hunt2/2-1
+uv run python -m worlds.pit                 # the small dark pit of event 2-1, about 250 MB
 uv run python -m worlds.showcase            # the pictures of the other four examples
 ```
 

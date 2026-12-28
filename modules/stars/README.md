@@ -63,6 +63,8 @@ Twenty stars are a check on the method, not a measure of its error rate.
 - List of supernovae, Central Bureau for Astronomical Telegrams (CBAT), <https://www.cbat.eps.harvard.edu/lists/Supernovae.html>, and its circulars. They may be linked but not copied, so they stay out of the repository
 - Asiago Supernova Catalogue, Barbon et al., VizieR B/sn, <https://cdsarc.cds.unistra.fr/viz-bin/cat/B/sn>
 - Open Supernova Catalog, Guillochon et al. 2017, <https://doi.org/10.3847/1538-4357/835/1/64>
+- Gaia DR3 positions (SN 1981A), through the copy at GAVO, <https://dc.g-vo.org/tap>, with the same credit to ESA and DPAC as above
+- The photo of NGC 1532 of October 1981: Sandage and Fomalont 1993, <https://ui.adsabs.harvard.edu/abs/1993ApJ...407...14S>, measured and not copied here. Its reference is a UK Schmidt plate of the Digitized Sky Survey, credited above, with Chi Cygni
 - APASS, AAVSO, through DASCH. SkyBoT, IMCCE, <https://ssp.imcce.fr/webservices/skybot/>
 - Lists of plates asked for a second photo of SN 1986G: UK Schmidt Telescope, <https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html>. Wide-Field Plate Database, Tsvetkov et al. 1997, VizieR VI/90. APPLAUSE DR4, <https://www.plate-archive.org/>. Münster Flare Survey through GAVO, <https://dc.g-vo.org/flare_survey/q/web/info>. StarGlass, Harvard, <https://starglass.cfa.harvard.edu/>. We found no fixed credit sentence on the pages of these lists that we opened
 - VSX, AAVSO, <https://vsx.aavso.org/>. The site did not answer on 27 December 2026, so its credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>

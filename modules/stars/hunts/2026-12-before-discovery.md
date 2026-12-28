@@ -255,7 +255,7 @@ Of the 9 plates of the first group that pass, the eye threw out one: dnb04706, 2
 ## What was not read
 
 - **SN 1985L:** M. S. Burns, *Development of a CCD Camera for an Automated Supernova Search and Observations of a Supernova in NGC 5033*, [LBL-20648](https://www.osti.gov/biblio/6103910), 1985 (eScholarship blocks programs, OSTI has only the summary). Kimeridze and Tsvetkov, [the light curve](https://doi.org/10.1007/bf01004386). Kimeridze 1991. Grzelczyk 1985, BAV Rundbrief 34, 107.
-- **SN 1981A:** we read circulars 3578 to 3585, 3589 and 3594, and Evans's [own account](http://www.astrosurf.com/re/sn1.html). The papers came later, in [hunt 3](2026-12-sn-1981a.md). We wrote here that SkyBoT did not answer about asteroids. It did: an empty answer means that there is none, and we asked again.
+- **SN 1981A:** we read circulars 3578 to 3585, 3589 and 3594, and Evans's [own account](http://www.astrosurf.com/re/sn1.html). The papers came later, in [hunt 3](2026-12-sn-1981a.md). SkyBoT had not answered about asteroids then. In hunt 3 it did: none.
 - **SN 1980K and SN 1983N:** we read the first circulars, not the papers.
 - **SN 1982R:** we read circulars 3739, 3740 and 3749. Of the later papers that name it, we saw only the titles. The archive of ESO may hold earlier photos.
 - **SN 1983U:** Barbon et al. 1989, Tsvetkov 1988, Pronik 1986 and De Robertis and Pinto 1985. We read the circulars 3886 to 3934: none has an earlier image.

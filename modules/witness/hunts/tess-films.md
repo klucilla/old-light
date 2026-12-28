@@ -80,6 +80,25 @@ The practice half (5 squares, 563 spots) had no false hit in the last hours at a
 
 One warning from the practice half: at the end of the *first* orbit, 10 of the 563 spots pass. We did not look into them. Real variable stars would do that, and so would stray light. It is one more reason to check the neighbors of any hit.
 
+## The cut for the list
+
+**The cut is 5** ([tess-films-cut.json](tess-films-cut.json)), written before the last hours of any of the 112 were opened. [One line per film](tess-films-controls.csv).
+
+| | Practice | Judging |
+| --- | --- | --- |
+| Films | 56 | 56 |
+| Neighbors that pass | 42 of 6184 | 38 of 6292 |
+| First orbits that pass | 0 of 50 | 0 of 50 |
+| False hits expected in the whole list | 0.76 | 0.68 |
+| Films that show half of the planted stars of magnitude 17.5 | 35 | 40 |
+| The same, magnitude 18.5: these count as searched | 12 | 16 |
+
+**The list is mostly blind.** Scattered light and bright stars nearby hide a star of magnitude 18.5 in most films. The method did not change after the practice half: softer tests would find more planted stars, and also more false ones.
+
+About one false hit in the whole list is not a surprise, so a hit alone proves nothing. It has to pass every check of "What counts".
+
+Every control was measured twice, with the same result to the last digit. We did this because two stored films came back from the memory of the computer with one wrong bit each. The copies on the disk were right, and the check sum of the file caught both.
+
 ## Result for SN 2020cxd
 
 **The film shows the explosion, more than two days before the first record. It is already known.**
@@ -107,6 +126,46 @@ SN 2020cxd is also one of the 50 of hunt 1, so it does not add to the scoreboard
 - The VSX site itself did not answer. We used its copy at VizieR.
 - About 30 papers in ADS name SN 2020cxd. We searched them for "TESS" and read the one that has both words ([Pearson et al. 2023](https://ui.adsabs.harvard.edu/abs/2023ApJ...945..107P/abstract)). It does not use the film of SN 2020cxd.
 
+## Result for the other 112
+
+**No candidate. The films show five more supernovas before their first record, and all five were already published.**
+
+The cut was committed first (4f6d057). Then the 45 up to magnitude 18 were opened, and then the other 67. Each was measured twice, with the same result. [One line per supernova](tess-films-results.csv).
+
+| | |
+| --- | --- |
+| Opened | 112 |
+| Searched, by the rule | 28 |
+| Blind | 84 |
+| Hits | 8, when chance would give about 0.7 |
+| Already known | 5 |
+| Not the supernova | 1 |
+| Not settled | 2 |
+| Candidates | 0 |
+
+| Supernova | Film ends before the first record | Brightness at the end | Standing |
+| --- | --- | --- | --- |
+| SN 2019cew | 6 hours | 18.7 | Known: [Fausnaugh et al. 2023](https://doi.org/10.3847/1538-4357/aceaef), in the table of light curves |
+| SN 2020hgw | 1 hour | 18.1 | Known: [TESS Transients page at MIT](https://tess.mit.edu/public/tesstransients/light_curves/lc_2020hgw_cleaned) |
+| SN 2023zjz | 2.3 days | 18.0 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2023zjz_cleaned). Blind film |
+| SN 2024afns | 1.2 days | 19.1 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2024afns_cleaned). Blind film |
+| SN 2024ox | 3.4 days | 18.2 | Known: [the same page](https://tess.mit.edu/public/tesstransients/light_curves/lc_2024ox_cleaned), and [skydex](https://github.com/macrogrants/skydex/blob/1947ae0e7b/findings/seven-supernovae-rising-in-tess.md) says that TESS saw it before the discovery. Blind film |
+| SN 2022tmz | 3.5 days | 14.6 | **Not the supernova.** ZTF saw nothing there 10 hours before the end of the film (g above 21.0). A star that Gaia marks as variable is 9 arcseconds away |
+| SN 2021wlw | 5 hours | 18.6 | **Not settled.** ZTF saw it at 18.9 five hours after the film, so some of this light must be real. But the film is blind, the light goes up just when the scattered light goes down, and it falls 1 pixel to the side |
+| SN 2020cyj | 1.0 day | 20.4 | **Not settled.** See below |
+
+**The method agrees with the published curves.** In the last nine days before the first record, our steps of 6 hours follow the published curves of SN 2019cew, SN 2020hgw, SN 2023zjz and SN 2024ox, with correlations from 0.97 to 0.99, after one scale and one level for each. Both come from the same photos, so this checks the measurement and not the sky.
+
+**SN 2020cyj passes the letter of the rule and we still do not call it a candidate.** Its score is 5.1 for a cut of 5, and one hit of that kind is expected by chance. After opening we made one more test, which can only take a hit away: does the light have the shape of a star at that place? It does not, clearly: 3 times the noise at the place, and a better fit 0.8 pixel to the side. ZTF photos of 16 February 2020 have a weak signal there, 4 times the noise in each of two colors. That is worth a look with better photos, and nothing more.
+
+**What a "blind" film means.** We could not have seen a star of magnitude 18.5 in most of it. Five of the eight hits come from blind films: a light that is strong enough, or that builds up for days, can still show. A blind film without a hit says nothing.
+
+### What was not read
+
+- The VSX site did not answer. We asked its copies at VizieR for SN 2021wlw and SN 2020cyj: nothing inside the 3 by 3 pixels. For the other hits VSX was not asked again, because they were already known or already denied.
+- The ZTF photo archive did not answer for SN 2021wlw. For it we used the non-detections of the public alerts and of the TNS.
+- Papers were searched in ADS by name together with "TESS", with no result for the seven names left. Papers that use another name for the same supernova could be missing.
+
 ## What counts as searched
 
 The film arrived, at least 2 of the last 4 bins are usable, the reference has at least 5 days, and **half of the planted stars of magnitude 18.5 are found.** If not, the sky was too bright or the film too short: that supernova goes in the table as "blind" and does not count. A place whose 5 by 5 pixels leave the detector is blind too. The limit of 18.5 does not move, whatever the practice shows. "Mostly blind" is a possible result, and we would say so.
@@ -116,4 +175,5 @@ The film arrived, at least 2 of the last 4 bins are usable, the reference has at
 All made before the last hours of any supernova of the list were opened.
 
 1. **The answer key does not pass to the letter, on 28 December 2026.** The rule asked for SN 2023bee 1 hour before its T0 or 1 day after its first light. The papers put the first light between MJD 59975.0 and 59975.3 ([Wang et al. 2024](https://arxiv.org/abs/2305.03779), [Hosseinzadeh et al. 2023](https://arxiv.org/abs/2305.03071)). With the film cut at 59976.12, 59976.18 or 59976.30, the program finds nothing. At 59976.40 it finds the star, with a score of 5.3, then 9.5 at 59976.50 and 17.4 at 59976.60. Nothing shows at the end of the first orbit (0.5). Wang et al. say why: scattered light spoils these films from 59974.5 to 59976.3. So the method finds a real supernova as soon as the sky clears, and **is blind while the scattered light is strong**. That is the trap of this hunt, and it is what the planted stars measure in each film. We keep the method and go on, with this written down.
-
+1. **Two repairs, on 28 December 2026, before the controls of the list were measured.** One of the 16 folders of star shapes also holds files of another kind, and the program could pick one of them for the planted stars. Now it only takes the usual kind. And control spots that fall off the detector are no longer used. Neither changes the measurement of a spot, and SN 2020cxd was not affected.
+1. **The order of opening.** After the cut of the list is committed, the 45 supernovas up to magnitude 18 are opened first, then the other 67. The program refuses to open any if the cut is not in a commit.

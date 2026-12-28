@@ -18,6 +18,7 @@ data:
     detail: 'Planet TOI-2236 b, 1688 K, and its star, 6248 K'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'Exoplanet.eu, which both files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'
   - 'The temperatures in the papers are calculated and not measured. They assume that the planet reflects nothing, but no way of calculating them gives the temperature of the star.'
   - 'Issues and pull requests are switched off on the GitHub page of the catalog, but the proposed corrections are still in the data of the repository. We searched all of them on 27 December 2026 and none touches these rows.'

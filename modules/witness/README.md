@@ -2,6 +2,15 @@
 
 Who photographed the explosion without knowing? Given an explosion, this module asks public archives which photos cover that exact spot, and were taken before anyone knew.
 
+## Hunts
+
+| Hunt | Searched | Candidates | Rule and result | Everything we searched |
+| --- | --- | --- | --- | --- |
+| 1. Public ZTF photos from before the first record | 50 supernovas | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
+| 2. Films of the TESS satellite that end just before the first record | 1 of 113, SN 2020cxd, which was already one of the 50 | 0 | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the list](hunts/tess-films-list.csv) |
+
+Each rule had its own commit before we looked. Confirmed by other people so far: 0.
+
 ## Answer key: SN 2023ixf
 
 The search finds the photo that the ZTF telescope took on 19 May 2023 at 07:45 UTC, 9.7 hours before the discovery image. Perley and Irani (2023) had already reported it, so it tests the search. It is not a finding of ours.
@@ -36,6 +45,8 @@ uv run python -X utf8 -m witness.archives   # asks the 54 archives that share th
 uv run python -X utf8 -m witness.build      # downloads the frames and draws the photos for the site
 uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of the globe
 uv run python -X utf8 -m witness.examples   # the four other known cases of the parade
+uv run python -X utf8 -m witness.hunt judge # hunt 1. The other steps are at the top of witness/hunt.py
+uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -50,6 +61,8 @@ uv run python -X utf8 -m witness.examples   # the four other known cases of the 
 | `witness/photos.py` | Puts frames on one grid and measures the star |
 | `witness/archives.py` | Asks every ObsTAP archive. The answers are in `archives.json` |
 | `witness/examples.py` | Measures and draws SN 1895B, Abell 370, SN 2008D and SN 1996cr |
+| `witness/tns.py`, `witness/hunt.py` | Hunt 1: reads the TNS as a guest, and measures the ZTF photos |
+| `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
 
@@ -62,6 +75,7 @@ uv run python -X utf8 -m witness.examples   # the four other known cases of the 
 - Hosseinzadeh et al. 2023, <https://doi.org/10.3847/2041-8213/ace4c4>, and Hiramatsu et al. 2023, <https://doi.org/10.3847/2041-8213/acf299>: times and magnitudes only
 - DASCH, the Harvard plates of 1895, cited as they ask in <https://dasch.cfa.harvard.edu/citing/>. This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.
 - Hubble photos, from MAST, cited as they ask in <https://archive.stsci.edu/publishing/mission-acknowledgements>. This research is based on observations made with the NASA/ESA Hubble Space Telescope obtained from the Space Telescope Science Institute, which is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. These observations are associated with program(s) 7273, 11591, 14038, 17731.
+- TESS films, cited as they ask in <https://archive.stsci.edu/publishing/mission-acknowledgements>. This paper includes data collected with the TESS mission, obtained from the MAST data archive at the Space Telescope Science Institute (STScI). Funding for US Institutions for the TESS mission is provided by the NASA Explorer Program. STScI is operated by the Association of Universities for Research in Astronomy, Inc., under NASA contract NAS5–26555. The squares were cut by TESScut (Brasseur et al. 2019)
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
 - Color photos of NGC 5253 and NGC 2770: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>

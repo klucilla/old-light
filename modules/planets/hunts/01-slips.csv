@@ -18,6 +18,7 @@ planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,TOI-2076 c,radius,4.
 planets-oec-earth-units,Open Exoplanet Catalogue,TOI-1411 b,TOI-1411 b,radius,1.36,Jupiter radii,2022-01-30,1.36,Earth radii,Giacalone et al. 2022,https://arxiv.org/abs/2201.12661,paper
 planets-oec-star-temperature,Open Exoplanet Catalogue,Qatar-3 b,Qatar-3 b,temperature,6007,K,2016-09-18,1681,K,Alsubai et al. 2017,https://arxiv.org/abs/1606.06882,paper
 planets-oec-star-temperature,Open Exoplanet Catalogue,TOI-2236 b,TOI-2236 b,temperature,6248,K,2022-05-24,1688,K,Yee et al. 2022,https://arxiv.org/abs/2205.09728,paper
+planets-single-cells,Exoplanet.eu,TOI-2374 b,TOI-2374 Bb,mass,1.194,Jupiter masses,2025-09-16,0.194,Jupiter masses,Yee et al. 2025,https://arxiv.org/abs/2509.11565,paper
 planets-single-cells,Exoplanet.eu,TOI-677 b,TOI-677 b,k,0.2,m/s,2024-02-13,112.9,m/s,Hu et al. 2024,https://arxiv.org/abs/2402.07346,paper
 planets-single-cells,Exoplanet.eu,TOI-2379 b,TOI-2379 b,k,10002.0,m/s,2024-08-30,1002.5,m/s,Bryant et al. 2024,https://arxiv.org/abs/2409.01239,paper
 planets-single-cells,Exoplanet.eu,TOI-402 Ab,TOI-402 Ab,temp_calculated,3109.0,K,2025-02-11,1006,K,Dumusque et al. 2019,https://arxiv.org/abs/1903.05419,paper

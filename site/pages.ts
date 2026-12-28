@@ -56,7 +56,7 @@ function head(title: Text, description: string, path: string): string {
 <link rel="canonical" href="${SITE}${path}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
-<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};try{var q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang");if(/^pt/.test(q||""))d.lang="pt-BR"}catch(e){}})(document.documentElement)</script>
+<script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q;try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang")}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
 <link rel="stylesheet" href="/src/shared/site.css">`;
 }
 

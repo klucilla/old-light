@@ -45,11 +45,13 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Avise a luz-0-mae
 - Primeiro o gabarito, depois a novidade.
 - Achado nosso é "candidato" ou "possível erro", nunca "descoberta confirmada".
 - Nada sai do repositório sem o sim do dono: e-mail, formulário, envio a catálogo, post ou contato com outra equipe. Vocês preparam, ele envia.
+- Antes de redigir qualquer mensagem para fora, cada linha é conferida no artigo e no catálogo do dia. O que não foi conferido fica de fora, nem como pista.
 - Nenhuma chave de envio fica guardada, nem no GitHub nem no PC. O hook de `.claude/settings.json` barra os endereços de envio do MPC e do TNS em comandos e em código; só passam os de teste. Se ele barrar você, não contorne: avise a luz-0-maestro.
 - Nenhuma sessão cria release no GitHub sem o sim do dono: cada release vira um DOI permanente no Zenodo.
 - O site fica no GitHub Pages, no endereço https://oldlight.refute.science/. Nada deste projeto vai para um servidor do dono.
 - **O único servidor é o do "Adote um asteroide":** um Worker e um banco D1 na Cloudflare, só no plano gratuito, com nome começando por `old-light`. Ele guarda o pedaço, a resposta e a hora, e mais nada: sem nome, e-mail ou IP. O site inteiro, e o "Adote" também, funciona com ele fora do ar. Ninguém mexe no que já existe nessa conta, ninguém publica nele sem o sim do dono, e nenhuma chave vai para arquivo, log, PR ou chat.
 - Custo zero: nada de nuvem paga, teste com cartão ou serviço com cobrança.
+- **Diário dos catálogos:** o workflow `catalog-diary` compara todo dia a NASA, o Exoplanet.eu e o Open Exoplanet Catalogue, e guarda só o que mudou na branch `catalogs`. Ninguém mais escreve nela. Se uma linha dos nossos achados mudar, ele pede uma conferência. O robô nunca mexe em `claims/` nem no placar.
 - Três tentativas sem sucesso no mesmo problema: entregue a versão simples e anote o que falta em `docs/status.md`.
 - Subagentes, workflows ou qualquer modo com vários agentes: antes de usar, digam para quê, estimem o custo e perguntem quantos ele libera.
 - Processadores: 0 a 7 ficam livres para o Windows. luz-1 usa 8 a 11, luz-2 12 a 15, luz-3 16 a 19, luz-4 20 a 23, luz-5 24 a 27, maestro 28 a 31. Placa de vídeo: uma sessão por vez, prioridade da luz-4.

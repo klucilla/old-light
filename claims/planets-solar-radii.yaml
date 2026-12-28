@@ -22,6 +22,7 @@ data:
     detail: 'Table 1, row a/R*. The seven values equal the orbit in solar radii to the last digit. The radius ratios in the same table are close to the planet size in solar radii too'
 reproduce: uv run python -m planets.slips
 could_be_wrong:
+  - 'The part about Exoplanet.eu was sent to the catalog on 27 December 2026, no answer yet. The part about NASA is not sent: it waits for the answer to the first message.'
   - 'For the seven K2 planets the authors may have used another definition of a/R* that the paper does not explain.'
   - 'The numbers of the two white dwarfs are right in the paper. Only the column is another one.'
   - 'We searched ADS with the names of the planets, and the papers about these catalogs, and found no report of this. Somebody may have told the catalog in private.'

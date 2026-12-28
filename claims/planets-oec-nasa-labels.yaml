@@ -26,6 +26,7 @@ data:
     detail: 'Table 3, upper limits. For K2-416 b (EPIC 246191231) the largest is 5.2 Jupiter masses, which the catalog lists as the mass'
 reproduce: uv run python -m planets.labels
 could_be_wrong:
+  - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'This find did not come out of the rule of hunt 2, which does not count a faithful copy of a limit or an estimate. We counted how far the cause goes after we saw two rows of it.'
   - 'The numbers are the same as at NASA. What is missing is the warning. Most of the estimates are reasonable for a planet of that size.'
   - 'The people who keep the catalog may know this and find the note about the import enough. It says that the numbers come from NASA, but not that a mass is estimated.'

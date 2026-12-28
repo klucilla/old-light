@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1954-01-03",
+   "date": "1954-01",
    "phrase": {
     "en": "In 1885 a new dot went by here. This photo of the place is from 1954.",
     "pt": "Em 1885, um ponto novo passou por aqui. Esta foto do lugar é de 1954."
@@ -67,8 +67,8 @@
    "pt": "O ponto é o asteroide Mathilde. Johann Palisa o notou em 12 de novembro de 1885. Ele tem uns 53 km de largura e leva mais de 17 dias para dar uma volta em si mesmo."
   },
   {
-   "en": "The first photo is a glass plate of 3 January 1954. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 12 November 1885. On the day of the plate it was 115 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 3 de janeiro de 1954. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 12 de novembro de 1885. No dia da chapa ele estava a 115 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of January 1954. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 12 November 1885. When the plate was taken it was about 115 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de janeiro de 1954. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 12 de novembro de 1885. Quando a chapa foi feita, ele estava a uns 115 graus dali, então não está nesta foto."
   },
   {
    "en": "The second picture joins four photos taken by the NEAR spacecraft on 27 June 1997, from 2,400 km away. The depth of the crater in shadow is an estimate.",

@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1991-03-07",
+   "date": "1991-03",
    "phrase": {
     "en": "In 1930 a new dot went by here. This photo of the place is from 1991.",
     "pt": "Em 1930, um ponto novo passou por aqui. Esta foto do lugar é de 1991."
@@ -67,8 +67,8 @@
    "pt": "O ponto é Plutão. Clyde Tombaugh o achou em fotos, e a primeira é de 23 de janeiro de 1930. Hoje ele é um planeta anão, e também tem um número na lista dos asteroides: 134340."
   },
   {
-   "en": "The first photo is a glass plate of 7 March 1991. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 23 January 1930. On the day of the plate it was 120 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 7 de março de 1991. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 23 de janeiro de 1930. No dia da chapa ele estava a 120 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of March 1991. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 23 January 1930. When the plate was taken it was about 120 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de março de 1991. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 23 de janeiro de 1930. Quando a chapa foi feita, ele estava a uns 120 graus dali, então não está nesta foto."
   },
   {
    "en": "The New Horizons spacecraft took the second photo on 13 July 2015, from 768,000 km away. The colour comes from another camera, with less detail.",

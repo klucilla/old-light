@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1950-04-16",
+   "date": "1950-04",
    "phrase": {
     "en": "In 2014 a new dot went by here. This photo of the place is from 1950.",
     "pt": "Em 2014, um ponto novo passou por aqui. Esta foto do lugar é de 1950."
@@ -67,8 +67,8 @@
    "pt": "O ponto é o asteroide 2014 JO25. Uma busca em Mount Lemmon, nos Estados Unidos, o notou em 5 de maio de 2014."
   },
   {
-   "en": "The first photo is a glass plate of 16 April 1950. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 5 May 2014. On the day of the plate it was 121 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 16 de abril de 1950. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 5 de maio de 2014. No dia da chapa ele estava a 121 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of April 1950. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 5 May 2014. When the plate was taken it was about 121 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de abril de 1950. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 5 de maio de 2014. Quando a chapa foi feita, ele estava a uns 121 graus dali, então não está nesta foto."
   },
   {
    "en": "The second picture is not a photo. NASA's antenna at Goldstone sent radio waves and listened to the echo. It is one of 30 pictures published in April 2017.",

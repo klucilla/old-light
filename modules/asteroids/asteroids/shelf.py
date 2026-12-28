@@ -11,14 +11,16 @@ import argparse
 import datetime as dt
 import io
 import json
+import math
 
 from PIL import Image
 
 from . import daily, drawings
-from .daily import far, get, long_day, two
+from .daily import far, get, long_day, month, two
 
 ARCHIVE = daily.HERE / "daily" / "archive"
 SBDB, NASA = "https://ssd-api.jpl.nasa.gov/sbdb.api", "https://images-api.nasa.gov/asset/"
+PLUTO = "999"
 DAWN, RADAR = "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA", "NASA/JPL-Caltech/GSSR"
 
 # who: how the rock is called in "How do we know". seen: the day somebody noticed it. photo: the day of the picture from close by.
@@ -36,7 +38,7 @@ STORIES = {
     ),
     "vesta": dict(
         sbdb="4", seen="1807-03-29", nasa="PIA15678", about=(70, 140, 630, 590), credit=DAWN, photo="2012",
-        after=("Up close in 2012. Three of its craters together look like a snowman.", "De perto, em 2012. Três crateras juntas parecem um boneco de neve."),
+        after=("Up close at last. Three of its craters together look like a snowman.", "Enfim de perto. Três crateras juntas parecem um boneco de neve."),
         alt=("A grey, slightly flattened world, with three round craters in a row at the top left.", "Um mundo cinza, um pouco achatado, com três crateras redondas em fila no alto, à esquerda."),
         question=("Can you find the snowman?", "Você consegue achar o boneco de neve?"),
         who=("The dot is Vesta. Heinrich Olbers noticed it on 29 March 1807. It is about 520 km wide.", "O ponto é Vesta. Heinrich Olbers o notou em 29 de março de 1807. Ele tem uns 520 km de largura."),
@@ -57,7 +59,7 @@ STORIES = {
         after=("Up close in 1993, a surprise: the rock has a tiny moon. It is on the right.", "De perto, em 1993, uma surpresa: a pedra tem uma luazinha. Ela está à direita."),
         alt=("A long rock full of craters. To its right, apart from it, there is a small dot of light.", "Uma pedra comprida cheia de crateras. À direita, separado dela, há um pontinho de luz."),
         question=("How many rocks up there have a moon of their own?", "Quantas pedras lá em cima têm uma lua só delas?"),
-        who=("The dot is the asteroid Ida. Johann Palisa noticed it on 29 September 1884. It is about 56 km long.", "O ponto é o asteroide Ida. Johann Palisa o notou em 29 de setembro de 1884. Ele tem uns 56 km de comprimento."),
+        who=("The dot is the asteroid Ida. Johann Palisa noticed it on 29 September 1884. It is about 60 km long.", "O ponto é o asteroide Ida. Johann Palisa o notou em 29 de setembro de 1884. Ele tem uns 60 km de comprimento."),
         close=("The Galileo spacecraft took the photos of the second picture on 28 August 1993, from about 10,500 km away. The small dot is Dactyl, the first moon of an asteroid ever confirmed. The colours are stronger than the eye would see.",
                "A sonda Galileo tirou as fotos da segunda imagem em 28 de agosto de 1993, a uns 10.500 km de distância. O pontinho é Dactyl, a primeira lua de um asteroide confirmada. As cores estão mais fortes do que o olho veria."),
     ),
@@ -81,7 +83,7 @@ STORIES = {
                "A segunda imagem junta quatro fotos da sonda NEAR, de 27 de junho de 1997, a 2.400 km de distância. A profundidade da cratera na sombra é uma estimativa."),
     ),
     "pluto": dict(
-        sbdb="134340", horizons="999", seen="1930-01-23", nasa="PIA20291", about=(200, 170, 835, 805), photo="2015-07-13",
+        sbdb="134340", horizons=PLUTO, seen="1930-01-23", nasa="PIA20291", about=(200, 170, 835, 805), photo="2015-07-13",
         credit="NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
         after=("Up close in 2015: a round world with a pale heart.", "De perto, em 2015: um mundo redondo com um coração claro."),
         alt=("A round, tan world with a large pale patch in the shape of a heart.", "Um mundo redondo, bege, com uma grande mancha clara em forma de coração."),
@@ -93,7 +95,7 @@ STORIES = {
     ),
     "diary": dict(
         sbdb="5535", seen="1942-03-23", nasa="PIA02885", about=(80, 105, 358, 288), credit="NASA/JPL-Caltech", photo="2002-11-02",
-        after=("Up close in 2002: a rock 8 km long, named after a girl who kept a diary.", "De perto, em 2002: uma pedra de 8 km com o nome de uma menina que tinha um diário."),
+        after=("Up close in 2002: a rock almost 7 km long, named after a girl who kept a diary.", "De perto, em 2002: uma pedra de quase 7 km. O nome é de uma menina com um diário."),
         alt=("A pale, blurred rock with an irregular outline, on black.", "Uma pedra clara e borrada, de contorno irregular, no preto."),
         question=("What name would you give to a rock in the sky?", "Que nome você daria a uma pedra do céu?"),
         who=("The dot is the asteroid Annefrank. Karl Reinmuth noticed it on 23 March 1942. The name honours Anne Frank.", "O ponto é o asteroide Annefrank. Karl Reinmuth o notou em 23 de março de 1942. O nome é uma homenagem a Anne Frank."),
@@ -160,7 +162,7 @@ STORIES = {
     ),
     "dog-bone": dict(
         sbdb="216", seen="1880-04-10", nasa="PIA02454", about=(334, 20, 484, 100), cell=(330, 10, 490, 110), credit="NASA/JPL", photo="2000-05", drawn=True,
-        after=("In 2000, radio echoes showed its shape: a dog bone 217 km long.", "Em 2000, ecos de rádio mostraram a forma dela: um osso de cachorro de 217 km."),
+        after=("In 2000, radio echoes showed its shape: a dog bone more than 200 km long.", "Em 2000, ecos de rádio mostraram a forma dela: um osso de cachorro de mais de 200 km."),
         alt=("A computer model of a grey rock, thin in the middle and thick at both ends, like a bone.", "Um modelo de computador de uma pedra cinza, fina no meio e grossa nas pontas, como um osso."),
         question=("Who left a bone up there?", "Quem deixou um osso lá em cima?"),
         who=("The dot is the asteroid Kleopatra. Johann Palisa noticed it on 10 April 1880.", "O ponto é o asteroide Kleopatra. Johann Palisa o notou em 10 de abril de 1880."),
@@ -201,10 +203,11 @@ def make(name: str, day: dt.date) -> None:
         raise ValueError(f"{name}: the plate is of {plate_day}, after the second picture")
     then = daily.horizons(body, daily.moments(daily.julian(plate_day)))[0]
     away = daily.apart(then[1], then[2], ra, dec)
-    if away < 2:
+    error = 0 if body == PLUTO else then[7] / 3600  # Horizons gives no error for Pluto, whose place comes with the ones of the planets
+    if math.isnan(error) or away - error < 2:
         raise ValueError(f"{name} may be in the plate")
 
-    old, today, close, sun = long_day(plate_day), long_day(day), far(now[6]), far(now[5])
+    old, today, close, sun = month(plate_day), long_day(day), far(now[6]), far(now[5])
     second = {"when": "after", "file": "after.webp", "date": s["photo"], "phrase": two(*s["after"]), "alt": two(*s["alt"]),
               "source": {"name": f"NASA Photojournal, {s['nasa']}", "url": f"https://photojournal.jpl.nasa.gov/catalog/{s['nasa']}", "credit": s["credit"]}}  # fmt: skip
     if s.get("drawn"):
@@ -212,7 +215,7 @@ def make(name: str, day: dt.date) -> None:
     story = {
         "label": "story",
         "photos": [
-            {"when": "before", "file": "before.webp", "date": f"{plate_day}",
+            {"when": "before", "file": "before.webp", "date": f"{plate_day:%Y-%m}",
              "phrase": two(f"In {seen.year} a new dot went by here. This photo of the place is from {plate_day.year}.", f"Em {seen.year}, um ponto novo passou por aqui. Esta foto do lugar é de {plate_day.year}."),
              "alt": two("An old glass plate, with the stars in black on white and a ring in the middle.", "Uma chapa de vidro antiga, com as estrelas em preto sobre branco e um anel no meio."),
              "source": {"name": "Digitized Sky Survey", "url": "https://archive.stsci.edu/dss/", "credit": daily.DSS}},
@@ -227,9 +230,9 @@ def make(name: str, day: dt.date) -> None:
         "how": [
             two(*s["who"]),
             two(f"The first photo is a glass plate of {old[0]}. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on {long_day(seen)[0]}. "
-                f"On the day of the plate it was {away:.0f} degrees away from there, so it is not in this photo.",
+                f"When the plate was taken it was about {away:.0f} degrees away from there, so it is not in this photo.",
                 f"A primeira foto é uma chapa de vidro de {old[1]}. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em {long_day(seen)[1]}. "
-                f"No dia da chapa ele estava a {away:.0f} graus dali, então não está nesta foto."),
+                f"Quando a chapa foi feita, ele estava a uns {away:.0f} graus dali, então não está nesta foto."),
             two(*s["close"]),
             two(f"The last picture is a drawing of the Solar System on {today[0]}. The paths are to scale, and the Sun, the Earth and the orange dot are not. On that day it was {close[0]} from the Earth and {sun[0]} from the Sun, by NASA/JPL Horizons.",
                 f"A última imagem é um desenho do Sistema Solar em {today[1]}. Os caminhos estão em escala, e o Sol, a Terra e o ponto laranja não. Nesse dia ele estava a {close[1]} da Terra e a {sun[1]} do Sol, pelo Horizons, da NASA/JPL."),

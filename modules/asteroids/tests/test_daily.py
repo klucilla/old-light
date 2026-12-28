@@ -5,6 +5,7 @@ import datetime as dt
 import io
 import json
 import re
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -12,6 +13,7 @@ from asteroids import adopt, daily, drawings, shelf
 from PIL import Image
 
 DAY = dt.date(2026, 12, 28)
+ANSWERS = Path(__file__).parent / "answers"
 FIELDS = "pdes,H,first_obs,condition_code,class,neo,moid,e,a,i,om,w,per_y,n_obs_used".split(",")
 
 
@@ -114,7 +116,7 @@ def test_a_new_good_orbit_is_the_news(tmp_path):
     assert daily.run(DAY, state, out, Sites([row()])) == 0
     story = json.loads((out / "story.json").read_text("utf8"))
     assert story["day"] == "2026-12-28" and story["label"] == "story"
-    assert [p["date"] for p in story["photos"]] == ["1953-09-17", "2026-06", "2026-12-28"]
+    assert [p["date"] for p in story["photos"]] == ["1953-09", "2026-06", "2026-12-28"]
     assert [p.get("drawn", False) for p in story["photos"]] == [False, True, True]
     for p in story["photos"]:
         assert max(map(len, p["phrase"].values())) <= 90
@@ -204,3 +206,31 @@ def test_a_wide_screen_does_not_cut_what_matters():
     seen = np.asarray(drawings.portrait(subject, (600, 100, 800, 160)).convert("L")) > 128
     columns = np.flatnonzero(seen.any(axis=0))
     assert abs(columns.mean() - drawings.W / 2) < 2 and len(columns) <= drawings.MIDDLE + 2
+
+
+# ---------------------------------------------------------------- small real answers, kept on 28 December 2026 in tests/answers
+
+
+def kept(name):
+    return lambda *_, **__: (ANSWERS / name).read_bytes()
+
+
+def test_the_real_answer_of_horizons():
+    then, now = daily.horizons("DES=2026 ME4;", {}, kept("horizons-with-error.txt"))
+    assert then[1:3] == pytest.approx([211.550308, -9.595774]) and then[7] == pytest.approx(np.hypot(0.399, 0.155))
+    assert now[3:7] == pytest.approx([79.825822, -2.195602, 1.471401657, 0.600094521])
+    daily.solar_system(row(), now, DAY)  # it stops if the drawing and the distance do not agree
+    then, now = daily.horizons("DES=2026 MP4;", {}, kept("horizons-without-error.txt"))
+    assert np.isnan(then[7]) and now[6] == pytest.approx(1.947548199)
+
+
+def test_the_real_list_of_jpl():
+    rows = daily.good_orbits(DAY, kept("sbdb.json"))
+    assert len(rows) == 5 and {r["first_obs"] for r in rows} >= {"2007-01-24", "2010-??-??"}
+
+
+def test_the_real_header_of_a_plate():
+    head = (ANSWERS / "plate-header.txt").read_bytes()
+    pixels = np.arange(847 * 530).reshape(530, 847) % 30000
+    photo, cards = daily.opened(head + pixels.astype(">i2").tobytes())
+    assert (photo == pixels).all() and cards["DATE-OBS"] == "1950-06-18T09:92:00"  # not a real hour, so only the day is read

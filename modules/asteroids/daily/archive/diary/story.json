@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1950-05-09",
+   "date": "1950-05",
    "phrase": {
     "en": "In 1942 a new dot went by here. This photo of the place is from 1950.",
     "pt": "Em 1942, um ponto novo passou por aqui. Esta foto do lugar é de 1950."
@@ -24,8 +24,8 @@
    "file": "after.webp",
    "date": "2002-11-02",
    "phrase": {
-    "en": "Up close in 2002: a rock 8 km long, named after a girl who kept a diary.",
-    "pt": "De perto, em 2002: uma pedra de 8 km com o nome de uma menina que tinha um diário."
+    "en": "Up close in 2002: a rock almost 7 km long, named after a girl who kept a diary.",
+    "pt": "De perto, em 2002: uma pedra de quase 7 km. O nome é de uma menina com um diário."
    },
    "alt": {
     "en": "A pale, blurred rock with an irregular outline, on black.",
@@ -67,8 +67,8 @@
    "pt": "O ponto é o asteroide Annefrank. Karl Reinmuth o notou em 23 de março de 1942. O nome é uma homenagem a Anne Frank."
   },
   {
-   "en": "The first photo is a glass plate of 9 May 1950. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 23 March 1942. On the day of the plate it was 172 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 9 de maio de 1950. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 23 de março de 1942. No dia da chapa ele estava a 172 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of May 1950. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 23 March 1942. When the plate was taken it was about 172 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de maio de 1950. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 23 de março de 1942. Quando a chapa foi feita, ele estava a uns 172 graus dali, então não está nesta foto."
   },
   {
    "en": "The Stardust spacecraft took the second photo on 2 November 2002, on its way to a comet, from about 3,300 km away. The straight edge on the right may come from the processing of the photo.",

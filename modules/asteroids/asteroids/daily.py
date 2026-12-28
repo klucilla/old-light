@@ -262,6 +262,11 @@ def long_day(d: dt.date) -> tuple[str, str]:
     return f"{d.day} {EN[d.month - 1]} {d.year}", f"{d.day}{'º' if d.day == 1 else ''} de {PT[d.month - 1]} de {d.year}"
 
 
+def month(d: dt.date) -> tuple[str, str]:
+    """For the plates: two archives give days that differ by one."""
+    return f"{EN[d.month - 1]} {d.year}", f"{PT[d.month - 1]} de {d.year}"
+
+
 def two(en: str, pt: str) -> dict:
     return {"en": en, "pt": pt}
 
@@ -271,10 +276,10 @@ def years(per: float) -> tuple[str, str] | None:
     return (f"{n} years", f"{n} anos") if n >= 2 else None
 
 
-def question(name: str, first: str, per: float) -> dict:
+def question(name: str, first: int, named: int, per: float) -> dict:
     """Three ways to end. The name decides, so the same asteroid always asks the same."""
     ways = [two(f"It was already in a photo of {first}. How many more hide in old photos?", f"Ela já estava numa foto de {first}. Quantas mais se escondem em fotos antigas?"),
-            two(f"A telescope saw it in {first}, and it only got a name now. What else went by?", f"Um telescópio a viu em {first}, e só agora ela tem nome. O que mais passou?")]  # fmt: skip
+            two(f"A telescope saw it in {first}. Its name is from {named}. What else went by?", f"Um telescópio a viu em {first}. O nome dela é de {named}. O que mais passou?")]  # fmt: skip
     if (turn := years(per)) and per < 100:
         ways.append(two(f"One turn around the Sun takes it {turn[0]}. Where will it be on your birthday?", f"Ela leva {turn[1]} para dar uma volta no Sol. Onde vai estar no seu aniversário?"))
     return ways[zlib.crc32(name.encode()) % len(ways)]
@@ -292,19 +297,19 @@ def words(r: dict, half: tuple[dt.date, dt.date], since: str, day: dt.date, plat
     when = (f"{EN[half[0].month - 1]} {half[0].year}", f"{PT[half[0].month - 1]} de {half[0].year}")
     part = ("first", "primeira") if half[0].day == 1 else ("second", "segunda")
     then = (f"{first}",) * 2 if "?" in r["first_obs"] else long_day(dt.date.fromisoformat(r["first_obs"]))
-    old, seen = long_day(plate_day), long_day(dt.date.fromisoformat(since))
+    old, seen = month(plate_day), long_day(dt.date.fromisoformat(since))
     gap = half[0].year - first
     if away is not None:
         before = two(f"This piece of sky in {year}. The rock was elsewhere, and nobody knew of it.", f"Este pedaço do céu em {year}. A pedra estava longe dali, e ninguém sabia dela.")
-        place = two(f"By JPL's orbit, the rock was {away:.0f} degrees away from there on that day, so it is not in this photo.",
-                    f"Pela órbita da JPL, a pedra estava a {away:.0f} graus dali naquele dia, então ela não está nesta foto.")  # fmt: skip
+        place = two(f"By JPL's orbit, the rock was about {away:.0f} degrees away from there when it was taken, so it is not in this photo.",
+                    f"Pela órbita da JPL, a pedra estava a uns {away:.0f} graus dali quando ela foi feita, então ela não está nesta foto.")  # fmt: skip
     else:
         before = two(f"This piece of sky in {year}. Nobody knew yet that a rock would pass here.", f"Este pedaço do céu em {year}. Ninguém sabia que uma pedra ia passar aqui.")
-        place = two("The orbit does not say well enough where the rock was on that day, and we do not say that it is in this photo.",
-                    "A órbita não diz bem onde a pedra estava naquele dia, e nós não dizemos que ela está nesta foto.")  # fmt: skip
+        place = two("The orbit does not say well enough where the rock was when it was taken, and we do not say that it is in this photo.",
+                    "A órbita não diz bem onde a pedra estava quando ela foi feita, e nós não dizemos que ela está nesta foto.")  # fmt: skip
     step = two("1 hour" if w["step"] == 1 else f"{w['step']} hours", f"{w['step']} horas") if w["step"] < 24 else two(*(("1 day", "1 dia") if w["step"] == 24 else ("2 days", "2 dias")))
     photos = [
-        {"when": "before", "file": "before.webp", "date": f"{plate_day}", "phrase": before,
+        {"when": "before", "file": "before.webp", "date": f"{plate_day:%Y-%m}", "phrase": before,
          "alt": two("An old glass plate, with the stars in black on white.", "Uma chapa de vidro antiga, com as estrelas em preto sobre branco."),
          "source": {"name": "Digitized Sky Survey", "url": "https://archive.stsci.edu/dss/", "credit": DSS}},
         {"when": "after", "file": "after.webp", "date": f"{half[0]:%Y-%m}", "drawn": True,
@@ -335,7 +340,7 @@ def words(r: dict, half: tuple[dt.date, dt.date], since: str, day: dt.date, plat
             f"Todo dia o nosso robô lê a lista dos asteroides notados nos últimos seis meses. Este entra porque a órbita dele ficou boa: código {r['condition_code']}, numa escala em que 0 é a melhor e 9 a pior. "
             f"O robô viu isso pela primeira vez em {seen[1]}. Ele não procurou a pedra em foto nenhuma. Os asteroides que o visitante pode adotar neste site nunca aparecem aqui: o primeiro olhar é dele."),
     ]  # fmt: skip
-    return {"day": f"{day}", "label": "story", "photos": photos, "question": question(name, str(first), float(r["per_y"])), "how": how}
+    return {"day": f"{day}", "label": "story", "photos": photos, "question": question(name, first, half[0].year, float(r["per_y"])), "how": how}
 
 
 # ---------------------------------------------------------------- one story

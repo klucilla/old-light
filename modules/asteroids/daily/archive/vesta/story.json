@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1956-03-10",
+   "date": "1956-03",
    "phrase": {
     "en": "In 1807 a new dot went by here. This photo of the place is from 1956.",
     "pt": "Em 1807, um ponto novo passou por aqui. Esta foto do lugar é de 1956."
@@ -24,8 +24,8 @@
    "file": "after.webp",
    "date": "2012",
    "phrase": {
-    "en": "Up close in 2012. Three of its craters together look like a snowman.",
-    "pt": "De perto, em 2012. Três crateras juntas parecem um boneco de neve."
+    "en": "Up close at last. Three of its craters together look like a snowman.",
+    "pt": "Enfim de perto. Três crateras juntas parecem um boneco de neve."
    },
    "alt": {
     "en": "A grey, slightly flattened world, with three round craters in a row at the top left.",
@@ -67,8 +67,8 @@
    "pt": "O ponto é Vesta. Heinrich Olbers o notou em 29 de março de 1807. Ele tem uns 520 km de largura."
   },
   {
-   "en": "The first photo is a glass plate of 10 March 1956. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 29 March 1807. On the day of the plate it was 39 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 10 de março de 1956. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 29 de março de 1807. No dia da chapa ele estava a 39 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of March 1956. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 29 March 1807. When the plate was taken it was about 39 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de março de 1956. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 29 de março de 1807. Quando a chapa foi feita, ele estava a uns 39 graus dali, então não está nesta foto."
   },
   {
    "en": "The second picture joins some of the best photos of the Dawn spacecraft, which studied Vesta from July 2011 to September 2012. At the bottom there is a mountain more than twice as high as Everest.",

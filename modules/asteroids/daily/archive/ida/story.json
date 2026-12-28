@@ -4,7 +4,7 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "1951-11-30",
+   "date": "1951-11",
    "phrase": {
     "en": "In 1884 a new dot went by here. This photo of the place is from 1951.",
     "pt": "Em 1884, um ponto novo passou por aqui. Esta foto do lugar é de 1951."
@@ -63,12 +63,12 @@
  },
  "how": [
   {
-   "en": "The dot is the asteroid Ida. Johann Palisa noticed it on 29 September 1884. It is about 56 km long.",
-   "pt": "O ponto é o asteroide Ida. Johann Palisa o notou em 29 de setembro de 1884. Ele tem uns 56 km de comprimento."
+   "en": "The dot is the asteroid Ida. Johann Palisa noticed it on 29 September 1884. It is about 60 km long.",
+   "pt": "O ponto é o asteroide Ida. Johann Palisa o notou em 29 de setembro de 1884. Ele tem uns 60 km de comprimento."
   },
   {
-   "en": "The first photo is a glass plate of 30 November 1951. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 29 September 1884. On the day of the plate it was 78 degrees away from there, so it is not in this photo.",
-   "pt": "A primeira foto é uma chapa de vidro de 30 de novembro de 1951. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 29 de setembro de 1884. No dia da chapa ele estava a 78 graus dali, então não está nesta foto."
+   "en": "The first photo is a glass plate of November 1951. The ring is drawn by us: it is where the orbit of NASA/JPL puts the dot on 29 September 1884. When the plate was taken it was about 78 degrees away from there, so it is not in this photo.",
+   "pt": "A primeira foto é uma chapa de vidro de novembro de 1951. O anel é desenho nosso: é onde a órbita da NASA/JPL põe o ponto em 29 de setembro de 1884. Quando a chapa foi feita, ele estava a uns 78 graus dali, então não está nesta foto."
   },
   {
    "en": "The Galileo spacecraft took the photos of the second picture on 28 August 1993, from about 10,500 km away. The small dot is Dactyl, the first moon of an asteroid ever confirmed. The colours are stronger than the eye would see.",

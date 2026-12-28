@@ -1,0 +1,137 @@
+/** The daily stories as HTML. The same words on the home page, written at build time, and on the page of past days, written by the browser. */
+import type { Seal, Text } from '../shared/types';
+
+export interface Photo {
+  when: 'before' | 'after' | 'now';
+  /** When the photo was taken: a year, a month or a day. */
+  date: string;
+  file: string;
+  w: number;
+  h: number;
+  phrase: Text;
+  alt: Text;
+  source: { name: string; url: string; credit: string };
+  /** Black stars on white glass. The page lays it on its own glass, so that it does not dazzle. */
+  plate?: true;
+  /** Drawn or simulated. */
+  drawn?: true;
+  /** It left the shelf to make room. The words and the link stay. */
+  gone?: true;
+}
+export interface Story {
+  day: string;
+  project: Project;
+  /** `archive`: nothing new that day, and the page says so. */
+  kind: 'new' | 'archive';
+  /** `lead`: a machine saw something and nobody has checked it. */
+  label: 'story' | 'lead';
+  /** The file in `claims/`, when the story tells one of our findings, and its seal. */
+  claim?: string;
+  seal?: Exclude<Seal, 'known'>;
+  photos: [Photo, Photo, Photo];
+  question: Text;
+  how: Text[];
+}
+export interface Day {
+  day: string;
+  stories: Story[];
+}
+export interface DailyIndex {
+  /** The last time the robot read a source, in UTC. */
+  last: string | null;
+  /** Newest first. */
+  days: string[];
+}
+
+const PROJECT = {
+  planets: { en: 'Planets', pt: 'Planetas' },
+  witness: { en: 'Witness', pt: 'Testemunha' },
+  stars: { en: 'Stars', pt: 'Estrelas' },
+  asteroids: { en: 'Asteroids', pt: 'Asteroides' },
+  worlds: { en: 'Worlds', pt: 'Mundos' },
+} as const satisfies Record<string, Text>;
+export type Project = keyof typeof PROJECT;
+export const PROJECTS = Object.keys(PROJECT) as Project[];
+
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
+
+const LOCALE = { en: 'en-US', pt: 'pt-BR' } as const;
+const say = (date: string, how: Intl.DateTimeFormatOptions): Text => {
+  const d = new Date(`${date}${'-01-01'.slice(0, 10 - date.length)}T12:00:00Z`);
+  const one = (l: 'en' | 'pt') => new Intl.DateTimeFormat(LOCALE[l], { ...how, timeZone: 'UTC' }).format(d).replace('.', '');
+  return { en: one('en'), pt: one('pt') };
+};
+/** "December 29" and "29 de dezembro". */
+export const dayName = (day: string): Text => say(day, { day: 'numeric', month: 'long' });
+export const dayFull = (day: string): Text => say(day, { day: 'numeric', month: 'long', year: 'numeric' });
+/** What stands beside the year: nothing, a month, or a day and a month. */
+const rest = (date: string): Text | null => (date.length === 4 ? null : say(date, date.length === 7 ? { month: 'long' } : { day: 'numeric', month: 'short' }));
+
+const SEAL: Record<'archive' | 'lead' | 'candidate' | 'possible-error', Text> = {
+  archive: { en: 'from the archive', pt: 'do acervo' },
+  lead: { en: 'automatic lead, not checked yet', pt: 'pista automática, ainda não conferida' },
+  candidate: { en: 'candidate', pt: 'candidato' },
+  'possible-error': { en: 'possible error', pt: 'possível erro' },
+};
+
+export interface Options {
+  /** Where the files are: `/daily/`. */
+  base: string;
+  /** The day of the page. A story of another day says its own. */
+  day: string;
+  /** Only the first story of a page asks for its photos at once. */
+  first?: boolean;
+}
+
+function photo(p: Photo, i: number, { base, first }: Options): string {
+  const beside = rest(p.date);
+  const picture = p.gone
+    ? `<a class="gone" href="${esc(p.source.url)}">${both({ en: 'This photo is no longer kept here. See it at the source.', pt: 'Esta foto não fica mais guardada aqui. Veja na fonte.' })}</a>`
+    : `<button class="shot" type="button" data-action="look" data-i="${i}"><img src="${base}photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.alt.en)}" data-pt="${esc(p.alt.pt)}"${first ? (i ? '' : ' fetchpriority="high"') : ' loading="lazy"'} decoding="async"></button>`;
+  return `<figure class="${p.when}${p.plate ? ' plate' : ''}">
+      <div class="frame">${picture}${p.drawn ? `<p class="note">${both({ en: 'A drawing', pt: 'Desenho' })}</p>` : ''}</div>
+      <figcaption><time datetime="${p.date}"><b>${p.date.slice(0, 4)}</b>${beside ? ` <span>${both(beside)}</span>` : ''}</time><p>${both(p.phrase)}</p></figcaption>
+    </figure>`;
+}
+
+export function storyHtml(s: Story, o: Options): string {
+  const id = `today-${s.project}`;
+  const seals = [s.kind === 'archive' && SEAL.archive, s.label === 'lead' && SEAL.lead, s.seal && SEAL[s.seal]].filter((x): x is Text => !!x);
+  const other = s.day !== o.day && dayName(s.day);
+  return `<article class="day-story" id="${id}" aria-labelledby="${id}-q">
+    <div class="strip">${s.photos.map((p, i) => photo(p, i, o)).join('\n    ')}</div>
+    <div class="ask">
+      <h2 id="${id}-q">${both(s.question)}</h2>
+      <p class="tags"><a href="/${s.project}/">${both(PROJECT[s.project])}</a>${seals.map((x) => `<span class="tag">${both(x)}</span>`).join('')}${other ? `<span class="tag">${both({ en: `story of ${other.en}`, pt: `história de ${other.pt}` })}</span>` : ''}<button class="pill" type="button" data-action="how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</button></p>
+    </div>
+    <dialog class="how" aria-labelledby="${id}-how"><div class="sheet">
+      <button class="pill close" type="button" data-action="close">${both({ en: 'Close', pt: 'Fechar' })}</button>
+      <h2 id="${id}-how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</h2>
+      ${s.how.map((x) => `<p>${both(x)}</p>`).join('')}
+      <p>${both(s.kind === 'new'
+    ? { en: 'A program chose this story and checked the photos. No person looked at it first.', pt: 'Um programa escolheu esta história e conferiu as fotos. Nenhuma pessoa olhou antes.' }
+    : { en: 'Nothing new came for this project on this day. This story is from our archive.', pt: 'Nada de novo chegou para este projeto neste dia. Esta história é do nosso acervo.' })}</p>
+      <h3>${both({ en: 'The photos', pt: 'As fotos' })}</h3>
+      <ul>${s.photos.map((p) => `<li><a href="${esc(p.source.url)}">${both({ en: `${p.date}: ${p.source.name}`, pt: `${p.date}: ${p.source.name}` })}</a><p class="credit" lang="en">${esc(p.source.credit)}</p></li>`).join('')}</ul>
+      ${s.claim ? `<h3>${both({ en: 'Our finding', pt: 'Nosso achado' })}</h3><p><a href="https://github.com/klucilla/old-light/blob/main/claims/${esc(s.claim)}.yaml">${both({ en: 'The numbers, and how it could be wrong', pt: 'Os números, e como isto pode estar errado' })}</a></p>` : ''}
+    </div></dialog>
+  </article>`;
+}
+
+/** News first, the archive last. Between equals, the pictures that need no words come first. */
+export function inOrder(stories: Story[]): Story[] {
+  const order: Project[] = ['worlds', 'witness', 'asteroids', 'stars', 'planets'];
+  return [...stories].sort((a, b) => Number(a.kind !== 'new') - Number(b.kind !== 'new') || b.day.localeCompare(a.day) || order.indexOf(a.project) - order.indexOf(b.project));
+}
+
+/** The way to the other days. */
+export const daysHtml = (days: { day: string; file?: string }[], base: string, title: Text): string => `<nav class="days"><h2>${both(title)}</h2>
+  <ul>${days.map(({ day, file }) => `<li><a href="/today/#${day}">${file ? `<img src="${base}photos/${file}" alt="" width="300" height="225" loading="lazy" decoding="async">` : ''}${both(dayName(day))}</a></li>`).join('')}</ul></nav>`;
+
+/** The line above the stories: which day this is, and when the robot last worked. The browser adds "Today" when it is true. */
+export const headHtml = (day: string, last: string | null): string => `<header class="day-head">
+    <a class="brand" href="/">Old Light</a>
+    <h1 data-day="${day}"><span class="is-today">${both({ en: 'Today, ', pt: 'Hoje, ' })}</span>${both(dayName(day))}</h1>
+    <p class="collected" data-last="${last ?? ''}">${last ? both({ en: `Last collected on ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC`, pt: `Última coleta em ${last.slice(0, 10)}, ${last.slice(11, 16)} UTC` }) : ''}</p>
+  </header>`;

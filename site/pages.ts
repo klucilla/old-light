@@ -1,9 +1,10 @@
 /** Writes the words into the HTML at build time, so every page reads before any script runs. */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 import { parse } from 'yaml';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
+import { both, daysHtml, esc, headHtml, inOrder, storyHtml, type DailyIndex, type Day, type Story } from './src/today/story.ts';
 
 export const MODULES = ['planets', 'witness', 'stars', 'asteroids', 'worlds'] as const;
 type Id = (typeof MODULES)[number];
@@ -38,8 +39,18 @@ export function score(id: Id, claims = readClaims()): Score {
   return { searched: readContent(id).hunt.searched, candidates: ours.length, confirmed: ours.filter((c) => c.confirmed_by?.length).length };
 }
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
+const DAILY = 'public/daily';
+/** The latest story of each project. Null when the robot has brought nothing: then the home page opens with the sky, as before. */
+export function readToday(): { day: string; last: string | null; stories: Story[]; before: { day: string; file?: string }[] } | null {
+  if (!existsSync(resolve(root, DAILY, 'index.json'))) return null;
+  const { days, last } = JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex;
+  const all = days.slice(0, 13).map((day) => JSON.parse(read(`${DAILY}/${day}.json`)) as Day);
+  if (!all.length) return null;
+  const stories = MODULES.flatMap((id) => all.flatMap((d) => d.stories).find((s) => s.project === id) ?? []);
+  const thumb = (d: Day) => d.stories.map((s) => s.photos[2]).find((p) => !p.gone)?.file;
+  return { day: days[0]!, last, stories: inOrder(stories), before: all.slice(1).map((d) => ({ day: d.day, file: thumb(d) })) };
+}
+
 const LANG = `<button class="pill lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">Português</span><span data-l="pt" lang="en">English</span></button>`;
 
 function head(title: Text, description: string, path: string): string {
@@ -57,7 +68,7 @@ function head(title: Text, description: string, path: string): string {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
 <script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q;try{q=new URLSearchParams(location.search).get("lang")||localStorage.getItem("old-light-lang")}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
-<link rel="stylesheet" href="/src/shared/site.css">`;
+<link rel="stylesheet" href="/src/shared/site.css">${path && path !== 'today/' ? '' : '\n<link rel="stylesheet" href="/src/today/today.css">'}`;
 }
 
 /** What each page counts, for the sum on the home page. */
@@ -130,16 +141,25 @@ function home(): string {
     en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. The button "How do we know?" tells where the data comes from and how it could be wrong.',
     pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. O botão "Como sabemos?" conta de onde vêm os dados e como eles podem estar errados.',
   };
-  return `<header class="s hero" id="top" data-scene="home">
+  const today = readToday();
+  const name = today ? 'h2' : 'h1';
+  const stories = !today ? '' : `<section class="today">
+  ${headHtml(today.day, today.last)}
+  <div class="bar">${LANG}</div>
+  ${today.stories.map((s, i) => storyHtml(s, { base: '/daily/', day: today.day, first: !i })).join('\n  ')}
+</section>
+${today.before.length ? daysHtml(today.before.slice(0, 6), '/daily/', { en: 'The days before', pt: 'Os dias anteriores' }) : ''}
+`;
+  return `${stories}<header class="s hero" id="top" data-scene="home">
   <div class="layer old">
     <p class="where">${both({ en: 'Southern Cross. A drawing, with the real star positions', pt: 'Cruzeiro do Sul. Desenho, com as posições reais das estrelas' })}</p>
     ${STARS.map((s, i) => `<a class="star${s.left ? ' l' : ''}" data-i="${i}" href="/${s.id}/">${both(s.text)}</a>`).join('\n    ')}
-    <h1 class="pair"><span>Old</span> <span>Light</span></h1>
+    <${name} class="pair name"><span>Old</span> <span>Light</span></${name}>
     <p class="pair line"><span>${both({ en: 'The light is old.', pt: 'A luz é antiga.' })}</span> <span>${both({ en: 'The discovery is new.', pt: 'A descoberta é nova.' })}</span></p>
     <p class="pair hint"><span>${both({ en: 'Drag', pt: 'Arraste' })}</span> <span>${both({ en: 'the light', pt: 'a luz' })}</span></p>
   </div>
   <div class="stage">${canvas}</div>
-  <div class="bar">${LANG}</div>
+  ${today ? '' : `<div class="bar">${LANG}</div>`}
 </header>
 <main>
 <div class="cards">
@@ -219,6 +239,10 @@ ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 </main>`;
 }
 
+/** The days before. The browser writes the stories, from the files that the robot left. */
+const daysPage = () => `<div class="bar">${LANG}</div>
+<main class="today" id="day"></main>`;
+
 /** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
 const adoptPage = () => `<div class="bar">${LANG}</div>
 ${BRAND}
@@ -245,6 +269,9 @@ export function pages(): Plugin {
         if (basename(dirname(filename)) === 'adopt') {
           const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
           return place('adopt/', words.title, words.description.en, adoptPage());
+        }
+        if (basename(dirname(filename)) === 'today') {
+          return place('today/', { en: 'Before, after, now | Old Light', pt: 'Antes, depois, agora | Old Light' }, 'Every day, five new stories in three photos: before, after, now.', daysPage());
         }
         const id = MODULES.includes(dir) ? dir : null;
         const c = id && readContent(id);

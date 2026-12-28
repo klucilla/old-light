@@ -4,6 +4,7 @@
     robot.py collect --state <branch daily> --project worlds --result <folder>
     robot.py publish --state <branch daily> --results <folder> --photos <folder for new photos>
     robot.py photos  --state <branch daily> --photos <folder> --repo <clone>    one rewritten commit for `daily-photos`
+    robot.py site    --state <branch daily> --photos <branch daily-photos> --out site/public/daily
     robot.py check   <folder of a story>
 
 Only `publish` writes to the state. It takes what the collectors left, one project at a time: a story that does not pass
@@ -73,8 +74,10 @@ def picture(path: Path, where: str) -> dict:
         raise Refused(f"{where}: the photo does not open ({type(e).__name__})") from None
     need(kind == "WEBP", f"{where}: {kind}, and it has to be WebP")
     need(400 <= w <= 1200 and 200 <= h <= 1600, f"{where}: {w} by {h} pixels")
-    need(ImageStat.Stat(grey).stddev[0] >= 4, f"{where}: a flat photo, nothing to see")
-    return {"file": hashlib.sha256(body).hexdigest()[:16] + ".webp", "w": w, "h": h, "bytes": len(body)}
+    look = ImageStat.Stat(grey)
+    need(look.stddev[0] >= 4, f"{where}: a flat photo, nothing to see")
+    known = {"file": hashlib.sha256(body).hexdigest()[:16] + ".webp", "w": w, "h": h, "bytes": len(body)}
+    return known | ({"plate": True} if look.median[0] >= 190 else {})  # black stars on white glass: the page dims it
 
 
 def claim_status(name: str) -> str:
@@ -309,11 +312,38 @@ def rewrite_photos(state: Path, photos: Path, repo: Path, old: str | None) -> st
     return git("commit-tree", tree, "-m", f"Photos of the daily stories: {len(keep) - len(lost)}, {sum(keep.values()) / 1e6:.1f} MB")
 
 
+# ---------------------------------------------------------------- the site: one small file per day, and the photos
+
+def for_site(state: Path, photos: Path, out: Path) -> int:
+    """What the site copies. A file that does not open is left out: a bad day never stops the site."""
+    shutil.rmtree(out, ignore_errors=True)
+    days = {}
+    for file in sorted(state.glob("stories/*/*.json")):
+        try:
+            story = json.loads(file.read_text(encoding="utf-8"))
+            need(DATE.fullmatch(file.parent.name) and file.stem in PROJECTS, "a name that the site does not know")
+            for p in story["photos"]:
+                if (photos / p["file"]).is_file():
+                    (out / "photos").mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(photos / p["file"], out / "photos" / p["file"])
+                else:
+                    p["gone"] = True  # it left the shelf. The words and the link stay
+            days.setdefault(file.parent.name, {})[file.stem] = story
+        except (Refused, ValueError, KeyError, TypeError) as e:
+            print(f"::warning::{file.parent.name}, {file.name}: {type(e).__name__} {e}")
+    for day, stories in days.items():
+        save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories]})
+    if days:
+        index = load(state / "index.json", {})
+        save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True)})
+    return len(days)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "check"))
+    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "site", "check"))
     parser.add_argument("folder", type=Path, nargs="?")
-    for name in ("state", "result", "results", "photos", "repo"):
+    for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--project", choices=PROJECTS)
     parser.add_argument("--old", default=None)
@@ -331,6 +361,8 @@ def main() -> int:
             print(f"- **{project}**: {what}")
     elif a.step == "photos":
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
+    elif a.step == "site":
+        print(f"{for_site(a.state, a.photos, a.out)} days for the site")
     else:
         try:
             raw = load(a.folder / "story.json", {})

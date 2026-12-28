@@ -192,6 +192,21 @@ def ready():
             names.append((s["kind"], s["name"]))
         self.assertEqual(names, [("archive", "a"), ("archive", "b"), ("archive", "a")])
 
+    def test_the_site_gets_what_opens(self):
+        self.slot(NOON)
+        self.slot(NOON + dt.timedelta(days=1), seed=2)
+        gone = json.loads(robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8"))["photos"][2]["file"]
+        (self.photos / gone).unlink()
+        (self.state / "stories" / DAY / "stars.json").write_text("{ broken")
+        out = self.root / "site"
+        self.assertEqual(robot.for_site(self.state, self.photos, out), 2)
+        index = json.loads((out / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["days"], ["2026-12-30", DAY])
+        day = json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))
+        self.assertEqual([p.get("gone", False) for p in day["stories"][0]["photos"]], [False, False, True])
+        self.assertEqual(robot.for_site(self.root / "nowhere", self.photos, out), 0)
+        self.assertFalse(out.exists())
+
     def test_the_photos_are_one_commit_and_the_oldest_leave_first(self):
         git = lambda *a: subprocess.run(["git", "-C", str(self.root / "repo"), *a], check=True, capture_output=True, text=True).stdout.strip()  # noqa: E731
         (self.root / "repo").mkdir()

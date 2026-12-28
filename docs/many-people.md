@@ -101,3 +101,15 @@ O segundo conta as prontas, aponta as repetidas e monta a folha de contato: a ca
 2. Depois, levas de até 10, cada uma com a folha de contato no PR. A luz-0-maestro olha todas as capas e mostra ao dono antes de entrar.
 3. Descarga por trás, no PC, que salva e continua de onde parou. No máximo 2 conexões por site. **O IRSA é só da luz-2** até a busca dela fechar.
 4. Antes de cada leva, olhem o limite do plano. Acima de 90% na semana, terminem a história em andamento, salvem, façam commit e digam onde parou.
+
+# Itens 2 a 5: como o site vai fazer
+
+Rascunho da luz-0-maestro, 28/12/2026. Só começa depois da PARADA 5. Muda se os testes mostrarem algo melhor.
+
+1. **O calendário.** O robô guarda em `opens.json`, na branch `daily`, qual história abriu cada projeto em cada dia. O passado nunca muda. O futuro tem 14 dias escolhidos, que já vão dentro do site: se o robô parar, a página continua trocando todo dia. O dia vira à meia-noite de Brasília, igual para todos.
+2. **Uma escolha só.** `from_archive`, que hoje recomeça a lista quando ela acaba, sai. Quem escolhe para a página "Hoje" e para a página do projeto é a mesma função, com esta ordem: a novidade que o robô trouxe desde a última abertura, depois a história que nunca abriu, depois a que abriu há mais tempo, se já passaram 60 dias. Entram as histórias do acervo, as do robô e os exemplos fixos.
+3. **Somar ou tirar uma história não embaralha.** A escolha olha o que já abriu, e não uma conta com o número do dia. A simulação dos 14 dias tem uma história que chega e uma que sai no meio.
+4. **Faltou história.** Se nenhuma respeita os 60 dias, a página não finge: ela abre direto no baralho da pessoa, sem o título "história do dia".
+5. **O baralho.** O aparelho guarda, por projeto, os nomes do que já foi visto. Nada sai dele. As novidades vêm primeiro.
+6. **"Atualizado há 2 horas".** Conta a partir da última coleta de verdade, mesmo sem novidade, e mostra a hora. A página aberta pergunta de novo de tempos em tempos, só quando está na tela, e avisa quando chega história.
+7. **Estoque.** Inédita é a que nunca abriu a página. Menos de 20 em um projeto vira aviso no repositório.

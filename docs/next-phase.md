@@ -37,6 +37,17 @@ Texto do dono, 27/12/2026, copiado sem mudar nada. **Vale mais que qualquer text
 >
 > PARADA 3: quando o candidato tiver a resposta da terceira noite, as 50 supernovas fecharem e o "Adote" abrir no PC. Parem antes de publicar o servidor.
 
+## Depois da PARADA 3 (decisões do dono em 28/12/2026)
+
+- **SN 2024ahv, SN 2021qvv e SN 2021smj** foram medidas de novo, à parte, nas fotos do arquivo do ZTF. Nas três a estrela está no lugar certo e não aparece em uma foto de dias antes. Ficam como candidatas.
+- **SN 1986G:** na chapa de 2 de maio há só uma mancha leve. Fica como candidata fraca, e nenhum aviso sai enquanto uma segunda foto não confirmar.
+- **"Adote":** pode publicar, nesta ordem.
+  1. Os dez de teste dão lugar à fila real de 93, montada sem ninguém olhar as fotos. Com cinco respostas cada, ela acaba em 465 respostas. Os 42 do cinturão principal ficam prontos para entrar antes disso.
+  2. Só no plano gratuito do Workers. Um Worker e um banco, com nome começando por `old-light`, e mais nada na conta.
+  3. O login é com o dono no PC. Se o endereço público mostrar algo pessoal dele, parar e avisar.
+  4. Testar no ar com uma resposta, apagar essa resposta, e só então juntar o PR da página.
+- Depois, a Rodada 4 segue.
+
 ## Rodada 3: caçar de verdade
 
 Texto do dono, 27/12/2026, copiado sem mudar nada. A PARADA 2B aconteceu em 27/12/2026. O que a Rodada 4 não mudou continua valendo.

@@ -1,5 +1,6 @@
 {
  "label": "story",
+ "cover": "now",
  "photos": [
   {
    "when": "before",
@@ -57,13 +58,13 @@
   }
  ],
  "question": {
-  "en": "When will it light up again?",
-  "pt": "Quando ela vai se acender de novo?"
+  "en": "Do stars sleep?",
+  "pt": "Estrela dorme?"
  },
  "how": [
   {
-   "en": "The star is AL Mon. It is an old red star that swells and shrinks, over and over. The cycle takes about 247 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 12.1 to 15.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
-   "pt": "A estrela é AL Mon. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 247 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 12,1 à 15,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
+   "en": "Almost: this one spends months faint, and then it lights up again, about every eight months. The star is AL Mon. It is an old red star that swells and shrinks, over and over. The cycle takes about 247 days. It was already known: VSX, the list of variable stars kept by the AAVSO, gives it from magnitude 12.1 to 15.6. A smaller number is a brighter star, and 5 magnitudes are 100 times the light.",
+   "pt": "Quase: esta passa meses fraquinha e depois se acende de novo, mais ou menos de oito em oito meses. A estrela é AL Mon. É uma estrela velha e vermelha, que incha e encolhe, sempre de novo. O ciclo leva cerca de 247 dias. Ela já era conhecida: a VSX, a lista de estrelas variáveis mantida pela AAVSO, dá a ela da magnitude 12,1 à 15,6. Número menor é estrela mais forte, e 5 magnitudes são 100 vezes a luz."
   },
   {
    "en": "In all three photos, the circle shows the same place, the middle of the photo, about 4 times larger. The two old photos are glass plates from Harvard, taken with the same camera. On 15 December 1939, plate mf27231: not seen, on a plate that reaches magnitude 17.0. On 9 March 1948, plate mf36991: magnitude 14.3. The numbers are from DASCH, the project that scanned the plates.",

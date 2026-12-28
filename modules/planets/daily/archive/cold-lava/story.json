@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2000-12-29",
+   "phrase": {
+    "en": "This is Jupiter seen from the side, with its stripes.",
+    "pt": "Este é Júpiter visto de lado, com as listras dele."
+   },
+   "alt": {
+    "en": "Half of Jupiter lit by the Sun, with brown and white stripes and an oval spot.",
+    "pt": "Metade de Júpiter iluminada pelo Sol, com listras marrons e brancas e uma mancha oval."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA04866",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-02-02",
+   "phrase": {
+    "en": "Seen from below, the stripes end and the swirls begin.",
+    "pt": "Visto por baixo, as listras acabam e começam os redemoinhos."
+   },
+   "alt": {
+    "en": "The south pole of Jupiter, gray and blue, full of round storms.",
+    "pt": "O polo sul de Júpiter, cinza e azulado, cheio de tempestades redondas."
+   },
+   "source": {
+    "name": "NASA Juno",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA21381",
+    "credit": "Enhanced image by Roman Tkachenko (CC-BY) based on images provided courtesy of NASA/JPL-Caltech/SwRI/MSSS"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2017-02-02",
+   "phrase": {
+    "en": "And this is the north pole, in a photo of heat.",
+    "pt": "E este é o polo norte, em uma foto de calor."
+   },
+   "alt": {
+    "en": "Red, orange and black swirls that look like lava.",
+    "pt": "Redemoinhos vermelhos, laranja e pretos que parecem lava."
+   },
+   "source": {
+    "name": "NASA Juno",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA22335",
+    "credit": "NASA/JPL-Caltech/SwRI/ASI/INAF/JIRAM"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this lava, or is it clouds?",
+  "pt": "Isto é lava ou são nuvens?"
+ },
+ "how": [
+  {
+   "en": "They are clouds, and they are colder than ice. The camera saw heat, not light, and the colors were chosen: yellow is less cold, dark red is very cold. Even the yellow is about 13 degrees below zero.",
+   "pt": "São nuvens, e são mais frias que gelo. A câmera viu calor, e não luz, e as cores foram escolhidas: amarelo é menos frio, vermelho escuro é muito frio. Até o amarelo está a uns 13 graus abaixo de zero."
+  },
+  {
+   "en": "At the north pole of Jupiter there is one giant storm in the middle and eight others around it. We show a piece of the photo, so some of them are outside.",
+   "pt": "No polo norte de Júpiter há uma tempestade gigante no meio e outras oito em volta. Nós mostramos um pedaço da foto, então algumas ficaram de fora."
+  },
+  {
+   "en": "The three photos are real, from two NASA spacecraft. The last one joins several photos taken by Juno. The colors of the second one were made stronger by its author. We only cut them.",
+   "pt": "As três fotos são reais, de duas naves da NASA. A última junta várias fotos tiradas pela Juno. As cores da segunda foram reforçadas pelo autor dela. Nós só cortamos."
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "crossings",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016-05-09",
+   "phrase": {
+    "en": "There is a planet in this photo of the Sun. Can you find it?",
+    "pt": "Há um planeta nesta foto do Sol. Você acha?"
+   },
+   "alt": {
+    "en": "The whole Sun, orange, with a few dark marks and a tiny round dot below.",
+    "pt": "O Sol inteiro, laranja, com algumas marcas escuras e um pontinho redondo embaixo."
+   },
+   "source": {
+    "name": "NASA/Bill Ingalls",
+    "url": "https://images.nasa.gov/details/NHQ201605090002",
+    "credit": "NASA/Bill Ingalls"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2016-05-09",
+   "phrase": {
+    "en": "On that day, a satellite followed the dot from one side to the other.",
+    "pt": "Nesse dia, um satélite seguiu o pontinho de um lado ao outro."
+   },
+   "alt": {
+    "en": "A row of small black dots crosses the yellow Sun, like a seam.",
+    "pt": "Uma fila de bolinhas pretas atravessa o Sol amarelo, como uma costura."
+   },
+   "source": {
+    "name": "NASA SDO",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000343",
+    "credit": "NASA's Goddard Space Flight Center/SDO/Genna Duberstein"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2019-11-11",
+   "phrase": {
+    "en": "It passed again in 2019. The next time is only in 2032.",
+    "pt": "Ele passou de novo em 2019. A próxima vez é só em 2032."
+   },
+   "alt": {
+    "en": "The whole Sun, orange, with one tiny black dot near the middle.",
+    "pt": "O Sol inteiro, laranja, com um pontinho preto perto do meio."
+   },
+   "source": {
+    "name": "NASA/Bill Ingalls",
+    "url": "https://images.nasa.gov/details/NHQ201911110006",
+    "credit": "NASA/Bill Ingalls"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who sewed the Sun?",
+  "pt": "Quem costurou o Sol?"
+ },
+ "how": [
+  {
+   "en": "Mercury, the smallest planet. Each dot of the seam is Mercury, passing in front of the Sun. It took seven and a half hours to cross, and the photo in the middle joins many photos of the same day.",
+   "pt": "Mercúrio, o menor dos planetas. Cada bolinha da costura é Mercúrio, passando na frente do Sol. Ele levou sete horas e meia para atravessar, e a foto do meio junta muitas fotos do mesmo dia."
+  },
+  {
+   "en": "This happens only about 13 times in 100 years. The other dark marks are spots of the Sun itself: they are not round like the planet.",
+   "pt": "Isso acontece só umas 13 vezes em 100 anos. As outras marcas escuras são manchas do próprio Sol: elas não são redondas como o planeta."
+  },
+  {
+   "en": "The photos are real, from NASA. Never look at the Sun with your eyes alone. We only cut the photos.",
+   "pt": "As fotos são reais, da NASA. Nunca olhe para o Sol só com os olhos. Nós só cortamos as fotos."
+  }
+ ]
+}

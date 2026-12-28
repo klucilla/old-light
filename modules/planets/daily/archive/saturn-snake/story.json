@@ -1,0 +1,78 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2010-12-05",
+   "phrase": {
+    "en": "It was only a white dot on the edge of the shadow.",
+    "pt": "Era só um pontinho branco na beira da sombra."
+   },
+   "alt": {
+    "en": "Saturn, yellow and calm, half in the dark.",
+    "pt": "Saturno, amarelo e calmo, metade no escuro."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA14905",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2011-02-25",
+   "phrase": {
+    "en": "Less than three months later, it went around the whole planet.",
+    "pt": "Menos de três meses depois, ela dava a volta no planeta."
+   },
+   "alt": {
+    "en": "A white and curly band of clouds crosses the yellow face of Saturn.",
+    "pt": "Uma faixa de nuvens branca e enrolada atravessa o rosto amarelo de Saturno."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA12826",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2011-08-12",
+   "phrase": {
+    "en": "Six months later, the head was gone. Only the tail was left.",
+    "pt": "Seis meses depois, a cabeça tinha sumido. Só sobrou a cauda."
+   },
+   "alt": {
+    "en": "Saturn with a wide band of mixed white clouds in the north.",
+    "pt": "Saturno com uma faixa larga de nuvens brancas misturadas no norte."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA14905",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this snake around Saturn?",
+  "pt": "Que cobra é essa em volta de Saturno?"
+ },
+ "how": [
+  {
+   "en": "A storm. It started small in December 2010 and grew so much that its tail went around Saturn and met its own head.",
+   "pt": "Uma tempestade. Ela começou pequena em dezembro de 2010 e cresceu tanto que a cauda deu a volta em Saturno e encontrou a própria cabeça."
+  },
+  {
+   "en": "Huge storms like this one had been seen on Saturn before, about once in each trip around the Sun, which takes almost 30 years. This one came earlier than usual.",
+   "pt": "Tempestades enormes como esta já tinham sido vistas em Saturno, mais ou menos uma em cada volta no Sol, que leva quase 30 anos. Esta veio antes da hora."
+  },
+  {
+   "en": "The photos are real, from the Cassini spacecraft, in colors close to what the eye would see. The thin line is the rings, seen from the side, and the dark stripes are their shadow. We only cut the photos.",
+   "pt": "As fotos são reais, da nave Cassini, em cores próximas do que o olho veria. A linha fina são os anéis, vistos de lado, e as faixas escuras são a sombra deles. Nós só cortamos as fotos."
+  }
+ ]
+}

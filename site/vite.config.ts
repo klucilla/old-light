@@ -20,6 +20,9 @@ const fontsFirst = (): Plugin => ({
   },
 });
 
+/** The small server of "Adopt an asteroid". It is a public address, not a key. Only the built site asks it, and the page works without it. */
+if (process.argv.includes('build')) process.env.VITE_ADOPT_API ??= 'https://old-light-adopt.old-light.workers.dev';
+
 export default defineConfig({
   base: '/',
   plugins: [pages(), fontsFirst()],

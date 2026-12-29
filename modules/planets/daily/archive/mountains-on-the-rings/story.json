@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2009-07-26",
+   "phrase": {
+    "en": "Look at the shadows, like teeth, under the bright edge.",
+    "pt": "Olhe as sombras, como dentes, embaixo da beirada clara."
+   },
+   "alt": {
+    "en": "Gray rings with a bright rough edge and pointed shadows.",
+    "pt": "Anéis cinza com uma beirada clara e áspera e sombras pontudas."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA11668",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2009-08-12",
+   "phrase": {
+    "en": "Those days, the Sun lit the rings almost from the side.",
+    "pt": "Naqueles dias, o Sol iluminava os anéis quase de lado."
+   },
+   "alt": {
+    "en": "Saturn half in the dark, with dim golden rings.",
+    "pt": "Saturno metade no escuro, com anéis dourados apagados."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA11667",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-08-19",
+   "phrase": {
+    "en": "Two photos, three days apart. The mountains are on the bright edge.",
+    "pt": "Duas fotos, com três dias entre elas. As montanhas ficam na beirada clara."
+   },
+   "alt": {
+    "en": "Two photos side by side: curved gray rings with a bright rough edge.",
+    "pt": "Duas fotos lado a lado: anéis cinza em curva com uma beirada clara e áspera."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA12796",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Are there mountains on the rings of Saturn?",
+  "pt": "Tem montanha nos anéis de Saturno?"
+ },
+ "how": [
+  {
+   "en": "There are, but not of rock. They are piles of pieces of the ring, thrown up. Some are 2.5 kilometers tall! And the ring itself is thin: in most places, only about 10 meters, like a house of three floors.",
+   "pt": "Tem, mas não de pedra inteira. São montes de pedaços do anel, jogados para cima. Alguns têm 2,5 quilômetros de altura! E o anel é fino: em quase todo lugar, só uns 10 metros, como uma casa de três andares."
+  },
+  {
+   "en": "Who throws them? Scientists think that there are big blocks hidden in that edge. The small pieces hit them and splash up, like water on a stone.",
+   "pt": "Quem joga? Os cientistas acham que há blocos grandes escondidos naquela beirada. Os pedaços pequenos batem neles e espirram para cima, como água em uma pedra."
+  },
+  {
+   "en": "We only see the mountains because of the shadows. At the end of the day, your shadow gets long. On Saturn, that light from the side comes only once in about 15 years. The photos are real, from the Cassini spacecraft, and we only cut them. In the second one, NASA made the rings brighter, so that we could see them.",
+   "pt": "Só dá para ver as montanhas por causa das sombras. No fim da tarde, a sua sombra fica comprida. Em Saturno, essa luz de lado só vem uma vez a cada 15 anos, mais ou menos. As fotos são reais, da nave Cassini, e nós só cortamos. Na segunda, a NASA clareou os anéis para a gente conseguir ver."
+  }
+ ]
+}

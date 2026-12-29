@@ -1,1 +1,23 @@
 date,claim,catalog,planet,name_in_catalog,column,listed,now,right,outcome
+2026-12-29,planets-single-cells,Exoplanet.eu,TOI-2379 b,TOI-2379 b,k,10002.0,1002.5,1002,now as in the paper
+2026-12-29,planets-single-cells,Exoplanet.eu,TOI-402 Ab,TOI-402 Ab,temp_calculated,3109.0,1006.0,1006,now as in the paper
+2026-12-29,planets-single-cells,Exoplanet.eu,HIP 41378 b,HIP 41378 b,radius,0.054,0.232,0.2315,now as in the paper
+2026-12-29,planets-single-cells,Exoplanet.eu,V1298 Tau c,K2-309 Ac,radius,0.0428,0.4505,0.45,now as in the paper
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J0933-5828 b,2MASS J0933-5828 b,angular_distance,0.00035,,0.006585,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J0323-4542 b,2MASS J0323-4542 b,angular_distance,0.000425,,0.008045,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J0844-4814 b,2MASS J0844-4814 b,angular_distance,0.000617,,0.007944,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J2041-0326 b,2MASS J2041-0326 b,angular_distance,0.000838,,0.01194,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,G 145-23 b,G 145-23 b,angular_distance,0.00011,,0.008925,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J1653-5741 b,2MASS J1653-5741 b,angular_distance,0.000127,,0.01617,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,UCAC4 042-004661 b,UCAC4 042-004661 b,angular_distance,0.000134,,0.01923,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,HD 43920 Bb,HD 43920 Bb,angular_distance,0.00014,,0.02143,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,L 83-26 b,L 83-26 b,angular_distance,0.000148,,0.0187,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J1926-1045 b,2MASS J1926-1045 b,angular_distance,0.0021,,0.01599,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,L 386-14 b,L 386-14 b,angular_distance,0.0027,,0.0336,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,2MASS J2057+1406 b,2MASS J2057+1406 b,angular_distance,0.00037,,0.00681,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,HIP 105707 b,HIP 105707 b,angular_distance,0.00091,,0.02661,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,TYC 198-493-1 b,TYC 198-493-1 b,angular_distance,0.00122,,0.01955,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,HIP 60865 b,HIP 60865 b,angular_distance,0.00098,,0.0154,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,TYC 4998-437-1 b,TYC 4998-437-1 b,angular_distance,0.0004,,0.009745,emptied
+2026-12-29,planets-eu-wobble-angle,Exoplanet.eu,HD 30246 b,HD 30246 b,angular_distance,0.0016,,0.04095,emptied
+2026-12-29,planets-eu-gravity-units,Exoplanet.eu,TIC 65910228 b,TIC 65910228 b,log_g,95.0,95.1,3.977,changed to something else

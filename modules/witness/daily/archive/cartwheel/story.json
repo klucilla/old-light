@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2014-08",
+   "phrase": {
+    "en": "A wheel of stars in the sky.",
+    "pt": "Uma roda de estrelas no céu."
+   },
+   "alt": {
+    "en": "A big blue ring of stars, like a wheel, with a small golden ring inside.",
+    "pt": "Um grande anel azul de estrelas, como uma roda, com um anel dourado pequeno dentro."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2210a/",
+    "credit": "ESO/Inserra et al., Amram et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-12",
+   "phrase": {
+    "en": "A new light on the wheel: at the bottom, on the left.",
+    "pt": "Uma luz nova na roda: embaixo, à esquerda."
+   },
+   "alt": {
+    "en": "The same blue ring, and now a strong white dot on its lower left edge.",
+    "pt": "O mesmo anel azul, e agora um ponto branco forte na beirada de baixo, à esquerda."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2210a/",
+    "credit": "ESO/Inserra et al., Amram et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-06",
+   "phrase": {
+    "en": "Webb came to photograph the wheel, and caught the light too.",
+    "pt": "O Webb veio fotografar a roda, e pegou a luz também."
+   },
+   "alt": {
+    "en": "A piece of the wheel in red and blue, made of thousands of stars. A thin ring marks a small bright dot on the edge.",
+    "pt": "Um pedaço da roda em vermelho e azul, feito de milhares de estrelas. Um anel fino marca um pontinho brilhante na beirada."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2211a/",
+    "credit": "NASA, ESA, CSA, STScI (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, made smaller, and with a ring drawn by us)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What changed in this wheel?",
+  "pt": "O que mudou nesta roda?"
+ },
+ "how": [
+  {
+   "en": "A star blew up on its edge. It was first seen on 23 November 2021, by a robot that sweeps the sky looking for asteroids. In the first photo, seven years older, there is nothing in that place but the blue edge of the wheel.",
+   "pt": "Uma estrela explodiu na beirada. Quem viu primeiro foi um robô que varre o céu atrás de asteroides, em 23 de novembro de 2021. Na primeira foto, sete anos mais velha, só existe a beirada azul da roda naquele lugar."
+  },
+  {
+   "en": "Half a year later, the Webb telescope photographed this galaxy, to make one of its first pictures. The explosion was still shining there, and entered the photo by chance. It showed warm dust around the star, and became a study: https://arxiv.org/abs/2210.06499",
+   "pt": "Meio ano depois, o telescópio Webb fotografou esta galáxia, para fazer uma das suas primeiras imagens. A explosão ainda brilhava ali, e entrou na foto por acaso. Ela mostrou poeira quente em volta da estrela, e virou um estudo: https://arxiv.org/abs/2210.06499"
+  },
+  {
+   "en": "Why a wheel? A smaller galaxy passed right through the middle of this one, long ago. The hit spread like the ring that a stone makes in water, and new stars were born on it.",
+   "pt": "Por que uma roda? Uma galáxia menor passou bem no meio desta, muito tempo atrás. A batida se espalhou como o anel que uma pedra faz na água, e estrelas novas nasceram nele."
+  },
+  {
+   "en": "The galaxy is the Cartwheel, about 500 million light-years away, and the explosion is SN 2021afdx. The Webb photo shows only a piece, and is a little turned. The place of the dot comes from three stars that are in both photos, and the ring is ours. The colors of Webb stand for light that our eyes cannot see.",
+   "pt": "A galáxia é a Roda de Carroça, a uns 500 milhões de anos-luz, e a explosão é a SN 2021afdx. A foto do Webb mostra só um pedaço, e está um pouco girada. O lugar do ponto vem de três estrelas que estão nas duas fotos, e o anel é nosso. As cores do Webb representam uma luz que os nossos olhos não veem."
+  }
+ ]
+}

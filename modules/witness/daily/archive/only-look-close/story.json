@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "noticed-by-volunteers",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2012-06-14",
+   "phrase": {
+    "en": "One galaxy in front of the other. Between them, an enormous emptiness.",
+    "pt": "Uma galáxia na frente da outra. Entre elas, um vazio enorme."
+   },
+   "alt": {
+    "en": "A round bluish spiral galaxy exactly in front of another one, long and tilted, on a sky full of stars.",
+    "pt": "Uma galáxia espiral redonda e azulada, bem na frente de outra, comprida e inclinada, num céu cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1208a/",
+    "credit": "NASA, ESA, the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, and W. Keel (University of Alabama) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-09-05",
+   "phrase": {
+    "en": "It looks like a crash. It is probably only a coincidence.",
+    "pt": "Parece uma batida. Provavelmente é só coincidência."
+   },
+   "alt": {
+    "en": "Two golden spiral galaxies, one over the edge of the other, like two glued snail shells.",
+    "pt": "Duas galáxias espirais douradas, uma por cima da beirada da outra, como dois caracóis grudados."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2236a/",
+    "credit": "ESA/Hubble & NASA, W. Keel, Dark Energy Survey/DOE/FNAL/NOIRLab/NSF/AURA, SDSS (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-09-05",
+   "phrase": {
+    "en": "The same two, in the middle, from afar. Who would notice them?",
+    "pt": "As mesmas duas, no meio, vistas de longe. Quem ia reparar nelas?"
+   },
+   "alt": {
+    "en": "Dark sky sprinkled with tiny galaxies of many colors. In the center, the two golden ones together look like a small smudge.",
+    "pt": "Céu escuro salpicado de galáxias minúsculas de várias cores. No centro, as duas douradas juntas parecem uma manchinha."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2236a/",
+    "credit": "ESA/Hubble & NASA, W. Keel, Dark Energy Survey/DOE/FNAL/NOIRLab/NSF/AURA, SDSS (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Are these two galaxies crashing into each other?",
+  "pt": "Estas duas galáxias estão batendo uma na outra?"
+ },
+ "how": [
+  {
+   "en": "Probably not. Seen from here, one is in front of the other, like a person who seems to hold the Moon between two fingers. The two golden ones are more than a billion light-years from us.",
+   "pt": "Provavelmente não. Vistas daqui, uma está na frente da outra, como quem parece segurar a Lua entre dois dedos. As duas douradas ficam a mais de um bilhão de anos-luz de nós."
+  },
+  {
+   "en": "How can one tell? When two galaxies crash, they pull each other out of shape. In the first pair, one is a little crooked, but the way they move shows that they never met: tens of millions of light-years separate them.",
+   "pt": "Como dá para saber? Quando duas galáxias batem, uma entorta a outra. No primeiro par, uma está um pouco torta, mas o jeito como elas se movem mostra que nunca se encontraram: dezenas de milhões de anos-luz separam as duas."
+  },
+  {
+   "en": "The golden pair is one of the favorites of a project in which hundreds of thousands of volunteers sort photos of galaxies taken by robot telescopes. Often they are the first people ever to look at a galaxy that was already in the photo. The public voted on which ones Hubble should photograph.",
+   "pt": "O par dourado é um dos destaques de um projeto em que centenas de milhares de pessoas voluntárias separam fotos de galáxias, feitas por telescópios robôs. Muitas vezes, elas são as primeiras a olhar para uma galáxia que já estava na foto. O público votou em quais o Hubble devia fotografar."
+  },
+  {
+   "en": "The first pair was photographed for another study. The last two pictures are the same photo, from near and from afar. The dates are the ones when they were published: the pages do not say on which day Hubble took each one.",
+   "pt": "O primeiro par foi fotografado para outro estudo. As duas últimas imagens são a mesma foto, de perto e de longe. As datas são as da publicação: as páginas não dizem em que dia o Hubble tirou cada uma."
+  }
+ ]
+}

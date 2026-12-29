@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1986",
+   "phrase": {
+    "en": "In the middle, a small galaxy lost among the stars. Nothing new there.",
+    "pt": "No meio, uma galáxia pequena, perdida entre estrelas. Nada de novo ali."
+   },
+   "alt": {
+    "en": "A sky full of stars, with a small white spiral galaxy in the middle.",
+    "pt": "Um céu cheio de estrelas, com uma galáxia espiral branca e pequena no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2018c/",
+    "credit": "ESA/Hubble, Digitized Sky Survey 2. Acknowledgement: Davide De Martin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2018",
+   "phrase": {
+    "en": "Three decades later, a blue lamp shines at its left edge.",
+    "pt": "Três décadas depois, uma lâmpada azul brilha na ponta esquerda."
+   },
+   "alt": {
+    "en": "A big spiral galaxy seen from the front. A bright blue star shines at its left edge.",
+    "pt": "Uma galáxia espiral grande, vista de frente. Uma estrela azul e forte brilha na ponta esquerda."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2018b/",
+    "credit": "ESA/Hubble & NASA, A. Riess and the SH0ES team. Acknowledgment: Mahdi Zamani (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2018",
+   "phrase": {
+    "en": "Closer: one single star, brighter than any other in its galaxy.",
+    "pt": "Mais de perto: uma estrela só, mais forte que qualquer outra da galáxia."
+   },
+   "alt": {
+    "en": "A blue star with long rays, among thousands of tiny blue and orange stars.",
+    "pt": "Uma estrela azul com raios compridos, entre milhares de estrelinhas azuis e alaranjadas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2018a/",
+    "credit": "ESA/Hubble & NASA, A. Riess and the SH0ES team. Acknowledgment: Mahdi Zamani (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this blue lamp at the edge of the galaxy?",
+  "pt": "O que é esta lâmpada azul na ponta da galáxia?"
+ },
+ "how": [
+  {
+   "en": "It is a star blowing up. It was a small dead star that pulled gas from its neighbor. When it got too heavy, it exploded all at once. At its strongest, an explosion like this one shines like 5 billion suns.",
+   "pt": "É uma estrela explodindo. Era uma estrela morta e pequena, que puxava gás da vizinha. Quando ficou pesada demais, explodiu de uma vez. No auge, uma explosão como esta brilha como 5 bilhões de sóis."
+  },
+  {
+   "en": "It was first seen in the middle of January 2018. In February, the Hubble telescope began to photograph it, and followed it for a year, until it faded away.",
+   "pt": "Ela foi vista pela primeira vez no meio de janeiro de 2018. Em fevereiro, o telescópio Hubble começou a fotografá-la, e acompanhou durante um ano, até ela sumir."
+  },
+  {
+   "en": "Explosions of this kind reach almost the same strength. So they work as a measuring tape: the weaker one looks, the farther it is. This one is 70 million light-years away, in the galaxy NGC 2525. Its name is SN 2018gv.",
+   "pt": "Explosões desse tipo chegam quase à mesma força. Por isso servem de fita métrica: quanto mais fraca parece, mais longe está. Esta fica a 70 milhões de anos-luz, na galáxia NGC 2525. O nome dela é SN 2018gv."
+  },
+  {
+   "en": "The first photo was made with old glass plates. In the public archive, the ones of this point of the sky are from 1984, 1985 and 1986. It shows a much bigger piece of the sky, and it is turned another way. The pages of the other two do not give the date: the year comes from the text of ESA that goes with them.",
+   "pt": "A primeira foto foi feita com chapas de vidro antigas. No arquivo público, as deste ponto do céu são de 1984, 1985 e 1986. Ela mostra um pedaço de céu muito maior, e está virada para outro lado. As páginas das outras duas não dizem a data: o ano vem do texto da ESA que acompanha as fotos."
+  }
+ ]
+}

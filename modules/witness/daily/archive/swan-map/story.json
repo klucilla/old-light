@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "crash-of-stars",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1670-07-25",
+   "phrase": {
+    "en": "Someone drew a new star below the head of the swan.",
+    "pt": "Alguém desenhou uma estrela nova embaixo da cabeça do cisne."
+   },
+   "alt": {
+    "en": "An old ink drawing of a swan with open wings, covered with stars. A small red circle marks one below its head.",
+    "pt": "Um desenho antigo, a tinta, de um cisne de asas abertas, coberto de estrelas. Um círculo vermelho pequeno marca uma embaixo da cabeça."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1511a/",
+    "credit": "Royal Society (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1996",
+   "phrase": {
+    "en": "The same place, three centuries later. Where did it go?",
+    "pt": "O mesmo lugar, três séculos depois. Cadê ela?"
+   },
+   "alt": {
+    "en": "Thousands of small white and orange stars on a dark sky.",
+    "pt": "Milhares de estrelas pequenas, brancas e alaranjadas, num céu escuro."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1511d/",
+    "credit": "ESO/Digitized Sky Survey 2. Acknowledgement: Davide De Martin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015",
+   "phrase": {
+    "en": "It was in the middle, hidden: what is left of two stars that crashed.",
+    "pt": "Estava no meio, escondido: o que sobrou de duas estrelas que bateram."
+   },
+   "alt": {
+    "en": "A blue cloud shaped like an hourglass, with an orange and yellow heart, among blue stars.",
+    "pt": "Uma nuvem azul em forma de ampulheta, com o coração laranja e amarelo, entre estrelas azuis."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1511b/",
+    "credit": "ESO/T. Kamiński (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What was the new star of this old map?",
+  "pt": "O que era a estrela nova deste mapa antigo?"
+ },
+ "how": [
+  {
+   "en": "It was two stars that crashed and became one. Nobody could know that in 1670. The astronomer Hevelius only saw a new light, bright enough to be seen without a telescope, and drew its place below the head of the Swan.",
+   "pt": "Eram duas estrelas que bateram e viraram uma só. Em 1670 ninguém podia saber disso. O astrônomo Hevelius só viu uma luz nova, forte o bastante para ser vista sem telescópio, e desenhou o lugar dela embaixo da cabeça do Cisne."
+  },
+  {
+   "en": "The light changed for two years. It went out and came back twice, and then was gone for good. A faint cloud was found at the place only in the 1980s. In 2015, a team measured the gas around it: there was too much of it, and of the wrong kind, for a common exploding star.",
+   "pt": "A luz mudou durante dois anos. Sumiu e voltou duas vezes, e depois sumiu de vez. Só nos anos 1980 acharam uma nuvem fraca no lugar. Em 2015, uma equipe mediu o gás em volta: era gás demais, e do tipo errado, para uma explosão comum de estrela."
+  },
+  {
+   "en": "A crash of two stars explains it best. Which two they were is still being studied: a paper of 2024 says that one was a red giant and the other a small dead star. The place is called CK Vulpeculae.",
+   "pt": "Uma batida de duas estrelas é o que melhor explica. Quais eram as duas ainda está em estudo: um artigo de 2024 diz que uma era uma gigante vermelha e a outra, uma estrela morta e pequena. O lugar se chama CK Vulpeculae."
+  },
+  {
+   "en": "The day is written on the map itself. The red circle comes from the image of ESO. The second photo was made with old glass plates. In the public archive, the ones of this point of the sky are from 1990, 1992 and 1996. In the last one, blue is common light, and yellow and red are maps of dust and gas that our eyes do not see. It was published in 2015, and it shows a much smaller piece of the sky.",
+   "pt": "O dia está escrito no próprio mapa. O círculo vermelho já vem na imagem do ESO. A segunda foto foi feita com chapas de vidro antigas. No arquivo público, as deste ponto do céu são de 1990, 1992 e 1996. Na última, o azul é luz comum, e o amarelo e o vermelho são mapas de poeira e gás que os nossos olhos não veem. Ela foi publicada em 2015 e mostra um pedaço bem menor do céu."
+  }
+ ]
+}

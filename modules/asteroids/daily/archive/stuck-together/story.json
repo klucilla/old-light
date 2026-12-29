@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "looks-like",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2019-01-01",
+   "phrase": {
+    "en": "A spacecraft passed by the farthest world that one had ever visited.",
+    "pt": "Uma nave passou pelo mundo mais distante que alguma já tinha visitado."
+   },
+   "alt": {
+    "en": "Two grey blurred balls, stuck to each other, on a black sky",
+    "pt": "Duas bolas cinza e borradas, grudadas uma na outra, num céu preto"
+   },
+   "source": {
+    "name": "NASA, New Horizons",
+    "url": "https://science.nasa.gov/resource/first-images-of-arrokoth-2014-mu69/",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2019-01-01",
+   "phrase": {
+    "en": "Minutes later, from closer, the seam was easier to see.",
+    "pt": "Minutos depois, mais de perto, a emenda aparecia melhor."
+   },
+   "alt": {
+    "en": "Two grey round worlds joined by a bright line",
+    "pt": "Dois mundos cinza e redondos, unidos por uma linha clara"
+   },
+   "source": {
+    "name": "NASA, New Horizons",
+    "url": "https://www.nasa.gov/missions/new-horizons-spacecraft-returns-its-sharpest-views-of-ultima-thule/",
+    "credit": "NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute, National Optical Astronomy Observatory"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2019-01-01",
+   "phrase": {
+    "en": "With the colours, it looks like two pieces of clay.",
+    "pt": "Com as cores, parece feito de duas bolotas de barro."
+   },
+   "alt": {
+    "en": "Two reddish balls stuck together, the small one on top of the large one",
+    "pt": "Duas bolas avermelhadas grudadas, a pequena em cima da grande"
+   },
+   "source": {
+    "name": "NASA, New Horizons",
+    "url": "https://science.nasa.gov/resource/enhanced-color-composite-image-of-kuiper-belt-object-arrokoth-2014-mu69/",
+    "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute/Roman Tkachenko"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who stuck these two balls together?",
+  "pt": "Quem grudou estas duas bolas?"
+ },
+ "how": [
+  {
+   "en": "Nobody. They were two worlds, one going around the other, closer and closer. One day they touched, so slowly that neither broke, and they stayed together.",
+   "pt": "Ninguém. Eram dois mundos, um dando voltas no outro, cada vez mais perto. Um dia se encostaram, tão devagar que nenhum quebrou, e ficaram juntos."
+  },
+  {
+   "en": "It is Arrokoth, a world of the Kuiper Belt, beyond Pluto. It is about 36 kilometres long. The New Horizons spacecraft passed by it on 1 January 2019. Seen from the side, it is flatter than it seems here.",
+   "pt": "É Arrokoth, um mundo do Cinturão de Kuiper, depois de Plutão. Tem uns 36 quilômetros de comprimento. A nave New Horizons passou por ele em 1º de janeiro de 2019. Visto de lado, ele é mais achatado do que parece aqui."
+  },
+  {
+   "en": "The first two photos were taken 30 minutes and 6 and a half minutes before the closest point. The last one joins the sharpest photos with the colours, which were made stronger. The first one was small, and we enlarged it. We only cut the photos and changed their size.",
+   "pt": "As duas primeiras fotos são de 30 minutos e de 6 minutos e meio antes do ponto mais perto. A última junta as fotos mais nítidas com as cores, que foram reforçadas. A primeira era pequena, e nós aumentamos. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022-10-06",
+   "phrase": {
+    "en": "Between the two lines, a star is exploding.",
+    "pt": "Entre os dois risquinhos, uma estrela está explodindo."
+   },
+   "alt": {
+    "en": "Three bright lights and, below them, a faint red galaxy. Two short white lines point to a small dot.",
+    "pt": "Três luzes fortes e, embaixo delas, uma galáxia vermelha e fraca. Dois risquinhos brancos apontam para um pontinho."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/potm2302b/",
+    "credit": "ESA/Webb, NASA & CSA, P. Kelly (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-10-06",
+   "phrase": {
+    "en": "The same galaxy, in the same photo. The explosion is already over.",
+    "pt": "A mesma galáxia, na mesma foto. A explosão já acabou."
+   },
+   "alt": {
+    "en": "A red spiral galaxy, bigger and clearer, between a glowing orange galaxy and a star with long spikes.",
+    "pt": "Uma galáxia espiral vermelha, maior e mais nítida, entre uma galáxia laranja e uma estrela com pontas compridas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/potm2302b/",
+    "credit": "ESA/Webb, NASA & CSA, P. Kelly (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-10-06",
+   "phrase": {
+    "en": "And here it is once more, almost two years later still.",
+    "pt": "E aqui está ela outra vez, quase dois anos mais tarde ainda."
+   },
+   "alt": {
+    "en": "The red spiral again, smaller, with a small star shining in front of it and an orange galaxy above.",
+    "pt": "A espiral vermelha de novo, menor, com uma estrelinha brilhando na frente e uma galáxia laranja em cima."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/potm2302b/",
+    "credit": "ESA/Webb, NASA & CSA, P. Kelly (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How can one photo show three different days?",
+  "pt": "Como uma foto só mostra três dias diferentes?"
+ },
+ "how": [
+  {
+   "en": "Between us and this galaxy there is a giant group of galaxies. It is so heavy that it bends the light, like a lens. The light of the galaxy behind reaches us by three paths, and we see it three times in the same photo.",
+   "pt": "Entre nós e esta galáxia existe um grupo gigante de galáxias. Ele é tão pesado que entorta a luz, como uma lente. A luz da galáxia de trás chega até nós por três caminhos, e nós a vemos três vezes na mesma foto."
+  },
+  {
+   "en": "The paths do not have the same length. The light of the first picture took the longest one, so it is late: it still shows the explosion. The second shows the galaxy about 320 days later, and the third about 1,000 days later than the first.",
+   "pt": "Os caminhos não têm o mesmo tamanho. A luz da primeira imagem pegou o mais comprido, e por isso está atrasada: ela ainda mostra a explosão. A segunda mostra a galáxia uns 320 dias depois, e a terceira, uns 1.000 dias depois da primeira."
+  },
+  {
+   "en": "Hubble saw the explosion first, in 2022. It is called AT 2022riv, and the group in front is RX J2129, about 3.2 billion light-years away. The page of ESA gives the three times. The day of the photo comes from the public archive of Webb.",
+   "pt": "O Hubble viu a explosão primeiro, em 2022. Ela se chama AT 2022riv, e o grupo da frente é o RX J2129, a uns 3,2 bilhões de anos-luz. A página da ESA dá os três tempos. O dia da foto vem do arquivo público do Webb."
+  },
+  {
+   "en": "The two short lines come from the original picture. The stars with spikes belong to our own galaxy, and are only in front. The colors stand for light that our eyes cannot see. We cut the three pieces from one photo.",
+   "pt": "Os dois risquinhos já vêm na imagem original. As estrelas com pontas são da nossa própria galáxia, e só estão na frente. As cores representam uma luz que os nossos olhos não veem. Nós cortamos os três pedaços de uma foto só."
+  }
+ ]
+}

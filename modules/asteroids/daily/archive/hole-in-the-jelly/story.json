@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "brought-home",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1999-02-07",
+   "phrase": {
+    "en": "A rocket left to catch dust from a comet.",
+    "pt": "Um foguete partiu para buscar poeira de um cometa."
+   },
+   "alt": {
+    "en": "A winding white trail of smoke in a blue sky, with people watching from the ground",
+    "pt": "Um rastro de fumaça branco e torto num céu azul, com pessoas olhando do chão"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-99pc0160",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2006-01",
+   "phrase": {
+    "en": "Seven years later, this came back: a clear block with a mark.",
+    "pt": "Sete anos depois, voltou isto: um bloco transparente com uma marca."
+   },
+   "alt": {
+    "en": "A clear bluish block in a metal frame, with a round white mark like a tuft of cotton",
+    "pt": "Um bloco transparente e azulado numa moldura de metal, com uma marca branca e redonda, como um tufo de algodão"
+   },
+   "source": {
+    "name": "NASA, Stardust",
+    "url": "https://images.nasa.gov/details/PIA03683",
+    "credit": "NASA/JSC"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2006-11-29",
+   "phrase": {
+    "en": "Months later, the screen of a microscope showed many spots.",
+    "pt": "Meses depois, a tela de um microscópio mostrava muitas manchas."
+   },
+   "alt": {
+    "en": "A computer screen showing dark round spots of many sizes on a pale background",
+    "pt": "Uma tela de computador com manchas escuras e redondas, de vários tamanhos, num fundo claro"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/ARC-2006-ACD06-0216-013",
+    "credit": "NASA/Eric James"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who made this hole in the jelly?",
+  "pt": "Quem furou esta gelatina?"
+ },
+ "how": [
+  {
+   "en": "A little grain of a comet. It hit so fast that it went in and left this mark. The block looks like jelly, but it is dry and very light. It was made to catch the grain without breaking it.",
+   "pt": "Um grãozinho de um cometa. Ele bateu tão depressa que entrou e deixou esta marca. O bloco parece gelatina, mas é seco e muito leve. Ele foi feito para segurar o grão sem quebrar."
+  },
+  {
+   "en": "The spacecraft was Stardust, of NASA. It passed through the cloud of the comet Wild 2 in January 2004 and dropped the capsule back on the Earth on 15 January 2006. It brought more than 10 thousand grains.",
+   "pt": "A nave era a Stardust, da NASA. Ela atravessou a nuvem do cometa Wild 2 em janeiro de 2004 e deixou a cápsula na Terra em 15 de janeiro de 2006. Trouxe mais de 10 mil grãos."
+  },
+  {
+   "en": "The material is called aerogel. The second photo was taken in Houston, hours after the capsule was delivered. Its caption says that the mark of the comet is at the upper right. There is more than one mark on that side, and we show the clearest. The third is from a laboratory in Berkeley, in California, where samples of the aerogel were being studied. The caption does not say what each spot is. We only cut the photos and changed their size.",
+   "pt": "O material se chama aerogel. A segunda foto foi tirada em Houston, horas depois da entrega da cápsula. A legenda diz que a marca do cometa está no alto, à direita. Desse lado tem mais de uma, e mostramos a mais nítida. A terceira é de um laboratório em Berkeley, na Califórnia, onde estudavam amostras do aerogel. A legenda não diz o que é cada mancha. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

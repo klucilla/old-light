@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1991",
+   "phrase": {
+    "en": "A galaxy seen from the side. No star out of place.",
+    "pt": "Uma galáxia vista de lado. Nenhuma estrela fora do lugar."
+   },
+   "alt": {
+    "en": "Old gray photo of a long and thin galaxy, seen almost from the side.",
+    "pt": "Foto antiga, em cinza, de uma galáxia comprida e fina, vista quase de lado."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0325a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2001",
+   "phrase": {
+    "en": "The arrow shows a star blowing up.",
+    "pt": "A seta mostra uma estrela explodindo."
+   },
+   "alt": {
+    "en": "The same galaxy, darker. An arrow points to a white star beside its bright middle.",
+    "pt": "A mesma galáxia, mais escura. Uma seta aponta uma estrela branca ao lado do meio brilhante."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0325a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2003-11",
+   "phrase": {
+    "en": "Two years later, one photo kept two explosions. Can you see them?",
+    "pt": "Dois anos depois, uma foto guardou duas explosões. Você consegue ver?"
+   },
+   "alt": {
+    "en": "A long golden galaxy with blue edges, on a black sky. Two small yellow rings mark two dots inside it.",
+    "pt": "Uma galáxia comprida, dourada, com bordas azuis, num céu preto. Dois anéis amarelos pequenos marcam dois pontos dentro dela."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/ngc1448-potw/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller, with two rings drawn by us)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can you find the two stars that blew up here?",
+  "pt": "Você acha as duas estrelas que explodiram aqui?"
+ },
+ "how": [
+  {
+   "en": "They are inside the two rings. In the ring near the middle there is a tiny blue dot: it is what was left of the light of the star that exploded in 2001. In the other ring there is a red dot: another star, which exploded in 2003.",
+   "pt": "Elas estão dentro dos dois anéis. No anel perto do meio há um pontinho azul: é o que restava da luz da estrela que explodiu em 2001. No outro anel há um ponto vermelho: outra estrela, que explodiu em 2003."
+  },
+  {
+   "en": "They fit in the same image because it joins photos made on several nights, from July 2002 to November 2003. The first explosion was already going out when the second one appeared.",
+   "pt": "Elas cabem na mesma imagem porque ela junta fotos feitas em várias noites, de julho de 2002 a novembro de 2003. A primeira explosão já estava se apagando quando a segunda apareceu."
+  },
+  {
+   "en": "At its strongest, one single star like these can shine as much as its whole galaxy. This one, NGC 1448, is 60 million light-years away, and another star had exploded there in 1983. These two are called SN 2001el and SN 2003hn.",
+   "pt": "No auge, uma única estrela destas pode brilhar tanto quanto a galáxia inteira. Esta, a NGC 1448, fica a 60 milhões de anos-luz, e outra estrela já tinha explodido ali em 1983. Estas duas se chamam SN 2001el e SN 2003hn."
+  },
+  {
+   "en": "The arrow and the name come from the original. The first two photos are mirrored in the original, so the galaxy looks reversed in the third. The page does not give their days: in the public archive, the old plates of this place are from 1976 to 1991, and we wrote the latest year. The page says that the second is from close to the strongest light of the explosion of 2001. We drew the two yellow rings.",
+   "pt": "A seta e o nome já vêm no original. As duas primeiras fotos estão espelhadas no original, por isso a galáxia parece invertida na terceira. A página não diz os dias delas: no arquivo público, as chapas antigas deste lugar são de 1976 a 1991, e pusemos o ano mais recente. A página conta que a segunda é de perto do auge da explosão de 2001. Nós desenhamos os dois anéis amarelos."
+  }
+ ]
+}

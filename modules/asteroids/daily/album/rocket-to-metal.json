@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2022-05-03",
+   "raw": "https://images-assets.nasa.gov/image/KSC-20220503-PH-ILW01_0062/KSC-20220503-PH-ILW01_0062~large.jpg",
+   "box": [
+    0.25,
+    0,
+    0.75,
+    1
+   ],
+   "phrase": {
+    "en": "They were getting a machine ready for a very long trip.",
+    "pt": "Estavam preparando uma máquina para uma viagem muito comprida."
+   },
+   "alt": {
+    "en": "A dark machine full of parts, held by a white frame, with a person in blue beside it",
+    "pt": "Uma máquina escura, cheia de peças, presa numa armação branca, com uma pessoa de azul ao lado"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-20220503-PH-ILW01_0062",
+    "credit": "NASA/Isaac Watson"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2023-10-13",
+   "raw": "https://images-assets.nasa.gov/image/NHQ202310130003/NHQ202310130003~orig.jpg",
+   "box": [
+    0.4,
+    0.02,
+    0.85,
+    0.98
+   ],
+   "phrase": {
+    "en": "The next year, it left on top of this rocket.",
+    "pt": "No ano seguinte, ela partiu na ponta deste foguete."
+   },
+   "alt": {
+    "en": "A tall white rocket leaving the ground, with fire and smoke",
+    "pt": "Um foguete branco e alto saindo do chão, com fogo e fumaça"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/NHQ202310130003",
+    "credit": "NASA/Aubrey Gemignani"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-05-03",
+   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia26/pia26750/PIA26750.jpg",
+   "box": [
+    0.02,
+    0,
+    0.96,
+    1
+   ],
+   "phrase": {
+    "en": "On the way, it took a photo of Mars, thin as a new moon.",
+    "pt": "No caminho, ela tirou esta foto de Marte, fininho como a Lua nova."
+   },
+   "alt": {
+    "en": "A bright yellow arc made of little squares, on a purple background",
+    "pt": "Um arco amarelo e brilhante feito de quadradinhos, num fundo roxo"
+   },
+   "source": {
+    "name": "NASA, Psyche",
+    "url": "https://science.nasa.gov/photojournal/nasas-psyche-mission-captures-mars-during-gravity-assist-approach/",
+    "credit": "NASA/JPL-Caltech/ASU"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where is this rocket going?",
+  "pt": "Aonde este foguete vai?"
+ },
+ "how": [
+  {
+   "en": "To a world that may have a lot of metal, floating between Mars and Jupiter. Nobody has ever seen one like it from close by. The trip takes almost six years.",
+   "pt": "Para um mundo que talvez tenha muito metal, flutuando entre Marte e Júpiter. Ninguém nunca viu um assim de perto. A viagem leva quase seis anos."
+  },
+  {
+   "en": "The world is the asteroid Psyche, and the spacecraft has the same name. It passed by Mars on 15 May 2026 to gain speed. NASA expects it to arrive in 2029.",
+   "pt": "O mundo é o asteroide Psyche, e a nave tem o mesmo nome. Ela passou por Marte em 15 de maio de 2026, para ganhar velocidade. A NASA espera que ela chegue em 2029."
+  },
+  {
+   "en": "The photo of Mars was taken from 4.8 million kilometres away. The little squares are the dots of the camera, and the colours were put in later, by computer. We only cut the photos and changed their size.",
+   "pt": "A foto de Marte foi tirada a 4,8 milhões de quilômetros de distância. Os quadradinhos são os pontos da câmera, e as cores foram postas depois, no computador. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

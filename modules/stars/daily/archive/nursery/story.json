@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995-03",
+   "phrase": {
+    "en": "In 1995, Hubble saw the heart of the cloud.",
+    "pt": "Em 1995, o Hubble viu o coração da nuvem."
+   },
+   "alt": {
+    "en": "A cloud like smoke, pale green in the middle and orange at the edges, with small stars.",
+    "pt": "Uma nuvem como fumaça, verde-clara no meio e laranja nas beiradas, com estrelinhas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo9545a/",
+    "credit": "NASA, ESA, C.R. O'Dell (Rice University), and S.K. Wong (Rice University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2005-04",
+   "phrase": {
+    "en": "Ten years later, it saw the whole cloud.",
+    "pt": "Dez anos depois, ele viu a nuvem inteira."
+   },
+   "alt": {
+    "en": "A huge cloud in pink, red and brown, open like a cave, with a very bright spot in the middle.",
+    "pt": "Uma nuvem enorme, rosa, vermelha e marrom, aberta como uma caverna, com um ponto muito claro no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0601a/",
+    "credit": "NASA, ESA, M. Robberto ( Space Telescope Science Institute/ESA) and the Hubble Space Telescope Orion Treasury Project Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-09",
+   "phrase": {
+    "en": "Webb went close to one edge of it.",
+    "pt": "O Webb chegou perto de uma beirada dela."
+   },
+   "alt": {
+    "en": "A wall of orange cloud crosses the photo, with blue mist on one side and two shining stars.",
+    "pt": "Uma parede de nuvem laranja atravessa a foto, com uma névoa azul de um lado e duas estrelas brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2315b/",
+    "credit": "ESA/Webb, NASA, CSA, M. Zamani (ESA/Webb), the PDRs4All ERS Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where are stars born?",
+  "pt": "Onde nascem as estrelas?"
+ },
+ "how": [
+  {
+   "en": "In here! This cloud is a nursery. The gas gathers in little heaps, the heaps squeeze themselves, and one day they light up: a star is born. In the second photo, the astronomers counted more than 3,000 stars.",
+   "pt": "Aqui dentro! Esta nuvem é um berçário. O gás se junta em montinhos, os montinhos vão se apertando, e um dia acendem: nasceu uma estrela. Na segunda foto, os astrônomos contaram mais de 3.000 estrelas."
+  },
+  {
+   "en": "You can find it on a clear night, without a telescope. Look for three stars in a row, the belt of the hunter Orion. Near them there is a small blurred dot: that is the nursery. It is about 1,500 light-years from here.",
+   "pt": "Dá para achar numa noite limpa, sem telescópio. Procure as Três Marias, o cinto do caçador Órion. Perto delas tem um pontinho meio borrado: é o berçário. Ele fica a uns 1.500 anos-luz daqui."
+  },
+  {
+   "en": "The first two photos are from the Hubble telescope. The first was put together with 45 photos, taken from January 1994 to March 1995. The second is from October 2004 to April 2005, with a little help from a telescope in Chile. The last one is from the Webb telescope, of September 2022, and shows only a small piece. Webb sees a kind of light that our eyes do not see. The teams chose the colours.",
+   "pt": "As duas primeiras fotos são do telescópio Hubble. A primeira foi montada com 45 fotos, feitas de janeiro de 1994 a março de 1995. A segunda é de outubro de 2004 a abril de 2005, com uma ajudinha de um telescópio no Chile. A última é do telescópio Webb, de setembro de 2022, e mostra só um pedacinho. O Webb vê um tipo de luz que o nosso olho não vê. As equipes escolheram as cores."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic0601/ and https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic0601/ e https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+  }
+ ]
+}

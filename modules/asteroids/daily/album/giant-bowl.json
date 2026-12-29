@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "listening",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2009-11-17",
+   "raw": "https://images-assets.nasa.gov/image/PIA13277/PIA13277~orig.jpg",
+   "box": [
+    0.2,
+    0,
+    0.78,
+    1
+   ],
+   "phrase": {
+    "en": "In the middle of a desert there is a huge white bowl.",
+    "pt": "No meio de um deserto tem uma tigela branca enorme."
+   },
+   "alt": {
+    "en": "A huge white dish antenna tilted to one side, under a blue sky",
+    "pt": "Uma antena branca enorme, em forma de prato, virada de lado, com céu azul"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA13277",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2014-06-08",
+   "raw": "https://images-assets.nasa.gov/image/PIA18412/PIA18412~orig.jpg",
+   "box": [
+    0,
+    0,
+    0.4,
+    1
+   ],
+   "phrase": {
+    "en": "It called out to a rock in space, and the echo drew the rock.",
+    "pt": "Ela gritou para uma pedra no espaço, e o eco desenhou a pedra."
+   },
+   "alt": {
+    "en": "Grey pictures of the same rock, with a small head, a big body and a dark hollow",
+    "pt": "Imagens cinza da mesma pedra, com uma cabeça pequena, um corpo grande e um buraco escuro"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA18412",
+    "credit": "NASA/JPL-Caltech/Arecibo Observatory/USRA/NSF"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2025-09",
+   "raw": "https://images-assets.nasa.gov/image/PIA26716/PIA26716~large.jpg",
+   "box": [
+    0,
+    0.3,
+    1,
+    1
+   ],
+   "phrase": {
+    "en": "At night, it points to the stars.",
+    "pt": "De noite, ela aponta para as estrelas."
+   },
+   "alt": {
+    "en": "A huge white dish antenna, lit up, pointing to a starry night sky",
+    "pt": "Uma antena branca enorme, em forma de prato, iluminada, apontando para o céu estrelado"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA26716",
+    "credit": "NASA/JPL-Caltech"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this giant bowl for?",
+  "pt": "Para que serve esta tigela gigante?"
+ },
+ "how": [
+  {
+   "en": "To shout and to listen. It sends a signal to a rock that is passing far away, and the signal comes back, like an echo. With the echo, people find out the shape of the rock without going there.",
+   "pt": "Para gritar e escutar. Ela manda um sinal para uma pedra que passa lá longe, e o sinal volta, como um eco. Com o eco, as pessoas descobrem a forma da pedra sem ir até lá."
+  },
+  {
+   "en": "It is an antenna 70 metres wide, at Goldstone, in the desert of California. It also talks to spacecraft that are far away. The echo in the second photo is from the asteroid 2014 HQ124, about 400 metres long. That day, this antenna called, and other giant antennas listened.",
+   "pt": "É uma antena de 70 metros de largura, em Goldstone, no deserto da Califórnia. Ela também conversa com naves que estão longe. O eco da segunda foto é do asteroide 2014 HQ124, de uns 400 metros de comprimento. Naquele dia, esta antena gritou, e outras antenas gigantes escutaram."
+  },
+  {
+   "en": "The echo is not a photo like the others: the picture was made with radio waves, by computer. We only cut the photos and changed their size.",
+   "pt": "O eco não é uma foto como as outras: a imagem foi feita com ondas de rádio, no computador. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

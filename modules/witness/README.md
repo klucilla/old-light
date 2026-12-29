@@ -44,6 +44,7 @@ uv sync
 uv run pytest                          # the answer key, offline
 uv run pytest -m live                  # the same question, asked to the archive now
 uv run python -X utf8 -m witness.archives   # asks the 54 archives that share the ObsTAP index
+uv run python -X utf8 -m witness.zfps test  # what the owner would ask the photometry service of ZTF. It sends nothing
 uv run python -X utf8 -m witness.build      # downloads the frames and draws the photos for the site
 uv run python -X utf8 -m witness.sky        # the 439 photos and the stars of the globe
 uv run python -X utf8 -m witness.examples   # the five other known cases of the parade
@@ -60,6 +61,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 | File | What it does |
 | --- | --- |
 | `witness/find.py` | The search: which photos cover this point, between two moments |
+| `witness/zfps.py` | The three candidates in the photometry service of ZTF: the request, which only the owner sends, and [the rule of the comparison](hunts/zfps-three.md) |
 | `witness/key.py` | What the papers say, with the DOI of each number |
 | `witness/irsa.py` | Questions and downloads, IRSA archive (ZTF) |
 | `witness/photos.py` | Puts frames on one grid and measures the star |
@@ -87,7 +89,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
 - Color photos of NGC 5253, NGC 2770 and NGC 6395: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
-- Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/), [ESO](https://www.eso.org/public/copyright/) and [NOIRLab](https://noirlab.edu/public/copyright/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
+- Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/), [ESO](https://www.eso.org/public/copyright/), [NOIRLab](https://noirlab.edu/public/copyright/) and [Spitzer](https://www.spitzer.caltech.edu/page/image-use-policy), whose photos came from the [image library of NASA](https://images.nasa.gov/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
 
 The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.
 
@@ -101,4 +103,5 @@ Read on 27 December 2026.
 - **Hubble:** STScI says its material may be freely used as in the public domain, with credit to NASA and STScI.
 - **Legacy Surveys:** [CC BY 4.0](https://www.legacysurvey.org/acknowledgment/). The credit has to be on the picture, word for word.
 - **ESA/Hubble, ESA/Webb and ESO**, read on 28 December 2026: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with the full credit in a clear place, and a note of what we changed.
+- **Spitzer**, read on 29 December 2026: [any use, without asking](https://www.spitzer.caltech.edu/page/image-use-policy), with the credit NASA/JPL-Caltech and without suggesting that they endorse us.
 - **Amateur photos:** none is copied here.

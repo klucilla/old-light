@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "years-after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1993-12-20",
+   "phrase": {
+    "en": "Loops of gas around a star that blew up. In the middle, the star does not show.",
+    "pt": "Laços de gás em volta de uma estrela que explodiu. No meio, a estrela não aparece."
+   },
+   "alt": {
+    "en": "Black and white picture: a thick white ring with a dark center, between two larger and incomplete loops.",
+    "pt": "Imagem em preto e branco: um anel branco e grosso, de centro escuro, entre dois laços maiores e incompletos."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso9401a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-02-27",
+   "phrase": {
+    "en": "Three telescopes together: a ring of pearls, and dust shining in the middle.",
+    "pt": "Três telescópios juntos: um anel de pérolas, e poeira brilhando no meio."
+   },
+   "alt": {
+    "en": "An orange glow surrounded by a ring of green dots and a purple halo, like an eye on a black background.",
+    "pt": "Um brilho laranja cercado por um anel de pontos verdes e um halo roxo, como um olho num fundo preto."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1709a/",
+    "credit": "ALMA: ESO/NAOJ/NRAO/A. Angelich Hubble: NASA, ESA, R. Kirshner (Harvard-Smithsonian Center for Astrophysics and Gordon and Betty Moore Foundation) and P. Challis (Harvard-Smithsonian Center for Astrophysics) Chandra: NASA/CXC/Penn State/K. Frank et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07-16",
+   "phrase": {
+    "en": "There it is: a small light in the exact center. Something is hidden there.",
+    "pt": "Aí está: uma luz pequena bem no centro. Tem alguma coisa escondida ali."
+   },
+   "alt": {
+    "en": "Blurred orange ring with a bright yellow and white spot in the center.",
+    "pt": "Anel laranja e desfocado, com uma mancha amarela e branca, bem clara, no centro."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2404a/",
+    "credit": "NASA, ESA, CSA, STScI, and C. Fransson (Stockholm University), M. Matsuura (Cardiff University), M. J. Barlow (University College London), P. J. Kavanagh (Maynooth University), J. Larsson (KTH Royal Institute of Technology) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is hiding in the middle of this explosion?",
+  "pt": "O que se esconde no meio desta explosão?"
+ },
+ "how": [
+  {
+   "en": "Most likely, the heart of the star. In 1987 a giant star blew up in a neighbor galaxy. When that happens, the center of the star is crushed and should become something tiny and very heavy: a neutron star or a black hole.",
+   "pt": "Muito provavelmente, o coração da estrela. Em 1987, uma estrela gigante explodiu numa galáxia vizinha. Quando isso acontece, o centro da estrela é esmagado e deve virar uma coisa minúscula e muito pesada: uma estrela de nêutrons ou um buraco negro."
+  },
+  {
+   "en": "There was a clue from the first day. About two hours before the light, three observatories on Earth felt a rain of neutrinos, particles that cross almost everything. It lasted a few seconds. But for decades nobody managed to see what had been left in the center.",
+   "pt": "Havia uma pista desde o primeiro dia. Umas duas horas antes da luz, três observatórios na Terra sentiram uma chuva de neutrinos, partículas que atravessam quase tudo. Ela durou poucos segundos. Mas, por décadas, ninguém conseguiu ver o que tinha ficado no centro."
+  },
+  {
+   "en": "In July 2022 the Webb telescope saw gas shining right in the middle, in a way that needs a very strong source of energy close by. The team thinks it is a neutron star. The object itself does not appear: what we see is the gas that it lights.",
+   "pt": "Em julho de 2022, o telescópio Webb viu gás brilhando bem no meio, de um jeito que pede uma fonte de energia muito forte por perto. A equipe acha que é uma estrela de nêutrons. O objeto em si não aparece: o que se vê é o gás que ele acende."
+  },
+  {
+   "en": "The colors were chosen by the teams, to show light that our eyes do not see. The first picture was made by a computer from two photos, to bring out the faint loops, and the gap at the top right is a star that was erased. The second joins photos from several dates: the day here is the one of publication.",
+   "pt": "As cores foram escolhidas pelas equipes, para mostrar luz que o nosso olho não vê. A primeira imagem foi feita em computador, com duas fotos, para realçar os laços fracos, e a falha no alto, à direita, é uma estrela que foi apagada. A segunda junta fotos de várias datas: o dia aqui é o da publicação."
+  }
+ ]
+}

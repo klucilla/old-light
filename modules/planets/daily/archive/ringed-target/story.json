@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1986-01-17",
+   "phrase": {
+    "en": "To our eyes, Uranus is a smooth ball, with nothing around it.",
+    "pt": "Para os nossos olhos, Urano é uma bola lisa, sem nada em volta."
+   },
+   "alt": {
+    "en": "A smooth, pale blue ball.",
+    "pt": "Uma bola lisa, de um azul bem claro."
+   },
+   "source": {
+    "name": "NASA Voyager 2",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00032",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2003-08",
+   "phrase": {
+    "en": "A telescope showed thin rings, standing up.",
+    "pt": "Um telescópio mostrou anéis finos, em pé."
+   },
+   "alt": {
+    "en": "Uranus with green and pink bands, and thin rings above and below it.",
+    "pt": "Urano com faixas verdes e rosadas, e anéis finos em cima e embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0405a/",
+    "credit": "NASA / ESA and Erich Karkoschka, University of Arizona"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-09-04",
+   "phrase": {
+    "en": "And the Webb telescope lit up all of them.",
+    "pt": "E o telescópio Webb acendeu todos eles."
+   },
+   "alt": {
+    "en": "A bright white and blue ball inside several shining rings.",
+    "pt": "Uma bola branca e azul dentro de vários anéis brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2332a/",
+    "credit": "NASA, ESA, CSA, STScI"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which planet is inside this target?",
+  "pt": "Que planeta está dentro deste alvo?"
+ },
+ "how": [
+  {
+   "en": "Uranus. It also has rings, but they are thin and dark, so almost nobody knows them. The Webb telescope sees a light that our eyes do not see, and in this light they shine.",
+   "pt": "Urano. Ele também tem anéis, mas são finos e escuros, então quase ninguém conhece. O telescópio Webb vê uma luz que os nossos olhos não veem, e nessa luz eles brilham."
+  },
+  {
+   "en": "It looks like a target because Uranus is lying down: it turns on its side. Here we are looking almost at the top of it, with the rings around.",
+   "pt": "Parece um alvo porque Urano é deitado: ele gira de lado. Aqui nós estamos olhando quase para o topo dele, com os anéis em volta."
+  },
+  {
+   "en": "The photos are real. In the first one, the colors are what the eye would see. In the second one, the space around the planet was made brighter to show the rings, and the colors are not the ones that the eye would see. In the last one, the light is infrared and the colors were chosen. The bright dots around are moons. We only cut them, and put black around the second one. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. Na primeira, as cores são as que o olho veria. Na segunda, o espaço em volta do planeta foi clareado para mostrar os anéis, e as cores não são as que o olho veria. Na última, a luz é infravermelha e as cores foram escolhidas. Os pontinhos brilhantes em volta são luas. Nós só cortamos, e pusemos preto em volta da segunda. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

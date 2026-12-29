@@ -26,7 +26,7 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 | TOI-2049 b | pl_ratror 1.49, Guenther et al. 2026 | 0.048. The planet has 1.485 Jupiter radii |
 | TOI-4427 b | pl_ratror 0.1073, same paper | 0.135 from the two sizes, 0.136 from the depth. The 0.1073 is also the value of TOI-2578 b, in the next column |
 | Kepler-539 b | pl_rvamp 132.3, Mancini et al. 2016 | About 38 m/s for 0.97 Jupiter masses |
-| HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.97. Trifonov et al. 2022 describe a typo in the same table, for HD 33142 c |
+| HD 99706 c | 5.69 Jupiter masses, Bryan et al. 2016 | About 0.96. Trifonov et al. 2022 suspect a typo in the same table, for HD 33142 c |
 
 **3. One value on the wrong row**
 

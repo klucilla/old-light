@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1979-03-04",
+   "phrase": {
+    "en": "The wide strip is the ring. The zigzags are stars: the spacecraft shook.",
+    "pt": "A faixa larga é o anel. Os zigue-zagues são estrelas: a nave balançava."
+   },
+   "alt": {
+    "en": "A wide pale strip on a gray sky, with small white zigzags.",
+    "pt": "Uma faixa larga e clara em um céu cinza, com pequenos zigue-zagues brancos."
+   },
+   "source": {
+    "name": "NASA Voyager 1",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA02251",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2016-08-27",
+   "phrase": {
+    "en": "Another spacecraft saw the ring from the inside, looking out.",
+    "pt": "Outra nave viu o anel de dentro para fora."
+   },
+   "alt": {
+    "en": "A thin pale line crossing a sky full of stars.",
+    "pt": "Uma linha fina e clara que cruza um céu cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA Juno",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA21644",
+    "credit": "NASA/JPL-Caltech/SwRI"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07-27",
+   "phrase": {
+    "en": "And the Webb telescope saw it from far away, beside the planet.",
+    "pt": "E o telescópio Webb viu de longe, ao lado do planeta."
+   },
+   "alt": {
+    "en": "A part of Jupiter with stripes. To the left of it, a very thin ring.",
+    "pt": "Uma parte de Júpiter com listras. À esquerda, um anel muito fino."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/jupiter-auroras2/",
+    "credit": "NASA, ESA, Jupiter ERS Team; image processing by Ricardo Hueso (UPV/EHU) and Judy Schmidt"
+   }
+  }
+ ],
+ "question": {
+  "en": "Jupiter has a ring too. Can you find it?",
+  "pt": "Júpiter também tem um anel. Você consegue achar?"
+ },
+ "how": [
+  {
+   "en": "It is the thin loop to the left of the planet. The ring of Jupiter is a million times fainter than the planet, so nobody knew about it until 1979, when the Voyager 1 spacecraft passed by.",
+   "pt": "É a argola fina à esquerda do planeta. O anel de Júpiter é um milhão de vezes mais fraco que o planeta. Por isso ninguém sabia dele até 1979, quando a nave Voyager 1 passou por lá."
+  },
+  {
+   "en": "The rings of Saturn are made of a lot of ice, and shine. The one of Jupiter is made of dark dust. The dust may come from small moons nearby, when small rocks from space hit them.",
+   "pt": "Os anéis de Saturno têm muito gelo e brilham. O de Júpiter é feito de poeira escura. A poeira pode vir de luas pequenas ali perto, quando pedrinhas do espaço batem nelas."
+  },
+  {
+   "en": "The photos are real. In the second one, the stars are the ones of Orion, the same that we see from here. The last one is in infrared, a light that our eyes do not see, and its colors were chosen. We only cut them. License of the last one: CC BY 4.0.",
+   "pt": "As fotos são reais. Na segunda, as estrelas são as de Órion, as mesmas que a gente vê daqui. A última é em infravermelho, uma luz que os nossos olhos não veem, e as cores foram escolhidas. Nós só cortamos. Licença da última: CC BY 4.0."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2000-02",
+   "phrase": {
+    "en": "In winter, from very high up: a white ring in the middle of the forest.",
+    "pt": "No inverno, lá do alto: um anel branco no meio da floresta."
+   },
+   "alt": {
+    "en": "A white ring of ice on dark ground, seen from above",
+    "pt": "Um anel branco de gelo em um chão escuro, visto de cima"
+   },
+   "source": {
+    "name": "NASA, Space Shuttle",
+    "url": "https://images.nasa.gov/details/STS099-749-063",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2024-04-07",
+   "phrase": {
+    "en": "24 years later, it is in the same place.",
+    "pt": "24 anos depois, está no mesmo lugar."
+   },
+   "alt": {
+    "en": "A wide frozen lake shaped like a ring, with an island in the middle",
+    "pt": "Um lago congelado e largo em forma de anel, com uma ilha no meio"
+   },
+   "source": {
+    "name": "NASA, Space Station",
+    "url": "https://images.nasa.gov/details/iss071e001159",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2026-04-26",
+   "phrase": {
+    "en": "From far away you can see how big it is.",
+    "pt": "De longe dá para ver o tamanho dele."
+   },
+   "alt": {
+    "en": "The ground seen from space at an angle, with a small ring in the lower part",
+    "pt": "O chão visto do espaço, inclinado, com um anel pequeno na parte de baixo"
+   },
+   "source": {
+    "name": "NASA, Space Station",
+    "url": "https://images.nasa.gov/details/iss074e0538268",
+    "credit": "NASA/Chris Williams"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is this ring on the ground of the Earth?",
+  "pt": "Que anel é este no chão da Terra?"
+ },
+ "how": [
+  {
+   "en": "It is the mark of a huge stone that fell from the sky, a very long time ago. The hole wore down, and today a lake fills the edge of it.",
+   "pt": "É a marca de uma pedra enorme que caiu do céu, há muito, muito tempo. O buraco se gastou, e hoje um lago ocupa a beirada dele."
+  },
+  {
+   "en": "It is the Manicouagan crater, in Quebec, Canada. It is about 214 million years old, and it was once about 100 km wide. The lake is now part of a system of dams that makes electricity. In the first two photos, the white is ice.",
+   "pt": "É a cratera de Manicouagan, no Quebec, no Canadá. Ela tem uns 214 milhões de anos, e já teve uns 100 km de largura. O lago hoje faz parte de um sistema de barragens que gera energia. Nas duas primeiras fotos, o branco é gelo."
+  },
+  {
+   "en": "Astronauts took the three photos: the first from the shuttle Endeavour, between 11 and 22 February 2000, and the other two from the International Space Station. We only cut the photos and changed their size.",
+   "pt": "Astronautas tiraram as três fotos: a primeira do ônibus espacial Endeavour, entre 11 e 22 de fevereiro de 2000, e as outras duas da Estação Espacial Internacional. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

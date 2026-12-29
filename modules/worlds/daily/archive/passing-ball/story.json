@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "home-from-afar",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1992-12-16",
+   "phrase": {
+    "en": "A probe on its way to Jupiter looked back and saw two balls.",
+    "pt": "Uma sonda a caminho de Júpiter olhou para trás e viu duas bolas."
+   },
+   "alt": {
+    "en": "A half-lit blue Earth and a small brown ball below it, in the dark",
+    "pt": "A Terra azul, meio iluminada, e uma bolinha marrom embaixo dela, no escuro"
+   },
+   "source": {
+    "name": "NASA, Galileo",
+    "url": "https://images.nasa.gov/details/S92-52043",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2021-02-11",
+   "phrase": {
+    "en": "Another day, the small ball began to cross in front of the big one.",
+    "pt": "Em outro dia, a bola menor começou a passar na frente da maior."
+   },
+   "alt": {
+    "en": "The whole Earth with a grey ball at its lower left edge",
+    "pt": "A Terra inteira com uma bola cinza na beirada, embaixo, à esquerda"
+   },
+   "source": {
+    "name": "NASA, EPIC camera",
+    "url": "https://epic.gsfc.nasa.gov/?date=2021-02-11",
+    "credit": "NASA EPIC Team"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2021-02-11",
+   "phrase": {
+    "en": "One hour later, it was right in the middle of the way.",
+    "pt": "Uma hora depois, estava bem no meio do caminho."
+   },
+   "alt": {
+    "en": "The whole Earth with a grey ball in front of it",
+    "pt": "A Terra inteira com uma bola cinza na frente"
+   },
+   "source": {
+    "name": "NASA, EPIC camera",
+    "url": "https://epic.gsfc.nasa.gov/?date=2021-02-11",
+    "credit": "NASA EPIC Team"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What passed in front of the Earth?",
+  "pt": "Quem passou na frente da Terra?"
+ },
+ "how": [
+  {
+   "en": "The Moon, the same one you see at night. Here we see its other side, the one that never turns to us.",
+   "pt": "A Lua, a mesma que você vê à noite. Aqui aparece o outro lado dela, aquele que não se vira para nós."
+  },
+  {
+   "en": "It looks dark because its ground is dark, like an old road. The Earth is much brighter, with its white clouds.",
+   "pt": "Ela parece escura porque o chão dela é escuro, como uma estrada velha. A Terra brilha muito mais, com as nuvens brancas."
+  },
+  {
+   "en": "The last two are from a camera about 1.5 million km away, on the side of the Sun. The first one was made with special filters, and its colours were made stronger.",
+   "pt": "As duas últimas são de uma câmera a mais ou menos 1,5 milhão de quilômetros daqui, do lado do Sol. A primeira foi feita com filtros especiais, e as cores dela foram reforçadas."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "trick-of-light",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1951-10-30",
+   "phrase": {
+    "en": "On an old plate, it was only a small dot.",
+    "pt": "Numa chapa antiga, era só um pontinho."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a white dot in the middle and other dots around it.",
+    "pt": "Uma foto antiga em preto e branco: um ponto branco no meio e outros pontos em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc37132",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-10",
+   "phrase": {
+    "en": "Hubble saw two beams of light and many rings.",
+    "pt": "O Hubble viu dois raios de luz e muitos anéis."
+   },
+   "alt": {
+    "en": "Two bright beams, one to each side, with a dark band between them, and many thin rings in green, yellow and purple on a black sky.",
+    "pt": "Dois raios claros, um para cada lado, com uma faixa escura no meio, e muitos anéis finos em verde, amarelo e roxo no céu preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0309a/",
+    "credit": "NASA/ESA and The Hubble Heritage Team STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-10",
+   "phrase": {
+    "en": "With a newer camera, it looks like light in water.",
+    "pt": "Com uma câmera mais nova, parece luz dentro da água."
+   },
+   "alt": {
+    "en": "Blue and white rings like waves in a pond, crossed by wide beams of light, with an orange spot in the middle and many stars around.",
+    "pt": "Anéis azuis e brancos, como ondas num lago, cortados por raios largos de luz, com uma mancha laranja no meio e muitas estrelas em volta."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2604a/",
+    "credit": "ESA/Hubble & NASA, B. Balick (University of Washington) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned on these searchlights?",
+  "pt": "Quem acendeu estes faróis?"
+ },
+ "how": [
+  {
+   "en": "A star that is hidden did. It is in the middle, behind a thick belt of dust, and we cannot see it. But its light gets out through holes in the dust, on both sides of the belt, like a torch in a room full of smoke. The rings are dust and gas that the star threw out little by little.",
+   "pt": "Foi uma estrela que está escondida. Ela fica no meio, atrás de um cinto grosso de poeira, e não dá para ver. Mas a luz dela escapa por buracos na poeira, dos dois lados do cinto, como uma lanterna numa sala cheia de fumaça. Os anéis são poeira e gás que a estrela soltou aos poucos."
+  },
+  {
+   "en": "It is called the Egg Nebula. The star is old, and this moment of its life is short: it lasts only a few thousand years. After that, the gas should shine by itself, and the egg will have hatched.",
+   "pt": "O nome dela é Nebulosa do Ovo. A estrela é velha, e este momento da vida dela é curto: dura só alguns milhares de anos. Depois disso, o gás deve brilhar sozinho, e o ovo terá chocado."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 30 October 1951, exposed for two hours, and it covers a bigger piece of sky. The other two are from the Hubble telescope, of September and October 2002 and of August and October 2009. The last one was put together again in 2026. In the second, the colours show how the light was reflected by the dust. They are not what our eyes would see. The two photos were not taken with the same side up.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 30 de outubro de 1951, com duas horas de luz, e mostra um pedaço maior do céu. As outras duas são do telescópio Hubble, de setembro e outubro de 2002 e de agosto e outubro de 2009. A última foi montada de novo em 2026. Na segunda, as cores mostram como a luz bateu na poeira. Não é o que o nosso olho veria. As duas fotos não estão com o mesmo lado para cima."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic2604/ and https://esahubble.org/images/opo0309a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic2604/ e https://esahubble.org/images/opo0309a/"
+  }
+ ]
+}

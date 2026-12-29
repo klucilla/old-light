@@ -289,7 +289,8 @@ def pull_request(rows: list[dict]) -> str:
 2. "Now as in the paper" counts as a correction, if we had told the catalog: add `confirmed_by` to the claim, with the date, how many `rows` `of` how many, and `which`. "Emptied" counts when the number did not belong in that column. What is still open goes to `could_be_wrong`.
 3. "Not found" is often a new name. Then change `name_in_catalog` in the table of the hunt.
 4. This pull request only adds lines to `tools/diary/corrections.csv`. The scoreboard changes when `confirmed_by` does.
-5. Merge it even if nothing was fixed. The robot asks again every day until these lines are in the main branch.
+5. The lines go in even if nothing was fixed. The robot asks again every day until they are in the main branch.
+6. GitHub runs no tests on a pull request of a robot. Take the lines to a branch of yours, open a pull request with it, and close this one after the merge.
 
 🤖 Written by `.github/workflows/catalog-diary.yml`
 """

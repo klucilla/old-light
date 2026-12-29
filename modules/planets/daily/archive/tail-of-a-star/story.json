@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1993-12",
+   "phrase": {
+    "en": "On a glass plate, it is only a very bright star.",
+    "pt": "Em uma chapa de vidro, é só uma estrela muito brilhante."
+   },
+   "alt": {
+    "en": "A big black star with a cross, on a light glass plate.",
+    "pt": "Uma estrela preta e grande, com uma cruz, em uma chapa de vidro clara."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2009",
+   "phrase": {
+    "en": "With its light covered: a disk of dust, seen from the side, and a planet.",
+    "pt": "Com a luz dela tapada: um disco de poeira, visto de lado, e um planeta."
+   },
+   "alt": {
+    "en": "Two blue beams on the two sides of a dark circle, with two small dots inside.",
+    "pt": "Dois raios azuis dos dois lados de um círculo escuro, com dois pontinhos dentro."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso1024a/",
+    "credit": "ESO/A.-M. Lagrange"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-12-13",
+   "phrase": {
+    "en": "The Webb telescope found a tail that nobody had seen.",
+    "pt": "O telescópio Webb achou um rabo que ninguém tinha visto."
+   },
+   "alt": {
+    "en": "An orange and white disk seen from the side, with a curved tail of dust going up.",
+    "pt": "Um disco laranja e branco visto de lado, com um rabo curvo de poeira subindo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2401a/",
+    "credit": "NASA, ESA, CSA, STScI, C. Stark and K. Lawson (NASA GSFC), J. Kammerer (ESO), and M. Perrin (STScI)."
+   }
+  }
+ ],
+ "question": {
+  "en": "Why does this star have a cat's tail?",
+  "pt": "Por que esta estrela tem um rabo de gato?"
+ },
+ "how": [
+  {
+   "en": "The tail is dust. The astronomers themselves call it the cat's tail. One idea is that big rocks crashed there and spread a lot of dust, but it is not a certainty.",
+   "pt": "O rabo é poeira. Os próprios astrônomos chamam de rabo de gato. Uma ideia é que pedras grandes bateram ali e espalharam muita poeira, mas isso não é uma certeza."
+  },
+  {
+   "en": "The star is Beta Pictoris, and it is young. In the blue photo, the two dots are the same planet: in 2003 on one side of the star, and in 2009 on the other. It goes around the star, as the Earth goes around the Sun.",
+   "pt": "A estrela se chama Beta Pictoris, e é jovem. Na foto azul, os dois pontinhos são o mesmo planeta: em 2003 de um lado da estrela, e em 2009 do outro. Ele dá voltas nela, como a Terra dá voltas no Sol."
+  },
+  {
+   "en": "The photos are real, and the colors of the last two were chosen. The blue one joins photos of 1996, 2003 and 2009, and the thin line of the orbit is a drawing. In the last one, the black shape hides the light of the star, and the small white star is a drawing that shows its place. We only cut them. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais, e as cores das duas últimas foram escolhidas. A azul junta fotos de 1996, 2003 e 2009, e a linha fina da órbita é um desenho. Na última, a forma preta esconde a luz da estrela, e a estrelinha branca é um desenho que mostra o lugar dela. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1998-01-07",
+   "phrase": {
+    "en": "In the small photo, a ring of light on top of Jupiter.",
+    "pt": "Na foto pequena, um anel de luz no alto de Júpiter."
+   },
+   "alt": {
+    "en": "Jupiter with stripes. A smaller photo on top of it shows a bright ring at the pole.",
+    "pt": "Júpiter com listras. Uma foto menor, por cima, mostra um anel brilhante no polo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9804a/",
+    "credit": "John Clarke (University of Michigan), and NASA / ESA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-07-27",
+   "phrase": {
+    "en": "The Webb telescope saw it as a red edge.",
+    "pt": "O telescópio Webb viu a luz como uma borda vermelha."
+   },
+   "alt": {
+    "en": "The top half of Jupiter, blue and green, with a red glow at the edge of the pole.",
+    "pt": "A metade de cima de Júpiter, azul e verde, com um brilho vermelho na borda do polo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/jupiter-auroras1/",
+    "credit": "NASA, ESA, Jupiter ERS Team; image processing by Judy Schmidt"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-12-25",
+   "phrase": {
+    "en": "And then it went closer: the whole pole shines.",
+    "pt": "E depois olhou mais de perto: o polo inteiro brilha."
+   },
+   "alt": {
+    "en": "The pole of Jupiter very close, with a glowing orange ring like fire.",
+    "pt": "O polo de Júpiter bem de perto, com um anel alaranjado que brilha como fogo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2510a/",
+    "credit": "ESA/Webb, NASA, CSA, J. Nichols (University of Leicester), M. Zamani (ESA/Webb)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What fire is this on top of Jupiter?",
+  "pt": "Que fogo é este no alto de Júpiter?"
+ },
+ "how": [
+  {
+   "en": "It is not fire. It is an aurora, like the northern lights of the Earth, but hundreds of times brighter. Tiny particles fall on the pole at high speed, and the gas up there shines.",
+   "pt": "Não é fogo. É uma aurora, como as luzes que aparecem perto dos polos da Terra, mas centenas de vezes mais brilhante. Partículas minúsculas caem no polo em alta velocidade, e o gás lá no alto brilha."
+  },
+  {
+   "en": "Our eyes would not see it like this. The first photo of the light is in ultraviolet, and the other two are in infrared. The colors were chosen so that we can see it.",
+   "pt": "Os nossos olhos não veriam assim. Na primeira foto a luz é ultravioleta, e nas outras duas é infravermelha. As cores foram escolhidas para a gente enxergar."
+  },
+  {
+   "en": "The photos are real. In the first one, the telescope team put the photo of the light over a photo of the planet, and the date is the day it was shown. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais. Na primeira, a equipe do telescópio pôs a foto da luz por cima de uma foto do planeta, e a data é o dia em que ela foi mostrada. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

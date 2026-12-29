@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1924-10-31",
+   "phrase": {
+    "en": "On an old plate, we see only the stars.",
+    "pt": "Numa chapa antiga, só dá para ver as estrelas."
+   },
+   "alt": {
+    "en": "An old photo in black and white, with one bright star and smaller ones around it.",
+    "pt": "Uma foto antiga em preto e branco, com uma estrela forte e outras menores em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc21099",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-04-02",
+   "phrase": {
+    "en": "Hubble saw this come out of a red fog.",
+    "pt": "O Hubble viu isto saindo de uma névoa vermelha."
+   },
+   "alt": {
+    "en": "A dark shape like a monster, with a round pale head, comes up from a red fog with bright stars.",
+    "pt": "Uma forma escura, como um monstro, de cabeça redonda e clara, sai de uma névoa vermelha com estrelas brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0206c/",
+    "credit": "NASA, Holland Ford (JHU), the ACS Science Team and ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-01",
+   "phrase": {
+    "en": "From farther away, it looks more like a mountain.",
+    "pt": "Mais de longe, parece mais uma montanha."
+   },
+   "alt": {
+    "en": "The same dark shape, whole, like a tall mountain with a pale tip, in a blue and brown fog.",
+    "pt": "A mesma forma escura, inteira, como uma montanha alta de ponta clara, numa névoa azul e marrom."
+   },
+   "source": {
+    "name": "ESO, Very Large Telescope",
+    "url": "https://www.eso.org/public/images/eso2215a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is there a monster in this fog?",
+  "pt": "Tem um monstro no meio desta névoa?"
+ },
+ "how": [
+  {
+   "en": "No, but it is a giant. It is a pillar of gas and dust, so tall that light takes seven years to go from one end to the other. New stars can be born inside clouds like this one.",
+   "pt": "Não, mas é um gigante. É uma coluna de gás e poeira, tão alta que a luz leva sete anos para ir de uma ponta à outra. Dentro de nuvens assim podem nascer estrelas novas."
+  },
+  {
+   "en": "Who carved it? Very hot young stars, above it, outside the photo. Their light wears the cloud away little by little, for millions of years. Only the thickest part is left standing. It is called the Cone Nebula, almost 2,500 light-years from here.",
+   "pt": "Quem esculpiu? Estrelas jovens e muito quentes, que ficam acima dela, fora da foto. A luz delas gasta a nuvem aos poucos, há milhões de anos. Só a parte mais grossa fica de pé. O nome dela é Nebulosa do Cone, a quase 2.500 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 31 October 1924, exposed for an hour and a half. It covers a bigger piece of sky, and the pillar was too faint for it. The second is from the Hubble telescope, of 2 April 2002, and shows only the tip. The last one is from the Very Large Telescope, in Chile, of January 2022. The colours show different kinds of light, and each team chose its own. We cut the second one a little.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 31 de outubro de 1924, com uma hora e meia de luz. Ela mostra um pedaço maior do céu, e a coluna era fraca demais para ela. A segunda é do telescópio Hubble, de 2 de abril de 2002, e mostra só a ponta. A última é do Very Large Telescope, no Chile, de janeiro de 2022. As cores mostram tipos diferentes de luz, e cada equipe escolheu as suas. Cortamos um pouquinho da segunda."
+  },
+  {
+   "en": "Read more: https://esahubble.org/images/heic0206c/ and https://www.eso.org/public/news/eso2215/",
+   "pt": "Para ler mais: https://esahubble.org/images/heic0206c/ e https://www.eso.org/public/news/eso2215/"
+  }
+ ]
+}

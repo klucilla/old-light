@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "brought-home",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1966-11",
+   "raw": "https://images-assets.nasa.gov/image/s66-63538/s66-63538~orig.jpg",
+   "box": [
+    0.22,
+    0,
+    0.98,
+    1
+   ],
+   "phrase": {
+    "en": "Outside the spacecraft, high above the Earth, someone went to get a box.",
+    "pt": "Do lado de fora da nave, bem acima da Terra, alguém foi buscar uma caixa."
+   },
+   "alt": {
+    "en": "An astronaut in space holding a flat white box, with the dark blue Earth behind",
+    "pt": "Um astronauta no espaço segurando uma caixa branca e chata, com a Terra azul-escura atrás"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/s66-63538",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "1984-04-07",
+   "raw": "https://images-assets.nasa.gov/image/41c-36-1618/41c-36-1618~orig.jpg",
+   "box": [
+    0.1,
+    0.05,
+    1,
+    0.95
+   ],
+   "phrase": {
+    "en": "Years later, a box as big as a bus was left up there.",
+    "pt": "Anos depois, deixaram lá em cima uma caixa do tamanho de um ônibus."
+   },
+   "alt": {
+    "en": "A big metal cylinder covered with trays, held by a robot arm above the Earth",
+    "pt": "Um cilindro grande de metal coberto de bandejas, preso a um braço de robô acima da Terra"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/41c-36-1618",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "now",
+   "date": "1990-01",
+   "raw": "https://images-assets.nasa.gov/image/s32-541-008/s32-541-008~orig.jpg",
+   "box": [
+    0.15,
+    0,
+    0.95,
+    1
+   ],
+   "phrase": {
+    "en": "Almost six years later, they went back for it.",
+    "pt": "Quase seis anos depois, voltaram para buscar."
+   },
+   "alt": {
+    "en": "The big metal cylinder seen through a window, with the Sun and the Earth behind",
+    "pt": "O cilindro grande de metal visto por uma janela, com o Sol e a Terra atrás"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/s32-541-008",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "What did this box catch out there?",
+  "pt": "O que esta caixa foi pegar lá fora?"
+ },
+ "how": [
+  {
+   "en": "Dust from space. Tiny crumbs fly around up there, very, very fast. When they hit the box, they leave marks. Back on Earth, people study the marks.",
+   "pt": "Poeira do espaço. Migalhas bem pequenas voam lá em cima, muito, muito rápido. Quando batem na caixa, elas deixam marcas. De volta à Terra, as pessoas estudam as marcas."
+  },
+  {
+   "en": "The astronaut is Buzz Aldrin, on the Gemini 12 spacecraft. Less than three years later, he walked on the Moon. The big box is called LDEF. It was also hit by crumbs of things that people left in space, and it tested materials.",
+   "pt": "O astronauta é Buzz Aldrin, na nave Gemini 12. Menos de três anos depois, ele andou na Lua. A caixa grande se chama LDEF. Nela também bateram migalhas de coisas que as pessoas deixaram no espaço, e ela testava materiais."
+  },
+  {
+   "en": "The big box was left by the space shuttle Challenger and picked up by the Columbia. We only cut the photos and changed their size.",
+   "pt": "A caixa grande foi deixada pelo ônibus espacial Challenger e buscada pelo Columbia. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

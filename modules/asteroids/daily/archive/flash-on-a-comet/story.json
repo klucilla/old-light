@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "hit",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2005-07-01",
+   "phrase": {
+    "en": "Three days before, it was only a light in the mist.",
+    "pt": "Três dias antes, era só uma luz na névoa."
+   },
+   "alt": {
+    "en": "A round misty light on a grey background",
+    "pt": "Uma luz redonda e enevoada em um fundo cinza"
+   },
+   "source": {
+    "name": "NASA, Deep Impact",
+    "url": "https://images.nasa.gov/details/PIA02114",
+    "credit": "NASA/JPL-Caltech/UMD"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2005-07-04",
+   "phrase": {
+    "en": "Then, a flash. One minute later it was still shining.",
+    "pt": "Então, um clarão. Um minuto depois, ainda brilhava."
+   },
+   "alt": {
+    "en": "A grey stone with a very bright burst of light at its lower side, throwing rays",
+    "pt": "Uma pedra cinza com um clarão muito forte na parte de baixo, soltando raios"
+   },
+   "source": {
+    "name": "NASA, Deep Impact",
+    "url": "https://images.nasa.gov/details/PIA02137",
+    "credit": "NASA/JPL-Caltech/UMD"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2011-02-14",
+   "phrase": {
+    "en": "Almost six years later, another spacecraft went there to look. It is still whole.",
+    "pt": "Quase seis anos depois, outra nave foi lá olhar. Ele continua inteiro."
+   },
+   "alt": {
+    "en": "A rounded grey stone with marks on its surface",
+    "pt": "Uma pedra cinza arredondada, com marcas no chão"
+   },
+   "source": {
+    "name": "NASA, Stardust",
+    "url": "https://images.nasa.gov/details/PIA13860",
+    "credit": "NASA/JPL-Caltech/Cornell"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is this flash on the comet?",
+  "pt": "Que clarão é este no cometa?"
+ },
+ "how": [
+  {
+   "en": "It is a crash made on purpose. A spacecraft dropped a machine in front of the comet, to open a hole and see what is inside. The flash is dust thrown up, shining in the light of the Sun.",
+   "pt": "É uma batida de propósito. Uma nave soltou uma máquina na frente do cometa, para abrir um buraco e ver o que tem dentro. O clarão é a poeira que subiu, brilhando na luz do Sol."
+  },
+  {
+   "en": "The comet is Tempel 1. The machine weighed 372 kg and hit at about 37,000 km per hour, on 4 July 2005. The hole is about 150 metres wide, by NASA.",
+   "pt": "O cometa é o Tempel 1. A máquina pesava 372 kg e bateu a uns 37 mil km por hora, em 4 de julho de 2005. O buraco tem uns 150 metros, segundo a NASA."
+  },
+  {
+   "en": "The second photo was taken 67 seconds after the crash, by the part of the Deep Impact spacecraft that stayed away. The last one is from the Stardust spacecraft, on 14 February 2011, and it does not show the hole clearly. We only cut the photos and changed their size.",
+   "pt": "A segunda foto foi tirada 67 segundos depois da batida, pela parte da sonda Deep Impact que ficou de longe. A última é da sonda Stardust, de 14 de fevereiro de 2011, e nela não dá para ver bem o buraco. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

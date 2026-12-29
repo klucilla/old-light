@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1897-09-25",
+   "phrase": {
+    "en": "In 1897, we could already see the hole.",
+    "pt": "Em 1897, já dava para ver o furo."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a white oval with a slightly darker middle, and small stars around it.",
+    "pt": "Uma foto antiga em preto e branco: uma bola oval e branca, com o meio um pouco mais escuro, e estrelinhas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a02759",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1998-10",
+   "phrase": {
+    "en": "Hubble showed the colours.",
+    "pt": "O Hubble mostrou as cores."
+   },
+   "alt": {
+    "en": "An oval ring, orange outside, yellow and white inside, with a deep blue middle, on a black sky.",
+    "pt": "Um anel oval, laranja por fora, amarelo e branco por dentro, com o meio bem azul, no céu preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo9901a/",
+    "credit": "Hubble Heritage Team (AURA/STScI/NASA/ESA ) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-08-04",
+   "phrase": {
+    "en": "Webb found thousands of little knots of gas.",
+    "pt": "O Webb achou milhares de nozinhos de gás."
+   },
+   "alt": {
+    "en": "The same ring, now with a pink edge full of tiny threads, a green and blue middle, and thin rays going out.",
+    "pt": "O mesmo anel, agora com a borda cor-de-rosa cheia de fiozinhos, o meio verde e azul, e raios finos saindo dele."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2320b/",
+    "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who lost this ring?",
+  "pt": "Quem perdeu este anel?"
+ },
+ "how": [
+  {
+   "en": "Nobody lost it. It is the last gift of an old star. The star got tired, let go of its outer gas, and the gas went on opening like a smoke ring. The star is still there: it is the tiny dot in the middle.",
+   "pt": "Ninguém perdeu. É o último presente de uma estrela velha. A estrela se cansou, soltou o gás de fora, e o gás foi se abrindo como um anel de fumaça. Ela ainda está lá: é o pontinho bem no meio."
+  },
+  {
+   "en": "It is not flat like a ring for a finger. It is more like a doughnut with a rugby ball stuck in the hole, and we look at it almost from the front. It is called the Ring Nebula, about 2,500 light-years from here.",
+   "pt": "Ele não é chato como um anel de dedo. É mais parecido com uma rosquinha com uma bola de futebol americano enfiada no furo, e a gente olha quase de frente. O nome é Nebulosa do Anel, a uns 2.500 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 25 September 1897, exposed for 80 minutes. The second is from the Hubble telescope, of October 1998. The last one is from the Webb telescope, of 4 August 2022. Webb sees a kind of light that our eyes do not see, and the team chose the colours. The photos do not all have the same side up.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 25 de setembro de 1897, com 80 minutos de luz. A segunda é do telescópio Hubble, de outubro de 1998. A última é do telescópio Webb, de 4 de agosto de 2022. O Webb vê um tipo de luz que o nosso olho não vê, e a equipe escolheu as cores. As fotos não estão todas com o mesmo lado para cima."
+  },
+  {
+   "en": "Read more: https://esawebb.org/news/weic2320/ and https://esahubble.org/images/heic1310a/",
+   "pt": "Para ler mais: https://esawebb.org/news/weic2320/ e https://esahubble.org/images/heic1310a/"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2001-06-26",
+   "phrase": {
+    "en": "Mars with its dark marks, like a drawing.",
+    "pt": "Marte com as suas marcas escuras, como um desenho."
+   },
+   "alt": {
+    "en": "An orange planet with dark marks and white clouds.",
+    "pt": "Um planeta alaranjado com marcas escuras e nuvens brancas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0131a/",
+    "credit": "NASA/ESA, James Bell (Cornell Univ.), Michael Wolff (Space Science Inst.), and the Hubble Heritage Team (STScI/AURA)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2001-09-04",
+   "phrase": {
+    "en": "Ten weeks later: no drawing at all.",
+    "pt": "Dez semanas depois: nada de desenho."
+   },
+   "alt": {
+    "en": "The same planet, all orange, with no marks.",
+    "pt": "O mesmo planeta, todo alaranjado, sem marcas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0131a/",
+    "credit": "NASA/ESA, James Bell (Cornell Univ.), Michael Wolff (Space Science Inst.), and the Hubble Heritage Team (STScI/AURA)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016-05-19",
+   "phrase": {
+    "en": "Years later, the drawing is there, in the same place.",
+    "pt": "Anos depois, o desenho está lá, no mesmo lugar."
+   },
+   "alt": {
+    "en": "The orange planet with the same dark marks and white clouds.",
+    "pt": "O planeta alaranjado com as mesmas marcas escuras e nuvens brancas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic1609a/",
+    "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), J. Bell (ASU), and M. Wolff (Space Science Institute)"
+   }
+  }
+ ],
+ "question": {
+  "en": "This drawing on Mars vanished in ten weeks. Who erased it?",
+  "pt": "Este desenho de Marte sumiu em dez semanas. Quem apagou?"
+ },
+ "how": [
+  {
+   "en": "The dust! A storm covered the whole planet, much bigger than any storm on the Earth. The wind lifted the dust from the ground, and for months nobody could see what was below. When the dust falls, the drawing shows up again.",
+   "pt": "A poeira! Uma tempestade cobriu o planeta inteiro, muito maior do que qualquer uma da Terra. O vento levantou a poeira do chão, e durante meses ninguém conseguiu ver o que havia embaixo. Quando a poeira cai, o desenho aparece de novo."
+  },
+  {
+   "en": "It was the biggest storm seen on Mars in decades. In the first photo it was already being born: the astronomers found it in a big round hole called Hellas, at the bottom right, and near the ice at the top.",
+   "pt": "Foi a maior tempestade vista em Marte em décadas. Na primeira foto ela já estava nascendo: os astrônomos acharam o começo dela em um buraco redondo e enorme chamado Hellas, embaixo, à direita, e perto do gelo de cima."
+  },
+  {
+   "en": "The photos are real, from the Hubble telescope. In the second one, a side of Mars is dark because the Sun was lighting it from the other side. The last date is the day the photo was shown. We cut them and covered a line of the frame. License: CC BY 4.0.",
+   "pt": "As fotos são reais, do telescópio Hubble. Na segunda, um lado de Marte está escuro porque o Sol iluminava do outro lado. A última data é o dia em que a foto foi mostrada. Nós cortamos e apagamos um risco da moldura. Licença: CC BY 4.0."
+  }
+ ]
+}

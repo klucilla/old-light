@@ -66,13 +66,7 @@ Notas da luz-0-maestro, 28/12/2026. Quem faz: luz-1, luz-3 e luz-5 já. A luz-2 
 
 ## Quantas faltam
 
-| Projeto | Prontas | Exemplos fixos | Faltam para 60 |
-| --- | --- | --- | --- |
-| Planetas | 16 | 5 | 39 |
-| Testemunha | 0 | 6 | 54 |
-| Estrelas | 16, com 10 perguntas repetidas | 6 | 38, e as 10 perguntas |
-| Asteroides | 16 | 5 | 39 |
-| Mundos | 22 | 5 | 33 |
+A conta está em [status.md](status.md), na tabela "Stories ready". Quem conta é `python tools/daily/robot.py shelf`.
 
 ## Onde e como
 
@@ -102,9 +96,9 @@ Para duas sessões não contarem a mesma história:
 | Assunto | De quem |
 | --- | --- |
 | Planetas gigantes inteiros, vistos de longe, e o que muda neles: a mancha de Júpiter, os anéis de Saturno de lado, a mancha de Netuno, a batida de 1994. Vênus e Mercúrio na frente do Sol. Marte, Vênus e Mercúrio inteiros, vistos de longe. Planetas de outras estrelas, e os discos e casulos onde eles nascem | luz-1 |
-| Supernovas vistas antes da descoberta, com a foto que já existia | luz-2 |
-| O Sol, as estrelas, as nuvens entre elas e o que sobra de uma explosão | luz-3 |
-| Asteroides e cometas, e quem os visitou | luz-4 |
+| Supernovas vistas antes da descoberta, com a foto que já existia. O que entrou por acaso em uma foto feita por outro motivo: um meteoro, um foguete, um relâmpago vermelho | luz-2 |
+| O Sol, as estrelas, as nuvens entre elas, o que sobra de uma explosão e o buraco negro da galáxia M87 | luz-3 |
+| Asteroides e cometas, e quem os visitou. Meteoro como assunto: chuva de meteoros, pedra que cai | luz-4 |
 | Luas, o chão dos mundos, a Terra, e em Saturno o hexágono, a tempestade em rosa e a noite | luz-5 |
 
 Os exemplos fixos contam no limite de 8 por ideia, porque a pessoa vê tudo no mesmo baralho. História que sai não deixa o nome para outra.

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "years-after",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2004-08-12",
+   "phrase": {
+    "en": "Eight stars were seen blowing up in this galaxy in a hundred years.",
+    "pt": "Oito estrelas foram vistas explodindo nesta galáxia em cem anos."
+   },
+   "alt": {
+    "en": "A big spiral galaxy seen from the front, golden in the middle, with red dots along its arms.",
+    "pt": "Uma grande galáxia espiral vista de frente, dourada no meio, com pontos vermelhos ao longo dos braços."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/gemini0501a/",
+    "credit": "International Gemini Observatory/AURA/Manuel Paredes (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-09-20",
+   "phrase": {
+    "en": "This is what is left of the last of them, 18 years later. It is wrapped in dust.",
+    "pt": "É o que sobrou da última delas, 18 anos depois. Está enrolada em poeira."
+   },
+   "alt": {
+    "en": "Dark sky with thin clouds and dots. A box enlarges one dot: a white light with a red and green ring.",
+    "pt": "Céu escuro com nuvens finas e pontos. Um quadro aumenta um deles: uma luz branca com um anel vermelho e verde."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/dustysupernovae1/",
+    "credit": "NASA, ESA, CSA, Ori Fox (STScI), Melissa Shahbandeh (STScI), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-09-20",
+   "phrase": {
+    "en": "Later came another one. After only 5 years, it is still hot and has less dust.",
+    "pt": "Depois veio mais uma. Só 5 anos mais tarde, ainda está quente e tem menos poeira."
+   },
+   "alt": {
+    "en": "Dark sky with blue-gray clouds and pink spots. A box enlarges one small violet dot.",
+    "pt": "Céu escuro com nuvens azuladas e manchas rosadas. Um quadro aumenta um pontinho violeta."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/dustysupernovae1/",
+    "credit": "NASA, ESA, CSA, Ori Fox (STScI), Melissa Shahbandeh (STScI), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where does the dust of space come from?",
+  "pt": "De onde vem a poeira do espaço?"
+ },
+ "how": [
+  {
+   "en": "Part of it comes from stars that blew up. When the pieces of the star get cold, they turn into dust, as smoke turns into soot. The Webb telescope sees this dust because it is still a little warm.",
+   "pt": "Uma parte vem de estrelas que explodiram. Quando os pedaços da estrela esfriam, eles viram poeira, como a fumaça vira fuligem. O telescópio Webb enxerga essa poeira porque ela ainda está um pouco morna."
+  },
+  {
+   "en": "The star of the second photo was seen blowing up in 2004. Around it there is more dust than 5,000 planets like the Earth would weigh. The star of the third photo blew up in 2017. In 13 years, the scientists expect it to look like the other one.",
+   "pt": "A estrela da segunda foto foi vista explodindo em 2004. Em volta dela há mais poeira do que pesariam 5 mil planetas como a Terra. A da terceira foto explodiu em 2017. Em 13 anos, os cientistas esperam que ela fique parecida com a outra."
+  },
+  {
+   "en": "This helps to answer an old question: who filled the young universe with dust? Exploding stars may have had a big part in it.",
+   "pt": "Isso ajuda a responder uma pergunta antiga: quem encheu de poeira o universo ainda jovem? As estrelas que explodem podem ter tido um papel grande nisso."
+  },
+  {
+   "en": "The galaxy is NGC 6946, about 22 million light-years away, called the Fireworks Galaxy. The first photo shows its middle, before the two explosions, and marks neither place. The two explosions are SN 2004et and SN 2017eaw. The photos by Webb were made in infrared, with colors chosen later, and the boxes and names come from the original. The six points are made by the telescope. The day is in its public archive.",
+   "pt": "A galáxia é a NGC 6946, a uns 22 milhões de anos-luz, chamada de Galáxia dos Fogos de Artifício. A primeira foto mostra o meio dela, antes das duas explosões, e não marca o lugar de nenhuma. As duas explosões são a SN 2004et e a SN 2017eaw. As fotos do Webb foram feitas em infravermelho, com cores escolhidas depois, e os quadros e os nomes já vêm no original. As seis pontas são feitas pelo telescópio. O dia está no arquivo público dele."
+  }
+ ]
+}

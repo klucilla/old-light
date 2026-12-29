@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2008-11-13",
+   "phrase": {
+    "en": "In 2008, the dot in the ring was shown as a new planet.",
+    "pt": "Em 2008, o ponto no anel foi mostrado como um planeta novo."
+   },
+   "alt": {
+    "en": "A red cloud of dust with a black center. A ring of ours marks a tiny dot.",
+    "pt": "Uma nuvem vermelha de poeira com o centro preto. Um anel nosso marca um ponto minúsculo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic0821c/",
+    "credit": "NASA, ESA and P. Kalas (University of California, Berkeley, USA)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-10-22",
+   "phrase": {
+    "en": "But the dot faded away. Around the star there are belts of dust.",
+    "pt": "Mas o ponto foi se apagando. Em volta da estrela há cinturões de poeira."
+   },
+   "alt": {
+    "en": "Orange rings of dust around a star, like a glowing target.",
+    "pt": "Anéis alaranjados de poeira em volta de uma estrela, como um alvo que brilha."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2312a/",
+    "credit": "NASA, ESA, CSA, A. Pagan (STScI), A. Gáspár (University of Arizona)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "Then another dot appeared, near the place of the first one.",
+    "pt": "Aí apareceu outro ponto, perto do lugar do primeiro."
+   },
+   "alt": {
+    "en": "A golden ring of dust around a black circle. A small ring of ours marks a new dot.",
+    "pt": "Um anel dourado de poeira em volta de um círculo preto. Um anel pequeno, nosso, marca um ponto novo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic2512b/",
+    "credit": "NASA, ESA, P. Kalas (UC Berkeley), J. DePasquale (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Did this planet really exist?",
+  "pt": "Este planeta existiu mesmo?"
+ },
+ "how": [
+  {
+   "en": "It seems that it did not. Today astronomers think that the dot was a cloud of dust, made by two big rocks that crashed. The cloud spread out and faded. In 2023 another one appeared, from another crash.",
+   "pt": "Parece que não. Hoje os astrônomos acham que o ponto era uma nuvem de poeira, feita por duas pedras enormes que bateram. A nuvem se espalhou e se apagou. Em 2023 apareceu outra, de outra batida."
+  },
+  {
+   "en": "The star is Fomalhaut. Each rock could be about 30 kilometers in size. A cloud of dust can look like a planet for many years, and this was a lesson for everybody who looks for planets.",
+   "pt": "A estrela se chama Fomalhaut. Cada pedra podia ter uns 30 quilômetros. Uma nuvem de poeira pode parecer um planeta durante muitos anos, e isso virou uma lição para quem procura planetas."
+  },
+  {
+   "en": "The photos are real, and the colors were chosen. The black in the middle hides the light of the star, so that the dust shows up. The date of the first one is the day it was shown. We only cut them and drew the small golden rings. License: CC BY 4.0.",
+   "pt": "As fotos são reais, e as cores foram escolhidas. O preto no meio esconde a luz da estrela, para a poeira aparecer. A data da primeira é o dia em que ela foi mostrada. Nós só cortamos e desenhamos os anéis pequenos dourados. Licença: CC BY 4.0."
+  }
+ ]
+}

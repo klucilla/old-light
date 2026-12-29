@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "photo-that-waited",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995",
+   "phrase": {
+    "en": "Almost every dot here is a whole galaxy.",
+    "pt": "Quase todo ponto aqui é uma galáxia inteira."
+   },
+   "alt": {
+    "en": "A black sky covered with small colorful galaxies. A white square marks a piece at the top.",
+    "pt": "Um céu preto coberto de galáxias pequenas e coloridas. Um quadrado branco marca um pedaço no alto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0109a/",
+    "credit": "NASA/ESA, Adam Riess (Space Telescope Science Institute, Baltimore, MD) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1995",
+   "phrase": {
+    "en": "Inside the square, an arrow shows a small orange galaxy.",
+    "pt": "Dentro do quadrado, uma seta mostra uma galáxia pequena e alaranjada."
+   },
+   "alt": {
+    "en": "Blurry galaxies seen from close. An arrow points to an orange one.",
+    "pt": "Galáxias borradas, vistas de perto. Uma seta aponta para uma alaranjada."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0109a/",
+    "credit": "NASA/ESA, Adam Riess (Space Telescope Science Institute, Baltimore, MD) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "1997",
+   "phrase": {
+    "en": "One photo minus the other: a star had exploded in it.",
+    "pt": "Uma foto menos a outra: uma estrela tinha explodido ali."
+   },
+   "alt": {
+    "en": "Red noise with one white dot in the middle.",
+    "pt": "Um chuvisco vermelho com um ponto branco no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0109a/",
+    "credit": "NASA/ESA, Adam Riess (Space Telescope Science Institute, Baltimore, MD) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How do you find what nobody can see in a photo?",
+  "pt": "Como achar numa foto o que ninguém consegue ver?"
+ },
+ "how": [
+  {
+   "en": "You take one photo away from the other. The Hubble telescope looked at this same small piece of the sky in 1995 and in 1997. A computer compared the two, and what had not changed disappeared. One white dot was left over: the light of a star that had exploded.",
+   "pt": "Tirando uma foto da outra. O telescópio Hubble olhou para este mesmo pedacinho de céu em 1995 e em 1997. Um computador comparou as duas, e o que não tinha mudado sumiu. Sobrou um ponto branco: a luz de uma estrela que tinha explodido."
+  },
+  {
+   "en": "In the common photo nobody could see it, because it was lost in the glow of its galaxy. It took almost a year of work to find it.",
+   "pt": "Na foto comum ninguém conseguia vê-la, porque ela se perdia no brilho da galáxia. Foi preciso quase um ano de trabalho para achá-la."
+  },
+  {
+   "en": "There was more. Another astronomer had photographed the same galaxy for a month, to study something else, and did not know that the explosion was there. Those photos, kept in the archive, helped to tell how far it was: its light traveled for 10 billion years. In 2001 it was the farthest explosion of its kind ever seen.",
+   "pt": "E tinha mais. Outro astrônomo havia fotografado a mesma galáxia durante um mês, para estudar outra coisa, e não sabia que a explosão estava ali. Essas fotos guardadas ajudaram a saber a distância: a luz dela viajou por 10 bilhões de anos. Em 2001, era a explosão desse tipo mais distante já vista."
+  },
+  {
+   "en": "The explosion is SN 1997ff. The last image is not a common photo of the sky: it is the difference between two photos, in false color. The first two show the piece of sky that Hubble photographed for ten days in 1995. The square, the arrow and the words come from the original.",
+   "pt": "A explosão é a SN 1997ff. A última imagem não é uma foto comum do céu: é a diferença entre duas fotos, em cor falsa. As duas primeiras mostram o pedaço de céu que o Hubble fotografou durante dez dias em 1995. O quadrado, a seta e as palavras já vêm no original."
+  }
+ ]
+}

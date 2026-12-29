@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "tail",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2015-01",
+   "raw": "https://cdn.eso.org/images/large/potw1504a.jpg",
+   "box": [
+    0.42,
+    0.15,
+    0.62,
+    0.5
+   ],
+   "phrase": {
+    "en": "Among the white stars, there was a green light with a tail.",
+    "pt": "No meio das estrelas brancas, tinha uma luz verde com rabo."
+   },
+   "alt": {
+    "en": "A green dot with a thin tail among many stars, with a blue cluster in the corner",
+    "pt": "Um ponto verde com um rabo fino no meio de muitas estrelas, com um grupo azul no canto"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1504a/",
+    "credit": "P. Horálek/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2015-01",
+   "raw": "https://cdn.eso.org/images/large/potw1634a.jpg",
+   "box": [
+    0,
+    0.2,
+    0.5,
+    0.95
+   ],
+   "phrase": {
+    "en": "The same comet, small, over a road in Chile.",
+    "pt": "O mesmo cometa, pequeno, em cima de uma estrada no Chile."
+   },
+   "alt": {
+    "en": "A starry sky over a curved road, with a small comet on the left",
+    "pt": "Um céu cheio de estrelas sobre uma estrada curva, com um cometa pequeno à esquerda"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1634a/",
+    "credit": "P. Horálek/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2015-01-20",
+   "raw": "https://cdn.eso.org/images/large/lovejoy2014-12-8b-cc.jpg",
+   "box": [
+    0.1,
+    0.1,
+    0.9,
+    0.75
+   ],
+   "phrase": {
+    "en": "And here, above a hill with giant telescopes.",
+    "pt": "E aqui, em cima de um morro com telescópios gigantes."
+   },
+   "alt": {
+    "en": "A greenish sky with a comet, above a dark hill with buildings on top",
+    "pt": "Um céu esverdeado com um cometa, acima de um morro escuro com construções no alto"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/lovejoy2014-12-8b-cc/",
+    "credit": "ESO/G. Hüdepohl (atacamaphoto.com) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why is this comet green?",
+  "pt": "Por que este cometa é verde?"
+ },
+ "how": [
+  {
+   "en": "Because of its gas. The comet lets out gas with carbon in it, the same thing that coal is made of. When the light of the Sun hits this gas, it glows green.",
+   "pt": "Por causa do gás dele. O cometa solta um gás que tem carbono, a mesma coisa de que é feito o carvão. Quando a luz do Sol bate nesse gás, ele brilha verde."
+  },
+  {
+   "en": "The comet is Lovejoy, of 2014. It had not come this close for about 11 thousand years, and it should be back in about 8 thousand. The blue group of stars near it is the Pleiades.",
+   "pt": "O cometa é o Lovejoy, de 2014. Fazia uns 11 mil anos que ele não chegava tão perto, e ele deve voltar daqui a uns 8 mil. O grupo azul de estrelas perto dele são as Plêiades."
+  },
+  {
+   "en": "The three photos were taken in January 2015, at two observatories in Chile: La Silla and Paranal. Cameras gather light for a long time, so they show more colour than our eyes would see. We only cut the photos and changed their size.",
+   "pt": "As três fotos são de janeiro de 2015, em dois observatórios do Chile: La Silla e Paranal. A câmera junta luz por muito tempo, então mostra mais cor do que o nosso olho veria. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

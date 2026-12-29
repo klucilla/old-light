@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "look-alike",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2014-08-06",
+   "raw": "https://images-assets.nasa.gov/image/PIA18892/PIA18892~orig.jpg",
+   "crop": [
+    0.68,
+    0.45,
+    0.6
+   ],
+   "phrase": {
+    "en": "The Sun had just come back to this place, and there were legs on the ground.",
+    "pt": "O Sol tinha acabado de voltar a este lugar, e havia pernas no chão."
+   },
+   "alt": {
+    "en": "Dark spots with thin lines around them, like spiders, on brown ground",
+    "pt": "Manchas escuras com linhas finas em volta, como aranhas, em um chão marrom"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA18892",
+    "credit": "NASA/JPL-Caltech/University of Arizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2018-05-13",
+   "raw": "https://images-assets.nasa.gov/image/PIA22587/PIA22587~orig.jpg",
+   "crop": [
+    0.62,
+    0.55,
+    0.5
+   ],
+   "phrase": {
+    "en": "Another place, and many of them.",
+    "pt": "Outro lugar, e muitas delas."
+   },
+   "alt": {
+    "en": "Many black spots with little legs on pink ground",
+    "pt": "Muitas manchas pretas com perninhas em um chão rosado"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA22587",
+    "credit": "NASA/JPL-Caltech/Univ. of Arizona"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2018-09-18",
+   "raw": "https://images-assets.nasa.gov/image/PIA22896/PIA22896~orig.jpg",
+   "crop": [
+    0.38,
+    0.36,
+    0.5
+   ],
+   "phrase": {
+    "en": "Here the legs are white and join each other like a web.",
+    "pt": "Aqui as pernas são brancas e se juntam como uma teia."
+   },
+   "alt": {
+    "en": "White lines that cross like a web, with dark spots, on grey ground",
+    "pt": "Linhas brancas que se cruzam como uma teia, com manchas escuras, em um chão cinza"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA22896",
+    "credit": "NASA/JPL-Caltech/University of Arizona"
+   }
+  }
+ ],
+ "question": {
+  "en": "Are there spiders on Mars?",
+  "pt": "Tem aranhas em Marte?"
+ },
+ "how": [
+  {
+   "en": "No. They are marks on the ground. In winter it gets covered with ice. When the Sun comes back, the ice below turns into gas, pushes and bursts out, and digs these grooves on the way.",
+   "pt": "Não. São marcas no chão. No inverno ele fica coberto de gelo. Quando o Sol volta, o gelo de baixo vira gás, empurra, estoura para fora e cava esses riscos no caminho."
+  },
+  {
+   "en": "The dark spots are the dust that came out with the gas. This ice is not like ours: it is the same gas that makes the bubbles in soda, frozen.",
+   "pt": "As manchas escuras são a poeira que saiu junto com o gás. Esse gelo não é como o nosso: é o mesmo gás das bolinhas do refrigerante, congelado."
+  },
+  {
+   "en": "Nobody has seen one of these bursts happen on Mars. It is the best explanation so far. The photos were taken from orbit, with stronger colours than our eyes would see.",
+   "pt": "Ninguém viu um desses estouros acontecer em Marte. Essa é a melhor explicação até agora. As fotos foram tiradas da órbita, com cores mais fortes do que os nossos olhos veriam."
+  }
+ ]
+}

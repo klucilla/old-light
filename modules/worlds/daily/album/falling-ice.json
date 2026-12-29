@@ -1,0 +1,94 @@
+{
+ "label": "story",
+ "idea": "caught-happening",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2008-02-19",
+   "raw": "https://images-assets.nasa.gov/image/PIA10245/PIA10245~orig.jpg",
+   "crop": [
+    0.66,
+    0.36,
+    0.62
+   ],
+   "phrase": {
+    "en": "On Mars, a cloud was rising at the foot of a cliff.",
+    "pt": "Em Marte, uma nuvem subia no pé de um paredão."
+   },
+   "alt": {
+    "en": "A red and white cliff seen from above, with a cloud of dust beside it",
+    "pt": "Um paredão vermelho e branco visto de cima, com uma nuvem de poeira ao lado"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA10245",
+    "credit": "NASA/JPL-Caltech/University of Arizona"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2015-08-26",
+   "raw": "https://images-assets.nasa.gov/image/PIA19961/PIA19961~orig.jpg",
+   "crop": [
+    0.45,
+    0.45,
+    0.5
+   ],
+   "phrase": {
+    "en": "In another spring, a white puff in the middle of the wall.",
+    "pt": "Em outra primavera, um floco branco no meio da parede."
+   },
+   "alt": {
+    "en": "A dark red cliff with a small white cloud in front of it",
+    "pt": "Um paredão vermelho-escuro com uma nuvenzinha branca na frente"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA19961",
+    "credit": "NASA/JPL-Caltech/Univ. of Arizona"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2019-05-29",
+   "raw": "https://images-assets.nasa.gov/image/PIA24035/PIA24035~orig.jpg",
+   "crop": [
+    0.44,
+    0.36,
+    0.88
+   ],
+   "phrase": {
+    "en": "And here a big one, still rolling down.",
+    "pt": "E aqui uma bem grande, ainda rolando para baixo."
+   },
+   "alt": {
+    "en": "A ball of red dust at the foot of a cliff with layers",
+    "pt": "Uma bola de poeira vermelha no pé de um paredão em camadas"
+   },
+   "source": {
+    "name": "NASA, Mars Reconnaissance Orbiter",
+    "url": "https://images.nasa.gov/details/PIA24035",
+    "credit": "NASA/JPL-Caltech/University of Arizona"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is falling from this mountain?",
+  "pt": "O que está caindo desta montanha?"
+ },
+ "how": [
+  {
+   "en": "Ice and dust. When spring comes on Mars, the Sun warms the wall, a piece breaks off and falls. The cloud is the dust that it lifts.",
+   "pt": "Gelo e poeira. Quando chega a primavera em Marte, o Sol esquenta a parede, um pedaço se solta e cai. A nuvem é a poeira que ele levanta."
+  },
+  {
+   "en": "The camera passes far above and takes a photo in an instant. To catch the fall at that very moment, it goes back to the same kind of place many times.",
+   "pt": "A câmera passa lá no alto e tira a foto em um instante. Para pegar a queda bem na hora, ela volta muitas vezes a esse tipo de lugar."
+  },
+  {
+   "en": "The wall of the last photo is about 500 metres tall. The colours are stronger than our eyes would see.",
+   "pt": "O paredão da última foto tem uns 500 metros de altura. As cores são mais fortes do que os nossos olhos veriam."
+  }
+ ]
+}

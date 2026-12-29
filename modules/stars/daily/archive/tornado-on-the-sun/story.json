@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2023-03-14",
+   "phrase": {
+    "en": "A little red cloud sat at the edge of the Sun.",
+    "pt": "Uma nuvenzinha vermelha estava na beirada do Sol."
+   },
+   "alt": {
+    "en": "The edge of the Sun, red and rough, with a low red haze on it, against black.",
+    "pt": "A beirada do Sol, vermelha e áspera, com uma névoa vermelha e baixa em cima, contra o preto."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2023/03/14/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023-03-17",
+   "phrase": {
+    "en": "Three days later, it was a tower.",
+    "pt": "Três dias depois, era uma torre."
+   },
+   "alt": {
+    "en": "The same red edge. A tall, crooked, red column now stands on it.",
+    "pt": "A mesma beirada vermelha. Agora uma coluna vermelha, alta e torta, está de pé em cima dela."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2023/03/17/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-03-18",
+   "phrase": {
+    "en": "Then it let go and flew away into space.",
+    "pt": "Então ela se soltou e voou para o espaço."
+   },
+   "alt": {
+    "en": "The red column is much taller and bends at the top, like an arch that is breaking.",
+    "pt": "A coluna vermelha está bem mais alta e se dobra no topo, como um arco que se rompe."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2023/03/18/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "Is there a tornado on the Sun?",
+  "pt": "Tem tornado no Sol?"
+ },
+ "how": [
+  {
+   "en": "Something that looks like one. On Earth, a tornado is made of wind. On the Sun, it is made of very hot gas, held up by magnetism, as if by strings that we do not see. When the strings break, the gas flies away.",
+   "pt": "Tem uma coisa parecida. Na Terra, o tornado é feito de vento. No Sol, é feito de gás muito quente, seguro pelo magnetismo, como se fosse por fios que a gente não vê. Quando os fios se rompem, o gás sai voando."
+  },
+  {
+   "en": "This one was near the north pole of the Sun and was about ten Earths tall. It is not certain that it was really spinning: it may have been an arch of gas seen from the side. What flew away did not come towards us.",
+   "pt": "Este ficava perto do polo norte do Sol e tinha a altura de umas dez Terras. Não é certo que ele girasse de verdade: pode ter sido um arco de gás visto de lado. O que saiu voando não veio na nossa direção."
+  },
+  {
+   "en": "The three photos are from the satellite SDO, on 14, 17 and 18 March 2023, in ultraviolet light, which our eyes do not see. The red was put in by the team. We cut a small piece from the top of the Sun. In the last two, the piece is a little more to the right, because the Sun turned and took the tower along.",
+   "pt": "As três fotos são do satélite SDO, em 14, 17 e 18 de março de 2023, em luz ultravioleta, que o nosso olho não vê. O vermelho foi posto pela equipe. Nós cortamos um pedacinho do alto do Sol. Nas duas últimas, o pedaço fica um pouco mais à direita, porque o Sol girou e levou a torre junto."
+  },
+  {
+   "en": "Read more: https://www.theweathernetwork.com/en/news/science/space/nasa-spots-magnetic-plasma-tornado-swirling-on-the-sun",
+   "pt": "Para ler mais: https://www.theweathernetwork.com/en/news/science/space/nasa-spots-magnetic-plasma-tornado-swirling-on-the-sun"
+  }
+ ]
+}

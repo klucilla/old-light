@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2024",
+   "phrase": {
+    "en": "They went up the mountain to see the stars. And then this came.",
+    "pt": "Subiram a montanha para ver as estrelas. E aí apareceu isto."
+   },
+   "alt": {
+    "en": "People stand beside a telescope at nightfall and watch a long white cloud of light cross the blue sky.",
+    "pt": "Pessoas ao lado de um telescópio, no anoitecer, olham uma nuvem comprida de luz branca cruzar o céu azul."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2519a/",
+    "credit": "KPNO/NOIRLab/NSF/AURA/R. Sparks (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-01-02",
+   "phrase": {
+    "en": "The same mountain, another evening, and another one.",
+    "pt": "A mesma montanha, outro anoitecer, e mais uma."
+   },
+   "alt": {
+    "en": "A fan of white light, like a jellyfish, floats over a dry tree and a white telescope dome.",
+    "pt": "Um leque de luz branca, como uma água-viva, flutua sobre uma árvore seca e a cúpula branca de um telescópio."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2643a/",
+    "credit": "KPNO/NOIRLab/NSF/AURA/P. McMahon (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-01-02",
+   "phrase": {
+    "en": "At the tip, a machine is going to space.",
+    "pt": "Na ponta, uma máquina está indo para o espaço."
+   },
+   "alt": {
+    "en": "The fan of light opens from a bright tip, beside a dome with a red light inside.",
+    "pt": "O leque de luz se abre a partir de uma ponta brilhante, ao lado de uma cúpula com luz vermelha dentro."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2643c/",
+    "credit": "KPNO/NOIRLab/NSF/AURA/P. McMahon (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this jellyfish of light in the sky?",
+  "pt": "O que é esta água-viva de luz no céu?"
+ },
+ "how": [
+  {
+   "en": "It is the smoke of a rocket. It went up from the coast of California, almost 900 kilometers from there, with the engine on. High up there is almost no air to hold the gas, so it opens like a huge fan.",
+   "pt": "É a fumaça de um foguete. Ele subiu da costa da Califórnia, a quase 900 quilômetros dali, com o motor ligado. Lá no alto quase não existe ar para segurar o gás, e por isso ele se abre como um leque enorme."
+  },
+  {
+   "en": "Why does it shine? The Sun had already set for the people on the mountain, but not for the rocket. It was so high that the sunlight still reached it. That is why this only happens a little after sunset, or a little before sunrise.",
+   "pt": "Por que brilha? O Sol já tinha se posto para quem estava na montanha, mas não para o foguete. Ele estava tão alto que a luz do Sol ainda chegava lá. Por isso só acontece logo depois do pôr do sol, ou pouco antes de ele nascer."
+  },
+  {
+   "en": "These are two launches of the Falcon 9 rocket, seen from Kitt Peak, in Arizona. Many of them carry satellites, and the satellites leave lines on the photos of the astronomers. The red light helps the eyes to stay used to the dark.",
+   "pt": "São dois lançamentos do foguete Falcon 9, vistos de Kitt Peak, no Arizona. Muitos deles levam satélites, e os satélites deixam riscos nas fotos dos astrônomos. A luz vermelha ajuda os olhos a continuar acostumados com o escuro."
+  },
+  {
+   "en": "The page of the first photo only says that it was the summer before May 2025. The other two show the same launch, and the day is written inside the file of the last one. We cut the photos and made them smaller.",
+   "pt": "A página da primeira foto só diz que foi no verão antes de maio de 2025. As outras duas mostram o mesmo lançamento, e o dia está escrito dentro do arquivo da última. Nós cortamos e diminuímos as fotos."
+  }
+ ]
+}

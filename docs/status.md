@@ -13,7 +13,7 @@ One line per module, so work can resume from here if a session stops.
 
 ## Stories ready
 
-Each project needs 60, with its fixed examples, so that nobody meets the same one twice in 60 days. Counted with `python tools/daily/robot.py shelf` on 29 December 2026, at 06:35 UTC.
+Each project needs 60, with its fixed examples, so that nobody meets the same one twice in 60 days. Counted with `python tools/daily/robot.py shelf` on 29 December 2026, at 06:25 UTC.
 
 | Project | Archive | Examples | Together |
 | --- | --- | --- | --- |

@@ -171,8 +171,8 @@ in days.
 
 Written and committed before the first photo of this run was asked for. **No limit changes:** the cut is still 7 and 3 in each half, and the two measures still have to agree within 0.5 in the signal and 1 arcsecond in the place, with the same photos.
 
-**Why.** The archive answers well for most nights and very slowly for a few. In the two runs of today the slow ones were the same: 15 August, 29 August and 1 September 2018, eight photos of the 36. The other 28 came in 2 or 3 seconds. The owner measured it again after that, on another program: the
-network is fine, it does not look like a block, the archive ignores a request for part of a photo, and a slow photo does not send even its first byte. For the owner the slow nights were 15 August and all from 29 August on.
+**Why.** The archive answers well for most nights and very slowly for a few. In the two runs of today the slow ones were the same: 15 August, 29 August and 1 September 2018, eight photos of the 36. The other 28 came in 2 or 3 seconds. The owner had it measured again after that, on the same computer: the
+network is fine, it does not look like a block, the archive ignores a request for part of a photo, and a slow photo does not send even its first byte. There the slow nights were 15 August and all from 29 August on.
 
 **1. The second run may take several days.**
 
@@ -180,6 +180,8 @@ network is fine, it does not look like a block, the archive ignores a request fo
 - **It counts if** the 36 photos were downloaded again after this rule was committed, none comes from the first run or from the ones that stopped, and the two measures match by the rule above. The 27 photos of today do not count.
 - The folder begins empty, and only `asteroids/proof.py` writes in it, only what the archive sends. The table `daily-adopted-proof.csv` has a line for each request, also for the ones with no answer.
 - The measure reads each photo from the disk itself, and stops if the sum is not the one that was written when it came. It is made twice, in separate runs, and both have to give the same.
+- The list of the 36 photos is now in the repository, `daily-adopted-example.csv`, rounded like the one of the queue, so anybody can repeat this. The first run used the numbers before rounding. With the old copies of the disk the rounded list gives 26.44 where the first run gave 26.43, and we saw
+  that before this run began.
 - **What it no longer shows:** that the archive gives a whole piece in one go. That is about time, and point 3 is about it.
 
 **2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.

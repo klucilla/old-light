@@ -11,11 +11,13 @@ with five answers) or 1 (the last line says why). The logs of GitHub are public:
 import argparse
 import csv
 import datetime as dt
+import hashlib
 import http.client
 import json
 import os
 import re
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.parse
@@ -42,9 +44,9 @@ NEAR = 3.5  # arcseconds from the middle, from the first photo to the last
 CIRCLE = 10  # arcseconds: the noise is measured outside of it
 STEP = 0.7  # of the drift, in arcseconds from the middle of the time to its end
 SAME, CLOSE = 0.5, 1.0  # the two measures agree: difference of the signal, and arcseconds between the two dots
-TRIES, PAUSE, GAP = 4, 30, 1  # for each photo, seconds when there is no answer, longer each time, and seconds between two photos
-LONGEST = 180  # seconds for the archive to begin its answer. On a slow day a photo came after 159
-BUDGET, PACE = 14 * 60, 4  # seconds: after the first no other photo is asked for. A photo takes about the second, with its pause
+TRIES, PAUSE, GAP = 4, 30, 1  # for each photo that is refused or cut, seconds of the pause, longer each time, and seconds between two photos
+LONGEST = 10 * 60  # seconds for one photo, with its pauses. One request may wait for all of it: on a slow day a photo came after 390
+BUDGET, PACE = 110 * 60, 4  # seconds: after the first no other photo is asked for. A photo takes about the second on a good day, with its pause
 
 
 class Trouble(Exception):
@@ -175,20 +177,22 @@ def first_report(name: str, ask=ask, wait=time.sleep) -> str | None:
 # --- the second measure, from the archive ---
 
 
-def wanted(i: str) -> list[dict]:
-    with PHOTOS.open(encoding="utf8", newline="") as f:
+def wanted(i: str, file: Path = PHOTOS) -> list[dict]:
+    with file.open(encoding="utf8", newline="") as f:
         return [{**r, **{k: float(r[k]) for k in ("seeing", "jd", "V", "ra", "dec")}} for r in csv.DictReader(f) if r["piece"] == i]
 
 
-def download(url: str, wait=time.sleep, over: Callable[[], bool] = lambda: False) -> bytes:
-    """One photo, or nothing when the archive says that it has none. No answer is not the same as no photo."""
+def download(url: str, wait=time.sleep, over: Callable[[], bool] = lambda: False, clock=time.monotonic) -> bytes:
+    """One photo, or nothing when the archive says that it has none. No answer is not the same as no photo.
+    One request, which may wait for all the time of the photo. Only one that was refused or cut is made again, after a pause and inside the same time."""
     from .adopt import awake, opened
 
+    if over():
+        raise Late("the time of the day is over")
+    end = clock() + LONGEST
     for turn in range(TRIES):
-        if over():
-            raise Late("the time of the day is over")
         try:
-            data = opened(url, LONGEST)
+            data = opened(url, end - clock())
             wait(GAP)
             return data
         except urllib.error.HTTPError as e:
@@ -196,27 +200,28 @@ def download(url: str, wait=time.sleep, over: Callable[[], bool] = lambda: False
                 return b""
         except (OSError, http.client.HTTPException):
             pass
-        if turn < TRIES - 1:
-            wait(PAUSE * (turn + 1))
+        pause = PAUSE * (turn + 1)
+        if turn == TRIES - 1 or clock() + pause + PAUSE > end:
+            break
+        wait(pause)
     raise Silent("the archive of the photos did not answer")
 
 
-def from_the_start(i: str, folder: Path, get=download) -> tuple[list[str], Photos | None]:
+def from_the_start(i: str, get=download) -> tuple[list[str], Photos | None]:
     """The days and the squares of the piece, with every photo from the archive, one at a time, by the same steps as when the queue was packed."""
+    q = queue()
+    return packed(lines(q)[i], wanted(i), q, get)
+
+
+def packed(one: dict, listed: list[dict], q: dict, get) -> tuple[list[str], Photos | None]:
     from . import adoption
 
-    listed, q = wanted(i), queue()
     if not listed:
         raise Trouble("the list of the photos does not have this piece")
-    r = {"pdes": lines(q)[i]["name"], "H": 0, "first_obs": lines(q)[i]["found"], "photos": listed}
-    try:
-        line = adoption.pack(r, "again", folder, lambda x: adoption.fresh(x, get))["line"]
-        return line["days"], piece({**line, "id": i}, q, folder) if len(line["days"]) >= adoption.FEWEST else None
-    finally:  # the squares never stay in the folder that GitHub publishes
-        for file in folder.glob("*.bin"):
-            file.unlink()
-        if folder.exists():
-            folder.rmdir()
+    r = {"pdes": one["name"], "H": 0, "first_obs": one["found"], "photos": listed}
+    with tempfile.TemporaryDirectory() as folder:  # never the folder that GitHub publishes, not even if the program is stopped in the middle
+        line = adoption.pack(r, "again", Path(folder), lambda x: adoption.fresh(x, get))["line"]
+        return line["days"], piece({**line, "id": one["id"]}, q, Path(folder)) if len(line["days"]) >= adoption.FEWEST else None
 
 
 def compared(line: dict, one: dict, days: list[str], two: dict | None) -> str:
@@ -235,8 +240,14 @@ def compared(line: dict, one: dict, days: list[str], two: dict | None) -> str:
 # --- the day ---
 
 
+def mark(i: str) -> str:
+    """What the memory has in place of the name of a piece, because the branch `daily` is public. The list of the pieces is public too, so with some work
+    somebody can find which one it is. The rule says so."""
+    return hashlib.sha256(f"old-light adopt {i}".encode()).hexdigest()[:16]
+
+
 def remembered(state: Path) -> dict:
-    """`days`: what was done on each day, with the pieces and what it said. `late`: the pieces that did not fit in a day, and how many times."""
+    """`days`: what was done on each day, with the marks of the pieces and what it said. `late`: the pieces that did not fit in a day, and how many times."""
     file = state / "measured.json"
     return json.loads(file.read_text("utf8")) if file.exists() else {"days": {}, "late": {}}
 
@@ -251,25 +262,27 @@ def numbers(one: dict, two: dict | None) -> dict:
     return {"signal": round(one["signal"]), **({"signal again": round(two["signal"])} if two else {})}
 
 
-def one_day(day: str, new: list[str], q: dict, late: dict[str, int], out: Path, ask, get, wait, clock) -> dict:
+def one_day(day: str, new: list[str], q: dict, late: dict[str, int], ask, get, wait, clock) -> dict:
     """Both measures of as many pieces as fit. What it gives back goes to the memory, so the same day again says the same."""
-    end, known = clock() + BUDGET, lines(q)
+    begin, known, asked = clock(), lines(q), 0
+    end = begin + BUDGET
     second, older, why, begun = {}, [], [], False
     for i in new[:A_DAY]:
-        if begun and clock() + PACE * len(wanted(i)) > end:
+        pace = max(PACE, (clock() - begin) / asked) if asked else PACE  # on a slow day a photo takes minutes, and a piece that would not end is not begun
+        if begun and clock() + pace * len(wanted(i)) > end:
             continue
         report = first_report(known[i]["name"], ask, wait)
         if report is None:
-            late[i] = late.get(i, 0) + 1
+            late[mark(i)] = late.get(mark(i), 0) + 1
             why.append("the lists did not say when the first report was")
         elif not all(d < report for d in known[i]["days"]):
             older.append(i)
         else:
-            begun = True
+            begun, asked = True, asked + len(wanted(i))
             try:
-                days, p = from_the_start(i, out / "photos", lambda url: get(url, wait, lambda: clock() > end))
+                days, p = from_the_start(i, lambda url: get(url, wait, lambda: clock() > end))
             except (Silent, Late) as e:
-                late[i] = late.get(i, 0) + 1
+                late[mark(i)] = late.get(mark(i), 0) + 1
                 why.append(str(e))
                 break
             second[i] = days, measure(p)[0] if p else None
@@ -281,21 +294,21 @@ def one_day(day: str, new: list[str], q: dict, late: dict[str, int], out: Path, 
         elif one["passes"]:
             said.append({"id": name, "numbers": numbers(one, two)})
     for i in [*second, *older]:
-        late.pop(i, None)
+        late.pop(mark(i), None)
     out_of_it = [(len(apart), "the two measures did not match"), (len(older), "somebody reported it before one of our photos"), *((1, w) for w in why),
                  (len(new) - len(second) - len(older) - len(why), "they also have five answers, and wait for another day")]  # fmt: skip
-    return {"pieces": list(second), "older": older, "known": said, "apart": apart, "left_out": [{"n": n, "why": w} for n, w in out_of_it if n]}
+    return {"pieces": sorted(map(mark, second)), "older": sorted(map(mark, older)), "known": said, "apart": apart, "left_out": [{"n": n, "why": w} for n, w in out_of_it if n]}
 
 
 def run(day: dt.date, state: Path, out: Path, ask=ask, get=download, wait=time.sleep, clock=time.monotonic) -> int:
     q, memory, today = queue(), remembered(state), day.isoformat()
     if today not in memory["days"]:
         done, before = five(ask, wait), {i for old in memory["days"].values() for i in old["pieces"] + old["older"]}
-        new = sorted((i for i in lines(q) if i in done and i not in before), key=lambda i: memory["late"].get(i, 0))
+        new = sorted((i for i in lines(q) if i in done and mark(i) not in before), key=lambda i: memory["late"].get(mark(i), 0))
         if not new:
             print("no new piece with five answers")
             return 3
-        memory["days"][today] = one_day(today, new, q, memory["late"], out, ask, get, wait, clock)
+        memory["days"][today] = one_day(today, new, q, memory["late"], ask, get, wait, clock)
     d = memory["days"][today]
     found = {
         "looked": len(d["pieces"]) - len(d["apart"]),
@@ -334,13 +347,13 @@ def data(before: dict, now: dict | None) -> list[dict]:
 
 def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
     q, day = queue(), remembered(state)["days"].get(name[:10], {"pieces": []})
-    names = ranked(name[:10], day["pieces"], q)
+    names = ranked(name[:10], [i for i in lines(q) if mark(i) in day["pieces"]], q)
     if name not in names:
         raise Trouble("this name is not in the memory")
     i, before = names[name]
     line = lines(q)[i]
     out.mkdir(parents=True, exist_ok=True)
-    days, p = from_the_start(i, out / "photos", get)
+    days, p = from_the_start(i, get)
     now = measure(p)[0] if p else None
     different = compared(line, before, days, now)
     passes = bool(now and now["passes"])

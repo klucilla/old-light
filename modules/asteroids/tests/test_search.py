@@ -65,7 +65,7 @@ def archive(monkeypatch):
     """The second measure takes the squares of the site as if the archive had sent them. `asked` has the pieces, and `change` can make one of them different."""
     asked, change = [], {}
 
-    def same(i, folder, get=None):
+    def same(i, get=None):
         asked.append(i)
         line, p = search.lines(search.queue())[i], search.piece(search.lines(search.queue())[i], QUEUE)
         return change[i](line, p) if i in change else (line["days"], p)
@@ -94,7 +94,7 @@ def test_the_known_example_comes_back_and_the_empty_ones_do_not(site, archive, c
     assert [x["id"] for x in got["known"]] == ["2026-12-30-adopt-1"] and got["known"][0]["numbers"] == {"signal": 26, "signal again": 26}
     assert set(got["known"][0]) == {"id", "what", "numbers", "links"}
     assert len(archive[0]) == 3  # also the ones that did not pass the first time
-    said = json.dumps(got) + capsys.readouterr().out
+    said = json.dumps(got) + capsys.readouterr().out + (state / "measured.json").read_text("utf8")  # the memory goes to a public branch
     assert not any(word in said.lower() for word in (EXAMPLE, "2018 rm2", "empty", "candidat", "discover", "descobert", "lead ", "pista"))
 
 
@@ -183,15 +183,15 @@ def test_a_silent_archive_ends_the_day_and_that_piece_goes_to_the_end_of_the_lin
 
 def test_a_piece_that_does_not_fit_in_the_time_is_not_begun(site, archive, monkeypatch):
     now = [0.0]
-    monkeypatch.setattr(search, "wanted", lambda i: [None] * 60)  # 4 minutes each
+    monkeypatch.setattr(search, "wanted", lambda i: [None] * 60)
 
     def slow(line, p):
-        now[0] += 240
+        now[0] += 40 * 60  # a slow day: 40 seconds for each photo
         return line["days"], p
 
     archive[1].update({i: slow for i in ALL})
     go(DAY, site / "state", site / "a", answers(*ALL), clock=lambda: now[0])
-    assert found(site / "a")["looked"] == 3 and found(site / "a")["left_out"] == [{"n": 5, "why": "they also have five answers, and wait for another day"}]
+    assert found(site / "a")["looked"] == 2 and found(site / "a")["left_out"] == [{"n": 6, "why": "they also have five answers, and wait for another day"}]
 
 
 def flat(n=20, height=0.0, seed=1, only=None):
@@ -228,22 +228,35 @@ def test_a_slow_drift_is_followed_and_a_dot_farther_away_is_not_ours():
 def test_a_photo_is_asked_for_again_with_longer_pauses_and_never_after_the_time(monkeypatch):
     from asteroids import adopt
 
-    asked, pauses = [], []
+    asked, pauses, now = [], [], [0.0]
+
+    def pause(s):
+        pauses.append(s)
+        now[0] += s
 
     def closed(url, longest):
-        assert longest == 180
-        asked.append(url)
-        raise TimeoutError
+        asked.append(longest)
+        raise ConnectionResetError
 
     monkeypatch.setattr(adopt, "opened", closed)
     with pytest.raises(search.Silent):
-        search.download("x", pauses.append)
-    assert len(asked) == 4 and pauses == [30, 60, 90]
+        search.download("x", pause, clock=lambda: now[0])
+    assert asked == [600, 570, 510, 420] and pauses == [30, 60, 90]  # refused at once, so it asks again, and always inside the ten minutes
     with pytest.raises(search.Late):
-        search.download("x", pauses.append, lambda: True)
+        search.download("x", pause, lambda: True)
     assert len(asked) == 4
+
+    def silent(url, longest):
+        asked.append(longest)
+        now[0] += longest
+        raise TimeoutError
+
+    monkeypatch.setattr(adopt, "opened", silent)
+    with pytest.raises(search.Silent):
+        search.download("x", pause, clock=lambda: now[0])
+    assert asked[4:] == [600] and len(pauses) == 3  # one request, which waited for all the time
     monkeypatch.setattr(adopt, "opened", lambda url, longest: b"photo")
-    assert search.download("x", pauses.append) == b"photo" and pauses[-1] == 1
+    assert search.download("x", pause) == b"photo" and pauses[-1] == 1
 
 
 # ---------------------------------------------------------------- again
@@ -322,6 +335,6 @@ def test_a_whole_day_with_the_photos_as_the_archive_sends_them(one):
     """Nothing in the place of the second measure here: the photos are files made above, with a star on each."""
     site, rows = one
     seeds = iter(range(1000))
-    got = search.one_day("2026-12-31", [EXAMPLE], search.queue(), {}, site / "day", answers(), lambda url, *a: photo(rows[0], next(seeds), 25), lambda s: None, lambda: 0.0)
-    assert got["pieces"] == [EXAMPLE] and got["known"] == [] and got["apart"][0]["why"] == "the signal is not the same"  # they are not the photos of the site
-    assert got["apart"][0]["numbers"].keys() == {"signal", "signal again"} and not list((site / "day").rglob("*.*"))
+    got = search.one_day("2026-12-31", [EXAMPLE], search.queue(), {}, answers(), lambda url, *a: photo(rows[0], next(seeds), 25), lambda s: None, lambda: 0.0)
+    assert got["pieces"] == [search.mark(EXAMPLE)] and got["known"] == [] and got["apart"][0]["why"] == "the signal is not the same"  # they are not the photos of the site
+    assert got["apart"][0]["numbers"].keys() == {"signal", "signal again"} and not list(site.glob("day*"))

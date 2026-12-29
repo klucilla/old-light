@@ -26,8 +26,8 @@
    "file": "after.webp",
    "date": "2022-09-20",
    "phrase": {
-    "en": "This is what is left of one of them, 18 years later. It is wrapped in dust.",
-    "pt": "É o que sobrou de uma delas, 18 anos depois. Está enrolada em poeira."
+    "en": "This is what is left of the last of them, 18 years later. It is wrapped in dust.",
+    "pt": "É o que sobrou da última delas, 18 anos depois. Está enrolada em poeira."
    },
    "alt": {
     "en": "Dark sky with thin clouds and dots. A box enlarges one dot: a white light with a red and green ring.",
@@ -44,8 +44,8 @@
    "file": "now.webp",
    "date": "2022-09-20",
    "phrase": {
-    "en": "Another one, only 5 years after. It is still hot, and has less dust.",
-    "pt": "Outra, só 5 anos depois. Ainda está quente, e tem menos poeira."
+    "en": "Later came another one. After only 5 years, it is still hot and has less dust.",
+    "pt": "Depois veio mais uma. Só 5 anos mais tarde, ainda está quente e tem menos poeira."
    },
    "alt": {
     "en": "Dark sky with blue-gray clouds and pink spots. A box enlarges one small violet dot.",
@@ -76,8 +76,8 @@
    "pt": "Isso ajuda a responder uma pergunta antiga: quem encheu de poeira o universo ainda jovem? As estrelas que explodem podem ter tido um papel grande nisso."
   },
   {
-   "en": "The galaxy is NGC 6946, about 22 million light-years away, called the Fireworks Galaxy. The two explosions are SN 2004et and SN 2017eaw. The photos by Webb were made in infrared, with colors chosen later, and the boxes and names come from the original. The six points of the first box are made by the telescope itself. The day is in its public archive.",
-   "pt": "A galáxia é a NGC 6946, a uns 22 milhões de anos-luz, chamada de Galáxia dos Fogos de Artifício. As duas explosões são a SN 2004et e a SN 2017eaw. As fotos do Webb foram feitas em infravermelho, com cores escolhidas depois, e os quadros e os nomes já vêm no original. As seis pontas do primeiro quadro são feitas pelo próprio telescópio. O dia está no arquivo público dele."
+   "en": "The galaxy is NGC 6946, about 22 million light-years away, called the Fireworks Galaxy. The first photo shows its middle, before the two explosions, and marks neither place. The two explosions are SN 2004et and SN 2017eaw. The photos by Webb were made in infrared, with colors chosen later, and the boxes and names come from the original. The six points are made by the telescope. The day is in its public archive.",
+   "pt": "A galáxia é a NGC 6946, a uns 22 milhões de anos-luz, chamada de Galáxia dos Fogos de Artifício. A primeira foto mostra o meio dela, antes das duas explosões, e não marca o lugar de nenhuma. As duas explosões são a SN 2004et e a SN 2017eaw. As fotos do Webb foram feitas em infravermelho, com cores escolhidas depois, e os quadros e os nomes já vêm no original. As seis pontas são feitas pelo telescópio. O dia está no arquivo público dele."
   }
  ]
 }

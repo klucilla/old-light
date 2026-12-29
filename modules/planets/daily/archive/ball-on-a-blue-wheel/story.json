@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995-02",
+   "phrase": {
+    "en": "On a glass plate: the star in our ring, near a brighter one.",
+    "pt": "Em uma chapa de vidro: a estrela no nosso anel, perto de uma mais forte."
+   },
+   "alt": {
+    "en": "Black stars on a light glass plate, with a red ring around one of them.",
+    "pt": "Estrelas pretas em uma chapa de vidro clara, com um anel vermelho em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-06-21",
+   "phrase": {
+    "en": "Very close, with the star hidden: two orange balls. The far one is another star.",
+    "pt": "Bem de perto, com a estrela escondida: duas bolinhas. A mais longe é outra estrela."
+   },
+   "alt": {
+    "en": "A blue glowing wheel with a black center, an orange ball on its edge and another one far away.",
+    "pt": "Uma roda azul brilhante com o meio preto, uma bolinha laranja na beira e outra longe."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2512/",
+    "credit": "ESA/Webb, NASA, CSA, A.M. Lagrange, M. Zamani (ESA/Webb)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-06-21",
+   "phrase": {
+    "en": "And this one sits right on a gap in the wheel of dust.",
+    "pt": "E esta fica bem em uma falha da roda de poeira."
+   },
+   "alt": {
+    "en": "A blue wheel with a black center, and an orange ball on its edge.",
+    "pt": "Uma roda azul com o meio preto e uma bolinha laranja na beira."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2512/",
+    "credit": "ESA/Webb, NASA, CSA, A.M. Lagrange, M. Zamani (ESA/Webb)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this orange ball on the edge of the blue wheel?",
+  "pt": "O que é esta bolinha laranja na beira da roda azul?"
+ },
+ "how": [
+  {
+   "en": "Everything says that it is a planet! The wheel is dust that goes around a young star. The ball sits where dust is missing, just where a planet would sweep the dust away.",
+   "pt": "Tudo indica que é um planeta! A roda é poeira que gira em volta de uma estrela jovem. A bolinha está onde falta poeira, bem no lugar em que um planeta varreria o caminho."
+  },
+  {
+   "en": "It would weigh about the same as Saturn. When it was shown, in 2025, no planet so light had been found in a photo like this. The team still wrote \"if confirmed\", and the list of NASA already counts it as a planet. The star is called TWA 7, and it is about 110 light-years from here.",
+   "pt": "Ele pesaria mais ou menos o mesmo que Saturno. Quando foi mostrado, em 2025, ninguém tinha achado um planeta tão leve em uma foto assim. A equipe ainda escreveu \"se for confirmado\", e a lista da NASA já conta como planeta. A estrela se chama TWA 7 e está a uns 110 anos-luz daqui."
+  },
+  {
+   "en": "The photos are real. The last two are the same one, far and near. It joins two telescopes: Webb saw the orange, and one in Chile saw the blue. The colors were chosen. The date is the day of the photo of Webb. The astronomers drew the little star in the middle. We drew the red ring and cut the photos. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são a mesma, de longe e de perto. Ela junta dois telescópios: o Webb viu o laranja, e um no Chile viu o azul. As cores foram escolhidas. A data é a da foto do Webb. Os astrônomos desenharam a estrelinha do meio. Nós desenhamos o anel vermelho e cortamos as fotos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

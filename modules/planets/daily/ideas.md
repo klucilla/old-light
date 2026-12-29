@@ -1,6 +1,6 @@
 # The 60 stories of Planets
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. Thirty-five of the 47 are ready. This is the list of the other 12.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. All 47 are ready.
 
 - The questions are drafts. A line in the list is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - The Earth, all the moons, the ground of the worlds, Saturn against the Sun, and the hexagon and the rose of Saturn belong to luz-5. The Sun belongs to luz-3, except Venus and Mercury passing in front of it, which are ours.
@@ -10,45 +10,24 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | Idea | Ready | To do | Total |
 | --- | --- | --- | --- |
 | `moving-stars` | 8 | 0 | 8 |
-| `wrong-numbers` | 6, five of them the fixed examples | 1 | 7 |
-| `giant-storms` | 7 | 1 | 8 |
-| `crashes` | 1 | 1 | 2 |
-| `rings` | 5 | 3 | 8 |
+| `wrong-numbers` | 6, five of them the fixed examples | 0 | 6 |
+| `giant-storms` | 8 | 0 | 8 |
+| `crashes` | 1 | 0 | 1 |
+| `rings` | 8 | 0 | 8 |
 | `changing-faces` | 8 | 0 | 8 |
 | `crossings` | 3 | 0 | 3 |
-| `distant-worlds` | 3 | 5 | 8 |
-| `planet-nursery` | 7 | 1 | 8 |
-| All | 48 | 12 | 60 |
+| `planets-in-our-sky` | 2 | 0 | 2 |
+| `distant-worlds` | 8 | 0 | 8 |
+| `planet-nursery` | 8 | 0 | 8 |
+| All | 60 | 0 | 60 |
 
-## giant-storms
+## The ideas that left the list
 
-1. The dark belt of Jupiter that disappeared in 2010 and came back: "Quem apagou uma listra de Júpiter?"
-
-## crashes
-
-2. The flash on Jupiter in 2010, which left no mark: "Que luz piscou em Júpiter?"
-
-## rings
-
-3. The dark spokes on the rings of Saturn: "Quem passou o dedo nos anéis de Saturno?"
-4. Saturn seen by Webb in 2023, with a dark planet and bright rings: "Por que só os anéis estão acesos?"
-5. The first photos of Saturn, on glass, in the 1800s: "Saturno tem orelhas?"
-
-## distant-worlds
-
-6. A planet that hides behind its star and comes back, 2014 to 2018, and its new brother of 2026: "Para onde foi o planeta?"
-7. The first photo of a planet of another star, 2004: "Qual destes dois é o planeta?"
-8. The cold neighbor that Webb photographed: "Quem é este vizinho gelado?"
-9. The light next to the nearest star like the Sun, seen once by Webb: "Tem alguém ao lado desta estrela?"
-10. A planet that people knew was there, and then photographed: "Como alguém sabia para onde olhar?"
-
-## planet-nursery
-
-11. The cocoons in the nebula of Orion: "O que está crescendo dentro deste casulo?" Hubble shows each one in only 128 pixels: it needs a bigger photo.
-
-## wrong-numbers
-
-12. One more of our findings, through `claim`, if it fits in three pictures: "Quem mediu este planeta com a régua errada?"
+- The flash on Jupiter in 2010: the only photo of it was taken by an amateur, and we do not copy photos of amateurs.
+- The dark spokes on the rings of Saturn: they are gray, or too faint for a phone.
+- The first photos of Saturn, in the 1800s: we did not find one with a clear license and enough pixels.
+- The planet of Beta Pictoris: its star is already in `tail-of-a-star`.
+- A second one of our findings: the 60 places are taken.
 
 ## The 8 stars that left
 

@@ -64,7 +64,7 @@ STORIES = {
     "butterfly": [(("a23368", 258.435, -37.103, 5, 0, 1), WHOLE), (HUBBLE.format("heic0910h"), WHOLE), (HUBBLE.format("heic2011b"), WHOLE)],
     "two-balloons": [(("a13259", 161.265, -59.684, 10, 0, 1), WHOLE), (HUBBLE.format("opo9623a"), WHOLE), (HUBBLE.format("heic1912a"), WHOLE)],
     "bubble-that-grows": [(HUBBLE.format(n).replace("large", "screen"), WHOLE) for n in ("opo0032d", "opo0032e", "opo0032f")],
-    "ring-of-fire": [(("mc26423", 187.7059, 12.3911, 9, 0, 1), WHOLE), (HUBBLE.format("opo0020a"), WHOLE), (ESO.format("eso1907a"), (0.22, 0, 0.78, 1))],
+    "ring-of-fire": [(("mc26423", 187.7059, 12.3911, 9, 0, 1), WHOLE), (HUBBLE.format("opo0020a"), (0, 0, 0.75, 0.75)), (ESO.format("eso1907a"), (0.22, 0, 0.78, 1))],
     "glowing-spider": [(("a07101", 84.676, -69.101, 17, 0, 1), WHOLE), (HUBBLE.format("heic1206a"), (0, 0, 0.75, 1)), (WEBB.format("weic2212a"), (0.22, 0, 0.78, 1))],
     "searchlights": [(("mc37132", 315.578, 36.694, 4, 0, 1), WHOLE), (HUBBLE.format("opo0309a"), (0.14, 0, 0.8, 1)), (HUBBLE.format("heic2604a"), WHOLE)],
     "cat-in-the-sky": [(("mc29618", 269.639, 66.633, 6, 0, 1), WHOLE), (HUBBLE.format("heic0414a"), (0.08, 0.08, 0.92, 0.92)), (HUBBLE.format("potm2602a"), (0.07, 0.03, 0.47, 0.9))],
@@ -89,6 +89,17 @@ STORIES = {
     "runaway-star": [(("a10068", 249.29, -10.567, 18, 0, 1), WHOLE), (NASA.format("psd/photojournal/pia/pia16/pia16604/PIA16604.jpg?w=3000&h=3000&fit=clip"), WHOLE), (NASA.format("psd/photojournal/pia/pia13/pia13455/PIA13455.jpg?w=3000&h=3000&fit=clip"), WHOLE)],
     # 1120 pixels around the spot, on a Sun of 4096
     "spot-bigger-than-earth": [(SUN.format("2024/05/07/20240507_120000_4096_HMIIC.jpg"), (0.3760, 0.4932, 0.6494, 0.7666)), (SUN.format("2024/05/09/20240509_120000_4096_HMIIC.jpg"), (0.5542, 0.4956, 0.8276, 0.7690)), (SUN.format("2024/05/11/20240511_120000_4096_HMIIC.jpg"), (0.6982, 0.5005, 0.9717, 0.7739))],
+    # the picture of 2004 has steps at the corners, left out
+    "party-ribbons": [(("a02183", 14.77, -72.18, 14, 0, 0.8), WHOLE), (HUBBLE.format("heic0502a"), (0.11, 0.155, 0.825, 0.86)), (WEBB.format("weic2301a"), WHOLE)],
+    "nursery": [(HUBBLE.format("opo9545a"), WHOLE), (HUBBLE.format("heic0601a"), WHOLE), (WEBB.format("weic2315b"), WHOLE)],
+    "tower-that-points": [(("a12089", 261.18, -34.20, 10, 0, 0.8), WHOLE), (HUBBLE.format("heic0619a"), WHOLE), (NASA.format("missions/webb/science/2025/09/STScI-01K2JB448ZJPP4WK4JJ7W05EC8.png?w=2400&h=3313&fit=clip"), WHOLE)],
+    # the edge of the Sun on the right, 946 pixels of 4096
+    "coil-on-the-sun": [(SUN.format("2017/09/10/20170910_131158_4096_0171.jpg"), (0.769, 0.4639, 1, 0.6948)), (SUN.format("2017/09/10/20170910_162658_4096_0171.jpg"), (0.769, 0.4639, 1, 0.6948)), (SUN.format("2017/09/10/20170910_212710_4096_0171.jpg"), (0.769, 0.4639, 1, 0.6948))],
+    "soap-bubble": [(("mc20966", 350.2, 61.21, 14, 0, 0.8), WHOLE), (HUBBLE.format("opo0004a"), (0, 0.28, 0.72, 1)), (HUBBLE.format("heic1608a"), WHOLE)],
+    "ghost-with-wings": [(("a13000", 191.19, -54.52, 5, 0, 1), WHOLE), (HUBBLE.format("opo0525a"), WHOLE), (ESO.format("potw1724a"), WHOLE)],
+    "shadow-in-the-fan": [(("mc25757", 99.79, 8.745, 4.5, 0, 1), WHOLE), (("mc36265", 99.79, 8.745, 4.5, 0, 1), WHOLE), (HUBBLE.format("opo9935c"), WHOLE)],
+    "ray-from-a-galaxy": [(("mc26423", 187.706, 12.391, 8, 0, 0.8), WHOLE), (HUBBLE.format("opo0020a"), (0, 0, 0.75, 0.75)), (ESO.format("eso2105d"), WHOLE)],
+    "nest-of-stars": [(("a04897", 22.385, -73.56, 7, 0, 0.8), WHOLE), (HUBBLE.format("heic0702a"), WHOLE), (WEBB.format("weic2425c"), (0.07, 0, 0.93, 1))],
 }
 
 

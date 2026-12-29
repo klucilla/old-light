@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1922-07-19",
+   "phrase": {
+    "en": "In 1922, there were some strong stars and a bit of mist.",
+    "pt": "Em 1922, havia umas estrelas fortes e um pouco de névoa."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a group of white stars, with a pale streak of cloud above them.",
+    "pt": "Uma foto antiga em preto e branco: um grupo de estrelas brancas, com uma faixa clara de nuvem em cima."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a12089",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2006-04",
+   "phrase": {
+    "en": "Hubble saw a tower under the stars.",
+    "pt": "O Hubble viu uma torre embaixo das estrelas."
+   },
+   "alt": {
+    "en": "Bright stars in a dark sky, above a golden and brown cloud with a thin tower.",
+    "pt": "Estrelas fortes num céu escuro, em cima de uma nuvem dourada e marrom com uma torre fininha."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0619a/",
+    "credit": "NASA, ESA and Jesús Maíz Apellániz (Instituto de Astrofísica de Andalucía, Spain). Acknowledgement: Davide De Martin (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-09-06",
+   "phrase": {
+    "en": "Webb saw thousands of stars around it.",
+    "pt": "O Webb viu milhares de estrelas em volta."
+   },
+   "alt": {
+    "en": "Orange mountains of cloud with a tower at the top, under a blue sky with thousands of stars and one with long rays.",
+    "pt": "Montanhas de nuvem laranja com uma torre no alto, embaixo de um céu azul com milhares de estrelas e uma com raios compridos."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://science.nasa.gov/asset/webb/pismis-24-nircam-image/",
+    "credit": "NASA, ESA, CSA, STScI; Image Processing: Alyssa Pagan (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this tower pointing at?",
+  "pt": "Para onde esta torre está apontando?"
+ },
+ "how": [
+  {
+   "en": "At the one that is carving it! See the very bright star up there. It and its sisters are so strong that they wear away the cloud below, like the sun melting a snowman. The tower is the hardest part, the one that has not gone yet, and so it points straight at the star.",
+   "pt": "Para quem está esculpindo a torre! Veja a estrela muito forte lá em cima. Ela e as irmãs são tão fortes que vão gastando a nuvem de baixo, como o sol derretendo um boneco de neve. A torre é a parte mais dura, a que ainda não foi embora, e por isso aponta direto para a estrela."
+  },
+  {
+   "en": "And that star has a secret: it is not one. The astronomers thought that it was the heaviest of all. Then Hubble looked closely and saw two. Even so, each one is some 70 times heavier than the Sun. The group is called Pismis 24, about 5,500 light-years from here.",
+   "pt": "E essa estrela tem um segredo: ela não é uma só. Os astrônomos achavam que era a mais pesada de todas. Aí o Hubble olhou bem de perto e viu duas. Mesmo assim, cada uma é umas 70 vezes mais pesada que o Sol. O grupo se chama Pismis 24 e fica a uns 5.500 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 19 July 1922, exposed for five hours. The second is from the Hubble telescope, of April 2002 and April 2006. The last one is from the Webb telescope, of 6 September 2024. Webb sees a kind of light that our eyes do not see, and the team chose the colours. The long rays are made by the telescope.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 19 de julho de 1922, com cinco horas de luz. A segunda é do telescópio Hubble, de abril de 2002 e abril de 2006. A última é do telescópio Webb, de 6 de setembro de 2024. O Webb vê um tipo de luz que o nosso olho não vê, e a equipe escolheu as cores. Os raios compridos são feitos pelo telescópio."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/missions/webb/glittering-glimpse-of-star-birth-from-nasas-webb-telescope/ and https://esahubble.org/news/heic0619/",
+   "pt": "Para ler mais: https://science.nasa.gov/missions/webb/glittering-glimpse-of-star-birth-from-nasas-webb-telescope/ e https://esahubble.org/news/heic0619/"
+  }
+ ]
+}

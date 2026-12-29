@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1981",
+   "phrase": {
+    "en": "Saturn, almost as our eyes would see it.",
+    "pt": "Saturno, quase como os nossos olhos veriam."
+   },
+   "alt": {
+    "en": "A golden planet with tilted rings, on black.",
+    "pt": "Um planeta dourado com anéis inclinados, no preto."
+   },
+   "source": {
+    "name": "NASA Voyager 2",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00400",
+    "credit": "NASA/JPL/USGS"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1998-01-04",
+   "phrase": {
+    "en": "Now in a light that our eyes do not see. The planet is still bright.",
+    "pt": "Agora em uma luz que os nossos olhos não veem. O planeta ainda brilha."
+   },
+   "alt": {
+    "en": "Saturn in green, pink and blue stripes, with pale rings.",
+    "pt": "Saturno em faixas verdes, rosas e azuis, com anéis claros."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9818a/",
+    "credit": "Erich Karkoschka (University of Arizona), and NASA/ESA"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-06-25",
+   "phrase": {
+    "en": "In another light, the planet goes dark and the rings stay on.",
+    "pt": "Em outra luz, o planeta fica escuro e os anéis continuam acesos."
+   },
+   "alt": {
+    "en": "A dark brown planet with bright rings around it.",
+    "pt": "Um planeta marrom escuro com anéis brilhantes em volta."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/saturn1/",
+    "credit": "NASA, ESA, CSA, STScI, M. Tiscareno (SETI Institute), M. Hedman (University of Idaho), M. El Moutamid (Cornell University), M. Showalter (SETI Institute), L. Fletcher (University of Leicester), H. Hammel (AURA), J. DePasquale (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned Saturn off and left the rings on?",
+  "pt": "Quem apagou Saturno e deixou os anéis acesos?"
+ },
+ "how": [
+  {
+   "en": "A gas called methane! There is a lot of it in the air of Saturn, and it swallows almost all of one kind of sunlight. The Webb telescope took the photo in just that light. So the planet looks turned off.",
+   "pt": "Um gás chamado metano! Tem muito dele no ar de Saturno, e ele engole quase toda a luz do Sol de um certo tipo. O telescópio Webb tirou a foto bem nessa luz. Por isso o planeta parece apagado."
+  },
+  {
+   "en": "The rings are another thing. They are pieces of ice and rock, from smaller than a grain of sand to as big as a mountain. The ice sends the light back, and the rings shine.",
+   "pt": "Os anéis são outra coisa. Eles são pedaços de gelo e pedra, de menores que um grão de areia até grandes como uma montanha. O gelo devolve a luz, e os anéis brilham."
+  },
+  {
+   "en": "The photos are real. The last two were taken in infrared, a light that our eyes do not see, and their colors were chosen. In the second one, the colors tell how high the clouds are. We only cut them. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são em infravermelho, uma luz que os nossos olhos não veem, e as cores foram escolhidas. Na segunda, as cores dizem a altura das nuvens. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

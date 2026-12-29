@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1924-06-24",
+   "phrase": {
+    "en": "In 1924, it was a stretched dot.",
+    "pt": "Em 1924, era um pontinho esticado."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a small dot, a little longer than the others, in the middle of the stars.",
+    "pt": "Uma foto antiga em preto e branco: um pontinho um pouco mais comprido que os outros, no meio das estrelas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a13000",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2005",
+   "phrase": {
+    "en": "Hubble saw two wings of light.",
+    "pt": "O Hubble viu duas asas de luz."
+   },
+   "alt": {
+    "en": "Two see-through wings of light in many colours, joined at a white point, on a black sky.",
+    "pt": "Duas asas de luz transparentes e de muitas cores, juntas num ponto branco, no céu preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0525a/",
+    "credit": "NASA, ESA and The Hubble Heritage Team STScI/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015-04",
+   "phrase": {
+    "en": "ALMA saw the cold gas inside the ghost.",
+    "pt": "O ALMA viu o gás gelado dentro do fantasma."
+   },
+   "alt": {
+    "en": "A long pink shape like a glove, on top of two wide wings of purple light.",
+    "pt": "Uma forma cor-de-rosa e comprida, como uma luva, em cima de duas asas largas de luz roxa."
+   },
+   "source": {
+    "name": "ALMA",
+    "url": "https://www.eso.org/public/images/potw1724a/",
+    "credit": "ALMA (ESO/NAOJ/NRAO)/R. Sahai (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Does this ghost have wings?",
+  "pt": "Este fantasma tem asas?"
+ },
+ "how": [
+  {
+   "en": "The wings are gas that an old star is letting out, to both sides. And this ghost would make anybody shiver: it is the coldest place that astronomers know in nature. It is 272 degrees below zero! Your freezer at home is only about 18 below.",
+   "pt": "As asas são o gás que uma estrela velha está soltando, para os dois lados. E este fantasma dá arrepio em qualquer um: é o lugar mais frio que os astrônomos conhecem na natureza. Faz 272 graus abaixo de zero! O congelador da sua casa fica só a uns 18 abaixo."
+  },
+  {
+   "en": "Why so cold? The gas goes out very fast and spreads, and gas that spreads gets cold. It is like the spray can that gets cold in your hand. The name is Boomerang Nebula, about 5,000 light-years from here.",
+   "pt": "Por que tão frio? O gás sai muito depressa e se espalha, e gás que se espalha esfria. É como a lata de spray que fica gelada na mão. O nome é Nebulosa do Bumerangue, a uns 5.000 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 24 June 1924, exposed for one hour. The second is from the Hubble telescope, of 2005. In the last one, the pink is what the antennas of ALMA, in Chile, saw until April 2015, and the purple is from Hubble. The teams chose the colours. The photos do not have the same side up.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 24 de junho de 1924, com uma hora de luz. A segunda é do telescópio Hubble, de 2005. Na última, o cor-de-rosa é o que as antenas do ALMA, no Chile, viram até abril de 2015, e o roxo é do Hubble. As equipes escolheram as cores. As fotos não estão com o mesmo lado para cima."
+  },
+  {
+   "en": "Read more: https://www.eso.org/public/images/potw1724a/ and https://esahubble.org/images/heic0301a/",
+   "pt": "Para ler mais: https://www.eso.org/public/images/potw1724a/ e https://esahubble.org/images/heic0301a/"
+  }
+ ]
+}

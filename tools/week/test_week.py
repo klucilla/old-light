@@ -360,6 +360,25 @@ class Week(unittest.TestCase):
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=7)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=9)))  # that Monday failed, so the next days try again
 
+    def test_a_run_that_github_leaves_stuck_does_not_hold_the_notice(self):
+        flow = (week.ROOT / ".github/workflows/week.yml").read_text("utf8")
+        self.assertIn(f"'{week.CLOCK}'", re.search(r"(?m)^run-name:.*", flow)[0])
+        self.assertRegex(flow, r"group: .*inputs\.by == 'clock'.*github\.run_id")  # the clock does not stand in a line
+        run = lambda me, hours, status="waiting", title=week.CLOCK: {"databaseId": me, "status": status, "displayTitle": title, "createdAt": f"{NOW - dt.timedelta(hours=hours):%Y-%m-%dT%H:%M:%SZ}"}  # noqa: E731
+        busy = lambda *runs: week.on_its_way(list(runs), 9, NOW)  # noqa: E731
+        self.assertTrue(busy(run(5, 3)))
+        self.assertTrue(busy(run(5, 3, "in_progress"), run(4, 30)))
+        for other in (run(5, 8.1), run(5, 3, "completed"), run(9, 0), run(10, 0), run(5, 3, title="week, trial, nothing")):
+            self.assertFalse(busy(other))
+        self.assertFalse(week.on_its_way(None, 9, NOW))  # GitHub did not say: it goes on, and `out` keeps it from a second notice
+        # the one that was stuck wakes up after the notice: it writes what it spent, and nothing else
+        f, bill = self.facts(), {"batch": "msgbatch_late", "what": "Sonnet", "at": "2027-01-04T20:00Z", "dollars": 0.1, "worst": False}
+        self.assertFalse(week.is_out(self.state, f["week"]))
+        week.keep(self.state, f, None, "https://github.com/x/issues/1")
+        self.assertTrue(week.is_out(self.state, f["week"]))
+        self.assertEqual(week.keep(self.state, f, {"bill": [bill]}, ""), ["spent/2027-01/msgbatch_late.json"])
+        self.assertEqual(json.loads((self.state / "week" / f"{f['week']}.json").read_text("utf8"))["notice"], "https://github.com/x/issues/1")
+
     def test_the_draft_of_a_version(self):
         out = lambda tag, is_draft=False: {"tagName": tag, "isDraft": is_draft, "publishedAt": "2026-12-29T15:27:45Z"}  # noqa: E731
         when = lambda releases, day, new=(): (draft.due(releases, {"old", *new}, {"old"}, dt.date.fromisoformat(day)) or {}).get("tag")  # noqa: E731

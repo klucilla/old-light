@@ -6,7 +6,7 @@ Every day a program reads the NASA Exoplanet Archive, Exoplanet.eu and the Open 
 
 ## What the rule was made with
 
-Only tables that were already open. The three files of 27 December 2026, and the 629 flags of hunt 1, which all have a verdict. From them we know that the size of the misfit tells a lot. Among flags of 10 times or more, 42 of 51 were possible errors. Among flags under 5 times, 41 of 548.
+Only tables that were already open. The three files of 27 December 2026, and the 629 flags of hunt 1, which all have a verdict. From them we know that the size of the misfit tells a lot. Among flags of 10 times or more, 42 of 50 were possible errors. Among flags under 5 times, 41 of 548.
 
 **What we had seen of the new rows before writing this:** the 21 corrections of Exoplanet.eu that are in our claims, the 118 cells of our own tables, and the first lines of the list of changes of 29 December, which are among those same corrections. No other changed row.
 
@@ -42,7 +42,7 @@ A flag that also has one of these four shapes. They are the kinds that were prov
 - **Another paper.** If a paper in NASA's list gives, within 2%, the number of the other catalog, there is no lead. Between Exoplanet.eu and the Open Exoplanet Catalogue, both numbers have to be in a paper for this.
 - **Swapped letters.** The number of the other catalog is, within 1%, the one of another planet of the same star.
 - **What is already ours.** The cells of the tables `01-slips.csv` and `01-other-quantity.csv`, the energy of TOI-6478 b, the masses in `02-oec-labels.csv`, and the temperatures of NASA that come from ExoFOP. When one of our rows is corrected, the diary of the catalogs takes care of it.
-- **What was already a lead.** The name of a lead is the catalog, the star and the check, so the same one cannot come back under another name. Planets of the same star with the same problem are one lead.
+- **What was already a lead.** The name of a lead is the catalog, the star and the check, so the same one cannot come back under another name. Planets of the same star with the same problem are one lead, and so is a planet that rings in more than one check on the same day.
 
 More than 5 leads in one day means that something broke, here or in a catalog. The program stops with an error and does not keep the copy of that day.
 
@@ -76,4 +76,8 @@ Not run yet.
 
 ## Changes
 
-None yet.
+**29 December 2026, after the measure on the old tables, before the first new day.** Three things.
+
+1. A planet that rings in more than one check, or against two catalogs, is one lead. TOI-2374 rang twice for one cause. The other names are kept, so that they do not come back later.
+2. The first text said 42 of 51 flags of 10 times or more. It is 42 of 50.
+3. The answer key counts planets, and there are 111 of them in the 118 cells.

@@ -2,6 +2,8 @@
 to: LROC team
 state: ready
 claims: []
+about: 'uma mudança no chão da Lua, entre 2013 e 2016'
+doubt: 'A equipe pode já conhecer: a lista completa dela não é pública.'
 ---
 
 # Message to the LROC team: a change at 15.924 S, 73.067 E

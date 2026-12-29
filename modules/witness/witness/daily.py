@@ -684,8 +684,8 @@ def words(choice: dict, day: str) -> dict:
         how.append({
             "en": f"The first photo opened to the public 60 days after it was taken. A program measured the middle of {usable} photo{'s' * (usable != 1)} of that night, and the star does not show: the strongest signal is {number(max(line['signals']), 'en')} times the noise, and it takes 5 to count. The first ZTF alert about it came {days(wait, 'en')} later. We did not check other telescopes.",
             "pt": f"A primeira foto se abriu ao público 60 dias depois de tirada. Um programa mediu o meio de {usable} foto{'s' * (usable != 1)} daquela noite, e a estrela não aparece: o sinal mais forte é {number(max(line['signals']), 'pt')} vezes o ruído, e só conta a partir de 5. O primeiro alerta do ZTF sobre ela veio {days(wait, 'pt')} depois. Não conferimos outros telescópios."})
-    shown = {"en": "The three photos show the same piece of sky, about 1 arcminute wide, with the same scale of brightness. The marks are ours.",
-             "pt": "As três fotos mostram o mesmo pedaço do céu, com cerca de 1 minuto de arco de largura, na mesma escala de brilho. As marcas são nossas."}
+    shown = {"en": "The three photos show the same piece of sky, about 1 arcminute wide, with the same scale of brightness. What already shines in the first one was there before: a galaxy or other stars. The marks are ours.",
+             "pt": "As três fotos mostram o mesmo pedaço do céu, com cerca de 1 minuto de arco de largura, na mesma escala de brilho. O que já brilha na primeira estava lá antes: uma galáxia ou outras estrelas. As marcas são nossas."}
     if len(bands) == 2:
         shown = {"en": shown["en"] + " The colours come from two photos of the same night, one through a green filter and one through a red one, a little smoothed.", "pt": shown["pt"] + " As cores vêm de duas fotos da mesma noite, uma com filtro verde e uma com filtro vermelho, um pouco suavizadas."}
     if rubin:

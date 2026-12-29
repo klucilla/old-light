@@ -1,3 +1,11 @@
+---
+to: Exoplanet.eu
+state: checking
+claims: [planets-digits, planets-other-line, planets-paper-tables, planets-eu-wobble-angle, planets-eu-before-erratum]
+missing: 'O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens'
+depends: 'Exoplanet.eu'
+---
+
 # Third message to Exoplanet.eu
 
 **Draft, not sent.** Only the owner of the project sends it. Two messages went out on 27 December 2026 (`exoplanet-eu.md` and `exoplanet-eu-2.md`). It may be better to wait for an answer to those. Every row was read again in the catalog and in the paper on 28 December 2026. They have to be read once more on the day it goes out.

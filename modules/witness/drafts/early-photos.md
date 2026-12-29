@@ -1,3 +1,11 @@
+---
+to: Transient Name Server
+state: checking
+claims: [witness-sn-2024ahv, witness-sn-2021qvv, witness-sn-2021smj]
+missing: 'Medir de novo no serviço do ZTF, nas mesmas fotos'
+depends: 'dono: rodar o comando do ZTF'
+---
+
 # Draft for the TNS: three earlier ZTF detections
 
 Not sent. The owner decides, and sends it with their own account, as an AstroNote or as a comment on each page.

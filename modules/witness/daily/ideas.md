@@ -53,7 +53,7 @@ The archive needs 60: 6 fixed examples, 42 stories ready and at least 12 more, o
 | blinking-cloud | star-that-vanished | Quem acende e apaga esta nuvem? |
 | two-messages | new-light-in-a-galaxy | Quem mandou um clarão que nenhum olho vê? |
 | lucky-check | caught-by-chance | Quem tropeçou numa estrela nova nesta galáxia? |
-| two-in-one | new-light-in-a-galaxy | Quantas explosões esta foto esconde? |
+| two-in-one | new-light-in-a-galaxy | Quem visitou esta galáxia duas vezes? |
 | nameless-light | caught-by-chance | Que luz é esta que ninguém reconhecia? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.

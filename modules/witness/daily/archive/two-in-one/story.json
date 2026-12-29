@@ -59,13 +59,13 @@
   }
  ],
  "question": {
-  "en": "How many explosions does this photo hide?",
-  "pt": "Quantas explosões esta foto esconde?"
+  "en": "Who visited this galaxy twice?",
+  "pt": "Quem visitou esta galáxia duas vezes?"
  },
  "how": [
   {
-   "en": "Two. In the ring near the middle there is a tiny blue dot: it is what was left of the light of the star that exploded in 2001. In the other ring there is a red dot: another star, which exploded in 2003.",
-   "pt": "Duas. No anel perto do meio há um pontinho azul: é o que restava da luz da estrela que explodiu em 2001. No outro anel há um ponto vermelho: outra estrela, que explodiu em 2003."
+   "en": "Stars that blew up. In the ring near the middle there is a tiny blue dot: it is what was left of the light of the star that exploded in 2001. In the other ring there is a red dot: another star, which exploded in 2003.",
+   "pt": "Estrelas que explodiram. No anel perto do meio há um pontinho azul: é o que restava da luz da estrela que explodiu em 2001. No outro anel há um ponto vermelho: outra estrela, que explodiu em 2003."
   },
   {
    "en": "They fit in the same image because it joins photos made on several nights, from July 2002 to November 2003. The first explosion was already going out when the second one appeared.",
@@ -76,8 +76,8 @@
    "pt": "No auge, uma única estrela destas pode brilhar tanto quanto a galáxia inteira. Esta, a NGC 1448, fica a 60 milhões de anos-luz, e outra estrela já tinha explodido ali em 1983. Estas duas se chamam SN 2001el e SN 2003hn."
   },
   {
-   "en": "The arrow and the name come from the original. The first two photos are mirrored in the original, so the galaxy looks reversed in the third. The page does not give their days: in the public archive, the old plates of this place are from 1976 to 1991, and the second is from close to the strongest light of the explosion of 2001. We drew the two yellow rings.",
-   "pt": "A seta e o nome já vêm no original. As duas primeiras fotos estão espelhadas no original, por isso a galáxia parece invertida na terceira. A página não diz os dias delas: no arquivo público, as chapas antigas deste lugar são de 1976 a 1991, e a segunda é de perto do auge da explosão de 2001. Nós desenhamos os dois anéis amarelos."
+   "en": "The arrow and the name come from the original. The first two photos are mirrored in the original, so the galaxy looks reversed in the third. The page does not give their days: in the public archive, the old plates of this place are from 1976 to 1991, and we wrote the latest year. The page says that the second is from close to the strongest light of the explosion of 2001. We drew the two yellow rings.",
+   "pt": "A seta e o nome já vêm no original. As duas primeiras fotos estão espelhadas no original, por isso a galáxia parece invertida na terceira. A página não diz os dias delas: no arquivo público, as chapas antigas deste lugar são de 1976 a 1991, e pusemos o ano mais recente. A página conta que a segunda é de perto do auge da explosão de 2001. Nós desenhamos os dois anéis amarelos."
   }
  ]
 }

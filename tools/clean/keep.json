@@ -1,0 +1,26 @@
+{
+ "branches": {
+  "main": "the project itself",
+  "captures": "the pictures of the pull requests",
+  "catalogs": "the diary of the catalogs",
+  "daily": "the story of each day",
+  "daily-photos": "the photos of the story of each day"
+ },
+ "asked": {
+  "site/adopt-tests": "the owner named it on 29 December 2026, so it does not wait 48 hours"
+ },
+ "files": [
+  {"match": "captures/pagina-achados/*", "why": "belongs to the owner"},
+  {"match": "modules/asteroids/cache/*", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
+  {"match": "modules/asteroids/raw/*", "why": "supports the open candidate of 14 January 2020"},
+  {"match": "modules/witness/cache/tess/*", "why": "the hunt of the TESS films left two signals that are not settled"},
+  {"match": "modules/witness/cache/*", "why": "supports the eight supernovas that are open candidates"},
+  {"match": "modules/stars/cache/*", "why": "supports SN 1986G, an open candidate: the names of the files do not say which plate is in each one"},
+  {"match": "modules/stars/raw/iauc/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/papers/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/osc/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/sn/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/gaia/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/*.tsv", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"}
+ ]
+}

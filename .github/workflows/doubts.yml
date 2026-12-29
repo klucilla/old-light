@@ -1,0 +1,44 @@
+# Twice a day: does a visitor think that a finding is wrong? Then the owner gets an issue, with the finding and the reasons.
+# It only reads the numbers of the small server of the site. It never edits a claim.
+name: doubts
+
+on:
+  schedule:
+    - cron: '41 10 * * *'
+    - cron: '26 21 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: doubts
+
+jobs:
+  doubts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover tools/doubts
+      - name: What people said
+        run: |
+          curl -sS --fail --max-time 30 --retry 3 --max-filesize 2000000 https://old-light-adopt.old-light.workers.dev/said -o ../said.json
+          gh issue list --state all --author 'app/github-actions' --limit 500 --json number,body > ../issues.json
+          python3 tools/doubts/doubts.py ../said.json ../issues.json ../out > ../plan.jsonl
+          cat ../plan.jsonl >> "$GITHUB_STEP_SUMMARY"
+      - name: Tell the owner
+        run: |
+          while IFS= read -r one; do
+            file=$(jq -r .file <<<"$one"); number=$(jq -r '.number // empty' <<<"$one"); title=$(jq -r .title <<<"$one")
+            if [ -z "$number" ]; then gh issue create --title "$title" --body-file "$file" --assignee "$GITHUB_REPOSITORY_OWNER"
+            else
+              gh issue edit "$number" --body-file "$file"
+              gh issue reopen "$number" 2>/dev/null || true
+              gh issue comment "$number" --body 'Something new. The numbers above are the ones of now.' # an edit alone sends no notice
+            fi
+          done < ../plan.jsonl

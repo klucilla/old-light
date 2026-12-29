@@ -167,7 +167,7 @@
  "hidden-dozens": {
   "before": {"url": "https://cdn.esawebb.org/archives/images/large/JADES8.jpg", "box": [1008, 110, 1396, 446]},
   "after": {"url": "https://cdn.esawebb.org/archives/images/large/JADES8.jpg", "box": [1008, 510, 1396, 846]},
-  "now": {"url": "https://cdn.esawebb.org/archives/images/large/JADES7.jpg", "box": [6200, 3300, 9000, 6100]}
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/JADES7.jpg", "box": [2300, 2600, 4700, 5600]}
  },
  "blue-lamp": {
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic2018c.jpg", "box": [4310, 2540, 5310, 3540]},

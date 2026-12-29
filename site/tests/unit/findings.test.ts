@@ -22,6 +22,7 @@ describe('the four steps', () => {
   it('say in words where it stands', () => {
     expect(pt([claim('a')])).toBe('Achamos em 20 de dezembro de 2026. Ainda não conferimos uma segunda vez. Falta avisar a lista que tem o número. Ninguém de fora conferiu ainda.');
     expect(pt([claim('a'), claim('b')], [letter('sent', 'a')])).toContain('Avisamos o A catalog em 27 de dezembro de 2026, sobre 1 de 2.');
+    expect(pt([claim('a', { claim: 'Weak candidate. One smudge.' })])).toContain('Não avisamos ninguém, porque a prova ainda é fraca.');
     const fixed = (rows: number, of: number) => ({ confirmed_by: [{ who: 'A catalog', url: 'https://example.org', rows, of }] });
     expect(pt([claim('a', fixed(2, 3)), claim('b', fixed(5, 5))], [letter('sent', 'a', 'b')])).toContain('O A catalog corrigiu 7 de 8 depois do nosso aviso.');
   });

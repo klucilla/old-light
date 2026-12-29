@@ -1,7 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import names from '../../src/scenes/adopt/constellations.json';
 import { open, type Piece, type Queue } from '../../src/scenes/adopt/piece';
+import { apart, half, span, whole, type Sky } from '../../src/scenes/adopt/sky';
 
 const root = resolve(import.meta.dirname, '../../..'), data = resolve(root, 'site/public/data/adopt');
 const queue = JSON.parse(readFileSync(resolve(data, 'queue.json'), 'utf8')) as Queue;
@@ -25,7 +27,7 @@ describe('the real queue of Adopt', () => {
     expect([...server].sort()).toEqual([...ids].sort());
   });
   it('says nothing about what is in the circle', () => {
-    for (const p of all) expect(Object.keys(p).sort(), p.id).toEqual(['H', 'days', 'found', 'id', 'name', 'weights']);
+    for (const p of all) expect(Object.keys(p).sort(), p.id).toEqual(['H', 'con', 'days', 'dec', 'found', 'id', 'name', 'ra', 'weights']);
     expect(Object.keys(queue).sort()).toEqual(['example', 'first', 'later', 'looked', 'pieces', 'scale', 'side']);
   });
   it('has every file, with five photos or more from before the first report, and below 1.5 MB', () => {
@@ -38,6 +40,33 @@ describe('the real queue of Adopt', () => {
       expect(queue.side ** 2 * p.weights.length, p.id).toBeLessThan(1_500_000);
     }
     expect(readdirSync(data).filter((f) => f.endsWith('.bin')).sort()).toEqual([queue.example.id, ...ids].map((id) => `${id}.bin`).sort());
+  });
+});
+
+describe('the map of Adopt', () => {
+  const sky = JSON.parse(readFileSync(resolve(data, 'sky.json'), 'utf8')) as Sky & { licence: string };
+  it('knows the name and the lines of every constellation of the queue, and carries the licence of the stars', () => {
+    for (const p of [queue.example, ...all]) {
+      expect(Object.keys(names), p.id).toContain(p.con);
+      expect(Object.keys(sky.lines), p.id).toContain(p.con);
+    }
+    expect(sky.licence).toContain('Copyright (c) 2015, Olaf Frohn');
+    expect(statSync(resolve(data, 'sky.json')).size).toBeLessThan(60_000);
+  });
+  it('puts north up and east to the left, as seen from the ground', () => {
+    const put = half([100, 0]);
+    expect(put(100, 0)!.map(Math.abs)).toEqual([0, 0]);
+    expect(put(100, 20)![1]).toBeLessThan(0);
+    expect(put(110, 0)![0]).toBeLessThan(0);
+    expect(put(280, 0)).toBeUndefined();
+    expect(whole(10, 0)[0]).toBeLessThan(0);
+    expect(whole(0, 90)[1]).toBeCloseTo(-1);
+    for (const p of all) expect(Math.hypot(...whole(p.ra, p.dec)), p.id).toBeLessThanOrEqual(1);
+    expect(apart([359, 0], [1, 0])).toBeCloseTo(2);
+  });
+  it('says from when to when, with the year only once if it is the same', () => {
+    expect(span(['2021-06-22', '2021-09-01'], 'en')).toBe('from 22 June to 1 September 2021');
+    expect(span(['2018-08-05', '2020-08-11'], 'pt')).toBe('de 5 de agosto de 2018 a 11 de agosto de 2020');
   });
 });
 

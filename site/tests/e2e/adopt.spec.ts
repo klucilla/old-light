@@ -53,6 +53,8 @@ const press = async (page: Page, does: string) => {
 async function look(page: Page, first = true) {
   await page.locator('.rock').first().click();
   if (first) await press(page, 'go');
+  await step(page, 'map');
+  await press(page, 'go');
   await expect(page.locator('[data-do="yes"]').first()).toBeAttached({ timeout: 30_000 });
 }
 
@@ -76,10 +78,16 @@ test('adopt: the whole way, at its own pace, and the name never leaves the devic
   const { sent, asked, errors } = await visit(page);
   await step(page, 'choose');
   await page.locator('.rock').first().click();
-  await expect(page.locator('.note')).toContainText(/Example, already known|Exemplo, já conhecido/);
+  await expect(page.locator('.sample h1').first()).toContainText(/Example|Exemplo/);
+  await press(page, 'go');
+  await step(page, 'map');
+  await expect(page.locator('h1')).toContainText(/in the constellation of|na constelação/);
+  await expect(page.locator('.say p')).toContainText(/35 (old photos, from 15 August to 4 September 2018|fotos antigas, de 15 de agosto a 4 de setembro de 2018)/);
+  await press(page, 'go');
   await expect(page.locator('[data-do="yes"]').first()).toBeAttached({ timeout: 40_000 });
   await press(page, 'yes');
   await step(page, 'paper');
+  await expect(page.locator('.places')).toContainText(/looked at 1 place in the sky|olhou 1 lugar do céu/);
   await expect.poll(() => sent.length).toBe(1);
   expect(Object.keys(sent[0]!).sort()).toEqual(['piece', 'seen']);
   expect(sent[0]!.seen).toBe(true);
@@ -114,6 +122,33 @@ test.describe('without movement', () => {
     await step(page, 'choose');
     expect(sent).toHaveLength(1);
     expect(errors).toEqual([]);
+  });
+
+  for (const blocked of [false, true])
+    test(`adopt: the example comes only once, also after a reload${blocked ? ' and when the device keeps nothing' : ''}`, async ({ page }) => {
+      if (blocked) await page.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }));
+      const { errors } = await visit(page);
+      await step(page, 'choose');
+      await page.locator('.rock').first().click();
+      await expect(page.locator('.sample')).toBeAttached();
+      await page.reload();
+      await step(page, 'choose');
+      await look(page, false);
+      await expect(page.locator('.sample')).toHaveCount(0);
+      expect(errors).toEqual([]);
+    });
+
+  test('adopt: counts the places of this device, and the map has a point on each', async ({ page }) => {
+    const { queue } = await visit(page, { path: 'adopt/?lang=pt' });
+    await step(page, 'choose');
+    // The same one twice, and one that has left the list, are not places
+    await page.evaluate((ids) => localStorage.setItem('old-light-adopt-mine', JSON.stringify(ids)), [...[3, 9].flatMap((k) => [queue().pieces[k]!.id, queue().pieces[k]!.id]), 'gone']);
+    await page.reload();
+    await step(page, 'choose');
+    await look(page);
+    await press(page, 'yes');
+    await expect(page.locator('.places')).toContainText('Você já olhou 3 lugares do céu', { useInnerText: true });
+    expect(await page.locator('.places canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0))).toBe(true);
   });
 
   test('adopt: the front of the queue comes first, and the last group only when all the others are done', async ({ page }) => {

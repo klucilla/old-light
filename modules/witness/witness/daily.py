@@ -410,21 +410,26 @@ def circle(im, a: np.ndarray):
     return im
 
 
-def drawn(choice: dict) -> dict:
-    """The three pictures of a choice. The same choice always gives the same ones."""
+def drawn(choice: dict) -> tuple[dict, float]:
+    """The three pictures of a choice, and how good they are to look at. The same choice always gives the same ones."""
+    from scipy.ndimage import gaussian_filter
+
     s, bands = choice["star"], choice["bands"]
     raw = {"before": {b: tonight(s, choice["before"][b]) for b in bands}}
     for when in ("after", "now"):
         raw[when] = {b: (alert("ztf", "photo", oid=s["oid"], photo=choice[when][b]["photo"]), choice[when][b]["zp"]) for b in bands}
     flat = {when: {b: level(a, zp) for b, (a, zp) in m.items()} for when, m in raw.items()}
     noise = {b: float(np.median([grain(m[b]) for m in flat.values()])) for b in bands}
-    if max(strong(flat["after"][b]) for b in bands) < CLEAR:
+    more = max(strong(flat["after"][b]) - (0 if choice["line"]["answer"] == "lead" else strong(flat["before"][b])) for b in bands)
+    if more < CLEAR:
         raise ValueError("the star does not stand out in the photo")
+    galaxy = max(float(np.mean(gaussian_filter(flat["before"][b], 1) > 2 * noise[b])) for b in bands)
+    good = min(more / 20, 1) + min(galaxy / 0.15, 1)  # a star that is easy to see, and a galaxy to see it in
     top = max(30.0, float(np.percentile(np.mean([flat["after"][b] / noise[b] for b in bands], 0), 99.6)))
     out = {when: picture(m, noise, top) for when, m in flat.items()}
     if r := choice.get("rubin"):
         out["now"] = circle(out["now"], alert("rubin", "photo", oid=r["oid"], photo=r["photo"], ra=s["ra"], dec=s["dec"]))
-    return out
+    return out, good
 
 
 def chosen(s: dict, line: dict, day: dt.date) -> dict | None:
@@ -467,17 +472,25 @@ def days(n: int, lang: str) -> str:
     return f"{n} day{'s' * (n != 1)}" if lang == "en" else f"{n} dia{'s' * (n != 1)}"
 
 
+def light_years(z: float) -> float:
+    """Millions of them. Good to about a tenth, since each galaxy also moves by itself."""
+    return z * 299792 / 70 * 3.2616 / (1 + z / 2)
+
+
 def far(z: float | None) -> dict | None:
     """Millions of light-years, in round numbers, for the near ones, where the expansion still gives a simple distance."""
     if not z or not 0.002 < z < 0.12:
         return None
-    much = z * 299792 / 70 * 3.2616 / (1 + z / 2)
+    much = light_years(z)
     n = round(much, -1 if much < 995 else -2)
     return {"en": f"{n:.0f} million", "pt": f"{n:.0f} milhões"} if n < 1000 else {"en": f"{n / 1000:.1f} billion", "pt": f"{number(n / 1000, 'pt')} bilh{'ão' if n < 2000 else 'ões'}"}
 
 
-# The questions, with the answer that opens "How do we know?". `if` says for which explosions the answer is true: Ia, the collapse of a big star, or any.
+# The questions, with the answer that opens "How do we know?". The first word says for which explosions the answer is true:
+# Ia, the collapse of a big star, any, those with a known distance, or those whose light left in the time of the dinosaurs.
 ASKS = [
+    ("dino", {"en": "Were there dinosaurs when this star exploded?", "pt": "Havia dinossauros quando esta estrela explodiu?"},
+     {"en": "Yes. Its light left about {far} years ago, and the big dinosaurs died out 66 million years ago.", "pt": "Havia. A luz dela saiu há cerca de {far} de anos, e os grandes dinossauros sumiram há 66 milhões de anos."}),
     ("far", {"en": "When did this star really explode?", "pt": "Quando esta estrela explodiu de verdade?"},
      {"en": "Long ago. Its light took about {far} years to get here.", "pt": "Faz muito tempo. A luz dela levou cerca de {far} de anos para chegar aqui."}),
     ("any", {"en": "What was here before this light?", "pt": "O que havia aqui antes desta luz?"},
@@ -498,6 +511,10 @@ ASKS = [
      {"en": "The explosion makes new metals that keep breaking up for weeks, and that heats the cloud.", "pt": "A explosão fabrica metais novos, que vão se desfazendo por semanas, e isso esquenta a nuvem."}),
     ("any", {"en": "Can anyone tell which star will explode next?", "pt": "Dá para saber qual estrela vai explodir?"},
      {"en": "Not the day. Look at the first photo: nothing there warned of it.", "pt": "O dia, não. Veja a primeira foto: nada ali avisava."}),
+    ("any", {"en": "Could you see this star without a telescope?", "pt": "Dá para ver esta estrela sem telescópio?"},
+     {"en": "No. Even at its strongest it was about {eye} times fainter than the faintest star that the eye can see.", "pt": "Não. Mesmo no auge ela era cerca de {eye} vezes mais fraca que a estrela mais fraca que o olho vê."}),
+    ("any", {"en": "How often does a star explode?", "pt": "De quanto em quanto tempo uma estrela explode?"},
+     {"en": "In a galaxy like ours, about twice in a hundred years. There are so many galaxies that telescopes see it every night.", "pt": "Em uma galáxia como a nossa, umas duas vezes em cem anos. São tantas galáxias que os telescópios veem isso toda noite."}),
 ]
 WAS_IT = {"en": "Was the star already in this photo?", "pt": "A estrela já estava nesta foto?"}
 
@@ -510,7 +527,7 @@ def kind(name: str) -> str:
 def asks(s: dict, told: list[dict]) -> int:
     """The question that was asked longest ago, among those that are true for this explosion."""
     last = {t["ask"]: i for i, t in enumerate(told) if isinstance(t.get("ask"), int)}
-    fits_it = [i for i, (need, _, _) in enumerate(ASKS) if need in ("any", kind(s["type"])) or need == "far" and far(s["z"])]
+    fits_it = [i for i, (need, _, _) in enumerate(ASKS) if need in ("any", kind(s["type"])) or need == "far" and far(s["z"]) or need == "dino" and s["z"] and 80 < light_years(s["z"]) < 220]
     return min(fits_it, key=lambda i: (last.get(i, -1), i))
 
 
@@ -569,7 +586,8 @@ def words(choice: dict) -> dict:
                     "pt": "Ninguém olhou ainda. Não conferimos se outro telescópio, a lista oficial de estrelas novas ou um artigo já tinha isto."})
     else:
         _, ask, reply = ASKS[choice["ask"]]
-        reply = {k: v.replace("{far}", where[k] if where else "") for k, v in reply.items()}
+        fainter = round(10 ** (0.4 * (min(a for a, _ in shine.values()) - 6)), -3)
+        reply = {k: v.replace("{far}", where[k] if where else "").replace("{eye}", f"{fainter:,.0f}".replace(",", "," if k == "en" else ".")) for k, v in reply.items()}
         how[0] = {k: f"{reply[k]} {how[0][k]}" for k in reply}
         how.append({
             "en": f"The first photo opened to the public 60 days after it was taken. A program measured the middle of {usable} photo{'s' * (usable != 1)} of that night, and the star does not show: the strongest signal is {number(max(line['signals']), 'en')} times the noise, and it takes 5 to count. The first ZTF alert about it came {days(wait, 'en')} later. We did not check other telescopes.",
@@ -611,21 +629,28 @@ def write(choice: dict, photos: dict, out: Path, day: str) -> None:
 
 
 def choose(places: list[dict], lines: list[dict], told: list[dict], day: dt.date, clock: Clock) -> tuple[dict, dict]:
-    """A lead, if there is one. If not, the brightest supernova that the photos of the night do not show, and that was not told yet."""
-    by, seen, broken = {s["name"]: s for s in places}, {t["star"]["name"] for t in told}, 0
+    """A lead, if there is one. If not, a supernova that the photos of the night do not show and that was not told yet: of the three brightest, the best to look at."""
+    by, seen, broken, best = {s["name"]: s for s in places}, {t["star"]["name"] for t in told}, 0, []
     order = [x for x in lines if x["answer"] == "lead"] + sorted((x for x in lines if x["answer"] == "not there" and by[x["name"]]["peak"] < FAINTEST), key=lambda x: (by[x["name"]]["peak"], x["name"]))
     for line in order:
-        if line["name"] in seen or clock.left() < 40:
+        if line["name"] in seen or clock.left() < 40 or len(best) == 3:
             continue
         try:
             choice = chosen(by[line["name"]], line, day)
-            if choice:
-                if line["answer"] != "lead":
-                    choice["ask"] = asks(choice["star"], told)
-                return choice, drawn(choice)
+            if not choice:
+                print(f"  {line['name']}: not three moments")
+                continue
+            photos, good = drawn(choice)
         except (OSError, ValueError, hunt.NoAnswer) as e:
             broken += 1
-            print(f"{line['name']}: {type(e).__name__} {e}")
+            print(f"  {line['name']}: {type(e).__name__} {e}")
+            continue
+        if line["answer"] == "lead":
+            return choice, photos
+        print(f"  {line['name']}: good to look at, {good:.2f}")
+        best.append((good, -len(best), choice | {"ask": asks(choice["star"], told)}, photos))
+    if best:
+        return max(best, key=lambda b: b[:2])[2:]
     if broken > 3:
         raise OSError(f"{broken} supernovas did not give their photos")
     raise Nothing(f"none of the {len(lines)} supernovas of this night gave three good photos")
@@ -637,7 +662,7 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     told, searched, leads = (read(state / f) for f in ("told.json", "nights.json", "leads.json"))
     again = next((t for t in told if t["day"] == day), None)
     if again:
-        write(again, drawn(again), out, day)
+        write(again, drawn(again)[0], out, day)
         return f"{again['star']['name']}, told again"
     night = newest(date, now)
     if any(n["night"] == f"{night}" for n in searched):
@@ -652,6 +677,9 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     count = {a: sum(x["answer"] == a for x in lines) for a in ("lead", "not there", "unclear", "no usable photo", "no answer", "not searched")}
     searched.append({"night": f"{night}", "photos": len({p["expid"] for p in shot}), "places": len(places), "too_late": len(places) - len(lines), **count,
                      "rows": [{k: v for k, v in x.items() if k not in ("night", "hits")} for x in lines]})
+    for x in lines:
+        if x["answer"] != "not searched":
+            print(f"  {x['name']}: {x['answer']}, {x['signals']} {x['why']}")
     print(f"night of {night}: {searched[-1]['photos']} photos, {len(places)} supernovas noticed only later, {count}")
     if not lines:
         remember(state / "nights.json", searched)

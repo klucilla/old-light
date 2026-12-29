@@ -151,6 +151,13 @@ def test_the_story_of_a_star_that_was_not_there(world, tmp_path):
         assert (tmp_path / "out" / f).read_bytes() == (tmp_path / "again" / f).read_bytes()
 
 
+def test_the_best_to_look_at_is_told_and_not_the_first(world, monkeypatch, tmp_path):
+    world["stars"] = [star("SN2026aaa"), star("SN2026bbb")]
+    alert = daily.alert
+    monkeypatch.setattr(daily, "alert", lambda camera, what, **of: sky(60, 3) if what == "photo" and of["oid"] == "ZTF2026aaa" else light(of["oid"]) if what == "curve" else alert(camera, what, **of))
+    assert daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER).startswith("SN2026bbb")
+
+
 def test_a_night_is_searched_once_and_a_star_is_told_once(world, tmp_path):
     daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
     with pytest.raises(daily.Nothing, match="already searched"):
@@ -168,6 +175,16 @@ def test_the_next_star_gets_another_question():
         for _ in range(20):
             history.append({"ask": daily.asks(star(kind=kind), history)})
         assert need not in {daily.ASKS[t["ask"]][0] for t in history}
+
+
+def test_the_numbers_inside_the_answers():
+    assert daily.far(0.0077)["en"] == "110 million" and daily.far(0.09)["pt"] == "1,2 bilhão" and daily.far(0.3) is None and daily.far(None) is None
+    assert daily.ASKS[daily.asks(star(z=0.0077), [])][0] == "dino" and daily.ASKS[daily.asks(star(z=0.03), [])][0] != "dino"
+    curve = daily.moments(light(), "gr", START)
+    for n, (need, _, _) in enumerate(daily.ASKS):
+        how = daily.words({"star": star(z=0.0077), "bands": "gr", "before": {b: shot(band="z" + b) for b in "gr"}, "after": curve[0], "now": curve[1], "ask": n,
+                           "line": {"answer": "not there", "usable": 2, "signals": [0.1, 0.2]}})["how"]
+        assert not any("{" in t for p in how for t in p.values()) and all(len(t) <= 700 for p in how for t in p.values())
 
 
 def test_a_closed_dome_is_said(world, monkeypatch, tmp_path):

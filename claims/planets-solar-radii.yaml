@@ -43,6 +43,10 @@ confirmed_by:  # one page for each planet, all read on 28 December 2026
   - who: Exoplanet.eu
     url: https://exoplanet.eu/catalog/k2_198_d--7318/
     date: 2026-12-28
+checks:
+  - date: 2026-12-29
+    what: 'The nine numbers of NASA and the seven of Exoplanet.eu were read a second time in the catalogs of the day, and the two papers were read again. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. The seven pages with the note were read once, on 28 December 2026.'
 could_be_wrong:
   - 'The part about Exoplanet.eu was sent to the catalog on 27 December 2026. On 28 December the page of each of the seven K2 planets had a note with the same cause, the a/R* of Hedges et al. 2019, and the orbit from the law of Kepler. The column semi_major_axis of the csv still has the old numbers, so no row counts as corrected.'
   - 'The part about NASA is not sent: it waits for the answer to the first message.'

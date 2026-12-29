@@ -30,7 +30,7 @@ def messages(root: Path = ROOT) -> list[dict]:
         head = fields(f.read_text("utf8"))
         if head:
             title = re.search(r"^# (.+)$", f.read_text("utf8"), re.M)
-            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem})
+            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "part": re.findall(r"[\w-]+", head.get("part", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem})
     return out
 
 
@@ -56,24 +56,25 @@ def day(d: str) -> str:
 def lines(finding: dict, post: list[dict]) -> list[tuple[str, str, str, str]]:
     """Destination, state, what is missing and who it depends on: one of each for every place that should hear about the finding."""
     out = []
-    mine = [m for m in post if finding["id"] in m["claims"]]
+    mine = [m for m in post if finding["id"] in m["claims"] + m.get("part", [])]
     for to in dict.fromkeys(m["to"] for m in mine):
         here = [m for m in mine if m["to"] == to]
         gone, waiting = [m for m in here if m["state"] in GONE], [m for m in here if m["state"] not in GONE]
         by = [b for b in finding["by"] if b.get("who") == to]
         state, missing, depends = [], [], []
         if gone:
-            state.append(f"enviado em {day(min(m['sent'] for m in gone))}")
+            whole = [m for m in gone if finding["id"] in m["claims"]]  # `part`: the message speaks of a piece of the finding, and the page does not say "told"
+            state.append(f"{'enviado' if whole else 'só uma parte, enviada'} em {day(min(m['sent'] for m in whole or gone))}")
         if by and "rows" in by[0]:
-            state.append(f"corrigido em {by[0]['rows']} de {by[0]['of']}")
+            state.append(f"ele já corrigiu {by[0]['rows']} das {by[0]['of']} linhas do achado")
         elif by:
             state.append("explicado por ele em uma nota")
         for m in waiting:
             state.append("pronto" if m["state"] == "ready" else "o resto em conferência" if gone else "em conferência")
             missing.append(m.get("missing", "") if m["state"] != "ready" else "o seu sim")
             depends.append(m.get("depends", "") if m["state"] != "ready" else "dono")
-        if gone and not waiting and not (by and by[0].get("rows") == by[0].get("of")):
-            missing.append("a correção do resto" if by else "a resposta")
+        if gone and not waiting and not (by and "rows" in by[0] and by[0]["rows"] == by[0]["of"]):
+            missing.append("a resposta" if not by else "a correção do resto" if "rows" in by[0] else "os números da tabela, que ainda são os antigos")
             depends.append(to)
         out.append((to, ", ".join(state), "; ".join(missing) or "nada", "; ".join(dict.fromkeys(depends)) or "ninguém"))
     return out
@@ -89,9 +90,9 @@ def problems(all_findings: list[dict], post: list[dict]) -> list[str]:
             out.append(f"{m['file']}: it went out, and the day is missing")
         if m.get("state") not in GONE and "sent" in m:
             out.append(f"{m['file']}: it has a day of sending, and did not go out")
-        if m.get("state") == "checking" and not (m.get("missing") and m.get("depends")):
-            out.append(f"{m['file']}: say what is missing, and who it depends on")
-        out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] if c not in known]
+        if m.get("state") == "checking" and not (m.get("missing") and m.get("depends") and m.get("waits")):
+            out.append(f"{m['file']}: say what is missing, who it depends on, and why it waits, for the page")
+        out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] + m.get("part", []) if c not in known]
     for to in {m["to"] for m in post}:
         if len([m for m in post if m["to"] == to and m["state"] == "ready"]) > 1:
             out.append(f"{to}: two messages are ready, and only one goes out at a time")
@@ -113,11 +114,11 @@ def page(all_findings: list[dict], post: list[dict]) -> str:
     out += [f"**{len(standing)} achados. {how_many} para sair.**", ""]
     out += ["## Depende do dono", "", *([f"- Dar o sim: [{m['title']}](../{m['file']})" for m in ready] + [f"- {y[0].upper()}{y[1:]}" for y in yours] or ["Nada agora."]), ""]
     out += ["## As mensagens", "", "| Destino | Mensagem | Estado | O que falta | De quem depende |", "| --- | --- | --- | --- | --- |"]
-    words = {"checking": "em conferência", "ready": "pronta", "sent": "enviada", "answered": "respondida", "corrected": "o catálogo já corrigiu uma parte"}
+    words = {"checking": "em conferência", "ready": "pronta", "sent": "", "answered": ", e respondida", "corrected": ", e o catálogo já corrigiu uma parte"}
     for m in sorted(post, key=lambda m: (m["to"], STATES.index(m["state"]) * -1, m.get("sent", ""), m["file"])):
         gone = m["state"] in GONE
         missing, depends = ("a resposta" if m["state"] == "sent" else "a correção do resto", m["to"]) if gone else (m.get("missing", "o sim"), m.get("depends", "dono"))
-        out.append(f"| {m['to']} | [{Path(m['file']).stem}](../{m['file']}) | {words[m['state']]}{', em ' + day(m['sent']) if gone else ''} | {missing} | {depends} |")
+        out.append(f"| {m['to']} | [{Path(m['file']).stem}](../{m['file']}) | {'enviada em ' + day(m['sent']) if gone else ''}{words[m['state']]} | {missing} | {depends} |")
     out += ["", "## Os achados", "", "| | Achado | Destino | Estado | O que falta | De quem depende |", "| --- | --- | --- | --- | --- | --- |"]
     for n, f in enumerate(standing, 1):
         for k, (to, state, missing, depends) in enumerate(lines(f, post)):

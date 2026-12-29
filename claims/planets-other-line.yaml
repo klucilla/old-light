@@ -101,6 +101,13 @@ data:
     retrieved: 2026-12-28
     detail: 'Wobble speed 112.9 +4.0 -4.1 m/s, the number that the catalog now has for TOI-2374 Bb'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-28
+    what: 'The numbers were read a second time, in the paper and in the catalog of the day. Record in modules/planets/hunts/01-other-columns.md and at the top of modules/planets/drafts/exoplanet-eu-3.md and open-exoplanet-catalogue-2.md'
+    limits: 'Same project, so it does not count as confirmed by other people. A second reading does not find a source that we never saw.'
+  - date: 2026-12-29
+    what: 'HD 99706 c, TOI-2374 Bb and TIC 279401253 c were read a second time in the papers. The catalogs of the day still had the numbers of the 19 planets. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people.'
 could_be_wrong:
   - 'The 17 planets from the hunt were not sent to the catalogs yet.'
   - 'These are 19 separate slips with the same shape. We count them as one find, to be careful.'

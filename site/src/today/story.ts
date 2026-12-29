@@ -1,4 +1,5 @@
 /** The daily stories as HTML. The same words on the home page, written at build time, and on the page of past days, written by the browser. */
+import { both, esc, shareHtml, type Link } from '../shared/blocks.ts';
 import type { Seal, Text } from '../shared/types';
 import type { Night } from './night';
 
@@ -22,6 +23,10 @@ export interface Photo {
 export interface Story {
   day: string;
   project: Project;
+  /** The folder of a story of the archive. */
+  name?: string;
+  /** The picture that goes with the link, drawn by the robot: `daily/share/<this>.pt.jpg`. */
+  share?: string | null;
   /** `archive`: nothing new that day, and the page says so. */
   kind: 'new' | 'archive';
   /** `lead`: a machine saw something and nobody has checked it. */
@@ -58,8 +63,15 @@ export const PROJECT = {
 export type Project = keyof typeof PROJECT;
 export const PROJECTS = Object.keys(PROJECT) as Project[];
 
-export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export const both = (t: Text) => `<span data-l="en">${esc(t.en)}</span><span data-l="pt" lang="pt-BR">${esc(t.pt)}</span>`;
+export { both, esc };
+/** The picture of a link, for the page that has the folder of the robot at `base`. */
+export const pictureOf = (share: string | null | undefined, base = '/daily/') => (share ? `${base}share/${share}.*.jpg` : null);
+/** The address of a story, its own, so that the link shows its photo: `/stars/horse-in-the-sky/`, or `/stars/2026-12-28/` for the news of a day. */
+export const linkOf = (s: Story, base?: string): Link => ({
+  path: `/${s.project}/${s.kind === 'archive' && s.name ? s.name : s.day}/`,
+  say: { en: `${s.question.en} See the answer:`, pt: `${s.question.pt} Veja a resposta:` },
+  image: pictureOf(s.share, base),
+});
 /** Words that hold only on the day itself, and the ones for later. The element around them carries the day in `data-day`. */
 export const dated = (today: Text, later: Text) => `<span class="is-today">${both(today)}</span><span class="not-today">${both(later)}</span>`;
 
@@ -149,6 +161,7 @@ export function storyHtml(s: Story, o: Options): string {
     <div class="ask">
       <h2 id="${id}-q">${both(s.question)}</h2>
       <p class="tags"><a href="/${s.project}/">${both(PROJECT[s.project])}</a>${tags(s, o.day)}<button class="pill" type="button" data-action="how">${both({ en: 'How do we know?', pt: 'Como sabemos?' })}</button></p>
+      ${shareHtml(linkOf(s, o.base))}
     </div>
     ${sheetHtml(s, id, { en: 'Nothing new came for this project on this day. This story is from our archive.', pt: 'Nada de novo chegou para este projeto neste dia. Esta história é do nosso acervo.' })}
   </article>`;

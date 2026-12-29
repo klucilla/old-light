@@ -95,7 +95,7 @@ Only the first five count as searched. For the other 17 the rule does not let us
 
 ### SN 1986G in Centaurus A: a weak candidate
 
-**In plain words: it is a faint smudge on one plate.** The numbers below say it is in the right place and looks as it should, but one smudge can still be a flaw in the glass. So it is weak, it is not shown on the site, and nothing is sent to anybody until a second photo confirms it.
+**In plain words: it is a faint smudge on one plate.** The numbers below say it is in the right place and looks as it should, but one smudge can still be a flaw in the glass. So it is weak, and nothing is sent to anybody until a second photo confirms it. Until 29 December 2026 it was not shown on the site. Now it has a card on the page of findings, marked as a weak candidate, because that page has one card for each finding. The proof is the same as before.
 
 ![The same place on four plates: nothing on 15 April 1986, a faint smudge on 2 May, a stronger dot on 14 May, nothing in July](2026-12-before-discovery/1986G.png)
 

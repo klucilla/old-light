@@ -3,18 +3,22 @@
     robot.py plan    --state <branch daily>                        which projects still owe today's story
     robot.py collect --state <branch daily> --project worlds --result <folder>
     robot.py publish --state <branch daily> --results <folder> --photos <folder for new photos>
+    robot.py keep    --state <branch daily> --results <folder>      what the searches of the day found: docs/daily-search.md
+    robot.py leads   --state <branch daily>                         the leads that nobody was told about yet, for a notice
+    robot.py told    --state <branch daily>                         writes down that the notice went out
     robot.py photos  --state <branch daily> --photos <folder> --repo <clone>    one rewritten commit for `daily-photos`
     robot.py site    --state <branch daily> --photos <branch daily-photos> --out site/public/daily
     robot.py check   <folder of a story>
     robot.py shelf   [--project worlds] [--out captures/shelf.png]   the stories ready, the repeats, and a sheet to look at
 
-Only `publish` writes to the state. It takes what the collectors left, one project at a time: a story that does not pass
+Only `publish`, `keep` and `told` write to the state. It takes what the collectors left, one project at a time: a story that does not pass
 never gets in, and never takes the others down.
 """
 import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -24,17 +28,24 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import night  # noqa: E402
 import opens  # noqa: E402
+import share  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = ("planets", "witness", "stars", "asteroids", "worlds")
 NIGHT = "night"  # not a project: the whole night of photos that opened today. Its collector is night.py
+SEARCH = "-search"  # "planets-search" is the search of Planets: another program, with its own tables. Its contract is docs/daily-search.md
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
 AGAIN = dt.timedelta(hours=5)  # a project that told its story is asked again after this
-PATIENCE = 12 * 60  # seconds for one collector
+PATIENCE, LONG = 12 * 60, 20 * 60  # seconds for one collector, and for one search
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
+LEADS = 5  # of one search in one day
 NEWS = 30  # days that a story of the robot stays in the deck of its project
 FRESH = 30  # days: how old the photo of "now" may be in a new story
 NOTHING_NEW = 3
+# What the pictures of these links ask
+TODAY = {"en": "What is new in the sky today?", "pt": "O que há de novo no céu hoje?"}
+FOUND = {"en": "What have we found in old photos?", "pt": "O que já achamos em fotos antigas?"}
+ADOPT = {"en": "Do you see a dot in the circle?", "pt": "Você vê um ponto no círculo?"}
 
 FORBIDDEN = re.compile(r"candidat|possible errors?|poss[ií]ve(l|is) erros?|descobrimos|we (have )?(found|discovered)|confirmed discovery|descoberta confirmada|\u2014|[\w.]+@\w+\.\w+", re.I)
 DATE = re.compile(r"\d{4}(-\d\d(-\d\d)?)?")
@@ -186,6 +197,37 @@ def check_night(folder: Path, now: dt.datetime) -> dict:
     return n
 
 
+def check_search(file: Path, project: str) -> dict:
+    """What one search looked at, and its leads. The page adds the numbers up, and a notice shows the leads."""
+    try:
+        s = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Refused(f"search.json does not open ({type(e).__name__})") from None
+    need(isinstance(s, dict) and {"looked", "of", "rule", "leads"} <= set(s) <= {"looked", "of", "rule", "leads", "data", "left_out", "known"}, "search: other fields than the ones of the contract")
+    whole = lambda n: isinstance(n, int) and not isinstance(n, bool) and n >= 0  # noqa: E731
+    need(whole(s["looked"]), "search: how many it looked at is not a whole number")
+    words(s["of"], "search, of", 40)
+    need(re.fullmatch(rf"modules/{project}/hunts/[\w-]+\.md", str(s["rule"])) and (ROOT / s["rule"]).is_file(), f"search: there is no rule in {s['rule']!r}")
+    need(s.get("data") is None or re.fullmatch(r"[\w .:-]{4,40}", str(s["data"])), "search: the day of the data")
+    for x in s.get("left_out", []):
+        need(isinstance(x, dict) and set(x) == {"n", "why"} and whole(x["n"]) and isinstance(x["why"], str) and 0 < len(x["why"]) <= 200, "search: what was left out needs a number and a reason")
+    need(isinstance(s["leads"], list) and len(s["leads"]) <= LEADS, f"search: more than {LEADS} leads in one day means that something broke")
+    known = s.get("known", [])  # an asteroid that already has a name, seen in an older photo. It is not a lead, and it has no limit of the day
+    need(isinstance(known, list) and (project == "asteroids" or not known), "search: only Asteroids sees again what is known")
+    need(s["looked"] or not (s["leads"] or known), "search: leads, and nothing looked at")
+    for lead in (*s["leads"], *known):
+        need(isinstance(lead, dict) and set(lead) == {"id", "what", "numbers", "links"}, "lead: other fields than the ones of the contract")
+        need(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(lead["id"])) and len(lead["id"]) <= 80, f"lead: the name {str(lead['id'])[:80]!r}")
+        what = words(lead["what"], "lead, what", 160)
+        need(isinstance(lead["numbers"], dict) and 1 <= len(lead["numbers"]) <= 30 and all(
+            re.fullmatch(r"[A-Za-z][\w ]{0,39}", k) and isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for k, v in lead["numbers"].items()), "lead: its numbers")
+        need(isinstance(lead["links"], list) and len(lead["links"]) <= 10 and all(isinstance(u, str) and re.fullmatch(r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}", u) for u in lead["links"]), "lead: a link that is not a simple https address")
+        for text in (*what.values(), *lead["numbers"]):
+            need(not FORBIDDEN.search(text), f"lead: words that the robot may not write in {text!r}")
+    need(len({x["id"] for x in (*s["leads"], *known)}) == len(s["leads"]) + len(known), "lead: the same one twice")
+    return s
+
+
 # ---------------------------------------------------------------- the state: the branch `daily`
 
 def load(path: Path, empty):
@@ -204,6 +246,29 @@ def kept(state: Path, day: str, project: str) -> Path:
 
 def night_file(state: Path, date) -> Path:
     return state / "nights" / f"{date}.json"
+
+
+KINDS = ("leads", "known")
+FIRST = {"leads": "An automatic lead, not checked yet. The program found it by a rule that was written before, and nobody has looked.",
+         "known": "Asteroids that already have a name, seen in photos older than their first report. The program measured each one twice. They are not new asteroids, and nothing has to be done."}
+
+
+def search_file(state: Path, day: str, project: str) -> Path:
+    return state / "searches" / day / f"{project}.json"
+
+
+def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> str:
+    """Adds one search to its day. A lead that was already told, on any day, does not come back, and the same data do not count twice."""
+    told = {x["id"] for f in state.glob(f"searches/*/{project}.json") for kind in KINDS for x in load(f, {}).get(kind, [])}
+    fresh = {kind: [x for x in found.get(kind, []) if x["id"] not in told] for kind in KINDS}
+    file = search_file(state, day, project)
+    before = load(file, {"looked": 0, "leads": [], "left_out": [], "read": []})
+    read = [found["data"]] if found.get("data") else []
+    if read and any(read[0] in load(f, {}).get("read", []) for f in state.glob(f"searches/*/{project}.json")):
+        return f"it had already searched {read[0]}"
+    save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"], "read": before["read"] + read,
+                **{kind: before.get(kind, []) + fresh[kind] for kind in KINDS}, "left_out": before["left_out"] + found.get("left_out", [])})
+    return f"looked at {found['looked']} {found['of']['en']}, {len(fresh['leads'])} leads" + (f", {len(fresh['known'])} known" if fresh["known"] else "")
 
 
 def shelf(project: str) -> Path:
@@ -228,20 +293,21 @@ def plan(state: Path, now: dt.datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
     turned = calendar(state, now) != load(state / "opens.json", {})
     if now.hour < WAKES:
-        return {"projects": [], "publish": turned}
+        return {"projects": [], "searches": [], "publish": turned}
     read = load(state / "index.json", {"projects": {}})["projects"]
     owe = [p for p in PROJECTS if not kept(state, day, p).is_file() or stale(read.get(p, {}).get("read"), now)]
     collect = [p for p in owe if (ROOT / "modules" / p / p / "daily.py").is_file()]
     if not night_file(state, night.newest(now)).is_file():
         collect.append(NIGHT)
     old = [p for p in PROJECTS if now.hour >= LAST_CALL and shelf(p).is_dir() and not kept(state, day, p).is_file()]
-    return {"projects": collect, "publish": bool(collect or old or turned)}
+    searches = [p + SEARCH for p in PROJECTS if (ROOT / "modules" / p / p / "search.py").is_file() and not search_file(state, day, p).is_file()]
+    return {"projects": collect, "searches": searches, "publish": bool(collect or old or turned)}
 
 
 # ---------------------------------------------------------------- collecting: one project, on its own machine
 
 def command(project: str, day: str, state: Path, out: Path) -> list[str]:
-    code = [str(Path(night.__file__).resolve())] if project == NIGHT else ["-m", f"{project}.daily"]
+    code = [str(Path(night.__file__).resolve())] if project == NIGHT else ["-m", f"{project.removesuffix(SEARCH)}.{'search' if project.endswith(SEARCH) else 'daily'}"]
     return ["uv", "run", "--no-project" if project == NIGHT else "--locked", "python", "-X", "utf8", *code, "--day", day, "--state", str(state), "--out", str(out)]
 
 
@@ -254,12 +320,13 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
         shutil.copytree(state / "state" / project, mine)  # a copy: a broken run leaves no trace
     mine.mkdir(exist_ok=True)
     out.mkdir()
+    patience = LONG if project.endswith(SEARCH) else PATIENCE
     try:
-        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project,
-                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=PATIENCE)
+        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project.removesuffix(SEARCH),
+                             capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=patience)
         code, text = run.returncode, run.stdout + "\n" + run.stderr
     except subprocess.TimeoutExpired as e:
-        code, text = 124, f"{e.stdout or ''}\nstopped after {PATIENCE // 60} minutes"
+        code, text = 124, f"{e.stdout or ''}\nstopped after {patience // 60} minutes"
     except OSError as e:
         code, text = 127, str(e)
     print(text.strip())
@@ -373,23 +440,76 @@ def sheet(folders: list[Path], out: Path, across=4) -> None:
     page.save(out)
 
 
+def arrived(results: Path, day: str):
+    """The results of today. download-artifact puts each one in its own folder, except when there is only one: then it has none."""
+    for file in sorted([*results.glob("result.json"), *results.glob("*/result.json")]):
+        r = json.loads(file.read_text(encoding="utf-8"))
+        if r["day"] == day:
+            yield r, r["project"], file.parent
+
+
+def sound(r: dict, folder: Path) -> None:
+    need(r["code"] in (0, NOTHING_NEW), r["said"] or f"the collector ended with {r['code']}")
+    size = sum(f.stat().st_size for f in (folder / "state").rglob("*") if f.is_file())
+    need(size <= STATE, f"its tables have {size // 1000} kB, the limit is {STATE // 1000}")
+
+
+def keep_tables(state: Path, project: str, folder: Path) -> None:
+    shutil.rmtree(state / "state" / project, ignore_errors=True)
+    if any((folder / "state").rglob("*")):
+        shutil.copytree(folder / "state", state / "state" / project)
+
+
+def keep(state: Path, results: Path, now: dt.datetime) -> dict:
+    """The searches of the day. They run after the stories went out, and never touch them."""
+    report = {}
+    for r, name, folder in arrived(results, f"{now:%Y-%m-%d}"):
+        project, file = name.removesuffix(SEARCH), folder / "out" / "search.json"
+        if name != project + SEARCH or project not in PROJECTS:
+            continue
+        try:
+            sound(r, folder)
+            need(r["code"] or file.is_file(), "it says that it searched, and left no search.json")
+            report[name] = keep_search(state, project, r["day"], check_search(file, project), r["at"]) if file.is_file() else r["said"] or "nothing to search today"
+        except Refused as e:
+            report[name] = str(e)
+            continue
+        keep_tables(state, name, folder)
+    return report
+
+
+def leads(state: Path, told=False, kind="leads", before="9") -> str:
+    """The notice with the leads that nobody was told about yet. With `told`, it also writes down that it went out."""
+    out = []
+    for file in sorted(state.glob("searches/*/*.json")):
+        s = load(file, {})
+        fresh = [x for x in s.get(kind, []) if not x.get("told")] if file.parent.name < before else []
+        for x in fresh:
+            out += [f"### {s['project']}, {s['day']}: {x['what']['en']}", "", x["what"]["pt"], "", f"`{x['id']}`, by the rule in [{s['rule']}](https://github.com/klucilla/old-light/blob/main/{s['rule']})", "",
+                    "| Number | |", "| --- | --- |", *(f"| {k} | {v} |" for k, v in x["numbers"].items()), "", *(f"- {u}" for u in x["links"]), ""]
+            x["told"] = True
+        if fresh and told:
+            save(file, s)
+    return "\n".join([FIRST[kind], "", *out]) if out else ""
+
+
+def known(state: Path, now: dt.datetime, told=False) -> str:
+    """What was seen again, all together, once a week: on Monday, or on the first run after it, with everything up to Sunday."""
+    return leads(state, told, "known", f"{now.date() - dt.timedelta(days=now.weekday()):%Y-%m-%d}")
+
+
 def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
     index = load(state / "index.json", {"last": None, "projects": {}})
     report = {}
-    # download-artifact puts each result in its own folder, except when there is only one: then it has none
-    for file in sorted([*results.glob("result.json"), *results.glob("*/result.json")]):
-        r = json.loads(file.read_text(encoding="utf-8"))
-        project, folder = r["project"], file.parent
-        if project not in (*PROJECTS, NIGHT) or r["day"] != day:
+    for r, project, folder in arrived(results, day):
+        if project not in (*PROJECTS, NIGHT):
             continue
         told = project != NIGHT and load(kept(state, day, project), {}).get("kind")
         line = index["projects"].setdefault(project, {"day": None, "read": None})
         line["problem"] = None
         try:
-            need(r["code"] in (0, NOTHING_NEW), r["said"] or f"the collector ended with {r['code']}")
-            size = sum(f.stat().st_size for f in (folder / "state").rglob("*") if f.is_file())
-            need(size <= STATE, f"its tables have {size // 1000} kB, the limit is {STATE // 1000}")
+            sound(r, folder)
             if r["code"] == 0 and project == NIGHT:
                 n = check_night(folder / "out", now)
                 save(night_file(state, n["night"]), n)
@@ -409,9 +529,13 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
             line["problem"] = report[project] = str(e)
             continue
         line["read"] = index["last"] = r["at"]
-        shutil.rmtree(state / "state" / project, ignore_errors=True)
-        if any((folder / "state").rglob("*")):
-            shutil.copytree(folder / "state", state / "state" / project)
+        if project != NIGHT and (folder / "out" / "search.json").is_file():  # a collector that also searches, like the one of Witness
+            try:
+                report[project] += "; " + keep_search(state, project, day, check_search(folder / "out" / "search.json", project), r["at"])
+            except Refused as e:  # the story and its tables are good all the same: without them it would be told again
+                line["problem"] = str(e)
+                report[project] += f"; {e}"
+        keep_tables(state, project, folder)
     if now.hour >= LAST_CALL:
         for project in PROJECTS:
             if not kept(state, day, project).is_file() and (name := from_archive(state, photos, project, day)):
@@ -463,14 +587,15 @@ def key(question: dict) -> str:
     return hashlib.sha256(question["pt"].strip().lower().encode()).hexdigest()[:8]
 
 
-def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict:
+def deck(state: Path, photos: Path, out: Path, project: str, today: str, links: share.Pictures) -> dict:
     """The page of a project: what opens each day, and every story in the order of the deck, news first. The plan is only read here."""
     scenes = ROOT / "site/src/scenes" / project / "examples"
     stories = {}
     for name in opens.ready(project):
         kind, short = name.split("/")
         if kind == "example":
-            stories[name] = {"key": key(json.loads((scenes / f"{short}.json").read_text(encoding="utf-8"))["phrase"])}
+            example = json.loads((scenes / f"{short}.json").read_text(encoding="utf-8"))
+            stories[name] = {"key": key(example["phrase"]), "share": links.example(project, short, example)}
             continue
         try:
             story = check(shelf(project) / short)
@@ -480,7 +605,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
         raw = json.loads((shelf(project) / short / "story.json").read_text(encoding="utf-8"))
         for p, file in zip(story["photos"], raw["photos"]):
             shutil.copyfile(shelf(project) / short / file["file"], out / "photos" / p["file"])
-        stories[name] = {"key": key(story["question"]), "project": project, "kind": "archive", "name": short, **story}
+        stories[name] = {"key": key(story["question"]), "project": project, "kind": "archive", "name": short, **story, "share": links.story(story, out / "photos")}
     news, asked = {}, {s["key"] for s in stories.values()}
     since = f"{dt.date.fromisoformat(today) - dt.timedelta(days=NEWS)}"
     for file in sorted(state.glob(f"stories/*/{project}.json"), reverse=True):
@@ -489,7 +614,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
             continue
         if all((photos / p["file"]).is_file() for p in story["photos"]):
             asked.add(key(story["question"]))
-            news[f"day/{file.parent.name}"] = {"key": key(story["question"]), **story}
+            news[f"day/{file.parent.name}"] = {"key": key(story["question"]), **story, "share": links.story(story, photos)}
     plan = load(state / "opens.json", {}).get(project, {})
     yesterday = f"{dt.date.fromisoformat(today) - dt.timedelta(days=1)}"
     return {
@@ -503,7 +628,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
 def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
     """What the site copies. A file that does not open is left out: a bad day never stops the site."""
     shutil.rmtree(out, ignore_errors=True)
-    days = {}
+    days, links = {}, share.Pictures(out / "share")
     for file in sorted(state.glob("stories/*/*.json")):
         try:
             story = json.loads(file.read_text(encoding="utf-8"))
@@ -514,6 +639,7 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
                     shutil.copyfile(photos / p["file"], out / "photos" / p["file"])
                 else:
                     p["gone"] = True  # it left the shelf. The words and the link stay
+            story["share"] = links.story(story, photos)
             days.setdefault(file.parent.name, {})[file.stem] = story
         except (Refused, ValueError, KeyError, TypeError) as e:
             print(f"::warning::{file.parent.name}, {file.name}: {type(e).__name__} {e}")
@@ -526,6 +652,16 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
             print(f"::warning::{file.name}: {type(e).__name__} {e}")
     for day, stories in days.items():
         save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories], "night": nights.get(day)})
+    searched = {}
+    for file in sorted(state.glob("searches/*/*.json")):
+        try:
+            s = json.loads(file.read_text(encoding="utf-8"))
+            need(DATE.fullmatch(file.parent.name) and file.stem in PROJECTS, "a name that the site does not know")
+            searched.setdefault(file.parent.name, []).append({"project": file.stem, "looked": s["looked"], "of": s["of"], "leads": len(s["leads"]), **({"known": len(s["known"])} if s.get("known") else {})})
+        except (Refused, ValueError, KeyError, TypeError) as e:
+            print(f"::warning::the search in {file.parent.name}, {file.name}: {type(e).__name__} {e}")
+    if searched:
+        save(out / "searches.json", [{"day": d, "by": searched[d]} for d in sorted(searched, reverse=True)[:7]])
     if days:
         index = load(state / "index.json", {})
         news = {p: day for day, stories in sorted(days.items()) for p, s in stories.items() if s.get("kind") == "new"}  # the last day with news of each one
@@ -535,25 +671,53 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
         try:
             file = out / "deck" / f"{project}.json"
             file.parent.mkdir(exist_ok=True)
-            file.write_text(json.dumps(deck(state, photos, out, project, opens.today(now)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            file.write_text(json.dumps(deck(state, photos, out, project, opens.today(now), links), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         except (Refused, OSError, ValueError, KeyError, TypeError) as e:  # its page then shows the examples, as before
             print(f"::warning::the deck of {project}: {type(e).__name__} {e}")
+    try:
+        pages(links, days, photos)
+    except Exception as e:  # these links then show the picture of the site
+        print(f"::warning::the pictures of the links: {type(e).__name__} {e}")
+    print(f"{links.draw()} pictures for the links")
     return len(days)
+
+
+def pages(links: share.Pictures, days: dict, photos: Path) -> None:
+    """The links of the pages themselves: `page-stars` and so on. The home page has its own picture in the site."""
+    scenes = ROOT / "site/src/scenes"
+    for project in PROJECTS:
+        content = json.loads((scenes / project / "content.json").read_text(encoding="utf-8"))
+        if not content["examples"]:
+            continue
+        first = content["examples"][0]
+        links.example(project, first, json.loads((scenes / project / "examples" / f"{first}.json").read_text(encoding="utf-8")), f"page-{project}", content["question"])
+    words = json.loads((scenes / "adopt/words.json").read_text(encoding="utf-8"))
+    links.example(".", "adopt", {**words, "seal": "known"}, "page-adopt", ADOPT)
+    cards = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in sorted(scenes.glob("*/findings/*.json"))]
+    for f, card in cards:
+        weak = any(re.search(r"^claim:\s*(>-\s*)?weak candidate", (ROOT / "claims" / f"{c}.yaml").read_text(encoding="utf-8"), re.I | re.M) for c in card["claims"])
+        links.finding(card, f"finding-{f.stem}", ROOT / "site/public/data/findings" / f.stem, weak=weak)
+    if cards:
+        f, card = min(cards, key=lambda x: (x[1]["order"], bool(x[1].get("drawn"))))
+        links.finding(card, "page-findings", ROOT / "site/public/data/findings" / f.stem, FOUND)
+    if days:
+        newest = sorted(days[max(days)].values(), key=lambda s: s["kind"] != "new")
+        links.story(newest[0], photos, "page-today", TODAY)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("plan", "collect", "publish", "photos", "site", "check", "shelf"))
+    parser.add_argument("step", choices=("plan", "collect", "publish", "keep", "leads", "told", "known", "known-told", "photos", "site", "check", "shelf"))
     parser.add_argument("folder", type=Path, nargs="?")
     for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
-    parser.add_argument("--project", choices=(*PROJECTS, NIGHT))
+    parser.add_argument("--project", choices=(*PROJECTS, NIGHT, *(p + SEARCH for p in PROJECTS)))
     parser.add_argument("--old", default=None)
     parser.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
     a = parser.parse_args()
     if a.step == "plan":
         p = plan(a.state, a.now)
-        print(f"projects={json.dumps(p['projects'])}\npublish={'yes' if p['publish'] else 'no'}")
+        print(f"projects={json.dumps(p['projects'])}\nsearches={json.dumps(p['searches'])}\npublish={'yes' if p['publish'] else 'no'}")
     elif a.step == "collect":
         r = collect(a.project, a.state, a.result, a.now)
         if r["code"] not in (0, NOTHING_NEW):
@@ -561,6 +725,17 @@ def main() -> int:
     elif a.step == "publish":
         for project, what in publish(a.state, a.results, a.photos, a.now).items():
             print(f"- **{project}**: {what}")
+    elif a.step == "keep":
+        for project, what in keep(a.state, a.results, a.now).items():
+            print(f"- **{project}**: {what}")
+    elif a.step == "leads":
+        print(leads(a.state))
+    elif a.step == "told":
+        leads(a.state, told=True)
+    elif a.step == "known":
+        print(known(a.state, now))
+    elif a.step == "known-told":
+        known(a.state, now, told=True)
     elif a.step == "photos":
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
     elif a.step == "site":

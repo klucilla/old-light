@@ -174,7 +174,7 @@ const picture = (f: Finding, which: 'before' | 'after', base: string, lazy: bool
 const cross = (f: Finding) => (f.mark ? `<span class="cross" style="left:${f.mark[0]}%;top:${f.mark[1]}%" aria-hidden="true"></span>` : '');
 /** Before and after, side by side: the difference shows with no gesture. */
 export const pairHtml = (f: Finding, base = '/', lazy = true): string =>
-  `<div class="pair">${(['before', 'after'] as const).map((w) => `<figure>${picture(f, w, base, lazy)}${cross(f)}<figcaption>${both(when(f[w], f.drawn))}</figcaption></figure>`).join('')}</div>`;
+  `<div class="plates">${(['before', 'after'] as const).map((w) => `<figure>${picture(f, w, base, lazy)}${cross(f)}<figcaption>${both(when(f[w], f.drawn))}</figcaption></figure>`).join('')}</div>`;
 
 const WEAK: Text = { en: 'weak candidate', pt: 'candidata fraca' };
 export const pathOf = (f: Finding) => `/findings/${f.name}/`;

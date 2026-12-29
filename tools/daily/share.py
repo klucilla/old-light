@@ -153,7 +153,7 @@ class Pictures:
         still = {lang: [STILLS / project / f"{short}.{lang}.webp"] for lang in ("en", "pt")}
         told = [hashlib.sha256(p.read_bytes()).hexdigest() for (p,) in still.values() if p.is_file()]
         sources = {lang: [(s["label"][lang], s["credit"]) for s in example.get("sources", []) if s.get("credit")] for lang in ("en", "pt")}
-        return self.add(told, still, question or example["phrase"], sources, example.get("note"), [example["seal"]], name=name)
+        return self.add(told, still, question or example["phrase"], sources, example.get("note"), [example.get("seal")], name=name)
 
     def finding(self, card: dict, name: str, folder: Path, question: dict | None = None, weak=False) -> str | None:
         """Before and after, side by side. `folder` has the two pictures."""

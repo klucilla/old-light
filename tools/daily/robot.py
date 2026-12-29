@@ -547,9 +547,9 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
             print(f"::warning::the deck of {project}: {type(e).__name__} {e}")
     try:
         pages(links, days, photos)
-        print(f"{links.draw()} pictures for the links")
-    except Exception as e:  # the links then show the picture of the site
+    except Exception as e:  # these links then show the picture of the site
         print(f"::warning::the pictures of the links: {type(e).__name__} {e}")
+    print(f"{links.draw()} pictures for the links")
     return len(days)
 
 
@@ -558,6 +558,8 @@ def pages(links: share.Pictures, days: dict, photos: Path) -> None:
     scenes = ROOT / "site/src/scenes"
     for project in PROJECTS:
         content = json.loads((scenes / project / "content.json").read_text(encoding="utf-8"))
+        if not content["examples"]:
+            continue
         first = content["examples"][0]
         links.example(project, first, json.loads((scenes / project / "examples" / f"{first}.json").read_text(encoding="utf-8")), f"page-{project}", content["question"])
     words = json.loads((scenes / "adopt/words.json").read_text(encoding="utf-8"))

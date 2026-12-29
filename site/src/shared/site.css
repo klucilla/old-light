@@ -123,7 +123,8 @@ body:has(>.trio){background:var(--glass)}
 body:has(.parade){overflow:hidden}
 .parade{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
 .ex,.end{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.end{height:calc(100% - 58px)} /* the foot shows its icons, so that nobody thinks the page is over */
+.end{height:calc(100% - 108px)} /* what is left is for the foot */
+@media(max-height:699px){.end{height:calc(100% - 58px)}} /* on a small screen only its icons show, and the rest comes with the finger */
 .parade>.trio{scroll-snap-align:end}
 .watching .parade>.trio{display:none}
 .ex h1,.ex h2{font-size:29px}
@@ -169,8 +170,10 @@ body:has(.parade){overflow:hidden}
  .ex h1,.ex h2{font-size:24px}
 }
 @media(max-width:379px){
- .ex>.share{gap:6px}
+ .ex>.share{gap:6px;margin-left:8px}
  .ex>.share .pill svg{display:none}
+ .ex>.share .pill,.bar .pill{padding:9px 11px;font-size:15px}
+ .bar{right:8px}
  .ex .go{gap:8px;margin-right:-60px}
  .old .seal{padding:5px 10px 3px;font-size:20px}
  .ex .go .pill{padding:9px 14px}

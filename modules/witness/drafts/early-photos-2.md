@@ -1,3 +1,9 @@
+---
+to: Transient Name Server
+state: checking
+claims: [witness-sn-2022ubg, witness-sn-2021bhd, witness-sn-2020xqj, witness-sn-2022acfz]
+---
+
 # Draft for the TNS: earlier ZTF detections of four supernovas
 
 Not sent. The owner decides, and sends it with their own account, as an AstroNote or as a comment on each page.

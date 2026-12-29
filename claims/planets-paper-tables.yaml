@@ -51,7 +51,7 @@ data:
 reproduce: uv run python -m planets.slips
 checks:
   - date: 2026-12-29
-    what: 'The numbers of GJ 3929 b, TOI-2049 b, TOI-4427 b, Kepler-539 b and LHS 1140 b and c were read a second time, in the papers and in the catalogs of the day. PSR B1802-07 b was read twice in the paper on 28 December. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    what: 'The numbers of GJ 3929 b, TOI-2049 b, TOI-4427 b, Kepler-539 b and LHS 1140 b and c were read a second time, in the papers and in the catalogs of the day. PSR B1802-07 b was read twice in the paper on 28 December (modules/planets/hunts/01-other-columns.md). Nothing changed. Record in modules/planets/hunts/second-reading.md'
     limits: 'Same project, so it does not count as confirmed by other people. The paper of TOI-2049 b and TOI-4427 b was read this time in the copy at NASA.'
 could_be_wrong:
   - 'TOI-4427 b and PSR B1802-07 b were found on 28 December 2026 and are not sent. The search for somebody who had noticed was made again for the two. A 2025 review of the planets of pulsars in these catalogs (https://doi.org/10.3847/1538-4357/adb1a8) counts J1807-2459A and does not mention the other row.'

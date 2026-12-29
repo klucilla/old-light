@@ -61,7 +61,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 | File | What it does |
 | --- | --- |
 | `witness/find.py` | The search: which photos cover this point, between two moments |
-| `witness/zfps.py` | The three candidates in the photometry service of ZTF: the request, which only the owner sends, and [the rule of the comparison](hunts/zfps-three.md) |
+| `witness/zfps.py` | The eight candidates in the photometry service of ZTF: one request, which only the owner sends, and [the rules of the comparison](hunts/zfps-eight.md) |
 | `witness/key.py` | What the papers say, with the DOI of each number |
 | `witness/irsa.py` | Questions and downloads, IRSA archive (ZTF) |
 | `witness/photos.py` | Puts frames on one grid and measures the star |
@@ -71,6 +71,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
+| `witness/findings.py` | The photos of before and after on the page of findings, one pair for each file in `claims/` |
 | `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
 | `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
 | `witness/record.py` | Records the small files that the tests use |

@@ -1,0 +1,60 @@
+{
+  "claims": [
+    "witness-sn-2021qvv"
+  ],
+  "order": 3,
+  "question": {
+    "en": "What is this light beside the galaxy?",
+    "pt": "Que luz é esta ao lado da galáxia?"
+  },
+  "sentence": {
+    "en": "A star that exploded. This photo has it a day before the first official record.",
+    "pt": "Uma estrela que explodiu. Esta foto já a mostra um dia antes do primeiro registro oficial."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2020-04-26",
+    "alt": {
+      "en": "A big oval galaxy, white in the middle and fading to black. Nothing beside its heart.",
+      "pt": "Uma galáxia grande e oval, branca no meio e sumindo no preto. Nada ao lado do centro."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2021-06-22",
+    "alt": {
+      "en": "The same oval galaxy, with a small dot of light right beside its white heart.",
+      "pt": "A mesma galáxia oval, com um pontinho de luz bem ao lado do centro branco."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The big white oval is the heart of the galaxy. The dot beside it is a star that exploded there.",
+      "pt": "O oval branco e grande é o centro da galáxia. O ponto ao lado é uma estrela que explodiu ali."
+    },
+    {
+      "en": "Four photos of that night show the dot. In a photo of two days before, it is not there.",
+      "pt": "Quatro fotos daquela noite mostram o ponto. Em uma foto de dois dias antes, ele não está lá."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The heart of the galaxy is very close, and its light can fool the measurement. In all four photos the star is a separate point.",
+      "pt": "O centro da galáxia está muito perto, e a luz dele pode enganar a medida. Nas quatro fotos a estrela é um ponto separado."
+    },
+    {
+      "en": "Somebody may already have this in a measurement that we did not find.",
+      "pt": "Alguém já pode ter isto em uma medida que não encontramos."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

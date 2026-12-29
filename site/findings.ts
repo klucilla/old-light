@@ -85,6 +85,9 @@ const WHO: Record<Finding['module'], Text> = {
   worlds: { en: 'the team of the camera', pt: 'a equipe da câmera' },
 };
 
+/** The owner's rule: no notice goes out before something else confirms it. */
+const isWeak = (c: Claim) => /^weak candidate/i.test(c.claim.trim());
+
 /** The names of the catalogs inside a sentence: "the NASA Exoplanet Archive", but "Exoplanet.eu", which is an address. */
 const called = (who: string): Text => ({ en: /\.\w+$/.test(who) ? who : `the ${who}`, pt: `o ${who}` });
 const begin = (s: string) => s[0]!.toUpperCase() + s.slice(1);
@@ -100,11 +103,12 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
   const numbers = module === 'planets';
   if (!steps.checked) stands.push({ en: 'We have not checked it a second time yet.', pt: 'Ainda não conferimos uma segunda vez.' });
   else stands.push(numbers
-    ? { en: `We read${part(steps.checked).en || ' the numbers'} twice, in the list and in the paper.`, pt: `Lemos${part(steps.checked).pt || ' os números'} duas vezes, na lista e no artigo.` }
+    ? { en: `We checked${part(steps.checked).en || ' the numbers'} twice.`, pt: `Conferimos${part(steps.checked).pt || ' os números'} duas vezes.` }
     : { en: `We measured the photos twice.`, pt: `Medimos as fotos duas vezes.` });
 
   const letters = [...new Map(claims.flatMap(about).map((m) => [m.file, m])).values()].sort((a, b) => day(a.sent!).localeCompare(day(b.sent!)));
-  if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
+  if (!letters.length && claims.every(isWeak)) stands.push({ en: 'We have told nobody, because the proof is still weak.', pt: 'Não avisamos ninguém, porque a prova ainda é fraca.' });
+  else if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
   else {
     const to = [...new Set(letters.map((m) => m.to))], on = dayFull(day(letters[0]!.sent!)), some = part(steps.told);
     stands.push({ en: `We told ${list(to.map((x) => called(x).en), 'and')} on ${on.en}${some.en && `, about${some.en}`}.`, pt: `Avisamos ${list(to.map((x) => called(x).pt), 'e')} em ${on.pt}${some.pt && `, sobre${some.pt}`}.` });
@@ -132,7 +136,7 @@ export function readFindings(claims = readClaims(), outbox = readOutbox()): Find
     return readdirSync(folder).filter((f) => f.endsWith('.json')).map((f): Finding => {
       const card = JSON.parse(readFileSync(resolve(folder, f), 'utf8')) as Card;
       const own = card.claims.map((id) => known.get(id) ?? (() => { throw new Error(`${f}: there is no claims/${id}.yaml`); })());
-      return { ...card, name: f.slice(0, -5), module, weak: own.some((c) => /^weak candidate/i.test(c.claim.trim())), fallen: own.every((c) => c.status === 'withdrawn'), ...standing(module, own, outbox) };
+      return { ...card, name: f.slice(0, -5), module, weak: own.some(isWeak), fallen: own.every((c) => c.status === 'withdrawn'), ...standing(module, own, outbox) };
     });
   }).sort((a, b) => Number(a.fallen) - Number(b.fallen) || Number(a.weak) - Number(b.weak) || a.order - b.order || Number(!!a.drawn) - Number(!!b.drawn) || a.name.localeCompare(b.name));
 }

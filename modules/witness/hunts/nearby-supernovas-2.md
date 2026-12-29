@@ -168,3 +168,79 @@ Chosen on 29 December 2026, at about 08:28 UTC, by two separate runs that gave t
 - **34 of the 123 have no photo in the hunt window**, so nothing can be found in them. In 26 of the 34 the Sun was less than 75 degrees away, 15 days before T0. They will be counted apart in the result.
 - 11 others have photos to search and fewer than 3 usable ones in window A. There, any hit is only a lead.
 - The archive kept failing through the night. The last photo list arrived on 29 December, at about 08:28 UTC.
+
+## Result
+
+**123 searched. 34 of them have no photo at all in the 30 days. 17 have a point of light at the right place in a photo from before T0. 5 candidates.** The full table is in [nearby-supernovas-2-results.csv](nearby-supernovas-2-results.csv), every photo is in [nearby-supernovas-2-photos.csv](nearby-supernovas-2-photos.csv), and the check of the ones with a hit is in [nearby-supernovas-2-known.csv](nearby-supernovas-2-known.csv).
+
+| What the program found | Supernovas |
+| --- | ---: |
+| Nothing | 71 |
+| No photo in the 30 days, so nothing could be found | 34 |
+| "Seen" by the rule | 10 |
+| Only a lead: a single weak hit, or fewer than 3 older photos of the spot | 8 |
+| **All** | **123** |
+
+11 supernovas have photos to search but fewer than 3 usable ones in window A. By the rule, none of them could become a candidate. 4 of the 8 leads are among them.
+
+The 18 with a hit were then looked at one by one, and looked for in the lists:
+
+- **Taken away by eye: 1.** SN 2025fpz. The core of its galaxy leaves the same white and black marks in older photos.
+- **Already known: 5.** SN 2020uxz, SN 2020aatb, SN 2021ass, SN 2019uat and SN 2023fyq. The credit goes to whoever published them, with the link in the table.
+- **Not settled: 2.** SN 2023abim and SN 2023ywa. [Das et al. 2026](https://doi.org/10.1088/1538-3873/ae7daf) used their ZTF light curves, and the numbers are not public. We claim nothing.
+- **Leads that stay leads: 5.** They are in none of the lists we checked. SN 2019spk, SN 2019upv and SN 2023jo are strong and clear stars, in 15, 12 and 2 photos, but there are too few older photos to say that the spot was empty before. SN 2021aevx and SN 2023yzv have one weak hit each, and this search expects about one false hit.
+- **Candidates: 5.**
+
+| Supernova | First photo with the star, UTC | Before T0 | Brightness | Signal over noise |
+| --- | --- | --- | --- | --- |
+| SN 2022ubg | 2022-09-01 10:05 | 12.1 days | 20.9 (g) | 6.8, in the first of five photos. The best has 28.8 |
+| SN 2021bhd | 2021-01-17 11:29 | 11.1 days | 19.9 (r) | 12.6, in the first of two photos. The other has 18.5 |
+| SN 2024jz, the weak one | 2024-01-02 13:25 | 3.1 days | 19.6 (r) | 5.1 and 5.4, in two of five photos taken in 15 minutes |
+| SN 2020xqj | 2020-10-17 12:28 | 28.1 hours | 16.9 (r) | 90.6, in the first of three photos |
+| SN 2022acfz | 2022-11-30 09:25 | 2.0 hours | 18.1 (i) | 16.0, in one photo |
+
+A candidate here means a photo that we found in no list. The supernovas themselves were found and reported by other people.
+
+**Two candidates have a record older than T0, on another page.** T0 is the earliest detection on the TNS page of the supernova, and that does not change. But ATLAS wrote an earlier time in the notes it sends to the same TNS. Measured from there, the lead is shorter:
+
+| Supernova | T0 | First record of ATLAS | Our first photo is earlier than it by |
+| --- | --- | --- | --- |
+| SN 2022ubg | 2022-09-13 12:55 | MJD 59832.54, [AstroNote 2022-190](https://www.wis-tns.org/astronotes/astronote/2022-190) | 9.1 days |
+| SN 2024jz | 2024-01-05 15:23 | MJD 60312.65, [AstroNote 2024-7](https://www.wis-tns.org/astronotes/astronote/2024-7) | 26 hours |
+
+**What speaks against them.**
+
+- **The alert robot of ZTF did not see two of them.** The public alerts, and the TNS pages that copy them, list the first photo of SN 2021bhd and all five of SN 2022ubg as photos without a detection, although in five of those six photos the star is brighter than the limit written there. In the first one of SN 2022ubg it is a little fainter. We opened the photos: the star is in the difference image, at the right place, and it is not in the photo from days before. The limit in an alert is [an estimate for the whole image](https://zwickytransientfacility.github.io/ztf-avro-alert/schema.html), and a photo gets it when the robot made no alert at that spot. We don't know why it made none.
+- **SN 2024jz shows nothing clear in one photo alone.** After opening the photos we added the five of that night together. This step was not in the rule. The sum has a point at the right place, 7.5 times the noise, and the next strongest point in it has 4.7. The same sum with five photos of the same spot, a year before, gives 0.3 there. All five photos are from the same 15 minutes, so a flaw of that night could be in all of them.
+- **SN 2022acfz is one single photo.** SkyBoT knows no asteroid there.
+
+**What speaks for two of them: another telescope.** Somebody asked ATLAS for its measurements of SN 2022ubg and SN 2024jz and published them in [MSF-91bg](https://github.com/mekhi-woods/MSF-91bg), on GitHub. We averaged them night by night. In microjansky:
+
+| Supernova | Nights of ATLAS, and our photos between them |
+| --- | --- |
+| SN 2024jz | 1 ± 11 on 1 January 2024. **Ours: 54 on 2 January.** 88 ± 13 on 3 January. 281 ± 10 on 5 January |
+| SN 2022ubg | **Ours: 33 on 1 September 2022, 64 on 5 September.** ATLAS has 37 ± 8 on 3 September, two days after our first photo, and 126 ± 15 on 10 September |
+
+The filters are not the same, so only the rise can be compared, and it fits. This is a comparison made by us. It does not count as confirmed by other people.
+
+**Did the idea hold? Not in this list.** In hunt 1, 7 of the 29 supernovas that another telescope recorded first were in an older ZTF photo, 24%. Here it is 17 of 123, 14%, and only 10, 8%, without the leads. Of the 21 that ZTF itself recorded first, in hunt 1, it was 2, 10%. We wrote before looking that finding less than hunt 1 would mean the idea is wrong, and we found less. The numbers of hunt 1 are small, so a weaker version of the idea could still be true.
+
+**False alarms.** 0.81 false hits were expected in the search, measured before opening it. The eye found one hit that is not a star, SN 2025fpz, the same supernova that gave the only false hit of the control. SN 2021aevx and SN 2023yzv could be others.
+
+**Measured twice.** All 73 hits were measured again from the disk in a separate run, with 424 more photos of the search. None changed. The verdicts were also worked out in two separate runs, and are the same.
+
+## The two loose ends, closed
+
+Both stay **not settled**, and we close them. The photos are in [nearby-supernovas-2-loose-ends.csv](nearby-supernovas-2-loose-ends.csv).
+
+- **SN 2021wlw.** There is no ZTF photo between 18 August 2021 at 13:45 UTC and the end of the film, so nothing can test the light in the film. The last photo is from 08:00 that same day. It has one hit, of 5.3, before the film shows anything. A single weak hit is only a lead.
+- **SN 2020cyj.** 60 photos and no hit. The strongest signal is 3.9.
+
+## What was not read
+
+- **SN 2021bhd in two papers.** [Ma et al. 2025](https://doi.org/10.1051/0004-6361/202452684) have it in their sample. They took the brightness of 3 of their 34 supernovas of this kind from ZTF, and we could not find out whether it is one of the three. [Jin et al. 2026](https://doi.org/10.1051/0004-6361/202660743) asked ZTF for the measurements of 338 supernovas of this kind and left 213 out without naming them. It is not among the 125 that stayed. If one of them measured our photos, this candidate becomes not settled.
+- **Photos that the ZTF team saw first.** Some of our photos are not in the public alerts: those of SN 2020xqj, SN 2022acfz, SN 2019spk and SN 2019upv, and the second one of SN 2021bhd, among others. The team may have seen the star there and not said so in public.
+- The ZTF light curves of Das et al. 2026 (SN 2023abim and SN 2023ywa).
+- WISeREP, where people leave spectra and light curves, and measurements that surveys make on request, such as those of ATLAS for the other supernovas.
+- Papers in ADS that name a supernova but are not on arXiv. We saw their titles, not their text.
+- We checked the main papers for an erratum in Crossref, and found none.

@@ -1,0 +1,40 @@
+id: witness-sn-2024jz
+module: witness
+status: candidate
+date: 2026-12-29
+claim: >-
+  Weak candidate. Public ZTF photos show a faint point at the place of SN 2024jz 3.1 days before the first detection on its page in the Transient Name Server, and 26 hours before the earliest record we found.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-29
+    detail: >-
+      Two photos pass the cut of 5: ztf_20240102559560_000429_zr_c11_o_q2, 2024-01-02 13:25 UTC, magnitude 19.59 in r, 5.1 times the noise, and ztf_20240102564572, 13:32 UTC, magnitude 19.54, 5.4 times. The other three of the same 15 minutes have 4.0 to 4.4
+  - source: Transient Name Server, page of SN 2024jz
+    url: https://www.wis-tns.org/object/2024jz
+    retrieved: 2026-12-28
+    detail: First detection on 2024-01-05 15:23:29 UTC, by ATLAS
+  - source: TNS AstroNote 2024-7, by ATLAS
+    url: https://www.wis-tns.org/astronotes/astronote/2024-7
+    retrieved: 2026-12-29
+    detail: >-
+      Gives the discovery at MJD 60312.65, 2024-01-03, two days before the one on the page
+  - source: ATLAS, public measurements copied in the GitHub project MSF-91bg
+    url: https://github.com/mekhi-woods/MSF-91bg
+    retrieved: 2026-12-29
+    detail: >-
+      old_data/ATLAS-norm/ATLAS2024jz.txt. Averages by night, made by us, in microjansky: 1 ± 11 on 2024-01-01, 88 ± 13 on 2024-01-03 and 281 ± 10 on 2024-01-05. Ours is 54 on 2024-01-02
+reproduce: uv run python -X utf8 -m witness.hunt3 judge
+checks:
+  - date: 2026-12-29
+    what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
+    limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+could_be_wrong:
+  - >-
+    No star is clear in one photo alone. It shows only when the five are added together, 7.5 times the noise, and we added them after opening the photos. That step was not in the rule. The same sum a year before gives 0.3
+  - >-
+    All five photos are from the same 15 minutes, so a flaw of that night could be in all of them
+  - >-
+    The search expects about one false hit, and both hits are just above the cut
+  - >-
+    Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

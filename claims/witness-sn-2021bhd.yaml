@@ -1,0 +1,30 @@
+id: witness-sn-2021bhd
+module: witness
+status: candidate
+date: 2026-12-29
+claim: >-
+  Two public ZTF photos show SN 2021bhd 11.1 and 10.1 days before the first detection in the Transient Name Server.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-29
+    detail: >-
+      ztf_20210117478796_000845_zr_c08_o_q4, 2021-01-17 11:29 UTC, magnitude 19.95 in r, 12.6 times the noise. ztf_20210118446227_000845_zi_c08_o_q4, 2021-01-18 10:42 UTC, magnitude 19.09 in i, 18.5 times the noise
+  - source: Transient Name Server, page of SN 2021bhd
+    url: https://www.wis-tns.org/object/2021bhd
+    retrieved: 2026-12-28
+    detail: First detection on 2021-01-28 14:06:43 UTC, by ATLAS
+reproduce: uv run python -X utf8 -m witness.hunt3 judge
+checks:
+  - date: 2026-12-29
+    what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
+    limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+could_be_wrong:
+  - >-
+    The alert robot of ZTF lists the first photo as one without a detection, with a limit of 20.6, fainter than the star, and the TNS page copies that. We see the star in the photo and don't know why the robot made no alert
+  - >-
+    ATLAS did not see it on 2021-01-24, a week after our first photo, with a limit of 19.85 in its cyan filter. There is no usable ZTF photo between 18 January and the first record
+  - >-
+    Two papers may have used these photos without saying so, Ma et al. 2025 and Jin et al. 2026. If one did, this is not settled instead of a candidate
+  - >-
+    Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

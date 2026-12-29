@@ -10,6 +10,7 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "site/node_modules"
@@ -158,7 +159,8 @@ class Pictures:
     def finding(self, card: dict, name: str, folder: Path, question: dict | None = None, weak=False) -> str | None:
         """Before and after, side by side. `folder` has the two pictures."""
         two = [folder / card[when]["file"] for when in ("before", "after")]
-        source = [("", card["credit"])]
+        site = urlsplit(card["source"]).hostname.removeprefix("www.")
+        source = [("Zwicky Transient Facility (ZTF), Palomar Observatory" if "Zwicky" in card["credit"] else site, card["credit"])]
         return self.add([], {"en": two, "pt": two}, question or card["question"], {"en": source, "pt": source}, DRAWN if card.get("drawn") else None,
                         ["weak"] if weak else [], name=name, dates={lang: [day(card[when], lang) for when in ("before", "after")] for lang in ("en", "pt")})
 

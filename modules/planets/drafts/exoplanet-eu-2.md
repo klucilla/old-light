@@ -1,3 +1,10 @@
+---
+to: Exoplanet.eu
+state: corrected
+sent: 2026-12-27
+claims: [planets-eu-km-per-second, planets-eu-other-companion, planets-single-cells, planets-eu-gravity-units, planets-eu-wobble-angle, planets-solar-radii]
+---
+
 # Second message to Exoplanet.eu
 
 **Sent on 27 December 2026** by the owner of the project, by email, as a reply to the first one (`exoplanet-eu.md`). This is the text that was sent. Every row was read again in the catalog that evening, at 22:17 (UTC-3).

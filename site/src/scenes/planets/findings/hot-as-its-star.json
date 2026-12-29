@@ -1,0 +1,74 @@
+{
+  "claims": [
+    "planets-oec-star-temperature",
+    "planets-eu-other-companion",
+    "planets-oec-old-radii",
+    "planets-oec-nasa-labels"
+  ],
+  "order": 3,
+  "question": {
+    "en": "Why was this planet as hot as its own star?",
+    "pt": "Por que este planeta era tão quente quanto a estrela?"
+  },
+  "sentence": {
+    "en": "A world list gave the planet the temperature of its own star.",
+    "pt": "Uma lista mundial deu ao planeta a temperatura da própria estrela dele."
+  },
+  "before": {
+    "file": "before.webp",
+    "label": {
+      "en": "in the list",
+      "pt": "na lista"
+    },
+    "alt": {
+      "en": "A large white star and a smaller planet, just as white.",
+      "pt": "Uma estrela branca e grande e um planeta menor, tão branco quanto ela."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "label": {
+      "en": "in the paper",
+      "pt": "no artigo"
+    },
+    "alt": {
+      "en": "The same white star. The planet is now a dark glowing red.",
+      "pt": "A mesma estrela branca. O planeta agora é vermelho-escuro, em brasa."
+    }
+  },
+  "drawn": true,
+  "see": [
+    {
+      "en": "On the right, the planet is still very hot, but much less than its star. The colours and the two sizes are our choice.",
+      "pt": "À direita, o planeta ainda é muito quente, mas bem menos que a estrela dele. As cores e os dois tamanhos são escolha nossa."
+    },
+    {
+      "en": "This card joins four finds where a number means something else: the heat of the star, the weight of another body, sizes from before a correction, and 343 weights that are only estimates or upper limits, with no warning.",
+      "pt": "Este cartão junta quatro achados em que o número quer dizer outra coisa: o calor da estrela, o peso de outro corpo, tamanhos de antes de uma correção e 343 pesos que são só estimativas ou limites, sem aviso."
+    },
+    {
+      "en": "We told the two lists on 27 December 2026. On the 29th, these numbers were still the same.",
+      "pt": "Avisamos as duas listas em 27 de dezembro de 2026. No dia 29, esses números continuavam iguais."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The temperatures in the papers are calculated, not measured. Still, no way of calculating gives the planet the temperature of the star.",
+      "pt": "As temperaturas dos artigos são calculadas, e não medidas. Mesmo assim, nenhum jeito de calcular dá ao planeta a temperatura da estrela."
+    },
+    {
+      "en": "The weight of the other body may be there on purpose, as an upper limit.",
+      "pt": "O peso do outro corpo pode estar ali de propósito, como limite máximo."
+    },
+    {
+      "en": "The old sizes were right when the list copied them. The correction came seven months later.",
+      "pt": "Os tamanhos antigos estavam certos quando a lista copiou. A correção veio sete meses depois."
+    },
+    {
+      "en": "The 343 weights are the same as in the list they came from. Only the warning is missing.",
+      "pt": "Os 343 pesos são iguais aos da lista de onde vieram. Só falta o aviso."
+    }
+  ],
+  "credit": "Open Exoplanet Catalogue, copyright (C) 2012 Hanno Rein, MIT licence. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS.",
+  "source": "https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue"
+}

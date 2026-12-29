@@ -85,6 +85,13 @@ const WHO: Record<Finding['module'], Text> = {
   worlds: { en: 'the team of the camera', pt: 'a equipe da câmera' },
 };
 
+/** The owner's rule: no notice goes out before something else confirms it. */
+const isWeak = (c: Claim) => /^weak candidate/i.test(c.claim.trim());
+
+/** The names of the catalogs inside a sentence: "the NASA Exoplanet Archive", but "Exoplanet.eu", which is an address. */
+const called = (who: string): Text => ({ en: /\.\w+$/.test(who) ? who : `the ${who}`, pt: `o ${who}` });
+const begin = (s: string) => s[0]!.toUpperCase() + s.slice(1);
+
 export function standing(module: Finding['module'], claims: Claim[], outbox: Message[]): { steps: Finding['steps']; stands: Text[] } {
   const about = (c: Claim) => outbox.filter((m) => GONE_OUT.has(m.state) && m.claims.includes(c.id));
   const n = claims.length;
@@ -100,10 +107,11 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
     : { en: `We measured the photos twice.`, pt: `Medimos as fotos duas vezes.` });
 
   const letters = [...new Map(claims.flatMap(about).map((m) => [m.file, m])).values()].sort((a, b) => day(a.sent!).localeCompare(day(b.sent!)));
-  if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
+  if (!letters.length && claims.every(isWeak)) stands.push({ en: 'We have told nobody, because the proof is still weak.', pt: 'Não avisamos ninguém, porque a prova ainda é fraca.' });
+  else if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
   else {
     const to = [...new Set(letters.map((m) => m.to))], on = dayFull(day(letters[0]!.sent!)), some = part(steps.told);
-    stands.push({ en: `We told ${list(to, 'and')} on ${on.en}${some.en && `, about${some.en}`}.`, pt: `Avisamos ${list(to, 'e')} em ${on.pt}${some.pt && `, sobre${some.pt}`}.` });
+    stands.push({ en: `We told ${list(to.map((x) => called(x).en), 'and')} on ${on.en}${some.en && `, about${some.en}`}.`, pt: `Avisamos ${list(to.map((x) => called(x).pt), 'e')} em ${on.pt}${some.pt && `, sobre${some.pt}`}.` });
   }
 
   // One sentence for each one who confirmed, and not one for each page of a catalog
@@ -111,9 +119,10 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
   if (!by.length) stands.push({ en: 'Nobody outside this project has checked it yet.', pt: 'Ninguém de fora conferiu ainda.' });
   for (const x of by) {
     const rows = claims.flatMap((c) => c.confirmed_by ?? []).filter((y) => y.who === x.who && y.rows), sum = (k: 'rows' | 'of') => rows.reduce((t, y) => t + (y[k] ?? 0), 0);
-    if (x.rows) stands.push({ en: `${x.who} corrected ${sum('rows')} of ${sum('of')} after our notice.`, pt: `${x.who} corrigiu ${sum('rows')} de ${sum('of')} depois do nosso aviso.` });
-    else if (letters.some((m) => m.to === x.who)) stands.push({ en: `After our notice, ${x.who} published a note with the same explanation.`, pt: `Depois do nosso aviso, ${x.who} publicou uma nota com a mesma explicação.` });
-    else stands.push({ en: `${x.who} checked it and agrees.`, pt: `${x.who} conferiu e concorda.` });
+    const who: Text = called(x.who), Who: Text = { en: begin(who.en), pt: begin(who.pt) };
+    if (x.rows) stands.push({ en: `${Who.en} corrected ${sum('rows')} of ${sum('of')} after our notice.`, pt: `${Who.pt} corrigiu ${sum('rows')} de ${sum('of')} depois do nosso aviso.` });
+    else if (letters.some((m) => m.to === x.who)) stands.push({ en: `After our notice, ${who.en} published a note with the same explanation.`, pt: `Depois do nosso aviso, ${who.pt} publicou uma nota com a mesma explicação.` });
+    else stands.push({ en: `${Who.en} checked it and agrees.`, pt: `${Who.pt} conferiu e concorda.` });
   }
   return { steps, stands };
 }
@@ -127,7 +136,7 @@ export function readFindings(claims = readClaims(), outbox = readOutbox()): Find
     return readdirSync(folder).filter((f) => f.endsWith('.json')).map((f): Finding => {
       const card = JSON.parse(readFileSync(resolve(folder, f), 'utf8')) as Card;
       const own = card.claims.map((id) => known.get(id) ?? (() => { throw new Error(`${f}: there is no claims/${id}.yaml`); })());
-      return { ...card, name: f.slice(0, -5), module, weak: own.some((c) => /^weak candidate/i.test(c.claim.trim())), fallen: own.every((c) => c.status === 'withdrawn'), ...standing(module, own, outbox) };
+      return { ...card, name: f.slice(0, -5), module, weak: own.some(isWeak), fallen: own.every((c) => c.status === 'withdrawn'), ...standing(module, own, outbox) };
     });
   }).sort((a, b) => Number(a.fallen) - Number(b.fallen) || Number(a.weak) - Number(b.weak) || a.order - b.order || Number(!!a.drawn) - Number(!!b.drawn) || a.name.localeCompare(b.name));
 }
@@ -156,12 +165,10 @@ function stepsHtml(f: Finding): string {
   }).join('')}</ol>`;
 }
 
-const DRAWN: Text = { en: 'drawing', pt: 'desenho' };
 /** "Nov 2019" and "nov de 2019". */
-function when(shot: Shot, drawn?: true): Text {
-  const date = shot.label ?? shortDate(shot.date!);
-  return drawn ? { en: `${date.en}, ${DRAWN.en}`, pt: `${date.pt}, ${DRAWN.pt}` } : date;
-}
+const when = (shot: Shot): Text => shot.label ?? shortDate(shot.date!);
+/** On the picture, so that nobody takes a drawing for a photo. */
+const drawnHtml = (f: Finding) => (f.drawn ? `<span class="is-drawn">${both({ en: 'Drawing', pt: 'Desenho' })}</span>` : '');
 function shortDate(date: string): Text {
   if (date.length === 4) return { en: date, pt: date };
   const d = new Date(`${date}${'-01-01'.slice(0, 10 - date.length)}T12:00:00Z`);
@@ -174,7 +181,7 @@ const picture = (f: Finding, which: 'before' | 'after', base: string, lazy: bool
 const cross = (f: Finding) => (f.mark ? `<span class="cross" style="left:${f.mark[0]}%;top:${f.mark[1]}%" aria-hidden="true"></span>` : '');
 /** Before and after, side by side: the difference shows with no gesture. */
 export const pairHtml = (f: Finding, base = '/', lazy = true): string =>
-  `<div class="plates">${(['before', 'after'] as const).map((w) => `<figure>${picture(f, w, base, lazy)}${cross(f)}<figcaption>${both(when(f[w], f.drawn))}</figcaption></figure>`).join('')}</div>`;
+  `<div class="plates">${(['before', 'after'] as const).map((w) => `<figure>${picture(f, w, base, lazy)}${cross(f)}<figcaption>${both(when(f[w]))}</figcaption></figure>`).join('')}${drawnHtml(f)}</div>`;
 
 const WEAK: Text = { en: 'weak candidate', pt: 'candidata fraca' };
 export const pathOf = (f: Finding) => `/findings/${f.name}/`;
@@ -224,10 +231,12 @@ export const DOUBTS: Record<string, Text> = {
   other: { en: "It's something else in that place", pt: 'É outra coisa no lugar' },
   published: { en: 'Somebody had already published it', pt: 'Alguém já tinha publicado' },
 };
+/** Where the finding is a number in a list, there is no photo with a flaw and no place in the sky. */
+const OF_NUMBERS: Record<string, Text> = { other: { en: 'The number in the list is right', pt: 'O número da lista está certo' }, published: DOUBTS.published! };
 /** `says` is false while the server cannot hear it: then the page does not ask. */
 const doubtHtml = (f: Finding, says: boolean) => !says ? '' : `<section class="doubt" data-about="findings/${f.name}"><h2>${both({ en: 'Do you think it is wrong?', pt: 'Acha que está errado?' })}</h2>
 <p>${both({ en: 'Tap the reason. No account needed.', pt: 'Toque no motivo. Não precisa de cadastro.' })}</p>
-<div class="reasons">${Object.entries(DOUBTS).filter(([say]) => !f.drawn || say !== 'flaw').map(([say, words]) => `<button class="pill" type="button" data-say="${say}">${both(words)}</button>`).join('')}</div>
+<div class="reasons">${Object.entries(f.drawn ? OF_NUMBERS : DOUBTS).map(([say, words]) => `<button class="pill" type="button" data-say="${say}">${both(words)}</button>`).join('')}</div>
 <form class="where" hidden><label for="where">${both({ en: 'Where was it published? Paste the link, if you have it.', pt: 'Onde foi publicado? Cole o link, se tiver.' })}</label><input id="where" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"><button class="pill main" type="submit">${both({ en: 'Send', pt: 'Enviar' })}</button></form>
 <p class="thanks" role="status" hidden></p></section>`;
 
@@ -236,8 +245,8 @@ export function findingHtml(f: Finding, next: Finding, image: (name: string) => 
   const claim = (id: string) => `${REPO}/blob/main/claims/${id}.yaml`;
   const FOR: Text = { en: 'For astronomers: measurements, method and data', pt: 'Para astrônomos: medidas, método e dados' };
   return `<main class="finding" data-finding="${f.name}">
-<div class="turn" data-on="after"><div class="frame">${picture(f, 'before', '/', false)}${picture(f, 'after', '/', false)}${cross(f)}<span class="light" aria-hidden="true"></span></div>
-<div class="two" role="group">${(['before', 'after'] as const).map((w) => `<button type="button" data-turn="${w}" aria-pressed="${w === 'after'}">${both(when(f[w], f.drawn))}</button>`).join('')}</div></div>
+<div class="turn" data-on="after"><div class="frame">${picture(f, 'before', '/', false)}${picture(f, 'after', '/', false)}${cross(f)}<span class="light" aria-hidden="true"></span>${drawnHtml(f)}</div>
+<div class="two" role="group">${(['before', 'after'] as const).map((w) => `<button type="button" data-turn="${w}" aria-pressed="${w === 'after'}">${both(when(f[w]))}</button>`).join('')}</div></div>
 <div class="tell"><h1>${both(f.question)}</h1>
 <p class="lead">${both(f.sentence)}</p>${f.weak ? `<p class="tags"><span class="tag">${both(WEAK)}</span></p>` : ''}
 <h2>${both({ en: 'What we see', pt: 'O que vemos' })}</h2>${f.see.map((x) => `<p>${both(x)}</p>`).join('')}
@@ -245,8 +254,8 @@ export function findingHtml(f: Finding, next: Finding, image: (name: string) => 
 <h2>${both({ en: 'Where it stands', pt: 'Em que pé está' })}</h2>${stepsHtml(f)}<p>${f.stands.map(both).join(' ')}</p>
 <div class="do">${shareHtml(linkOf(f, image(`finding-${f.name}`)))}<a class="pill" href="${pathOf(next)}">${both({ en: 'Next finding', pt: 'Próximo achado' })}</a></div>
 ${doubtHtml(f, says)}
-<p class="small">${f.claims.length === 1 ? `<a href="${claim(f.claims[0]!)}">${both(FOR)}</a>` : `<details><summary>${both(FOR)}</summary><ul>${f.claims.map((id) => `<li><a href="${claim(id)}">${esc(id)}</a></li>`).join('')}</ul></details>`}</p>
-<p class="small">${both({ en: f.drawn ? 'Data' : 'Photos', pt: f.drawn ? 'Dados' : 'Fotos' })}: <a href="${esc(f.source)}" lang="en">${esc(f.credit)}</a></p></div>
+${f.claims.length === 1 ? `<p class="small"><a href="${claim(f.claims[0]!)}">${both(FOR)}</a></p>` : `<details class="small"><summary>${both(FOR)}</summary><ul>${f.claims.map((id) => `<li><a href="${claim(id)}">${esc(id)}</a></li>`).join('')}</ul></details>`}
+<details class="small"><summary>${both(f.drawn ? { en: 'Where the numbers come from', pt: 'De onde vêm os números' } : { en: 'Who took the photos', pt: 'Quem tirou as fotos' })}</summary><p lang="en"><a href="${esc(f.source)}">${esc(f.credit)}</a></p></details></div>
 </main>`;
 }
 

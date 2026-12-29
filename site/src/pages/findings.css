@@ -11,6 +11,8 @@
 .plates figure{position:relative;margin:0;overflow:hidden;background:var(--night)}
 .plates img{display:block;width:100%;height:auto;aspect-ratio:1}
 .plates figcaption{position:absolute;left:0;bottom:0;padding:5px 11px;background:var(--night);color:var(--white);font-weight:600;font-size:15px;line-height:1.35}
+/* a drawing says so, on the picture */
+.is-drawn{position:absolute;top:0;left:0;z-index:1;padding:4px 10px;background:var(--night);color:var(--white);font-weight:500;font-size:14px;line-height:1.35}
 /* four short lines that point at the place and leave it free */
 .cross{position:absolute;width:64px;height:64px;translate:-50% -50%;pointer-events:none;--c:#ffe9b8;
 background:linear-gradient(var(--c) 0 0) 50% 0/2px 18px,linear-gradient(var(--c) 0 0) 50% 100%/2px 18px,linear-gradient(var(--c) 0 0) 0 50%/18px 2px,linear-gradient(var(--c) 0 0) 100% 50%/18px 2px;background-repeat:no-repeat;filter:drop-shadow(0 0 2px var(--night))}
@@ -62,7 +64,7 @@ body:has(.finding){background:var(--night)}
 .finding .steps .no{color:#b9aeb5}
 .finding .do{margin-top:26px}
 .finding .do>.pill{border-color:var(--white);background:none;color:var(--white)}
-.finding .do>.pill:hover,.reasons .pill:hover{background:#332b38}
+.finding .do>.pill:hover,.reasons [aria-pressed="false"]:hover,.reasons .pill:not([aria-pressed]):hover{background:#332b38}
 .doubt{margin-top:44px;padding-top:4px;border-top:1px solid #4d4552}
 .reasons{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .reasons .pill{border-color:var(--white);background:none;color:var(--white)}
@@ -93,8 +95,10 @@ body:has(.finding){background:var(--night)}
  .found .share .wa,.finding .share .wa{width:44px;padding:0}
  .look-at,.best>a{margin-inline:-20px}
  .turn{position:relative}
+ .chips{gap:8px}
+ .chips .pill{padding-inline:15px}
  .found .do{gap:8px}
- .found .do>.pill{padding-inline:16px}
+ .found .do .pill{padding-inline:15px}
  .steps li{font-size:14.5px;letter-spacing:-.01em}
 }
 @media(max-width:359px){

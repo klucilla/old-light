@@ -349,7 +349,7 @@ export function storiesOf(id: Id): About[] {
   const add = (path: string, question: Text, description: Text, image: string | null, seals: Text[] = []) => {
     if (out.has(path)) return;
     const more = seals.length ? { en: ` (${seals.map((x) => x.en).join(', ')})`, pt: ` (${seals.map((x) => x.pt).join(', ')})` } : { en: '', pt: '' };
-    out.set(path, { title: { en: `${question.en} | Old Light`, pt: `${question.pt} | Old Light` }, question, description: { en: description.en + more.en, pt: description.pt + more.pt }, path, image });
+    out.set(path, { title: { en: `${question.en} | Old Light`, pt: `${question.pt} | Old Light` }, question, description: { en: description.en + more.en, pt: description.pt + more.pt }, path, image: image && existsSync(resolve(root, `public${image.replace('*', 'pt')}`)) ? image : null });
   };
   const tell = (s: Story) => {
     const { path, image } = linkOf(s), before = s.photos[0].phrase;

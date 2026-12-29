@@ -41,6 +41,10 @@ data:
     retrieved: 2026-12-28
     detail: 'Table q1_q17_dr25_koi, K01300.01, koi_sma 0.0116 au. The period, the inclination, the temperature and the star of that row are the ones that the catalog lists. The other tables of the Kepler team have 0.0116 or 0.012. The period and the star give 0.0116 too'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-28
+    what: 'Each number was read a second time, in the paper and in the catalog of the day. Record in modules/planets/hunts/01-other-columns.md and at the top of modules/planets/drafts/exoplanet-eu-3.md and open-exoplanet-catalogue-2.md'
+    limits: 'Same project, so it does not count as confirmed by other people. On 29 December the catalogs still had the seven numbers, and only the paper of HD 134113 b was opened again.'
 could_be_wrong:
   - 'Not sent to the catalogs yet.'
   - 'These are seven separate slips. We count them as one find, to be careful.'

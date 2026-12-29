@@ -1,0 +1,201 @@
+"""The daily story, without the internet: the photos here are made up, in the form the real ones have."""
+import datetime as dt
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from witness import daily, hunt
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "daily"))
+import robot  # noqa: E402
+
+DAY, NIGHT = "2026-12-29", dt.date(2026, 10, 30)
+START = daily.mjd_of(NIGHT)
+AFTER = dt.datetime(2026, 12, 29, 15, tzinfo=dt.UTC)
+
+
+def shot(pid="1", band="zr", hour=0.3, ra="10.0", dec="20.0", start=START):
+    return {"pid": pid, "expid": pid, "obsjd": f"{start + 2400000.5 + hour}", "exptime": "30", "filefracday": f"2026103{pid.zfill(7)}", "field": "600", "filtercode": band,
+            "ccdid": "5", "imgtypecode": "o", "qid": "2", "seeing": "2.0", "ra": ra, "dec": dec}
+
+
+def star(name="SN2026abc", days=4.0, z=0.03, kind="SN Ia", photos=None):
+    return {"name": name, "oid": "ZTF" + name[2:], "ra": 10.05, "dec": 20.05, "type": kind, "peak": 17.0, "z": z, "photos": photos or [shot("1", "zg"), shot("2", "zr", 0.32)], "first": START + days, "days": days}
+
+
+def light(oid="ZTF2026abc", steps=((5, 18.5), (20, 17.0), (55, 18.0))):
+    return [{"mjd": START + d + 0.3 + (b == "r") / 100, "band": b, "mag": m, "photo": f"{d}{b}", "oid": oid, "zp": 26.2} for d, m in steps for b in "gr"]
+
+
+def sky(brightness=0.0, seed=1):
+    j, i = np.mgrid[:63, :63]
+    rng = np.random.default_rng(seed)
+    return 200 + 3 * rng.normal(size=(63, 63)) + 60 * np.exp(-((i - 45) ** 2 + (j - 40) ** 2) / 60) + brightness * np.exp(-((i - 31) ** 2 + (j - 31) ** 2) / 3)
+
+
+def measure(snr, away=0.2, window="hunt", pid="1", **more):
+    return {"name": "SN2026abc", "window": window, "pid": pid, "exposure": f"2026103{pid.zfill(7)}", "mjd": START + 0.3, "band": "zr", "field": "600", "ccd": "5", "q": "2",
+            "status": "ok", "flux": snr * 10.0, "noise": 10.0, "away": away, "sum": "aa"} | more
+
+
+@pytest.fixture
+def world(monkeypatch):
+    """One supernova, photographed on the night that opened and noticed four days later. `signal` is what the photos of the night say."""
+    w = {"signal": {"1": 0.4, "2": 1.1}, "before": [0.0] * 12, "public": [], "rocks": [], "stars": [star()], "curve": light(), "rubin": [], "asked": []}
+
+    def one(name, window, p, ra, dec, t0, get):
+        w["asked"].append((name, window, p["pid"]))
+        snr = w["signal"][p["pid"]] if window == "hunt" else w["before"][int(p["pid"]) - 100]
+        return measure(snr, window=window, pid=p["pid"], band=p["filtercode"], name=name, exposure=p["filefracday"])
+
+    def alert(camera, what, **of):
+        if what == "public":
+            return w["public"]
+        if what == "curve":
+            return w["curve"] if camera == "ztf" else w["rubin"]
+        if camera == "rubin":
+            return sky(300, 9)[16:46, 16:46]
+        return sky(400 if of["photo"].startswith("20") else 150, 3)
+
+    monkeypatch.setattr(daily, "get", lambda *a, **k: pytest.fail("a test asked the internet"))
+    monkeypatch.setattr(hunt, "ask", lambda *a, **k: pytest.fail("a test asked the internet"))
+    monkeypatch.setattr(hunt, "one", one)
+    monkeypatch.setattr(hunt, "asteroids", lambda *a: w["rocks"])
+    monkeypatch.setattr(daily, "hunt_list", lambda s, start: [shot(str(100 + k), "zgzr"[k % 2 * 2:][:2], start=start - 380 + k) for k in range(len(w["before"]))])
+    monkeypatch.setattr(daily, "alert", alert)
+    monkeypatch.setattr(daily, "tonight", lambda s, p: (sky(0, int(p["pid"])), 26.2))
+    monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)])
+    monkeypatch.setattr(daily, "supernovas", lambda night: [])
+    monkeypatch.setattr(daily, "later", lambda known, shot: w["stars"])
+    return w
+
+
+def told(tmp_path, name="out"):
+    return json.loads((tmp_path / name / "story.json").read_text("utf-8"))
+
+
+def test_the_night_that_is_whole():
+    assert daily.newest(dt.date(2026, 12, 29), AFTER) == NIGHT
+    assert daily.newest(dt.date(2026, 12, 29), AFTER.replace(hour=13)) == dt.date(2026, 10, 29)
+    assert daily.day_of(START + 0.3) == NIGHT
+
+
+def test_a_place_in_the_gap_between_two_pieces_was_not_photographed():
+    p = shot()
+    assert daily.inside(p, 10.2, 20.3) and daily.inside(p, 10.0, 20.42)
+    assert not daily.inside(p, 10.0, 20.45) and not daily.inside(p, 190.0, 20.0)
+    assert daily.inside(shot(ra="0.1", dec="0"), 359.9, 0.1)
+
+
+def test_only_supernovas_that_ztf_noticed_after_the_night(monkeypatch):
+    first = {"ZTFa": START + 3.2, "ZTFb": START - 5, "ZTFc": START + 1.2, "ZTFk": START + 2}
+    monkeypatch.setattr(daily, "get", lambda url, params: json.dumps({"items": [{"oid": o, "firstmjd": t, "meanra": 10.0, "meandec": 20.0} for o, t in first.items() if ("oid", o) in params]}).encode())
+    known = [{"name": n, "oid": o, "ra": ra, "dec": 20.1} for n, o, ra in (("SNa", "ZTFa", 10.1), ("SNb", "ZTFb", 10.1), ("SNc", "ZTFc", 10.1), ("SNd", "ZTFd", 40.0), ("SN2024jz", "ZTFk", 10.1))]
+    assert [s["name"] for s in daily.later(known, [shot()])] == ["SNc", "SNa"]  # not SNb, already known. Not SNd, elsewhere. Not SN 2024jz, by decision of the owner
+
+
+def test_the_rule_of_the_two_steps():
+    assert daily.passes([5.0, 5.1]) and daily.passes([10.0]) and not daily.passes([9.9, 4.9]) and not daily.passes([])
+    quiet = [measure(0.1 * (-1) ** k, window="A", pid=str(100 + k)) for k in range(12)]
+    assert daily.judge([measure(12)], quiet)[0]
+    assert not daily.judge([measure(12)], quiet[:2])[0]  # not enough of the year before: no answer, so no lead
+    assert not daily.judge([measure(12)], [*quiet[:11], measure(13, window="A", pid="111")])[0]  # the place alone does as much
+    assert not daily.judge([measure(12, away=2.0)], quiet)[0]
+    assert not daily.judge([measure(12, band="zg")], quiet)[0]  # no zero level in its own filter
+
+
+def test_a_star_that_is_already_there_is_a_lead_and_nothing_more(world, tmp_path):
+    world["signal"] = {"1": 12.0, "2": 15.5}
+    assert "lead" in daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    story = told(tmp_path)
+    assert story["label"] == "lead" and story["question"] == daily.WAS_IT and "claim" not in story
+    assert "not checked" in story["how"][0]["en"] and "ainda não conferida" in story["how"][0]["pt"] and "15,5 vezes" in story["how"][0]["pt"]
+    robot.check(tmp_path / "out")
+    kept = json.loads((tmp_path / "state" / "leads.json").read_text("utf-8"))
+    assert [h["snr"] for h in kept[0]["hits"]] == [12.0, 15.5]
+
+
+@pytest.mark.parametrize("change, why", [
+    ({"before": [12.0] * 12}, "year before"), ({"before": [0.1] * 2}, "year before"), ({"signal": {"1": 0.0, "2": 6.0}}, "between 3"),
+    ({"signal": {"1": 0.0, "2": 15.0}, "rocks": ["Ceres"]}, "asteroid"), ({"public": [{"mjd": START + 0.3, "snr": 6.0}]}, "already public")])
+def test_what_is_not_a_lead_is_not_a_story_either(world, change, why):
+    world["signal"] = {"1": 12.0, "2": 15.5}
+    world.update(change)
+    line = daily.answer(star(), NIGHT)
+    assert line["answer"] == "unclear" and why in line["why"]
+
+
+def test_a_number_that_does_not_repeat_does_not_count(world, monkeypatch):
+    world["signal"] = {"1": 12.0, "2": 15.5}
+    once, calls = hunt.one, []
+
+    def shaky(name, window, p, *rest):
+        calls.append((window, p["pid"]))
+        return once(name, window, p, *rest) | ({"sum": "bb"} if calls.count((window, p["pid"])) > 1 else {})
+    monkeypatch.setattr(hunt, "one", shaky)
+    assert "not the same" in daily.answer(star(), NIGHT)["why"]
+
+
+def test_the_story_of_a_star_that_was_not_there(world, tmp_path):
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    story = told(tmp_path)
+    robot.check(tmp_path / "out")
+    assert story["label"] == "story" and [p["date"] for p in story["photos"]] == ["2026-10-30", "2026-11-19", "2026-12-24"]
+    assert "20 days later" in story["photos"][1]["phrase"]["en"] and "se apagando" in story["photos"][2]["phrase"]["pt"]
+    assert "1.1 times the noise" in " ".join(p["en"] for p in story["how"])
+    daily.run(DAY, tmp_path / "state", tmp_path / "again", AFTER)  # the same day and state: the same story, to the last byte
+    for f in ("story.json", "before.webp", "after.webp", "now.webp"):
+        assert (tmp_path / "out" / f).read_bytes() == (tmp_path / "again" / f).read_bytes()
+
+
+def test_a_night_is_searched_once_and_a_star_is_told_once(world, tmp_path):
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    with pytest.raises(daily.Nothing, match="already searched"):
+        daily.run("2026-12-30", tmp_path / "state", tmp_path / "b", AFTER + dt.timedelta(hours=19))  # before 14:00 UTC of the next day
+    with pytest.raises(daily.Nothing, match="good photos"):
+        daily.run("2026-12-30", tmp_path / "state", tmp_path / "b", AFTER + dt.timedelta(days=1))
+    assert len(json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))) == 2
+
+
+def test_the_next_star_gets_another_question():
+    done = [{"ask": daily.asks(star(), [])}]
+    assert daily.asks(star(), done) != done[0]["ask"]
+    for kind, need in (("SN II", "Ia"), ("SN Ia-91T", "big"), ("SN Ibn", "Ia")):
+        history = []
+        for _ in range(20):
+            history.append({"ask": daily.asks(star(kind=kind), history)})
+        assert need not in {daily.ASKS[t["ask"]][0] for t in history}
+
+
+def test_a_closed_dome_is_said(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "pieces", lambda night: [])
+    with pytest.raises(daily.Nothing, match="dome"):
+        daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    assert not (tmp_path / "out").exists()
+
+
+def test_rubin_is_asked_when_ztf_stops(world, tmp_path):
+    world["curve"] = light(steps=((5, 18.5), (15, 17.0), (30, 17.5)))
+    assert daily.chosen(star(), {"answer": "not there"}, dt.date(2026, 12, 29)) is None
+    world["rubin"] = [{"mjd": START + 58.2, "band": "r", "mag": 19.0, "photo": "7", "oid": "9", "zp": None}]
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    robot.check(tmp_path / "out")
+    now = told(tmp_path)["photos"][2]
+    assert now["date"] == "2026-12-27" and "Rubin" in now["source"]["name"] and "ZTF is supported" in now["source"]["credit"]
+
+
+def test_the_day_has_a_limit(world):
+    many = [star(f"SN2026{k:03d}", photos=[shot(str(1 + n % 2)) for n in range(9)]) for k in range(12)] + [star("SN2026zzz", days=31)]
+    lines = daily.search(many, NIGHT, daily.Clock(999))
+    assert len(world["asked"]) == daily.ALL and sum(x["answer"] == "not searched" for x in lines) == 2 and len(lines) == 12
+
+
+def test_every_text_fits_and_says_nothing_forbidden():
+    for _, ask, reply in daily.ASKS:
+        for lang in ("en", "pt"):
+            assert len(ask[lang]) <= 90 and ask[lang].endswith("?") and "—" not in reply[lang]
+    used = {json.loads(p.read_text("utf-8"))["question"]["en"] for p in (Path(__file__).parents[1] / "daily" / "archive").glob("*/story.json")}
+    assert not used & {a["en"] for _, a, _ in daily.ASKS}

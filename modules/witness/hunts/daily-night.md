@@ -17,7 +17,7 @@ This search is only a source of leads. What it finds is called "automatic lead, 
 With the same program as hunts 1 and 3, `witness/hunt.py`: the difference image, the shape of a star of that photo, and the noise from 20 empty spots around the place. **The cut is 5.0 times the noise**, the same as in those hunts, and at most 1.5" from the place.
 
 1. **First step.** The night passes with two different photos at 5.0 or more, or with one at 10 or more
-2. **The same place a year before.** For those that pass, up to 12 photos of the same field, CCD and quadrant, from 365 to 395 days before the night. They give the zero level and how restless the place is, as in the hunts. The night has to pass the first step again, and to be stronger than every one of those photos. With fewer than 3 usable photos there is no answer, and so no lead
+2. **The same place a year before.** For those that pass, up to 12 photos of the same field, CCD and quadrant, from 365 to 395 days before the night. They give the zero level and how restless the place is, as in the hunts. The night has to pass the first step again, and to be stronger than every one of those photos. With fewer than 3 usable photos there is no answer, and so no lead. A photo only counts with 3 of them in its own filter, or it would have no zero level (added on 29 December, see below)
 3. **An asteroid?** If only one photo is left, SkyBoT must know no asteroid within 10"
 4. **Is it public already?** The ZTF alerts carry measurements of the 30 days before each one. If one of them, from that night, has 5 times the noise or more, the ZTF team already has it in public, and it is not a lead
 
@@ -32,11 +32,13 @@ The same steps 1 and 2 on the photos of hunts 1 and 3 that were taken from 10 to
 | | Nights of one place | Pass step 1 | Pass step 2 |
 | --- | ---: | ---: | ---: |
 | Where there is no star: 167 supernovas, 6,645 photos | 2,937 | 15 | **0** |
-| The 30 days before the first record, in the same hunts | 1,180 | 53 | 19 |
+| The 30 days before the first record, in the same hunts | 1,180 | 53 | 15 |
 
 Zero in 2,937 means less than 1 in 980, at 95%. With about 20 places a night, that is one false lead in 49 days at the worst.
 
-The 19 are nights of 16 supernovas, all of them already "seen" in hunts 1 and 3. So the rule finds what it has to find. It misses the weak ones: SN 2024jz only passes with more than 12 photos of the year before, and SN 2023ywa does not pass. That is the price of a rule that nobody watches.
+The 15 are nights of 12 supernovas, all of them already "seen" in hunts 1 and 3. So the rule finds what it has to find. It misses the weak ones: SN 2024jz does not pass, and neither does SN 2023ywa. That is the price of a rule that nobody watches.
+
+**One change, still before the first photo.** The first version of this file did not ask for a zero level in the filter of each photo. A test with invented photos showed that a place which is bright every night could pass in the other filter. Now it cannot. The false alarm was already 0 and stays 0, and the nights that pass went from 19 to 15. Choosing the photos of the year before one filter at a time was also measured: it gave 1 false alarm, so it is not used.
 
 These photos were already known to us, so this is a measurement of a rule that was already fixed, with the cut of the other hunts, and not a choice of a new cut.
 

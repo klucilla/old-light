@@ -155,7 +155,8 @@ def test_a_day_a_repeated_day_and_the_next(monkeypatch, tmp_path):
     after = json.loads((tmp_path / "c" / "search.json").read_text(encoding="utf8"))
     assert after["looked"] == 0 and after["leads"] == []
     search.again(lead["id"], tmp_path / "s", tmp_path / "d")
-    assert json.loads((tmp_path / "d" / "again.json").read_text())["numbers"].keys() == lead["numbers"].keys()
+    more = json.loads((tmp_path / "d" / "again.json").read_text())
+    assert more["rings"] and more["numbers"].keys() == lead["numbers"].keys()
 
 
 def test_no_answer_from_harvard_is_not_a_star_looked_at(monkeypatch, tmp_path):

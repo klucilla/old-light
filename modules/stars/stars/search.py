@@ -356,7 +356,7 @@ def again(name: str, folder: Path, to: Path) -> str:
         finally:
             api.CACHE = kept
     to.mkdir(parents=True, exist_ok=True)
-    (to / "again.json").write_text(json.dumps({"id": name, "still": bool(seen), "numbers": numbers(s, seen) if seen else {}}, indent=2) + "\n", encoding="utf8")
+    (to / "again.json").write_text(json.dumps({"id": name, "numbers": numbers(s, seen) if seen else {}, "rings": bool(seen)}, indent=2) + "\n", encoding="utf8")
     return f"{name}: {'the same clue' if seen else 'the clue did not come back'}"
 
 

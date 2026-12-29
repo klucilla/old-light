@@ -1,8 +1,9 @@
 """The false alarm and the answer key of the daily search, by the rule of hunts/daily-changed.md. It stops and goes on.
 
 uv run --locked python -X utf8 -m stars.search_measure lists 2026-12-21 2026-12-28   # who is measured, before any plate
-uv run --locked python -X utf8 -m stars.search_measure run ordinary 0 650
-uv run --locked python -X utf8 -m stars.search_measure run key 0 30
+uv run --locked python -X utf8 -m stars.search_measure more 2026-12-22 2026-12-23 2026-12-24 2026-12-25 2026-12-26 2026-12-27
+uv run --locked python -X utf8 -m stars.search_measure run key 0 17
+uv run --locked python -X utf8 -m stars.search_measure run ordinary 0 820
 """
 import csv
 import datetime as dt

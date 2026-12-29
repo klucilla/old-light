@@ -44,7 +44,7 @@ Não há troca automática de modelo (`fallbacks`): o dono escolheu os dois pelo
 
 ## O gabarito
 
-**20 casos que já conhecemos, 10 verdadeiros e 10 falsos**, sorteados com a semente 20261229 de listas escritas em `modules/planets/hunts/ai-key.json` (6 verdadeiros e 8 falsos) e `modules/witness/hunts/ai-key.json` (4 e 2). Esta divisão mudou em 29/12/2026, antes de qualquer chamada: eram 6 e 6, 4 e 4, mas a Testemunha só tem 2 falsos de estrelas diferentes, e nenhum foi forçado. São os dois projetos que já mandam pistas. A resposta certa fica no arquivo e não vai para a IA: um teste confere. Cada caso diz de quem é a resposta certa, de outra equipe ou nossa.
+**20 casos que já conhecemos, 10 verdadeiros e 10 falsos**, sorteados com a semente 20261229 de listas escritas em `modules/planets/hunts/ai-key.json` (8 verdadeiros e 8 falsos) e `modules/witness/hunts/ai-key.json` (2 e 2). Esta divisão mudou em 29/12/2026, antes de qualquer chamada: eram 6 e 6, 4 e 4. A Testemunha só tem 2 falsos de estrelas diferentes, e nenhum foi forçado. Do lado verdadeiro, só entra caso que passa na regra de hoje, porque uma pista de verdade sempre passa. Os 2 falsos da Testemunha não passam no segundo passo da regra: é um limite deste gabarito. São os dois projetos que já mandam pistas. A resposta certa fica no arquivo e não vai para a IA: um teste confere. Cada caso diz de quem é a resposta certa, de outra equipe ou nossa.
 
 Estrelas e Mundos ficam de fora deste gabarito. Até terem o seu, as pistas deles vão direto para uma sessão.
 

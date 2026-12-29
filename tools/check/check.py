@@ -250,7 +250,7 @@ def rule_of(path: str, root: Path = ROOT) -> str:
 def texts_of(lead: dict, again: dict, rule: str, found: dict[str, str]) -> dict[str, str]:
     """Every text that the model gets, by the name that a quote may use."""
     lead = {k: lead[k] for k in ("id", "what", "numbers", "links")}
-    again = {k: v for k, v in again.items() if k not in ("passes", "answer", "why")}  # what the code thought of it would lead the model
+    again = {k: v for k, v in again.items() if k not in ("passes", "answer", "why", "id", "rule")}  # what the code thought of it would lead the model
     return {"lead": json.dumps(lead, ensure_ascii=False, indent=1), "second measure": json.dumps(again, ensure_ascii=False, indent=1), "rule": rule, **found}
 
 

@@ -1,6 +1,6 @@
 # Old Light para muita gente
 
-A ordem do dono, de 28/12/2026, sem mudanças. Vale mais que qualquer texto mais antigo. O estado de cada item e o formato do acervo vêm depois dela.
+A ordem do dono, de 28/12/2026, sem mudanças. Vale mais que qualquer texto mais antigo, com uma exceção: as duas ordens de 29/12/2026, no fim deste arquivo, são mais novas e valem mais que ela. O estado de cada item e o formato do acervo vêm depois dela.
 
 > OLD LIGHT PARA MUITA GENTE
 >
@@ -135,3 +135,67 @@ O texto do dono, de 28/12/2026, sem mudar nada:
 > 5. AVISO: quando algo ficar pronto, abrir um aviso no GitHub para o dono.
 > 6. NADA É ENVIADO SOZINHO. Nenhuma chave de envio guardada.
 > 7. Antes de agendar a conferência, digam a frequência e o custo estimado e esperem o sim do dono.
+
+# Compartilhar e enviar (29/12/2026, antes da etapa 2)
+
+A resposta do dono à PARADA 5. A letra B saiu: foi trocada pela ordem seguinte.
+
+> A. COMPARTILHAR
+> - Botão "Compartilhar" em cada história, na certidão do asteroide e na página principal. Abre o menu do celular com imagem, frase curta e link. Ao lado, botão do WhatsApp com a mensagem pronta (https://wa.me/?text=).
+> - Prévia do link em português, com título, frase e imagem próprios de cada história. Hoje as 8 páginas saem em inglês com a mesma og.jpg. O WhatsApp não roda o código da página e não vê o que vem depois do #, então cada história precisa de um endereço próprio.
+>
+> C. ASTEROIDE: PARAR DE PARECER SEMPRE A MESMA FOTO
+> - Antes de começar: um mapa simples do céu que se aproxima do lugar, com a constelação, quantas fotos e de quando a quando.
+> - Durante: a data de cada foto passando.
+> - Depois: "Você já olhou 3 lugares do céu", com os pontos no mapa.
+> - O exemplo aparece só uma vez por aparelho e com aparência bem diferente das fotos reais.
+> - Ninguém abre as fotos da fila para testar.
+>
+> D. "MANDE SUA FOTO DO CÉU", na própria página, sem cadastro e sem GitHub
+> - Passos: escolher a foto; o aparelho confere se há estrelas; confirmar a data; cidade em uma lista, opcional; marcar "A foto é minha e vocês podem usar"; enviar.
+> - O aparelho reduz a foto para menos de 1,5 MB e apaga a localização e os outros dados escondidos antes de enviar. Não pedir nome nem e-mail.
+> - Foto sem estrelas não é enviada, com uma explicação gentil.
+> - A pessoa recebe um número. Com ele, a página conta depois que parte do céu é aquela e se havia algo novo.
+> - Nós descobrimos o lugar da foto com programa aberto, no PC, e comparamos com supernovas e asteroides conhecidos.
+> - Nada aparece em público sem o meu sim. Apagar do servidor depois de analisar.
+> - Banco separado do "Adote". Limites: por aparelho, por dia e no total, e uma chave para desligar tudo.
+> - Escrever antes o que fazer com imagem imprópria, e nunca mostrar foto que não passou no teste das estrelas.
+>
+> E. "NÃO ENTENDI", "NÃO ABRIU" e "GOSTEI": três botões na página, no lugar do link para abrir issue.
+>
+> F. "Tente derrubar um achado" e "Mexa no código" continuam no GitHub, em um bloco pequeno: "Para quem entende de astronomia ou programa".
+>
+> ORDEM: A e B primeiro, depois C e E, e D por último. Mudança no servidor só entra no ar com o meu sim. Custo zero, nenhuma chave nova. Mostrem cada tela em imagem antes de publicar e parem quando A, B, C e E estiverem prontos.
+
+# O que já achamos (29/12/2026, a ordem mais nova)
+
+> CORREÇÃO DO ITEM B E PÁGINA NOVA "O QUE JÁ ACHAMOS"
+>
+> 1. SEM O MEU NOME. Não escrevam o meu nome em nenhuma página do site. No rodapé, só três ícones com uma palavra embaixo: Compartilhar (com WhatsApp), Código (https://github.com/klucilla/old-light) e Dar estrela. O ícone Compartilhar também fica visível no alto da página principal. O link para o meu perfil sai.
+>
+> 2. PÁGINA "O QUE JÁ ACHAMOS". Esboço em captures/pagina-achados/esboco-pagina-achados.png. É uma direção, melhorem.
+>
+> A LISTA
+> - No alto: quantos achados, quantos confirmados por outras pessoas, quantos esperam alguém conferir. Números lidos de claims/.
+> - Um cartão por achado: foto de antes e de depois com a data, uma pergunta, uma frase sem termo técnico, e quatro passos: Achamos, Conferimos, Avisamos, Confirmado.
+> - Primeiro os mais fáceis de ver com os olhos. Os 19 achados de Planetas são números em tabelas: juntem os parecidos em poucos cartões, com desenho marcado como desenho.
+> - Filtros: Todos, Esperando, Confirmados. O que cair fica em "Derrubados", com o motivo. Isso dá confiança.
+>
+> O ACHADO ABERTO
+> - O que vemos, por que pode estar errado, em que pé está. Botões: Compartilhar e Próximo achado.
+> - "Acha que está errado?": três botões, sem cadastro: "É defeito da foto", "É outra coisa no lugar", "Alguém já tinha publicado". Neste último, um campo opcional só para o link.
+> - No fim, um link pequeno: "Para astrônomos: medidas, método e dados".
+> - Endereço próprio por achado, com prévia em português para o WhatsApp.
+>
+> REGRAS
+> - Os passos saem de claims/ e da caixa de saída, sem ninguém digitar. "Avisamos" só acende depois do envio de verdade, e "Confirmado" só com confirmed_by.
+> - A palavra "descoberta" não aparece. SN 2024jz fica como "candidata fraca", no fim da lista.
+> - Nada de texto de e-mail nem nome de quem respondeu.
+> - As contestações chegam a mim em um aviso, com o achado e o motivo. Só entram no ar com a mudança no servidor aprovada por mim.
+>
+> CAMINHO DO VISITANTE
+> - Barra no celular: Hoje, Achados, Ajudar. "Projetos" continua na página principal e na barra do computador.
+> - Na página principal, uma faixa curta com o melhor achado e o botão "Ver o que já achamos".
+> - No fim de cada página, um próximo passo só, e nunca um beco sem saída.
+>
+> ORDEM: item 1 junto com A e B do bloco anterior. A página de achados vem logo depois, antes de C, D e E. Mostrem em imagem, no celular e no computador, e parem antes de publicar.

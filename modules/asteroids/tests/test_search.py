@@ -4,7 +4,9 @@ import datetime as dt
 import io
 import json
 import shutil
+import sys
 from collections import Counter
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -13,6 +15,9 @@ from astropy.wcs import WCS
 
 from asteroids import search
 from asteroids.stack import Photos
+
+sys.path.insert(0, str(Path(__file__).parents[3] / "tools" / "daily"))
+import robot  # noqa: E402
 
 EXAMPLE = "2018-rm2"
 QUEUE = json.loads((search.SITE / "queue.json").read_text("utf8"))
@@ -61,7 +66,8 @@ def archive(monkeypatch):
 
 
 def found(folder):
-    return json.loads((folder / "search.json").read_text("utf8"))
+    """What the search left. Every file goes through the check of the robot."""
+    return robot.check_search(folder / "search.json", "asteroids")
 
 
 def go(day, state, out, ask, **more):

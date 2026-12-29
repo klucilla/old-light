@@ -192,7 +192,7 @@ function certificate(l: Loaded, seen: boolean, which: Promise<number | undefined
     : both('You are among the first people to look here', 'Você está entre as primeiras pessoas a procurar aqui');
   show('paper', `<div class="sheetlike"><canvas role="img"></canvas></div>
 <div class="side"><h1>${heading}</h1>
-<label for="who">${both('Your name, for the certificate. It stays on this device', 'Seu nome, para a certidão. Ele fica só neste aparelho')}</label>
+<label for="who">${both('Your first name or a nickname, for the certificate. It leaves this device only if you share it', 'Seu primeiro nome ou um apelido, para a certidão. Ele só sai deste aparelho se você compartilhar')}</label>
 <input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(who)}">
 ${shareHtml({ path: '/adopt/', say: { en: 'I looked for a lost asteroid in old photos of the sky. Look for one too:', pt: 'Eu procurei um asteroide perdido em fotos antigas do céu. Procure um também:' } })}
 <div class="go">${button('picture', both('Save certificate', 'Salvar certidão'))}${button('video', both('Save video', 'Salvar vídeo'))}${button('more', both('Look for another', 'Procurar outro'))}</div>

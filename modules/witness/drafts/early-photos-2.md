@@ -1,10 +1,10 @@
-# Draft for the TNS: earlier ZTF detections of five supernovas
+# Draft for the TNS: earlier ZTF detections of four supernovas
 
 Not sent. The owner decides, and sends it with their own account, as an AstroNote or as a comment on each page.
 
-**Title:** Pre-discovery detections of SN 2022ubg, SN 2021bhd, SN 2020xqj and SN 2022acfz, and a possible one of SN 2024jz, in public ZTF images
+**Title:** Pre-discovery detections of SN 2022ubg, SN 2021bhd, SN 2020xqj and SN 2022acfz in public ZTF images
 
-**Text:** We measured public ZTF difference images at IRSA at the positions of 123 nearby supernovas whose first TNS record comes from another telescope. Four are detected before the earliest detection we found, in the TNS or in the ATLAS AstroNotes. A fifth, SN 2024jz, is marginal in single images. We found no earlier mention of these images. Magnitudes come from a fit of the ZTF point shape on the difference image. The errors come from empty spots around the supernova. For the first image of SN 2021bhd and the five of SN 2022ubg, the public ZTF alert history lists upper limits instead of detections. In all but the first image of SN 2022ubg those limits are fainter than our magnitudes, and we do not know why. The rule, the control photos and the full table are at https://github.com/klucilla/old-light.
+**Text:** We measured public ZTF difference images at IRSA at the positions of 123 nearby supernovas whose first TNS record comes from another telescope. Four are detected before the earliest detection we found, in the TNS or in the ATLAS AstroNotes. We found no earlier mention of these images. Magnitudes come from a fit of the ZTF point shape on the difference image. The errors come from empty spots around the supernova. For the first image of SN 2021bhd and the five of SN 2022ubg, the public ZTF alert history lists upper limits instead of detections. In all but the first image of SN 2022ubg those limits are fainter than our magnitudes, and we do not know why. The rule, the control photos and the full table are at https://github.com/klucilla/old-light.
 
 | Supernova | UTC start | MJD | Filter | Magnitude | Error | ZTF exposure |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 | SN 2020xqj | 2020-10-17 12:35 | 59139.5247 | r | 16.86 | 0.01 | 20201017524688 |
 | SN 2020xqj | 2020-10-17 12:42 | 59139.5294 | r | 16.89 | 0.01 | 20201017529444 |
 | SN 2022acfz | 2022-11-30 09:25 | 59913.3929 | i | 18.11 | 0.07 | 20221130392917 |
-| SN 2024jz, marginal | 2024-01-02 13:25 | 60311.5596 | r | 19.59 | 0.20 | 20240102559560 |
-| SN 2024jz, marginal | 2024-01-02 13:32 | 60311.5646 | r | 19.54 | 0.19 | 20240102564572 |
 
-**Before sending:** ask the ZTF forced photometry service for the same five positions, and compare. It needs an account, so it is the owner's step. It would also settle why the alerts show nothing in the photos of SN 2021bhd and SN 2022ubg. We would leave SN 2024jz out unless that service sees it too.
+**Before sending:** ask the ZTF forced photometry service for the same positions, and compare. It needs an account, so it is the owner's step. It would also settle why the alerts show nothing in the photos of SN 2021bhd and SN 2022ubg.
+
+**Left out, and not part of the text to send:** SN 2024jz. By decision of the owner, it stays out of this message and out of the stories until the ZTF forced photometry service confirms it. It stays in `claims/` as a weak candidate.

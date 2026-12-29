@@ -48,7 +48,7 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 
 We may have misread a definition. If so, we would like to know and will correct our notes.
 
-An AI assistant (Claude) made these checks. No specialist has checked them yet.
+An AI assistant (Claude) made these checks. No person has checked them yet.
 
 Thank you,
 

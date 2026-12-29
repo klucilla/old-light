@@ -25,13 +25,13 @@ Rules and contract in `docs/daily-search.md`. A program only gives leads: it nev
 
 ## The week
 
-The rule is in `docs/rhythm.md`, and an example of the notice, from the rehearsal, in `docs/rhythm-example.md`. **The weekly hour is off.** It waits for the owner's yes. Until then everything is started by hand, and each new lead is told on its day.
+The rule is in `docs/rhythm.md`, and an example of the notice, from the rehearsal, in `docs/rhythm-example.md`. **The weekly hour is on** since 29 December 2026, with the owner's yes. The first notice is the one of Monday, 4 January 2027. Until it comes out, none of this has run by the clock.
 
 The AI only gives an opinion. The answer key, in `docs/ai-check.md`, had 20 cases with a known answer, and the two models would have thrown away 3 of the 10 true ones, where the limit was 0. So nothing disappears or changes because of it.
 
 | Month | Spent on the AI | Limit |
 | --- | --- | --- |
-| December 2026 | US$ 5.23: 4.80 on the answer key and 0.43 on the rehearsals. The book is in the branch `daily`, folder `spent/` | US$ 10 a month |
+| December 2026 | US$ 5.70: 4.80 on the answer key and 0.90 on the rehearsals. The book is in the branch `daily`, folder `spent/` | US$ 10 a month |
 
 ## Stories ready
 

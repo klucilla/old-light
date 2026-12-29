@@ -25,7 +25,7 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 | SN 2021smj | 2021-07-07 04:57 | 59402.2061 | g | 19.27 | 0.09 | 20210707206111 |
 | SN 2021smj | 2021-07-07 05:10 | 59402.2154 | r | 19.04 | 0.08 | 20210707215405 |
 
-An AI assistant (Claude) found these detections and made the measurements. No specialist has checked them yet.
+An AI assistant (Claude) found these detections and made the measurements. No person has checked them yet.
 
 Klauber Johanes Lucilla  
 ORCID https://orcid.org/0009-0002-4519-5457  

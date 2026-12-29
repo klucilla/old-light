@@ -18,7 +18,7 @@ Comparing NAC images of the same ground, we noticed a change at about 15.924 S, 
 
 - Last image without it: M1113687364L, 24 January 2013. First image with it: M1207882665R, 19 January 2016. We found no NAC image of the place between the two.
 - Best pair, with nearly the same light: M185404625R (3 March 2012, incidence 24 degrees) and M1207882665R (incidence 25 degrees).
-- What changed: with a high Sun, the later images show a dark spot inside a bright ring, with bright rays. The ring is 6.4 to 7.4 m across, from its brightest point on one side to the other, in five images. A second AI session, which had not seen that number, drew circles of 5.3 to 6.0 m by eye on the same five images. With a low Sun, the spot is dark on the side of the Sun.
+- What changed: with a high Sun, the later images show a dark spot inside a bright ring, with bright rays. The ring is 6.4 to 7.4 m across, from its brightest point on one side to the other, in five images. A second AI session, which as far as we can tell had not seen that number, drew circles of 5.3 to 6.0 m by eye on the same five images. With a low Sun, the spot is dark on the side of the Sun.
 - What makes us careful: an older small crater was already at this spot, and the feature is only a few pixels wide. We are not calling it a new crater.
 
 It is not in your public list of 222 new craters, where the closest entry is 289 km away. The images behind that list end in April 2015, before the first image with this change, so that says little.

@@ -4,9 +4,10 @@ import { initLang } from '../shared/i18n';
 import { isModule, loadScene, type ModuleId } from '../shared/modules';
 import { initParade, type Slide } from '../shared/parade';
 import { markSeen, seenIn } from '../shared/seen';
+import { initShare } from '../shared/share';
 import { mountStage, twinText } from '../shared/stage';
-import { dayInBrasilia, deal, idOf, type Dealt, type Deck } from '../today/deck';
-import { both, dayName } from '../today/story';
+import { askedIn, dayInBrasilia, deal, idOf, type Dealt, type Deck } from '../today/deck';
+import { both, dayName, type Day } from '../today/story';
 import { mountTale, TALE_SECONDS, taleHtml } from '../today/tale';
 
 const factoryOf = (id: ModuleId) => async () => (await loadScene[id]()).default;
@@ -18,9 +19,21 @@ const sceneOf = (el: HTMLElement) => {
 const parade = document.querySelector<HTMLElement>('.parade')!;
 const end = document.querySelector<HTMLElement>('.end')!;
 const project = parade.dataset.project!;
+/** The story in the address. Somebody may have sent it. */
+const asked = askedIn(location);
 
 /** When the page stops waiting for the deck, counted from its beginning. The style sheet shows the page at 3 seconds in any case. */
 const PATIENCE = 2800;
+
+/** News leave the deck after a month, but their address goes on. */
+async function findOld(deck: Deck): Promise<void> {
+  if (!/^\d{4}-\d\d-\d\d$/.test(asked) || deck.order.some((name) => idOf(name) === asked)) return;
+  const answer = await fetch(`${import.meta.env.BASE_URL}daily/${asked}.json`);
+  const story = answer.ok && ((await answer.json()) as Day).stories.find((s) => s.project === project);
+  if (!story) return;
+  deck.stories[`day/${asked}`] = { ...story, key: `day-${asked}` };
+  deck.order.push(`day/${asked}`);
+}
 
 /** Puts the stories in the page and in order, and takes out the examples that this device has already seen. Without the deck, the examples stay as they are. */
 async function arrange(): Promise<{ deck: Deck; dealt: Dealt } | null> {
@@ -30,7 +43,8 @@ async function arrange(): Promise<{ deck: Deck; dealt: Dealt } | null> {
     if (!answer.ok) throw new Error(`${answer.status}`);
     const deck = (await answer.json()) as Deck;
     const day = dayInBrasilia(new Date());
-    const dealt = deal(deck, seenIn(project), day, decodeURIComponent(location.hash.slice(1)));
+    await findOld(deck).catch(() => {}); // the rest of the page does not depend on it
+    const dealt = deal(deck, seenIn(project), day, asked);
     const examples = new Map([...parade.querySelectorAll<HTMLElement>('.ex')].map((x) => [x.id, x]));
     for (const x of examples.values()) x.remove();
     for (const name of dealt.names) {
@@ -42,7 +56,7 @@ async function arrange(): Promise<{ deck: Deck; dealt: Dealt } | null> {
       }
       if (name === dealt.opener) {
         const label = `<p class="of-day">${both({ en: 'Story of the day', pt: 'História do dia' })} <span>${both(dayName(day))}</span></p>`;
-        end.previousElementSibling?.insertAdjacentHTML('afterbegin', label);
+        end.previousElementSibling?.querySelector('.txt')?.insertAdjacentHTML('afterbegin', label);
       }
     }
     end.classList.toggle('no-more', !dealt.more);
@@ -92,6 +106,7 @@ const invitation = mountStage({ section: next, where: 'home', ...sceneOf(next) }
 slides.push({ section: end, seconds: 10, near: () => void invitation.wake() });
 
 parade.classList.remove('wait');
-const go = initParade(parade, slides);
+const go = initParade(parade, slides, { base: `${import.meta.env.BASE_URL}${project}/`, asked });
 initLang();
+initShare();
 initFresh(project);

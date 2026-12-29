@@ -1,0 +1,64 @@
+{
+  "claims": [
+    "witness-sn-2022ubg"
+  ],
+  "order": 7,
+  "question": {
+    "en": "Are these two photos the same?",
+    "pt": "Estas duas fotos são iguais?"
+  },
+  "sentence": {
+    "en": "Almost. The second hides a new star. It is from 9 days before the earliest record we found.",
+    "pt": "Quase. A segunda esconde uma estrela nova. Ela é de 9 dias antes do registro mais antigo que achamos."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2021-09-12",
+    "alt": {
+      "en": "A small, thin galaxy, tilted, between a few bright stars.",
+      "pt": "Uma galáxia pequena e fina, inclinada, entre algumas estrelas fortes."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2022-09-01",
+    "alt": {
+      "en": "The same galaxy and the same stars. To the eye, almost nothing changed.",
+      "pt": "A mesma galáxia e as mesmas estrelas. Para o olho, quase nada mudou."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "A star exploded in the middle of the picture. Its light is so weak here that it mixes with the galaxy.",
+      "pt": "Uma estrela explodiu no meio da imagem. A luz dela é tão fraca aqui que se mistura com a da galáxia."
+    },
+    {
+      "en": "The computer takes the old light of the galaxy away, and the star is left. Five photos, from 1 to 5 September, show it.",
+      "pt": "O computador tira a luz antiga da galáxia, e sobra a estrela. Cinco fotos, de 1 a 5 de setembro, a mostram."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The telescope's own robot lists the five photos as ones with no star. We don't know why.",
+      "pt": "O robô do próprio telescópio anota as cinco fotos como fotos sem estrela. Não sabemos por quê."
+    },
+    {
+      "en": "Another telescope looked in those days and lists no star. It was close to the faintest that it can see.",
+      "pt": "Outro telescópio olhou naqueles dias e não anotou estrela nenhuma. Ela estava perto do mais fraco que ele consegue ver."
+    },
+    {
+      "en": "Somebody may already have this in a measurement that we did not find.",
+      "pt": "Alguém já pode ter isto em uma medida que não encontramos."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

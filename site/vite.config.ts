@@ -25,13 +25,14 @@ if (process.argv.includes('build')) process.env.VITE_ADOPT_API ??= 'https://old-
 
 export default defineConfig({
   base: '/',
+  appType: 'mpa', // an address that does not exist is an error here too, as on the site
   plugins: [pages(), fontsFirst()],
   server: { port: 5170 },
   preview: { port: 5170 },
   build: {
     target: 'es2023',
     chunkSizeWarningLimit: 900, // Three.js, loaded only by the scenes that use it
-    rolldownOptions: { input: ['', 'today', ...MODULES, 'adopt'].map((page) => resolve(root, page, 'index.html')) },
+    rolldownOptions: { input: ['', 'today', ...MODULES, 'findings', 'adopt'].map((page) => resolve(root, page, 'index.html')).concat(resolve(root, '404.html')) },
   },
   test: { include: ['tests/unit/**/*.test.ts'] },
 });

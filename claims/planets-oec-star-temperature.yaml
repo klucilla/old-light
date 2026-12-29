@@ -17,6 +17,10 @@ data:
     retrieved: 2026-12-27
     detail: 'Planet TOI-2236 b, 1688 K, and its star, 6248 K'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-29
+    what: 'The two temperatures were read a second time, in the paper and in the catalog of the day, on another day than the first. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. A second reading does not find a source that we never saw.'
 could_be_wrong:
   - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'Exoplanet.eu, which both files name as their origin, shows the right values today. We cannot tell whether it once had the wrong ones or the mistake happened in the copy.'

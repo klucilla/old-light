@@ -1,0 +1,64 @@
+{
+  "claims": [
+    "witness-sn-2024jz"
+  ],
+  "order": 8,
+  "question": {
+    "en": "Is there really a star here?",
+    "pt": "Tem mesmo uma estrela aqui?"
+  },
+  "sentence": {
+    "en": "Weak candidate. The eye sees nothing. The computer found a very faint light, and it may be wrong.",
+    "pt": "Candidata fraca. O olho não vê nada. O computador achou uma luz muito fraca, e pode estar errado."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2022-12-18",
+    "alt": {
+      "en": "A bright, blurry galaxy on a grainy sky. Nothing stands out in the middle.",
+      "pt": "Uma galáxia forte e borrada em um céu granulado. Nada chama a atenção no meio."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2024-01-02",
+    "alt": {
+      "en": "The same galaxy, with thin diagonal stripes over the sky. Nothing stands out in the middle.",
+      "pt": "A mesma galáxia, com listras finas na diagonal pelo céu. Nada chama a atenção no meio."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "Each picture is five photos of one night added up. The stripes are a flaw of the photos of that night.",
+      "pt": "Cada imagem são cinco fotos de uma noite somadas. As listras são um defeito das fotos daquela noite."
+    },
+    {
+      "en": "A star did explode here: a day later, another telescope recorded it. The doubt is whether our photos already have its light.",
+      "pt": "Uma estrela explodiu mesmo aqui: um dia depois, outro telescópio a registrou. A dúvida é se as nossas fotos já têm a luz dela."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The telescope's own team measured one of these photos and got a doubt much larger than ours. With their number, there is no star yet.",
+      "pt": "A equipe do próprio telescópio mediu uma destas fotos e chegou a uma dúvida bem maior que a nossa. Com o número dela, ainda não há estrela."
+    },
+    {
+      "en": "No single photo shows the star clearly. It only appears when the five are added up, and we did that after opening them.",
+      "pt": "Nenhuma foto sozinha mostra a estrela com clareza. Ela só aparece com as cinco somadas, e fizemos isso depois de abrir as fotos."
+    },
+    {
+      "en": "The five are from the same 15 minutes and have stripes. A flaw of that night could be in all of them.",
+      "pt": "As cinco são dos mesmos 15 minutos e têm listras. Um defeito daquela noite pode estar em todas."
+    },
+    {
+      "en": "A search this size should give about one false alarm.",
+      "pt": "Uma busca deste tamanho deve dar cerca de um alarme falso."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

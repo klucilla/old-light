@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2024-07-17",
+   "phrase": {
+    "en": "In a very clean room, a face showed up in a round mirror.",
+    "pt": "Numa sala muito limpa, um rosto apareceu num espelho redondo."
+   },
+   "alt": {
+    "en": "A person in white, with cap and mask, reflected in a large round mirror",
+    "pt": "Uma pessoa de branco, com touca e máscara, refletida num espelho grande e redondo"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA26386",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2024-07-17",
+   "phrase": {
+    "en": "On the same day, the frame that would hold the mirror was being turned.",
+    "pt": "No mesmo dia, viravam a armação que ia segurar o espelho."
+   },
+   "alt": {
+    "en": "A person in white beside a large metal frame, hanging in a white room",
+    "pt": "Uma pessoa de branco ao lado de uma armação grande de metal, numa sala branca"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA26387",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2024-12",
+   "phrase": {
+    "en": "Months later, its silver box faced the cold, in a dark room without air.",
+    "pt": "Meses depois, a caixa prateada dele enfrentou o frio, numa sala escura e sem ar."
+   },
+   "alt": {
+    "en": "A shiny silver object, small under blue lights, inside a huge dark round room",
+    "pt": "Um objeto prateado, pequeno sob luzes azuis, dentro de uma sala enorme, redonda e escura"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA26583",
+    "credit": "NASA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What was this mirror made to look for?",
+  "pt": "O que este espelho foi feito para procurar?"
+ },
+ "how": [
+  {
+   "en": "Dark rocks that pass near the Earth. They are hard to see, but the Sun warms them up. This mirror gathers the heat that comes from them, and that is how it finds the rocks in the dark.",
+   "pt": "Pedras escuras que passam perto da Terra. Elas são difíceis de ver, mas o Sol esquenta essas pedras. Este espelho junta o calor que vem delas, e assim as acha no escuro."
+  },
+  {
+   "en": "It is part of a space telescope of NASA called NEO Surveyor, still being built in these photos. The face in the mirror is of Brian Monacelli, an engineer. The mirrors were checked, to see if they had dust or damage.",
+   "pt": "Ele faz parte de um telescópio espacial da NASA chamado NEO Surveyor, que ainda estava sendo montado nestas fotos. O rosto no espelho é de Brian Monacelli, que trabalha na engenharia. Os espelhos foram conferidos, para ver se tinham poeira ou defeito."
+  },
+  {
+   "en": "The first two photos are from a laboratory in California. The last is from Houston, in the same room where the Apollo spacecraft, which went to the Moon, were tested. We only cut the photos and changed their size.",
+   "pt": "As duas primeiras fotos são de um laboratório na Califórnia. A última é de Houston, na mesma sala onde testaram as naves Apollo, que foram à Lua. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

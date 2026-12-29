@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1993-09",
+   "phrase": {
+    "en": "The star is so bright that it burst on the glass plate.",
+    "pt": "A estrela é tão brilhante que estourou na chapa de vidro."
+   },
+   "alt": {
+    "en": "A big black spot with a cross, on a light glass plate.",
+    "pt": "Uma mancha preta grande com uma cruz, em uma chapa de vidro clara."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-07-24",
+   "phrase": {
+    "en": "Webb covered the star. And look who was beside it!",
+    "pt": "O Webb tapou a estrela. E olha quem estava do lado!"
+   },
+   "alt": {
+    "en": "A black circle with a white star symbol and an orange ball, on dark blue stains.",
+    "pt": "Um círculo preto com o desenho de uma estrela e uma bola laranja, em manchas azuis escuras."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2421a/",
+    "credit": "ESA/Webb, NASA, CSA, STScI, E. Matthews (Max Planck Institute for Astronomy)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-07-24",
+   "phrase": {
+    "en": "Closer. It looks like an ember.",
+    "pt": "Mais de perto. Parece uma brasa."
+   },
+   "alt": {
+    "en": "An orange ball with a white center, beside a black circle.",
+    "pt": "Uma bola laranja com o meio branco, ao lado de um círculo preto."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2421a/",
+    "credit": "ESA/Webb, NASA, CSA, STScI, E. Matthews (Max Planck Institute for Astronomy)"
+   }
+  }
+ ],
+ "question": {
+  "en": "This ball is a planet. Is it hot or cold?",
+  "pt": "Esta bola é um planeta. Ele é quente ou gelado?"
+ },
+ "how": [
+  {
+   "en": "Cold! About 2 degrees, like the inside of a fridge. It is one of the coldest planets of another star that anyone has ever photographed.",
+   "pt": "Gelado! Uns 2 graus, como dentro da geladeira. É um dos planetas mais frios de outra estrela que alguém já fotografou."
+  },
+  {
+   "en": "So why does it shine? Because even cold things give off a little heat, and the Webb telescope sees heat. The planet is called Epsilon Indi Ab. It is several times as heavy as Jupiter, and it is a neighbor: 12 light-years from here.",
+   "pt": "Então por que ele brilha? Porque até as coisas frias soltam um pouquinho de calor, e o telescópio Webb enxerga o calor. O planeta se chama Epsilon Indi Ab. Ele pesa várias vezes mais que Júpiter e é nosso vizinho: fica a 12 anos-luz daqui."
+  },
+  {
+   "en": "The photos are real. Our eyes do not see this light: the astronomers chose the orange and the blue. They also drew the small star and the dashed line, where the star was covered. The date of the last two is the day the photo was shown. They are the same photo, and we only cut it. License: CC BY 4.0.",
+   "pt": "As fotos são reais. Os nossos olhos não veem essa luz: os astrônomos escolheram o laranja e o azul. Eles também desenharam a estrelinha e a linha tracejada, no lugar da estrela tapada. A data das duas últimas é o dia em que a foto foi mostrada. Elas são a mesma foto, e nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

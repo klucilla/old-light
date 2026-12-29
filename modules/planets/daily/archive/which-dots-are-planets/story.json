@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1997-02",
+   "phrase": {
+    "en": "On a glass plate, one star among many, in our ring.",
+    "pt": "Em uma chapa de vidro, uma estrela entre muitas, no nosso anel."
+   },
+   "alt": {
+    "en": "Many black stars on a light glass plate, with a red ring around one of them.",
+    "pt": "Muitas estrelas pretas em uma chapa de vidro clara, com um anel vermelho em volta de uma delas."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2020-07-22",
+   "phrase": {
+    "en": "Much closer. The star is the one with a hole, and two dots are planets.",
+    "pt": "Muito mais de perto. A estrela é a do furo, e dois pontinhos são planetas."
+   },
+   "alt": {
+    "en": "A glowing orange circle with a dark hole, and small dots spread around it.",
+    "pt": "Um círculo laranja brilhante com um furo escuro, e pontinhos espalhados em volta."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso2011c/",
+    "credit": "ESO/Bohn et al."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2020-07-22",
+   "phrase": {
+    "en": "Here they are: the white dot in the middle and the orange one below.",
+    "pt": "São estes: o ponto branco do meio e o laranja de baixo."
+   },
+   "alt": {
+    "en": "The star in the corner, a white dot in the middle and an orange dot below.",
+    "pt": "A estrela no canto, um ponto branco no meio e um ponto laranja embaixo."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso2011a/",
+    "credit": "ESO/Bohn et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "Two of these dots are planets. Can you guess which ones?",
+  "pt": "Dois destes pontinhos são planetas. Você adivinha quais?"
+ },
+ "how": [
+  {
+   "en": "They are the white one below the star and the orange one farther down, to the right. The other dots are stars that are much farther away. The astronomers took photos at different times: the planets go along with their star, and the others stay behind.",
+   "pt": "São o branco, abaixo da estrela, e o laranja, mais embaixo, à direita. Os outros pontinhos são estrelas que estão bem mais longe. Os astrônomos tiraram fotos em épocas diferentes: os planetas andam junto com a estrela deles, e os outros ficam para trás."
+  },
+  {
+   "en": "It was the first photo of two planets around a star like our Sun. But that one is a baby: it is 17 million years old. The planets are balls of gas, much heavier than Jupiter: one has 14 times its mass, and the other one 6.",
+   "pt": "Foi a primeira foto de dois planetas em volta de uma estrela parecida com o nosso Sol. Mas essa é bebê: tem 17 milhões de anos. Os planetas são bolas de gás, bem mais pesados que Júpiter: um tem 14 vezes a massa dele, e o outro, 6."
+  },
+  {
+   "en": "The photos are real. The last two are from a very large telescope in Chile, with the light of the star covered: the hole and the rings on it come from this. Their date is the day they were shown. We drew the ring on the plate. The star is TYC 8998-760-1. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são de um telescópio enorme no Chile, com a luz da estrela tapada: o furo e os anéis nela vêm daí. A data delas é o dia em que foram mostradas. Nós desenhamos o anel na chapa. A estrela é a TYC 8998-760-1. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

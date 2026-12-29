@@ -36,3 +36,70 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 5. **Defect of the photo:** the later photos show it at the same column of the same camera. A real thing falls in other pixels each time.
 6. The other session, on the pictures of 8-1, says `cannot tell` in more than half, or its size is more than 30 per cent away from ours after both are corrected by the published craters.
 7. Somebody published it.
+
+---
+
+# What came out, 29 December 2026
+
+**A small new crater, 4 to 10 m wide, made between 24 January 2013 and 19 January 2016.** Nothing of what we could check makes it fall. **The measurement by eyes that did not see ours is still missing**, so the check is not over, and there is no file in `claims/`. An AI did all of this, and no person has checked it. Every number is in [crater-8-1.txt](crater-8-1.txt).
+
+## The size
+
+| Photo | Day | Bright ring, side to side |
+| --- | --- | --- |
+| M1207882665R | 19 Jan 2016 | 7.0 m |
+| M1223190979L | 15 Jul 2016 | 6.4 m |
+| M1240825400R | 4 Feb 2017 | 7.4 m |
+| M1386527935L | 17 Sep 2021 | 6.6 m |
+| M1531825002L | 26 Apr 2026 | 6.9 m |
+
+- The median is 6.9 m, and the five photos agree within 8 per cent.
+- **The answer key failed its own limit.** The program measured 6 of 21 published craters, from 0.71 to 1.61 of the published size, with a spread of 0.28. The limit was 0.20. So, by the rule, we give no single size, only the range: 6.9 divided by 1.61 and by 0.71 is **4 to 10 m**.
+- The 3 to 4 m of [new-crater.md](new-crater.md) is the dark part in the middle, not the crater.
+
+## The date
+
+- Last photo without it: **24 January 2013**. First with it: **19 January 2016**. The owner asked us to narrow March 2012 to January 2016, and the first end moved by ten months.
+- **No photo of the archive narrows it more.** We compared the place with the outline of 81 of the 83 photos around it. The other two are from 2017 and have no record of their outline. Between the two dates, the closest photo passes about 3 km away, and the largest error we saw in those outlines is 180 m. The raw photos (EDR) and the calibrated ones (CDR) are the same 17 at the place.
+- **NASA's list of flashes does not narrow it.** Its [443 candidates](https://www3.nasa.gov/sites/default/files/atoms/files/alamo_lunar_impact_observations443.pdf), 2005 to 2020, have 97 between our dates. The closest is number 304, of 29 November 2013, 173 km away, or about 160 km with the [corrected position](https://ntrs.nasa.gov/citations/20150021386). We do not link the two.
+
+## Where it could already be published
+
+| List | What it covers | Could this crater be in it? | Is it? |
+| --- | --- | --- | --- |
+| [222 craters of the camera's team](https://doi.org/10.1038/nature19829), 1 to 16 m | Pairs of photos up to April 2015 | **No.** No photo up to that date shows it | No, closest 289 km |
+| [Sokolowska et al. 2025](https://doi.org/10.5281/zenodo.15755155), 77 craters and 7 marks | Impacts before 2016, rebuilt from the list above and two older papers | Hardly, for the same reason | No, closest 289 km |
+| [Powell et al. 2026](https://zenodo.org/records/19472800), 21 new craters and 10,590 cold spots | New craters larger than 20 m, the whole mission | **No**, it is too small | No, closest new crater 553 km |
+| [Speyerer et al. 2026](https://doi.org/10.3847/PSJ/ae4a06) and [its companion](https://doi.org/10.1029/2026GL123977) | A few new craters, the first paper 18 to 70 m | **No**, too small for the first | No |
+| [The 28 pages of the camera's team](https://lroc.im-ldi.com/image_tags/New%20Craters) with the mark "New Craters" | Places chosen to be shown | Yes, if they had chosen it | No |
+| NASA's list of flashes | The night side, only in the hours somebody watched | Yes, but most impacts are not seen | No |
+| Flashes seen from Spain, [Perseids](https://arxiv.org/abs/1503.05227) and [Geminids](https://arxiv.org/abs/1511.07153) | A few nights of 2012 to 2014 | Yes, only on those nights | No |
+| ADS, the full text of papers, by the names of the 12 photos | What ADS holds in full text | Yes | No |
+
+**So this is what "in no list" is worth here: little.** The lists that cover the place either stop before the first photo that shows it, or hold only larger craters. The one that could have it is the team's own list of [more than 600](https://www.hou.usra.edu/meetings/lpsc2026/pdf/1944.pdf), which is not public.
+
+### What we could not read
+
+- The team's list of more than 600 craters. **It is the one that matters.**
+- The positions of the flashes seen from Morocco ([Ait Moulay Larbi et al. 2015](https://doi.org/10.1007/s11038-015-9462-1)), a few between 2013 and 2015.
+- The papers of Sheward et al. on craters from flashes, and the pages of the camera's team without that mark, which we only searched.
+
+## What makes it fall, one by one
+
+| Rule | Result |
+| --- | --- |
+| 1. The ring is there in March 2012, within 3 m | **Holds, but close.** The program finds a weak ring 5 m away, 1.06 of the brightness of the ground against 1.34 to 1.39 later. It is the old crater |
+| 2. Three later photos, sizes within 25 per cent | Holds: 5 of 5, within 8 per cent |
+| 3. Shadow | Holds: dark on the east side with the Sun in the east (2018, 2026) and on the west side with the Sun in the west (2023) |
+| 4. Light | Holds: the soil is brighter with a high Sun and with a low Sun from both sides. In each pair the light is close, not the same: the Sun differs by 1, 12 and 22 degrees of height |
+| 5. Defect of the photo | Holds: 8 photos from two cameras, in columns from 334 to 3685 |
+| 6. Other eyes | **Not done** |
+| 7. Somebody published it | Not that we could read |
+
+## What could still be wrong
+
+- **It may already be known** to the team of the camera, in the list we cannot read. This is the most likely one.
+- **Our own rule for a hole, older than this check, does not accept it.** The later photo of the pair has a high Sun and shows no dark and bright sides, and the ground before was not flat.
+- **It may not be a direct hit.** A stone thrown by a larger impact far away makes a small crater too.
+- **The size is loose**, for the reason above. The old crater under it also bends the ring.
+- **The measurement by other eyes is not fully blind.** Five of the 26 pictures are the same crater, and its rays look alike.

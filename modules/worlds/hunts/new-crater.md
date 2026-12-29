@@ -2,6 +2,8 @@
 
 **State on 29 December 2026: not a candidate.** The change is real and we think it is a small new crater, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
 
+**Later on the same day** the owner asked for the size, the date and the lists to be checked again: [crater-8-1.md](crater-8-1.md). That file is newer. It also read the table of Powell et al. 2026, which this one had not.
+
 ## Why the rule does not hold
 
 The rule was written on 27 December, before we saw this place: a hole has a dark side towards the Sun and a bright side away from it, at least 3 pixels wide in all, in the later photo of the pair and in one more later photo, and the earlier photos show flat ground.

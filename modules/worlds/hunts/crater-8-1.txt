@@ -1,0 +1,45 @@
+== answer key: python -m worlds.rim key (two runs, the same)
+blind M1181167558R 1.43 m per pixel, Sun 41, published 5.2 m, measured None
+blind M1166160879R 1.23 m per pixel, Sun 35, published 5.2 m, measured {'size': 6.5, 'low': 5.6, 'high': 7.3, 'ring': 1.09, 'middle': 0.93, 'directions': 18, 'x': -2.0, 'y': 3.9}
+blind M1164105062R 1.43 m per pixel, Sun 41, published 5.6 m, measured None
+blind M1181621669L 1.35 m per pixel, Sun 35, published 7.5 m, measured None
+blind M1150556847R 1.60 m per pixel, Sun 49, published 5.1 m, measured None
+blind M1113630818R 1.01 m per pixel, Sun 49, published 11.0 m, measured None
+blind M1161108950R 1.48 m per pixel, Sun 45, published 7.3 m, measured None
+blind M1176391783R 1.27 m per pixel, Sun 36, published 5.9 m, measured {'size': 5.6, 'low': 5.4, 'high': 6.4, 'ring': 1.25, 'middle': 1.13, 'directions': 18, 'x': 1.7, 'y': 3.1}
+blind M1163372530R 1.43 m per pixel, Sun 27, published 5.6 m, measured None
+blind M1181252382R 1.30 m per pixel, Sun 30, published 6.7 m, measured None
+blind2 M1211729764R 0.92 m per pixel, Sun 30, published 5.5 m, measured None
+blind2 M1178529953R 0.81 m per pixel, Sun 30, published 13.1 m, measured None
+blind2 M1150505607L 0.87 m per pixel, Sun 36, published 5.0 m, measured None
+blind2 M1272789396L 1.00 m per pixel, Sun 37, published 5.3 m, measured {'size': 5.0, 'low': 4.3, 'high': 5.7, 'ring': 1.77, 'middle': 1.32, 'directions': 18, 'x': 1.5, 'y': -1.1}
+blind2 M1193176118R 0.75 m per pixel, Sun 16, published 5.3 m, measured None
+blind2 M1113481369R 0.92 m per pixel, Sun 53, published 5.1 m, measured {'size': 8.2, 'low': 6.1, 'high': 11.2, 'ring': 1.05, 'middle': 0.94, 'directions': 16, 'x': -5.7, 'y': 2.9}
+blind2 M1226622977L 0.79 m per pixel, Sun 22, published 7.0 m, measured {'size': 5.0, 'low': 4.9, 'high': 5.3, 'ring': 1.27, 'middle': 1.06, 'directions': 18, 'x': 0.3, 'y': 1.6}
+blind2 M1148470057R 0.97 m per pixel, Sun 15, published 6.2 m, measured None
+blind2 M1194961593R 0.70 m per pixel, Sun 25, published 5.4 m, measured None
+blind2 M1488399139R 0.91 m per pixel, Sun 22, published 6.0 m, measured {'size': 6.2, 'low': 5.7, 'high': 6.6, 'ring': 1.16, 'middle': 1.0, 'directions': 18, 'x': -0.1, 'y': 2.1}
+blind2 M1178757239R 0.82 m per pixel, Sun 37, published 6.9 m, measured None
+6 measured, measured over published: median 0.99, from 0.71 to 1.61, spread 0.28
+
+== the place: python -m worlds.rim crater (two runs, the same)
+2016-07-15 M1223190979L 0.73 m per pixel, Sun 24, measured {'size': 6.4, 'low': 6.0, 'high': 6.9, 'ring': 1.38, 'middle': 1.05, 'directions': 18, 'x': 3.5, 'y': 3.0}
+2012-03-03 M185404625R 0.88 m per pixel, Sun 24, measured {'size': 7.4, 'low': 6.4, 'high': 10.3, 'ring': 1.06, 'middle': 0.99, 'directions': 18, 'x': -0.3, 'y': 5.4}
+2016-01-19 M1207882665R 0.69 m per pixel, Sun 25, measured {'size': 7.0, 'low': 6.3, 'high': 7.8, 'ring': 1.39, 'middle': 1.04, 'directions': 18, 'x': 3.0, 'y': 1.9}
+2017-02-04 M1240825400R 0.86 m per pixel, Sun 21, measured {'size': 7.4, 'low': 6.2, 'high': 8.4, 'ring': 1.35, 'middle': 1.12, 'directions': 18, 'x': 5.2, 'y': 2.3}
+2021-09-17 M1386527935L 0.94 m per pixel, Sun 32, measured {'size': 6.6, 'low': 6.1, 'high': 7.2, 'ring': 1.34, 'middle': 1.02, 'directions': 18, 'x': 3.4, 'y': 2.3}
+2026-04-26 M1531825002L 0.85 m per pixel, Sun 18, measured {'size': 6.9, 'low': 6.3, 'high': 8.1, 'ring': 1.37, 'middle': 1.13, 'directions': 18, 'x': 3.8, 'y': 1.7}
+
+== where the hole falls in each camera
+2011-11-28 M177156531R camera R column 336 line 24733 px 0.42
+2012-03-03 M185404625R camera R column 1723 line 32201 px 0.88
+2012-11-17 M1107803953L camera L column 1858 line 51264 px 0.93
+2013-01-24 M1113687364L camera L column 1586 line 36145 px 0.83
+2016-01-19 M1207882665R camera R column 2234 line 36910 px 0.69
+2016-07-15 M1223190979L camera L column 1318 line 39565 px 0.73
+2017-02-04 M1240825400R camera R column 2938 line 20650 px 0.86
+2018-08-16 M1289046522L camera L column 334 line 2248 px 0.82
+2021-09-17 M1386527935L camera L column 3685 line 44413 px 0.94
+2023-11-27 M1455743028L camera L column 602 line 35806 px 1.86
+2026-01-21 M1523660034R camera R column 2344 line 1895 px 1.00
+2026-04-26 M1531825002L camera L column 2955 line 47245 px 0.85

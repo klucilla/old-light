@@ -367,7 +367,8 @@ class Week(unittest.TestCase):
         with mock.patch.object(week, "ON", True):
             self.assertTrue(week.due(self.state, NOW))
             self.assertFalse(week.due(self.state, NOW - dt.timedelta(hours=3)))  # Monday, 1:30 in Brasilia
-            self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))  # turned on in the middle of a week: the first notice waits for Monday
+            self.assertEqual([week.due(self.state, NOW - dt.timedelta(days=d)) for d in range(1, 8)], [False] * 7)  # turned on in the middle of a week: the first notice waits for Monday
+            self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=2)))  # and if that Monday fails, the next days try again
             week.keep(self.state, self.facts(), None, None)
             self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=7)))

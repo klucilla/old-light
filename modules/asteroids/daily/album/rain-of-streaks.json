@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "falling-stone",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2020-12-13",
+   "raw": "https://noirlab.edu/public/media/archives/images/large/geminids-over-maunakea-cc.jpg",
+   "box": [
+    0.05,
+    0,
+    0.75,
+    1
+   ],
+   "phrase": {
+    "en": "One night in December, a streak crossed the sky of Hawaii.",
+    "pt": "Numa noite de dezembro, um risco cruzou o céu do Havaí."
+   },
+   "alt": {
+    "en": "A bright white streak in a starry sky, above clouds and dark hills",
+    "pt": "Um risco branco e brilhante num céu estrelado, em cima de nuvens e morros escuros"
+   },
+   "source": {
+    "name": "NOIRLab, Gemini North",
+    "url": "https://noirlab.edu/public/images/geminids-over-maunakea-cc/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2020-12-13",
+   "raw": "https://noirlab.edu/public/media/archives/images/large/20201213_sworl-cc.jpg",
+   "box": [
+    0,
+    0,
+    0.75,
+    0.97
+   ],
+   "phrase": {
+    "en": "On the same night, among the stars turned into lines, there were more.",
+    "pt": "Na mesma noite, no meio das estrelas que viraram linhas, tinha mais."
+   },
+   "alt": {
+    "en": "Many curved lines of stars in the sky above a dome, with a few brighter streaks",
+    "pt": "Muitas linhas curvas de estrelas no céu em cima de uma cúpula, com alguns riscos mais claros"
+   },
+   "source": {
+    "name": "NOIRLab, Gemini North",
+    "url": "https://noirlab.edu/public/images/20201213_sworl-cc/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2023-12-14",
+   "raw": "https://noirlab.edu/public/media/archives/images/large/iotw2352a.jpg",
+   "box": [
+    0.2,
+    0.1,
+    0.85,
+    1
+   ],
+   "phrase": {
+    "en": "Three years later, also in December: in two hours, all these.",
+    "pt": "Três anos depois, também em dezembro: em duas horas, todos estes."
+   },
+   "alt": {
+    "en": "Many white streaks in a starry sky above a white dome on a hill",
+    "pt": "Muitos riscos brancos num céu estrelado, em cima de uma cúpula branca num morro"
+   },
+   "source": {
+    "name": "NOIRLab, Kitt Peak",
+    "url": "https://noirlab.edu/public/images/iotw2352a/",
+    "credit": "KPNO/NOIRLab/NSF/AURA/R. Sparks (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where does this rain of streaks come from?",
+  "pt": "De onde vem esta chuva de riscos?"
+ },
+ "how": [
+  {
+   "en": "From a rock that leaves crumbs along its way. Every December, the Earth passes through the crumbs. They enter the air very fast and burn, each one with a streak of light.",
+   "pt": "De uma pedra que solta migalhas pelo caminho. Todo mês de dezembro, a Terra passa no meio delas. As migalhas entram no ar muito rápido e queimam, cada uma com um risco de luz."
+  },
+  {
+   "en": "The rain is called the Geminids, and the rock is the asteroid Phaethon. Most rains like this one come from comets.",
+   "pt": "A chuva se chama Geminídeas, e a pedra é o asteroide Phaethon. Quase todas as outras chuvas assim vêm de cometas."
+  },
+  {
+   "en": "In the last photo, many shots taken in two hours were added up: nobody saw all the streaks at once. In the second, the stars became lines because the Earth turns. We only cut the photos and changed their size.",
+   "pt": "Na última foto, somaram muitas fotos tiradas em duas horas: ninguém viu todos os riscos de uma vez. Na segunda, as estrelas viraram linhas porque a Terra gira. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

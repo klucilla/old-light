@@ -125,7 +125,7 @@ Every day the robot of [docs/daily.md](../../docs/daily.md) asks `asteroids/dail
 
 On 28 December 2026 there were 862 in the group of the stories. How many become good each day is still to be seen.
 
-`daily/archive/` has 47 stories for days without news. Sixteen are made by `asteroids/shelf.py`: worlds that a spacecraft or a radar has seen from close by, all of them known before September 2018. The others are made by `asteroids/album.py` from a plan in `daily/album/`, which says where each whole photo is and which piece of it we show: comets, stones that were hit or visited, asteroids that crossed a photo of something else, the dust that came home, and the marks of the ones that fell here. The ideas for the 60 stories are in [daily/ideas.md](daily/ideas.md). On a wide screen the page cuts the sides of the pictures, so the subject stays in the middle 500 of the 960 pixels.
+`daily/archive/` has 52 stories for days without news. Sixteen are made by `asteroids/shelf.py`: worlds that a spacecraft or a radar has seen from close by, all of them known before September 2018. The others are made by `asteroids/album.py` from a plan in `daily/album/`, which says where each whole photo is and which piece of it we show: comets, stones that were hit or visited, asteroids that crossed a photo of something else, the dust that came home, and the marks of the ones that fell here. The ideas for the 60 stories are in [daily/ideas.md](daily/ideas.md). On a wide screen the page cuts the sides of the pictures, so the subject stays in the middle 500 of the 960 pixels.
 
 ## Sources
 

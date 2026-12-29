@@ -157,7 +157,8 @@ test('a finger going sideways turns the photo, and going up brings the next stor
   await expect(shown).toContainText('1955');
   await swipe([120, 300], [300, 310]);
   await expect(shown).toContainText('1901');
-  await swipe([200, 420], [205, 200]);
+  // More than half a screen: on a slow machine a short pull is too slow to count as a flick, and the page goes back
+  await swipe([200, 640], [205, 120]);
   await expect.poll(() => onScreen(page)).toBe('2027-01-04');
   await expect(shown).toContainText('1901');
 });

@@ -2,6 +2,9 @@
 to: Transient Name Server
 state: checking
 claims: [witness-sn-2022ubg, witness-sn-2021bhd, witness-sn-2020xqj, witness-sn-2022acfz]
+missing: 'Medir de novo no serviço do ZTF, nas mesmas fotos. Sai depois da outra mensagem ao mesmo registro'
+depends: 'dono: rodar o comando do ZTF'
+waits: { en: 'first we measure it again with the program of the telescope itself', pt: 'antes, vamos medir de novo com o programa do próprio telescópio' }
 ---
 
 # Draft for the TNS: earlier ZTF detections of four supernovas

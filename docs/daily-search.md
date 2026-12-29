@@ -1,0 +1,82 @@
+# A busca de todo dia
+
+Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se chama **pista**, e mais nada. Ele não mexe em `claims/` nem no placar. A ordem do dono está no fim de [many-people.md](many-people.md), na parte B. As histórias são outra coisa: [daily.md](daily.md).
+
+| Módulo | Onde procura |
+| --- | --- |
+| Testemunha | A noite do ZTF que se abriu. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
+| Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
+| Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
+| Asteroides | Pedaços do "Adote" que já têm cinco respostas. O programa mede só depois das cinco |
+| Mundos | Fotos novas do LRO quando saírem. Nos outros dias, um par de fotos antigas que ninguém comparou |
+
+## Antes de ligar
+
+1. **A regra, escrita e com commit, antes de olhar.** Um arquivo em `modules/<pasta>/hunts/daily-<assunto>.md`: o que procura, em quê, com qual corte, o que conta como pista e o que fica de fora.
+2. **O alarme falso, medido com o mesmo corte**, em lugar onde não pode haver nada, dado embaralhado ou coisa falsa plantada. O arquivo diz o número e quantas pistas falsas isso dá por mês. **Mais de uma por semana é demais:** aperte o corte.
+3. **O gabarito:** a mesma busca reencontra o que já sabemos que está lá.
+4. **Não dá para fazer?** Diga por quê no mesmo arquivo, com o que foi tentado. Isso também é resultado.
+
+## O programa de cada módulo
+
+`modules/<pasta>/<pasta>/search.py`. O robô roda de dentro de `modules/<pasta>/`, depois que as histórias do dia já saíram:
+
+```
+uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta com o que ele guardou> --out <pasta vazia>
+```
+
+- `--state`: a única memória dele, até 5 MB. É dele, separada da memória do coletor de histórias.
+- `--out`: ele deixa `search.json`.
+- Termina com **0** se procurou, **3** se hoje não havia nada novo para procurar, e outro número se não deu, com o motivo na última linha.
+- Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez, então a Testemunha e os Asteroides nunca pedem ao IRSA juntas. No máximo 2 conexões por site, com pausa.
+- Falta de resposta de um site não conta como lugar procurado.
+- Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado.
+- Os testes não usam a internet.
+
+Quando a busca já acontece dentro do coletor de histórias, como na Testemunha, ele deixa o mesmo `search.json` em `--out`, e não precisa de `search.py`.
+
+**Medir de novo, do zero.** Com `--again <id da pista>`, o mesmo programa baixa tudo outra vez, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. É o primeiro passo da conferência.
+
+## `search.json`
+
+```json
+{
+  "looked": 214,
+  "of": { "en": "places in the sky", "pt": "lugares do céu" },
+  "rule": "modules/witness/hunts/daily-night.md",
+  "data": "2026-10-30",
+  "left_out": [{ "n": 3, "why": "no photo of that night" }],
+  "leads": [
+    {
+      "id": "2026-10-30-sn2026abc",
+      "what": { "en": "...", "pt": "..." },
+      "numbers": { "signal": 11.2, "magnitude": 19.4 },
+      "links": ["https://..."]
+    }
+  ]
+}
+```
+
+| Campo | Regra |
+| --- | --- |
+| `looked` | Quantos foram procurados de verdade, com resposta. Zero vale |
+| `of` | De quê, no plural, até 40 letras, para caber em "Ontem o robô olhou 214 lugares do céu" |
+| `rule` | O arquivo da regra, que precisa existir |
+| `data` | De que dia ou versão é o dado, como `2026-10-30`. O robô não conta duas vezes a mesma. Deixe de fora se um dia puder ter duas levas iguais |
+| `left_out` | O que ficou de fora e por quê, em inglês |
+| `leads` | As pistas, no máximo 5 por dia. Se passarem de 5, algo quebrou: a busca termina com erro |
+| `id` | Letras minúsculas, números e hífen. A mesma pista nunca volta com outro nome, e a que já foi contada não volta |
+| `what` | Uma frase para gente comum. Nunca "candidato", "possível erro" ou "descoberta" |
+| `numbers` | Só números saídos do programa |
+| `links` | Onde qualquer um confere: a foto, a linha do catálogo, o artigo |
+
+Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
+
+## O que acontece com uma pista
+
+1. Ela fica em `searches/<dia>/<projeto>.json`, na branch `daily`, e o robô abre um aviso no GitHub no mesmo dia.
+2. O código mede de novo, do zero.
+3. A conferência pela API da Claude tenta derrubar. Enquanto ela não estiver ligada, uma sessão confere.
+4. Só uma sessão, com os quatro testes de [next-phase.md](next-phase.md), pode transformar uma pista em achado.
+
+A página "O que já achamos" mostra a soma do dia: quantos lugares e quantas pistas. Zero também aparece.

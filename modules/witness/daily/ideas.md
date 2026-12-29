@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 49 stories ready and at least 5 more, out of the 20 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 54 stories ready. The ideas below are for later, when a story has to be changed or the archive grows. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -62,6 +62,11 @@ The archive needs 60: 6 fixed examples, 49 stories ready and at least 5 more, ou
 | strange-ones | photo-that-waited | Quem tirou esta foto e não reparou no que havia nela? |
 | star-of-1987 | star-before-the-blast | Qual destas estrelas virou uma explosão famosa? |
 | hidden-heart | years-after | O que se esconde no meio desta explosão? |
+| green-thing | noticed-by-volunteers | O que é esta coisa verde embaixo da galáxia? |
+| green-ribbons | noticed-by-volunteers | Por que estas galáxias têm fitas verdes? |
+| angel-wings | noticed-by-volunteers | Quem deu asas a esta galáxia? |
+| only-look-close | noticed-by-volunteers | Estas duas galáxias estão batendo uma na outra? |
+| yellow-balls | noticed-by-volunteers | Que bolas amarelas são estas? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -76,7 +81,7 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | neighbour-of-1885 | Que estrela nova é esta na galáxia vizinha? | S Andromedae, 1885, to look for |
 | planet-taken-for-a-star | Quem desenhou um planeta sem saber que era um planeta? | Neptune in the notes of Galileo, 1612. Ask luz-1 first |
 
-### caught-in-the-act: 2 fixed, 3 ready and 2 to do, out of 3 ideas
+### caught-in-the-act: 2 fixed, 3 ready and room for 2, out of 3 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -84,7 +89,7 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | sea-of-stars | O que se escondia atrás deste mar de estrelas? | GRB 250702B, ESO eso2514a, NOIRLab noirlab2531b and noirlab2531c, July 2025, seen. The story is good: a satellite had seen it almost a day before, and people noticed only later. But nothing stands out on the cover, and the other two photos are weak too. It waits for a better photo |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
-### one-light-many-times: 1 fixed, 6 ready and 1 to do, with no idea yet
+### one-light-many-times: 1 fixed, 6 ready and room for 1, with no idea yet
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
@@ -95,7 +100,7 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | blue-giant | Qual destes pontos ia explodir? | SN 2017ein in NGC 3938, Hubble opo1847b, 2007 and 2017, seen |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
-### years-after: 4 ready and 2 to do, with 1 idea
+### years-after: 4 ready and room for 2, with 1 idea
 
 Light echoes, and the clouds that old explosions left, are in the list of Stars.
 
@@ -111,7 +116,7 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 
-### crash-of-stars: 5 ready and 1 to do
+### crash-of-stars: 5 ready and room for 1
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -127,10 +132,14 @@ The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), 
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 
-### star-that-vanished: 2 ready and 3 to do
+### star-that-vanished: 2 ready and room for 3
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | giant-gone | Para onde foi esta gigante? | A star of a dwarf galaxy that ESO saw in 2011 and lost in 2019, to look for |
 | pretender | Ela explodiu mesmo, ou só fingiu? | A false supernova, Hubble potw2507a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | next-door | Quem apagou uma estrela na galáxia vizinha? | A star of Andromeda that faded, to look for |
+
+### noticed-by-volunteers: 5 ready and room for 3
+
+Photos that were already stored, and in which people who are not astronomers noticed something. No idea is waiting here.

@@ -24,7 +24,7 @@ Ela não tem internet, ferramenta nem memória. As páginas dos catálogos não 
 
 ## O que ela responde
 
-`falls` (derrubou), `stands` (procurou e não derrubou) ou `cannot_tell` (faltou o quê), qual número parece errado (`number`), e até 4 motivos curtos. Cada motivo leva um trecho copiado, e de onde ele saiu.
+`falls` (derrubou), `stands` (procurou e não derrubou) ou `cannot_tell` (faltou o quê), qual número parece errado (`number`), e até 4 motivos curtos. Cada motivo leva um trecho copiado, e de onde ele saiu. Desde 29/12/2026, depois do gabarito, ela escreve também uma frase em português para o aviso da semana (`short`). O código confere os números dela, e uma frase que não passa some sem mudar a resposta.
 
 **O código confere, e a palavra dela não basta:**
 

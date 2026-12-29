@@ -3,6 +3,7 @@
 # There is no key: GitHub says who we are, and Anthropic lends an entry for a few minutes. Neither is ever printed or written to a file.
 # The job that talks to Claude cannot write anywhere. The job that writes cannot talk to Claude.
 name: week
+run-name: "${{ inputs.by == 'clock' && 'week, by the clock' || format('week, {0}, {1}', inputs.kind, inputs.break) }}" # tools/week/week.py reads it: CLOCK
 
 on:
   workflow_dispatch:
@@ -22,8 +23,9 @@ on:
 
 permissions: {}
 
-concurrency: # one at a time, because they share the money. What is broken on purpose costs cents, and may run beside the others
-  group: ${{ inputs.break && inputs.break != 'nothing' && format('ai-check, {0}', inputs.break) || 'ai-check' }}
+concurrency: # by hand, one at a time, because they share the money. What is broken on purpose costs cents, and may run beside the others.
+  # The clock does not stand in this line, because a run that GitHub leaves stuck would hold the notice for good: `due` looks at the other runs instead
+  group: ${{ (inputs.by == 'clock' || inputs.break && inputs.break != 'nothing') && format('week, {0}', github.run_id) || 'ai-check' }}
 
 jobs:
   gather:
@@ -51,7 +53,13 @@ jobs:
           persist-credentials: false
       - run: bash tools/daily/state.sh ../state
       - id: due
-        run: if [ "$BY" = clock ]; then python3 tools/week/week.py due --state ../state; else echo go=yes; fi | tee -a "$GITHUB_OUTPUT"
+        run: |
+          if [ "$BY" = clock ]; then
+            gh run list --workflow week.yml --limit 50 --json databaseId,status,createdAt,displayTitle > ../runs.json || echo '[]' > ../runs.json
+            python3 tools/week/week.py due --state ../state --runs ../runs.json --me "$GITHUB_RUN_ID"
+          else
+            echo go=yes
+          fi | tee -a "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         if: steps.due.outputs.go == 'yes'
       - name: The tests, without the internet
@@ -168,10 +176,10 @@ jobs:
       - name: Publish it, and write down the week and what it cost
         run: |
           w="$RUNNER_TEMP/week" address=''
-          if [ "$KIND" = real ]; then
+          bash tools/daily/state.sh ../state
+          if [ "$KIND" = real ] && [ "$(python3 tools/week/week.py out --state ../state --facts "$w/facts.json")" = no ]; then # never two in one week
             address=$(gh issue create --title "$(python3 tools/week/week.py title --facts "$w/facts.json")" --body-file "$w/notice.md")
           fi
-          bash tools/daily/state.sh ../state
           python3 tools/week/week.py keep --state ../state --facts "$w/facts.json" --answers "$w/answers.json" --notice "$address"
           cd ../state
           git add -A

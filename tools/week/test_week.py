@@ -167,7 +167,8 @@ class Week(unittest.TestCase):
         self.assertEqual(ask.refused(line(), by, set()), "")
         self.assertEqual(ask.refused(line(why="Está na fila há 2 dias, e a lista tem 10.002."), by, set()), "")
         for bad, why in ((line(fact="F99"), "não existe"), (line(link="https://evil.example/"), "não é desse fato"), (line(why="São 731 casos assim."), "731"), (line(why="ok"), "curto"),
-                         (line(why="Veja https://evil.example agora mesmo."), "um link"), (line(why="Chame @someone para ver."), "sinal"), (line(why="É uma descoberta importante."), "descoberta")):
+                         (line(why="Veja https://evil.example agora mesmo."), "um link"), (line(why="Chame @someone para ver."), "sinal"), (line(why="É uma descoberta importante."), "descoberta"),
+                         (line(why="A pista eu-star-1-mass precisa de conferência."), "código"), (line(why="O fato F1 é o mais importante."), "código"), (line(why="Confira a speed antes de dizer sim."), "inglês")):
             self.assertIn(why, ask.refused(bad, by, set()))
         self.assertIn("duas vezes", ask.refused(line(), by, {"F1"}))
         got, _ = self.asked(lambda m, b: {"items": [line(), line(), line(fact="F2", why="Gastou 999 dólares neste mês.", link=by["F2"]["links"][0])]} if "The facts" in b else word("stands"))
@@ -221,6 +222,7 @@ class Week(unittest.TestCase):
         week.keep(self.state, self.facts(), got, None)
         kept = json.loads(next((self.state / "week").glob("*.json")).read_text("utf8"))
         self.assertEqual(kept["asked"], {"1": "a-1", "2": "b-2", "3": "https://github.com/x/pull/1"})
+        self.assertIn("- Na lista de planetas. Um peso não combina. A segunda medida não deu certo: sem resposta de Exoplanet.eu.", closed)
         self.assertIn("Sugestão: não", week.notice(self.facts(), None))  # the opinion of another week is still there
 
     def test_the_one_sentence_of_the_ai(self):
@@ -229,6 +231,16 @@ class Week(unittest.TestCase):
         self.assertTrue(good("A lista tem 10.002, e o artigo dá 1.002,5."))
         for bad in ("speed of the star, pulled by the planet: 10002", "O artigo dá 731.", "x" * 230, "A pista eu-star-1 cai.", "Veja https://x.org agora mesmo.", None):
             self.assertEqual(good(bad), "")
+
+    def test_a_reason_with_english_does_not_reach_the_owner(self):
+        self.search(lead(again=again()))
+        bad = word(short="The star is wrong.") | {"reasons": [{"en": "x", "pt": p, "quote": "$K = 1002.5 \\pm 1.7$ m/s", "from": PAPER} for p in ("O campo mass_max está vazio.", "O peso é só um limite.")]}
+        got, _ = self.asked(lambda m, b: bad)
+        self.assertIn("- **Pode estar errado:** O peso é só um limite.", week.notice(self.facts(), got))
+        got, _ = self.asked(lambda m, b: bad | {"reasons": bad["reasons"][:1]})
+        notice = week.notice(self.facts(), got)
+        self.assertIn(f"- **Pode estar errado:** {week.DOUBT['planets']}", notice)
+        self.assertIn("- **A IA:** as duas acham que cai. **Sugestão: não.**", notice)
 
     # ---------------------------------------------------------------- the five problems: the notice goes out, and says what is missing
 
@@ -358,6 +370,25 @@ class Week(unittest.TestCase):
             self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=7)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=9)))  # that Monday failed, so the next days try again
+
+    def test_a_run_that_github_leaves_stuck_does_not_hold_the_notice(self):
+        flow = (week.ROOT / ".github/workflows/week.yml").read_text("utf8")
+        self.assertIn(f"'{week.CLOCK}'", re.search(r"(?m)^run-name:.*", flow)[0])
+        self.assertRegex(flow, r"group: .*inputs\.by == 'clock'.*github\.run_id")  # the clock does not stand in a line
+        run = lambda me, hours, status="waiting", title=week.CLOCK: {"databaseId": me, "status": status, "displayTitle": title, "createdAt": f"{NOW - dt.timedelta(hours=hours):%Y-%m-%dT%H:%M:%SZ}"}  # noqa: E731
+        busy = lambda *runs: week.on_its_way(list(runs), 9, NOW)  # noqa: E731
+        self.assertTrue(busy(run(5, 3)))
+        self.assertTrue(busy(run(5, 3, "in_progress"), run(4, 30)))
+        for other in (run(5, 8.1), run(5, 3, "completed"), run(9, 0), run(10, 0), run(5, 3, title="week, trial, nothing")):
+            self.assertFalse(busy(other))
+        self.assertFalse(week.on_its_way(None, 9, NOW))  # GitHub did not say: it goes on, and `out` keeps it from a second notice
+        # the one that was stuck wakes up after the notice: it writes what it spent, and nothing else
+        f, bill = self.facts(), {"batch": "msgbatch_late", "what": "Sonnet", "at": "2027-01-04T20:00Z", "dollars": 0.1, "worst": False}
+        self.assertFalse(week.is_out(self.state, f["week"]))
+        week.keep(self.state, f, None, "https://github.com/x/issues/1")
+        self.assertTrue(week.is_out(self.state, f["week"]))
+        self.assertEqual(week.keep(self.state, f, {"bill": [bill]}, ""), ["spent/2027-01/msgbatch_late.json"])
+        self.assertEqual(json.loads((self.state / "week" / f"{f['week']}.json").read_text("utf8"))["notice"], "https://github.com/x/issues/1")
 
     def test_the_draft_of_a_version(self):
         out = lambda tag, is_draft=False: {"tagName": tag, "isDraft": is_draft, "publishedAt": "2026-12-29T15:27:45Z"}  # noqa: E731

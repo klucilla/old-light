@@ -83,11 +83,11 @@ Em 29/12/2026. O ensaio está em [rhythm-example.md](rhythm-example.md).
 | Os fatos da semana | A recusa de uma linha do revisor: nas rodadas de verdade ele não escreveu nenhuma que o código recusasse | O horário: o relógio acordando a semana, a espera até as 9h e a publicação do aviso |
 | Medir uma pista de novo no mesmo dia, em Planetas | O aviso quando a primeira máquina quebra | Uma pista de verdade, de qualquer projeto. As do ensaio eram de TESTE |
 | O Sonnet, e o Opus quando o Sonnet derruba | O aviso diário só com o que perde valor em dias | A segunda medida, no GitHub, de uma pista de Testemunha ou de Estrelas |
-| O revisor com os fatos reais | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
-| O aviso, com cada um dos cinco problemas | Um caso novo do gabarito, vindo de `decided.csv` | |
+| O revisor com os fatos reais e com a opinião dos outros na mão | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
+| O aviso refeito, com quatro dos cinco problemas. O teto de gasto ainda não rodou com ele | Um caso novo do gabarito, vindo de `decided.csv` | |
 | O livro do dinheiro, e o lote pago que uma rodada não conhecia | | |
 
-**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde.
+**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde. No ensaio, o GitHub deixou uma rodada parada para sempre, sem conseguir cancelar, e a seguinte ficou presa atrás dela. Por isso as rodadas do relógio não esperam em fila: uma que não termina em oito horas deixa de contar, a próxima acordada faz o aviso, e nunca saem dois na mesma semana. Isso só foi visto nos testes do programa.
 
 **Opinião sem gabarito.** Planetas e Testemunha passaram pelo gabarito, e o programa mudou depois dele. Estrelas nunca passou por um. Por isso a opinião aparece no aviso como opinião, e nada muda por causa dela.
 

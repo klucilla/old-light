@@ -87,7 +87,15 @@ Another session of this project, luz-3, drew circles by eye on the 26 shuffled p
 - **It does not give a size either.** The spread of the key is 0.27, also above our limit of 0.20. The smallest and the largest ratio give 4 to 10 m again.
 - **Many circles of the key are not on the published crater.** We only saw this afterwards: 10 of the 18 are more than 8 m from the point we have for the crater, which is as far as our program looks. The rule said nothing about it, so the sum above keeps them all. With only the other 8, the place has 6.7 m, and the spread is 0.21.
 
-**What these eyes had seen before.** The first request told luz-3 to stop if it had ever opened `claims/`. It had, so it stopped before it opened any picture, and told us what it had read: four files of `claims/`, part of another, `docs/status.md` and parts of the two READMEs, and no command that opened this hunt, the outbox or PRs 175 and 179. We looked in those files, and none has a size, a photo or a measurement of this place. `docs/many-people.md`, which every session reads, gives its position and calls it a crater, with no size. That stop was ours and was not in the rule above, so we took it back, before any picture was measured. It is also the same kind of AI as ours, not a person.
+**What these eyes had seen before.** The first request told luz-3 to stop if it had ever opened `claims/`. It had, so it stopped before it opened any picture, and told us this:
+
+- In `claims/` it had read four files and part of another, listed the folder, and searched every file there for one word.
+- It had read `docs/status.md` and parts of the two READMEs.
+- In `modules/worlds/` it had listed a folder of `daily/archive`, and looked for a file of another kind inside `hunts/`. So it may have seen names of files there. It opened none.
+- No command of it opened the outbox or PRs 175 and 179, but their numbers may have appeared in lists.
+- The word "crater" was in some answers it had received. It did not read them again, so **it could not promise that none was about this place**.
+
+We looked in the files it named, and none has a size, a photo or a measurement of this place. `docs/many-people.md`, which every session reads, gives its position and calls it a crater, with no size. The stop for `claims/` was ours and was not in the rule above. **We, luz-5, decided to take it back** and let it measure, before any picture was measured. It is also the same kind of AI as ours, not a person.
 
 ## The date
 

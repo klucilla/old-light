@@ -43,7 +43,7 @@ O arquivo tem mais três campos, que a [opinião da IA](ai-check.md) lê:
 - `about`: os nomes do objeto, para achar o que o artigo diz sobre ele.
 - `passes`: se a pista passou de novo. É o que o código achou, e não vai para a IA.
 
-Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela vão direto para uma sessão, até ter o seu gabarito.
+Planetas, Testemunha e Estrelas já escrevem os três. Em Asteroides, `about` fica vazio de propósito, porque o nome diria que pedaço da fila é, e a IA não olha essas pistas.
 
 ## `search.json`
 
@@ -87,8 +87,8 @@ Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
 ## O que acontece com uma pista
 
 1. Ela fica em `searches/<dia>/<projeto>.json`, na branch `daily`, e o robô abre um aviso no GitHub no mesmo dia.
-2. O código mede de novo, do zero.
-3. A conferência pela API da Claude tenta derrubar. Enquanto ela não estiver ligada, uma sessão confere.
+2. O código mede de novo, do zero, no mesmo dia.
+3. Quando o [ritmo da semana](rhythm.md) estiver ligado, o aviso passa a ser um só, na segunda-feira, com a opinião da IA ao lado. A IA não decide nada. No mesmo dia fica só a pista com `soon`.
 4. Só uma sessão, com os quatro testes de [next-phase.md](next-phase.md), pode transformar uma pista em achado.
 
 A página "O que já achamos" mostra a soma do dia: quantos lugares e quantas pistas. Zero também aparece.

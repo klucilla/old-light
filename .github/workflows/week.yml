@@ -1,22 +1,91 @@
 # The week: what the robot found, one opinion of the AI, one reviewer and one notice. The rule is in docs/rhythm.md.
-# It is started by hand only. Nothing else starts it: the weekly hour waits for the owner's yes.
+# It is started by hand only, and by hand it is always a trial unless somebody says `real`. The weekly hour waits for the owner's yes: tools/week/week.py, ON.
 # There is no key: GitHub says who we are, and Anthropic lends an entry for a few minutes. Neither is ever printed or written to a file.
+# The job that talks to Claude cannot write anywhere. The job that writes cannot talk to Claude.
 name: week
 
 on:
   workflow_dispatch:
+    inputs:
+      kind:
+        description: 'trial: two leads marked TESTE, and no notice goes out. real: the notice of this week goes out'
+        type: choice
+        options: [trial, real]
+        default: trial
+      break:
+        description: 'Only in a trial: what to break on purpose'
+        type: choice
+        options: [nothing, late batch, cut answer, site down, no leads, no money]
+        default: nothing
+      by:
+        description: Who asks. The clock says "clock", and a person leaves it empty
 
 permissions: {}
 
-concurrency:
-  group: ai-check
+concurrency: # one at a time, because they share the money. What is broken on purpose costs cents, and may run beside the others
+  group: ${{ inputs.break && inputs.break != 'nothing' && format('ai-check, {0}', inputs.break) || 'ai-check' }}
 
 jobs:
-  probe:
+  gather:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      actions: read
+    outputs:
+      go: ${{ steps.due.outputs.go }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KIND: ${{ inputs.kind }}
+      BREAK: ${{ inputs.break }}
+      BY: ${{ inputs.by }}
+      WEEK: ${{ github.workspace }}/../week
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/daily/state.sh ../state
+      - id: due
+        run: if [ "$BY" = clock ]; then python3 tools/week/week.py due --state ../state; else echo go=yes; fi | tee -a "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        if: steps.due.outputs.go == 'yes'
+      - name: The tests, without the internet
+        if: steps.due.outputs.go == 'yes'
+        run: python3 -m unittest discover -b tools/check && python3 -m unittest discover -b tools/week
+      - name: Plant the two leads marked TESTE, and measure them again
+        if: steps.due.outputs.go == 'yes' && inputs.kind == 'trial' && inputs.break != 'no leads'
+        run: |
+          python3 tools/week/trial.py plant --state ../state --result ../results/one
+          uv sync -q --locked --project modules/planets
+          if [ "$BREAK" = 'site down' ]; then export UV_OFFLINE=1 HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9; fi # nobody answers there
+          uv run --no-project python tools/daily/robot.py again --project planets-search --state ../state --result ../results/one
+          python3 tools/daily/robot.py keep --state ../state --results ../results
+      - name: The facts
+        if: steps.due.outputs.go == 'yes'
+        run: |
+          mkdir -p "$WEEK/hub"
+          gh pr list --state open --limit 50 --json number,title,author,createdAt,isDraft,body,statusCheckRollup,url > "$WEEK/hub/prs.json" || rm -f "$WEEK/hub/prs.json"
+          gh run list --branch main --limit 300 --json workflowName,status,conclusion,createdAt,url > "$WEEK/hub/runs.json" || rm -f "$WEEK/hub/runs.json"
+          gh release list --limit 100 --json tagName,isDraft > "$WEEK/hub/releases.json" || rm -f "$WEEK/hub/releases.json"
+          python3 tools/week/week.py facts --state ../state --hub "$WEEK/hub" --out "$RUNNER_TEMP/facts.json" ${KIND:+$([ "$KIND" = trial ] && echo --trial)}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.due.outputs.go == 'yes'
+        with:
+          name: facts
+          path: ${{ runner.temp }}/facts.json
+          retention-days: 30
+
+  ask:
+    needs: gather
+    if: needs.gather.outputs.go == 'yes'
+    runs-on: ubuntu-latest
     environment: ai-check
-    timeout-minutes: 10
+    timeout-minutes: 355
     permissions:
       contents: read
       id-token: write
@@ -25,9 +94,87 @@ jobs:
       ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
       ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      BREAK: ${{ inputs.break }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-      - run: uv run --no-project --with anthropic==2.25.0 python -X utf8 tools/week/ask.py probe
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: facts
+          path: ${{ runner.temp }}
+      - name: Ask in batches
+        run: |
+          case "$BREAK" in
+            'late batch') more='--minutes 0' ;;
+            'cut answer') more='--room 300' ;;
+            'no money') more='--cap 0' ;;
+            *) more='' ;;
+          esac
+          uv run --no-project --with anthropic==2.25.0 --with pypdf==7.4.2 python -X utf8 tools/week/ask.py run --facts "$RUNNER_TEMP/facts.json" --out "$RUNNER_TEMP/answers.json" $more
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: answers
+          path: ${{ runner.temp }}/answers.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+  say: # also when the AI failed, or was stopped: the notice always goes out, and says what is missing
+    needs: [gather, ask]
+    if: ${{ !cancelled() && needs.gather.outputs.go == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      KIND: ${{ inputs.kind }}
+      BY: ${{ inputs.by }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Wait for nine in the morning, in Brasilia
+        if: inputs.by == 'clock'
+        run: |
+          left=$(( $(date -u -d 12:00 +%s) - $(date -u +%s) ))
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+      - name: Identity of the robot
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/week
+          merge-multiple: true
+      - name: The notice
+        run: |
+          mkdir -p "$RUNNER_TEMP/week"
+          cd "$RUNNER_TEMP/week"
+          if [ ! -s facts.json ]; then # the first job broke: the facts again, without what GitHub says of the proposals and of the robots
+            bash "$GITHUB_WORKSPACE/tools/daily/state.sh" "$RUNNER_TEMP/state"
+            python3 "$GITHUB_WORKSPACE/tools/week/week.py" facts --state "$RUNNER_TEMP/state" --out facts.json $([ "$KIND" = real ] || echo --trial)
+          fi
+          python3 "$GITHUB_WORKSPACE/tools/week/week.py" notice --facts facts.json --answers answers.json --out notice.md
+          cat notice.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notice
+          path: ${{ runner.temp }}/week/notice.md
+          retention-days: 30
+      - name: Publish it, and write down the week and what it cost
+        run: |
+          w="$RUNNER_TEMP/week" address=''
+          if [ "$KIND" = real ]; then
+            address=$(gh issue create --title "$(python3 tools/week/week.py title --facts "$w/facts.json")" --body-file "$w/notice.md")
+          fi
+          bash tools/daily/state.sh ../state
+          python3 tools/week/week.py keep --state ../state --facts "$w/facts.json" --answers "$w/answers.json" --notice "$address"
+          cd ../state
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "The week, $(date -u '+%F %H:%M') UTC"
+          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .

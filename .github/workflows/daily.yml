@@ -147,7 +147,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git diff --cached --quiet -- stories nights opens.json || echo 'stories=yes' >> "$GITHUB_OUTPUT"
           git commit -q -m "Daily stories, $(date -u '+%F %H:%M') UTC, woken by $BY"
-          git push -q origin HEAD:refs/heads/daily
+          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .
       - name: Ask for a new site
         if: steps.keep.outputs.stories == 'yes'
         run: gh workflow run site.yml --ref main
@@ -229,4 +229,4 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "The search of the day, $(date -u '+%F %H:%M') UTC"
-          git push -q origin HEAD:refs/heads/daily
+          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .

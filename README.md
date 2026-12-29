@@ -158,7 +158,9 @@ The credit that each source asks for is on its page of the site, under **How do 
 
 ## Cite it
 
-On a computer, use **Cite this repository**, on the right side of this page. A permanent address (DOI) will come with the first release.
+The permanent address (DOI) is [10.5281/zenodo.25760119](https://doi.org/10.5281/zenodo.25760119). It is good for all the versions and leads to the newest one. Each version also has its own address there.
+
+On a computer, **Cite this repository**, on the right side of this page, gives the text ready to copy.
 
 ## License
 

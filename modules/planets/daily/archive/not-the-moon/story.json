@@ -26,12 +26,12 @@
    "file": "after.webp",
    "date": "2017-01-23",
    "phrase": {
-    "en": "Without a telescope: above is the Moon. The little dot is the other one.",
-    "pt": "Sem telescópio: em cima está a Lua. O pontinho é a outra."
+    "en": "Without a telescope: on the left is the Moon. The dot on the right is the other one.",
+    "pt": "Sem telescópio: à esquerda está a Lua. O pontinho à direita é a outra."
    },
    "alt": {
-    "en": "A blue sky with a small Moon and, below it, a white dot.",
-    "pt": "Um céu azul com uma Lua pequena e, abaixo dela, um pontinho branco."
+    "en": "A blue sky with a small Moon and, to the right of it, a white dot.",
+    "pt": "Um céu azul com uma Lua pequena e, à direita dela, um pontinho branco."
    },
    "source": {
     "name": "ESO",

@@ -31,7 +31,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 ## rings
 
 3. The dark spokes on the rings of Saturn: "Quem passou o dedo nos anéis de Saturno?"
-4. The rings of Uranus seen from the side, 2007: "Que risco é este no meio de Urano?" The photos of 2003 and 2007 are already in `planet-that-fell`: it needs others.
+4. Saturn seen by Webb in 2023, with a dark planet and bright rings: "Por que só os anéis estão acesos?"
 5. The first photos of Saturn, on glass, in the 1800s: "Saturno tem orelhas?"
 
 ## distant-worlds

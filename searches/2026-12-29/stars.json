@@ -1,0 +1,43 @@
+{
+ "looked": 7,
+ "of": {
+  "en": "stars that changed this week",
+  "pt": "estrelas que mudaram nesta semana"
+ },
+ "rule": "modules/stars/hunts/daily-changed.md",
+ "data": "2026-12-28",
+ "left_out": [
+  {
+   "n": 3,
+   "why": "no second alert this week"
+  },
+  {
+   "n": 20,
+   "why": "not in the catalogue of the plates"
+  },
+  {
+   "n": 3,
+   "why": "the plates have a brighter star there"
+  },
+  {
+   "n": 1,
+   "why": "too few good plates"
+  },
+  {
+   "n": 48,
+   "why": "too few plates show it"
+  },
+  {
+   "n": 75,
+   "why": "touches another star on the plates"
+  }
+ ],
+ "leads": [],
+ "day": "2026-12-29",
+ "project": "stars",
+ "at": "2026-12-29T16:58Z",
+ "read": [
+  "2026-12-28"
+ ],
+ "known": []
+}

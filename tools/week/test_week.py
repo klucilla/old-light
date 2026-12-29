@@ -176,6 +176,7 @@ class Week(unittest.TestCase):
         self.assertEqual((len(got["review"]["items"]), [x["refused"] for x in got["review"]["refused"]]), (1, ["o mesmo fato duas vezes", "um número que não está no fato: 999"]))
         notice = week.notice(self.facts(), got)
         self.assertIn("Sobre o item 1: **perguntar**", notice)
+        self.assertEqual(notice.count("Ele falou sem ver a opinião da IA que está no item 1."), 1)
         self.assertIn("O código recusou 2 linhas do revisor", notice)
 
     def test_words_of_strangers_do_not_reach_the_ai_or_the_notice(self):

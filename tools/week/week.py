@@ -286,7 +286,9 @@ def notice(f: dict, answers: dict | None) -> str:
     guess = any(b["worst"] for b in bill)
     parts.append(("Gasto", item(f"{dollars(now)} nesta semana{' (no pior caso: o lote não fechou)' if guess else ''}, e {dollars(before + now)} no mês, de {dollars(CAP)}.", fact=next(x["id"] for x in by("money")))))
     if review and (review["items"] or review["refused"]):
-        said = [line for x in review["items"] for line in item(f"Sobre o item {place[x['fact']]}: **{SAY[x['say']]}**. {safe(x['why'])}", links=[x["link"]])]
+        # the reviewer is in the same batch as the opinion, so it has not read it
+        blind = {x["id"] for x in by("lead") if any((opinions.get(x["lead"], {}).get(m) or {}).get("verdict") in ("falls", "stands") for m in ("sonnet", "opus"))}
+        said = [line for x in review["items"] for line in item(f"Sobre o item {place[x['fact']]}: **{SAY[x['say']]}**. {safe(x['why'])}" + (f" Ele falou sem ver a opinião da IA que está no item {place[x['fact']]}." if x["fact"] in blind else ""), links=[x["link"]])]
         no = [f"O código recusou {len(review['refused'])} {'linha' if len(review['refused']) == 1 else 'linhas'} do revisor: {'; '.join(safe(x['refused'], 120) for x in review['refused'])}."] if review["refused"] else []
         parts.append(("O que o revisor diria (é uma IA, e não decide)", [*said, *no]))
     elif review and not review.get("failed"):

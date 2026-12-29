@@ -83,7 +83,17 @@ if (doubt) {
   onLang(() => !thanks.hidden && thank());
 }
 
+/** "Yesterday" is a matter of who reads, and when: the page only knows the date. */
+function nameTheDay(): void {
+  const when = document.querySelector<HTMLElement>('.robot [data-day]');
+  if (!when) return;
+  const ago = (days: number) => { const d = new Date(); d.setDate(d.getDate() - days); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  if (when.dataset.day === ago(1)) when.textContent = pick({ en: 'Yesterday', pt: 'Ontem' });
+  else if (when.dataset.day === ago(0)) when.textContent = pick({ en: 'Today', pt: 'Hoje' });
+}
 speak();
 onLang(speak);
+nameTheDay();
+onLang(nameTheDay);
 initLang();
 initShare();

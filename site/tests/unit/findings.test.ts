@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { count, readClaims, readFindings, readOutbox, standing, type Claim, type Message } from '../../findings';
+import { count, lastSearch, readClaims, readFindings, readOutbox, robotHtml, standing, type Claim, type Message } from '../../findings';
 import { aboutHtml } from '../../pages';
 
 const site = resolve(import.meta.dirname, '../..'), repo = resolve(site, '..');
@@ -97,4 +97,23 @@ it('the words of a link cannot break the page', () => {
   expect(html).not.toMatch(/<b>|<i>|<c>/);
   expect(html.match(/<\/script>/g)).toHaveLength(1);
   expect(html).toContain('content="https://oldlight.refute.science/og.pt.jpg"');
+});
+
+describe('the line of the robot', () => {
+  const file = resolve(import.meta.dirname, '../daily/searches.json');
+  const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  it('adds up the last whole day, and says the zero', () => {
+    const said = plain(robotHtml(lastSearch('2026-12-29', file)));
+    expect(said).toContain('olhou 214 lugares e achou 0 pistas.');
+    expect(said).toContain('looked at 214 places and found 0 leads.');
+    expect(said).toContain('Pares de fotos da Lua: 1');
+  });
+  it('counts one as one', () => {
+    const said = plain(robotHtml({ day: '2026-12-28', by: [{ project: 'worlds', looked: 1, of: { en: 'pairs', pt: 'pares' }, leads: 1 }] }));
+    expect(said).toContain('olhou 1 lugar e achou 1 pista.');
+  });
+  it('says nothing before the first search', () => {
+    expect(lastSearch('2026-12-29', resolve(import.meta.dirname, 'nothing.json'))).toBeNull();
+    expect(robotHtml(null)).toBe('');
+  });
 });

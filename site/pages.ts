@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { bestHtml, count, findingHtml, linkOf as linkOfFinding, listHtml, pathOf, readClaims, readFindings, type Claim, type Finding } from './findings.ts';
+import { bestHtml, count, findingHtml, linkOf as linkOfFinding, lastSearch, listHtml, pathOf, readClaims, readFindings, type Claim, type Finding } from './findings.ts';
 import { footHtml, onwardHtml, REPO, shareHtml, SITE as ROOT, type Link } from './src/shared/blocks.ts';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
 import { nightLink, type Night } from './src/today/night.ts';
@@ -328,7 +328,7 @@ const FOUND: Link = pageLink('/findings/', 'findings', { en: 'What we have found
 const SAYS = process.env.VITE_SAY === 'on';
 const foundPage = () => {
   const claims = readClaims();
-  return `${topBar()}\n${listHtml(readFindings(claims), count(claims), claims, linkImage)}\n${footHtml(FOUND)}`;
+  return `${topBar()}\n${listHtml(readFindings(claims), count(claims), claims, linkImage, lastSearch())}\n${footHtml(FOUND)}`;
 };
 const aboutFindings = (): About => {
   const n = count();

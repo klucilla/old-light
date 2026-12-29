@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 32 stories ready and at least 22 more, out of the 27 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 37 stories ready and at least 17 more, out of the 25 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -45,26 +45,29 @@ The archive needs 60: 6 fixed examples, 32 stories ready and at least 22 more, o
 | who-stayed | years-after | Quem ficou sozinha depois da explosão? |
 | one-minus-the-other | photo-that-waited | Como achar numa foto o que ninguém consegue ver? |
 | five-lights | one-light-many-times | Destas cinco luzes, quantas são de verdade? |
+| swallowed-star | crash-of-stars | O que acontece quando uma estrela engole outra? |
+| hidden-dozens | photo-that-waited | Quantas explosões estavam escondidas nesta foto? |
+| blue-lamp | new-light-in-a-galaxy | O que é esta lâmpada azul na ponta da galáxia? |
+| crowded-dot | star-before-the-blast | Quem estava escondida neste pontinho? |
+| empty-ring | photo-that-waited | O que uma foto antiga conta quando não mostra nada? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
 ## The next ones
 
-### photo-that-waited: 3 fixed, 2 ready and 3 to do, out of 5 ideas
+### photo-that-waited: 3 fixed, 4 ready and 1 to do, out of 4 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | first-light | Quem testava a câmera nova quando a estrela explodiu? | SN 2016gkg, caught by an amateur. The photos have an owner: only with a yes. The galaxy is NGC 613 |
 | glass-of-1937 | Quem guardou esta explosão num vidro? | SN 1937C, on the Harvard plates (DASCH), to look for |
 | neighbour-of-1885 | Que estrela nova é esta na galáxia vizinha? | S Andromedae, 1885, to look for |
-| hidden-dozens | Quantas explosões estavam escondidas nesta foto? | Webb, JADES, 2022 and 2023, pages JADES7 and JADES8. One to look for |
 | planet-taken-for-a-star | Quem desenhou um planeta sem saber que era um planeta? | Neptune in the notes of Galileo, 1612. Ask luz-1 first |
 
-### caught-in-the-act: 2 fixed, 3 ready and 3 to do
+### caught-in-the-act: 2 fixed, 3 ready and 2 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| year-of-fading | Quanto tempo leva para uma explosão se apagar? | SN 2018gv in NGC 2525, Hubble 2018 and 2019. The film of ESA is an animation without dates: it needs the photos themselves |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
@@ -76,7 +79,7 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | --- | --- | --- |
 | bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
 
-### star-before-the-blast: 5 ready and 3 to do
+### star-before-the-blast: 6 ready and 2 to do, out of 3 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -103,13 +106,13 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 
-### crash-of-stars: 4 ready and 1 to do
+### crash-of-stars: 5 ready and 1 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
 
-### new-light-in-a-galaxy: 5 ready and 3 to do, out of 4 ideas
+### new-light-in-a-galaxy: 6 ready and 2 to do, out of 4 ideas
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 

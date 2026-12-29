@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "crash-of-stars",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2018",
+   "phrase": {
+    "en": "The star inside the circle was quiet. Nobody had noticed it yet.",
+    "pt": "A estrela dentro do círculo estava quieta. Ninguém tinha reparado nela."
+   },
+   "alt": {
+    "en": "A blurry dark orange sky. A dashed circle holds a faint spot, beside a brighter one.",
+    "pt": "Um céu laranja escuro e borrado. Um círculo tracejado guarda uma mancha fraca, ao lado de outra mais forte."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/AT2025abao/",
+    "credit": "NASA, ESA, CSA, STScI, V. Karambelkar (Columbia), K. De (Columbia); Image Processing: A. Pagan (STScI); Acknowledgment: DSS, R. Gendler (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024",
+   "phrase": {
+    "en": "Years later, it was growing. Something was wrong.",
+    "pt": "Anos depois, ela crescia. Alguma coisa estava errada."
+   },
+   "alt": {
+    "en": "The same place. The spot in the circle is now as bright as its neighbor.",
+    "pt": "O mesmo lugar. A mancha no círculo agora brilha tanto quanto a vizinha."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/AT2025abao/",
+    "credit": "NASA, ESA, CSA, STScI, V. Karambelkar (Columbia), K. De (Columbia); Image Processing: A. Pagan (STScI); Acknowledgment: DSS, R. Gendler (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-12",
+   "phrase": {
+    "en": "Then it blazed. It was swallowing another star.",
+    "pt": "Então ela se incendiou. Estava engolindo outra estrela."
+   },
+   "alt": {
+    "en": "The same place. A big yellow ball of light fills the circle and hides the neighbor.",
+    "pt": "O mesmo lugar. Uma bola de luz amarela enche o círculo e quase esconde a vizinha."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/AT2025abao/",
+    "credit": "NASA, ESA, CSA, STScI, V. Karambelkar (Columbia), K. De (Columbia); Image Processing: A. Pagan (STScI); Acknowledgment: DSS, R. Gendler (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What happens when a star swallows another one?",
+  "pt": "O que acontece quando uma estrela engole outra?"
+ },
+ "how": [
+  {
+   "en": "Its light grows for years, and then it blazes. A giant star, with about 7 times the mass of the Sun, had a small neighbor that turned around it. The small one entered the giant and went down, turning. The friction made the giant shine more and more, for seven years.",
+   "pt": "A luz dela cresce durante anos, e depois ela se incendeia. Uma estrela gigante, com umas 7 vezes a massa do Sol, tinha uma vizinha pequena que girava em volta. A pequena entrou na gigante e foi descendo, girando. O atrito fez a gigante brilhar cada vez mais, por sete anos."
+  },
+  {
+   "en": "The first two photos were made by a space telescope whose job was to look for asteroids near the Earth. It photographed the star without looking for it. A team noticed the change in those photos in 2023, and in October 2025 the star lit up fast.",
+   "pt": "As duas primeiras fotos foram feitas por um telescópio espacial que tinha outro trabalho: procurar asteroides perto da Terra. Ele fotografou a estrela sem estar atrás dela. Uma equipe notou a mudança nessas fotos em 2023, e em outubro de 2025 a estrela acendeu depressa."
+  },
+  {
+   "en": "It is in Andromeda, the big galaxy next to ours, and its nickname is Bao. What was left is still being discussed. A paper of November 2026 says that the two became one. Another, of October 2026, says that the small one is still there, turning inside.",
+   "pt": "Ela fica em Andrômeda, a galáxia grande vizinha da nossa, e o apelido dela é Bao. O que sobrou ainda está em discussão. Um artigo de novembro de 2026 diz que as duas viraram uma só. Outro, de outubro de 2026, diz que a pequena continua lá dentro, girando."
+  },
+  {
+   "en": "The three are infrared photos, with invented colors, and the circle comes from the original. Its page does not give the days. The paper of November says that the star began to grow in 2018, that the last data of the first telescope are from 2024, and that the second one, SPHEREx, saw the blaze between 18 December 2025 and 1 January 2026. We wrote the latest year that each photo can have.",
+   "pt": "As três são fotos em infravermelho, com cores inventadas, e o círculo já vem no original. A página delas não diz os dias. O artigo de novembro conta que a estrela começou a crescer em 2018, que os últimos dados do primeiro telescópio são de 2024 e que o segundo, o SPHEREx, viu o clarão entre 18 de dezembro de 2025 e 1º de janeiro de 2026. Nas duas primeiras, pusemos o ano mais recente que cada foto pode ter."
+  }
+ ]
+}

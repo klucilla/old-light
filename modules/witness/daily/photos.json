@@ -158,5 +158,30 @@
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg"},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg", "box": [800, 450, 1500, 1150]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg", "box": [1083, 709, 1203, 829]}
+ },
+ "swallowed-star": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/AT2025abao.jpg", "box": [3243, 78, 3726, 561]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/AT2025abao.jpg", "box": [3243, 718, 3726, 1201]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/AT2025abao.jpg", "box": [3243, 1368, 3726, 1851]}
+ },
+ "hidden-dozens": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/JADES8.jpg", "box": [1008, 110, 1396, 446]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/JADES8.jpg", "box": [1008, 510, 1396, 846]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/JADES7.jpg", "box": [6200, 3300, 9000, 6100]}
+ },
+ "blue-lamp": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic2018c.jpg", "box": [4310, 2540, 5310, 3540]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic2018b.jpg", "box": [0, 130, 3032, 3920]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2018a.jpg", "box": [0, 0, 1000, 1156]}
+ },
+ "crowded-dot": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0423b.jpg", "box": [4, 4, 348, 596]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0423a.jpg", "box": [2640, 40, 3880, 1890]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo0423a.jpg", "ring": [3571, 331, 130]}
+ },
+ "empty-ring": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0602a.jpg", "box": [6622, 8392, 10622, 12392], "ring": [8622, 11786, 130]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noao-m101sn2011fe.jpg", "box": [1156, 274, 1920, 1038], "turn": -93.5},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2315a.jpg", "box": [0, 300, 1600, 1900]}
  }
 }

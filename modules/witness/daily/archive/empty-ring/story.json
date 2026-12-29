@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "photo-that-waited",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2003",
+   "phrase": {
+    "en": "A star was about to blow up inside the ring. The photo does not show it.",
+    "pt": "Uma estrela ia explodir dentro do anel. A foto não mostra nenhuma ali."
+   },
+   "alt": {
+    "en": "The edge of a galaxy, with blue and brown patches. A yellow ring marks a place with nothing special.",
+    "pt": "A beira de uma galáxia, com manchas azuis e marrons. Um anel amarelo marca um lugar sem nada de especial."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0602a/",
+    "credit": "ESA & NASA. Acknowledgements: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), Y.-H. Chu (University of Illinois, Urbana). Image processing: Davide De Martin (ESA/Hubble). CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum. NOAO image: G. Jacoby, B. Bohannan, M. Hanna/NOAO/AURA/NSF (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2011-09-18",
+   "phrase": {
+    "en": "Eight years later, there it was, at the same place.",
+    "pt": "Oito anos depois, lá estava ela, no mesmo lugar."
+   },
+   "alt": {
+    "en": "The same edge of the galaxy, blurrier and greener. A bright white star shines where the ring was.",
+    "pt": "A mesma beira da galáxia, mais borrada e esverdeada. Uma estrela branca e forte brilha onde estava o anel."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noao-m101sn2011fe/",
+    "credit": "T.A. Rector (University of Alaska Anchorage), H. Schweiker & S. Pakzad NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and turned)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "And in 2023 another star blew up, at another place of the same galaxy.",
+    "pt": "E em 2023 outra estrela explodiu, em outro lugar da mesma galáxia."
+   },
+   "alt": {
+    "en": "A spiral arm full of red clouds. A white star with long rays shines at its edge.",
+    "pt": "Um braço de galáxia cheio de nuvens vermelhas. Uma estrela branca, com raios compridos, brilha na beira."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2315a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Image Processing: J. Miller, M. Rodriguez, M. Zamani, T.A. Rector & D. de Martin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What does an old photo tell when it shows nothing?",
+  "pt": "O que uma foto antiga conta quando não mostra nada?"
+ },
+ "how": [
+  {
+   "en": "It tells who was not there. When a star blew up here in 2011, astronomers went back to the old photos of the place. If a bright red giant had been in the ring, they would have seen it. They saw none.",
+   "pt": "Conta quem não estava lá. Quando uma estrela explodiu aqui em 2011, os astrônomos voltaram às fotos antigas do lugar. Se houvesse uma gigante vermelha brilhante dentro do anel, eles teriam visto. Não viram nenhuma."
+  },
+  {
+   "en": "The light of the explosion told the other half. The star that blew up was most likely a white dwarf, the small heart that is left when a star like the Sun dies. A neighbor fed it until it exploded. The empty photo says that this neighbor was not a bright red giant.",
+   "pt": "A luz da explosão contou a outra metade. A estrela que explodiu era, muito provavelmente, uma anã branca, o caroço pequeno que sobra quando uma estrela como o Sol morre. Uma vizinha a alimentou até ela explodir. A foto vazia diz que essa vizinha não era uma gigante vermelha brilhante."
+  },
+  {
+   "en": "The galaxy is Messier 101, the Pinwheel, about 20 million light-years away. The explosion of 2011 is called SN 2011fe, and the one of 2023, SN 2023ixf.",
+   "pt": "A galáxia é a Messier 101, a do Cata-vento, a uns 20 milhões de anos-luz. A explosão de 2011 se chama SN 2011fe, e a de 2023, SN 2023ixf."
+  },
+  {
+   "en": "The first photo joins many, some of them made from the ground. In the public archive, the last ones that Hubble made for it near this place are from November 2002 and January 2003. We drew the yellow ring, at the place measured from the neighbor stars, which are in both photos. The third one shows another part of the galaxy.",
+   "pt": "A primeira foto junta muitas, algumas feitas do chão. No arquivo público, as últimas que o Hubble fez perto deste lugar antes dela são de novembro de 2002 e janeiro de 2003. Nós desenhamos o anel amarelo, no lugar medido pelas estrelas vizinhas, que estão nas duas fotos. A terceira mostra outra parte da galáxia."
+  }
+ ]
+}

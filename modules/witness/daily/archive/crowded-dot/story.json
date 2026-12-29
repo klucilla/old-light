@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2004-05-08",
+   "phrase": {
+    "en": "The arrow shows one dot. It was a whole crowd of stars.",
+    "pt": "A seta mostra um ponto só. Era uma multidão de estrelas."
+   },
+   "alt": {
+    "en": "Pink and purple spots on a dark sky. An arrow points to a small white dot at the top right.",
+    "pt": "Manchas rosa e roxas num céu escuro. Uma seta aponta um ponto branco pequeno no alto, à direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0423b/",
+    "credit": "WIYN/NOAO/AURA/NSF, T. Rector (University of Alaska, Anchorage), Z. Levay and L. Frattare (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004-08-17",
+   "phrase": {
+    "en": "Three months later, one star of that crowd outshone them all.",
+    "pt": "Três meses depois, uma estrela da multidão brilhava mais que todas juntas."
+   },
+   "alt": {
+    "en": "A sky dusted with blue stars. A big white star with rays shines at the top right.",
+    "pt": "Um céu salpicado de estrelas azuis. Uma estrela branca grande, com raios, brilha no alto, à direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0423a/",
+    "credit": "NASA, ESA, A.V. Filippenko (University of California, Berkeley), P. Challis (Harvard-Smithsonian Center for Astrophysics), et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2004-08-17",
+   "phrase": {
+    "en": "The ring shows it at the edge of its galaxy.",
+    "pt": "O anel mostra onde ela fica, na beira da galáxia."
+   },
+   "alt": {
+    "en": "The golden heart of a galaxy, pink clouds and blue stars. A yellow ring marks a star at the top right.",
+    "pt": "O coração dourado de uma galáxia, nuvens rosa e estrelas azuis. Um anel amarelo marca uma estrela no alto, à direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0423a/",
+    "credit": "NASA, ESA, A.V. Filippenko (University of California, Berkeley), P. Challis (Harvard-Smithsonian Center for Astrophysics), et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller, with a ring drawn by us)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who was hiding in this small dot?",
+  "pt": "Quem estava escondida neste pontinho?"
+ },
+ "how": [
+  {
+   "en": "A giant star about to blow up. The dot is a group of stars, so far away that their light joins and looks like one star only. All together, they have about 24,000 times the mass of the Sun. The one that exploded had about 15.",
+   "pt": "Uma estrela gigante prestes a explodir. O ponto é um grupo de estrelas, tão longe que a luz delas se junta e parece uma estrela só. Todas somadas, elas têm umas 24 mil vezes a massa do Sol. A que explodiu tinha umas 15."
+  },
+  {
+   "en": "The group was already in a list published in 1984. The first photo is from less than three months before anyone saw the explosion, which was found on 31 July 2004. The giant was in there, and no one could tell which one it was.",
+   "pt": "O grupo já estava numa lista publicada em 1984. A primeira foto é de menos de três meses antes de alguém ver a explosão, achada em 31 de julho de 2004. A gigante estava ali dentro, e ninguém podia dizer qual era."
+  },
+  {
+   "en": "The explosion shone like 200 million suns. It happened in the galaxy NGC 2403, 11 million light-years away, and it was the closest one found in more than ten years. Its name is SN 2004dj.",
+   "pt": "A explosão brilhou como 200 milhões de sóis. Foi na galáxia NGC 2403, a 11 milhões de anos-luz, e era a mais próxima achada em mais de dez anos. O nome dela é SN 2004dj."
+  },
+  {
+   "en": "The arrow, the names and the date in the first photo come from the original. It was made from the ground, and the other two by Hubble, so they show many more stars. These two are pieces of the same photo. We drew the yellow ring, at the place of the explosion in a public catalog.",
+   "pt": "A seta, os nomes e a data da primeira foto já vêm no original. Ela foi feita do chão, e as outras duas pelo Hubble, por isso mostram muito mais estrelas. Essas duas são pedaços da mesma foto. Nós desenhamos o anel amarelo, no lugar da explosão num catálogo público."
+  }
+ ]
+}

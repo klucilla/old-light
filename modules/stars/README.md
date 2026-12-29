@@ -196,5 +196,7 @@ Read on 27 December 2026.
 
 `raw/` and `cache/` hold downloads. Git ignores both. `../../tools/clean/proofs.csv` has the fingerprint and the address of
 the photos of the archive (`raw/shelf`) and of the answers of Harvard to the closed hunts (`cache/dasch`). Harvard wants a request
-with a body: in those addresses it is what comes after the `#`. `api.ask` with that body downloads the same answer into a file with
-the same name. The files that support SN 1986G are not there. They are in `hunts/2026-12-cache-1986g.csv`, with the plate of each one.
+with a body: in those addresses it is what comes after the `#`. `api.ask` with that body downloads the answer
+into a file with the same name. The fingerprint is of the copy on this disk: a new copy has the same pixels or the same rows, not the
+same bytes. The files near SN 1986G are left out. `hunts/2026-12-cache-1986g.csv` has the ones that could be named, with the plate of
+each cutout. The files of asteroids (`skybot-`) and those without a name also stay, because they have no proof.

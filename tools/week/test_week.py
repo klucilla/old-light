@@ -313,10 +313,11 @@ class Week(unittest.TestCase):
         with mock.patch.object(week, "ON", True):
             self.assertTrue(week.due(self.state, NOW))
             self.assertFalse(week.due(self.state, NOW - dt.timedelta(hours=3)))  # Monday, 1:30 in Brasilia
-            self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=2)))  # the machine was asleep on Monday
+            self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))  # turned on in the middle of a week: the first notice waits for Monday
             week.keep(self.state, self.facts(), None, None)
             self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=7)))
+            self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=9)))  # that Monday failed, so the next days try again
 
     def test_the_draft_of_a_version(self):
         out = lambda tag, is_draft=False: {"tagName": tag, "isDraft": is_draft, "publishedAt": "2026-12-29T15:27:45Z"}  # noqa: E731

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "noticed-by-volunteers",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2015-04-02",
+   "phrase": {
+    "en": "Green rags far from the galaxy, like the wake of a boat.",
+    "pt": "Trapos verdes longe da galáxia, como o rastro de um barco."
+   },
+   "alt": {
+    "en": "A whitish galaxy with torn green and orange ribbons spread far around it, on a dark sky.",
+    "pt": "Uma galáxia esbranquiçada, com fitas verdes e laranjas rasgadas, espalhadas longe dela, num céu escuro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1507e/",
+    "credit": "NASA, ESA, W. Keel (University of Alabama, USA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2015-04-02",
+   "phrase": {
+    "en": "A galaxy with a green handle, like a teacup. The lamp that lit it went out.",
+    "pt": "Uma galáxia com alça verde, como uma xícara. A lâmpada que acendeu a alça se apagou."
+   },
+   "alt": {
+    "en": "A bright round galaxy with a loop of green light on the left, like the handle of a cup.",
+    "pt": "Uma galáxia redonda e brilhante, com um laço de luz verde à esquerda, como a alça de uma xícara."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1507b/",
+    "credit": "NASA, ESA, W. Keel (University of Alabama, USA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015-04-02",
+   "phrase": {
+    "en": "Here the ribbon twists around the whole galaxy.",
+    "pt": "Aqui a fita se enrola na galáxia inteira."
+   },
+   "alt": {
+    "en": "A golden galaxy crossed by a thin green and yellow ribbon, twisted like an S.",
+    "pt": "Uma galáxia dourada, atravessada por uma fita fina, verde e amarela, torcida como um S."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1507c/",
+    "credit": "NASA, ESA, W. Keel (University of Alabama, USA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why do these galaxies have green ribbons?",
+  "pt": "Por que estas galáxias têm fitas verdes?"
+ },
+ "how": [
+  {
+   "en": "Because a very strong lamp shone on them, and then went out. In the center of each galaxy there is a giant black hole. While it swallowed gas, everything around it shone. The light took tens of thousands of years to reach the ribbons, and they keep glowing after the lamp is gone.",
+   "pt": "Porque uma lâmpada muito forte brilhou em cima delas, e depois se apagou. No centro de cada galáxia há um buraco negro gigante. Enquanto ele engolia gás, tudo em volta brilhava. A luz levou dezenas de milhares de anos para chegar às fitas, e elas continuam acesas depois que a lâmpada se foi."
+  },
+  {
+   "en": "The ribbons are gas, probably torn out when one galaxy ran into another. The green is oxygen.",
+   "pt": "As fitas são gás, provavelmente arrancado quando uma galáxia bateu em outra. O verde é oxigênio."
+  },
+  {
+   "en": "Who noticed them? About 200 volunteers. After a schoolteacher found the first green cloud in 2007, they went through more than 16,000 photos of galaxies that were already stored, looking for others like it. Researchers checked what they had picked, and 20 galaxies remained. Then Hubble took a better look at some of them.",
+   "pt": "Quem reparou nelas? Umas 200 pessoas voluntárias. Depois que uma professora achou a primeira nuvem verde, em 2007, elas passaram por mais de 16 mil fotos de galáxias que já estavam guardadas, atrás de outras parecidas. Pesquisadores conferiram o que elas separaram, e ficaram 20 galáxias. Aí o Hubble olhou melhor para algumas."
+  },
+  {
+   "en": "The pages do not say when Hubble took each photo. The date here is the one when they were published, all three on the same day.",
+   "pt": "As páginas não dizem quando o Hubble tirou cada foto. A data aqui é a da publicação, as três no mesmo dia."
+  }
+ ]
+}

@@ -60,3 +60,14 @@ def test_a_turned_piece_keeps_the_ring_on_its_point():
     assert out.getpixel((260, 90)) == (255, 196, 92)
     with pytest.raises(ValueError):
         shelf.cut(photo, {"box": [0, 0, 480, 480], "turn": 45})
+
+
+def test_two_sites_with_one_file_name(tmp_path, monkeypatch):
+    """ESO and Hubble both have a potw2227a.jpg, and they are different photos."""
+    monkeypatch.setattr(shelf, "RAW", tmp_path)
+    urls = ["https://cdn.eso.org/images/large/potw2227a.jpg", "https://cdn.esahubble.org/archives/images/large/potw2227a.jpg"]
+    for url in urls:
+        site = tmp_path / url.split("/")[2]
+        site.mkdir()
+        (site / "potw2227a.jpg").write_bytes(site.name.encode())
+    assert [shelf.original(url).read_bytes() for url in urls] == [b"cdn.eso.org", b"cdn.esahubble.org"]

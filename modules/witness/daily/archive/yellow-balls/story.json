@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "noticed-by-volunteers",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2015-01-27",
+   "phrase": {
+    "en": "A place where stars are born. Do you see the yellow balls in the middle?",
+    "pt": "Um lugar onde nascem estrelas. Você vê as bolas amarelas no meio?"
+   },
+   "alt": {
+    "en": "Red and green clouds among hundreds of blue stars, with small and very bright yellow balls in the center.",
+    "pt": "Nuvens vermelhas e verdes entre centenas de estrelas azuis, com bolas amarelas, pequenas e muito brilhantes, no centro."
+   },
+   "source": {
+    "name": "NASA Spitzer Space Telescope",
+    "url": "https://www.spitzer.caltech.edu/image/sig15-002-finding-yellowballs-in-our-milky-way",
+    "credit": "NASA/JPL-Caltech (cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2015-01-27",
+   "phrase": {
+    "en": "Volunteers kept seeing these balls. Almost nobody had paid attention to them.",
+    "pt": "Voluntários viam estas bolas toda hora. Quase ninguém tinha reparado nelas."
+   },
+   "alt": {
+    "en": "Bright yellow balls stuck together, like embers, among red and green clouds and blue stars.",
+    "pt": "Bolas amarelas e brilhantes, grudadas como brasas, entre nuvens vermelhas e verdes e estrelas azuis."
+   },
+   "source": {
+    "name": "NASA Spitzer Space Telescope",
+    "url": "https://www.spitzer.caltech.edu/image/sig15-002-finding-yellowballs-in-our-milky-way",
+    "credit": "NASA/JPL-Caltech (cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015-01-27",
+   "phrase": {
+    "en": "From left to right: how a giant star grows, in three different places.",
+    "pt": "Da esquerda para a direita: como cresce uma estrela gigante, em três lugares diferentes."
+   },
+   "alt": {
+    "en": "Three pictures side by side, each with a white circle: a small red dot, a yellow ball, and a large red bubble with a green rim.",
+    "pt": "Três imagens lado a lado, cada uma com um círculo branco: um pontinho vermelho, uma bola amarela e uma bolha grande, vermelha, de borda verde."
+   },
+   "source": {
+    "name": "NASA Spitzer Space Telescope",
+    "url": "https://www.spitzer.caltech.edu/image/sig15-001-evolution-of-a-massive-star",
+    "credit": "NASA/JPL-Caltech (made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What are these yellow balls?",
+  "pt": "Que bolas amarelas são estas?"
+ },
+ "how": [
+  {
+   "en": "They are giant stars being born, still wrapped in dust. Each ball is hundreds to thousands of times the size of the Solar System.",
+   "pt": "São estrelas gigantes nascendo, ainda embrulhadas em poeira. Cada bola tem de centenas a milhares de vezes o tamanho do Sistema Solar."
+  },
+  {
+   "en": "The photos had been taken by the Spitzer space telescope and were on the internet, in a project in which volunteers mark green bubbles. In their chats, they kept talking about something else: the yellow balls that showed up all the time. The question reached the researchers, who went to study them.",
+   "pt": "As fotos tinham sido feitas pelo telescópio espacial Spitzer e estavam na internet, num projeto em que voluntários marcam bolhas verdes. Nas conversas, eles falavam de outra coisa: das bolas amarelas que apareciam toda hora. A pergunta chegou aos pesquisadores, que foram estudar."
+  },
+  {
+   "en": "It was the missing piece. First the star grows hidden in a dark cloud. Then it becomes a yellow ball. Later it blows the dust away and opens a bubble. All of this takes about a million years. The volunteers marked more than 900 of these balls.",
+   "pt": "Era a peça que faltava. Primeiro a estrela cresce escondida numa nuvem escura. Depois vira uma bola amarela. Mais tarde, ela sopra a poeira para longe e abre uma bolha. Isso tudo leva mais ou menos um milhão de anos. Os voluntários marcaram mais de 900 bolas dessas."
+  },
+  {
+   "en": "The balls are not really yellow. The photos show infrared light, which our eyes do not see, and the team chose the colors: yellow is where green and red meet. The first two are the same photo, from afar and from closer. The white circles come from the original. The dates are the ones when the photos were published.",
+   "pt": "As bolas não são amarelas de verdade. As fotos mostram luz infravermelha, que o nosso olho não vê, e a equipe escolheu as cores: o amarelo é onde o verde e o vermelho se encontram. As duas primeiras são a mesma foto, de longe e de mais perto. Os círculos brancos já vêm no original. As datas são as da publicação."
+  }
+ ]
+}

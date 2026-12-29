@@ -13,6 +13,7 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from PIL import Image, ImageDraw
 
@@ -28,13 +29,13 @@ Image.MAX_IMAGE_PIXELS = 200_000_000  # one of the photos of ESO has 181 million
 
 
 def original(url: str) -> Path:
-    """One photo at a time, with a pause."""
-    file = RAW / url.rsplit("/", 1)[1]
+    """One photo at a time, with a pause. ESO and Hubble both have a potw2227a.jpg, so each site has its own folder."""
+    file = RAW / urlsplit(url).netloc / url.rsplit("/", 1)[1]
     if not file.exists():
         with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=180) as answer:
             body = answer.read()
         Image.open(io.BytesIO(body)).verify()
-        RAW.mkdir(parents=True, exist_ok=True)
+        file.parent.mkdir(parents=True, exist_ok=True)
         file.write_bytes(body)
         time.sleep(2)
     return file

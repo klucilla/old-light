@@ -1,0 +1,61 @@
+{
+  "claims": [
+    "planets-single-cells"
+  ],
+  "order": 1,
+  "question": {
+    "en": "How did this planet grow 4 times wider in one day?",
+    "pt": "Como este planeta cresceu 4 vezes em um dia?"
+  },
+  "sentence": {
+    "en": "A worldwide list had the wrong size. We told them, and they corrected it.",
+    "pt": "Uma lista mundial tinha o tamanho errado. Avisamos, e ela corrigiu."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2026-12-27",
+    "alt": {
+      "en": "A drawn planet, smaller than the Earth beside it.",
+      "pt": "Um planeta desenhado, menor que a Terra ao lado dele."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2026-12-28",
+    "alt": {
+      "en": "The same planet, now more than twice as wide as the same Earth.",
+      "pt": "O mesmo planeta, agora com mais do dobro da largura da mesma Terra."
+    }
+  },
+  "drawn": true,
+  "see": [
+    {
+      "en": "The planet never changed. What changed was the number in the list. The blue ball is the Earth, at the same scale.",
+      "pt": "O planeta nunca mudou. O que mudou foi o número na lista. A bola azul é a Terra, na mesma escala."
+    },
+    {
+      "en": "This find has seven numbers, in two lists, that do not match the papers. The list of this planet corrected four of them. Three are still open.",
+      "pt": "Este achado tem sete números, em duas listas, que não batem com os artigos. A lista deste planeta corrigiu quatro. Três continuam abertos."
+    },
+    {
+      "en": "Astronomers had already measured the right size. We only compared the list with the paper.",
+      "pt": "Os astrônomos já tinham medido o tamanho certo. Nós só comparamos a lista com o artigo."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "We did not find where three of the wrong numbers came from. They may be in a source that we did not read.",
+      "pt": "Não achamos de onde vieram três dos números errados. Eles podem estar em uma fonte que não lemos."
+    },
+    {
+      "en": "These may be seven separate slips. We count them as one find, to be careful.",
+      "pt": "Podem ser sete enganos separados. Contamos como um achado só, por cuidado."
+    },
+    {
+      "en": "Somebody may have told the lists in private.",
+      "pt": "Alguém pode ter avisado as listas em particular."
+    }
+  ],
+  "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS.",
+  "source": "https://exoplanet.eu/"
+}

@@ -1,0 +1,68 @@
+{
+  "claims": [
+    "witness-sn-2021bhd"
+  ],
+  "order": 5,
+  "question": {
+    "en": "Why did the robot say nothing about this star?",
+    "pt": "Por que o robô não avisou desta estrela?"
+  },
+  "sentence": {
+    "en": "The star is the bump in the middle. This photo has it 11 days before the first official record.",
+    "pt": "A estrela é o calombo no meio. Esta foto já a mostra 11 dias antes do primeiro registro oficial."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2020-01-04",
+    "alt": {
+      "en": "A galaxy seen from the side: a wide, tilted band of light with a smooth bright line inside.",
+      "pt": "Uma galáxia vista de lado: uma faixa de luz larga e inclinada, com uma linha forte e lisa dentro."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2021-01-17",
+    "alt": {
+      "en": "The same band of light. In the middle, the bright line now has a small bump on its right side.",
+      "pt": "A mesma faixa de luz. No meio, a linha forte agora tem um pequeno calombo do lado direito."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The band is a galaxy seen from the side. The bump in the middle is a star that exploded there.",
+      "pt": "A faixa é uma galáxia vista de lado. O calombo no meio é uma estrela que explodiu ali."
+    },
+    {
+      "en": "A photo of the next night, in another color, also shows it.",
+      "pt": "Uma foto da noite seguinte, em outra cor, também mostra a estrela."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The telescope's own robot lists this photo as one with no star. We see it, and we don't know why the robot gave no alert.",
+      "pt": "O robô do próprio telescópio anota esta foto como uma sem estrela. Nós a vemos, e não sabemos por que ele não avisou."
+    },
+    {
+      "en": "A photo through a green filter, on the same night, almost does not show it. A very red star would do that, but this is our reading.",
+      "pt": "Uma foto com filtro verde, na mesma noite, quase não a mostra. Uma estrela muito vermelha faria isso, mas essa é a nossa leitura."
+    },
+    {
+      "en": "Another telescope looked a week later and did not see it.",
+      "pt": "Outro telescópio olhou uma semana depois e não a viu."
+    },
+    {
+      "en": "Two scientific papers may have used these photos without saying so.",
+      "pt": "Dois artigos científicos podem ter usado estas fotos sem dizer."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

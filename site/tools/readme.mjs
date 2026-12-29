@@ -1,6 +1,5 @@
 /**
  * Makes the pictures that represent the project elsewhere:
- *   site/public/og.jpg        the card people see when they share a link
  *   docs/media/hero.webp      the big moving picture at the top of the README
  *   docs/media/<scene>.webp   the grid, made from the videos `npm run capture` saved
  *   docs/media/help.webp      the search on the visitor's graphics card, filmed on the page as it happens
@@ -57,7 +56,6 @@ async function hero(lang, frames) {
   } finally {
     await browser.close();
   }
-  if (lang === 'en') await run('ffmpeg', ['-y', '-v', 'error', '-i', frame(frames, 0), '-q:v', '3', join(root, 'site/public/og.jpg')]);
   await webp(['-framerate', String(FPS), '-i', join(frames, '%03d.jpg')], join(media(lang), 'hero.webp'), 'scale=960:-1:flags=lanczos', 62);
 }
 

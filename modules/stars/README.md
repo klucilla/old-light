@@ -20,6 +20,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/check.py`, `stars/look.py`, `stars/flash.py` | What is already known, the pictures of the plates, and the test for flashes on one plate |
 | `stars/early.py`, `stars/before.py`, `stars/early_run.py` | The second hunt: the count, the comparison of two plates, and the tables with the false alarm |
 | `stars/early_check.py`, `stars/published.py` | The checks on one image (place, brightness, asteroids, date), and what was already measured |
+| `stars/card.py` | The two pictures of a card of "What we have found": the same piece of two plates, on one scale of grey |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 | `stars/search.py`, `stars/search_measure.py` | The daily search: stars that changed this week and are not in VSX, looked for on the plates. The second file measures its false alarm and its answer key. Rule and numbers: [hunts/daily-changed.md](hunts/daily-changed.md) |
@@ -195,4 +196,9 @@ Read on 27 December 2026.
 - **SkyMapper and DSS photos:** the CDS versions, with the credits above. The [DSS colour version](https://alasky.cds.unistra.fr/DSS/DSSColor/properties) is under ODbL 1.0.
 - **ZTF alert photos:** the alerts are public, and we found no separate licence for them. The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) covers the images on its own sites, with credit.
 
-`raw/` and `cache/` hold downloads. Git ignores both.
+`raw/` and `cache/` hold downloads. Git ignores both. `../../tools/clean/proofs.csv` has the fingerprint and the address of
+the photos of the archive (`raw/shelf`) and of the answers of Harvard to the closed hunts (`cache/dasch`). Harvard wants a request
+with a body: in those addresses it is what comes after the `#`. `api.ask` with that body downloads the answer
+into a file with the same name. The fingerprint is of the copy on this disk: a new copy has the same pixels or the same rows, not the
+same bytes. The files near SN 1986G are left out. `hunts/2026-12-cache-1986g.csv` has the ones that could be named, with the plate of
+each cutout. The files of asteroids (`skybot-`) and those without a name also stay, because they have no proof.

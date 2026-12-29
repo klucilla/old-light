@@ -5,7 +5,8 @@
 import { onLang, pick } from '../shared/i18n';
 import type { Playing } from '../shared/parade';
 import { reduced } from '../shared/stage';
-import { both, dayName, esc, photoDate, sealsOf, sheetHtml, type Photo, type Story } from './story';
+import { shareHtml } from '../shared/blocks';
+import { both, dayName, esc, linkOf, photoDate, sealsOf, sheetHtml, type Photo, type Story } from './story';
 
 /** How long "just watch" stays on each photo. */
 const PAUSE = 4500;
@@ -24,6 +25,7 @@ export function taleHtml(s: Story, id: string, base: string): string {
     ${seals.length ? `<p class="tags">${seals.map((x) => `<span class="tag">${both(x)}</span>`).join('')}</p>` : ''}
     ${NEXT}
   </div></div>
+  ${shareHtml(linkOf(s, base))}
   <div class="stage">
     ${s.photos.map((p) => `<div class="shot-of${p.plate ? ' plate' : ''}" data-when="${p.when}"><img data-src="${base}photos/${p.file}" width="${p.w}" height="${p.h}" alt="${esc(p.alt.en)}" data-en="${esc(p.alt.en)}" data-pt="${esc(p.alt.pt)}" decoding="async" draggable="false">${p.drawn ? `<p class="note">${both({ en: 'A drawing', pt: 'Desenho' })}</p>` : ''}</div>`).join('\n    ')}
     <div class="light" aria-hidden="true"></div>

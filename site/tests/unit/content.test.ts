@@ -107,7 +107,7 @@ it('keeps the whole site under 500 MB', () => {
 describe('the score', () => {
   it('counts the rows that a catalog corrected on a line of their own', () => {
     const fixed = (rows: number, of: number) => [{ who: 'A catalog', url: 'https://example.org', date: '2026-12-28', rows, of, which: 'some' }];
-    const ours = (status: Claim['status'], confirmed_by?: Claim['confirmed_by']): Claim => ({ id: 'x', module: 'planets', status, confirmed_by });
+    const ours = (status: Claim['status'], confirmed_by?: Claim['confirmed_by']): Claim => ({ id: 'x', module: 'planets', status, date: '2026-12-28', claim: 'x', confirmed_by });
     const n = score('planets', [ours('possible-error'), ours('possible-error', fixed(17, 18)), ours('possible-error', [{ who: 'A catalog', url: 'https://example.org' }]), ours('withdrawn', fixed(5, 5))]);
     expect(n).toMatchObject({ candidates: 3, confirmed: 2, corrected: 17 });
   });

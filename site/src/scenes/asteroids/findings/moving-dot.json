@@ -1,0 +1,70 @@
+{
+  "claims": [
+    "asteroids-20200114"
+  ],
+  "order": 3,
+  "question": {
+    "en": "Is an unknown asteroid passing here?",
+    "pt": "Tem um asteroide desconhecido passando aqui?"
+  },
+  "sentence": {
+    "en": "One photo shows nothing. In 144 added up, a dot appears that is not in the two lists we checked.",
+    "pt": "Uma foto não mostra nada. Em 144 somadas, surge um ponto que não está nas duas listas que olhamos."
+  },
+  "before": {
+    "file": "before.webp",
+    "label": {
+      "en": "1 photo",
+      "pt": "1 foto"
+    },
+    "alt": {
+      "en": "Grey grain from edge to edge, with nothing that stands out.",
+      "pt": "Granulado cinza de ponta a ponta, sem nada que chame a atenção."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "label": {
+      "en": "144 photos added up",
+      "pt": "144 fotos somadas"
+    },
+    "alt": {
+      "en": "The same grey grain, now with one bright white dot in the middle.",
+      "pt": "O mesmo granulado cinza, agora com um ponto branco e forte no meio."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The photos are all from one night, 14 January 2020. The archive had already taken the stars out.",
+      "pt": "As fotos são todas de uma noite só, 14 de janeiro de 2020. O arquivo já tinha tirado as estrelas."
+    },
+    {
+      "en": "The dot moves among the stars. We slid each photo to follow it, so its light fell in the same place 144 times.",
+      "pt": "O ponto anda entre as estrelas. Deslizamos cada foto para seguir o ponto, e a luz dele caiu no mesmo lugar 144 vezes."
+    },
+    {
+      "en": "Both pictures show the same size of sky, and in both the grain has the same strength.",
+      "pt": "As duas imagens mostram o mesmo tamanho de céu, e nas duas o granulado tem a mesma força."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "No other night confirms it. We looked for it on three more.",
+      "pt": "Nenhuma outra noite confirma. Procuramos em mais três."
+    },
+    {
+      "en": "It may be a known asteroid whose path is badly known, far from where the lists put it. For 67 of them, this place is within the error.",
+      "pt": "Pode ser um asteroide conhecido com órbita ruim, longe de onde as listas o põem. Para 67 deles, este lugar cabe no erro."
+    },
+    {
+      "en": "It may be a flaw left when the archive took the stars out. Against this, the dot is there in both halves of the night.",
+      "pt": "Pode ser um defeito que sobrou quando o arquivo tirou as estrelas. Contra isso, o ponto está lá nas duas metades da noite."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

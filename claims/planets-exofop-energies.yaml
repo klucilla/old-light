@@ -17,6 +17,10 @@ data:
     retrieved: 2026-12-27
     detail: Already reports energies kept from an earlier period, and says that QLP energies presumably come from the QLP fit. That part is not new here
 reproduce: uv run python -m planets.check for the counts, and uv run python -m planets.cause for the likely reasons
+checks:
+  - date: 2026-12-29
+    what: 'The table of NASA was asked again, and the sums were written again in another program. They gave the same, 150 of 811 and 233 of 3,810. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. It checks our count. The two likely causes were not checked again.'
 could_be_wrong:
   - The two causes are our reading of the numbers. Nobody at ExoFOP confirmed them. In SPOC rows the energy fits the first period after somebody corrected the period (5 of 5 rows whose comment gives the factor). In QLP rows the energy seems to come from the shape of the shadow.
   - The calculation assumes a round orbit. On a very stretched orbit the average energy is higher, up to 2 times at an eccentricity of 0.87.

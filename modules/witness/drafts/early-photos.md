@@ -4,6 +4,7 @@ state: checking
 claims: [witness-sn-2024ahv, witness-sn-2021qvv, witness-sn-2021smj]
 missing: 'Medir de novo no serviço do ZTF, nas mesmas fotos'
 depends: 'dono: rodar o comando do ZTF'
+waits: { en: 'first we measure it again with the program of the telescope itself', pt: 'antes, vamos medir de novo com o programa do próprio telescópio' }
 ---
 
 # Draft for the TNS: three earlier ZTF detections

@@ -102,7 +102,7 @@ test('the site opens in the language of the device, and the button wins', async 
 
 test('the home page goes in order: what this is, the news, the projects, how to help', async ({ page }) => {
   await page.goto('');
-  const tops = await page.evaluate(() => ['.hero', '#today', '#projects', '#help', 'footer'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+  const tops = await page.evaluate(() => ['.hero', '#today', '#found', '#projects', '#help', '.real', '.trio'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
   expect(tops).toEqual([...tops].sort((a, b) => a - b));
   await expect(page.locator('.open-night')).toHaveCount(0); // it lives on the page of its day
   const cards = page.locator('.card');
@@ -120,15 +120,18 @@ test('the home page goes in order: what this is, the news, the projects, how to 
 });
 
 /** Everything a person can press or read in the bar, from left to right. */
-const bar = (page: Page) => page.locator('.top').evaluate((nav) => [...nav.children].map((e) => e.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, top: r.top, height: r.height })));
+const bar = (page: Page) => page.locator('.top').evaluate((nav) => [...nav.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => ({ left: r.left, right: r.right, top: r.top, height: r.height })));
 
-for (const path of [...PAGES, 'today/', 'adopt/'])
+const EVERY = [...PAGES, 'today/', 'findings/', 'adopt/', '404.html'];
+for (const path of EVERY)
   test(`${path || 'home'} has the bar, and it fits the narrowest phone`, async ({ page }, info) => {
-    if (info.project.name === 'phone') await page.setViewportSize({ width: 320, height: 568 });
-    for (const lang of ['en', 'pt']) {
+    const phone = info.project.name === 'phone';
+    if (phone) await page.setViewportSize({ width: 320, height: 568 });
+    const words = { en: ['Today', 'Findings', 'Projects', 'Help'], pt: ['Hoje', 'Achados', 'Projetos', 'Ajudar'] };
+    for (const lang of ['en', 'pt'] as const) {
       await page.goto(`${path}?lang=${lang}`);
       await expect(page.locator('.top')).toHaveCount(1);
-      await expect(page.locator('.top>:not(button)')).toHaveText(['Old Light', ...(lang === 'en' ? ['Today', 'Projects', 'Help'] : ['Hoje', 'Projetos', 'Ajudar'])], { useInnerText: true });
+      await expect(page.locator('.top>:not(button):visible')).toHaveText(['Old Light', ...words[lang].filter((_, i) => !phone || i !== 2)], { useInnerText: true });
       const all = await bar(page);
       all.forEach((x, i) => {
         expect(x.height).toBeGreaterThanOrEqual(36);
@@ -141,7 +144,7 @@ for (const path of [...PAGES, 'today/', 'adopt/'])
 
 test('the language of the address goes along to the next page', async ({ page }) => {
   await page.goto('?lang=pt');
-  await page.locator('.top a').nth(3).click();
+  await page.locator('.top a').last().click();
   await page.goto('worlds/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
   await page.goto('worlds/?lang=en');
@@ -149,16 +152,21 @@ test('the language of the address goes along to the next page', async ({ page })
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('the bar leads to the three places, from any page', async ({ page }) => {
+test('the bar leads to its places, from any page', async ({ page }, info) => {
   /** The place is right under the bar, and not behind it. */
   const arrived = (id: string) => expect.poll(() => page.locator(id).evaluate((e) => Math.abs(e.getBoundingClientRect().top - document.querySelector('.top')!.getBoundingClientRect().bottom))).toBeLessThan(1);
   for (const from of ['worlds/', '']) {
     await page.goto(from);
     await page.locator('.top a').nth(2).click();
-    await expect(page).toHaveURL(/\/#projects$/);
-    await arrived('#projects');
+    await expect(page).toHaveURL(/\/findings\/$/);
     await page.goto(from);
-    await page.locator('.top a').nth(3).click();
+    if (info.project.name !== 'phone') { // there the projects are on the home page only
+      await page.locator('.top a').nth(3).click();
+      await expect(page).toHaveURL(/\/#projects$/);
+      await arrived('#projects');
+      await page.goto(from);
+    }
+    await page.locator('.top a').last().click();
     await expect(page).toHaveURL(/\/#help$/);
     await arrived('#help');
   }
@@ -173,20 +181,20 @@ test('the bar leads to the three places, from any page', async ({ page }) => {
 const onScreen = (page: Page) =>
   page.evaluate(() => {
     const { top } = document.querySelector('.parade')!.getBoundingClientRect(); // the bar is above it
-    return [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top - top) < 2)?.id ?? 'between';
+    return [...document.querySelectorAll('.parade>section')].find((s) => Math.abs(s.getBoundingClientRect().top - top) < 2)?.id ?? 'between';
   });
 
 for (const path of PAGES.slice(1)) {
   test(`${path} is a parade: down brings the next example, up brings it back`, async ({ page }) => {
     await page.goto(path);
     await page.waitForSelector(SCENE);
-    const ids = await page.locator('.parade>*').evaluateAll((all) => all.map((s) => s.id));
+    const ids = await page.locator('.parade>section').evaluateAll((all) => all.map((s) => s.id));
     const p = await position(page);
     for (const id of ids.slice(1)) {
       await page.keyboard.press(id === 'end' ? 'Space' : 'ArrowDown');
       await expect.poll(() => onScreen(page)).toBe(id);
       if (id !== 'end') await expect(page.locator(`#${id}`)).toHaveAttribute('data-ready', 'true');
-      expect(page.url()).toContain(`#${id}`);
+      await expect(page).toHaveURL(new RegExp(`/${path}${id === 'end' ? '' : `${id}/`}$`));
     }
     await expect(page.locator('.end .card')).toHaveAttribute('data-ready', 'true');
     await expect(page.locator('.score')).toContainText(/We searched [\d,]+ .*(Candidates|Possible errors):\s\d+.*Confirmed by other people:\s\d+/s);
@@ -234,7 +242,7 @@ test('a finger going up brings the next example and leaves the light alone', asy
   // More than half a screen: on a slow machine a short pull is too slow to count as a flick, and the page goes back
   for (let y = 560; y >= 80; y -= 40) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: finger(y) });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  const second = await page.locator('.parade>*').nth(1).getAttribute('id');
+  const second = await page.locator('.parade>section').nth(1).getAttribute('id');
   await expect.poll(() => onScreen(page)).toBe(second);
   expect(await position(page)).toBe(before);
 });
@@ -257,7 +265,7 @@ test('"just watch" hides the controls and stops when asked', async ({ page }) =>
 });
 
 test('every internal link leads somewhere', async ({ page, request }) => {
-  for (const path of PAGES) {
+  for (const path of EVERY) {
     await page.goto(path);
     const links = await page.locator('a[href^="/"]').evaluateAll((all) => [...new Set(all.map((a) => (a as HTMLAnchorElement).href))]);
     for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
@@ -280,9 +288,10 @@ for (const [width, height] of [[1920, 1080], [1440, 900], [1366, 650], [1280, 60
           const all = [...range.getClientRects()].filter((r) => r.width > 0);
           return { what: el.textContent!.trim(), left: Math.min(...all.map((r) => r.left)), right: Math.max(...all.map((r) => r.right)), top: Math.min(...all.map((r) => r.top)), bottom: Math.max(...all.map((r) => r.bottom)) };
         };
-        return [...document.querySelectorAll('.layer.old :is(.name,h1,.say>p:not(.do),.do a)')].map(box);
+        const share = [...document.querySelectorAll<HTMLElement>('.hero>.share>*')].filter((e) => e.offsetWidth).map((e) => ({ ...box(e), ...e.getBoundingClientRect().toJSON(), what: 'share' }));
+        return [...[...document.querySelectorAll('.layer.old :is(.name,h1,.say>p:not(.do),.do a)')].map(box), ...share];
       });
-      expect(boxes).toHaveLength(5);
+      expect(boxes).toHaveLength(7);
       for (const [i, a] of boxes.entries()) {
         expect(a.left, a.what).toBeGreaterThanOrEqual(0);
         expect(a.right, a.what).toBeLessThanOrEqual(width);

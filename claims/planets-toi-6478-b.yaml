@@ -17,6 +17,10 @@ data:
     retrieved: 2026-12-27
     detail: Period 34.005019 days, orbit 0.1136 au, star of 0.234 solar radii and 3230 K. The first two shadows seen by TESS are 43 periods apart, which is 1462.2 days
 reproduce: uv run python -m planets.check --target "TOI-6478 b"
+checks:
+  - date: 2026-12-29
+    what: 'The row was asked again at NASA, and it still has 0.0003. The period, the orbit and the star were read a second time in the paper, and another program gave 0.34 from the star and the period. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. How the 0.0003 was made is still not known.'
 could_be_wrong:
   - The composite table joins values from different sources and NASA says that a row may not agree with itself. The value may be an accepted limit of the table and not a mistake.
   - ExoFOP may define or round this energy in a way we do not know. The 1462-day year alone would give about 0.0023, not 0.0003, so we do not know how the value was made.

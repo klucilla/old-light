@@ -10,7 +10,8 @@ const queue = JSON.parse(readFileSync(resolve(data, 'queue.json'), 'utf8')) as Q
 const all = [...queue.pieces, ...queue.later], ids = all.map((p) => p.id);
 const server = JSON.parse(readFileSync(resolve(root, 'modules/asteroids/adopt-server/src/pieces.json'), 'utf8')) as string[];
 const LOOKED = ['2018-rm2', '2019-bj5', '2019-ce5', '2019-pj', '2020-rr2', '2020-wa5', '2021-pr2', '2022-ma1', '2024-tb22', '2025-dd1'];
-const FAR = ['2018-ya4', '2019-xc2', '2020-qw2', '2020-wn3', '2021-rj2', '2022-jx7', '2022-tz46', '2023-tf140'];
+/** The eight that went far, and the constellation of the first photo of each one. */
+const FAR = { '2018-ya4': 'Gem', '2019-xc2': 'Ari', '2020-qw2': 'And', '2020-wn3': 'Per', '2021-rj2': 'Aql', '2022-jx7': 'Com', '2022-tz46': 'Gem', '2023-tf140': 'Hya' };
 const FRONT = '2021 RJ2, 2019 OA5, 2018 VN3, 2020 DM4, 2021 CN4, 2018 XC2, 2024 MR, 2025 MA90, 2024 PJ2, 2018 XT2, 2020 NA, 2019 JL3, 2026 BX4'.split(', ');
 
 describe('the real queue of Adopt', () => {
@@ -28,7 +29,7 @@ describe('the real queue of Adopt', () => {
     expect([...server].sort()).toEqual([...ids].sort());
   });
   it('says nothing about what is in the circle', () => {
-    expect([queue.example, ...all].filter((p) => 'far' in p).map((p) => p.id).sort()).toEqual(FAR);
+    expect(Object.fromEntries([queue.example, ...all].filter((p) => 'far' in p).map((p) => [p.id, p.con]))).toEqual(FAR);
     for (const p of all) expect(Object.keys(p).filter((k) => k !== 'far').sort(), p.id).toEqual(['H', 'con', 'days', 'dec', 'found', 'id', 'name', 'ra', 'weights']);
     expect(Object.keys(queue).sort()).toEqual(['example', 'first', 'later', 'looked', 'pieces', 'scale', 'side']);
   });

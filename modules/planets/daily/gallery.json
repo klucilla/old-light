@@ -196,7 +196,7 @@
  },
  "lost-belt": {
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1016b.jpg", "of": 1368, "box": [-20, -160, 1388, 1576]},
-  "after": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_on_2010-06-07_(captured_by_the_Hubble_Space_Telescope).jpg", "of": 1368, "box": [-20, -160, 1388, 1576]},
+  "after": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_on_2010-06-07_(captured_by_the_Hubble_Space_Telescope).jpg", "of": 1368, "box": [-20, -332, 1388, 1748]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1708a.jpg", "of": 2000, "box": [150, -20, 1850, 2020]}
  },
  "mountains-on-the-rings": {
@@ -210,7 +210,7 @@
   "now": {"url": "https://images-assets.nasa.gov/image/PIA23167/PIA23167~orig.jpg", "of": 2328, "box": [1358, 0, 2328, 970]}
  },
  "hot-or-cold": {
-  "before": {"plate": [330.955, -56.822], "taken": "1993-09"},
+  "before": {"plate": [330.895, -56.8025], "taken": "1993-09"},
   "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2421a.jpg", "of": 2160, "box": [180, 180, 1980, 1980]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2421a.jpg", "of": 2160, "box": [330, 500, 1330, 1800]}
  },
@@ -221,12 +221,12 @@
  },
  "lamps-at-sunset": {
   "before": {"url": "https://cdn.eso.org/images/publicationjpg/conjunction-paranal.jpg", "of": 4000, "box": [1500, 200, 3300, 2607]},
-  "after": {"url": "https://cdn.eso.org/images/large/potw1322a.jpg", "of": 3000, "box": [950, 150, 2250, 1850]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1322a.jpg", "of": 3000, "box": [900, 100, 2300, 1560]},
   "now": {"url": "https://cdn.eso.org/images/large/potw1322a.jpg", "of": 3000, "box": [1150, 150, 2050, 850]}
  },
  "sky-in-a-ball": {
   "before": {"url": "https://cdn.eso.org/images/publicationjpg/potw2201a.jpg", "of": 4000, "box": [500, 100, 2300, 2682]},
-  "after": {"url": "https://cdn.eso.org/images/publicationjpg/potw2510b.jpg", "of": 4000, "box": [-40, -500, 4040, 4380]},
+  "after": {"url": "https://cdn.eso.org/images/publicationjpg/potw2510b.jpg", "of": 4000, "box": [-40, -1040, 4040, 4920]},
   "now": {"url": "https://cdn.eso.org/images/publicationjpg/potw2510a.jpg", "of": 4000, "box": [430, 2150, 2930, 3650]}
  }
 }

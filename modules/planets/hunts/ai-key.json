@@ -419,7 +419,7 @@
       "rule": "modules/planets/hunts/daily-rows.md",
       "truth": "not real",
       "who": "this project",
-      "proof": "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The mass and the size come from the model, and the catalog copied both ways well.",
+      "proof": "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The row has the gravity of the light beside the mass and the size of the model.",
       "url": "https://arxiv.org/abs/1405.2932"
     },
     {
@@ -477,7 +477,7 @@
       "rule": "modules/planets/hunts/daily-rows.md",
       "truth": "real",
       "who": "outside",
-      "proof": "After our notice the page of the catalog has a note with the cause: the orbit was worked out from a column of the paper that is in radii of the Sun, not of the star.",
+      "proof": "After our notice the page of the catalog has a note: this orbit comes from the a/R* of Hedges et al. 2019, and the law of Kepler gives another one. The number in the column is still the old one.",
       "url": "https://exoplanet.eu/catalog/k2_43_c--7313/"
     },
     {
@@ -821,7 +821,7 @@
       "rule": "modules/planets/hunts/daily-rows.md",
       "truth": "not real",
       "who": "this project",
-      "proof": "The paper took this number from the shape of the shadow, says itself that it does not fit the star, and gives very oval orbits as the most likely cause. The sum takes a round orbit.",
+      "proof": "The number is the one of the paper, Table 2, from the shape of the shadow. The paper says itself that it does not fit the star, and gives very oval orbits as the most likely cause.",
       "url": "https://arxiv.org/abs/1403.3238"
     }
   ]

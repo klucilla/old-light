@@ -10,11 +10,14 @@ The rule, written before the first draw:
   1 and 2 with the words of a lead, because only those have an answer that is known.
 - **Real:** rows of Exoplanet.eu that the catalog corrected or explained after our notice. At most 2 with the wobble of the star,
   and 1 with radii of the Sun. Left out: K2-168, too small to be a flag, and 11 of the 17 rows with the wobble of the star. The page
-  of those 11 cites their paper with an address that opens another paper, so nobody could check them from the link.
+  of those 11 cites their paper with an address that opens another paper, so nobody could check them from the link. And the
+  cells that the catalog did not touch: LHS 1610 b, TOI-677 b and TOI-2374 b.
 - **Not real:** alarms that a paper explained, 1.5 times away or more, with the paper on arXiv and cited by the catalog for that
   planet. At most 1 for each star and 1 for each reason. Left out: Kepler-62 c and Kepler-953 Ab, because the catalog does not cite
   the paper, and every row where the paper only prints the number, or prints numbers that do not fit each other. There the
-  catalog is right and the number may still be wrong, so the case has no clean answer.
+  catalog is right and the number may still be wrong, so the case has no clean answer. Kepler-445 and Kepler-446 are like that. Also
+  out: TOI-2374, two objects in one row, and three rows of the Open Exoplanet Catalogue that lost the mark of a limit, which is
+  one of our own findings.
 - **One for each star and check,** the largest, as in the daily search. Nothing that the program itself explains.
 - **The draw:** the names in order, shuffled with the seed, and taken in that order while the limits allow, 6 of each kind. The 12 are
   shuffled again. The draw is not repeated.
@@ -67,7 +70,7 @@ def wobble(planet: str, star: str, paper: str, page: str, mas: str) -> Row:
 
 
 def suns(planet: str, star: str, page: str) -> Row:
-    return corrected(planet, star, "orbit", "solar radii", "1907.08244", page, "After our notice the page of the catalog has a note with the cause: the orbit was worked out from a column of the paper that is in radii of the Sun, not of the star.")
+    return corrected(planet, star, "orbit", "solar radii", "1907.08244", page, "After our notice the page of the catalog has a note: this orbit comes from the a/R* of Hedges et al. 2019, and the law of Kepler gives another one. The number in the column is still the old one.")
 
 
 def explained(planet: str, star: str, check: str, group: str, paper: str, proof: str, catalog: str = "EU") -> Row:
@@ -104,10 +107,10 @@ ROWS = (
     explained("GJ 229 Ba", "GJ 229", "mass", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("GJ 229 Bb", "GJ 229", "orbit", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("HD 97334 C", "HD 97334", "orbit", "another body", "1406.1184", "The two brown dwarfs go around each other, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
-    explained("E-592049", "E-592049", "gravity", "model", "2611.34388", "In the paper the gravity comes from the light, and the mass and the size from a model of how brown dwarfs cool. The two ways are apart in the paper itself, and the catalog copied both well."),
-    explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The mass and the size come from the model, and the catalog copied both ways well."),
-    explained("Kepler-210 b", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The paper took this number from the shape of the shadow, says itself that it does not fit the star, and gives very oval orbits as the most likely cause. The sum takes a round orbit.", "NASA"),
-    explained("Kepler-210 c", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The paper took this number from the shape of the shadow, says itself that it does not fit the star, and gives very oval orbits as the most likely cause. The sum takes a round orbit.", "NASA"),
+    explained("E-592049", "E-592049", "gravity", "model", "2611.34388", "In the paper the gravity comes from the light, and the mass and the size from a model of how brown dwarfs cool. The two ways are apart in the paper itself."),
+    explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The row has the gravity of the light beside the mass and the size of the model."),
+    explained("Kepler-210 b", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The number is the one of the paper, Table 2, from the shape of the shadow. The paper says itself that it does not fit the star, and gives very oval orbits as the most likely cause.", "NASA"),
+    explained("Kepler-210 c", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The number is the one of the paper, Table 2, from the shape of the shadow. The paper says itself that it does not fit the star, and gives very oval orbits as the most likely cause.", "NASA"),
     explained("HAT-P-26 b", "HAT-P-26", "temperature", "heat of the air", "2303.03610", "The paper reads 590 K in the light that crosses the air of the planet. It is not the average heat that comes from the star."),
 )  # fmt: skip
 

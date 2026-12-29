@@ -93,9 +93,15 @@ Even "confirmed by the service" would not say that the light is not a flaw of th
 - `zfps-sent.json` keeps the date and the places of each request. While 90 days have not passed, the program refuses any request with one of those places
 - The results are written here whatever they are. If this rule has to change after we see a number, the change and its reason are written here, and the first result stays
 
-## Not looked at yet
+## What the public alerts already say
 
-The public ZTF alerts of recent years may carry measurements of the same kind, made by the ZTF team for the 30 days before each alert. We never asked for them for these eight. We will, after the commit of this rule, because they belong to "is it already known?". What they say goes below, and does not change the rule.
+Asked to ALeRCE on 29 December 2026, after the commit of the rule above. The rule did not change.
+
+The ZTF alerts of recent years carry measurements of the same kind, made by the ZTF team for the 30 days before each alert.
+
+- **SN 2024jz:** the alert of 5 January 2024 brings one of our five photos, 20240102564572. On our scale it says 171 ± 66, and we say 152 ± 27. The brightness agrees. The signal there is 2.6 times the error, and ours is 5.4
+- In that photo `scisigpix` is **44.3**, and the rule only uses photos up to 25, the limit of the guide. The five photos are of the same 15 minutes, so the other four are probably like this one. **The most likely answer for SN 2024jz is therefore "not checked"**, and then it stays out of the message and of the stories. We do not raise the limit to help it
+- SN 2022acfz and SN 2024ahv have such measurements only from later days. SN 2022ubg, SN 2021bhd, SN 2020xqj, SN 2021qvv and SN 2021smj have none
 
 ## Before sending
 

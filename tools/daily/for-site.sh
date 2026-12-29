@@ -8,4 +8,4 @@ for branch in daily daily-photos; do
   mkdir -p "$here/$branch"
   git fetch -q --depth=1 origin "refs/heads/$branch" && git archive FETCH_HEAD | tar -x -C "$here/$branch" || echo "::warning::no branch $branch, so the site has no daily stories yet"
 done
-python3 tools/daily/robot.py site --state "$here/daily" --photos "$here/daily-photos" --out site/public/daily || echo "::warning::the daily stories stay out of this build"
+uv run --no-project --with pillow==13.0.0 python tools/daily/robot.py site --state "$here/daily" --photos "$here/daily-photos" --out site/public/daily || echo "::warning::the daily stories stay out of this build"

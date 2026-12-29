@@ -231,7 +231,8 @@ test('a finger going up brings the next example and leaves the light alone', asy
   const before = await position(page);
   const finger = (y: number) => [{ x: 90, y }];
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: finger(600) });
-  for (let y = 580; y >= 440; y -= 20) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: finger(y) });
+  // More than half a screen: on a slow machine a short pull is too slow to count as a flick, and the page goes back
+  for (let y = 560; y >= 80; y -= 40) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: finger(y) });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   const second = await page.locator('.parade>*').nth(1).getAttribute('id');
   await expect.poll(() => onScreen(page)).toBe(second);

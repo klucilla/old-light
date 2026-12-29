@@ -23,13 +23,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 import night  # noqa: E402
+import opens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = ("planets", "witness", "stars", "asteroids", "worlds")
 NIGHT = "night"  # not a project: the whole night of photos that opened today. Its collector is night.py
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
+AGAIN = dt.timedelta(hours=5)  # a project that told its story is asked again after this
 PATIENCE = 12 * 60  # seconds for one collector
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
+NEWS = 30  # days that a story of the robot stays in the deck of its project
 FRESH = 30  # days: how old the photo of "now" may be in a new story
 NOTHING_NEW = 3
 
@@ -207,16 +210,32 @@ def shelf(project: str) -> Path:
     return ROOT / "modules" / project / "daily" / "archive"
 
 
+def calendar(state: Path, now: dt.datetime) -> dict:
+    """What opens each project on each day. If it cannot be made, the old one stays, and the news of the day go out all the same."""
+    try:
+        return opens.calendar(state, opens.today(now))
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        print(f"::warning::the calendar stays as it was: {type(e).__name__} {e}", file=sys.stderr)
+        return load(state / "opens.json", {})
+
+
+def stale(read: str | None, now: dt.datetime) -> bool:
+    """A project that told its story is asked again after a while: the page says when the robot last looked."""
+    return not read or now - dt.datetime.fromisoformat(read) >= AGAIN
+
+
 def plan(state: Path, now: dt.datetime) -> dict:
     day = f"{now:%Y-%m-%d}"
+    turned = calendar(state, now) != load(state / "opens.json", {})
     if now.hour < WAKES:
-        return {"projects": [], "publish": False}
-    owe = [p for p in PROJECTS if not kept(state, day, p).is_file()]
+        return {"projects": [], "publish": turned}
+    read = load(state / "index.json", {"projects": {}})["projects"]
+    owe = [p for p in PROJECTS if not kept(state, day, p).is_file() or stale(read.get(p, {}).get("read"), now)]
     collect = [p for p in owe if (ROOT / "modules" / p / p / "daily.py").is_file()]
     if not night_file(state, night.newest(now)).is_file():
         collect.append(NIGHT)
-    old = [p for p in owe if now.hour >= LAST_CALL and shelf(p).is_dir()]
-    return {"projects": collect, "publish": bool(collect or old)}
+    old = [p for p in PROJECTS if now.hour >= LAST_CALL and shelf(p).is_dir() and not kept(state, day, p).is_file()]
+    return {"projects": collect, "publish": bool(collect or old or turned)}
 
 
 # ---------------------------------------------------------------- collecting: one project, on its own machine
@@ -270,6 +289,9 @@ def from_archive(state: Path, photos: Path, project: str, day: str) -> str | Non
     used = load(used_file, {})
     names = sorted(f.name for f in shelf(project).iterdir() if (f / "story.json").is_file()) if shelf(project).is_dir() else []
     done = [n for n in used.get(project, []) if n in names]
+    # The one that opens the page of the project today goes first, so that both pages tell the same. The ones of the next days go last
+    opens_on = {n.removeprefix("archive/"): d for d, n in load(state / "opens.json", {}).get(project, {}).items() if d >= day}
+    names.sort(key=lambda n: (opens_on.get(n) != day, n in opens_on))
     for again in (False, True):  # once the list is over, it starts again
         for name in names:
             if name in done and not again:
@@ -359,8 +381,9 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
     for file in sorted([*results.glob("result.json"), *results.glob("*/result.json")]):
         r = json.loads(file.read_text(encoding="utf-8"))
         project, folder = r["project"], file.parent
-        if project not in (*PROJECTS, NIGHT) or r["day"] != day or (project != NIGHT and kept(state, day, project).is_file()):
+        if project not in (*PROJECTS, NIGHT) or r["day"] != day:
             continue
+        told = project != NIGHT and load(kept(state, day, project), {}).get("kind")
         line = index["projects"].setdefault(project, {"day": None, "read": None})
         line["problem"] = None
         try:
@@ -373,7 +396,12 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
                 line["day"] = n["night"]
             elif r["code"] == 0:
                 story = check(folder / "out", day)
-                need(story["photos"][2]["file"] not in told_before(state, project), "now: this photo was already shown")
+                again = story["photos"][2]["file"] in told_before(state, project)
+                if told == "new":  # one a day. What came later is told tomorrow, so its tables are not kept
+                    line["read"] = index["last"] = r["at"]
+                    report[project] = "nothing new yet" if again else "one more, for tomorrow"
+                    continue
+                need(not again, "now: this photo was already shown")
                 take(state, photos, folder / "out", project, day, {"day": day, "project": project, "kind": "new", **story})
                 line["day"] = day
             report[project] = "new" if r["code"] == 0 else "nothing new yet"
@@ -390,6 +418,7 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
                 index["projects"].setdefault(project, {"day": None, "read": None, "problem": None})["day"] = day
                 report[project] = f"{report.get(project, 'no collector')}; from the archive: {name}"
     save(state / "index.json", index)
+    save(state / "opens.json", calendar(state, now))
     return report
 
 
@@ -429,7 +458,49 @@ def rewrite_photos(state: Path, photos: Path, repo: Path, old: str | None) -> st
 
 # ---------------------------------------------------------------- the site: one small file per day, and the photos
 
-def for_site(state: Path, photos: Path, out: Path) -> int:
+def key(question: dict) -> str:
+    """What the device of the visitor keeps: two stories with the same question are the same story for who has seen one."""
+    return hashlib.sha256(question["pt"].strip().lower().encode()).hexdigest()[:8]
+
+
+def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict:
+    """The page of a project: what opens each day, and every story in the order of the deck, news first. The plan is only read here."""
+    scenes = ROOT / "site/src/scenes" / project / "examples"
+    stories = {}
+    for name in opens.ready(project):
+        kind, short = name.split("/")
+        if kind == "example":
+            stories[name] = {"key": key(json.loads((scenes / f"{short}.json").read_text(encoding="utf-8"))["phrase"])}
+            continue
+        try:
+            story = check(shelf(project) / short)
+        except Refused as e:
+            print(f"::warning::{project}, archive {short}: {e}")
+            continue
+        raw = json.loads((shelf(project) / short / "story.json").read_text(encoding="utf-8"))
+        for p, file in zip(story["photos"], raw["photos"]):
+            shutil.copyfile(shelf(project) / short / file["file"], out / "photos" / p["file"])
+        stories[name] = {"key": key(story["question"]), "project": project, "kind": "archive", "name": short, **story}
+    news, asked = {}, {s["key"] for s in stories.values()}
+    since = f"{dt.date.fromisoformat(today) - dt.timedelta(days=NEWS)}"
+    for file in sorted(state.glob(f"stories/*/{project}.json"), reverse=True):
+        story = json.loads(file.read_text(encoding="utf-8"))
+        if story["kind"] != "new" or file.parent.name < since or key(story["question"]) in asked:
+            continue
+        if all((photos / p["file"]).is_file() for p in story["photos"]):
+            asked.add(key(story["question"]))
+            news[f"day/{file.parent.name}"] = {"key": key(story["question"]), **story}
+    plan = load(state / "opens.json", {}).get(project, {})
+    yesterday = f"{dt.date.fromisoformat(today) - dt.timedelta(days=1)}"
+    return {
+        "opens": {d: n for d, n in plan.items() if d >= yesterday and n in stories},
+        "hold": opens.held(list(stories)),
+        "order": [*news, *opens.spread(list(stories), opens.ideas(project))],
+        "stories": news | stories,
+    }
+
+
+def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
     """What the site copies. A file that does not open is left out: a bad day never stops the site."""
     shutil.rmtree(out, ignore_errors=True)
     days = {}
@@ -457,7 +528,16 @@ def for_site(state: Path, photos: Path, out: Path) -> int:
         save(out / f"{day}.json", {"day": day, "stories": [stories[p] for p in PROJECTS if p in stories], "night": nights.get(day)})
     if days:
         index = load(state / "index.json", {})
-        save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True)})
+        news = {p: day for day, stories in sorted(days.items()) for p, s in stories.items() if s.get("kind") == "new"}  # the last day with news of each one
+        save(out / "index.json", {"last": index.get("last"), "projects": index.get("projects", {}), "days": sorted(days, reverse=True), "news": news})
+    (out / "photos").mkdir(parents=True, exist_ok=True)
+    for project in PROJECTS:
+        try:
+            file = out / "deck" / f"{project}.json"
+            file.parent.mkdir(exist_ok=True)
+            file.write_text(json.dumps(deck(state, photos, out, project, opens.today(now)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        except (Refused, OSError, ValueError, KeyError, TypeError) as e:  # its page then shows the examples, as before
+            print(f"::warning::the deck of {project}: {type(e).__name__} {e}")
     return len(days)
 
 
@@ -484,7 +564,7 @@ def main() -> int:
     elif a.step == "photos":
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
     elif a.step == "site":
-        print(f"{for_site(a.state, a.photos, a.out)} days for the site")
+        print(f"{for_site(a.state, a.photos, a.out, a.now)} days for the site")
     elif a.step == "shelf":
         found = stock()
         for project, x in found.items():

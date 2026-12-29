@@ -5,7 +5,9 @@ import { inside, nightHtml, openAt } from '../../src/today/night.ts';
 import { dayName, daysHtml, inOrder, storyHtml, type Day, type Story } from '../../src/today/story.ts';
 
 vi.stubGlobal('matchMedia', () => ({ matches: false }));
-const { collectedWords, isToday } = await import('../../src/today/today.ts');
+vi.stubGlobal('location', new URL('http://localhost/'));
+const { isToday } = await import('../../src/today/today.ts');
+const { collectedWords, newsOf } = await import('../../src/shared/fresh.ts');
 
 const read = <T>(name: string) => JSON.parse(readFileSync(resolve(import.meta.dirname, '../daily', `${name}.json`), 'utf8')) as T;
 const first = read<Day>('2026-12-29'), second = read<Day>('2026-12-28');
@@ -49,6 +51,21 @@ describe('the clock of the robot', () => {
     const { late, text } = collectedWords(last, new Date('2026-12-29T21:01:00Z'));
     expect(late).toBe(true);
     expect(text.pt).toMatch(/^O robô não traz nada desde 28 de dezembro/);
+  });
+  it('says how long ago it looked, with the hour', () => {
+    const said = (now: string) => collectedWords('2026-12-29T14:31:00Z', new Date(now)).text;
+    expect(said('2026-12-29T14:31:20Z')).toEqual({ en: 'Updated just now.', pt: 'Atualizado agora mesmo.' });
+    expect(said('2026-12-29T14:32:00Z').pt).toMatch(/^Atualizado há 1 minuto, às \d\d:\d\d\.$/);
+    expect(said('2026-12-29T15:30:00Z').en).toMatch(/^Updated 59 minutes ago, at /);
+    expect(said('2026-12-29T15:31:00Z').en).toMatch(/^Updated 1 hour ago, at /);
+    expect(said('2026-12-29T16:59:00Z').pt).toMatch(/^Atualizado há 2 horas, às /);
+    expect(said('2026-12-29T14:00:00Z').pt).toBe('Atualizado agora mesmo.'); // the clock of the visitor may be behind
+  });
+  it('knows what is news for each page', () => {
+    const index = { last: null, days: ['2026-12-29'], news: { stars: '2026-12-29', worlds: '2026-12-28' } };
+    expect(newsOf(index, 'worlds')).toBe('2026-12-28');
+    expect(newsOf(index, 'witness')).toBe('');
+    expect(newsOf(index)).not.toBe(newsOf({ ...index, news: { ...index.news, worlds: '2026-12-29' } }));
   });
   it('says "today" only on that day', () => {
     expect(isToday('2026-12-29', new Date('2026-12-29T12:00:00Z'))).toBe(true);

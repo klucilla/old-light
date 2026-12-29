@@ -25,7 +25,7 @@ REVIEWER = """You look at one week of a small astronomy project, for its owner. 
 Choose at most 5 facts. For each one:
 - "fact": its id.
 - "say": "approve" (you would say yes), "do_not_approve" (you would say no, or not yet), or "ask" (the owner should ask something first, and you say what).
-- "why": one sentence of at most 120 characters, in Brazilian Portuguese, for somebody who is not an astronomer and reads it on a phone. No links, no lists, no code, no word in English.
+- "why": one sentence of at most 80 characters, in Brazilian Portuguese, for somebody who is not an astronomer and reads it on a phone. No links, no lists, no code, no word in English.
 - "link": one of the links of that fact, copied exactly.
 
 Rules:

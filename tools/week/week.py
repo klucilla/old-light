@@ -39,6 +39,7 @@ DOUBT = {  # why a lead may be wrong, while nobody has looked at it
     "asteroids": "Pode ser só o ruído das fotos somadas.",
     "worlds": "Pode ser só o Sol em outro ângulo, e não uma mudança.",
 }
+SAID = {"LROC team": "a equipe da câmera LROC, da Lua"}  # who gets a message, when its name is not the name of a catalog
 ROBOTS = {"site": "A publicação do site", "daily": "A coleta do dia", "catalog-diary": "O diário dos catálogos", "doubts": "O aviso das contestações", "clock": "O relógio dos robôs", "week": "O aviso da semana",
           "draft": "O rascunho do Zenodo", "ai-key": "O exame da IA"}
 SESSIONS = {"luz-0": "a montagem", "luz-1": "Planetas", "luz-2": "Testemunha", "luz-3": "Estrelas", "luz-4": "Asteroides", "luz-5": "Mundos"}
@@ -195,19 +196,20 @@ def of_robot(state: Path, now: dt.datetime) -> tuple[list[dict], list[dict]]:
 def of_the_outbox(now: dt.datetime, root: Path = ROOT) -> list[dict]:
     out, called = [], names(root, "README.pt-BR.md")
     for m in outbox.messages(root):
+        to = SAID.get(m["to"], m["to"])
         links, claims = [f"{REPO}/blob/main/{m['file']}"], m.get("claims") or []
         about = m.get("about") or (f"\"{called[claims[0]]}\"" if len(claims) == 1 and claims[0] in called else f"{len(claims)} dos nossos achados" if claims else "um achado")
         if m["state"] == "ready":
-            out.append({"kind": "message", "text": f"Mensagem pronta para {m['to']}, sobre {about}.", "links": links, "yours": True,
-                        "ask": {"title": f"Mensagem para {m['to']}", "saw": f"Está pronta. É sobre {about}.", "doubt": m.get("doubt") or "O que pode estar errado está escrito na própria mensagem.",
+            out.append({"kind": "message", "text": f"Mensagem pronta para {to}, sobre {about}.", "links": links, "yours": True,
+                        "ask": {"title": f"Mensagem para {to}", "saw": f"Está pronta. É sobre {about}.", "doubt": m.get("doubt") or "O que pode estar errado está escrito na própria mensagem.",
                                 "yes": "uma sessão relê cada linha no dia, e você envia com a sua conta."}})
         elif m["state"] in outbox.GONE:
             word = {"sent": "sem resposta ainda", "answered": "respondida, e ainda sem a correção", "corrected": "e o catálogo já corrigiu uma parte"}[m["state"]]
-            out.append({"kind": "outside", "text": f"{m['to']}, sobre {about}: enviada {days((now.astimezone(BRASILIA).date() - dt.date.fromisoformat(m['sent'])).days)}, {word}.", "links": links, "yours": False})
+            out.append({"kind": "outside", "text": f"{to}, sobre {about}: enviada {days((now.astimezone(BRASILIA).date() - dt.date.fromisoformat(m['sent'])).days)}, {word}.", "links": links, "yours": False})
         else:
             who = m.get("depends", "")
-            who = f"você: {who.removeprefix('dono: ')}, quando der. Este aviso só lembra, e não pede" if who.startswith("dono: ") else plain(who)
-            out.append({"kind": "waiting", "text": f"Para {m['to']}, sobre {about}. Falta: {plain(m.get('missing') or '')}. Quem resolve: {who}.", "links": links, "yours": False})
+            who = f"você, quando der: {who.removeprefix('dono: ')}. Este aviso só lembra, e não pede" if who.startswith("dono: ") else plain(who)
+            out.append({"kind": "waiting", "text": f"Para {to}, sobre {about}. Falta: {plain(m.get('missing') or '')}. Agora depende de {who}.", "links": links, "yours": False})
     return out
 
 
@@ -276,11 +278,11 @@ def opinion(x: dict, said: dict | None) -> tuple[str, str]:
         # what the code says of an answer that it threw out is in English, and full of names of fields
         return doubt, "a resposta dela não passou na conferência do código." if "said" in one or one["why_not"].startswith("the answer") else f"não opinou: {safe(one['why_not'], 120)}."
     if one["verdict"] != "falls":
-        return doubt, f"{'procurou um erro nosso e não achou' if one['verdict'] == 'stands' else 'não soube dizer'}. {brief(one)}"
+        return doubt, f"{'não achou erro nosso' if one['verdict'] == 'stands' else 'não soube dizer'}. {brief(one)}"
     if not two or two["why_not"]:
         return brief(one), "a primeira acha que cai, e a segunda não respondeu."
     if two["verdict"] == "falls":
-        return brief(two), "as duas acham que cai, por isso. **Sugestão: não.**"
+        return brief(two), "as duas acham que cai, pelo motivo acima. **Sugestão: não.**"
     return brief(one), f"a primeira acha que cai, e a segunda não. {brief(two)}"
 
 

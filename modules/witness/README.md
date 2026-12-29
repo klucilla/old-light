@@ -6,11 +6,11 @@ Who photographed the explosion without knowing? Given an explosion, this module 
 
 | Hunt | Searched | Candidates | Rule and result | Everything we searched |
 | --- | --- | --- | --- | --- |
-| 1. Public ZTF photos from before the first record | 50 supernovas | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
+| 1. Public ZTF photos from before the first record | 50 supernovas. 8 of them have no photo in the 30 days, and one more has no usable photo | 3 | [Rule](hunts/nearby-supernovas.md) | [One line per supernova](hunts/nearby-supernovas-results.csv), [every photo](hunts/nearby-supernovas-photos.csv), [what was already known](hunts/nearby-supernovas-known.csv) |
 | 2. Films of the TESS satellite that end just before the first record | 29 of 113. The other 84 films are blind, because of scattered light. SN 2020cxd was already one of the 50 | 0. The films show 6 supernovas before their first record, all already published | [Rule](hunts/tess-films.md) | [One line per supernova](hunts/tess-films-results.csv), [the false alarms](hunts/tess-films-controls.csv), [the list](hunts/tess-films-list.csv) |
-| 3. Public ZTF photos of supernovas that another telescope recorded first | None yet. The list has 123, out of the next 250 nearest. No photo of them has been opened | Not searched yet | [Rule](hunts/nearby-supernovas-2.md) | [The list](hunts/nearby-supernovas-2-list.csv) |
+| 3. Public ZTF photos of supernovas that another telescope recorded first | 123 supernovas. 34 of them have no photo in the 30 days | 5, one of them weak | [Rule and result](hunts/nearby-supernovas-2.md) | [One line per supernova](hunts/nearby-supernovas-2-results.csv), [every photo](hunts/nearby-supernovas-2-photos.csv), [what was already known](hunts/nearby-supernovas-2-known.csv), [the list](hunts/nearby-supernovas-2-list.csv) |
 
-Each rule had its own commit before we looked. Searched in all: 78 supernovas. Confirmed by other people so far: 0.
+Each rule had its own commit before we looked. Searched in all: 201 supernovas. 42 of them had no photo in the period: 8 of hunt 1 and 34 of hunt 3. Confirmed by other people so far: 0.
 
 ## Answer key: SN 2023ixf
 
@@ -89,6 +89,9 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 - Swift X-rays, cited as they ask by HEASARC. This research has made use of data and/or software provided by the High Energy Astrophysics Science Archive Research Center (HEASARC), which is a service of the Astrophysics Science Division at NASA/GSFC.
 - Color photos of NGC 5253, NGC 2770 and NGC 6395: [Legacy Surveys / D. Lang (Perimeter Institute)](https://www.legacysurvey.org/acknowledgment/)
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
+- The list of hunts 1 and 3: the [ZTF Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php). [Fremling et al. 2020](https://doi.org/10.3847/1538-4357/ab8943), [Perley et al. 2020](https://doi.org/10.3847/1538-4357/abbd98) and [Rehemtulla et al. 2024](https://doi.org/10.3847/1538-4357/ad5666)
+- The first record of each supernova: the [Transient Name Server](https://www.wis-tns.org/), the official list of the International Astronomical Union, and the notes of ATLAS in it
+- Public ZTF alerts: [ALeRCE](https://alerce.science/), [Förster et al. 2021](https://doi.org/10.3847/1538-3881/abe9bc). Known asteroids: [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), of the IMCCE. Papers: [ADS](https://ui.adsabs.harvard.edu/). ATLAS measurements of two supernovas: [MSF-91bg](https://github.com/mekhi-woods/MSF-91bg)
 - Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/), [ESO](https://www.eso.org/public/copyright/), [NOIRLab](https://noirlab.edu/public/copyright/) and [Spitzer](https://www.spitzer.caltech.edu/page/image-use-policy), whose photos came from the [image library of NASA](https://images.nasa.gov/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
 
 The 54 ObsTAP archives only answered whether they have a photo. Nothing from them is shown.

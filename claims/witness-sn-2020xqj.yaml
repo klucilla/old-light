@@ -1,0 +1,32 @@
+id: witness-sn-2020xqj
+module: witness
+status: candidate
+date: 2026-12-29
+claim: >-
+  Three public ZTF photos show SN 2020xqj 28 hours before the first detection in the Transient Name Server.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-29
+    detail: >-
+      ztf_20201017519931_000671_zr_c02_o_q3, 2020-10-17 12:28 UTC, magnitude 16.90 in r, 90.6 times the noise. Also exposures 20201017524688 and 20201017529444, 7 and 14 minutes later
+  - source: Transient Name Server, page of SN 2020xqj
+    url: https://www.wis-tns.org/object/2020xqj
+    retrieved: 2026-12-28
+    detail: First detection on 2020-10-18 16:35:02 UTC, by Gaia
+reproduce: uv run python -X utf8 -m witness.hunt3 judge
+checks:
+  - date: 2026-12-29
+    what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
+    limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+could_be_wrong:
+  - >-
+    The three photos are from the same 14 minutes, so they are one look at the sky, and nothing on other nights supports them. The star does not move between them
+  - >-
+    The TNS page has an empty photo of Gaia, limit 21.5, on 2020-10-18 at 12:21 UTC, a day after ours and four hours before Gaia's own detection at 17.1. The two photos of Gaia do not agree with each other, and we don't know why
+  - >-
+    The Open Supernova Catalog has a point at MJD 59139.5, magnitude 17.1, half an hour before our first photo, with no filter and no telescope. We read it as the day of the discovery written half a day early, because three other supernovas have the same kind of point. If it were a measurement, it would be older than ours
+  - >-
+    These photos are not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
+  - >-
+    Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

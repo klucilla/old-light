@@ -1,0 +1,32 @@
+id: witness-sn-2022acfz
+module: witness
+status: candidate
+date: 2026-12-29
+claim: >-
+  A public ZTF photo shows SN 2022acfz 2.0 hours before the first detection in the Transient Name Server.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-29
+    detail: >-
+      ztf_20221130392917_000663_zi_c16_o_q4, 2022-11-30 09:25 UTC, magnitude 18.11 in i, 16.0 times the noise
+  - source: Transient Name Server, page of SN 2022acfz
+    url: https://www.wis-tns.org/object/2022acfz
+    retrieved: 2026-12-28
+    detail: First detection on 2022-11-30 11:24:44 UTC, by ATLAS
+reproduce: uv run python -X utf8 -m witness.hunt3 judge
+checks:
+  - date: 2026-12-29
+    what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
+    limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+could_be_wrong:
+  - >-
+    It is a single photo. A second archive with a photo of those hours would test it
+  - >-
+    A slow asteroid that is on no list could sit there by chance. SkyBoT knows none within 10 arcseconds
+  - >-
+    The spot is close to the core of the galaxy, where the subtraction can fail. The other usable photos show nothing there
+  - >-
+    This photo is not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
+  - >-
+    Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

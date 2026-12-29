@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016-02-03",
+   "phrase": {
+    "en": "The nickname of this one is Flying Saucer.",
+    "pt": "O apelido deste é Disco Voador."
+   },
+   "alt": {
+    "en": "Two small glowing plates, orange and white, with a dark band between them.",
+    "pt": "Dois pratinhos brilhantes, laranja e branco, com uma faixa escura no meio."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso1604a/",
+    "credit": "Digitized Sky Survey 2/NASA/ESA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-04-03",
+   "phrase": {
+    "en": "Another one, with red smoke all around.",
+    "pt": "Outro, com uma fumaça vermelha em volta."
+   },
+   "alt": {
+    "en": "A thin bright disk with red and blue mist above and below.",
+    "pt": "Um disco fino e brilhante, com névoa vermelha e azul em cima e embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/potm2603a/",
+    "credit": "ESA/Webb, NASA & CSA, ESA/Hubble, ALMA (ESO/NAOJ/NRAO), G. Duchêne, M. Villenave"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-04-03",
+   "phrase": {
+    "en": "And this one has a tip, like a real spinning top!",
+    "pt": "E este tem até ponta, como um pião de verdade!"
+   },
+   "alt": {
+    "en": "A colorful spinning top of light, with a thin blue line going up and down.",
+    "pt": "Um pião de luz colorido, com uma linha azul fina para cima e para baixo."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/potm2603a/",
+    "credit": "ESA/Webb, NASA & CSA, ESA/Hubble, ALMA (ESO/NAOJ/NRAO), G. Duchêne, M. Villenave"
+   }
+  }
+ ],
+ "question": {
+  "en": "What spinning top of light is this in space?",
+  "pt": "Que pião de luz é este no espaço?"
+ },
+ "how": [
+  {
+   "en": "It is a baby star with a big disk of dust around it, seen from the side. The disk hides the star, as a plate held in front of a lamp. We see only the light that escapes above and below.",
+   "pt": "É uma estrela bebê com um disco grande de poeira em volta, visto de lado. O disco esconde a estrela, como um prato na frente de uma lâmpada. A gente só vê a luz que escapa por cima e por baixo."
+  },
+  {
+   "en": "In this dust, planets can be born: the grains stick together and grow. The Earth was born like this too, around the Sun, a very long time ago. The blue tip is a jet that leaves the star, up and down. This top is about 450 light-years from here.",
+   "pt": "Nesta poeira podem nascer planetas: os grãos grudam uns nos outros e crescem. A Terra também nasceu assim, em volta do Sol, há muito tempo. A ponta azul é um jato que sai da estrela, para cima e para baixo. Este pião está a uns 450 anos-luz daqui."
+  },
+  {
+   "en": "The photos are real, and they show three different stars. They have light that our eyes do not see, and the colors were chosen. The last two join photos of Webb and Hubble. The dates are the days they were shown. We only cut them. License of the photos: CC BY 4.0.",
+   "pt": "As fotos são reais e mostram três estrelas diferentes. Elas têm luz que os nossos olhos não veem, e as cores foram escolhidas. As duas últimas juntam fotos do Webb e do Hubble. As datas são os dias em que elas foram mostradas. Nós só cortamos. Licença das fotos: CC BY 4.0."
+  }
+ ]
+}

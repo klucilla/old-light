@@ -148,6 +148,8 @@ test.describe('without movement', () => {
     await look(page);
     await press(page, 'yes');
     await expect(page.locator('.places')).toContainText('Você já olhou 3 lugares do céu', { useInnerText: true });
+    await page.setViewportSize({ width: 320, height: 568 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect(await page.locator('.places canvas').evaluate((c: HTMLCanvasElement) => c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data.some((v) => v > 0))).toBe(true);
   });
 

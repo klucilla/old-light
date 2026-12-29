@@ -85,7 +85,7 @@ O código do GitHub e o que a Anthropic devolve só existem na memória do progr
 
 **O caso que roda antes dos outros (29/12/2026, 16h31 UTC).** SN 2020uxz, um verdadeiro. Os dois modelos disseram "fica de pé", por US$ 0,11. O caminho sem chave funcionou. Um erro do workflow: o GitHub não guardou o arquivo com as razões, porque o endereço dele tinha `..`. Consertado, sem mudar nada do que a IA recebe. O conserto dos números curtos, acima, é de antes: o commit `1e3e604` é das 16h31m05s, e a primeira chamada foi depois.
 
-**A primeira rodada (29/12/2026).** Os 20 casos, com o mesmo pedido do começo ao fim, em três execuções que não repetiram nenhum: o caso 1, os casos 2 a 5 e os casos 6 a 20. Nenhum artigo faltou. **Custou US$ 4,80**, ou US$ 0,24 por caso. As respostas inteiras, sem as citações, estão em [ai-check-2026-12-29.json](ai-check-2026-12-29.json).
+**A primeira rodada (29/12/2026).** Os 20 casos, em três execuções que não repetiram nenhum: o caso 1, os casos 2 a 5 e os casos 6 a 20. O caso 1 rodou antes do conserto dos números curtos entrar na `main`. Ele não tem artigo, e o texto dele é igual, letra por letra, antes e depois. Nenhum artigo faltou. **Custou US$ 4,80**, ou US$ 0,24 por caso. As respostas inteiras, sem as citações, estão em [ai-check-2026-12-29.json](ai-check-2026-12-29.json).
 
 | | Opus | Sonnet | Os dois juntos |
 | --- | ---: | ---: | ---: |
@@ -121,10 +121,12 @@ O código do GitHub e o que a Anthropic devolve só existem na memória do progr
 
 Entre os 6 que a regra de hoje marcaria, 5 verdadeiros e 1 falso: 4 verdadeiros ficaram, 1 sumiria, e o falso caiu.
 
-**Por que três verdadeiros caíram.** Os dois modelos leram certo e acharam o erro nos três. O que falhou foi a nossa definição de pista verdadeira, em `MEANS`:
+**O mais grave é a TOI-2379 b.** A regra de hoje marca essa linha, e o catálogo corrigiu o número depois do nosso aviso. Com a conferência ligada, um achado de verdade teria sumido sem ninguém olhar.
+
+**Por que três verdadeiros caíram.** Esta é a nossa leitura, feita depois de ver as respostas, e não muda a nota. Os dois modelos leram certo e apontaram o erro nos três. O que falhou foi a nossa definição de pista verdadeira, em `MEANS`:
 
 - **TOI-2379 b.** A massa da lista está certa, e o erro está na velocidade: 10002 m/s, quando o artigo diz 1002,5. Os dois modelos escreveram isso, e o Sonnet pediu que a velocidade fosse conferida. Mas a definição manda derrubar quando "é o outro número que está errado".
-- **K2-43 c e K2-198 b.** O número da lista vem mesmo do artigo, e o deslize está no artigo. A definição só chama de verdadeiro o número que é diferente do da fonte. Os dois casos estavam na lista dos discutíveis, escrita antes.
+- **K2-43 c e K2-198 b.** O número da lista vem mesmo do artigo, e o deslize está no artigo. A definição só chama de verdadeiro o número que é diferente do da fonte. A sessão de Planetas avisou disso antes da rodada e sugeriu mudar a definição. A luz-0-maestro manteve o texto e só anotou os dois como discutíveis. A TOI-2379 b ninguém previu.
 
 **As quatro respostas recusadas** diziam "cai", e estavam certas. Uma escreveu 993,7 no lugar de 993,700896; outra, 6,4 no lugar do número completo; as duas da RIK 72 b citaram uma linha de PDF que tem uma letra quebrada. O código errou para o lado seguro: na dúvida, a pista fica.
 
@@ -136,5 +138,5 @@ Ainda não aprovada, e nada disto está no programa.
 
 1. **Mudar a definição de Planetas.** A pista é a linha, e não só um número dela. Ela cai apenas se todos os números da linha estiverem certos e uma razão comum explicar a diferença. Se outro número da linha estiver errado, ou se o deslize estiver no artigo, ela fica de pé, e a resposta diz qual é o número.
 2. **Consertar as recusas.** Aceitar um número arredondado do que está no texto, e uma citação de PDF que só difere em uma letra quebrada.
-3. **Casos novos.** Os 16 de Planetas já foram vistos com as respostas, então repetir só com eles não prova nada. A rodada precisa de casos que nenhum modelo viu, sorteados antes, com a mesma barra. Os antigos rodam de novo ao lado, só para comparar.
+3. **Casos novos.** Os 16 de Planetas já foram vistos com as respostas, então repetir só com eles não prova nada. A rodada precisa de casos que nenhum modelo viu, sorteados antes, com a mesma barra. Os antigos rodam de novo ao lado, só para comparar. **Ainda não sabemos se há casos novos em número bastante:** a sessão de Planetas está contando, e a Testemunha não tem outra noite verdadeira sobrando.
 4. **Dinheiro.** Pelo custo desta, uns US$ 5 para cada 20 casos. O teto de US$ 20 do gabarito ainda tem US$ 15,20.

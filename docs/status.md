@@ -20,12 +20,12 @@ Rules and contract in `docs/daily-search.md`. A program only gives leads: it nev
 | planets | On. The first day only kept the copy of the three catalogs, so it looked at 0 rows | 0.3 to 1.2 a month. It does not see an old number that stayed after an erratum (0 of 14) |
 | witness | On main. The first real night was searched on our computer: 8 places, 0 leads | 0 in 2,937 empty places, so 0.6 a month at the worst |
 | asteroids | Written and tested, not on yet. It waits for one test with the archive of the photos | 1 in 1,000 |
-| stars | On main since the afternoon, with no run of the robot yet. The first real night was searched on our computer: 7 stars, 0 leads | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
-| worlds | Written and tested on old pairs of photos, and off: too many leads. A second rule comes next | |
+| stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
+| worlds | Written and off: it failed one of its own tests. A second rule comes next | 0.7 to 1.1 a week, and the limit is 1. In the practice test 3 of 10 leads were false, and the limit was 1 |
 
 ## The check by the AI
 
-Off. The rule and the result are in `docs/ai-check.md`. The two models had 20 cases with a known answer. They would have thrown away 3 of the 10 true ones, and the limit was 0, so it is not turned on. In the three, both found what was wrong, and our own definition told them to knock the lead down.
+Off. The rule and the result are in `docs/ai-check.md`. The two models had 20 cases with a known answer. They would have thrown away 3 of the 10 true ones, and the limit was 0, so it is not turned on. By our reading, both found what was wrong in the three, and our own definition told them to knock the lead down.
 
 | Month | Spent | Limit |
 | --- | --- | --- |

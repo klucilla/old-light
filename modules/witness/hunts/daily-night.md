@@ -1,0 +1,53 @@
+# Every day: the ZTF night that opened, and the supernovas that ZTF noticed only later
+
+Rule written on 29 December 2026, before the collector opened the first photo. It runs by itself, on GitHub, once a day. The program is `witness/daily.py`.
+
+ZTF opens each photo to the public 60 days after it was taken. By then we know which stars exploded in the meantime. **Was one of them already in a photo of the night that opened today?**
+
+This search is only a source of leads. What it finds is called "automatic lead, not checked yet", and nothing more. It never writes in `claims/` and never counts on the scoreboard.
+
+## What it looks at
+
+- **The night:** the newest one that is open from the first photo to the last. Each night is searched once. If the dome stayed shut, there is nothing new, and the collector says so
+- **The supernovas:** those of the [Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php) with a peak from that night on, whose place is in a photo of that night, and whose first ZTF alert came after the last photo of that night, by 30 days at most. The first alert is the `firstmjd` of ALeRCE
+- **The photos:** every public one of that night with the place in it, at most 6 for each supernova and 60 for the day. Supernovas with the earliest first alert go first. What is left out is counted and said
+
+## How it measures
+
+With the same program as hunts 1 and 3, `witness/hunt.py`: the difference image, the shape of a star of that photo, and the noise from 20 empty spots around the place. **The cut is 5.0 times the noise**, the same as in those hunts, and at most 1.5" from the place.
+
+1. **First step.** The night passes with two different photos at 5.0 or more, or with one at 10 or more
+2. **The same place a year before.** For those that pass, up to 12 photos of the same field, CCD and quadrant, from 365 to 395 days before the night. They give the zero level and how restless the place is, as in the hunts. The night has to pass the first step again, and to be stronger than every one of those photos. With fewer than 3 usable photos there is no answer, and so no lead
+3. **An asteroid?** If only one photo is left, SkyBoT must know no asteroid within 10"
+4. **Is it public already?** The ZTF alerts carry measurements of the 30 days before each one. If one of them, from that night, has 5 times the noise or more, the ZTF team already has it in public, and it is not a lead
+
+What passes the four is a **lead**. We did not look at other telescopes, at the TNS or at papers, and the story says so.
+
+**Not there:** every usable photo of the night is below 3 times the noise. Only then may a story say that the star does not show. From 3 to 5, or if a lead falls in steps 2 to 4, the supernova is not used in a story that day.
+
+## The false alarm, measured before
+
+The same steps 1 and 2 on the photos of hunts 1 and 3 that were taken from 10 to 14 months before each supernova, windows B, C and D, where there can be no star. Window A plays the year before.
+
+| | Nights of one place | Pass step 1 | Pass step 2 |
+| --- | ---: | ---: | ---: |
+| Where there is no star: 167 supernovas, 6,645 photos | 2,937 | 15 | **0** |
+| The 30 days before the first record, in the same hunts | 1,180 | 53 | 19 |
+
+Zero in 2,937 means less than 1 in 980, at 95%. With about 20 places a night, that is one false lead in 49 days at the worst.
+
+The 19 are nights of 16 supernovas, all of them already "seen" in hunts 1 and 3. So the rule finds what it has to find. It misses the weak ones: SN 2024jz only passes with more than 12 photos of the year before, and SN 2023ywa does not pass. That is the price of a rule that nobody watches.
+
+These photos were already known to us, so this is a measurement of a rule that was already fixed, with the cut of the other hunts, and not a choice of a new cut.
+
+## What happens with a lead
+
+- The story of the day is about it, with the label `lead`
+- The numbers go to `leads.json`, in the folder of the state of this collector, in the branch `daily`
+- Someone from the project then checks it by the rule of hunt 3: a second measurement, from the disk, the TNS, the papers, the other lists. Only that can make it a candidate, in a file of `claims/`
+
+**Out of the stories by decision of the owner:** SN 2024jz, until the photometry service of ZTF confirms it. Its name is in the code, in `KEEP_OUT`.
+
+## The story when there is no lead
+
+A known supernova, told as a story and not as a search: the place on the night that opened today, with no star, then the star at its strongest, then the newest photo. The two last ones come from the public alerts, through ALeRCE. The same supernova is never told twice.

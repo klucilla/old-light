@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-that-moves",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1930-02-05",
+   "phrase": {
+    "en": "On an old plate, there is a dark patch with almost no stars.",
+    "pt": "Numa chapa antiga, tem um pedaço escuro, quase sem estrelas."
+   },
+   "alt": {
+    "en": "An old grey photo: stars at the edges, two together near the top, and a darker patch in the middle.",
+    "pt": "Uma foto antiga e cinza: estrelas nas beiradas, duas juntinhas perto do alto e uma mancha mais escura no meio."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a14541",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2019-03-29",
+   "phrase": {
+    "en": "Hubble saw something coming out of the dark.",
+    "pt": "O Hubble viu uma coisa saindo do escuro."
+   },
+   "alt": {
+    "en": "On a dark red sky, a white and blue jet of gas goes down to the left, and a small red one goes up to the right.",
+    "pt": "Num céu vermelho-escuro, um jato de gás branco e azul desce para a esquerda, e outro, pequeno e vermelho, sobe para a direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2107a/",
+    "credit": "ESA/Hubble & NASA, B. Nisini (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-05-24",
+   "phrase": {
+    "en": "Webb saw through the dust: two jets!",
+    "pt": "O Webb enxergou através da poeira: dois jatos!"
+   },
+   "alt": {
+    "en": "Two big orange clouds come out of a shining red star, one to each side, wrapped in a thin blue cloud full of stars.",
+    "pt": "Duas nuvens grandes e laranjas saem de uma estrela vermelha e brilhante, uma para cada lado, dentro de uma nuvem azul e fina, cheia de estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://science.nasa.gov/asset/webb/herbig-haro-4647-nircam-image/",
+    "credit": "NASA, ESA, CSA; Image Processing: Joseph DePasquale (STScI), Anton Koekemoer (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who is blowing to both sides at once?",
+  "pt": "Quem sopra para os dois lados ao mesmo tempo?"
+ },
+ "how": [
+  {
+   "en": "Two baby stars, so close together that they look like one. They were hidden in that dark patch, which is a cloud of dust. Baby stars grow by swallowing gas. When they swallow too much, too fast, they send some of it out, to both sides.",
+   "pt": "Duas estrelas bebês, tão juntinhas que parecem uma só. Elas estavam escondidas naquele pedaço escuro, que é uma nuvem de poeira. Estrela bebê cresce engolindo gás. Quando engole demais, muito depressa, ela manda um pouco para fora, pelos dois lados."
+  },
+  {
+   "en": "These are only a few thousand years old. A star takes millions of years to grow up. They are about 1,470 light-years from here, and the astronomers call them Herbig-Haro 46/47.",
+   "pt": "Estas têm só alguns milhares de anos. Uma estrela leva milhões de anos para crescer. Elas ficam a uns 1.470 anos-luz daqui, e os astrônomos as chamam de Herbig-Haro 46/47."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 5 February 1930, exposed for one hour, and it covers a bigger piece of sky. The second is from the Hubble telescope, of 29 March 2019. The last one is from the Webb telescope, of 24 May 2023, and we cut it. The rays of the bright stars are made by the telescope. Webb sees a kind of light that our eyes do not see, and the team chose the colours.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 5 de fevereiro de 1930, com uma hora de luz, e mostra um pedaço maior do céu. A segunda é do telescópio Hubble, de 29 de março de 2019. A última é do telescópio Webb, de 24 de maio de 2023, e nós cortamos. Os raios das estrelas fortes são feitos pelo telescópio. O Webb vê um tipo de luz que o nosso olho não vê, e a equipe escolheu as cores."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/missions/webb/webb-snaps-highly-detailed-infrared-image-of-actively-forming-stars/ and https://esahubble.org/images/potw2107a/",
+   "pt": "Para ler mais: https://science.nasa.gov/missions/webb/webb-snaps-highly-detailed-infrared-image-of-actively-forming-stars/ e https://esahubble.org/images/potw2107a/"
+  }
+ ]
+}

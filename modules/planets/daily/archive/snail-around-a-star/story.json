@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1954-12",
+   "phrase": {
+    "en": "On an old glass plate, the star in the middle is only a bright dot.",
+    "pt": "Em uma chapa de vidro antiga, a estrela do meio é só um ponto forte."
+   },
+   "alt": {
+    "en": "A big black star with a cross, on a light glass plate.",
+    "pt": "Uma estrela preta e grande, com uma cruz, em uma chapa de vidro clara."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2019-12-18",
+   "phrase": {
+    "en": "With its light covered, a huge snail of dust shows up.",
+    "pt": "Com a luz dela tapada, aparece um caracol enorme de poeira."
+   },
+   "alt": {
+    "en": "A spiral of yellow and red dust, like a snail of fire.",
+    "pt": "Uma espiral de poeira amarela e vermelha, como um caracol de fogo."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso2008a/",
+    "credit": "ESO/Boccaletti et al."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2019-12-18",
+   "phrase": {
+    "en": "The middle, from closer. A planet may be born in the bright knot.",
+    "pt": "O meio, mais de perto. No nó brilhante pode nascer um planeta."
+   },
+   "alt": {
+    "en": "The middle of the spiral, with yellow arms and a bright knot.",
+    "pt": "O meio da espiral, com braços amarelos e um nó brilhante."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/eso2008c/",
+    "credit": "ESO/Boccaletti et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who made this snail of fire?",
+  "pt": "Quem fez este caracol de fogo?"
+ },
+ "how": [
+  {
+   "en": "Maybe a baby planet! When a planet goes around in a disk of dust, it makes waves, like a boat on a lake. The waves curl up around the star and become a snail. And it is not fire: it is dust that shines with the light of the star.",
+   "pt": "Talvez um planeta bebê! Quando um planeta anda em um disco de poeira, ele faz ondas, como um barco em um lago. As ondas se enrolam em volta da estrela e viram um caracol. E não é fogo: é poeira, que brilha com a luz da estrela."
+  },
+  {
+   "en": "The star is AB Aurigae. The knot is about as far from it as Neptune is from the Sun. The astronomers think that a planet is forming there, but this is not a certainty.",
+   "pt": "A estrela se chama AB Aurigae. O nó está mais ou menos tão longe dela quanto Netuno está do Sol. Os astrônomos acham que ali está se formando um planeta, mas isso não é uma certeza."
+  },
+  {
+   "en": "The photos are real. The last two are of the same night, made by a very large telescope in Chile, in a light that our eyes do not see, and the colors were chosen. We only cut them. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são da mesma noite, feitas por um telescópio enorme no Chile, em uma luz que os nossos olhos não veem, e as cores foram escolhidas. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

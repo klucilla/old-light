@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2002",
+   "phrase": {
+    "en": "Uranus was a smooth green ball.",
+    "pt": "Urano era uma bola verde e lisa."
+   },
+   "alt": {
+    "en": "A smooth, pale green ball in the dark.",
+    "pt": "Uma bola lisa, de um verde claro, no escuro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo2511/",
+    "credit": "NASA, ESA, E. Karkoschka (LPL)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2021-10-25",
+   "phrase": {
+    "en": "Later, one side had a big white cap.",
+    "pt": "Depois, um lado tinha uma grande touca branca."
+   },
+   "alt": {
+    "en": "A blue ball with a big white cap on top.",
+    "pt": "Uma bola azul com uma grande touca branca em cima."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic2113d/",
+    "credit": "NASA, ESA, A. Simon (Goddard Space Flight Center), and M.H. Wong (University of California, Berkeley) and the OPAL team"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-02-06",
+   "phrase": {
+    "en": "The Webb telescope saw the cap, and the rings.",
+    "pt": "O telescópio Webb viu a touca, e também os anéis."
+   },
+   "alt": {
+    "en": "A light blue ball with a white side, inside thin bright rings.",
+    "pt": "Uma bola azul clara com um lado branco, dentro de anéis finos e brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2310a/",
+    "credit": "NASA, ESA, CSA, STScI, J. DePasquale (STScI)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why does Uranus have a white side?",
+  "pt": "Por que Urano tem um lado branco?"
+ },
+ "how": [
+  {
+   "en": "Because summer is coming there. Uranus lies on its side, so in the summer one tip of the planet points to the Sun for many years. With more sunlight, the haze on that side gets brighter, and it looks like a white cap. How this happens is still not well known.",
+   "pt": "Porque lá o verão está chegando. Urano é deitado, então no verão uma ponta do planeta fica virada para o Sol durante muitos anos. Com mais luz do Sol, a névoa desse lado fica mais clara e parece uma touca branca. Como isso acontece ainda não se sabe direito."
+  },
+  {
+   "en": "One year of Uranus takes 84 of our years, so everything there goes slowly. The Hubble telescope followed the change for 20 years, from 2002 to 2022. The middle of this summer is in 2030.",
+   "pt": "Um ano de Urano dura 84 anos nossos, então lá tudo acontece devagar. O telescópio Hubble acompanhou a mudança por 20 anos, de 2002 a 2022. O meio desse verão é em 2030."
+  },
+  {
+   "en": "The photos are real, but each one was made with other filters, and a part of the difference in color comes from this. The first one is the closest to what the eye would see. The last one is in infrared, a light that our eyes do not see. In each photo the planet is turned another way. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, mas cada uma foi feita com filtros diferentes, e uma parte da diferença de cor vem daí. A primeira é a mais próxima do que o olho veria. A última é em infravermelho, uma luz que os nossos olhos não veem. Em cada foto o planeta está virado para um lado. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

@@ -42,6 +42,7 @@ def cut(photo: Image.Image, recipe: dict) -> Image.Image:
     """`box`, `clear` and `ring` are in pixels of a photo that is `of` pixels wide. What falls outside the photo is black.
 
     clear: letters of the original that we cover. The first four numbers are the piece, the other two a place whose color we use.
+    round: x, y and radius of a disk in a sheet of many. What is around it, such as letters, becomes black.
     ring: x, y and radius of a ring of ours.
     """
     photo = photo.convert("RGB")
@@ -49,6 +50,11 @@ def cut(photo: Image.Image, recipe: dict) -> Image.Image:
     draw = ImageDraw.Draw(photo)
     for *piece, x, y in recipe.get("clear", []):
         draw.rectangle([round(v * k) for v in piece], fill=photo.getpixel((round(x * k), round(y * k))))
+    if "round" in recipe:
+        x, y, r = (v * k for v in recipe["round"])
+        disk = Image.new("L", photo.size)
+        ImageDraw.Draw(disk).ellipse([x - r, y - r, x + r, y + r], fill=255)
+        photo = Image.composite(photo, Image.new("RGB", photo.size), disk)
     box = [round(v * k) for v in recipe.get("box", (0, 0, photo.width / k, photo.height / k))]
     w, h = box[2] - box[0], box[3] - box[1]
     size = (SIDE, round(SIDE * h / w))

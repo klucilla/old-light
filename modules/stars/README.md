@@ -200,5 +200,6 @@ Read on 27 December 2026.
 the photos of the archive (`raw/shelf`) and of the answers of Harvard to the closed hunts (`cache/dasch`). Harvard wants a request
 with a body: in those addresses it is what comes after the `#`. `api.ask` with that body downloads the answer
 into a file with the same name. The fingerprint is of the copy on this disk: a new copy has the same pixels or the same rows, not the
-same bytes. The files near SN 1986G are left out. `hunts/2026-12-cache-1986g.csv` has the ones that could be named, with the plate of
+same bytes. The files at the place of any supernova of hunts 2 to 4 are left out: they support SN 1986G,
+with its false alarm of about 1 in 100. `hunts/2026-12-cache-1986g.csv` has those near SN 1986G itself that could be named, with the plate of
 each cutout. The files of asteroids (`skybot-`) and those without a name also stay, because they have no proof.

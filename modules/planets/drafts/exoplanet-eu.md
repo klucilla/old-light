@@ -1,6 +1,6 @@
 ---
 to: Exoplanet.eu
-state: sent
+state: answered
 sent: 2026-12-27
 claims: [planets-eu-earth-masses, planets-eu-km-per-second]
 ---

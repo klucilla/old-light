@@ -100,6 +100,13 @@ How many more could be adopted? Counted from the lists, without opening a photo:
 
 The page "Adopt an asteroid" is in `site/src/scenes/adopt/`. `asteroids/adoption.py` packs its photos, and [`adopt-server/`](adopt-server/README.md) is its small server. Its queue has 131 asteroids that nobody has looked at in these photos, as far as we know: 89 near Earth, and 42 of the main belt that open when the 89 are done. A program checked the files and no picture was opened. One known example, 2018 RM2, shows what a dot looks like.
 
+## Twenty new pieces of sky: closed without a result
+
+The program searched all twenty between 27 and 28 December 2026, two nights each. **We did not open what it found, so we cannot say if there is anything.** What is missing is to join the two nights, and then to check up to ten of the strongest pairs on their photos. The program deletes the large photos of a finished square, as the rule says, so that
+check needs them from the archive IRSA again, and on 29 December 2026 it was too slow for that. The numbers were also measured once, and today we ask for twice.
+
+The rule still counts, as it was written before any of these photos: [`hunts/twenty-pieces.md`](https://github.com/klucilla/old-light/blob/mod/luz-4-pedacos/modules/asteroids/hunts/twenty-pieces.md), in the branch `mod/luz-4-pedacos`. The pieces do not enter the score.
+
 ## The other examples of the page
 
 All of them are known objects in public ZTF photos. `asteroids/examples.py` downloads the photos and writes the small files of the site:

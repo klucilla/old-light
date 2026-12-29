@@ -250,6 +250,10 @@ A night with no star in it reaches -2.8 times the noise, so the real noise of AT
 
 **A trap in an old catalog.** The Open Supernova Catalog, in its files [2020 to 2024](https://github.com/astrocatalogs/sne-2020-2024), has a point for SN 2020xqj at MJD 59139.5, magnitude 17.1, half an hour before our first photo. It has no filter and no telescope. We read it as the day of the discovery written half a day early, not as an earlier measurement: SN 2021bhd, SN 2019spk and SN 2019upv have the same kind of point, and in all four it is exactly the day of the discovery minus 0.5, with the magnitude of the first report. The measurements of Gaia in the same file start at 59140.69.
 
+**Where that point comes from** (29 December 2026). The file of the catalog names its sources: the alerts of Gaia, and the list [Latest Supernovae](https://www.rochesterastronomy.org/snimages/snredshiftall.html). In the list, SN 2020xqj has the discovery at JD 2459141.192, the "Max mag date (JD)" 2459140 and the magnitude 17.1. JD 2459140 is MJD 59139.5. The [program of the catalog](https://github.com/astrocatalogs/supernovae/blob/master/tasks/rochester.py) turns that column into a point, with no filter and no telescope. The column has only whole days, in all 217,218 rows with dates, so it can't say an hour. The other three supernovas come from it in the same way. The point is the day of the discovery by Gaia, and not an older record.
+
+**The empty photo of Gaia, too.** The TNS has an empty photo of Gaia on 18 October 2020 at 12:21, four hours before its detection. [Gaia's own table](http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia20evm/lightcurve.csv) marks that pass, and one at 10:37, as "untrusted". [Gaia explains](http://gsaweb.ast.cam.ac.uk/alerts/tableinfo) that it recorded a source there, but the brightness can't be used. So it is not an empty photo. The earliest of the two is 22 hours after our first photo.
+
 ## The two loose ends, closed
 
 Both stay **not settled**, and we close them. The photos are in [nearby-supernovas-2-loose-ends.csv](nearby-supernovas-2-loose-ends.csv).

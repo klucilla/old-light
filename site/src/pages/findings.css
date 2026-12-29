@@ -62,7 +62,7 @@ body:has(.finding){background:var(--night)}
 .finding .steps .no{color:#b9aeb5}
 .finding .do{margin-top:26px}
 .finding .do>.pill{border-color:var(--white);background:none;color:var(--white)}
-.finding .do>.pill:hover,.reasons .pill:hover{background:#332b38}
+.finding .do>.pill:hover,.reasons [aria-pressed="false"]:hover,.reasons .pill:not([aria-pressed]):hover{background:#332b38}
 .doubt{margin-top:44px;padding-top:4px;border-top:1px solid #4d4552}
 .reasons{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .reasons .pill{border-color:var(--white);background:none;color:var(--white)}
@@ -93,8 +93,10 @@ body:has(.finding){background:var(--night)}
  .found .share .wa,.finding .share .wa{width:44px;padding:0}
  .look-at,.best>a{margin-inline:-20px}
  .turn{position:relative}
+ .chips{gap:8px}
+ .chips .pill{padding-inline:15px}
  .found .do{gap:8px}
- .found .do>.pill{padding-inline:16px}
+ .found .do .pill{padding-inline:15px}
  .steps li{font-size:14.5px;letter-spacing:-.01em}
 }
 @media(max-width:359px){

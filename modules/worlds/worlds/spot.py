@@ -1,6 +1,6 @@
-"""The new crater of the extra strips of the daily search, lead 8-1: is the hole there before, and is it there after?
+"""The change found in the extra strips of the daily search, lead 8-1: what is there before, and what is there after?
 
-    uv run python -m worlds.new_crater       prints the table in hunts/new-crater.md. Writes cache/third/new-crater.png
+    uv run python -m worlds.spot       prints the table in hunts/change-8-1-first.md. Writes cache/third/spot-8-1.png
 
 Every photo of the place that shows it, in any light, is downloaded again (about 15 MB each, 200 MB in all), read back
 from the disk itself, laid over the same ground and erased. Photos are laid over each other by the old small craters
@@ -172,7 +172,7 @@ def draw(seen: dict[str, np.ndarray], frame: Photo) -> None:
         cv2.arrowedLine(tiles[0], (int(35 + 25 * to[0]), int(35 + 25 * to[1])), (35, 35), 255, 2, tipLength=0.4)
         cv2.putText(tiles[0], photo.date, (6, 322), cv2.FONT_HERSHEY_SIMPLEX, 0.6, 255, 2, cv2.LINE_AA)
         columns.append(np.vstack(tiles))
-    cv2.imwrite(str(HERE / "cache" / "third" / "new-crater.png"), np.hstack(columns))
+    cv2.imwrite(str(HERE / "cache" / "third" / "spot-8-1.png"), np.hstack(columns))
 
 
 def main() -> None:

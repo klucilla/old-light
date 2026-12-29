@@ -1,7 +1,7 @@
-"""How wide is a small new crater with bright soil around it, under a high Sun? The rule is in hunts/crater-8-1.md.
+"""How wide is a small new crater with bright soil around it, under a high Sun? The rule is in hunts/change-8-1.md.
 
     uv run python -m worlds.rim key          on published craters, against the size the camera's team gives
-    uv run python -m worlds.rim crater       on the crater of hunts/crater-8-1.md, in every photo with a high Sun
+    uv run python -m worlds.rim place       on the place of hunts/change-8-1.md, in every photo with a high Sun
     uv run python -m worlds.rim blind DIR    pictures without names for somebody else to measure, all shuffled. The answers stay in cache/third
 
 A fresh crater seen under a high Sun is a dark middle inside a bright ring. We measure from the brightest point of the ring
@@ -18,7 +18,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from . import new_crater, sources
+from . import sources, spot
 from .pairs import HERE, Photo, lookup
 
 STEP, SIDE = 0.1, 501  # metres in each pixel, pixels: 50 m of ground
@@ -73,7 +73,7 @@ def tile(photo: Photo, column: float, line: float) -> np.ndarray:
     tall = round(40 / photo.down)
     first = max(0, int(line) - tall)
     to = np.array([[1 / photo.across, 0, column], [0, 1 / photo.down, line], [0, 0, 1.0]])
-    return new_crater.lay(new_crater.rows(photo, first, 2 * tall), first, to, SIDE, STEP)
+    return spot.lay(spot.rows(photo, first, 2 * tall), first, to, SIDE, STEP)
 
 
 def known(parts: list[str]):
@@ -87,11 +87,11 @@ def known(parts: list[str]):
 
 def crater() -> dict[str, np.ndarray]:
     """The same 50 m of ground in every photo with a high Sun, laid over each other by the old craters around."""
-    frame, seen, half = lookup(new_crater.FRAME), {}, round(25 / new_crater.STEP)
+    frame, seen, half = lookup(spot.FRAME), {}, round(25 / spot.STEP)
     for name in HIGH:
-        still = new_crater.PHOTOS[name]
-        seen[name], _ = new_crater.place(lookup(name), frame, seen[still] if still else None)
-    c = new_crater.SIDE // 2
+        still = spot.PHOTOS[name]
+        seen[name], _ = spot.place(lookup(name), frame, seen[still] if still else None)
+    c = spot.SIDE // 2
     return {n: cv2.resize(im[c - half : c + half + 1, c - half : c + half + 1], (SIDE, SIDE), interpolation=cv2.INTER_CUBIC) for n, im in seen.items()}
 
 

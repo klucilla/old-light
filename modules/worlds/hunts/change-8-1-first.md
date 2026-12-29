@@ -1,8 +1,8 @@
-# A new hole on the Moon at 15.93 S, 73.07 E
+# The change at 15.93 S, 73.07 E: the first check
 
-**State on 29 December 2026: not a candidate.** The change is real and we think it is a small new crater, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
+**State on 29 December 2026: not a candidate.** The change is real, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
 
-**Later on the same day** the owner asked for the size, the date and the lists to be checked again: [crater-8-1.md](crater-8-1.md). That file is newer. It also read the table of Powell et al. 2026, which this one had not.
+**Later on the same day** the owner asked for the size, the date and the lists to be checked again, and decided that the word is change: [change-8-1.md](change-8-1.md). That file is newer, and where the two differ it is the one that counts. This one says "hole" for the dark spot. It also read the table of Powell et al. 2026, which this one had not.
 
 ## Why the rule does not hold
 
@@ -18,7 +18,7 @@ We first wrote `crater`, and corrected it on the same day, when we read the rule
 
 ## What we see
 
-Between **24 January 2013 and 19 January 2016** a small crater appeared, with bright rays that reach about 15 m. The dark part of the hole is **3 to 4 m wide**, which is 4 to 6 pixels in the four sharpest later photos. Four photos from before show only small old craters there. Eight photos from after show the hole, the rays, or both, with the light coming from four sides.
+Between **24 January 2013 and 19 January 2016** a dark spot appeared, with bright rays that reach about 15 m. The dark part is **3 to 4 m wide**, which is 4 to 6 pixels in the four sharpest later photos. Four photos from before show only small old craters there. Eight photos from after show the hole, the rays, or both, with the light coming from four sides.
 
 It came from [the tests of the daily search](daily-pairs.md), which is not turned on. It is lead 8-1 of the extra strips, pair M185404625R and M1223190979L.
 
@@ -51,7 +51,7 @@ It came from [the tests of the daily search](daily-pairs.md), which is not turne
 | 3. Is it already known? | In no list we could read. See below |
 | 4. False alarm, measured | In 3,959 km2 with the same cut, 19 leads, and this is the only one that looks like a hole. With a low Sun, less than 0.1 per cent of the ground around is as dark as the hole. Before, at the same place, it was 0.4 per cent from the east and 13 per cent from the west |
 
-**Measured twice,** in two separate runs. Each run downloaded every photo again and read it from the disk itself, not from the memory of Windows. The two outputs are the same, digit by digit, and are in [new-crater.txt](new-crater.txt). `python -m worlds.new_crater`, about 4 minutes and 200 MB.
+**Measured twice,** in two separate runs. Each run downloaded every photo again and read it from the disk itself, not from the memory of Windows. The two outputs are the same, digit by digit, and are in [change-8-1-first.txt](change-8-1-first.txt). `python -m worlds.spot`, about 4 minutes and 200 MB.
 
 ## Is it already known?
 

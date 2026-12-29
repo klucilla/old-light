@@ -1,10 +1,10 @@
 # The place 8-1, at 15.93 S, 73.07 E: size, date and what could be wrong
 
-Asked by the owner of the project on 29 December 2026. This part was written and committed **before** the size was measured and before the last lists were read.
+Asked by the owner of the project on 29 December 2026. This part was written and committed **before** the size was measured and before the last lists were read. Since then only the names of files in it changed.
 
 ## What we already knew when we wrote this
 
-- We had seen all the photos of the place, and measured how dark the middle is and how wide the dark part is ([new-crater.md](new-crater.md)). So this is not a blind rule. What it fixes in advance is the size, the lists and what makes the place fall.
+- We had seen all the photos of the place, and measured how dark the middle is and how wide the dark part is ([change-8-1-first.md](change-8-1-first.md)). So this is not a blind rule. What it fixes in advance is the size, the lists and what makes the place fall.
 - [Our rule for a hole](lro-pairs.md), written before we saw the place, **does not accept it**: the later photo of the pair has a high Sun, and an old small crater was there before. This check does not replace that rule and does not hide the result. If the place passes here, the owner decides knowing both.
 
 ## The size
@@ -17,7 +17,7 @@ Asked by the owner of the project on 29 December 2026. This part was written and
 ## The second measurement
 
 1. The same program again, in a separate run, with every photo downloaded again and read from the disk itself. It has to give the same numbers.
-2. **Eyes that did not see the first one.** `worlds.rim blind` makes pictures with no names: the later photos of 8-1 with a high Sun, mixed with the published craters of the key, turned, mirrored and zoomed at random. Another session draws a circle on the edge of the crater in each one and writes its size in pixels, or `cannot tell`. It does not read this file, `new-crater.md`, `daily-words.csv` or the answers. Its error comes from the published craters of the same pile.
+2. **Eyes that did not see the first one.** `worlds.rim blind` makes pictures with no names: the later photos of 8-1 with a high Sun, mixed with the published craters of the key, turned, mirrored and zoomed at random. Another session draws a circle on the edge of the crater in each one and writes its size in pixels, or `cannot tell`. It does not read this file, `change-8-1-first.md`, `daily-words.csv` or the answers. Its error comes from the published craters of the same pile.
 
 ## The date
 
@@ -41,7 +41,17 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 
 # What came out, 29 December 2026
 
-**A small new crater, 4 to 10 m wide, made between 24 January 2013 and 19 January 2016.** Nothing of what we could check makes it fall. **The measurement by eyes that did not see ours is still missing**, so the check is not over, and there is no file in `claims/`. An AI did all of this, and no person has checked it. Every number is in [crater-8-1.txt](crater-8-1.txt).
+**The word is change.** The ground here changed between 24 January 2013 and 19 January 2016. Later photos show a dark middle in a bright ring 6.4 to 7.4 m across, with bright rays. Earlier photos do not.
+
+**We do not call it a crater, and it is not a candidate**, because [our rule for a hole](lro-pairs.md), written before we saw the place, does not accept it. The owner decided on the same day that the rule stays as it is:
+
+| What the rule asks | Here |
+| --- | --- |
+| A dark side towards the Sun and a bright side away from it, in the later photo of the pair | **Fails.** On 15 July 2016 the Sun is high, and both sides are equally bright |
+| The same in one more later photo, at least 3 pixels wide | Holds, in August 2018 |
+| Flat ground in the earlier photos | **Fails.** An old small crater was already there |
+
+There is no file in `claims/` and no page on the site. An AI did all of this, and no person has checked it. Every number is in [change-8-1.txt](change-8-1.txt). The photos side by side come from `python -m worlds.show_spot`.
 
 ## The size
 
@@ -54,18 +64,19 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 | M1531825002L | 26 Apr 2026 | 6.9 m |
 
 - The median is 6.9 m, and the five photos agree within 8 per cent.
-- **The answer key failed its own limit.** The program measured 6 of 21 published craters, from 0.71 to 1.61 of the published size, with a spread of 0.28. The limit was 0.20. So, by the rule, we give no single size, only the range: 6.9 divided by 1.61 and by 0.71 is **4 to 10 m**.
-- The 3 to 4 m of [new-crater.md](new-crater.md) is the dark part in the middle, not the crater.
+- **The answer key failed its own limit.** The program measured 6 of 21 published craters, from 0.71 to 1.61 of the published size, with a spread of 0.28. The limit was 0.20. So we give no size for a crater. If it is one, 6.9 divided by 1.61 and by 0.71 says it has **4 to 10 m**, and no better than that.
+- **Measured twice** by the program, in two separate runs, with every photo downloaded again and read from the disk itself. The outputs are the same. The other half of the second measurement, by eyes that did not see ours, is **not done**.
+- The 3 to 4 m of [change-8-1-first.md](change-8-1-first.md) is only the dark part in the middle.
 
 ## The date
 
 - Last photo without it: **24 January 2013**. First with it: **19 January 2016**. The owner asked us to narrow March 2012 to January 2016, and the first end moved by ten months.
-- **No photo of the archive narrows it more.** We compared the place with the outline of 81 of the 83 photos around it. The other two are from 2017 and have no record of their outline. Between the two dates, the closest photo passes about 3 km away, and the largest error we saw in those outlines is 180 m. The raw photos (EDR) and the calibrated ones (CDR) are the same 17 at the place.
+- **No photo of the archive narrows it more.** We compared the place with the outline of 81 of the 83 photos around it. The other two are from 2017 and have no record of their outline. Between the two dates, the closest photo passes about 3 km away, and the largest error we saw in those outlines is 180 m. We asked again on the same day for the raw photos (EDR) and the calibrated ones (CDR): the same 13 have the place inside their outline. We used 12. The other one, M177156531L, is from 28 November 2011, taken together with one that we used.
 - **NASA's list of flashes does not narrow it.** Its [443 candidates](https://www3.nasa.gov/sites/default/files/atoms/files/alamo_lunar_impact_observations443.pdf), 2005 to 2020, have 97 between our dates. The closest is number 304, of 29 November 2013, 173 km away, or about 160 km with the [corrected position](https://ntrs.nasa.gov/citations/20150021386). We do not link the two.
 
 ## Where it could already be published
 
-| List | What it covers | Could this crater be in it? | Is it? |
+| List | What it covers | Could this change be in it? | Is it? |
 | --- | --- | --- | --- |
 | [222 craters of the camera's team](https://doi.org/10.1038/nature19829), 1 to 16 m | Pairs of photos up to April 2015 | **No.** No photo up to that date shows it | No, closest 289 km |
 | [Sokolowska et al. 2025](https://doi.org/10.5281/zenodo.15755155), 77 craters and 7 marks | Impacts before 2016, rebuilt from the list above and two older papers | Hardly, for the same reason | No, closest 289 km |
@@ -93,13 +104,13 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 | 3. Shadow | Holds: dark on the east side with the Sun in the east (2018, 2026) and on the west side with the Sun in the west (2023) |
 | 4. Light | Holds: the soil is brighter with a high Sun and with a low Sun from both sides. In each pair the light is close, not the same: the Sun differs by 1, 12 and 22 degrees of height |
 | 5. Defect of the photo | Holds: 8 photos from two cameras, in columns from 334 to 3685 |
-| 6. Other eyes | **Not done** |
+| 6. Other eyes | **Not done**, so this check is not complete |
 | 7. Somebody published it | Not that we could read |
 
 ## What could still be wrong
 
 - **It may already be known** to the team of the camera, in the list we cannot read. This is the most likely one.
-- **Our own rule for a hole, older than this check, does not accept it.** The later photo of the pair has a high Sun and shows no dark and bright sides, and the ground before was not flat.
-- **It may not be a direct hit.** A stone thrown by a larger impact far away makes a small crater too.
+- **It may not be a crater at all.** Our own rule does not accept it as a hole, for the two reasons at the top.
+- **If it is a crater, it may not be a direct hit.** A stone thrown by a larger impact far away makes one too.
 - **The size is loose**, for the reason above. The old crater under it also bends the ring.
-- **The measurement by other eyes is not fully blind.** Five of the 26 pictures are the same crater, and its rays look alike.
+- **The measurement by other eyes is not fully blind.** Five of the 26 pictures would be this place, and its rays look alike.

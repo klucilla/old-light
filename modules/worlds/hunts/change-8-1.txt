@@ -22,7 +22,7 @@ blind2 M1488399139R 0.91 m per pixel, Sun 22, published 6.0 m, measured {'size':
 blind2 M1178757239R 0.82 m per pixel, Sun 37, published 6.9 m, measured None
 6 measured, measured over published: median 0.99, from 0.71 to 1.61, spread 0.28
 
-== the place: python -m worlds.rim crater (two runs, the same)
+== the place: python -m worlds.rim place (two runs, the same)
 2016-07-15 M1223190979L 0.73 m per pixel, Sun 24, measured {'size': 6.4, 'low': 6.0, 'high': 6.9, 'ring': 1.38, 'middle': 1.05, 'directions': 18, 'x': 3.5, 'y': 3.0}
 2012-03-03 M185404625R 0.88 m per pixel, Sun 24, measured {'size': 7.4, 'low': 6.4, 'high': 10.3, 'ring': 1.06, 'middle': 0.99, 'directions': 18, 'x': -0.3, 'y': 5.4}
 2016-01-19 M1207882665R 0.69 m per pixel, Sun 25, measured {'size': 7.0, 'low': 6.3, 'high': 7.8, 'ring': 1.39, 'middle': 1.04, 'directions': 18, 'x': 3.0, 'y': 1.9}

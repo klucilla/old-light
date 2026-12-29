@@ -372,6 +372,10 @@ def test_a_lead_is_measured_again_from_zero(world, monkeypatch, tmp_path):
     assert daily.main() == 0 and len(world["asked"]) > before
     again = json.loads((tmp_path / "b" / "again.json").read_text("utf-8"))
     assert again["passes"] and again["numbers"] == lead["numbers"] and again["id"] == lead["id"]
+    said = {x["name"]: x["value"] for x in again["data"]}
+    assert said["photo 2 of the night, filter r: light at the place of the star, minus an older photo of it"] == 15.5 and said["usable photos of the same place, from 395 to 365 days before the night"] == 12
+    assert all(set(x) == {"name", "value", "unit", "source"} and isinstance(x["value"], int | float) for x in again["data"])
+    assert "data" not in (tmp_path / "out" / "search.json").read_text("utf-8").split('"leads"')[1]
     world["before"] = [12.0] * 12
     assert daily.main() == 0
     again = json.loads((tmp_path / "b" / "again.json").read_text("utf-8"))

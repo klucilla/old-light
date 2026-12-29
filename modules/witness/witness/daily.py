@@ -280,11 +280,12 @@ def judge(rows: list[dict], before: list[dict]) -> tuple[bool, list[dict]]:
     return passes([r["snr"] for r in held]), held
 
 
-def answer(s: dict, night: dt.date) -> dict:
-    """What the photos of the night say of one place: `lead`, `not there`, `unclear` or `no usable photo`."""
+def answer(s: dict, night: dt.date, seen: dict | None = None) -> dict:
+    """What the photos of the night say of one place: `lead`, `not there`, `unclear` or `no usable photo`. `seen` takes the photos, for `facts`."""
+    seen = {} if seen is None else seen
     start = mjd_of(night)
     rows = measured(s, spread(s["photos"], EACH), "hunt", start)
-    good = [r for r in rows if r["status"] == "ok"]
+    good = seen["night"] = [r for r in rows if r["status"] == "ok"]
     line = {"night": f"{night}", "name": s["name"], "oid": s["oid"], "days": round(s["days"], 2), "photos": len(rows), "usable": len(good), "signals": [round(snr(r), 1) for r in good], "why": ""}
     if not good:
         return line | {"answer": "no usable photo"}
@@ -295,7 +296,8 @@ def answer(s: dict, night: dt.date) -> dict:
         return line | {"why": "between 3 and the cut"}
     spots = {(r["field"], r["ccd"], r["q"]) for r in good}
     old = [p for p in hunt_list(s, start) if (p["field"], p["ccdid"], p["qid"]) in spots]
-    held, hits = judge(good, measured(s, spread(old, YEAR), "A", start))
+    seen["before"] = measured(s, spread(old, YEAR), "A", start)
+    held, hits = judge(good, seen["before"])
     if not held:
         return line | {"why": "it falls with the photos of the year before"}
     again = {r["pid"]: r for r in measured(s, [p for p in s["photos"] if p["pid"] in {h["pid"] for h in hits}], "hunt", start)}
@@ -305,7 +307,11 @@ def answer(s: dict, night: dt.date) -> dict:
         return line | {"why": "a known asteroid passed there"}
     if any(start <= m["mjd"] < start + 0.65 and m["snr"] >= CUT for m in alert("ztf", "public", oid=s["oid"])):
         return line | {"why": "already public in the ZTF alerts"}
-    return line | {"answer": "lead", "ra": round(s["ra"], 6), "dec": round(s["dec"], 6), "hits": [{"exposure": h["exposure"], "pid": h["pid"], "mjd": float(h["mjd"]), "band": h["band"][-1], "snr": round(h["snr"], 1), "mag": round(hunt.ZERO - 2.5 * math.log10(float(h["flux"])), 2)} for h in hits]}
+    return line | {"answer": "lead", "ra": round(s["ra"], 6), "dec": round(s["dec"], 6), "hits": [as_hit(h) for h in hits]}
+
+
+def as_hit(h: dict) -> dict:
+    return {"exposure": h["exposure"], "pid": h["pid"], "mjd": float(h["mjd"]), "band": h["band"][-1], "snr": round(h["snr"], 1), "mag": round(hunt.ZERO - 2.5 * math.log10(float(h["flux"])), 2)}
 
 
 def hunt_list(s: dict, start: float) -> list[dict]:
@@ -362,6 +368,40 @@ def places_to_check(line: dict) -> list[str]:
     return [f"https://alerce.online/object/{line['oid']}", f"https://www.wis-tns.org/object/{line['name'].removeprefix('SN')}"]
 
 
+def as_lead(line: dict) -> dict:
+    n = math.ceil(line["days"])
+    return {"id": lead_id(line), "numbers": numbers(line), "links": places_to_check(line),
+            "what": {"en": f"A program saw light at the place of a star that exploded, {days(n, 'en')} before the first ZTF alert about it.",
+                     "pt": f"Um programa viu luz no lugar de uma estrela que explodiu, {days(n, 'pt')} antes do primeiro alerta do ZTF sobre ela."}}
+
+
+def facts(night: list[dict], before: list[dict]) -> list[dict]:
+    """What the program knows of the photos of a lead and would help someone to doubt it: only what was measured, and no verdict. `night` has the usable photos."""
+    out: list[dict] = []
+
+    def say(name: str, value: float, unit: str, r: dict | None = None) -> None:
+        out.append({"name": name, "value": value, "unit": unit, "source": f"ZTF exposure {r['exposure']}, measured by witness/hunt.py" if r else "counted by witness/daily.py"})
+
+    night, usable = sorted(night, key=lambda r: float(r["mjd"])), sorted((r for r in before if r["status"] == "ok"), key=lambda r: float(r["mjd"]))
+    say("usable photos of the night", len(night), "photos")
+    for k, r in enumerate(night, 1):
+        which = f"photo {k} of the night, filter {r['band'][-1]}"
+        say(f"{which}: time after photo 1", round((float(r["mjd"]) - float(night[0]["mjd"])) * 1440, 1), "minutes", r)
+        say(f"{which}: light at the place of the star, minus an older photo of it", round(snr(r), 1), "times the noise", r)
+        say(f"{which}: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away", float(r["away"]), "arcseconds", r)
+        say(f"{which}: faintest star it could show at {CUT:.0f} times the noise", round(hunt.ZERO - 2.5 * math.log10(CUT * float(r["noise"])), 1), "magnitude", r)
+        if r.get("seeing"):
+            say(f"{which}: width of a star, blurred by the air", round(float(r["seeing"]), 1), "arcseconds", r)
+        if r.get("spots"):
+            say(f"{which}: strongest light in {hunt.SPOTS} random spots, 8 to 40 arcseconds from the place", max(x for x, _ in json.loads(r["spots"])), "times the noise", r)
+    say("usable photos of the same place, from 395 to 365 days before the night", len(usable), "photos")
+    for k, r in enumerate(usable, 1):
+        which = f"a year before, photo {k}, filter {r['band'][-1]}"
+        say(f"{which}: light at the place of the star, minus an older photo of it", round(snr(r), 1), "times the noise", r)
+        say(f"{which}: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away", float(r["away"]), "arcseconds", r)
+    return out
+
+
 def report(entry: dict | None, night: dt.date | str, leads: list[dict]) -> dict:
     """search.json, from what the state keeps of one night. A star that was already a lead does not come back."""
     rows = entry.get("rows", []) if entry else []
@@ -373,9 +413,7 @@ def report(entry: dict | None, night: dt.date | str, leads: list[dict]) -> dict:
     if n := entry and entry.get("too_late"):
         left.append({"n": n, "why": f"noticed more than {LATE} days after that night"})
     return {"looked": sum(x["answer"] in LOOKED for x in rows), "of": OF, "rule": RULE, "data": f"{night}", "left_out": left,
-            "leads": [{"id": lead_id(x), "numbers": numbers(x), "links": places_to_check(x),
-                       "what": {"en": f"A program saw light at the place of a star that exploded, {days(math.ceil(x['days']), 'en')} before the first ZTF alert about it.",
-                                "pt": f"Um programa viu luz no lugar de uma estrela que explodiu, {days(math.ceil(x['days']), 'pt')} antes do primeiro alerta do ZTF sobre ela."}} for x in new]}
+            "leads": [as_lead(x) for x in new]}
 
 
 def leave(out: Path, name: str, what: dict) -> None:
@@ -391,8 +429,9 @@ def once_more(lead: str, out: Path) -> str:
     places = [s for s in later(supernovas(night), pieces(night)) if s["name"].lower() == name]
     if not places:
         raise ValueError(f"{name} is no longer among the supernovas that ZTF noticed after the night of {night}")
-    line = answer(places[0], night)
-    leave(out, "again.json", {"id": lead, "passes": line["answer"] == "lead", "answer": line["answer"], "why": line["why"], "numbers": numbers(line), "hits": line.get("hits", []), "rule": RULE})
+    seen: dict = {}
+    line = answer(places[0], night, seen)
+    leave(out, "again.json", {"id": lead, "passes": line["answer"] == "lead", "answer": line["answer"], "why": line["why"], "numbers": numbers(line), "hits": line.get("hits", []), "data": facts(seen["night"], seen.get("before", [])), "rule": RULE})
     return f"{lead}: {line['answer']}{', ' if line['why'] else ''}{line['why']}"
 
 

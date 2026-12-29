@@ -2,6 +2,8 @@
 to: Open Exoplanet Catalogue
 state: checking
 claims: [planets-digits, planets-other-line, planets-oec-before-errata]
+missing: 'A resposta à primeira mensagem'
+depends: 'Open Exoplanet Catalogue'
 ---
 
 # Second message to the Open Exoplanet Catalogue

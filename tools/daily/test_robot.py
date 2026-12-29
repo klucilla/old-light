@@ -235,7 +235,7 @@ def ready():
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=14))["projects"], ["planets", "witness", "stars", "night"])  # one more night has opened
         self.slot(NOON.replace(hour=15))
         self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")
-        self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "publish": False})
+        self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "searches": [], "publish": False})
 
     def test_a_project_that_told_is_asked_again_after_some_hours(self):
         self.slot(NOON)
@@ -331,11 +331,11 @@ def ready():
         story(self.root / "modules" / "stars" / "daily" / "archive" / "a", day=None, seed=3)
         self.slot(NOON)
         early = (NOON + dt.timedelta(days=1)).replace(hour=2)  # still the same day in Brasília
-        self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": False})
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": False})
         story(self.root / "modules" / "stars" / "daily" / "archive" / "b", day=None, seed=4)
-        self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": True})
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": True})
         with mock.patch.object(opens, "calendar", side_effect=ValueError):
-            self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": False})
+            self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": False})
 
     def test_the_night(self):
         self.assertEqual(self.slot(NIGHT - dt.timedelta(days=1))["night"], "new")
@@ -353,6 +353,18 @@ def ready():
             (folder / "night.json").write_text(json.dumps(self.night | change), encoding="utf-8")
             with self.assertRaisesRegex(robot.Refused, why):
                 robot.check_night(folder, NOON)
+
+    def test_a_collector_may_search_too_and_a_bad_search_does_not_hold_the_story(self):
+        (self.root / "modules/worlds/hunts").mkdir()
+        (self.root / "modules/worlds/hunts/daily-x.md").write_text("The rule", encoding="utf-8")
+        found = {"looked": 4, "of": TWO("pairs", "pares"), "rule": "modules/worlds/hunts/daily-x.md", "leads": []}
+        self.collector("worlds", f"ready(); (state / 'n.txt').write_text('1'); (out / 'search.json').write_text({json.dumps(json.dumps(found))})")
+        self.collector("stars", f"(out / 'search.json').write_text({json.dumps(json.dumps({**found, 'rule': 'none'}))}); (state / 'n.txt').write_text('1'); sys.exit(3)")
+        report = self.slot(NOON)
+        self.assertEqual(report["worlds"], "new; looked at 4 pairs, 0 leads")
+        self.assertIn("there is no rule", report["stars"])
+        self.assertTrue((self.state / "state/worlds/n.txt").is_file())
+        self.assertTrue((self.state / "state/stars/n.txt").is_file())  # or its story would be told again
 
     def test_a_result_that_comes_alone_has_no_folder(self):
         story(self.root / "ready", photos__2__date=DAY)
@@ -378,6 +390,105 @@ def ready():
         with mock.patch.object(robot, "SHELF", last_day):
             third = robot.rewrite_photos(self.state, self.photos, self.root / "repo", second)
         self.assertEqual(len(git("ls-tree", third).splitlines()), 3)
+
+
+class TheSearch(unittest.TestCase):
+    """The search of each day, in a folder that stands for the repository."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.state = self.root / "state"
+        self.state.mkdir()
+        for p in ("planets", "stars"):
+            (self.root / "modules" / p / "hunts").mkdir(parents=True)
+            (self.root / "modules" / p / "hunts" / "daily-x.md").write_text("The rule", encoding="utf-8")
+        for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(opens, "ROOT", self.root)):
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def found(self, project="planets", looked=200, leads=("a-1",), **change) -> dict:
+        lead = lambda name: {"id": name, "what": TWO("A number that does not fit.", "Um número que não combina."), "numbers": {"listed": 1.5, "paper": 0.15}, "links": ["https://arxiv.org/abs/2409.01239"]}  # noqa: E731
+        return {"looked": looked, "of": TWO("rows", "linhas"), "rule": f"modules/{project}/hunts/daily-x.md", "leads": [lead(n) for n in leads], **change}
+
+    def result(self, found, project="planets", code=0, said="", name=None) -> Path:
+        results = Path(tempfile.mkdtemp(dir=self.root))
+        folder = results / "one"
+        (folder / "out").mkdir(parents=True)
+        (folder / "state").mkdir()
+        (folder / "state" / "seen.csv").write_text("a", encoding="utf-8")
+        if found is not None:
+            (folder / "out" / "search.json").write_text(json.dumps(found), encoding="utf-8")
+        robot.save(folder / "result.json", {"project": name or project + robot.SEARCH, "day": DAY, "code": code, "said": said, "at": f"{NOON:%Y-%m-%dT%H:%MZ}"})
+        return results
+
+    def refused(self, why: str, found: dict):
+        file = self.root / "s.json"
+        file.write_text(json.dumps(found), encoding="utf-8")
+        with self.assertRaisesRegex(robot.Refused, why):
+            robot.check_search(file, "planets")
+
+    def test_a_search_is_kept_with_its_tables_and_told_once(self):
+        self.assertEqual(robot.keep(self.state, self.result(self.found()), NOON), {"planets-search": "looked at 200 rows, 1 leads"})
+        self.assertTrue((self.state / "state" / "planets-search" / "seen.csv").is_file())
+        notice = robot.leads(self.state)
+        self.assertIn("not checked yet", notice)
+        self.assertIn("| listed | 1.5 |", notice)
+        self.assertEqual(robot.leads(self.state, told=True), notice)  # if the notice does not go out, it is tried again
+        self.assertEqual(robot.leads(self.state), "")
+
+    def test_the_same_lead_does_not_come_back(self):
+        robot.save(robot.search_file(self.state, "2026-12-20", "planets"), {**self.found(), "project": "planets", "day": "2026-12-20"})
+        robot.keep(self.state, self.result(self.found(leads=("a-1", "b-2"))), NOON)
+        self.assertEqual([x["id"] for x in robot.load(robot.search_file(self.state, DAY, "planets"), {})["leads"]], ["b-2"])
+
+    def test_two_searches_of_one_day_add_up(self):
+        robot.keep(self.state, self.result(self.found(looked=5, leads=())), NOON)
+        robot.keep(self.state, self.result(self.found(looked=7)), NOON)
+        day = robot.load(robot.search_file(self.state, DAY, "planets"), {})
+        self.assertEqual((day["looked"], len(day["leads"])), (12, 1))
+
+    def test_the_same_data_do_not_count_twice(self):
+        robot.keep(self.state, self.result(self.found(data="2026-10-30")), NOON)
+        self.assertIn("already searched", robot.keep(self.state, self.result(self.found(data="2026-10-30")), NOON)["planets-search"])
+        robot.keep(self.state, self.result(self.found(looked=3, leads=(), data="2026-10-31")), NOON)
+        self.assertEqual(robot.load(robot.search_file(self.state, DAY, "planets"), {})["looked"], 203)
+
+    def test_nothing_to_search_is_not_a_problem_and_a_broken_one_leaves_no_trace(self):
+        self.assertEqual(robot.keep(self.state, self.result(None, code=3, said="no new rows"), NOON), {"planets-search": "no new rows"})
+        self.assertFalse((self.state / "searches").exists())
+        for result, why in ((self.result(self.found(), "stars", code=1, said="503"), "503"), (self.result(None, "stars"), "left no search.json"), (self.result(self.found(), "stars"), "there is no rule")):
+            self.assertIn(why, robot.keep(self.state, result, NOON)["stars-search"])
+        self.assertFalse((self.state / "state" / "stars-search").exists())
+
+    def test_what_may_not_go_in(self):
+        self.refused("something broke", self.found(leads=[f"a-{i}" for i in range(6)]))
+        self.refused("nothing looked at", self.found(looked=0))
+        self.refused("whole number", self.found(looked=2.5))
+        self.refused("no rule", self.found(rule="modules/planets/hunts/../../../README.md"))
+        self.refused("the name", self.found(leads=("Not/Good",)))
+        self.refused("other fields", self.found(extra=1))
+        bad = self.found()
+        for field, value, why in (("what", TWO("A new candidate", "Um novo"), "may not write"), ("links", ["http://a.b/c"], "simple https"), ("links", ["https://a.b/c d"], "simple https"), ("numbers", {"n": "7"}, "its numbers")):
+            self.refused(why, {**bad, "leads": [{**bad["leads"][0], field: value}]})
+
+    def test_each_one_searches_once_a_day_and_nobody_without_a_program(self):
+        (self.root / "modules/planets/planets").mkdir()
+        self.assertEqual(robot.plan(self.state, NOON)["searches"], [])
+        (self.root / "modules/planets/planets/search.py").write_text("", encoding="utf-8")
+        self.assertEqual(robot.plan(self.state, NOON)["searches"], ["planets-search"])
+        self.assertEqual(robot.plan(self.state, NOON.replace(hour=3))["searches"], [])
+        robot.keep(self.state, self.result(self.found(leads=())), NOON)
+        self.assertEqual(robot.plan(self.state, NOON)["searches"], [])
+        self.assertEqual(robot.command("planets-search", DAY, Path("s"), Path("o"))[6:8], ["-m", "planets.search"])
+        self.assertEqual(robot.command("planets", DAY, Path("s"), Path("o"))[6:8], ["-m", "planets.daily"])
+
+    def test_the_site_gets_the_numbers_and_the_zero(self):
+        robot.keep(self.state, self.result(self.found(leads=())), NOON)
+        out = self.root / "site-out"
+        robot.for_site(self.state, self.root / "photos", out, NOON)
+        self.assertEqual(json.loads((out / "searches.json").read_text(encoding="utf-8")), [{"day": DAY, "by": [{"project": "planets", "looked": 200, "of": TWO("rows", "linhas"), "leads": 0}]}])
 
 
 class TheWorkflow(unittest.TestCase):

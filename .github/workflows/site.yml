@@ -41,6 +41,9 @@ jobs:
       - name: The diary of the catalogs
         working-directory: .
         run: python3 -m unittest discover tools/diary
+      - name: The outbox
+        working-directory: .
+        run: python3 -m unittest discover tools/outbox
       - name: What the next release would hold
         working-directory: .
         run: python3 tools/release.py

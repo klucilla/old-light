@@ -2,6 +2,8 @@
 to: NASA Exoplanet Archive
 state: checking
 claims: [planets-solar-radii, planets-paper-tables, planets-other-line, planets-nasa-old-distance]
+missing: 'A resposta à primeira mensagem'
+depends: 'NASA Exoplanet Archive'
 ---
 
 # Second message to the NASA Exoplanet Archive

@@ -1,0 +1,128 @@
+date,since,catalog,planet,what,column,before,now
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J0323-4542 b,changed,angular_distance,0.000425,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J0844-4814 b,changed,angular_distance,0.000617,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J0933-5828 b,changed,angular_distance,0.00035,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J1653-5741 b,changed,angular_distance,0.000127,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J1926-1045 b,changed,angular_distance,0.0021,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J2041-0326 b,changed,angular_distance,0.000838,
+2026-12-29,2026-12-28,Exoplanet.eu,2MASS J2057+1406 b,changed,angular_distance,0.00037,
+2026-12-29,2026-12-28,Exoplanet.eu,AD Leo b,new,,,
+2026-12-29,2026-12-28,Exoplanet.eu,G 145-23 b,changed,angular_distance,0.00011,
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,inclination,,84.1
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,inclination_error_max,,2.2
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,inclination_error_min,,2.2
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,mass,0.77,0.47
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,mass_error_max,0.04,0.03
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,mass_error_min,0.26,0.03
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,mass_measurement_type,Radial Velocity,Astrometry
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,orbital_period,2354.0,2294.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,orbital_period_error_max,36.0,122.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,orbital_period_error_min,30.0,122.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,semi_major_axis,1.731,1.7
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,semi_major_axis_error_max,0.043,0.08
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 3512 c,changed,semi_major_axis_error_min,0.046,0.08
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,inclination,131.6,51.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,inclination_error_max,2.7,3.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,inclination_error_min,3.4,3.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,mass,1.039,0.88
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,mass_error_max,0.044,0.06
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,mass_error_min,0.043,0.06
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,orbital_period,3792.35,3598.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,orbital_period_error_max,105.85,7.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,orbital_period_error_min,80.3,7.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,semi_major_axis,3.651,3.52
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,semi_major_axis_error_max,0.071,
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 832 b,changed,semi_major_axis_error_min,0.059,
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,inclination,95.0,71.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,inclination_error_max,21.0,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,inclination_error_min,23.0,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,mass,0.94,1.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,mass_error_max,0.17,0.1
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,mass_error_min,0.16,0.1
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,orbital_period,1921.36,1914.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,orbital_period_error_max,7.3,85.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,orbital_period_error_min,7.3,85.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,semi_major_axis,2.32,2.35
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,semi_major_axis_error_max,0.16,0.09
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 849 b,changed,semi_major_axis_error_min,0.19,0.09
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,alternate_names,,IL Aqr b
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,inclination,101.0,47.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,inclination_error_max,0.4,6.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,inclination_error_min,0.4,6.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,mass,2.46,2.26
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,mass_error_max,0.04,0.14
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,mass_error_min,0.04,0.14
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,orbital_period,61.03474,60.82
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,orbital_period_error_max,0.0008,0.07
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,orbital_period_error_min,0.0008,0.07
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,semi_major_axis,0.214,0.212
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,semi_major_axis_error_max,0.001,0.002
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 876 b,changed,semi_major_axis_error_min,0.001,0.002
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,inclination,,133.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,inclination_error_max,,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,inclination_error_min,,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,mass,,0.42
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,mass_error_max,0.02,0.015
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,mass_error_min,0.02,0.015
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,mass_measurement_type,Radial Velocity,Astrometry
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,orbital_period,772.05,772.5
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,orbital_period_error_max,2.41,6.4
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,orbital_period_error_min,1.84,6.4
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,semi_major_axis,0.88,0.87
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,semi_major_axis_error_max,0.02,0.014
+2026-12-29,2026-12-28,Exoplanet.eu,GJ 9066 c,changed,semi_major_axis_error_min,0.02,0.014
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,eccentricity,0.257,0.26
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,eccentricity_error_max,0.034,0.03
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,eccentricity_error_min,0.034,0.02
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,inclination,95.0,93.7
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,inclination_error_max,15.0,11.9
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,inclination_error_min,19.0,13.8
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,k_error_max,10.0,11.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,k_error_min,11.0,10.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,mass,11.9,11.79
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,mass_error_max,0.7,0.69
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,mass_error_min,0.6,0.63
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,omega,175.4,175.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,omega_error_max,4.3,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,omega_error_min,4.6,4.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,orbital_period_error_max,77.0,76.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,semi_major_axis,5.36,6.28
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,semi_major_axis_error_min,0.1,0.11
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,tperi,2451544.69,2452527.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,tperi_error_max,0.02,73.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 118203 c,changed,tperi_error_min,0.02,76.0
+2026-12-29,2026-12-28,Exoplanet.eu,HD 30246 b,changed,angular_distance,0.0016,
+2026-12-29,2026-12-28,Exoplanet.eu,HD 43920 Bb,changed,angular_distance,0.00014,
+2026-12-29,2026-12-28,Exoplanet.eu,HIP 105707 b,changed,angular_distance,0.00091,
+2026-12-29,2026-12-28,Exoplanet.eu,HIP 41378 b,changed,radius,0.054,0.232
+2026-12-29,2026-12-28,Exoplanet.eu,HIP 60865 b,changed,angular_distance,0.00098,
+2026-12-29,2026-12-28,Exoplanet.eu,K2-309 Ac,changed,radius,0.0428,0.4505
+2026-12-29,2026-12-28,Exoplanet.eu,K2-309 Ac,changed,radius_error_max,0.0009,0.0125
+2026-12-29,2026-12-28,Exoplanet.eu,K2-309 Ac,changed,radius_error_min,0.0009,0.0125
+2026-12-29,2026-12-28,Exoplanet.eu,L 386-14 b,changed,angular_distance,0.0027,
+2026-12-29,2026-12-28,Exoplanet.eu,L 83-26 b,changed,angular_distance,0.000148,
+2026-12-29,2026-12-28,Exoplanet.eu,Proxima Centauri c,new,,,
+2026-12-29,2026-12-28,Exoplanet.eu,TIC 65910228 b,changed,log_g,95.0,95.1
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-2374,gone,,,
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-2374 Bb,changed,k,29.6,112.9
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-2374 Bb,changed,k_error_max,2.0,5.0
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-2374 Bb,changed,k_error_min,2.0,5.0
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-2379 b,changed,k,10002.0,1002.5
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-402 Ab,changed,temp_calculated,3109.0,1006.0
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-402 Ab,changed,temp_calculated_error_max,35.0,14.0
+2026-12-29,2026-12-28,Exoplanet.eu,TOI-402 Ab,changed,temp_calculated_error_min,35.0,14.0
+2026-12-29,2026-12-28,Exoplanet.eu,TYC 198-493-1 b,changed,angular_distance,0.00122,
+2026-12-29,2026-12-28,Exoplanet.eu,TYC 4998-437-1 b,changed,angular_distance,0.0004,
+2026-12-29,2026-12-28,Exoplanet.eu,UCAC4 042-004661 b,changed,angular_distance,0.000134,
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,inclination,38.9,45.7
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,inclination_error_max,6.5,6.4
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,inclination_error_min,4.5,6.4
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,mass,1.23,1.2
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,mass_error_max,0.49,0.3
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,mass_error_min,0.43,0.3
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,orbital_period,2674.0,2824.0
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,orbital_period_error_max,26.0,376.0
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,orbital_period_error_min,26.0,376.0
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis,3.53,3.59
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis_error_max,0.04,0.3
+2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis_error_min,0.04,0.3

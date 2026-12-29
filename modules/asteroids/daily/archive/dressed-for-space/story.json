@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2004-12",
+   "phrase": {
+    "en": "They put on big white suits, with a window for the face.",
+    "pt": "Vestiram roupas brancas e grandes, com uma janela para o rosto."
+   },
+   "alt": {
+    "en": "A person in a thick white suit with a clear helmet, black gloves and hoses, in a room with yellow lockers",
+    "pt": "Uma pessoa com uma roupa branca e grossa, capacete transparente, luvas pretas e mangueiras, numa sala com armários amarelos"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/04pd2668",
+    "credit": "NASA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2005-01-12",
+   "phrase": {
+    "en": "Three weeks later, this rocket was ready to leave, before the Sun came up.",
+    "pt": "Três semanas depois, este foguete estava pronto para partir, antes de o Sol nascer."
+   },
+   "alt": {
+    "en": "The top of a rocket, white and blue, lit up against dark orange clouds",
+    "pt": "A ponta de um foguete, branca e azul, iluminada na frente de nuvens escuras e alaranjadas"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/05pd0128",
+    "credit": "NASA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2005-07-04",
+   "phrase": {
+    "en": "Half a year later, very far away, a comet was getting close.",
+    "pt": "Meio ano depois, muito longe, um cometa estava chegando perto."
+   },
+   "alt": {
+    "en": "The gray and rough ground of a comet, with round craters and the black sky below",
+    "pt": "O chão cinza e áspero de um cometa, com crateras redondas e o céu preto embaixo"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA02135",
+    "credit": "NASA/JPL-Caltech/UMD"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Is this person going to space?",
+  "pt": "Esta pessoa vai para o espaço?"
+ },
+ "how": [
+  {
+   "en": "No. This person stayed on Earth. The suit is to put fuel in a spacecraft, because this fuel can hurt people. The spacecraft is the one that went, and there was nobody inside.",
+   "pt": "Não. Esta pessoa ficou na Terra. A roupa é para pôr combustível numa nave, porque esse combustível pode fazer mal. Quem foi para o espaço foi a nave, e não tinha ninguém dentro."
+  },
+  {
+   "en": "The spacecraft was Deep Impact, of NASA. It let go of a piece on purpose, to crash into the comet Tempel 1 and show what there was under the ground.",
+   "pt": "A nave era a Deep Impact, da NASA. Ela soltou um pedaço de propósito, para bater no cometa Tempel 1 e mostrar o que tinha embaixo do chão."
+  },
+  {
+   "en": "The last photo was taken by that piece, on its way to the crash. It is small because the original is small. We only cut the photos and changed their size.",
+   "pt": "A última foto foi tirada por esse pedaço, a caminho da batida. Ela é pequena porque a original é pequena. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

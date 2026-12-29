@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2002-05",
+   "phrase": {
+    "en": "Light split into stripes. Something crossed in front of the telescope.",
+    "pt": "Luz separada em faixas. Alguma coisa passou na frente do telescópio."
+   },
+   "alt": {
+    "en": "Two gray bands with bright vertical lines, like a bar code.",
+    "pt": "Duas faixas cinza com linhas verticais claras, como um código de barras."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0424b/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-08-25",
+   "phrase": {
+    "en": "Months later, the camera that watches for clouds caught another one.",
+    "pt": "Meses depois, a câmera que vigia as nuvens pegou outro igual."
+   },
+   "alt": {
+    "en": "The whole sky in a circle, in black and white, with the Milky Way and a short thin streak.",
+    "pt": "O céu inteiro num círculo, em preto e branco, com a Via Láctea e um risco curto e fino."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0424a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2002-08-25",
+   "phrase": {
+    "en": "Here it is: a shooting star.",
+    "pt": "Aqui está: uma estrela cadente."
+   },
+   "alt": {
+    "en": "A thin white streak among stars.",
+    "pt": "Um risco branco e fino no meio das estrelas."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0424a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What crossed in front of the telescope?",
+  "pt": "O que passou na frente do telescópio?"
+ },
+ "how": [
+  {
+   "en": "A shooting star. In May 2002, a giant telescope in Chile was measuring the light of a star that had exploded in a distant galaxy. By pure chance, a very bright shooting star crossed the thin slit that the light goes through.",
+   "pt": "Uma estrela cadente. Em maio de 2002, um telescópio gigante no Chile media a luz de uma estrela que tinha explodido numa galáxia distante. Por puro acaso, uma estrela cadente muito brilhante cruzou a fenda fina por onde a luz entra."
+  },
+  {
+   "en": "At first the astronomers did not understand the bright mark over their measurement. One of them compared the chance of this to winning the lottery. The stripes showed that the trail was at about 4,600 degrees, and that its light came from the oxygen and the nitrogen of our air.",
+   "pt": "No começo, os astrônomos não entenderam a marca brilhante em cima da medida deles. Um deles comparou a chance disso a ganhar na loteria. As faixas mostraram que o rastro estava a uns 4.600 graus, e que a luz vinha do oxigênio e do nitrogênio do nosso ar."
+  },
+  {
+   "en": "The camera that watches the clouds was not working yet on that night. The streak of the other two photos is another shooting star, of 25 August 2002, which that camera caught while it kept an eye on the sky for the astronomers.",
+   "pt": "A câmera que vigia as nuvens ainda não funcionava naquela noite. O risco das outras duas fotos é outra estrela cadente, de 25 de agosto de 2002, que essa câmera pegou enquanto vigiava o céu para os astrônomos."
+  },
+  {
+   "en": "The first image is not a common photo: it is the light spread by color, in gray. The upper band still has the glow of the night sky, and the lower one is only the shooting star. The last two are pieces of one photo. We cut the pieces and made the first two smaller.",
+   "pt": "A primeira imagem não é uma foto comum: é a luz espalhada por cor, em cinza. A faixa de cima ainda tem o brilho do céu da noite, e a de baixo é só a estrela cadente. As duas últimas são pedaços de uma foto só. Nós cortamos os pedaços e diminuímos os dois primeiros."
+  }
+ ]
+}

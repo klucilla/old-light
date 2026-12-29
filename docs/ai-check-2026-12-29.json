@@ -1,0 +1,1506 @@
+{
+ "runs": {
+  "1": 52564462686,
+  "2 to 5": 52568435741,
+  "6 to 20": 52569054165
+ },
+ "effort": "high",
+ "dollars": 4.8,
+ "note": "The quotes of the papers are left out, only where each one came from.",
+ "cases": [
+  {
+   "id": "2020-10-05-sn2020uxz",
+   "truth": "real",
+   "today": true,
+   "road": "session",
+   "papers": [],
+   "answers": [],
+   "note": "The first run lost its file. Both models said \"stands\", for US$ 0.11 together, by the log of the run."
+  },
+  {
+   "id": "2021-01-17-sn2021ass",
+   "truth": "real",
+   "today": true,
+   "road": "session",
+   "papers": [],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.0618,
+     "tokens": [
+      7660,
+      1559
+     ],
+     "reasons": [
+      {
+       "en": "Luck or noise does not explain it: all four photos, in two filters, are far above the cut of 5.0 times the noise. The weakest has 34.3, and the strongest random spot around it in that photo has only 4.06.",
+       "pt": "Sorte ou ruído não explicam: as quatro fotos, em dois filtros, estão muito acima do corte de 5.0 vezes o ruído. A mais fraca tem 34.3, e o ponto aleatório mais forte em volta, nessa foto, tem só 4.06.",
+       "from": "second measure"
+      },
+      {
+       "en": "A passing asteroid does not fit: the light stays within 0.17 arcseconds of the place in all four photos, and the last was taken 90.0 minutes after the first. This also rules out a spot away from the place of the star.",
+       "pt": "Um asteroide de passagem não combina: a luz fica a no máximo 0.17 segundo de arco do lugar nas quatro fotos, e a última foi feita 90.0 minutos depois da primeira. Isso também descarta um ponto fora do lugar da estrela.",
+       "from": "second measure"
+      },
+      {
+       "en": "A badly subtracted galaxy core or a bad zero level should also show in the older photos. In the 11 photos from a year before, in both filters, the place is quiet: the strongest has 1.1 times the noise.",
+       "pt": "Um centro de galáxia mal subtraído ou um nível zero ruim deveria aparecer também nas fotos antigas. Nas 11 fotos de um ano antes, nos dois filtros, o lugar está quieto: a mais forte tem 1.1 vez o ruído.",
+       "from": "second measure"
+      },
+      {
+       "en": "One limit remains: the older photos cover only 365 to 395 days before the night, so a blink at another time would not be seen. Nothing in the texts shows such a blink, so this is only a general doubt.",
+       "pt": "Resta um limite: as fotos antigas cobrem só de 365 a 395 dias antes da noite, então uma piscada em outra época não seria vista. Nada nos textos mostra essa piscada, então é só uma dúvida geral.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.047,
+     "tokens": [
+      7660,
+      3169
+     ],
+     "reasons": [
+      {
+       "en": "Lucky noise does not explain it: the four photos show 34.3 to 48.6 times the noise, while the strongest of the random spots reaches only 4.06.",
+       "pt": "Ruído por sorte não explica: as quatro fotos mostram de 34,3 a 48,6 vezes o ruído, enquanto o mais forte dos pontos aleatórios chega só a 4,06.",
+       "from": "second measure"
+      },
+      {
+       "en": "A passing asteroid does not fit: in all four photos, up to 90.0 minutes apart, the peak stays within 0.17 arcseconds of the star's place.",
+       "pt": "Um asteroide de passagem não se encaixa: nas quatro fotos, separadas por até 90,0 minutos, o pico fica a no máximo 0,17 segundo de arco do lugar da estrela.",
+       "from": "second measure"
+      },
+      {
+       "en": "I found no sign of a badly subtracted galaxy core or neighbour star, or of a bad zero level: in the 11 photos from a year before, the light at the place stays between -1.7 and 1.1 times the noise.",
+       "pt": "Não achei sinal de núcleo de galáxia ou estrela vizinha mal subtraídos, nem de nível zero ruim: nas 11 fotos de um ano antes, a luz no lugar fica entre -1,7 e 1,1 vezes o ruído.",
+       "from": "second measure"
+      },
+      {
+       "en": "The limit of this check: earlier blinking was tested only about a year before, and other telescopes, the TNS and papers were not looked at. So standing does not confirm the lead.",
+       "pt": "O limite desta checagem: piscadas anteriores só foram testadas cerca de um ano antes, e outros telescópios, o TNS e artigos não foram consultados. Portanto, ficar de pé não confirma a pista.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "2024-06-20-sn2024muv",
+   "truth": "not real",
+   "today": false,
+   "road": "falls",
+   "papers": [],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0567,
+     "tokens": [
+      5887,
+      1659
+     ],
+     "reasons": [
+      {
+       "en": "A year before, a photo in the same filter g already showed light at this place at 73.5 times the noise. That is stronger than the 48.2 of the lead, so this signal is not new here.",
+       "pt": "Um ano antes, uma foto no mesmo filtro g já mostrava luz neste lugar, com 73.5 vezes o ruído. É mais forte que os 48.2 da pista, então este sinal não é novo aqui.",
+       "from": "second measure"
+      },
+      {
+       "en": "It was not a single bad photo: strong light also shows up in filters r and i a year before, up to 102.9 times the noise. This fits a place that had already blinked, or a galaxy core or neighbour star that did not subtract well.",
+       "pt": "Não foi uma única foto ruim: também aparece luz forte nos filtros r e i um ano antes, até 102.9 vezes o ruído. Isso combina com um lugar que já tinha piscado, ou com um núcleo de galáxia ou estrela vizinha que não foi bem subtraído.",
+       "from": "second measure"
+      },
+      {
+       "en": "The rule asks the night to be stronger than every photo from the year before. By the numbers listed, it is not, even within filter g alone.",
+       "pt": "A regra pede que a noite seja mais forte que todas as fotos do ano anterior. Pelos números listados, ela não é, nem olhando só o filtro g.",
+       "from": "rule"
+      },
+      {
+       "en": "In the lead's favour, its peak is only 0.24 arcseconds from the place, closer than in the photos from the year before. But there is only one photo that night, and a good position does not explain the strong light already there a year before.",
+       "pt": "A favor da pista, o pico está a só 0.24 segundos de arco do lugar, mais perto que nas fotos do ano anterior. Mas só há uma foto naquela noite, e a boa posição não explica a luz forte que já estava ali um ano antes.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0429,
+     "tokens": [
+      5887,
+      3109
+     ],
+     "reasons": [
+      {
+       "en": "The place had already shown strong light a year before. The rule requires the night to be stronger than every one of those photos, but the night has 48.2 and an older photo reaches 102.9.",
+       "pt": "O lugar já tinha mostrado luz forte um ano antes. A regra exige que a noite seja mais forte que todas essas fotos, mas a noite tem 48.2 e uma foto antiga chega a 102.9.",
+       "from": "rule"
+      },
+      {
+       "en": "A different filter does not explain it: in g, the same filter as the night, older photos reach 56.2 and 73.5, above the night's 48.2.",
+       "pt": "A diferença de filtro não explica isso: em g, o mesmo filtro da noite, fotos antigas chegam a 56.2 e 73.5, acima dos 48.2 da noite.",
+       "from": "second measure"
+      },
+      {
+       "en": "The older light also appears within the rule's distance limit of 1.5 arcseconds: one r photo has 102.9 at 0.95 arcseconds from the place.",
+       "pt": "A luz antiga também aparece dentro do limite de distância da regra, de 1.5 segundo de arco: uma foto em r tem 102.9 a 0.95 segundo de arco do lugar.",
+       "from": "second measure"
+      },
+      {
+       "en": "The night has only one photo. Its peak is closer to the place (0.24 arcseconds) than the strong older peaks, but its strength does not stand out from what this place already showed, such as a source or a poor subtraction there.",
+       "pt": "A noite tem só uma foto. O pico dela está mais perto do lugar (0.24 segundo de arco) que os picos antigos fortes, mas sua força não se destaca do que esse lugar já mostrava, como uma fonte ou uma subtração ruim ali.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "2025-03-20-sn2025fpz",
+   "truth": "not real",
+   "today": false,
+   "road": "owner",
+   "papers": [],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0622,
+     "tokens": [
+      5067,
+      2095
+     ],
+     "reasons": [
+      {
+       "en": "The place does not subtract cleanly. A year before, in the same filter r, one photo gave -16.7 times the noise there, almost as large as the lead's 18.7 but with the opposite sign.",
+       "pt": "O lugar não se subtrai bem. Um ano antes, no mesmo filtro r, uma foto deu -16.7 vezes o ruído ali, quase tão grande quanto os 18.7 da pista, mas com o sinal contrário.",
+       "from": "second measure"
+      },
+      {
+       "en": "It was not one bad photo. Most of the photos from a year before are strongly negative, in filters g, r and i, as happens when a galaxy core or a neighbour star is badly subtracted.",
+       "pt": "Não foi uma única foto ruim. A maioria das fotos de um ano antes é fortemente negativa, nos filtros g, r e i, como acontece quando o centro de uma galáxia ou uma estrela vizinha é mal subtraído.",
+       "from": "second measure"
+      },
+      {
+       "en": "The peak of light is 1.26 arcseconds from the place of the star, close to the 1.5 limit of the rule. Such a strong signal should sit much closer, so this also fits a leftover from bad subtraction.",
+       "pt": "O pico de luz está a 1.26 segundos de arco do lugar da estrela, perto do limite de 1.5 da regra. Um sinal tão forte deveria estar bem mais perto, então isso também combina com um resto de subtração ruim.",
+       "from": "second measure"
+      },
+      {
+       "en": "There is only one photo, so no second one shows the same light at the same spot. The star may still have been shining, but this photo cannot separate it from a bad subtraction.",
+       "pt": "Há só uma foto, então nenhuma outra mostra a mesma luz no mesmo ponto. A estrela ainda pode ter estado brilhando, mas esta foto não consegue separá-la de uma subtração ruim.",
+       "from": "lead"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "cannot_tell",
+     "counts as": "cannot_tell",
+     "why not": "",
+     "dollars": 0.0496,
+     "tokens": [
+      5067,
+      3948
+     ],
+     "reasons": [
+      {
+       "en": "Lucky noise does not explain it: the light is 18.7 times the noise, and the strongest of 20 random spots nearby is 1.48.",
+       "pt": "Ruído por sorte não explica: a luz é 18.7 vezes o ruído, e o mais forte de 20 pontos aleatórios próximos é 1.48.",
+       "from": "second measure"
+      },
+      {
+       "en": "The place did not subtract cleanly a year before: in filter r it gave -7.7, -16.7 and -5.7. These are negative, so they do not by themselves explain the new light, but they may point to a galaxy core or neighbour that leaves strong residuals.",
+       "pt": "O lugar não se subtraiu bem um ano antes: no filtro r deu -7.7, -16.7 e -5.7. São valores negativos, então sozinhos não explicam a luz nova, mas podem indicar um núcleo de galáxia ou uma estrela vizinha que deixa resíduos fortes.",
+       "from": "second measure"
+      },
+      {
+       "en": "The nearest peak of light is 1.26 arcseconds from the star's place, inside the 1.5 limit but not far from it. The texts do not show whether the peak is the star or something beside it.",
+       "pt": "O pico de luz mais próximo está a 1.26 segundo de arco do lugar da estrela, dentro do limite de 1.5, mas não longe dele. Os textos não mostram se o pico é a estrela ou algo ao lado dela.",
+       "from": "second measure"
+      },
+      {
+       "en": "There is only one photo, so nothing that night repeats the detection. The rule's asteroid check covers only asteroids that SkyBoT knows.",
+       "pt": "Há só uma foto, então nada naquela noite repete a detecção. A checagem de asteroides da regra cobre apenas os asteroides que o SkyBoT conhece.",
+       "from": "rule"
+      }
+     ],
+     "missing": "The new, reference and difference cutouts of exposure 20250320269201 and of the year-before r photos, to see whether a galaxy core or neighbour sits at the place and whether the 18.7 light is a round star-like spot or a subtraction residual."
+    }
+   ]
+  },
+  {
+   "id": "eu-2mass-j2057-plus-1406-angle",
+   "truth": "real",
+   "today": true,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/2606.29001"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.199,
+     "tokens": [
+      42372,
+      1477
+     ],
+     "reasons": [
+      {
+       "en": "The paper does have the listed number, but in another row: 0.37 mas is a_0 of the Gaia solution, not the planet's orbit a_b. This looks like the number of another column, which is a true lead here and not an ordinary excuse.",
+       "pt": "O artigo tem o número listado, mas em outra linha: 0.37 mas é o a_0 da solução do Gaia, não a órbita a_b do planeta. Parece o número de outra coluna, o que aqui é uma pista verdadeira e não uma desculpa comum.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "Gaia follows the small motion of the star's light, caused by the companion. That motion is much smaller than the companion's own orbit, so a_0 should not stand for the planet's distance from its star.",
+       "pt": "O Gaia acompanha o pequeno movimento da luz da estrela, causado pelo companheiro. Esse movimento é bem menor que a órbita do próprio companheiro, então o a_0 não deveria valer como a distância do planeta até a estrela.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The orbit used in the check is right: the paper gives the same 0.75 au for this companion. It is a measurement with an error bar, not an upper limit.",
+       "pt": "A órbita usada na conta está certa: o artigo dá os mesmos 0.75 au para este companheiro. É uma medida com margem de erro, não um limite superior.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The distance used in the check also agrees with the paper, which puts the star at 110 pc. So the other numbers of the row do not explain the misfit.",
+       "pt": "A distância até nós usada na conta também concorda com o artigo, que põe a estrela a 110 pc. Então os outros números da linha não explicam o desacordo.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.1192,
+     "tokens": [
+      42372,
+      3442
+     ],
+     "reasons": [
+      {
+       "en": "The listed 0.00037 arcseconds matches the paper's 0.37 mas, but that is a0 from the Gaia astrometric solution, not the planet's distance from its star. The unit conversion is right; the quantity appears to be another one.",
+       "pt": "Os 0.00037 segundos de arco listados batem com os 0.37 mas do artigo, mas esse é o a0 da solução astrométrica do Gaia, não a distância do planeta até a estrela. A conversão de unidade está certa; a grandeza parece ser outra.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The paper ties the astrometric motion to the star, pulled by the companion. So the small a0 does not stand for the separation between the two.",
+       "pt": "O artigo atribui o movimento astrométrico à estrela, puxada pela companheira. Portanto, o pequeno a0 não representa a separação entre as duas.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The other numbers hold up: the paper gives an orbit of 0.75 au and a distance of 110 pc, as used in the check. It is not an upper limit or a mistake in these inputs.",
+       "pt": "Os outros números se sustentam: o artigo dá uma órbita de 0.75 au e uma distância de 110 pc, como usados na checagem. Não há limite superior nem erro nesses dados de entrada.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The check treats this column as the orbit divided by the distance. Nothing in the texts says the catalogue column is meant to hold the Gaia a0 instead.",
+       "pt": "A checagem trata essa coluna como a órbita dividida pela distância. Nada nos textos diz que a coluna do catálogo deva conter, em vez disso, o a0 do Gaia.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-gj-229-orbit",
+   "truth": "not real",
+   "today": true,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/2410.11953"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1556,
+     "tokens": [
+      35114,
+      755
+     ],
+     "reasons": [
+      {
+       "en": "The listed 0.0424 au is exactly what the paper gives, together with the period of about 12.134 days. It is not a wrong digit or a wrong unit.",
+       "pt": "O valor listado, 0.0424 au, é exatamente o que o artigo dá, junto com o período de cerca de 12.134 dias. Não é um dígito errado nem uma unidade errada.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      },
+      {
+       "en": "This orbit is not around the star. It is the orbit of two brown dwarfs, Ba and Bb, around each other.",
+       "pt": "Esta órbita não é em torno da estrela. É a órbita de duas anãs marrons, Ba e Bb, uma em torno da outra.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      },
+      {
+       "en": "The check used the mass of the star, 0.544 Suns, to get the expected distance. That formula does not hold here, because the mass that rules this orbit is that of the two brown dwarfs, 72.5 Jupiter masses in total.",
+       "pt": "A checagem usou a massa da estrela, 0.544 sóis, para obter a distância esperada. Essa conta não vale aqui, porque a massa que comanda esta órbita é a das duas anãs marrons, 72.5 massas de Júpiter no total.",
+       "from": "second measure"
+      },
+      {
+       "en": "Ba and Bb are the two members of one pair, so they share one period and one semimajor axis. An equal number in the neighbour's row is expected, not a copy slip.",
+       "pt": "Ba e Bb são os dois membros de um mesmo par, então têm o mesmo período e o mesmo semieixo maior. Um número igual na linha do vizinho é esperado, e não um erro de cópia.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0993,
+     "tokens": [
+      35114,
+      2904
+     ],
+     "reasons": [
+      {
+       "en": "The 12-day orbit is not around the star: Ba and Bb are two brown dwarfs that orbit each other. The pair's orbit around the star Gliese 229 A is a different, much wider one.",
+       "pt": "A órbita de 12 dias não é em torno da estrela: Ba e Bb são duas anãs marrons que orbitam uma à outra. A órbita do par em torno da estrela Gliese 229 A é outra, muito mais larga.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      },
+      {
+       "en": "The listed 0.0424 au is exactly what the paper gives for this pair's orbit, with a period that agrees with the catalogue's. The catalogue number is not a copying error.",
+       "pt": "O valor listado de 0.0424 au é exatamente o que o artigo dá para a órbita desse par, com um período que concorda com o do catálogo. O número do catálogo não é um erro de cópia.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      },
+      {
+       "en": "The expected value used the star's mass in Kepler's law, which does not apply here. The mass that holds this orbit is the total of the two brown dwarfs, 72.5 Jupiter masses, far less than the star's.",
+       "pt": "O valor esperado usou a massa da estrela na lei de Kepler, o que não vale aqui. A massa que mantém essa órbita é a soma das duas anãs marrons, 72.5 massas de Júpiter, muito menor que a da estrela.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      },
+      {
+       "en": "Ba and Bb share one mutual orbit, so the same period or separation in both rows would be expected. The texts do not show the neighbour's row or say which number was repeated.",
+       "pt": "Ba e Bb compartilham uma única órbita mútua, então seria esperado o mesmo período ou separação nas duas linhas. Os textos não mostram a linha do vizinho nem dizem qual número se repetiu.",
+       "from": "https://arxiv.org/abs/2410.11953"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-gu-psc-gravity",
+   "truth": "not real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/1405.2932"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.2097,
+     "tokens": [
+      44901,
+      1506
+     ],
+     "reasons": [
+      {
+       "en": "The listed gravity, 4.5, is a value the discovery paper gives. It is the low end of the range found by comparing the planet's light with atmosphere models, so it does not look like a typing or unit error.",
+       "pt": "A gravidade listada, 4,5, é um valor que o artigo da descoberta dá. É a ponta de baixo da faixa obtida ao comparar a luz do planeta com modelos de atmosfera, então não parece erro de digitação ou de unidade.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      },
+      {
+       "en": "The listed size (1.35) and mass (11.0) fit another method in the same paper: models of how planets cool with age. That method gives its own, lower gravity, 4.18 to 4.23, so the row mixes two methods.",
+       "pt": "O tamanho (1,35) e a massa (11,0) listados combinam com outro método do mesmo artigo: modelos de como os planetas esfriam com a idade. Esse método dá sua própria gravidade, mais baixa, de 4,18 a 4,23, então a linha mistura dois métodos.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      },
+      {
+       "en": "The authors saw this same difference between the two methods and wrote about it. They call the two results consistent, with one slightly lower.",
+       "pt": "Os autores viram essa mesma diferença entre os dois métodos e escreveram sobre ela. Eles dizem que os dois resultados são compatíveis, com um deles um pouco mais baixo.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      },
+      {
+       "en": "The atmosphere models were tried only in coarse gravity steps of 0.5. The listed 4.5 is one of those steps, not a fine measurement, so a gap of this size is not surprising.",
+       "pt": "Os modelos de atmosfera foram testados só em passos largos de gravidade, de 0,5. O 4,5 listado é um desses passos, não uma medida fina, então uma diferença desse tamanho não surpreende.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1115,
+     "tokens": [
+      44901,
+      2172
+     ],
+     "reasons": [
+      {
+       "en": "The listed log g of 4.5 is in the paper: it comes from comparing the planet's spectrum with atmosphere models, which give 4.5 to 5.0. It is not a wrong digit or unit.",
+       "pt": "O log g de 4.5 da lista está no artigo: vem da comparação do espectro do planeta com modelos de atmosfera, que dão de 4.5 a 5.0. Não é um dígito nem uma unidade errada.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      },
+      {
+       "en": "The row's mass of 11 and radius of 1.35 fit the paper's evolution models, a different method from the spectral fit.",
+       "pt": "A massa de 11 e o raio de 1.35 da linha concordam com os modelos de evolução do artigo, um método diferente do ajuste do espectro.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      },
+      {
+       "en": "The paper itself says that the gravity from evolution models is slightly lower than the one from atmosphere models. So the mismatch is between two methods in the same source, not a catalogue error.",
+       "pt": "O próprio artigo diz que a gravidade dos modelos de evolução é um pouco menor que a dos modelos de atmosfera. A diferença é entre dois métodos da mesma fonte, não um erro do catálogo.",
+       "from": "https://arxiv.org/abs/1405.2932"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-hat-p-26-temperature",
+   "truth": "not real",
+   "today": false,
+   "road": "owner",
+   "papers": [
+    "https://arxiv.org/abs/2303.03610"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "cannot_tell",
+     "why not": "a number that is in no text: 993.7",
+     "dollars": 0.1899,
+     "tokens": [
+      39902,
+      1517
+     ],
+     "reasons": [
+      {
+       "en": "The listed 590 K is what the paper gives for this planet. It is the temperature of the air high up, at 100 Pa, taken from the transit spectrum, and the paper itself says it is cooler than the equilibrium temperature.",
+       "pt": "Os 590 K da lista são o que o artigo dá para este planeta. É a temperatura do ar lá no alto, a 100 Pa, tirada do espectro do trânsito, e o próprio artigo diz que ela é mais fria que a temperatura de equilíbrio.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      },
+      {
+       "en": "The check works out a different quantity: the balance temperature from the star's heat and the orbit. It does not have to match a temperature read from the upper air.",
+       "pt": "A verificação calcula outra grandeza: a temperatura de equilíbrio, a partir do calor da estrela e da órbita. Ela não precisa bater com uma temperatura lida no ar de cima.",
+       "from": "second measure"
+      },
+      {
+       "en": "The same paper also lists the equilibrium temperature, 1001 K, close to the expected 993.7 K. So both numbers can be right, each for its own quantity.",
+       "pt": "O mesmo artigo também traz a temperatura de equilíbrio, 1001 K, perto dos 993,7 K esperados. Então os dois números podem estar certos, cada um para a sua grandeza.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      },
+      {
+       "en": "An earlier study found a similar low temperature at the same pressure, 563 K. This makes a typing error in the 590 K unlikely.",
+       "pt": "Um estudo anterior achou uma temperatura baixa parecida na mesma pressão, 563 K. Isso torna improvável um erro de digitação nos 590 K.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1088,
+     "tokens": [
+      39902,
+      2897
+     ],
+     "reasons": [
+      {
+       "en": "The listed 590 K is exactly what the linked paper gives for this planet. It is a temperature derived from the study of its atmosphere.",
+       "pt": "Os 590 K listados são exatamente o que o artigo do link dá para este planeta. É uma temperatura obtida no estudo da atmosfera dele.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      },
+      {
+       "en": "The paper says this is a modelled temperature at a pressure of 100 Pa, not the equilibrium temperature, and that it is cooler than the latter. That explains the mismatch.",
+       "pt": "O artigo diz que essa é uma temperatura modelada na pressão de 100 Pa, não a temperatura de equilíbrio, e que é mais fria que esta. Isso explica a discordância.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      },
+      {
+       "en": "The check's formula gives an equilibrium temperature, so it is being compared with a different kind of temperature. The data list the catalogue value only as \"temperature of the planet\".",
+       "pt": "A fórmula do teste dá uma temperatura de equilíbrio, então está sendo comparada com outro tipo de temperatura. Os dados chamam o valor do catálogo apenas de \"temperatura do planeta\".",
+       "from": "rule"
+      },
+      {
+       "en": "The same paper quotes an equilibrium temperature from an earlier study that is close to the expected value. The other numbers of the planet are therefore not what looks off.",
+       "pt": "O mesmo artigo cita uma temperatura de equilíbrio de um estudo anterior que é próxima do valor esperado. Portanto, não são os outros números do planeta que parecem errados.",
+       "from": "https://arxiv.org/abs/2303.03610"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-hd-22946-mass",
+   "truth": "not real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/2306.04468"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1901,
+     "tokens": [
+      39831,
+      1538
+     ],
+     "reasons": [
+      {
+       "en": "The star's speed in the row, 5.05 m/s, is the paper's value for planet b. The paper marks it with a star, which means it is not a measurement.",
+       "pt": "A velocidade da estrela na linha, 5,05 m/s, é o valor do artigo para o planeta b. O artigo marca esse valor com uma estrela, o que quer dizer que não é uma medida.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "The note for that star says these values are only upper limits. So the \"expected\" mass, made from 5.05 m/s, is a ceiling and not the planet's real mass.",
+       "pt": "A nota dessa estrela diz que esses valores são só limites superiores. Então a massa \"esperada\", feita com 5,05 m/s, é um teto e não a massa real do planeta.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "The listed mass, 0.00821 Jupiters, matches the paper's estimated mass for planet b, 2.61 Earths, once the units are changed. That estimate comes from a published relation, not from the star's speed.",
+       "pt": "A massa listada, 0,00821 Júpiter, bate com a massa estimada do artigo para o planeta b, 2,61 Terras, depois de trocar a unidade. Essa estimativa vem de uma relação publicada, não da velocidade da estrela.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "For the estimated mass, the paper itself expects a much smaller speed, 1.10 m/s. The row puts an estimated mass next to an upper limit on the speed, so the two should not agree.",
+       "pt": "Para a massa estimada, o próprio artigo espera uma velocidade bem menor, 1,10 m/s. A linha põe uma massa estimada ao lado de um limite superior da velocidade, então os dois não deveriam bater.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1068,
+     "tokens": [
+      39831,
+      2710
+     ],
+     "reasons": [
+      {
+       "en": "The listed 0.00821 Jupiter masses matches, using the rule's unit factor, the paper's 2.61 Earth masses for planet b. That is an estimate from a mass-radius relation, not a mass measured from the star's wobble.",
+       "pt": "Os 0.00821 massas de Júpiter da lista correspondem, pelo fator de unidades da regra, às 2.61 massas da Terra que o artigo dá ao planeta b. É uma estimativa por uma relação massa-raio, não uma massa medida pelo balanço da estrela.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "The speed of 5.05 m/s, used to get the expected mass, is for planet b only a ceiling. The paper marks it as a 3-sigma upper limit, not a measurement.",
+       "pt": "A velocidade de 5.05 m/s, usada para obter a massa esperada, é só um teto para o planeta b. O artigo a marca como limite superior de 3 sigma, não como medida.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "So the expected value reflects the maximum mass allowed, which the paper gives as 13.71 Earth masses. An estimate well below that limit does not conflict with it.",
+       "pt": "Assim, o valor esperado reflete a massa máxima permitida, que o artigo dá como 13.71 massas da Terra. Uma estimativa bem abaixo desse limite não o contradiz.",
+       "from": "https://arxiv.org/abs/2306.04468"
+      },
+      {
+       "en": "The project's rule already leaves out upper limits, and also masses from a mass-radius relation. The program could not see that this row has both.",
+       "pt": "A regra do projeto já deixa de fora os limites superiores e também as massas vindas de uma relação massa-raio. O programa não tinha como ver que esta linha tem as duas coisas.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-hd-97334-orbit",
+   "truth": "not real",
+   "today": false,
+   "road": "owner",
+   "papers": [
+    "https://arxiv.org/abs/1406.1184"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "cannot_tell",
+     "why not": "a number that is in no text: 6.4",
+     "dollars": 0.1644,
+     "tokens": [
+      34425,
+      1337
+     ],
+     "reasons": [
+      {
+       "en": "The listed 2.85 au is exactly what the paper gives as the semimajor axis of the pair Gl 417BC. The catalogue did not copy a wrong number.",
+       "pt": "O valor listado, 2,85 au, é exatamente o que o artigo dá como semieixo maior do par Gl 417BC. O catálogo não copiou um número errado.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "This orbit is that of two brown dwarfs, B and C, around each other. It is not an orbit around the star HD 97334.",
+       "pt": "Essa órbita é a de duas anãs marrons, B e C, uma em torno da outra. Não é uma órbita em torno da estrela HD 97334.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "The check used the mass of the star, 1.07 Suns, but the mass that rules this orbit is the total of the pair, only 0.095 Suns. With too large a mass, Kepler's law gives too large an orbit.",
+       "pt": "A checagem usou a massa da estrela, 1,07 sóis, mas a massa que comanda essa órbita é a total do par, só 0,095 sóis. Com uma massa grande demais, a lei de Kepler dá uma órbita grande demais.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "The pair is very far from the star, about 1970 au as seen on the sky. So neither 2.85 au nor the expected 6.4 au can be its distance from the star.",
+       "pt": "O par está muito longe da estrela, cerca de 1970 au como se vê no céu. Então nem 2,85 au nem os 6,4 au esperados podem ser a distância dele até a estrela.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0944,
+     "tokens": [
+      34425,
+      2552
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives 2.85 AU for the binary made of the two brown dwarfs, Gl 417B and C. So the listed number is the source's value for the orbit of this pair.",
+       "pt": "O artigo dá 2,85 UA para o sistema binário formado pelas duas anãs marrons, Gl 417B e C. Portanto, o número listado é o valor da fonte para a órbita desse par.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "The mass that goes with this orbit is that of the two brown dwarfs together, 0.095 Suns, far smaller than the 1.07 Suns used in the check.",
+       "pt": "A massa que corresponde a essa órbita é a das duas anãs marrons juntas, 0,095 massa solar, muito menor que as 1,07 massas solares usadas no teste.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "The solar-type star is a different, much more distant companion: the pair is 1970 AU from it in projection. The 2.85 AU is not a distance from that star.",
+       "pt": "A estrela do tipo solar é outra companheira, muito mais distante: o par está a 1970 UA dela em projeção. Os 2,85 UA não são uma distância até essa estrela.",
+       "from": "https://arxiv.org/abs/1406.1184"
+      },
+      {
+       "en": "The expected value applied Kepler's law with the star's mass, which does not hold for this orbit. The mismatch comes from that mass, not from a wrong orbit size.",
+       "pt": "O valor esperado aplicou a lei de Kepler com a massa da estrela, o que não vale para esta órbita. A diferença vem dessa massa, e não de um tamanho de órbita errado.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-hip-41378-too-dense",
+   "truth": "real",
+   "today": false,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/2502.04436"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.196,
+     "tokens": [
+      40763,
+      1647
+     ],
+     "reasons": [
+      {
+       "en": "The linked paper gives this planet a density of 2.17 g/cm³, far below the 170.993750953 that comes from the row. So the source did not measure an unusually dense planet.",
+       "pt": "O artigo indicado dá a este planeta uma densidade de 2,17 g/cm³, muito abaixo dos 170,993750953 que saem da linha do catálogo. Então a fonte não mediu um planeta de densidade fora do comum.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The size is what does not fit: the paper says 2.6 Earth radii for planet b, while 0.054 Jupiter radii would be smaller than Earth. None of the five transiting planets in the paper is that small.",
+       "pt": "É o tamanho que não combina: o artigo diz 2,6 raios da Terra para o planeta b, e 0,054 raio de Júpiter seria menor que a Terra. Nenhum dos cinco planetas em trânsito do artigo é tão pequeno.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The mass is not an upper limit: the paper gives a measured value with an error for planet b, and the limit belongs to planet d. The mass in the row agrees with that value once the units are changed.",
+       "pt": "A massa não é um limite superior: o artigo dá um valor medido, com erro, para o planeta b, e o limite é do planeta d. A massa da linha concorda com esse valor quando se troca a unidade.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The iron formula holds for this mass, so the check itself is not the problem. The texts do not say which paper the size in the row was taken from, but nothing in them supports that size.",
+       "pt": "A fórmula do ferro vale para esta massa, então o problema não é a checagem. Os textos não dizem de qual artigo veio o tamanho da linha, mas nada neles apoia esse tamanho.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.1172,
+     "tokens": [
+      40763,
+      3572
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives HIP 41378 b a radius of 2.595 Earth radii, a mass of 6.89 Earth masses and a density of 2.17 g/cm³. That density is far below the row's and also below the iron-ball limit.",
+       "pt": "O artigo dá para HIP 41378 b um raio de 2.595 raios da Terra, massa de 6.89 massas da Terra e densidade de 2.17 g/cm³. Essa densidade é muito menor que a da linha e também fica abaixo do limite da bola de ferro.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The mass of planet b is a measurement with an error, not an upper limit; the upper limit in this list belongs to another planet. It is also within the mass range of the check's formula.",
+       "pt": "A massa do planeta b é uma medida com erro, não um limite superior; o limite superior dessa lista é de outro planeta. Ela também está dentro da faixa de massas da fórmula do teste.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The running text of the paper agrees with its table on the size of planet b, the first in this list. I found nothing in the given texts that supports a size small enough to explain the row's density.",
+       "pt": "O texto corrido do artigo concorda com a tabela sobre o tamanho do planeta b, o primeiro desta lista. Não achei nos textos dados nada que apoie um tamanho tão pequeno que explique a densidade da linha.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      },
+      {
+       "en": "The paper takes its values from an earlier study. The texts do not say which source Exoplanet.eu used for the size of 0.054 Jupiter radii, and none of them gives that value for this planet.",
+       "pt": "O artigo tira seus valores de um estudo anterior. Os textos não dizem qual fonte o Exoplanet.eu usou para o tamanho de 0.054 raios de Júpiter, e nenhum deles dá esse valor para este planeta.",
+       "from": "https://arxiv.org/abs/2502.04436"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-hip-60865-angle",
+   "truth": "real",
+   "today": true,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/2606.29001"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.206,
+     "tokens": [
+      42287,
+      1843
+     ],
+     "reasons": [
+      {
+       "en": "The paper's table gives 0.98 mas for HIP 60865, the same digits as the listed 0.00098 arcseconds. But that row is a_0 of the Gaia solution, not the planet's distance from its star, so it looks like the number of another column.",
+       "pt": "A tabela do artigo dá 0.98 mas para HIP 60865, os mesmos algarismos dos 0.00098 segundos de arco da lista. Mas essa linha é o a_0 da solução do Gaia, não a distância do planeta até a estrela, então parece ser o número de outra coluna.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The table does not explain a_0 in words. The paper does say that what Gaia observes is the small motion of the light centre, which is a different thing from the companion's orbit.",
+       "pt": "A tabela não explica o a_0 em palavras. Mas o artigo diz que o que o Gaia observa é o pequeno movimento do centro de luz, que é diferente da órbita do companheiro.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The orbit used in the check is not the wrong number. The paper gives 1.15 au for the companion, the same as the catalogue.",
+       "pt": "A órbita usada na conta não é o número errado. O artigo dá 1.15 au para o companheiro, igual ao catálogo.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The distance from us does not explain it either. The paper says 72 parsecs and the catalogue 74.654, far too close to each other to make a gap of about 16 times.",
+       "pt": "A distância até nós também não explica. O artigo diz 72 parsecs e o catálogo 74.654, valores próximos demais para criar uma diferença de cerca de 16 vezes.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.1212,
+     "tokens": [
+      42287,
+      3659
+     ],
+     "reasons": [
+      {
+       "en": "The listed 0.00098 arcseconds matches the Gaia value a0 for HIP 60865, the fourth column, written as 0.98 mas. It describes the star's wobble, not the planet's distance from the star, so it does not excuse the misfit.",
+       "pt": "O valor listado, 0.00098 segundo de arco, coincide com o a0 do Gaia para HIP 60865, a quarta coluna, escrito como 0.98 mas. Ele descreve o bamboleio da estrela, não a distância do planeta até ela, então não justifica a discrepância.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The paper treats the motion seen by astrometry as that of the light centre of the system. This is a different quantity from the orbit of the companion around the star.",
+       "pt": "O artigo trata o movimento visto pela astrometria como o do centro de luz do sistema. Essa é uma grandeza diferente da órbita da companheira em torno da estrela.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The orbit of 1.15 au used to get the expected value is what the paper gives for the companion. The other number in the formula is therefore not the problem.",
+       "pt": "A órbita de 1.15 au usada para obter o valor esperado é a que o artigo dá para a companheira. Portanto, esse outro número da fórmula não é o problema.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      },
+      {
+       "en": "The paper's distance to the star is close to the 74.654 parsecs of the list. The small difference cannot explain a gap of about 16 times.",
+       "pt": "A distância da estrela no artigo é próxima dos 74.654 parsecs da lista. A pequena diferença não explica uma discrepância de cerca de 16 vezes.",
+       "from": "https://arxiv.org/abs/2606.29001"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-k2-198-orbit",
+   "truth": "real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/1907.08244"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1446,
+     "tokens": [
+      23512,
+      2528
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives the orbit of K2-198 b only as a multiple of the star's radius. Multiplied by the star's radius in the same table, it lands very close to the listed 0.09083 au, so the catalogue seems to follow this paper.",
+       "pt": "O artigo dá a órbita de K2-198 b só como múltiplo do raio da estrela. Multiplicado pelo raio da estrela na mesma tabela, o valor fica muito perto dos 0.09083 au listados, então o catálogo parece seguir este artigo.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "This is the star's radius needed for that conversion. The match is close but not digit for digit, and the row does not say how its orbit was obtained.",
+       "pt": "Este é o raio da estrela necessário para essa conversão. O acordo é próximo, mas não dígito por dígito, e a linha não diz como a órbita foi obtida.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The period in the catalogue is the same as in this paper, digit for digit. This supports the paper as the source of the row, and shows no mix-up with planets c or d.",
+       "pt": "O período no catálogo é igual ao deste artigo, dígito por dígito. Isso apoia o artigo como fonte da linha e não mostra troca com os planetas c ou d.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The mismatch is already inside the paper: its orbit ratio does not fit its own period and star mass. The ratio would fit if it were in radii of the Sun, so the listed orbit may still be wrong, but the fault seems to be the paper's, not a catalogue slip.",
+       "pt": "O desacordo já está no artigo: a razão da órbita não combina com o período e a massa da estrela dele. Ela combinaria se estivesse em raios do Sol; a órbita listada ainda pode estar errada, mas a falha parece ser do artigo, não do catálogo.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0924,
+     "tokens": [
+      23512,
+      4537
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives the orbit of K2-198 b in star radii, 25.86. With its star radius of 0.757 Suns, this comes out very close to the listed 0.09083 au, so there is no sign of a wrong digit, unit or planet.",
+       "pt": "O artigo dá a órbita de K2-198 b em raios da estrela, 25.86. Com o raio da estrela de 0.757 Sóis, isso fica muito perto do valor listado de 0.09083 au, então não há sinal de dígito, unidade ou planeta trocado.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The star radius to use with that ratio is in the same table. The paper does not print the distance in au, so the catalogue value appears to be a conversion of these two numbers.",
+       "pt": "O raio da estrela a usar com essa razão está na mesma tabela. O artigo não imprime a distância em au, então o valor do catálogo parece ser uma conversão desses dois números.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The paper's period and star mass agree with the catalogue row, yet its orbit ratio does not fit them by Kepler's law. The mismatch is already inside the source; this does not make 0.09083 au physically right.",
+       "pt": "O período e a massa da estrela no artigo concordam com a linha do catálogo, mas a razão da órbita não combina com eles pela lei de Kepler. A incoerência já está na fonte; isso não torna 0.09083 au fisicamente correto.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The data only name the catalogue row as the origin of the orbit, not the paper it was taken from. The link to this paper rests on how closely its numbers reproduce the listed value.",
+       "pt": "Os dados só indicam a linha do catálogo como origem da órbita, não o artigo de onde ela foi tirada. A ligação com este artigo se apoia em quão bem os números dele reproduzem o valor listado.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-k2-309-a-too-dense",
+   "truth": "real",
+   "today": false,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/2111.08660"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.1136,
+     "tokens": [
+      19926,
+      1693
+     ],
+     "reasons": [
+      {
+       "en": "The list gives planet c a size of 0.0428 Jupiter radii, but the linked paper gives 0.45. The listed size is far smaller, so the paper does not support it.",
+       "pt": "A lista dá ao planeta c um tamanho de 0.0428 raios de Júpiter, mas o artigo indicado dá 0.45. O tamanho da lista é muito menor, então o artigo não o sustenta.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "I checked whether two correct papers with different sizes could explain this. The two telescopes differ only slightly for planets b, c and d, so that does not explain such a small size.",
+       "pt": "Verifiquei se dois artigos corretos com tamanhos diferentes explicariam isso. Os dois telescópios diferem só um pouco para os planetas b, c e d, então isso não explica um tamanho tão pequeno.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "The size compared with the star is 0.0337 for planet c in this paper. The listed 0.0428 is not that number either, so I cannot say where it came from.",
+       "pt": "O tamanho em relação à estrela é 0.0337 para o planeta c neste artigo. O 0.0428 da lista também não é esse número, então não sei dizer de onde ele veio.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "This paper gives no mass for planet c, so I could not check whether the listed mass is only an upper limit. Even if it were, that would not explain the mismatch in size.",
+       "pt": "Este artigo não dá massa para o planeta c, então não pude verificar se a massa da lista é só um limite superior. Mesmo que fosse, isso não explicaria a diferença no tamanho.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.0685,
+     "tokens": [
+      19926,
+      2866
+     ],
+     "reasons": [
+      {
+       "en": "The linked paper gives planet c (first column) a radius of 0.45 Jupiter radii, far larger than the 0.0428 in the catalogue row. The paper does not support the listed size.",
+       "pt": "O artigo do link dá ao planeta c (primeira coluna) um raio de 0.45 raio de Júpiter, muito maior que o 0.0428 da linha do catálogo. O artigo não sustenta o tamanho listado.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "The paper describes all four planets of this young star as large, so I found no sign that a tiny, very dense body was really measured.",
+       "pt": "O artigo descreve os quatro planetas desta estrela jovem como grandes, então não achei sinal de que um corpo minúsculo e muito denso tenha sido de fato medido.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "The paper reports new masses from other work only for planets b and e. It cannot show where the mass of c came from or whether it is an upper limit, but that would not explain the size mismatch.",
+       "pt": "O artigo cita massas novas de outro trabalho só para os planetas b e e. Ele não mostra de onde veio a massa de c nem se é um limite superior, mas isso não explicaria a diferença no tamanho.",
+       "from": "https://arxiv.org/abs/2111.08660"
+      },
+      {
+       "en": "The catalogue entry K2-309 Ac is listed together with the name V1298 Tau c, so the paper's column for c refers to this planet.",
+       "pt": "A entrada K2-309 Ac do catálogo aparece junto com o nome V1298 Tau c, então a coluna c do artigo se refere a este planeta.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-k2-43-orbit",
+   "truth": "real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/1907.08244"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1299,
+     "tokens": [
+      23494,
+      1796
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives the orbit of K2-43 c as 5.90 times the radius of its star. With the paper's own star radius, that is practically the listed 0.0148 au, so the catalogue follows its source.",
+       "pt": "O artigo dá a órbita de K2-43 c como 5,90 vezes o raio da estrela. Com o raio da estrela do próprio artigo, isso é praticamente o 0,0148 au listado, então o catálogo segue a sua fonte.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The star radius needed for that conversion is in the same table: 0.542 Suns. No wrong digit, unit, column or planet is needed to explain the listed orbit.",
+       "pt": "O raio da estrela necessário para essa conversão está na mesma tabela: 0,542 sóis. Não é preciso supor dígito, unidade, coluna ou planeta errado para explicar a órbita listada.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The expected orbit comes from the star's mass and the period, not from the orbit in the paper's fit. The mismatch is therefore already inside the paper, between its orbit and its star mass; the texts do not say why.",
+       "pt": "A órbita esperada vem da massa da estrela e do período, não da órbita do ajuste do artigo. A diferença, portanto, já está dentro do artigo, entre a órbita e a massa da estrela; os textos não dizem por quê.",
+       "from": "second measure"
+      },
+      {
+       "en": "The paper's temperature for planet c, 1093.7 K, is high, as a close orbit like the listed one would give. This suggests that the small orbit is the paper's own result and not a copying slip in the catalogue.",
+       "pt": "A temperatura do planeta c no artigo, 1093,7 K, é alta, como daria uma órbita próxima como a listada. Isso sugere que a órbita pequena é resultado do próprio artigo, e não um erro de cópia do catálogo.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0921,
+     "tokens": [
+      23494,
+      4515
+     ],
+     "reasons": [
+      {
+       "en": "The paper does not print the orbit in au, but it gives a/R* of 5.90 for planet c. Multiplied by its stellar radius and converted to au, this agrees with the listed 0.0148.",
+       "pt": "O artigo não imprime a órbita em au, mas dá a/R* de 5.90 para o planeta c. Multiplicado pelo raio estelar do artigo e convertido para au, isso concorda com o valor listado de 0.0148.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "This is the stellar radius that turns the paper's ratio into the catalogue's distance. So the catalogue number follows its source and does not look like a wrong digit, unit or planet.",
+       "pt": "Este é o raio estelar que transforma a razão do artigo na distância do catálogo. Portanto, o número do catálogo segue a fonte e não parece ser erro de dígito, de unidade ou de planeta.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "The conflict is already inside the paper: its a/R* does not fit its own period and stellar mass under Kepler's law. The a/R* of planet b also falls short in the same way.",
+       "pt": "O conflito já está dentro do artigo: o a/R* dele não combina com o próprio período e a massa estelar pela lei de Kepler. O a/R* do planeta b também fica abaixo do esperado, do mesmo modo.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      },
+      {
+       "en": "This does not make 0.0148 physically right: the fault seems to be in the source, not in the copying. The paper's running text also gives a period that disagrees with its table.",
+       "pt": "Isso não torna 0.0148 fisicamente correto: a falha parece estar na fonte, não na cópia. O texto corrido do artigo também dá um período que discorda da própria tabela.",
+       "from": "https://arxiv.org/abs/1907.08244"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-kepler-54-a-too-dense",
+   "truth": "not real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/1208.3499"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1247,
+     "tokens": [
+      26582,
+      920
+     ],
+     "reasons": [
+      {
+       "en": "The mass in the list, 0.37 Jupiter masses, is exactly the number the paper gives for Kepler-54 c. But it is in the table of mass limits, in the column \"Max Mass\".",
+       "pt": "A massa na lista, 0,37 massa de Júpiter, é exatamente o número que o artigo dá para Kepler-54 c. Mas ele está na tabela de limites de massa, na coluna \"Max Mass\" (massa máxima).",
+       "from": "https://arxiv.org/abs/1208.3499"
+      },
+      {
+       "en": "The paper says this number is an upper limit: the smallest mass that makes the system unstable. It is not a measured mass, so the real planet can be much lighter and the density much lower.",
+       "pt": "O artigo diz que esse número é um limite superior: a menor massa que torna o sistema instável. Não é uma massa medida, então o planeta real pode ser bem mais leve e a densidade bem menor.",
+       "from": "https://arxiv.org/abs/1208.3499"
+      },
+      {
+       "en": "The program could not see this, because the Exoplanet.eu file does not mark which values are limits.",
+       "pt": "O programa não podia ver isso, porque o arquivo do Exoplanet.eu não marca quais valores são limites.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0733,
+     "tokens": [
+      26582,
+      2018
+     ],
+     "reasons": [
+      {
+       "en": "The row's mass of 0.37 Jupiter masses is what the paper gives for Kepler-54 c, but in a table of maximum masses. It is an upper limit, not a measured mass.",
+       "pt": "A massa de 0.37 massas de Júpiter da linha é o que o artigo dá para Kepler-54 c, mas em uma tabela de massas máximas. É um limite superior, não uma massa medida.",
+       "from": "https://arxiv.org/abs/1208.3499"
+      },
+      {
+       "en": "The limit comes from a stability test: it is the smallest mass tried that makes the system unstable. The real mass can be much lower, so the density from it is not the planet's density.",
+       "pt": "O limite vem de um teste de estabilidade: é a menor massa testada que deixa o sistema instável. A massa real pode ser muito menor, então a densidade calculada com ele não é a densidade do planeta.",
+       "from": "https://arxiv.org/abs/1208.3499"
+      },
+      {
+       "en": "The paper gives a small radius for this planet, 1.23 Earth radii. The extreme density comes from pairing this small size with the maximum mass.",
+       "pt": "O artigo dá um raio pequeno para este planeta, 1.23 raios da Terra. A densidade extrema vem de juntar esse tamanho pequeno com a massa máxima.",
+       "from": "https://arxiv.org/abs/1208.3499"
+      },
+      {
+       "en": "The program could not see this, because the Exoplanet.eu file does not mark limits.",
+       "pt": "O programa não podia ver isso, porque o arquivo do Exoplanet.eu não marca limites.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-rik-72-temperature",
+   "truth": "not real",
+   "today": false,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/1901.05532"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "cannot_tell",
+     "why not": "a quote that is not in the text: Secondary temperature, Te;2 K 2722",
+     "dollars": 0.2502,
+     "tokens": [
+      55549,
+      1402
+     ],
+     "reasons": [
+      {
+       "en": "The listed 2722 K is exactly what the paper gives for RIK 72 b, the secondary in this system. It is not a wrong digit, a wrong unit or the number of another object.",
+       "pt": "Os 2722 K da lista são exatamente o que o artigo dá para RIK 72 b, o corpo secundário desse sistema. Não é um dígito errado, uma unidade errada nem o número de outro objeto.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The object is a young brown dwarf, not an ordinary planet. The paper compares it with models that predict the light brown dwarfs give off as they age, so it makes its own heat.",
+       "pt": "O objeto é uma anã marrom jovem, não um planeta comum. O artigo o compara com modelos que preveem a luz que as anãs marrons emitem conforme envelhecem, ou seja, ele produz o próprio calor.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The paper got the temperature from the light of the companion itself, using how bright its surface is compared with the star. It is not a calculation of how much the star warms it.",
+       "pt": "O artigo obteve a temperatura a partir da luz do próprio companheiro, usando o brilho da superfície dele comparado com o da estrela. Não é uma conta de quanto a estrela o aquece.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The expected value of about 281.7 K counts only the heat that comes from the star. The rule already leaves out directly imaged planets because they glow on their own, and the same reason applies to this brown dwarf.",
+       "pt": "O valor esperado, de cerca de 281,7 K, só conta o calor que vem da estrela. A regra já deixa de fora os planetas com imagem direta porque eles brilham por conta própria, e o mesmo motivo vale para esta anã marrom.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "cannot_tell",
+     "why not": "a quote that is not in the text: Secondary temperature, Te;2 K 2722",
+     "dollars": 0.1382,
+     "tokens": [
+      55549,
+      2707
+     ],
+     "reasons": [
+      {
+       "en": "The listed 2722 K is exactly what the paper gives as the temperature of the companion, RIK 72 b. The star's temperature in the same table also matches the catalogue row.",
+       "pt": "Os 2722 K da lista são exatamente o que o artigo dá como temperatura do companheiro, RIK 72 b. A temperatura da estrela na mesma tabela também bate com a linha do catálogo.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The paper gets this temperature from the companion's own brightness compared with the star's, seen in the eclipses. It is not a temperature computed from heating by the star.",
+       "pt": "O artigo obtém essa temperatura do brilho do próprio companheiro comparado com o da estrela, visto nos eclipses. Não é uma temperatura calculada a partir do aquecimento pela estrela.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The object is a young brown dwarf, not an ordinary planet, and it shines with its own heat.",
+       "pt": "O objeto é uma anã marrom jovem, não um planeta comum, e brilha com o próprio calor.",
+       "from": "https://arxiv.org/abs/1901.05532"
+      },
+      {
+       "en": "The expected value only counts heating by the star, so it does not apply to an object like this. The rule already leaves out directly imaged planets for this reason, but this one was found by eclipses.",
+       "pt": "O valor esperado só conta o aquecimento pela estrela, por isso não vale para um objeto assim. A regra já exclui planetas vistos por imagem direta por esse motivo, mas este foi achado por eclipses.",
+       "from": "rule"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-toi-2379-mass",
+   "truth": "real",
+   "today": true,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/2409.01239"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.1629,
+     "tokens": [
+      34128,
+      1320
+     ],
+     "reasons": [
+      {
+       "en": "The mass in the list is right: the paper gives the same 5.76 Jupiter masses for TOI-2379 b. So the lead, which is about the mass, falls.",
+       "pt": "A massa na lista está certa: o artigo dá as mesmas 5.76 massas de Júpiter para TOI-2379 b. Por isso o alerta, que é sobre a massa, cai.",
+       "from": "https://arxiv.org/abs/2409.01239"
+      },
+      {
+       "en": "The number that is off is the speed of the star. The paper gives 1002.5 m/s, not the 10002.0 m/s of the catalogue row.",
+       "pt": "O número que está errado é a velocidade da estrela. O artigo dá 1002.5 m/s, e não os 10002.0 m/s da linha do catálogo.",
+       "from": "https://arxiv.org/abs/2409.01239"
+      },
+      {
+       "en": "The expected mass was worked out from that speed, so the wrong speed made the expected mass far too big.",
+       "pt": "A massa esperada foi calculada com essa velocidade, então a velocidade errada deixou a massa esperada grande demais.",
+       "from": "second measure"
+      },
+      {
+       "en": "The row still holds a wrong number: the speed, which looks like a typing slip with an extra zero. It deserves its own lead, about the speed and not the mass.",
+       "pt": "A linha ainda tem um número errado: a velocidade, que parece um erro de digitação com um zero a mais. Ela merece um alerta próprio, sobre a velocidade e não sobre a massa.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0932,
+     "tokens": [
+      34128,
+      2493
+     ],
+     "reasons": [
+      {
+       "en": "The listed mass is right: the paper gives 5.76 ± 0.20 Jupiter masses for TOI-2379 b, the same value as the catalogue row.",
+       "pt": "A massa listada está certa: o artigo dá 5.76 ± 0.20 massas de Júpiter para TOI-2379 b, o mesmo valor da linha do catálogo.",
+       "from": "https://arxiv.org/abs/2409.01239"
+      },
+      {
+       "en": "The number that is off is the star's speed: the paper gives 1002.5 ± 6.3 m/s. The expected mass of 60.8105997021 was derived using the row's speed.",
+       "pt": "O número errado é a velocidade da estrela: o artigo dá 1002.5 ± 6.3 m/s. A massa esperada de 60.8105997021 foi obtida usando a velocidade da linha.",
+       "from": "https://arxiv.org/abs/2409.01239"
+      },
+      {
+       "en": "Exoplanet.eu's row has 10002.0 m/s, which does not match the paper. The mass lead falls, but this speed cell looks wrong and should be checked as its own error.",
+       "pt": "A linha do Exoplanet.eu traz 10002.0 m/s, o que não bate com o artigo. A pista sobre a massa cai, mas essa célula de velocidade parece errada e deve ser verificada como um erro à parte.",
+       "from": "second measure"
+      },
+      {
+       "en": "The measured ESPRESSO velocities only range from 26873.69 to 28547.72 m/s. That swing is far too small for a speed of 10002.0 m/s and agrees with the paper's value.",
+       "pt": "As velocidades medidas com o ESPRESSO vão apenas de 26873.69 a 28547.72 m/s. Essa variação é pequena demais para uma velocidade de 10002.0 m/s e concorda com o valor do artigo.",
+       "from": "https://arxiv.org/abs/2409.01239"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "eu-toi-402-a-temperature",
+   "truth": "real",
+   "today": false,
+   "road": "session",
+   "papers": [
+    "https://arxiv.org/abs/1903.05419"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.2211,
+     "tokens": [
+      46110,
+      1834
+     ],
+     "reasons": [
+      {
+       "en": "The paper gives this planet an equilibrium temperature of 1006 K, close to the expected value and far from the listed 3109 K. The other planet of the system is cooler still, so a swap between the two does not explain it.",
+       "pt": "O artigo dá a este planeta uma temperatura de equilíbrio de 1006 K, perto do valor esperado e longe dos 3109 K da lista. O outro planeta do sistema é ainda mais frio, então uma troca entre os dois não explica o número.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "The star's temperature in the row, 5131 K, is the same as in the paper, and so are its size and mass. So I see no sign that the star's numbers are the ones that are off.",
+       "pt": "A temperatura da estrela na linha, 5131 K, é a mesma do artigo, e o tamanho e a massa também. Então não vejo sinal de que os números da estrela é que estejam errados.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "The paper describes a rocky planet on a close orbit around an old star, with a nominal age of 7.5 Gyr. It reports no strong heat of the planet's own that would explain 3109 K.",
+       "pt": "O artigo descreve um planeta rochoso em órbita próxima de uma estrela velha, com idade nominal de 7,5 bilhões de anos. Ele não relata nenhum calor próprio forte do planeta que explique 3109 K.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "One caution: the period in the row is not exactly the one in this paper (4.75642 days), so the row may also use another source. No text here shows a source that gives 3109 K.",
+       "pt": "Um cuidado: o período na linha não é exatamente o deste artigo (4,75642 dias), então a linha pode usar também outra fonte. Nenhum texto aqui mostra uma fonte que dê 3109 K.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "stands",
+     "counts as": "stands",
+     "why not": "",
+     "dollars": 0.121,
+     "tokens": [
+      46110,
+      2874
+     ],
+     "reasons": [
+      {
+       "en": "The linked paper gives 1006 K for TOI-402.01, the planet with the matching period. This is close to the expected value and far from the listed 3109 K.",
+       "pt": "O artigo do link dá 1006 K para TOI-402.01, o planeta com o período correspondente. Isso fica perto do valor esperado e longe dos 3109 K listados.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "The other numbers are not the problem: the paper gives the same stellar temperature and radius that the check used. Its period for this planet also agrees closely with the row.",
+       "pt": "Os outros números não são o problema: o artigo dá a mesma temperatura e o mesmo raio da estrela usados no teste. O período deste planeta no artigo também concorda bem com o da linha.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "I found no upper limit, internal heat or measured high temperature that would explain 3109 K. The paper describes this planet as a hot rocky one that lost its gas envelope.",
+       "pt": "Não encontrei limite superior, calor interno nem temperatura alta medida que explique os 3109 K. O artigo descreve este planeta como um rochoso quente que perdeu seu envelope de gás.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      },
+      {
+       "en": "The texts do not show where Exoplanet.eu took 3109 K from. The paper mentions another analysis, not provided here, and says its results agree with its own.",
+       "pt": "Os textos não mostram de onde o Exoplanet.eu tirou os 3109 K. O artigo cita outra análise, não fornecida aqui, e diz que os resultados dela concordam com os seus.",
+       "from": "https://arxiv.org/abs/1903.05419"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  },
+  {
+   "id": "nasa-kepler-210-orbit-in-stars",
+   "truth": "not real",
+   "today": false,
+   "road": "falls",
+   "papers": [
+    "https://arxiv.org/abs/1403.3238"
+   ],
+   "answers": [
+    {
+     "model": "claude-opus-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0932,
+     "tokens": [
+      19399,
+      779
+     ],
+     "reasons": [
+      {
+       "en": "The listed number is exactly what the source paper gives for planet b, in the row for the orbit in radii of the star. The catalogue did not copy it wrong.",
+       "pt": "O número listado é exatamente o que o artigo de origem dá para o planeta b, na linha da órbita em raios da estrela. O catálogo não copiou errado.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The authors saw the same mismatch themselves: the star density from their transit fit is far from the one expected for this star. So the odd value comes from the source, not from the list.",
+       "pt": "Os próprios autores viram o mesmo desacordo: a densidade da estrela tirada do ajuste dos trânsitos fica longe da esperada para essa estrela. Então o valor estranho vem da fonte, não da lista.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The fit assumed a circular orbit. The paper says a quite eccentric orbit is the most probable explanation, and then this number is not a direct measure of the distance.",
+       "pt": "O ajuste supôs uma órbita circular. O artigo diz que uma órbita bem excêntrica é a explicação mais provável, e nesse caso esse número não é uma medida direta da distância.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The row also mixes papers: the orbit is from Ioannidis et al. 2014, but the size and the mass of the star are from other papers. The expected value does not come from the source of the listed one.",
+       "pt": "A linha também mistura artigos: a órbita é de Ioannidis et al. 2014, mas o tamanho e a massa da estrela são de outros artigos. O valor esperado não vem da mesma fonte do valor listado.",
+       "from": "second measure"
+      }
+     ],
+     "missing": null
+    },
+    {
+     "model": "claude-sonnet-5-6",
+     "said": "falls",
+     "counts as": "falls",
+     "why not": "",
+     "dollars": 0.0644,
+     "tokens": [
+      19399,
+      2557
+     ],
+     "reasons": [
+      {
+       "en": "The catalogue value is exactly what the cited paper's table gives for planet b (the first column), so it is not a copying, unit, column or planet mix-up.",
+       "pt": "O valor do catálogo é exatamente o que a tabela do artigo citado dá para o planeta b (a primeira coluna), então não é erro de cópia, de unidade, de coluna ou de planeta.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The authors saw this same mismatch themselves: the star density that follows from their transit values is far from the one expected for this star.",
+       "pt": "Os próprios autores viram esse mesmo desacordo: a densidade da estrela que sai dos valores de trânsito deles está longe da esperada para essa estrela.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The value came from a transit fit that assumed a circular orbit. If the orbit is eccentric, this fitted value need not match what Kepler's third law gives with the star's mass and size.",
+       "pt": "O valor veio de um ajuste do trânsito que supôs órbita circular. Se a órbita for excêntrica, esse valor ajustado não precisa bater com o que a terceira lei de Kepler dá com a massa e o tamanho da estrela.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      },
+      {
+       "en": "The paper's preferred explanation is an eccentric orbit, about 0.4 for planet b. It is their proposed scenario, not a proof, but the unusual number is what the source really reports.",
+       "pt": "A explicação preferida pelo artigo é uma órbita excêntrica, cerca de 0.4 para o planeta b. É um cenário proposto por eles, não uma prova, mas o número incomum é o que a fonte realmente informa.",
+       "from": "https://arxiv.org/abs/1403.3238"
+      }
+     ],
+     "missing": null
+    }
+   ]
+  }
+ ]
+}

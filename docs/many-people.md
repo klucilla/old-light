@@ -306,3 +306,26 @@ As respostas 4 e 6 não são para o repositório público e ficaram de fora.
 > 8. ZTF: parado até eu avisar.
 >
 > PARADA quando o gabarito tiver resultado ou a lista nova da limpeza estiver pronta, o que vier primeiro.
+
+## Respostas de 29/12, 13h55
+
+> 1. INCORPORAR: sim, um de cada vez, só com os testes verdes, nesta ordem: 173, 170, 171, 174, 172.
+>    O 149 (busca do "Adote") já tem o meu sim. Incorporem quando o teste com o arquivo das fotos passar, ou digam o que falta.
+>    Vale também para mais dois, quando estiverem verdes: as provas da luz-3 (só linhas em proofs.csv) e os resultados da luz-5, com a busca de Mundos desligada.
+>
+> 2. GABARITO: depois do 173, rodem os 20 casos, com teto total de US$ 20. O primeiro caso, SN 2020uxz, já conta: não paguem de novo. Mostrem acertos, erros e custo, e não liguem a conferência sem o meu sim.
+>
+> 3. LIMPEZA DE ESTRELAS: concordo, fica tudo enquanto a SN 1986G estiver aberta.
+>
+> 4. PRIORIDADE DA LUZ-5: a cratera 8-1, em 15,93 S e 73,07 E.
+>    a. Procurem nas 222 crateras publicadas, nas páginas da equipe da LROC, em artigos e no ADS. Digam o que não deu para ler.
+>    b. Meçam o tamanho e apertem a data entre março de 2012 e janeiro de 2016, com todas as fotos que mostram o lugar.
+>    c. Uma segunda medida, separada, sem ver a primeira.
+>    d. Digam o que pode estar errado: sombra, luz diferente, defeito da foto.
+>    Se passar, vira candidata em claims/, com destino na caixa de saída. Não entra no site antes de eu ver as fotos.
+>
+> 5. BUSCA DIÁRIA DE MUNDOS: fica desligada, está certo. Podem escrever a segunda regra, com o corte novo, em arquivo próprio e com commit antes de abrir faixas que ninguém abriu.
+>
+> 6. ZTF: parado até eu avisar.
+>
+> PARADA quando o gabarito tiver resultado.

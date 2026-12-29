@@ -35,15 +35,15 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 
 Quando a busca já acontece dentro do coletor de histórias, como na Testemunha, ele deixa o mesmo `search.json` em `--out`, e não precisa de `search.py`.
 
-**Medir de novo, do zero.** Com `--again <id da pista>`, o mesmo programa baixa tudo outra vez, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. É o primeiro passo da conferência.
+**Medir de novo, do zero, no mesmo dia.** Logo depois da busca, o robô chama o mesmo programa outra vez para cada pista, com `--again <id da pista>` e os mesmos `--day`, `--state` e `--out`. Ele baixa tudo de novo, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. Quem busca dentro do coletor, como a Testemunha, atende ao `--again` em `daily.py`. São até 8 minutos por pista e 20 no total. Se um site não responde, a pista fica com o motivo e o robô tenta de novo no dia seguinte. A segunda medida entra na pista, no campo `again`.
 
-O arquivo tem mais três campos, que a [conferência pela IA](ai-check.md) lê:
+O arquivo tem mais três campos, que a [opinião da IA](ai-check.md) lê:
 
 - `data`: cada número usado na conta, com `name`, `value`, `unit` e `source`, em palavras que qualquer pessoa entende.
 - `about`: os nomes do objeto, para achar o que o artigo diz sobre ele.
 - `passes`: se a pista passou de novo. É o que o código achou, e não vai para a IA.
 
-Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela vão direto para uma sessão, até ter o seu gabarito.
+Planetas, Testemunha e Estrelas já escrevem os três. Em Asteroides, `about` fica vazio de propósito, porque o nome diria que pedaço da fila é, e a IA não olha essas pistas.
 
 ## `search.json`
 
@@ -78,6 +78,7 @@ Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela
 | `what` | Uma frase para gente comum. Nunca "candidato", "possível erro" ou "descoberta" |
 | `numbers` | Só números saídos do programa |
 | `links` | Onde qualquer um confere: a foto, a linha do catálogo, o artigo |
+| `soon` | Só em pista que perde o valor em dias, como um objeto em movimento visto há pouco. Vale `true`, e ela é avisada no mesmo dia. Foto antiga não conta. Nas outras, deixe o campo de fora |
 
 **Asteroide conhecido, visto em foto mais antiga** (ordem do dono, 29/12/2026): contado à parte e sem conferência da IA. O aviso é um só por semana, na segunda-feira, com todos juntos.
 
@@ -86,8 +87,8 @@ Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
 ## O que acontece com uma pista
 
 1. Ela fica em `searches/<dia>/<projeto>.json`, na branch `daily`, e o robô abre um aviso no GitHub no mesmo dia.
-2. O código mede de novo, do zero.
-3. A conferência pela API da Claude tenta derrubar. Enquanto ela não estiver ligada, uma sessão confere.
+2. O código mede de novo, do zero, no mesmo dia.
+3. Quando o [ritmo da semana](rhythm.md) estiver ligado, o aviso passa a ser um só, na segunda-feira, com a opinião da IA ao lado. A IA não decide nada. No mesmo dia fica só a pista com `soon`.
 4. Só uma sessão, com os quatro testes de [next-phase.md](next-phase.md), pode transformar uma pista em achado.
 
 A página "O que já achamos" mostra a soma do dia: quantos lugares e quantas pistas. Zero também aparece.

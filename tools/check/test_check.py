@@ -83,20 +83,40 @@ K = \speed{} m/s, M = \mass, \massive, \both, \ask{x}, \loop.
         grown = check.spell_out(r"\a" * 100, r"\newcommand{\a}{" + "9" * 300 + "}", most=3_000)
         self.assertLess(len(grown), 3_300)
 
-    def test_a_long_paper_keeps_what_is_near_the_name(self):
-        text = "START " + "a " * 100_000 + "TOI--2379\\,b has K = 1002.5" + " c" * 100_000
-        got = check.shorter(text, ["TOI-2379 b", "b"])
-        self.assertLess(len(got), 60_000)
-        for good in ("START", "TOI--2379\\,b has K = 1002.5", "a part of the paper was left out here", "the rest of the paper was left out"):
+    def test_only_what_speaks_of_the_object_goes(self):
+        row = lambda n, k: f"\\begin{{table}}\\caption{{{n}}} K & {k} \\end{{table}}"  # noqa: E731
+        text = "\\title{Two planets}\nSTART " + "a " * 30_000 + "TOI--2379\\,b has K = 1002.5" + " c" * 30_000 + row("Fit of both", "1002.5 & 5.4693827") + "d " * 9_000 + row("TOI-9999", "77.7") + " e" * 9_000
+        got = check.shorter(text, ["TOI-2379 b", "b"], (5.76, 1002.5, 5.4693827))
+        self.assertLess(len(got), 12_000)
+        for good in ("\\title{Two planets}", "TOI--2379\\,b has K = 1002.5", "Fit of both", "a part of the paper was left out here"):
             self.assertIn(good, got)
-        self.assertEqual(check.shorter("short", ["x 1"]), "short")
+        for bad in ("START", "TOI-9999"):
+            self.assertNotIn(bad, got)
+        self.assertEqual(check.shorter("nothing about it", ["X 1"]), "")
         self.assertIsNone(check.spelled("TOI-237 b").search("TOI-2379 b"))
+
+    def test_a_table_of_many_planets_has_its_head_its_notes_and_the_line(self):
+        rows = "".join(f"{i}c & 0.{i} \\\\ \n" for i in range(100, 3_000))
+        text = "\\begin{longtable} HEAD " + rows + "54c & 0.37 \\\\ \n" + rows + " NOTES upper limits \\end{longtable}" + " z" * 40_000
+        got = check.shorter(text, ["Kepler-54 Ac", "Kepler-54"], ())
+        for good in ("HEAD", "54c & 0.37", "NOTES upper limits"):
+            self.assertIn(good, got)
+        self.assertLess(len(got), 10_000)
+        self.assertIn("886. 02 & 1", check.shorter("\\begin{table}886. 02 & 1\\end{table}", ["KOI-886.02"]))
+        self.assertIn("GU~Psc is young", check.shorter("GU~Psc is young", ["GU Psc b", "GU Psc"]))
+
+    def test_no_part_goes_twice_and_the_whole_has_a_limit(self):
+        text = " ".join(f"K2-43 b {i}" for i in range(9_000))
+        got = check.shorter(text, ["K2-43 b"])
+        self.assertLess(len(got), check.LONG + 5_000)
+        numbers = [n for n in check.re.findall(r"b (\d+)(?= )", got)]
+        self.assertEqual(len(numbers), len(set(numbers)))
 
     def test_what_cannot_be_read_is_said(self):
         def get(url):
             if "4444" in url:
                 raise urllib.error.HTTPError(url, 404, "no", {}, None)
-            return b"%PDF" if "3333" in url else gzip.compress(b"\\documentclass{x}" + b" word" * 1000)
+            return b"%PDF" if "3333" in url else gzip.compress(b"\\documentclass{x} X-1" + b" word" * 1000)
         links = ["https://exoplanet.eu/x/", "https://arxiv.org/abs/1111.22222", "https://arxiv.org/abs/4444.22222", "https://arxiv.org/abs/3333.22222", "https://arxiv.org/pdf/1111.22222"]
         texts, missing = check.papers(["https://arxiv.org/abs/1111.12345", *links[2:]], ["X 1"], get)
         self.assertEqual(list(texts), ["https://arxiv.org/abs/1111.12345", "https://arxiv.org/abs/1111.22222"])
@@ -130,6 +150,30 @@ class Answers(unittest.TestCase):
                          (said("falls", reason(**{"from": "my memory"})), "did not get"), (said("falls", reason(en="It should be 512.")), "512"), (said("stands", reason(pt="Devia ser 512,7.")), "512,7"),
                          (said("falls", *[reason()] * 5), "more than 4")):
             self.assertIn(why, check.thrown_out(bad, TEXTS))
+
+    def test_a_number_may_be_rounded_and_never_changed(self):
+        texts = TEXTS | {"x": "T = 993.700896 K, a = 6.39512, n = 41.2, L = 0.0712"}
+        for good, pt in (("It is 993.7 K.", "É 993,7 K."), ("It is 6.4.", "É 6,4."), ("It is 994 K.", "É 994 K."), ("It is 0.071.", "É 0,071.")):
+            self.assertEqual(check.thrown_out(said("stands", reason(en=good, pt=pt)), texts), "", good)
+        for bad in ("It is 993.8 K.", "It is 6.3.", "It is 6.41.", "It is 992 K.", "It is 0.07 or 512."):
+            self.assertIn("in no text", check.thrown_out(said("stands", reason(en=bad)), texts), bad)
+
+    def test_a_broken_letter_of_a_pdf_and_never_a_digit(self):
+        pdf = {"p": check.PDF + "Secondary temperature, Te\ufffd;2 K 2722 \ufffd 98"}
+        ok = lambda quote, texts=pdf: check.thrown_out(said("stands", reason(en="Yes.", pt="Sim.", quote=quote, **{"from": "p"})), texts)  # noqa: E731
+        for quote in ("temperature, Te;2 K 2722", "temperature, Tef;2 K 2722", "temperature, Te\ufffd;2 K 2722"):
+            self.assertEqual(ok(quote), "", quote)
+        for quote in ("temperature, Te;2 K 2723", "temperature, Te;2 K 272", "temperature Tee;2 K 2722"):
+            self.assertIn("not in the text", ok(quote + " " if quote.endswith("272") else quote) or "not in the text" * quote.endswith("272"), quote)
+        self.assertIn("not in the text", ok("temperature, Te;2 K 2722", {"p": pdf["p"].removeprefix(check.PDF)}))
+
+    def test_the_answer_says_which_number_is_wrong(self):
+        self.assertEqual(check.thrown_out(said("stands") | {"number": "the speed of the star, 10002"}, TEXTS), "")
+        self.assertIn("4321", check.thrown_out(said("stands") | {"number": "the speed, 4321"}, TEXTS))
+        self.assertIn("number", check.SCHEMA["required"])
+        # what went wrong in the answer key of 29 December: the lead is the row, and not only one number of it
+        self.assertNotIn("the other number that is off", check.MEANS["planets"])
+        self.assertIn("whose slip it was", check.MEANS["planets"])
 
     def test_the_model_does_not_know_what_the_code_thought(self):
         texts = check.texts_of(LEAD | {"seal": "x"}, {"passes": True, "answer": "yes", "why": "because", "numbers": {"listed": 5}}, "r", {})

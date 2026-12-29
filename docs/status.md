@@ -23,13 +23,15 @@ Rules and contract in `docs/daily-search.md`. A program only gives leads: it nev
 | stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
 | worlds | Written and off: it failed one of its own tests. A second rule comes next | 0.7 to 1.1 a week, and the limit is 1. In the practice test 3 of 10 leads were false, and the limit was 1 |
 
-## The check by the AI
+## The week
 
-Off. The rule and the result are in `docs/ai-check.md`. The two models had 20 cases with a known answer. They would have thrown away 3 of the 10 true ones, and the limit was 0, so it is not turned on. By our reading, both found what was wrong in the three, and our own definition told them to knock the lead down.
+The rule is in `docs/rhythm.md`, and an example of the notice, from the rehearsal, in `docs/rhythm-example.md`. **The weekly hour is off.** It waits for the owner's yes. Until then everything is started by hand, and each new lead is told on its day.
 
-| Month | Spent | Limit |
+The AI only gives an opinion. The answer key, in `docs/ai-check.md`, had 20 cases with a known answer, and the two models would have thrown away 3 of the 10 true ones, where the limit was 0. So nothing disappears or changes because of it.
+
+| Month | Spent on the AI | Limit |
 | --- | --- | --- |
-| December 2026, answer key only | US$ 4.80 | US$ 20 for the answer key |
+| December 2026 | US$ 5.23: 4.80 on the answer key and 0.43 on the rehearsals. The book is in the branch `daily`, folder `spent/` | US$ 10 a month |
 
 ## Stories ready
 

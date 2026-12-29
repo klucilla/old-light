@@ -47,7 +47,7 @@ jobs:
 
       - name: The check by the AI, without calling it
         working-directory: .
-        run: python3 -m unittest discover -b tools/check
+        run: python3 -m unittest discover -b tools/check && python3 -m unittest discover -b tools/week
       - name: What the next release would hold
         working-directory: .
         run: |

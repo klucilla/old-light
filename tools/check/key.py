@@ -61,7 +61,7 @@ def problems(all_of_them: list[dict]) -> list[str]:
 
 
 def dossier(c: dict, get=check.fetch, lead_to=check.where_to) -> tuple[dict[str, str], list[str]]:
-    found, missing = check.papers(c["lead"]["links"], c["again"]["about"], get, lead_to)
+    found, missing = check.papers(c["lead"]["links"], c["again"]["about"], get, lead_to, check.numbers_of(c["again"]))
     return check.texts_of(c["lead"], c["again"], check.rule_of(c["rule"]), found), missing
 
 

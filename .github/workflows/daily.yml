@@ -66,7 +66,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.projects != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: read
     strategy:
@@ -83,6 +83,10 @@ jobs:
         env:
           PROJECT: ${{ matrix.project }}
         run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
+      - name: Measure each lead again, from new downloads
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: uv run --no-project python tools/daily/robot.py again --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: daily-${{ matrix.project }}
@@ -143,7 +147,7 @@ jobs:
           git diff --cached --quiet && exit 0
           git diff --cached --quiet -- stories nights opens.json || echo 'stories=yes' >> "$GITHUB_OUTPUT"
           git commit -q -m "Daily stories, $(date -u '+%F %H:%M') UTC, woken by $BY"
-          git push -q origin HEAD:refs/heads/daily
+          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .
       - name: Ask for a new site
         if: steps.keep.outputs.stories == 'yes'
         run: gh workflow run site.yml --ref main
@@ -166,7 +170,7 @@ jobs:
     needs: [plan, publish]
     if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.searches != '[]' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     permissions:
       contents: read
     strategy:
@@ -184,6 +188,10 @@ jobs:
         env:
           PROJECT: ${{ matrix.project }}
         run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
+      - name: Measure each lead again, from new downloads
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: uv run --no-project python tools/daily/robot.py again --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: search-${{ matrix.project }}
@@ -221,4 +229,4 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -q -m "The search of the day, $(date -u '+%F %H:%M') UTC"
-          git push -q origin HEAD:refs/heads/daily
+          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .

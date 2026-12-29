@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "crash-of-stars",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2023-04-05",
+   "phrase": {
+    "en": "Two dead stars used to live in this galaxy. They were thrown out.",
+    "pt": "Duas estrelas mortas moravam nesta galáxia. Elas foram jogadas para fora."
+   },
+   "alt": {
+    "en": "A pale blue spiral galaxy with pink spots, on a black sky with small orange galaxies.",
+    "pt": "Uma galáxia espiral azul-clara com pontos rosados, num céu preto com galáxias pequenas e alaranjadas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2325a/",
+    "credit": "NASA, ESA, CSA, STScI, A. Levan (IMAPP, Warw), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023-04-05",
+   "phrase": {
+    "en": "Far from there, the two crashed. This red dot is what was left.",
+    "pt": "Longe dali, as duas bateram. Este ponto vermelho é o que sobrou."
+   },
+   "alt": {
+    "en": "A small red dot inside a white circle. A star with colored spikes shines beside it.",
+    "pt": "Um ponto vermelho pequeno dentro de um círculo branco. Uma estrela com pontas coloridas brilha ao lado."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2325a/",
+    "credit": "NASA, ESA, CSA, STScI, A. Levan (IMAPP, Warw), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-04-05",
+   "phrase": {
+    "en": "The whole photo: the dot at the top left, the old home at the right.",
+    "pt": "A foto inteira: o ponto no alto, à esquerda, e a antiga casa à direita."
+   },
+   "alt": {
+    "en": "A dark sky full of small galaxies. A circle marks a red dot at the top left, far from a blue galaxy.",
+    "pt": "Um céu escuro cheio de galáxias pequenas. Um círculo marca um ponto vermelho no alto, à esquerda, longe de uma galáxia azul."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2325a/",
+    "credit": "NASA, ESA, CSA, STScI, A. Levan (IMAPP, Warw), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who threw this light so far from home?",
+  "pt": "Quem jogou esta luz para tão longe de casa?"
+ },
+ "how": [
+  {
+   "en": "Two explosions did. There were two giant stars, one turning around the other. Each one blew up in its time and left a small and very heavy dead star. The two blasts pushed the pair out of the galaxy, but did not separate them.",
+   "pt": "Foram duas explosões. Eram duas estrelas gigantes, uma girando em volta da outra. Cada uma explodiu no seu tempo e deixou uma estrela morta, pequena e muito pesada. Os dois trancos empurraram o par para fora da galáxia, mas não o separaram."
+  },
+  {
+   "en": "They traveled together for hundreds of millions of years, for about 120,000 light-years, which is the width of our own galaxy. Then they crashed. In March 2023 the flash of that crash got here. It lasted 200 seconds and was the second brightest of its kind in more than 50 years.",
+   "pt": "Elas viajaram juntas por centenas de milhões de anos, por uns 120 mil anos-luz, que é a largura da nossa galáxia. Então bateram. Em março de 2023 o clarão dessa batida chegou aqui. Durou 200 segundos e foi o segundo mais brilhante do tipo em mais de 50 anos."
+  },
+  {
+   "en": "In the light of the red dot, the Webb telescope found tellurium, an element that is rarer than platinum on Earth. Crashes like this one may be where many of the heavy elements are made. The flash is GRB 230307A.",
+   "pt": "Na luz do ponto vermelho, o telescópio Webb achou telúrio, um elemento mais raro na Terra que a platina. Batidas assim podem ser o lugar onde nascem muitos dos elementos pesados. O clarão é o GRB 230307A."
+  },
+  {
+   "en": "The three are pieces of one photo, made on purpose to look for the crash. The day comes from the public archive of Webb. The colors stand for light that our eyes cannot see. The circle, the line and the words in English come from the original. We cut the first two pieces and made the whole photo smaller.",
+   "pt": "As três são pedaços de uma foto só, feita de propósito para procurar a batida. O dia vem do arquivo público do Webb. As cores representam uma luz que os nossos olhos não veem. O círculo, o traço e as palavras em inglês já vêm no original. Nós cortamos os dois primeiros pedaços e diminuímos a foto inteira."
+  }
+ ]
+}

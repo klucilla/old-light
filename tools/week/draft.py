@@ -61,17 +61,13 @@ def last(releases: list[dict]) -> str | None:
     return max(out, key=lambda r: r["publishedAt"])["tagName"] if out else None
 
 
-def names(file: str) -> dict[str, str]:
-    return {m[2]: m[1] for m in re.finditer(r"^\| (.+?) \| .*\(claims/([\w-]+)\.yaml\)", (ROOT / file).read_text("utf8"), re.M)}
-
-
 def body(before: str | None, then: dict[str, str], now: dict[str, str]) -> str:
     """What is in it, by zenodo.py, and what changed since the last version."""
     description = json.loads(zenodo.make(zenodo.on_disk())[0])["description"]
     gone = lambda texts: {n for n, t in texts.items() if re.search(r"^status: *withdrawn", t, re.M)}  # noqa: E731
     groups = {
-        "en": (names("README.md"), f"What changed since {before}", "New", "Confirmed by somebody outside this project", "Withdrawn", "Nothing changed in the findings."),
-        "pt": (names("README.pt-BR.md"), f"O que mudou desde {before}", "Novos", "Confirmados por alguém de fora do projeto", "Retirados", "Nada mudou nos achados."),
+        "en": (week.names(ROOT, "README.md"), f"What changed since {before}", "New", "Confirmed by somebody outside this project", "Withdrawn", "Nothing changed in the findings."),
+        "pt": (week.names(ROOT, "README.pt-BR.md"), f"O que mudou desde {before}", "Novos", "Confirmados por alguém de fora do projeto", "Retirados", "Nada mudou nos achados."),
     }
     out = [description, ""]
     for called, title, *words, none in groups.values():

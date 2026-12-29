@@ -17,7 +17,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 | --- | --- | --- | --- | --- |
 | Central Bureau for Astronomical Telegrams | [sn-1986g](../modules/stars/drafts/sn-1986g.md) | em conferência | Uma segunda foto. Procuramos em dez arquivos e não achamos | luz-3, se aparecer outro arquivo de fotos |
 | Exoplanet.eu | [exoplanet-eu-2](../modules/planets/drafts/exoplanet-eu-2.md) | enviada em 27/12/2026, e o catálogo já corrigiu uma parte | a correção do resto | Exoplanet.eu |
-| Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada em 27/12/2026 | a resposta | Exoplanet.eu |
+| Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada em 27/12/2026, e respondida | a correção do resto | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu-3](../modules/planets/drafts/exoplanet-eu-3.md) | em conferência | O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens | Exoplanet.eu |
 | LROC team | [lroc-change-8-1](../modules/worlds/drafts/lroc-change-8-1.md) | pronta | o sim | dono |
 | Minor Planet Center | [2020-01-14](../modules/asteroids/drafts/2020-01-14.md) | em conferência | Outra noite que confirme. Procuramos em três, e nenhuma confirma | luz-4, se houver outra noite com fotos |

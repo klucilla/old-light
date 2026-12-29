@@ -69,7 +69,7 @@ jobs:
         if: steps.due.outputs.go == 'yes'
         run: |
           mkdir -p "$WEEK/hub"
-          gh pr list --state open --limit 50 --json number,title,author,createdAt,isDraft,body,statusCheckRollup,url > "$WEEK/hub/prs.json" || rm -f "$WEEK/hub/prs.json"
+          gh pr list --state open --limit 50 --json number,title,author,createdAt,isDraft,body,headRefName,statusCheckRollup,url > "$WEEK/hub/prs.json" || rm -f "$WEEK/hub/prs.json"
           gh run list --branch main --limit 300 --json workflowName,status,conclusion,createdAt,url > "$WEEK/hub/runs.json" || rm -f "$WEEK/hub/runs.json"
           gh release list --limit 100 --json tagName,isDraft > "$WEEK/hub/releases.json" || rm -f "$WEEK/hub/releases.json"
           python3 tools/week/week.py facts --state ../state --hub "$WEEK/hub" --out "$RUNNER_TEMP/facts.json" ${KIND:+$([ "$KIND" = trial ] && echo --trial)}

@@ -605,6 +605,12 @@ class TheSearch(unittest.TestCase):
         robot.save(robot.search_file(self.state, DAY, "asteroids"), {})
         self.assertEqual(robot.plan(self.state, NOON)["alone"], [])  # once a day
 
+    def test_what_is_kept_is_the_sentence_of_the_program_and_an_error_when_there_was_one(self):
+        for code, kept in ((3, "no new piece"), (0, "no new piece"), (1, "Error: broken")):
+            ran = subprocess.CompletedProcess([], code, "no new piece\n", "Installed 13 packages in 25ms\n" + ("Error: broken\n" if code == 1 else ""))
+            with mock.patch.object(robot.subprocess, "run", return_value=ran):
+                self.assertEqual(robot.collect("asteroids-search", self.state, Path(tempfile.mkdtemp(dir=self.root)) / "r", NOON)["said"], kept)
+
     def test_the_slow_search_has_its_two_hours_and_the_others_their_minutes(self):
         waited = []
         with mock.patch.object(robot.subprocess, "run", side_effect=lambda *a, timeout, **k: waited.append(timeout) or subprocess.CompletedProcess(a, 3, "nothing new", "")):

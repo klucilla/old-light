@@ -20,7 +20,7 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 
 **Ela só opina.** Nenhuma pista some, muda de estado ou muda de lugar na fila por causa dela, nem quando os dois modelos derrubam. Um teste prova isso, comparando os arquivos antes e depois.
 
-- **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas e Testemunha. Até 10 por semana. Semana sem pista não chama esta parte.
+- **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas, Testemunha e Estrelas. Só os dois primeiros passaram por um gabarito, e ele não foi bom o bastante para decidir. Até 10 por semana. Semana sem pista não chama esta parte.
 - **O que ela recebe:** a pista, a segunda medida, a regra, os trechos do artigo em volta do objeto e as tabelas que o citam. Mais em [ai-check.md](ai-check.md).
 - **O revisor.** Uma chamada por semana, com até 5 itens: "aprovar", "não aprovar" ou "perguntar", com motivo e link. Ele fala toda semana, também sem pista, porque há mensagens e propostas à espera.
 - **O código confere o revisor:** o fato tem de existir, o link tem de ser desse fato, e cada número do motivo também. O que não passa é recusado, e o aviso diz quantos e por quê.
@@ -55,8 +55,12 @@ O aviso sai sempre. Ele é de outra máquina, e não espera a IA dar certo.
 
 ## O Zenodo
 
-Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirmado. **O dono publica.**
+Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirmado por alguém de fora. O programa é `tools/week/draft.py`, e o fluxo é `draft.yml`. Os números saem dos arquivos, e o texto diz o que mudou desde a versão anterior.
+
+- **O dono publica.** Um rascunho não vai a lugar nenhum: o Zenodo só fica sabendo quando ele clica em Publish.
+- Um rascunho de cada vez. Enquanto um espera, não nasce outro, e o aviso da semana lembra.
+- À mão, `draft.yml` só mostra o que escreveria. Ele nunca toca em uma versão que já saiu.
 
 ## Como se liga
 
-Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e a linha do `week.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que as duas mudem juntas. O horário do próprio GitHub não serve: neste repositório ele não disparou.
+Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.

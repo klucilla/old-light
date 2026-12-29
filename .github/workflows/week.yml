@@ -71,6 +71,7 @@ jobs:
           mkdir -p "$WEEK/hub"
           gh pr list --state open --limit 50 --json number,title,author,createdAt,isDraft,body,statusCheckRollup,url > "$WEEK/hub/prs.json" || rm -f "$WEEK/hub/prs.json"
           gh run list --branch main --limit 300 --json workflowName,status,conclusion,createdAt,url > "$WEEK/hub/runs.json" || rm -f "$WEEK/hub/runs.json"
+          gh release list --limit 100 --json tagName,isDraft > "$WEEK/hub/releases.json" || rm -f "$WEEK/hub/releases.json"
           python3 tools/week/week.py facts --state ../state --hub "$WEEK/hub" --out "$RUNNER_TEMP/facts.json" ${KIND:+$([ "$KIND" = trial ] && echo --trial)}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.due.outputs.go == 'yes'

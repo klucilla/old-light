@@ -173,7 +173,7 @@ let stars: Sky | undefined;
 function map(piece: Piece): void {
   const n = piece.days.length, { en, pt } = constellation(piece.con);
   show('map', `<canvas role="img"></canvas>
-<div class="say"><h1>${both(`We will look here, in the constellation of ${en}`, `Vamos olhar aqui, na constelação ${pt}`)}</h1>
+<div class="say"><h1>${piece.far ? both(`We will start here, in the constellation of ${en}`, `Vamos começar por aqui, na constelação ${pt}`) : both(`We will look here, in the constellation of ${en}`, `Vamos olhar aqui, na constelação ${pt}`)}</h1>
 <p>${both(`${n} old photos, ${span(piece.days, 'en')}`, `${n} fotos antigas, ${span(piece.days, 'pt')}`)}</p>
 <div class="go">${button('go', both('See the photos', 'Ver as fotos'), 'big')}</div></div>`);
   const now = step, c = main.querySelector('canvas')!, photos = load(queue, piece);

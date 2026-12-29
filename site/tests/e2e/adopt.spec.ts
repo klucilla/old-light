@@ -10,9 +10,9 @@ type Sent = { piece: string; seen: boolean };
 
 /**
  * The page with the example in the place of every asteroid. `full` is what the server says is complete.
- * `looks` is how many people have looked at each one. Without it, the server is the first version, which does not say.
+ * `far` makes all of them travel a long way, or none. `looks` is how many people have looked at each one. Without it, the server is the first version, which does not say.
  */
-async function visit(page: Page, { full = () => [] as string[], on = (): boolean => true, path = 'adopt/', looks = undefined as ((q: Queue) => Record<string, number>) | undefined } = {}) {
+async function visit(page: Page, { full = () => [] as string[], on = (): boolean => true, path = 'adopt/', far = undefined as boolean | undefined, looks = undefined as ((q: Queue) => Record<string, number>) | undefined } = {}) {
   const sent: Sent[] = [], asked: string[] = [], errors: string[] = [];
   let queue!: Queue, came!: () => void;
   const arrived = new Promise<void>((done) => (came = done)); // the page asks for the queue and for the server at the same time
@@ -21,7 +21,7 @@ async function visit(page: Page, { full = () => [] as string[], on = (): boolean
   await page.route('**/data/adopt/queue.json', async (route) => {
     queue = (await (await route.fetch()).json()) as Queue;
     came();
-    const hide = (p: Piece) => ({ ...p, weights: queue.example.weights, days: queue.example.days });
+    const hide = (p: Piece) => ({ ...p, weights: queue.example.weights, days: queue.example.days, ...(far === undefined ? {} : { far }) });
     await route.fulfill({ json: { ...queue, pieces: queue.pieces.map(hide), later: (queue.later ?? []).map(hide) } });
   });
   await page.route('**/data/adopt/*.bin', async (route) => {
@@ -72,6 +72,17 @@ test('adopt opens with three rocks and one name of the site', async ({ page }) =
   const others = asked.map((a) => new URL(a.split(' ')[0]!)).filter((u) => u.protocol.startsWith('http') && u.origin !== new URL(page.url()).origin);
   expect(others.every((u) => u.hostname === 'old-light-adopt.old-light.workers.dev')).toBe(true);
   expect(errors).toEqual([]);
+});
+
+test('adopt: the map says that it only starts there when the asteroid travels far', async ({ page }) => {
+  for (const [far, words] of [[true, 'Vamos começar por aqui, na constelação'], [false, 'Vamos olhar aqui, na constelação']] as const) {
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await visit(page, { far, path: 'adopt/?lang=pt' });
+    await page.locator('.rock').first().click();
+    if (far) await press(page, 'go'); // the example, which shows up only once
+    await step(page, 'map');
+    await expect(page.locator('h1')).toContainText(words, { useInnerText: true });
+  }
 });
 
 test('adopt: the whole way, at its own pace, and the name never leaves the device', async ({ page }) => {

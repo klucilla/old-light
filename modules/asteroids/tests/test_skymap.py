@@ -17,6 +17,10 @@ def test_every_place_is_in_the_sky_of_the_telescope_and_in_its_constellation():
         assert coordinates.get_constellation(coordinates.SkyCoord(p["ra"], p["dec"], unit="deg"), short_name=True) == p["con"], p["name"]
 
 
+def test_eight_asteroids_only_start_at_the_place_on_the_map():
+    assert sum(p.get("far", False) for p in EVERY) == 8 and "far" not in QUEUE["example"]
+
+
 def test_the_stars_are_where_the_books_put_them():
     for con, ra, dec in (("CMa", 101.3, -16.7), ("Lyr", 279.2, 38.8), ("Ori", 88.8, 7.4), ("UMi", 37.9, 89.3)):  # Sirius, Vega, Betelgeuse and the north star
         stars = [chain[i : i + 2] for chain in SKY["lines"][con] for i in range(0, len(chain), 2)]

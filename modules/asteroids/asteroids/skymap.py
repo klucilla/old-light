@@ -15,6 +15,7 @@ from astropy.coordinates import SkyCoord, get_constellation
 from .fetch import CACHE
 
 PATHS = CACHE / "adopt" / "paths"
+FAR = 20  # degrees. An asteroid that went farther than this only starts at the place on the map, and the page says so
 SITE = CACHE.parents[2] / "site" / "public" / "data" / "adopt"
 FROM = "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0"
 
@@ -29,11 +30,11 @@ def track(line: dict) -> np.ndarray:
 
 
 def placed(line: dict) -> dict:
-    """The line of the queue with the place on the middle one of its photos, to a tenth of a degree, and its constellation."""
+    """The line of the queue with the place on the middle one of its photos, to a tenth of a degree, its constellation, and `far` for the ones that crossed a good part of the sky."""
     at = track(line)
     x, y, z = at[len(at) // 2]
     ra, dec = round(float(np.degrees(np.arctan2(y, x)) % 360), 1), round(float(np.degrees(np.arcsin(z))), 1)
-    return {**line, "ra": ra, "dec": dec, "con": str(get_constellation(SkyCoord(ra, dec, unit="deg"), short_name=True))}
+    return {**line, "ra": ra, "dec": dec, "con": str(get_constellation(SkyCoord(ra, dec, unit="deg"), short_name=True)), **({"far": True} if walked(line) > FAR else {})}
 
 
 def walked(line: dict) -> float:
@@ -71,7 +72,7 @@ def main() -> None:
     far = sorted(walked(line) for line in every)
     write("queue.json", {**q, "example": placed(q["example"]), "pieces": [placed(line) for line in q["pieces"]], "later": [placed(line) for line in q["later"]]})
     write("sky.json", sky())
-    print(f"{len(every)} places. From the place on the map, half of them never went farther than {far[len(far) // 2]:.0f} degrees, and {sum(d > 20 for d in far)} went farther than 20")
+    print(f"{len(every)} places. From the place on the map, half of them never went farther than {far[len(far) // 2]:.0f} degrees, and {sum(d > FAR for d in far)} went farther than {FAR}")
     print({f.name: f"{f.stat().st_size / 1024:.0f} KB" for f in (SITE / "queue.json", SITE / "sky.json")})
 
 

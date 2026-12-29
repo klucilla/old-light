@@ -27,7 +27,8 @@ describe('the real queue of Adopt', () => {
     expect([...server].sort()).toEqual([...ids].sort());
   });
   it('says nothing about what is in the circle', () => {
-    for (const p of all) expect(Object.keys(p).sort(), p.id).toEqual(['H', 'con', 'days', 'dec', 'found', 'id', 'name', 'ra', 'weights']);
+    expect(all.filter((p) => p.far).length).toBe(8);
+    for (const p of all) expect(Object.keys(p).filter((k) => k !== 'far').sort(), p.id).toEqual(['H', 'con', 'days', 'dec', 'found', 'id', 'name', 'ra', 'weights']);
     expect(Object.keys(queue).sort()).toEqual(['example', 'first', 'later', 'looked', 'pieces', 'scale', 'side']);
   });
   it('has every file, with five photos or more from before the first report, and below 1.5 MB', () => {

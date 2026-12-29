@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2017-09-10",
+   "phrase": {
+    "en": "In the morning, there were thin arches at the edge of the Sun.",
+    "pt": "De manhã, havia arcos fininhos na beirada do Sol."
+   },
+   "alt": {
+    "en": "The golden edge of the Sun, very close, with thin arches of light rising from it.",
+    "pt": "A beirada dourada do Sol, bem de perto, com arcos finos de luz subindo dela."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2017/09/10/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-09-10",
+   "phrase": {
+    "en": "Then came a very strong flash!",
+    "pt": "Depois veio um clarão muito forte!"
+   },
+   "alt": {
+    "en": "The same edge, with a white flash that hides the arches.",
+    "pt": "A mesma beirada, com um clarão branco que esconde os arcos."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2017/09/10/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2017-09-10",
+   "phrase": {
+    "en": "Five hours later, there was a coil.",
+    "pt": "Cinco horas depois, tinha uma mola."
+   },
+   "alt": {
+    "en": "The same edge, with many bright arches side by side, like the turns of a coil.",
+    "pt": "A mesma beirada, com muitos arcos brilhantes lado a lado, como as voltas de uma mola."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2017/09/10/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who left a coil on the Sun?",
+  "pt": "Quem esqueceu esta mola no Sol?"
+ },
+ "how": [
+  {
+   "en": "The Sun is a giant magnet, full of invisible lines that go out and come back in, in arches. When the lines get tangled, they can snap and join again in another way. That gives a flash!",
+   "pt": "O Sol é um ímã gigante, cheio de linhas invisíveis que saem e voltam, em arcos. Quando as linhas se embaraçam, elas podem arrebentar e se juntar de outro jeito. Aí dá um clarão!"
+  },
+  {
+   "en": "After the flash, very hot gas runs along the lines, and then we can see them. Each turn of the coil is a line of the magnet drawn with shining gas. It does not jump, and it does not hurt anybody: some time later, it goes out.",
+   "pt": "Depois do clarão, um gás muito quente corre pelas linhas, e aí dá para ver onde elas estão. Cada volta da mola é uma linha do ímã desenhada com gás brilhante. Ela não pula e não machuca ninguém: um tempo depois, se apaga."
+  },
+  {
+   "en": "The three photos are from the SDO telescope, all of 10 September 2017, at 13:11, 16:26 and 21:27 in London without summer time. The flash was strongest at 16:06. The telescope sees a kind of light that our eyes do not see, and the team chose gold. We cut the same piece from each one. Never look at the Sun without protection.",
+   "pt": "As três fotos são do telescópio SDO, todas de 10 de setembro de 2017, às 13h11, 16h26 e 21h27 de Londres sem horário de verão. O clarão foi mais forte às 16h06. O telescópio vê um tipo de luz que o nosso olho não vê, e a equipe escolheu o dourado. Cortamos o mesmo pedaço de cada uma. Nunca olhe para o Sol sem proteção."
+  },
+  {
+   "en": "Read more: https://spaceplace.nasa.gov/solar-activity/en/ and https://science.nasa.gov/photojournal/cascading-post-coronal-loops/",
+   "pt": "Para ler mais: https://spaceplace.nasa.gov/solar-activity/en/ e https://science.nasa.gov/photojournal/cascading-post-coronal-loops/"
+  }
+ ]
+}

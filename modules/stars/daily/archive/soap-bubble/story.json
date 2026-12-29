@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "breath-of-a-star",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1924-08-30",
+   "phrase": {
+    "en": "In 1924, we saw the star, but not the bubble.",
+    "pt": "Em 1924, dava para ver a estrela, mas não a bolha."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a white star with a small blur, among many others.",
+    "pt": "Uma foto antiga em preto e branco: uma estrela branca com um borrãozinho, no meio de muitas outras."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate mc20966",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1999-04",
+   "phrase": {
+    "en": "Hubble saw a piece of the bubble.",
+    "pt": "O Hubble viu um pedaço da bolha."
+   },
+   "alt": {
+    "en": "The curved blue edge of a bubble, with a pink star inside and golden clouds.",
+    "pt": "A beirada curva e azul de uma bolha, com uma estrela cor-de-rosa dentro e nuvens douradas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0004a/",
+    "credit": "NASA/ESA, Donald Walter (South Carolina State University), Paul Scowen and Brian Moore (Arizona State University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016-02",
+   "phrase": {
+    "en": "Then it saw the whole bubble!",
+    "pt": "Depois ele viu a bolha inteira!"
+   },
+   "alt": {
+    "en": "A big blue bubble, round and see-through, with a star inside, among golden and brown clouds.",
+    "pt": "Uma bolha grande e azul, redonda e transparente, com uma estrela dentro, entre nuvens douradas e marrons."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1608a/",
+    "credit": "NASA, ESA, Hubble Heritage Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this star blowing a soap bubble?",
+  "pt": "Esta estrela está soprando uma bolha de sabão?"
+ },
+ "how": [
+  {
+   "en": "It really is blowing, but there is no soap! A wind comes out of this star, faster than 100,000 kilometres an hour. The wind pushes the gas around it, and the gas becomes a round wall. That wall is the bubble.",
+   "pt": "Ela está soprando mesmo, só que sem sabão! Sai um vento desta estrela, a mais de 100.000 quilômetros por hora. O vento empurra o gás em volta, e o gás vira uma parede redonda. Essa parede é a bolha."
+  },
+  {
+   "en": "And why is the star not in the middle? You can see it on one side. Nobody knows for sure yet, not even the astronomers. The bubble is about ten light-years wide and is still growing. It is about 8,000 light-years from here, and its name is just what you think: the Bubble Nebula.",
+   "pt": "E por que a estrela não está no meio? Repare que ela fica para um lado. Ninguém sabe ao certo ainda, nem os astrônomos. A bolha tem uns dez anos-luz de largura e ainda está crescendo. Fica a uns 8.000 anos-luz daqui, e o nome é esse mesmo: Nebulosa da Bolha."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 30 August 1924, exposed for an hour and a half. The other two are from the Hubble telescope: the second from 1997 to April 1999, and the last one of February 2016. They do not have the same side up, and we cut the second one. The colours show different gases.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 30 de agosto de 1924, com uma hora e meia de luz. As outras duas são do telescópio Hubble: a segunda, de 1997 a abril de 1999, e a última, de fevereiro de 2016. Elas não estão com o mesmo lado para cima, e nós cortamos a segunda. As cores mostram gases diferentes."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1608/ and https://esahubble.org/images/opo0004a/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1608/ e https://esahubble.org/images/opo0004a/"
+  }
+ ]
+}

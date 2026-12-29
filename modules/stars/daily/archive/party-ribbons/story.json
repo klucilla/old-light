@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1896-11-25",
+   "phrase": {
+    "en": "In 1896, there was a blot of light among the stars.",
+    "pt": "Em 1896, havia um borrão de luz entre as estrelas."
+   },
+   "alt": {
+    "en": "An old photo in black and white, full of small stars, with a bright blot in the middle.",
+    "pt": "Uma foto antiga em preto e branco, cheia de estrelinhas, com um borrão claro no meio."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a02183",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004-07",
+   "phrase": {
+    "en": "Hubble saw a blue cloud full of new stars.",
+    "pt": "O Hubble viu uma nuvem azul cheia de estrelas novas."
+   },
+   "alt": {
+    "en": "A blue cloud with hundreds of white stars together and a thin dark line of dust below them.",
+    "pt": "Uma nuvem azul com centenas de estrelas brancas juntas e uma linha fina e escura de poeira embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0502a/",
+    "credit": "NASA, ESA and A. Nota (STScI/ESA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-10",
+   "phrase": {
+    "en": "Webb saw the ribbons around them.",
+    "pt": "O Webb viu as fitas em volta delas."
+   },
+   "alt": {
+    "en": "Pink and orange ribbons of gas and dust, twisted like streamers, on a black sky full of stars.",
+    "pt": "Fitas de gás e poeira, cor-de-rosa e laranja, enroladas como serpentinas, num céu preto cheio de estrelas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2301a/",
+    "credit": "NASA, ESA, CSA, STScI, A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Are these ribbons for a party?",
+  "pt": "Estas fitas são de festa?"
+ },
+ "how": [
+  {
+   "en": "It is a birthday party! The ribbons are gas and dust, and stars are being born in them. Hubble counted more than 2,500 baby stars here. They were born only some five million years ago, and for a star that is very little.",
+   "pt": "É uma festa de aniversário! As fitas são de gás e poeira, e nelas nascem estrelas. O Hubble contou mais de 2.500 estrelas bebês aqui. Elas nasceram há só uns cinco milhões de anos, e para uma estrela isso é bem pouco."
+  },
+  {
+   "en": "The party is not even in our galaxy. It is in a small neighbour, the Small Magellanic Cloud, about 200,000 light-years from here. The place is called NGC 346.",
+   "pt": "A festa nem é na nossa galáxia. É numa vizinha pequena, a Pequena Nuvem de Magalhães, a uns 200.000 anos-luz daqui. O lugar se chama NGC 346."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 25 November 1896, exposed for more than two hours. The second is from the Hubble telescope, of July 2004, and we cut it. The last one is from the Webb telescope, of June and October 2022. Webb sees a kind of light that our eyes do not see, and the team chose the colours. The first photo covers a bigger piece of sky.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 25 de novembro de 1896, com mais de duas horas de luz. A segunda é do telescópio Hubble, de julho de 2004, e nós cortamos. A última é do telescópio Webb, de junho e outubro de 2022. O Webb vê um tipo de luz que o nosso olho não vê, e a equipe escolheu as cores. A primeira foto mostra um pedaço maior do céu."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic0502/ and https://esawebb.org/news/weic2301/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic0502/ e https://esawebb.org/news/weic2301/"
+  }
+ ]
+}

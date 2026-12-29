@@ -403,3 +403,10 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 7. SESSÕES: não arquivo nenhuma. Depois disto, descansem: nenhuma rodada nova até segunda, fora o item 2.
 >
 > Podem juntar tudo isto com os testes verdes.
+
+### Complemento, 29/12/2026, 18h10
+
+> 1. LUGAR 8-1: em 29/12 eu comparei as fotos de antes e depois (2012 com 2016, e 2012 com 2018). A mancha com raios aparece só depois, os buraquinhos em volta são os mesmos, e "mudança" descreve bem o que vi. Não conferi as medidas. Na página hunts/change-8-1.md e no rascunho, troquem "no person has checked it" por: "An AI found this change and made the measurements. The owner of the project compared the before and after images and sees the same change. He is not a lunar scientist, and no specialist has checked it yet."
+> 2. TODA MENSAGEM NOVA termina com o nome dele, o ORCID, o site e o DOI do projeto, https://doi.org/10.5281/zenodo.25760119. Se o achado ainda não estiver na versão publicada, a mensagem diz isso.
+> 3. TODA MENSAGEM diz o que a IA fez e o que eu conferi. Só escrevam que eu conferi depois que eu disser o quê. Nunca "revisado por especialista" sem um especialista.
+> 4. Isto vale para os rascunhos que ainda esperam. Os que já saíram não mudam.

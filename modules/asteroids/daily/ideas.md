@@ -95,7 +95,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?" **Ready: `ring-lake`**
 32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?" **Ready: `hole-in-the-desert`**
 33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
-34. Gosses Bluff, a circle of hills in Australia: "Quem pôs estes morros em roda?" **Ready: `mark-on-the-plain`**
+34. Gosses Bluff, a circle of hills in Australia: "Quem pôs estes morros em roda?" **Ready: `mark-on-the-plain`** *The caption of the second photo says 14 August 2002. The Landsat catalogue of the USGS has a clear pass of Landsat 7 over this place on that day (path 103, row 76), so it is the day it was taken.*
 51. Aorounga, a crater with rings in the Sahara: "Quem desenhou um alvo na areia?" **Ready: `target-in-the-sand`**
 54. The round lake of Pingualuit, in Canada: "Quem cavou este lago redondo?" **Ready: `round-lake`**
 57. The lake of Lonar, in India, that went from green to pink in June 2020: "Por que este lago ficou cor-de-rosa?" *In the photos of the Earth Observatory the lake is only 70 pixels wide: it needs a closer one.*

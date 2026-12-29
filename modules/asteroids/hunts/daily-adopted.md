@@ -135,3 +135,8 @@ the two does not answer, the piece waits for another day. A report that somebody
 
 **What came out of the two lists, on 29 December 2026.** From lists only, for all the 131 pieces and the example. The two dates are the same for 131 of the 132. The other one is 2022 OQ16: NASA/JPL says 26 July 2022, and the Minor Planet Center has four reports of the night of 18 May 2017, from Pan-STARRS 1 in
 Hawaii. Our photos of it are from June and July 2022, so the sentence is not true for it, and the program will leave it out. For the other 130 it is true on this day. The page of Adopt says only since when an asteroid is known, and nothing there has to change.
+
+## The answer key of the second measure
+
+- **29 December 2026, 15:18 to 15:25 UTC: no answer.** The known example, 2018 RM2, with the archive itself. The first of its 36 photos was asked for four times, with the pauses of the rule, and none came. The program stopped for the day after 7 minutes, wrote that the piece waits, and said nothing about the asteroid. So
+  the way out for a silent archive was tried for real. The second measure was not, and the search stays off until it is.

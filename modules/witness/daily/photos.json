@@ -243,10 +243,5 @@
   "before": {"url": "https://cdn.eso.org/images/large/eso9401a.jpg", "box": [690, 60, 2290, 1900]},
   "after": {"url": "https://cdn.eso.org/images/large/potw1709a.jpg", "box": [480, 350, 1520, 1650]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2404a.jpg", "box": [907, 64, 1387, 400]}
- },
- "sea-of-stars": {
-  "before": {"url": "https://cdn.eso.org/images/large/eso2514a.jpg", "box": [830, 0, 1658, 1035]},
-  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2531c.jpg", "box": [0, 0, 1000, 1000]},
-  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2531b.jpg", "box": [1070, 26, 2036, 955]}
  }
 }

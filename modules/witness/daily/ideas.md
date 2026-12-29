@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 50 stories ready and at least 4 more, out of the 19 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 49 stories ready and at least 5 more, out of the 20 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -62,7 +62,6 @@ The archive needs 60: 6 fixed examples, 50 stories ready and at least 4 more, ou
 | strange-ones | photo-that-waited | Quem tirou esta foto e não reparou no que havia nela? |
 | star-of-1987 | star-before-the-blast | Qual destas estrelas virou uma explosão famosa? |
 | hidden-heart | years-after | O que se esconde no meio desta explosão? |
-| sea-of-stars | caught-in-the-act | O que se escondia atrás deste mar de estrelas? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -77,11 +76,12 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | neighbour-of-1885 | Que estrela nova é esta na galáxia vizinha? | S Andromedae, 1885, to look for |
 | planet-taken-for-a-star | Quem desenhou um planeta sem saber que era um planeta? | Neptune in the notes of Galileo, 1612. Ask luz-1 first |
 
-### caught-in-the-act: 2 fixed, 4 ready and 1 to do, out of 2 ideas
+### caught-in-the-act: 2 fixed, 3 ready and 2 to do, out of 3 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
+| sea-of-stars | O que se escondia atrás deste mar de estrelas? | GRB 250702B, ESO eso2514a, NOIRLab noirlab2531b and noirlab2531c, July 2025, seen. The story is good: a satellite had seen it almost a day before, and people noticed only later. But nothing stands out on the cover, and the other two photos are weak too. It waits for a better photo |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
 ### one-light-many-times: 1 fixed, 6 ready and 1 to do, with no idea yet

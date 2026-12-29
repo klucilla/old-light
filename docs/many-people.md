@@ -427,3 +427,15 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 6. ASTROBIN: responderam em 29/12 que não fazem buscas para outros projetos e que cada foto precisa da permissão do autor. Atualizem partnership-astrobin.md e o README de Testemunha. Nenhuma busca automática lá, e nenhuma assinatura.
 >
 > Podem juntar com os testes verdes, menos a 149, que espera a prova.
+
+## A busca de Asteroides ligada, 29/12/2026, 19h30
+
+> RESPOSTA, 29/12, 19h30
+>
+> 1. 149: SIM, podem juntar e ligar.
+>    a. Aceito 35 fotos, mais a resposta "não existe" para a outra. O Claude do chat refez as somas das 35, e batem.
+>    b. Aceito a marca no lugar do nome e a força arredondada, porque a medida só vem depois de cinco respostas.
+> 2. IRSA: não precisa da mensagem ao suporte em 04/01. Só preparem se a busca de Asteroides ficar parada por sete dias por causa do arquivo.
+> 3. STATUS: quatro buscas ligadas (Planetas, Testemunha, Estrelas e Asteroides) e Mundos desligada, com o motivo.
+> 4. As fotos da segunda prova entram na lista de limpeza, pela regra das 48 horas.
+> 5. Depois disso, descansem até segunda. Não arquivo nenhuma sessão antes da limpeza.

@@ -15,11 +15,13 @@ One line per module, so work can resume from here if a session stops.
 
 Rules and contract in `docs/daily-search.md`. A program only gives leads: it never touches `claims/` or the scoreboard.
 
+**Four searches are on:** planets, witness, stars and asteroids. **Worlds is off,** because its two rules failed their own tests.
+
 | Project | On 29 December 2026 | False alarm, measured before |
 | --- | --- | --- |
 | planets | On. The first day only kept the copy of the three catalogs, so it looked at 0 rows | 0.3 to 1.2 a month. It does not see an old number that stayed after an erratum (0 of 14) |
-| witness | On main. The first real night was searched on our computer: 8 places, 0 leads | 0 in 2,937 empty places, so 0.6 a month at the worst |
-| asteroids | On. The proof with a known asteroid came out the same in two separate runs, on 29 December 2026: 35 photos downloaded again from the archive in each, 26.43 and 26.44 for the signal. The archive lists 36 and does not have one of them. The second measure has a job of its own, of up to two hours (`slow-search.yml`) | 1 in 1,000 |
+| witness | On. The first real night was searched on our computer: 8 places, 0 leads | 0 in 2,937 empty places, so 0.6 a month at the worst |
+| asteroids | On since 29 December 2026, 22:33 UTC. It measures a piece of "Adopt" only after five people answered. The proof with a known asteroid came out the same in two separate runs, on 29 December 2026: 35 photos downloaded again from the archive in each, 26.43 and 26.44 for the signal. The archive lists 36 and does not have one of them. The second measure has a job of its own, of up to two hours (`slow-search.yml`) | 1 in 1,000 |
 | stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
 | worlds | Off. Two rules were written, and both failed their own tests: the second found 9 of 22 published craters, and it needed 11 (`modules/worlds/hunts/daily-pairs-2.md`). No third rule for now, by the owner's order of 29 December 2026 | 0.7 to 1.1 a week, and the limit is 1. In the practice test of the first rule 3 of 10 leads were false, and of the second 2 of 6. The limit was 1 |
 

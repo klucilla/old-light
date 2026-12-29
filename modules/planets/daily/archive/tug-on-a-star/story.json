@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1955-12",
+   "phrase": {
+    "en": "On a glass plate, the star looks alone.",
+    "pt": "Em uma chapa de vidro, a estrela parece sozinha."
+   },
+   "alt": {
+    "en": "A big black star on a light glass plate, with a red ring.",
+    "pt": "Uma estrela preta grande em uma chapa de vidro clara, com um anel vermelho."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023-02-20",
+   "phrase": {
+    "en": "With the star hidden, a yellow dot shows up on the left.",
+    "pt": "Com a estrela escondida, aparece um pontinho amarelo à esquerda."
+   },
+   "alt": {
+    "en": "Orange stains around a black circle, and a yellow dot on the left.",
+    "pt": "Manchas laranja em volta de um círculo preto, e um ponto amarelo à esquerda."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2308a/",
+    "credit": "ESO/Mesa, De Rosa et al."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-02-20",
+   "phrase": {
+    "en": "Another team looked too, and there it was: the planet!",
+    "pt": "Outra equipe também olhou, e lá estava ele: o planeta!"
+   },
+   "alt": {
+    "en": "A red background, a black circle with a star drawn on it, and a bright dot on the left.",
+    "pt": "Um fundo vermelho, um círculo preto com uma estrela desenhada e um ponto brilhante à esquerda."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2308a/",
+    "credit": "ESO/Mesa, De Rosa et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "How did somebody know that there was a planet here?",
+  "pt": "Como alguém sabia que tinha um planeta aqui?"
+ },
+ "how": [
+  {
+   "en": "The star gave it away! A planet pulls its star a little, as a dog pulls the leash. So the star does not walk straight in the sky. Two space telescopes measured the walk of this star, years apart, and it was crooked.",
+   "pt": "A estrela entregou! Um planeta puxa um pouquinho a estrela dele, como um cachorro puxa a coleira. Aí a estrela não anda reto no céu. Dois telescópios do espaço mediram o caminho desta estrela, com anos de diferença, e ele estava torto."
+  },
+  {
+   "en": "Two teams saw it and pointed a big telescope there. They covered the light of the star, and the planet showed up. It weighs a few times more than Jupiter. The star is called AF Leporis, it is almost the same size as the Sun, and it is about 88 light-years from here.",
+   "pt": "Duas equipes viram isso e apontaram um telescópio grande para lá. Elas taparam a luz da estrela, e o planeta apareceu. Ele pesa algumas vezes mais que Júpiter. A estrela se chama AF Leporis, tem quase o tamanho do Sol e está a uns 88 anos-luz daqui."
+  },
+  {
+   "en": "The photos are real. The camera covers the star so that its light does not hide the planet, but a little still escapes around it. The astronomers drew the little white star to show where the real one is. The last two dates are the day the photos were shown. We drew the red ring and cut the photos. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. A câmera tapa a estrela para a luz dela não esconder o planeta, mas um pouco ainda escapa em volta. Os astrônomos desenharam a estrelinha branca para mostrar onde está a de verdade. As duas últimas datas são o dia em que as fotos foram mostradas. Nós desenhamos o anel vermelho e cortamos as fotos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

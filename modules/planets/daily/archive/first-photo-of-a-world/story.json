@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "distant-worlds",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995-05",
+   "phrase": {
+    "en": "On a glass plate: the pair is inside the ring, in the faintest speck.",
+    "pt": "Em uma chapa de vidro: a dupla está no anel, no pontinho mais fraco."
+   },
+   "alt": {
+    "en": "Black stars on a light glass plate, with a red ring around two tiny specks.",
+    "pt": "Estrelas pretas em uma chapa de vidro clara, com um anel vermelho em volta de dois pontinhos."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004",
+   "phrase": {
+    "en": "Very close: a big white ball and a small red one.",
+    "pt": "Bem de perto: uma bola branca grande e uma vermelha pequena."
+   },
+   "alt": {
+    "en": "A big white ball with a blue glow, and a small red ball beside it.",
+    "pt": "Uma bola branca grande com brilho azul, e uma bola vermelha pequena ao lado."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/26a_big-vlt/",
+    "credit": "ESO"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016-02-19",
+   "phrase": {
+    "en": "Here Hubble hid the big one. Only the planet was left!",
+    "pt": "Aqui o Hubble escondeu a grande. Só sobrou o planeta!"
+   },
+   "alt": {
+    "en": "A dark circle and, beside it, a bright orange dot.",
+    "pt": "Um círculo escuro e, ao lado, um ponto laranja brilhante."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo1605b/",
+    "credit": "NASA, ESA, and Y. Zhou (University of Arizona)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which of these two is the planet?",
+  "pt": "Qual destes dois é o planeta?"
+ },
+ "how": [
+  {
+   "en": "The red one! And this photo is famous: it is the first one ever made of a planet that is not from our Sun. The planet is called 2M1207 b.",
+   "pt": "A vermelha! E esta foto é famosa: é a primeira que alguém fez de um planeta que não é do nosso Sol. O planeta se chama 2M1207 b."
+  },
+  {
+   "en": "The white ball is almost a star. It is too small to light up like the Sun, and it is called a brown dwarf. The planet is about five times as heavy as Jupiter. The team watched the two for a year, saw them walk together through the sky, and then was sure. They are about 200 light-years from here.",
+   "pt": "A bola branca é quase uma estrela. Ela é pequena demais para acender como o Sol, e o nome disso é anã marrom. O planeta pesa umas cinco vezes mais que Júpiter. A equipe olhou para os dois por um ano, viu que eles andam juntos pelo céu, e aí teve certeza. Eles estão a uns 200 anos-luz daqui."
+  },
+  {
+   "en": "The photos are real. The last two were taken in infrared, a light that our eyes do not see, and their colors were chosen. The last date is the day the photo was shown. It is turned another way, so the planet changes sides, and the astronomers drew the circle. We drew the red ring, cut the photos and covered the letters. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são em infravermelho, uma luz que os nossos olhos não veem, e as cores foram escolhidas. A última data é o dia em que a foto foi mostrada. Ela está virada de outro jeito, por isso o planeta muda de lado, e os astrônomos desenharam o círculo. Nós desenhamos o anel vermelho, cortamos as fotos e cobrimos as letras. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

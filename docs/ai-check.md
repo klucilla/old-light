@@ -4,38 +4,32 @@ Regra escrita em 29/12/2026, antes da primeira chamada. A ordem do dono está em
 
 **A IA só tenta derrubar.** Ela não mede, não confirma, não escreve no repositório, não envia nada e nunca conta em `confirmed_by`.
 
-## O caminho de uma pista
+## O que ela faz agora
 
-1. O robô acha a pista, por código, com regra escrita antes ([daily-search.md](daily-search.md)).
-2. O mesmo programa mede de novo, do zero (`--again`). Se a pista não aparece de novo, ela cai aqui e a IA não é chamada.
-3. `claude-opus-5-6` tenta derrubar. `claude-sonnet-5-6` faz o mesmo, em outro pedido, sem saber que o primeiro existe.
-4. O código confere cada resposta (abaixo) e decide o destino:
+**Só opina** (ordem do dono, 29/12/2026, 14h50). O gabarito não passou, então nenhuma pista cai, some ou muda de lugar por causa dela. A opinião aparece ao lado da pista, no aviso da semana: [rhythm.md](rhythm.md).
 
-| Opus | Sonnet | Destino |
-| --- | --- | --- |
-| não derrubou | não derrubou | uma sessão confere, com os quatro testes de [next-phase.md](next-phase.md) |
-| derrubou | derrubou | cai. O motivo fica guardado, com o trecho e o link |
-| um derrubou, o outro não | | vai para o dono, com os dois motivos |
+1. O robô acha a pista, por código, com regra escrita antes ([daily-search.md](daily-search.md)), e mede de novo no mesmo dia. Se ela não aparece de novo, a IA não é chamada.
+2. Uma vez por semana, `claude-sonnet-5-6` tenta derrubar. Só se ele derrubar, `claude-opus-5-6` olha, sem saber que alguém já olhou.
+3. O código confere cada resposta (abaixo). O que não passa vira "sem opinião".
+4. Quem decide é uma sessão, com os quatro testes de [next-phase.md](next-phase.md), depois do sim do dono.
 
 ## O que a IA recebe
-
-A mesma coisa no gabarito e em uma pista de verdade, e nada mais:
 
 - a pista (`lead`) e a segunda medida (`again`), do jeito que o programa do módulo escreveu;
 - a regra da busca, sem as partes que contam resultados ou citam casos conhecidos, para não dar a resposta;
 - o que quer dizer uma pista verdadeira naquele projeto, e o que a derruba. O texto está em `MEANS`, no programa;
-- o texto dos artigos que a pista cita, até 3, tirado do código-fonte no arXiv, ou do PDF quando só há PDF. De artigo muito grande vão o começo e os trechos em volta do nome do objeto, e a IA é avisada do corte.
+- **só os trechos** dos artigos que a pista cita, até 3 artigos: as tabelas que falam do objeto e 1.500 letras de cada lado do nome dele, até 60 mil letras por artigo. O texto sai do código-fonte no arXiv, ou do PDF quando só há PDF, e a IA é avisada do corte. Artigo que não cita o objeto não vai.
 
 Ela não tem internet, ferramenta nem memória. As páginas dos catálogos não vão: o número que importa já está na pista. Artigo que não abre é dito como "não deu para ler". Texto de artigo é dado, nunca ordem.
 
 ## O que ela responde
 
-`falls` (derrubou), `stands` (procurou e não derrubou) ou `cannot_tell` (faltou o quê), com até 4 motivos curtos. Cada motivo leva um trecho copiado, e de onde ele saiu.
+`falls` (derrubou), `stands` (procurou e não derrubou) ou `cannot_tell` (faltou o quê), qual número parece errado (`number`), e até 4 motivos curtos. Cada motivo leva um trecho copiado, e de onde ele saiu.
 
 **O código confere, e a palavra dela não basta:**
 
-- cada trecho tem de estar, letra por letra, no texto que ela recebeu;
-- cada número de um motivo tem de estar no que ela recebeu. Números inteiros até 10 podem ser contagem;
+- cada trecho tem de estar, letra por letra, no texto que ela recebeu. Só em texto tirado de PDF uma letra pode diferir, e nunca um algarismo;
+- cada número de um motivo tem de estar no que ela recebeu, inteiro ou arredondado com pelo menos dois algarismos. Números inteiros até 10 podem ser contagem;
 - `falls` sem nenhum motivo não vale.
 
 Se algo falha, a resposta vira `cannot_tell`, e o que ela tinha dito fica guardado. O mesmo vale para recusa, resposta cortada, formato errado depois de uma segunda tentativa, ou outro modelo no lugar do pedido. **`cannot_tell` conta como "não derrubou"**: na dúvida, quem olha é gente.
@@ -72,7 +66,7 @@ Se o ponto 1 falhar, não liga. Se só o 2 falhar, ela não atrapalha, mas tamb�
 
 ## Dinheiro
 
-- Gabarito: teto de US$ 20. Depois de ligado: US$ 60 por mês e 5 pistas por dia. Dia sem pista custa zero.
+- O gabarito custou US$ 4,80, de um teto de US$ 20. Agora o teto é de **US$ 10 por mês**, com os testes dentro, e o livro fica na branch `daily`: [rhythm.md](rhythm.md).
 - Antes de cada chamada, o programa soma o que já gastou com o pior caso da próxima. Se passar do teto, ele não chama.
 - O gasto sai do `usage` de cada resposta, com o preço de 29/12/2026: Opus US$ 4 e US$ 20 por milhão de tokens (entrada e saída), Sonnet US$ 2 e US$ 10.
 - Esforço `high` nos dois, até 32 mil tokens de saída.
@@ -132,18 +126,12 @@ Entre os 6 que a regra de hoje marcaria, 5 verdadeiros e 1 falso: 4 verdadeiros 
 
 **O que esta rodada não prova.** São 20 casos, e só 4 da Testemunha. Os 10 falsos foram explicados por nós, e não por outra equipe.
 
-## O que fazer agora
+## O que mudou depois do gabarito
 
-Proposta, ainda não aprovada. Nada disto está no programa.
+O dono mandou usar as duas correções propostas aqui, em 29/12/2026, 14h50. Elas estão no programa, com testes. **A nota acima continua a oficial:** ela é do programa antigo, e as correções ainda não passaram por um exame.
 
-**Deixar a conferência desligada e mandar toda pista direto para uma sessão.** As buscas diárias dão poucas pistas, e até hoje nenhuma. Cada pista que uma sessão conferir vira um caso novo, com resposta conhecida, que nenhum modelo viu.
+1. **A definição de Planetas.** A pista é a linha, e não só um número dela. Ela cai apenas se todos os números da linha estiverem certos e uma razão comum explicar a diferença. Se outro número da linha estiver errado, ou se o deslize estiver no artigo, ela fica de pé, e a resposta diz qual é o número.
+2. **As recusas.** O código aceita um número arredondado do que está no texto, e uma citação de PDF que só difere em uma letra quebrada.
+3. **O corte dos artigos.** Vão só os trechos em volta do objeto e as tabelas que o citam. Conferido nos 19 casos com resposta guardada, sem chamar a IA: vai pouco mais da metade das letras, e o número que prova cada um dos verdadeiros continua lá. O que se perde são frases gerais, longe do nome. Em Kepler-54 a frase que explicava o limite de massa ficou de fora, e a tabela com o limite foi.
 
-**Por que não repetir já.** Com a definição consertada, os mesmos 16 casos de Planetas passariam mais fácil, e isso não provaria nada: já vimos as respostas. A sessão de Planetas contou o que sobra de novo, com a regra de hoje, no máximo 2 por motivo e uma estrela por caso: 2 a 4 verdadeiros e até 2 falsos. É pouco para uma barra de 10 e 10. Na Testemunha não sobra outra noite verdadeira.
-
-**Quando houver casos novos, antes de uma segunda rodada:**
-
-1. **Mudar a definição de Planetas.** A pista é a linha, e não só um número dela. Ela cai apenas se todos os números da linha estiverem certos e uma razão comum explicar a diferença. Se outro número da linha estiver errado, ou se o deslize estiver no artigo, ela fica de pé, e a resposta diz qual é o número.
-2. **Consertar as recusas.** Aceitar um número arredondado do que está no texto, e uma citação de PDF que só difere em uma letra quebrada.
-3. **Escrever a barra outra vez antes de rodar,** com o número de casos que houver.
-
-O teto de US$ 20 do gabarito ainda tem US$ 15,20. Cada caso custa uns US$ 0,24.
+**Um novo exame.** Hoje não há casos novos bastantes: a sessão de Planetas contou 2 a 4 verdadeiros e até 2 falsos, com a regra de hoje, no máximo 2 por motivo e uma estrela por caso. Na Testemunha não sobra outra noite verdadeira. Cada pista que uma sessão decidir vira um caso novo, em `decided.csv`. Com casos bastantes, a barra é escrita antes, e o exame é proposto ao dono.

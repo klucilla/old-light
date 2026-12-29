@@ -87,8 +87,8 @@ Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
 ## O que acontece com uma pista
 
 1. Ela fica em `searches/<dia>/<projeto>.json`, na branch `daily`, e o robô abre um aviso no GitHub no mesmo dia.
-2. O código mede de novo, do zero.
-3. A conferência pela API da Claude tenta derrubar. Enquanto ela não estiver ligada, uma sessão confere.
+2. O código mede de novo, do zero, no mesmo dia.
+3. Quando o [ritmo da semana](rhythm.md) estiver ligado, o aviso passa a ser um só, na segunda-feira, com a opinião da IA ao lado. A IA não decide nada. No mesmo dia fica só a pista com `soon`.
 4. Só uma sessão, com os quatro testes de [next-phase.md](next-phase.md), pode transformar uma pista em achado.
 
 A página "O que já achamos" mostra a soma do dia: quantos lugares e quantas pistas. Zero também aparece.

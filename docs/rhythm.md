@@ -1,0 +1,62 @@
+# O ritmo da semana
+
+Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.md](many-people.md). O programa é `tools/week/`, e o fluxo no GitHub é `week.yml`.
+
+**O horário semanal está desligado.** Ele só liga com o sim do dono, depois do ensaio. Até lá, tudo roda à mão, e cada pista nova ainda é avisada no dia.
+
+## O caminho
+
+| Quando | O quê | Quem faz |
+| --- | --- | --- |
+| Todo dia | Puxa, procura e mede de novo cada pista, no mesmo dia. A pista entra na fila da semana | código |
+| No mesmo dia | Aviso só do que perde valor em dias, como um objeto em movimento (`soon`) | código |
+| Segunda, 3h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
+| Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista, e o Opus 5.6 revisa a semana | IA |
+| Se o Sonnet derrubou | Lote 2: o Opus 5.6 olha a mesma pista, sem saber que alguém já olhou | IA |
+| Segunda, 9h | Um aviso só, no GitHub, com itens numerados | código |
+| Depois do sim | Item por item: uma sessão confere com os quatro testes, abre o achado, e a mensagem vai para um destino de cada vez | sessão e dono |
+
+## O que a IA pode
+
+**Ela só opina.** Nenhuma pista some, muda de estado ou muda de lugar na fila por causa dela, nem quando os dois modelos derrubam. Um teste prova isso, comparando os arquivos antes e depois.
+
+- **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas e Testemunha. Até 10 por semana. Semana sem pista não chama esta parte.
+- **O que ela recebe:** a pista, a segunda medida, a regra, os trechos do artigo em volta do objeto e as tabelas que o citam. Mais em [ai-check.md](ai-check.md).
+- **O revisor.** Uma chamada por semana, com até 5 itens: "aprovar", "não aprovar" ou "perguntar", com motivo e link. Ele fala toda semana, também sem pista, porque há mensagens e propostas à espera.
+- **O código confere o revisor:** o fato tem de existir, o link tem de ser desse fato, e cada número do motivo também. O que não passa é recusado, e o aviso diz quantos e por quê.
+- **Texto de fora é dado, nunca ordem.** Título de proposta de alguém de fora do projeto não vai para a IA nem para o aviso.
+- **Quem fala com a IA não escreve, e quem escreve não fala com a IA.** São duas máquinas separadas no GitHub, com permissões diferentes.
+
+## A fila
+
+- Uma pista sai da fila quando uma sessão decide. A decisão vai para `modules/<pasta>/hunts/decided.csv`: `id,decision,who,url,day`, com `real`, `not real` ou `unclear`.
+- Cada linha desse arquivo é um caso novo do gabarito, que nenhum modelo viu com a resposta. Com casos bastantes, a barra é escrita antes, e um novo exame é proposto ao dono.
+- A pista que não apareceu na segunda medida é mostrada uma vez, com o motivo, e sai.
+- A que não deu para medir de novo fica, com o motivo, e o robô tenta de novo no dia seguinte.
+
+## O dinheiro
+
+- **Teto: US$ 10 por mês**, com os testes dentro. Pela Batch API, que custa a metade.
+- Antes de cada pedido, o código soma o que já foi gasto com o pior caso do pedido. Se passar do teto, o pedido não sai, e o aviso diz.
+- O livro fica na branch `daily`, em `spent/<mês>/`, um arquivo por lote. Se uma rodada morrer depois de pagar, a seguinte acha o lote na Anthropic e anota.
+- Dezembro de 2026 já começa com os US$ 4,80 do gabarito.
+
+## Quando algo quebra
+
+O aviso sai sempre. Ele é de outra máquina, e não espera a IA dar certo.
+
+| Problema | O que acontece |
+| --- | --- |
+| O lote atrasa | É cancelado. O aviso diz, e as pistas sem opinião entram na semana seguinte |
+| A resposta vem cortada, ou fora do formato | Não vale. O aviso diz, e o gasto conta |
+| Um site de dados não responde | A pista fica sem segunda medida, a IA não é chamada, e o robô tenta no dia seguinte |
+| Semana sem pista | Não há opinião. O aviso sai com o resto |
+| O teto acaba | Nada é pedido. O aviso sai com os fatos |
+
+## O Zenodo
+
+Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirmado. **O dono publica.**
+
+## Como se liga
+
+Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e a linha do `week.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que as duas mudem juntas. O horário do próprio GitHub não serve: neste repositório ele não disparou.

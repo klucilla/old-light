@@ -1,6 +1,6 @@
 """Two models of Claude try to knock a lead down, each without seeing the other. The rule is in docs/ai-check.md.
 
-This file has no command of its own yet: key.py uses it for the answer key. It only runs on GitHub, in the environment ai-check, on main.
+This file has no command of its own: key.py uses it for the answer key, and tools/week/ask.py for the opinion of the week. It only runs on GitHub, in the environment ai-check, on main.
 The models get text and give text back. They have no tools, and nothing they say is run, sent or written to the repository.
 """
 import dataclasses
@@ -415,16 +415,19 @@ class Broke(Exception):
 class Purse:
     limit: float
     spent: float = 0.0
+    rate: float = 1.0  # a batch costs half
+    held: float = 0.0  # what the calls that are still open could cost
 
-    def ask(self, model: str, letters: int) -> None:
+    def ask(self, model: str, letters: int, room=ROOM) -> float:
         """Before a call. The worst case: 2 letters for each token, and all the room of the answer."""
-        worst = (letters / 2 * PRICE[model][0] + ROOM * PRICE[model][1]) / 1e6
-        if self.spent + worst > self.limit:
-            raise Broke(f"US$ {self.spent:.2f} spent, the next call could cost US$ {worst:.2f}, and the limit is US$ {self.limit:.2f}")
+        worst = (letters / 2 * PRICE[model][0] + room * PRICE[model][1]) / 1e6 * self.rate
+        if self.spent + self.held + worst > self.limit:
+            raise Broke(f"US$ {self.spent + self.held:.2f} spent, the next call could cost US$ {worst:.2f}, and the limit is US$ {self.limit:.2f}")
+        return worst
 
     def pay(self, model: str, usage) -> float:
         tokens_in = sum(getattr(usage, k, 0) or 0 for k in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens"))
-        cost = (tokens_in * PRICE[model][0] + (usage.output_tokens or 0) * PRICE[model][1]) / 1e6
+        cost = (tokens_in * PRICE[model][0] + (usage.output_tokens or 0) * PRICE[model][1]) / 1e6 * self.rate
         self.spent += cost
         return cost
 
@@ -451,18 +454,21 @@ def ask(client, model: str, project: str, texts: dict[str, str], missing: list[s
             return out
     else:
         return out
+    return out | read(got, texts)
+
+
+def read(got, texts: dict[str, str]) -> dict:
+    """What a finished answer says, after the code has checked it. A word that the code throws out is "cannot_tell"."""
     try:
         said = json.loads([b.text for b in got.content if b.type == "text"][-1])
-        out["said"], out["why_not"] = said, thrown_out(said, texts)
-    except (ValueError, KeyError, IndexError, TypeError) as e:
-        out["why_not"] = f"the answer does not open: {type(e).__name__}"
-        return out
-    out["verdict"] = "cannot_tell" if out["why_not"] else said["verdict"]
-    return out
+        why_not = thrown_out(said, texts)
+    except (ValueError, KeyError, IndexError, TypeError, AttributeError) as e:
+        return {"why_not": f"the answer does not open: {type(e).__name__}", "verdict": "cannot_tell"}
+    return {"said": said, "why_not": why_not, "verdict": "cannot_tell" if why_not else said["verdict"]}
 
 
 def road(answers: list[dict]) -> str:
-    """Where the lead goes: `session`, `falls` or `owner`."""
+    """Only for the count of the answer key: where a lead would have gone. In the week the AI gives an opinion, and no lead goes anywhere because of it."""
     down = [a["verdict"] == "falls" for a in answers]
     return "falls" if all(down) else "owner" if any(down) else "session"
 

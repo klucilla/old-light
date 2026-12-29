@@ -15,6 +15,8 @@
  "files": [
   {"match": "modules/worlds/cache/events/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
   {"match": "modules/worlds/cache/third/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
+  {"match": "modules/worlds/cache/places/*", "why": "the tables of photos behind every draw of Worlds. The next release of LRO changes the answers, and then a draw could not be made again"},
+  {"match": "modules/worlds/cache/known*.json", "why": "the lists of published craters of the tests, small. The pieces of cache/dev are made again from them"},
   {"match": "modules/asteroids/cache/*", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
   {"match": "modules/asteroids/raw/*", "why": "supports the open candidate of 14 January 2020"},
   {"match": "modules/witness/cache/tess/*", "why": "the hunt of the TESS films left two signals that are not settled"},

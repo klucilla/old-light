@@ -34,12 +34,14 @@ from . import hunt
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 KEEP_OUT = {"SN2024jz"}  # by decision of the owner, until the photometry service of ZTF confirms it
 TIME = 480  # seconds. The robot stops everything at 720
+BACK = 7  # nights: when the newest one is shut or already searched, the newest of these that is still to be searched
 WAIT, WHOLE = 60, 14  # days between a photo and its opening, and the hour, UTC, when the last one of a night has opened
 CUT, ALONE, QUIET = 5.0, 10.0, 3.0  # the rule: two photos, one photo alone, and "not there"
 LATE, EACH, ALL, YEAR = 30, 6, 60, 12  # days to the first alert, photos of one place, photos of the day, photos of the year before
 QUADRANT = 0.86 / 2  # degrees: half of the side of one piece of the camera
 OLD, APART = 20, 3  # days: when the last ZTF photo is too old to be "now", and the least between the last two photos
 FAINTEST, CLEAR = 18.7, 8.0  # the star at its strongest: magnitude, and times the noise of the picture
+ROUGH = 2.0  # a first photo with this many times the noise of the three shows only noise
 WIDE, TALL, VIEW, STEP = 900, 560, 63, 1.012  # pixels of the picture, then pixels of a ZTF alert photo and arcseconds in each
 BANDS = {1: "g", 2: "r", 3: "i"}
 
@@ -179,6 +181,13 @@ def pieces(night: dt.date) -> list[dict]:
                  f"where ipac_gid = 1 and obsjd >= {first} and obsjd < {first + 0.65}"}, "pid")
 
 
+def worked(night: dt.date) -> bool:
+    """Did ZTF send any alert that night? If it did and IRSA has no photo, the photos are late, and the dome was not shut."""
+    start = mjd_of(night)
+    answer = json.loads(get("https://api.alerce.online/ztf/v1/objects/", [("firstmjd", start), ("firstmjd", start + 0.65), ("page_size", 1), ("count", "false")]) or b"")
+    return bool(answer["items"])
+
+
 def degrees(text: str) -> float:
     a, b, c = text.split(":")
     return (abs(float(a)) + float(b) / 60 + float(c) / 3600) * (-1 if a.startswith("-") else 1)
@@ -231,6 +240,17 @@ def gently(url: str) -> bytes | None:
         return get(url, timeout=30, turns=2)
     except OSError as e:
         raise hunt.NoAnswer(f"IRSA did not give a photo ({type(e).__name__})") from None
+
+
+def awake(places: list[dict]) -> bool:
+    """Does IRSA give the photos of this night today? Three tiny pieces, because each night is on a disk of its own, and a disk can be out."""
+    for s in places[:3]:
+        try:
+            get(f"{hunt.address(s['photos'][0])}_sciimg.fits?center={s['ra']:.6f},{s['dec']:.6f}&size=0.3arcmin&gzip=false", timeout=12, turns=1)
+            return True
+        except OSError:
+            continue
+    return not places
 
 
 def spread(rows: list, most: int) -> list:
@@ -324,7 +344,7 @@ RULE = "modules/witness/hunts/daily-night.md"
 OF = {"en": "places where a star exploded", "pt": "lugares onde uma estrela explodiu"}
 MOST_LEADS = 5  # more than this in one day means that something broke
 LOOKED = ("lead", "not there", "unclear")
-LEFT = {"no usable photo": "the photos of that night can't be used", "no answer": "the archive of the photos did not answer", "not searched": "no room for more photos in one day"}
+LEFT = {"no usable photo": "the photos of that night can't be used", "no answer": "the archive of the photos did not answer", "not searched": "the limit of photos or of time of one day was reached"}
 
 
 def lead_id(line: dict) -> str:
@@ -425,6 +445,11 @@ def grain(a: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(np.diff(a, axis=1))) / math.sqrt(2)) or 1.0
 
 
+def middle(a: np.ndarray) -> float:
+    j, i = np.mgrid[: a.shape[0], : a.shape[1]]
+    return float(np.median(a[np.hypot(i - (a.shape[1] - 1) / 2, j - (a.shape[0] - 1) / 2) < 1.6]))
+
+
 def strong(a: np.ndarray) -> float:
     """How much the middle stands out of what is around it, in units of the noise."""
     j, i = np.mgrid[: a.shape[0], : a.shape[1]]
@@ -486,7 +511,10 @@ def drawn(choice: dict) -> tuple[dict, float]:
     if more < CLEAR:
         raise ValueError("the star does not stand out in the photo")
     galaxy = max(float(np.mean(gaussian_filter(flat["before"][b], 1) > 2 * noise[b])) for b in bands)
-    good = min(more / 20, 1) + min(galaxy / 0.15, 1)  # a star that is easy to see, and a galaxy to see it in
+    if any(grain(flat["before"][b]) > ROUGH * noise[b] for b in bands) and choice["line"]["answer"] != "lead":
+        raise ValueError("the photo of the night is mostly noise")
+    new = max(1 - max(middle(flat["before"][b]), 0) / max(middle(flat["after"][b]), 1e-6) for b in bands)
+    good = min(more / 20, 1) + min(galaxy / 0.15, 1) + new + 0.5 * (len(bands) == 2)  # a star that is easy to see where there was little light, a galaxy to see it in, and colour
     top = max(30.0, float(np.percentile(np.mean([flat["after"][b] / noise[b] for b in bands], 0), 99.6)))
     out = {when: picture(m, noise, top) for when, m in flat.items()}
     if r := choice.get("rubin"):
@@ -593,7 +621,7 @@ def asks(s: dict, told: list[dict]) -> int:
     return min(fits_it, key=lambda i: (last.get(i, -1), i))
 
 
-def words(choice: dict) -> dict:
+def words(choice: dict, day: str) -> dict:
     """story.json, from what was chosen. The same choice always gives the same words."""
     s, line, bands, lead = choice["star"], choice["line"], choice["bands"], choice["line"]["answer"] == "lead"
     when = lambda m: max(m[b]["mjd"] for b in bands)  # noqa: E731
@@ -602,10 +630,12 @@ def words(choice: dict) -> dict:
     dates = [day_of(first), day_of(when(choice["after"])), day_of(rubin["mjd"] if rubin else when(choice["now"]))]
     gap = (dates[1] - dates[0]).days
     step = np.mean([choice["now"][b]["mag"] - choice["after"][b]["mag"] for b in bands])
-    if lead:
-        before = {"en": "This photo has just opened to everyone. Look at the middle.", "pt": "Esta foto acabou de se abrir para todos. Olhe bem no meio."}
+    if (dt.date.fromisoformat(day) - dates[0]).days <= WAIT + 1:
+        before = {"en": "This photo has just opened to everyone.", "pt": "Esta foto acabou de se abrir para todos."}
     else:
-        before = {"en": "This photo has just opened to everyone. No new star in the middle yet.", "pt": "Esta foto acabou de se abrir para todos. No meio, nenhuma estrela nova ainda."}
+        before = {"en": "This photo opened to everyone a few days ago.", "pt": "Esta foto se abriu para todos há poucos dias."}
+    look = {"en": " Look at the middle.", "pt": " Olhe bem no meio."} if lead else {"en": " No new star in the middle yet.", "pt": " No meio, nenhuma estrela nova ainda."}
+    before = {k: before[k] + look[k] for k in look}
     after = {"en": f"{days(gap, 'en')} later, a star that exploded shines there.", "pt": f"{days(gap, 'pt')} depois, uma estrela que explodiu brilha ali."}
     if rubin:
         now = {"en": "The newest look, by a much larger telescope.", "pt": "O olhar mais novo, de um telescópio muito maior."}
@@ -687,7 +717,7 @@ def write(choice: dict, photos: dict, out: Path, day: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
     for when, im in photos.items():
         save(im, out / f"{when}.webp")
-    (out / "story.json").write_text(json.dumps({"day": day} | words(choice), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+    (out / "story.json").write_text(json.dumps({"day": day} | words(choice, day), ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
 
 
 def choose(places: list[dict], lines: list[dict], told: list[dict], day: dt.date, clock: Clock) -> tuple[dict, dict]:
@@ -721,17 +751,42 @@ def choose(places: list[dict], lines: list[dict], told: list[dict], day: dt.date
 def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     clock, date = Clock(TIME), dt.date.fromisoformat(day)
     told, searched, leads = (read(state / f) for f in ("told.json", "nights.json", "leads.json"))
-    before = next((n for n in searched if n.get("day") == day), None)
-    if before:  # the same day again: the same answer
+    last, known = newest(date, now), {n["night"] for n in searched}
+    before, again = next((n for n in reversed(searched) if n.get("day") == day), None), next((t for t in told if t["day"] == day), None)
+    if before and (again or f"{last}" in known):  # the same day again: the same answer
         leave(out, "search.json", report(before, before["night"], leads))
-        if again := next((t for t in told if t["day"] == day), None):
+        if again:
             write(again, drawn(again)[0], out, day)
             return f"{again['star']['name']}, told again"
         raise Nothing(before["nothing"])
-    night = newest(date, now)
-    if any(n["night"] == f"{night}" for n in searched):
-        leave(out, "search.json", report(None, night, []))
-        raise Nothing(f"the night of {night} was already searched, and the next one opens after 14:00 UTC")
+    late, shut, shot, places = [], [], [], []
+    for night in (last - dt.timedelta(days=k) for k in range(BACK)):
+        if f"{night}" in known or late and clock.left() < 300:
+            continue
+        shot = pieces(night)
+        places = later(supernovas(night), shot) if shot else []
+        if shot and awake(places):
+            break
+        if shot or worked(night):  # it stays to be searched when the photos come
+            shot = []
+            print(f"night of {night}: IRSA does not give its photos today")
+            late.append(f"{night}")
+        else:
+            shut.insert(0, {"day": day, "night": f"{night}", "nothing": f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy"})
+            print(f"night of {night}: no photo, and ZTF sent no alert")
+    searched += shut
+    if not shot:
+        if late:
+            raise OSError(f"IRSA does not give the photos of {', '.join(late)} today")
+        done = f"the night of {last} was already searched, and the next one opens after 14:00 UTC"
+        if not shut:
+            leave(out, "search.json", report(None, last, []))
+            raise Nothing(done)
+        if f"{last}" in known:
+            shut[-1]["nothing"] = done
+        remember(state / "nights.json", searched)
+        leave(out, "search.json", report(shut[-1], shut[-1]["night"], []))
+        raise Nothing(shut[-1]["nothing"])
     entry = {"day": day, "night": f"{night}"}
 
     def close(found: list[dict], nothing: str = "") -> None:
@@ -742,11 +797,6 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
         remember(state / "leads.json", [*leads, *found])
         leave(out, "search.json", result)
 
-    shot = pieces(night)
-    if not shot:
-        close([], f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy")
-        raise Nothing(entry["nothing"])
-    places = later(supernovas(night), shot)
     lines = search(places, night, clock)
     found = [x for x in lines if x["answer"] == "lead"]
     count = {a: sum(x["answer"] == a for x in lines) for a in ("lead", "not there", "unclear", "no usable photo", "no answer", "not searched")}

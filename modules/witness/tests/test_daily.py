@@ -69,6 +69,7 @@ def world(monkeypatch):
     monkeypatch.setattr(daily, "tonight", lambda s, p: (sky(0, int(p["pid"])), 26.2))
     monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)])
     monkeypatch.setattr(daily, "supernovas", lambda night: [])
+    monkeypatch.setattr(daily, "awake", lambda places: True)
     monkeypatch.setattr(daily, "later", lambda known, shot: w["stars"])
     return w
 
@@ -158,13 +159,34 @@ def test_the_best_to_look_at_is_told_and_not_the_first(world, monkeypatch, tmp_p
     assert daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER).startswith("SN2026bbb")
 
 
-def test_a_night_is_searched_once_and_a_star_is_told_once(world, tmp_path):
+def test_a_first_photo_that_is_only_noise_is_not_shown(world, monkeypatch, tmp_path):
+    world["stars"] = [star("SN2026aaa"), star("SN2026bbb")]
+    rough = lambda s, p: (200 + 12 * (sky(0, int(p["pid"])) - 200) if s["name"] == "SN2026aaa" else sky(0, int(p["pid"])), 26.2)  # noqa: E731
+    monkeypatch.setattr(daily, "tonight", rough)
+    assert daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER).startswith("SN2026bbb")
+    choice = {"star": star("SN2026aaa"), "line": {"answer": "not there"}, "bands": "r", "before": {"r": shot("2")}, **dict(zip(("after", "now"), daily.moments(light(), "r", START)))}
+    with pytest.raises(ValueError, match="mostly noise"):
+        daily.drawn(choice)
+
+
+def test_a_photo_that_opened_days_ago_did_not_just_open(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)] if night == NIGHT else [])
+    monkeypatch.setattr(daily, "worked", lambda night: False)
+    daily.run("2027-01-02", tmp_path / "state", tmp_path / "out", AFTER + dt.timedelta(days=4))
+    phrase = told(tmp_path)["photos"][0]["phrase"]
+    assert "a few days ago" in phrase["en"] and "há poucos dias" in phrase["pt"] and all(len(t) <= 90 for t in phrase.values())
+    robot.check(tmp_path / "out")
+
+
+def test_a_night_is_searched_once_and_a_star_is_told_once(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)] if night >= NIGHT else [])
+    monkeypatch.setattr(daily, "worked", lambda night: False)
     daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
     with pytest.raises(daily.Nothing, match="already searched"):
         daily.run("2026-12-30", tmp_path / "state", tmp_path / "b", AFTER + dt.timedelta(hours=19))  # before 14:00 UTC of the next day
     with pytest.raises(daily.Nothing, match="good photos"):
         daily.run("2026-12-30", tmp_path / "state", tmp_path / "b", AFTER + dt.timedelta(days=1))
-    assert len(json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))) == 2
+    assert len(json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))) == daily.BACK + 1
 
 
 def test_the_next_star_gets_another_question():
@@ -183,15 +205,35 @@ def test_the_numbers_inside_the_answers():
     curve = daily.moments(light(), "gr", START)
     for n, (need, _, _) in enumerate(daily.ASKS):
         how = daily.words({"star": star(z=0.0077), "bands": "gr", "before": {b: shot(band="z" + b) for b in "gr"}, "after": curve[0], "now": curve[1], "ask": n,
-                           "line": {"answer": "not there", "usable": 2, "signals": [0.1, 0.2]}})["how"]
+                           "line": {"answer": "not there", "usable": 2, "signals": [0.1, 0.2]}}, DAY)["how"]
         assert not any("{" in t for p in how for t in p.values()) and all(len(t) <= 700 for p in how for t in p.values())
 
 
 def test_a_closed_dome_is_said(world, monkeypatch, tmp_path):
     monkeypatch.setattr(daily, "pieces", lambda night: [])
+    monkeypatch.setattr(daily, "worked", lambda night: True)
+    with pytest.raises(OSError, match="does not give the photos"):  # ZTF sent alerts that night, so there are photos somewhere
+        daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    assert not (tmp_path / "state").exists()
+    monkeypatch.setattr(daily, "worked", lambda night: False)
     with pytest.raises(daily.Nothing, match="dome"):
         daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
     assert [p.name for p in (tmp_path / "out").iterdir()] == ["search.json"] and searched(tmp_path)["looked"] == 0
+    assert len(json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))) == daily.BACK
+    with pytest.raises(daily.Nothing, match="2026-10-30.*dome"):
+        daily.run(DAY, tmp_path / "state", tmp_path / "again", AFTER)
+    assert searched(tmp_path, "again") == searched(tmp_path)
+
+
+def test_after_a_shut_night_comes_the_newest_one_still_to_be_searched(world, monkeypatch, tmp_path):
+    asked = []
+    monkeypatch.setattr(daily, "pieces", lambda night: asked.append(f"{night}") or ([shot("1", "zg")] if night.day == 28 else []))
+    monkeypatch.setattr(daily, "worked", lambda night: night.day == 29)
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    assert asked == ["2026-10-30", "2026-10-29", "2026-10-28"] and searched(tmp_path)["data"] == "2026-10-28"
+    assert [n["night"] for n in json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))] == ["2026-10-30", "2026-10-28"]  # the late one stays
+    daily.run(DAY, tmp_path / "state", tmp_path / "again", AFTER)
+    assert searched(tmp_path, "again") == searched(tmp_path)
 
 
 def test_rubin_is_asked_when_ztf_stops(world, tmp_path):
@@ -223,6 +265,28 @@ def test_an_archive_that_does_not_answer_is_not_a_night_without_a_star(world, mo
     with pytest.raises(hunt.NoAnswer):
         daily.run(DAY, tmp_path / "two", tmp_path / "b", AFTER)
     assert not (tmp_path / "two").exists()  # so the next run searches this night again
+
+
+def test_a_night_whose_disk_is_out_stays_and_the_one_before_is_searched(world, monkeypatch, tmp_path):
+    answers = [False, True]
+    monkeypatch.setattr(daily, "awake", lambda places: answers.pop(0))
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    assert searched(tmp_path)["data"] == "2026-10-29" and [n["night"] for n in json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))] == ["2026-10-29"]
+
+
+def test_three_tiny_pieces_say_if_a_night_can_be_read(monkeypatch):
+    asked = []
+
+    def get(url, **k):
+        asked.append(url)
+        if len(asked) < 3:
+            raise TimeoutError
+        return b"x"
+    monkeypatch.setattr(daily, "get", get)
+    assert daily.awake([star()] * 5) and len(asked) == 3 and daily.awake([])
+    asked[:] = []
+    monkeypatch.setattr(daily, "get", lambda url, **k: asked.append(url) or (_ for _ in ()).throw(TimeoutError()))
+    assert not daily.awake([star()] * 5) and len(asked) == 3
 
 
 def searched(tmp_path, name="out"):

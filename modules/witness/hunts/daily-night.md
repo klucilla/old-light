@@ -8,7 +8,7 @@ This search is only a source of leads. What it finds is called "automatic lead, 
 
 ## What it looks at
 
-- **The night:** the newest one that is open from the first photo to the last. Each night is searched once. If the dome stayed shut, there is nothing new, and the collector says so
+- **The night:** the newest one that is open from the first photo to the last. Each night is searched once. If the dome stayed shut, or that night was already searched, it takes the newest of the last 7 nights that is still to be searched. If there is none, there is nothing new, and the collector says so (the 7 nights were added on 29 December, after the first real night turned out to be a shut one, and before any lead). A night only counts as shut when ZTF also sent no alert. A night that IRSA does not give today is not searched and not marked: it stays in line
 - **The supernovas:** those of the [Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php) with a peak from that night on, whose place is in a photo of that night, and whose first ZTF alert came after the last photo of that night, by 30 days at most. The first alert is the `firstmjd` of ALeRCE
 - **The photos:** every public one of that night with the place in it, at most 6 for each supernova and 60 for the day. Supernovas with the earliest first alert go first. What is left out is counted and said
 
@@ -54,4 +54,4 @@ These photos were already known to us, so this is a measurement of a rule that w
 
 ## The story when there is no lead
 
-A known supernova, told as a story and not as a search: the place on the night that opened today, with no star, then the star at its strongest, then the newest photo. The two last ones come from the public alerts, through ALeRCE. The same supernova is never told twice.
+A known supernova, told as a story and not as a search: the place on the night that opened today, with no star, then the star at its strongest, then the newest photo. The two last ones come from the public alerts, through ALeRCE. The same supernova is never told twice. Of the three brightest with good photos, it tells the one that is best to look at. A first photo that shows mostly noise is refused. This choice changes only the story, and never what was measured.

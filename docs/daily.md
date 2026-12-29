@@ -5,7 +5,7 @@ Todo dia, cada projeto coleta sozinho e conta uma história nova em três fotos 
 ## O que o robô faz
 
 - Roda no GitHub Actions, só com código: `.github/workflows/daily.yml` e `tools/daily/robot.py`. Sem IA, sem custo e sem chave nova.
-- Tenta várias vezes por dia, e de novo depois de cada atualização do site, porque o GitHub atrasa ou perde horários marcados. O projeto que já saiu hoje não roda outra vez.
+- Tenta várias vezes por dia, e de novo depois de cada atualização do site, porque o GitHub atrasa ou perde horários marcados. O projeto que já contou a história de hoje olha a fonte de novo depois de 5 horas, e é essa hora que o site mostra em "Atualizado há 2 horas". São no máximo uma novidade por dia e projeto: o que aparecer depois sai no dia seguinte. Só a história do acervo cede o lugar no mesmo dia.
 - Tem um relógio próprio, `.github/workflows/clock.yml`, explicado abaixo.
 - Cada projeto roda separado, com o próprio limite de tempo. Se uma fonte cair, as outras quatro saem.
 - Confere cada história antes de publicar. A que não passar fica fora, e o site continua com a última, com a data dela.
@@ -117,6 +117,19 @@ Teste da avó: em 3 segundos, sem ler nada, as três fotos dão vontade de pergu
 
 Os testes do navegador usam dias inventados, sempre os mesmos, em `site/tests/daily/`: `npm run build:sample`, de dentro de `site/`. Para as fotos do PR, com as histórias no lugar: `npm run capture -- today`.
 
+## A página de cada projeto
+
+Ela abre com a **história do dia**, igual para todo mundo, e depois mostra só o que aquele aparelho ainda não viu. No fim, diz "Você já viu tudo. Amanhã tem mais".
+
+- **O calendário** está em `opens.json`, na branch `daily`, feito por `tools/daily/opens.py`: hoje e os próximos 14 dias, para os cinco projetos. Entram as histórias do acervo e os exemplos fixos. Nenhuma volta a abrir a página antes de 60 dias, e ideias parecidas ficam longe uma da outra. O dia vira à meia-noite de Brasília. Dia já planejado não muda quando chega uma leva nova: as novas entram no fim da fila.
+- **O baralho** está em `daily/deck/<projeto>.json`, no site: as novidades dos últimos 30 dias primeiro, depois todo o resto. As que vão abrir a página nos próximos dias ficam fora dele, para ter o que mostrar amanhã. Com 28 histórias ou mais, são 14 dias sem repetir, mesmo para quem vê tudo no primeiro dia.
+- **O que a pessoa já viu** fica só no aparelho dela, em `localStorage`, e não sai de lá.
+- **O endereço de uma história**, como `/stars/#mira`, sempre abre nela, vista ou não.
+- **Sem o baralho**, a página mostra os exemplos fixos, na ordem de `content.json`.
+- **Estoque baixo:** quando um projeto tem menos de 20 histórias que nunca abriram a página, o robô escreve isso em uma issue, "Few new stories left", e a fecha quando todos tiverem 20.
+
+Para ver os próximos dias no PC, sem publicar nada: `python -X utf8 tools/daily/opens.py --days 14`.
+
 ## Depois do ZTF
 
 Conferido em 28/12/2026, nas páginas oficiais:
@@ -132,7 +145,7 @@ Conferido em 28/12/2026, nas páginas oficiais:
 
 ## O acervo
 
-Cada módulo guarda pelo menos 14 histórias prontas em `modules/<pasta>/daily/archive/<nome>/`, cada uma com `story.json`, no mesmo formato e sem `day`, e as três fotos. O robô usa em ordem alfabética, sem repetir até acabar a lista.
+Cada módulo guarda pelo menos 60 histórias prontas, contando os exemplos fixos, em `modules/<pasta>/daily/archive/<nome>/`, cada uma com `story.json`, no mesmo formato e sem `day`, e as três fotos. Em "Hoje", o robô usa a mesma que abre a página do projeto naquele dia. Se ela for um exemplo fixo, usa outra que não abra nos próximos dias.
 
 Para conferir uma história no PC, sem publicar nada:
 

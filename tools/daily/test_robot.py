@@ -14,6 +14,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).parent))
 import night  # noqa: E402
+import opens  # noqa: E402
 import robot  # noqa: E402
 
 DAY = "2026-12-29"
@@ -177,7 +178,12 @@ class OneDay(unittest.TestCase):
         self.night = {"night": f"{night.newest(NOON)}", "camera": "ZTF", "photos": 2, "windows": [[[0, 0], [0.1, 0], [0.1, 0.1], [0, 0.1]]], "shots": [[120, 0], [180, 0]],
                       "later": [{"name": "SN2026abc", "type": "SN Ia", "at": [0.05, 0.05], "days": 6}, {"name": "AT2026aowe", "type": "SN II", "at": [0.02, 0.05], "days": 9}]}
         self.collector("night", f"(out / 'night.json').write_text({json.dumps(json.dumps(self.night))})")
-        for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(robot, "command", self.command)):
+        for p in robot.PROJECTS:
+            scenes = self.root / "site/src/scenes" / p
+            (scenes / "examples").mkdir(parents=True)
+            (scenes / "content.json").write_text(json.dumps({"examples": ["mira"] if p == "stars" else []}), encoding="utf-8")
+        (self.root / "site/src/scenes/stars/examples/mira.json").write_text(json.dumps({"phrase": TWO("Who is out?", "Quem saiu?"), "idea": "star-that-fades"}), encoding="utf-8")
+        for patch in (mock.patch.object(robot, "ROOT", self.root), mock.patch.object(opens, "ROOT", self.root), mock.patch.object(robot, "command", self.command)):
             patch.start()
             self.addCleanup(patch.stop)
 
@@ -231,6 +237,35 @@ def ready():
         self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "publish": False})
 
+    def test_a_project_that_told_is_asked_again_after_some_hours(self):
+        self.slot(NOON)
+        first = robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8")
+        self.assertNotIn("worlds", robot.plan(self.state, NOON.replace(hour=16))["projects"])
+        report = self.slot(NOON.replace(hour=18))
+        self.assertEqual(report["worlds"], "nothing new yet")
+        index = json.loads((self.state / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual((index["last"], index["projects"]["worlds"]["problem"]), ("2026-12-29T18:05Z", None))
+        self.assertEqual(self.slot(NOON.replace(hour=23), seed=2)["worlds"], "one more, for tomorrow")
+        self.assertEqual(robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8"), first)
+        self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")  # tomorrow it is still new
+        self.assertEqual(self.slot(NOON + dt.timedelta(days=1), seed=2)["worlds"], "new")
+
+    def test_news_take_the_place_of_the_archive(self):
+        story(self.root / "modules" / "asteroids" / "daily" / "archive" / "a", day=None, seed=9)
+        self.slot(NIGHT.replace(hour=17))
+        self.slot(NIGHT.replace(hour=20))
+        self.assertEqual(self.kinds()["asteroids"], "archive")
+        self.collector("asteroids", "ready()")
+        self.slot(NIGHT.replace(hour=23), seed=7)
+        self.assertEqual(self.kinds()["asteroids"], "new")
+
+    def test_the_archive_tells_what_opens_the_page(self):
+        for name in ("a", "b", "c"):
+            story(self.root / "modules" / "stars" / "daily" / "archive" / name, day=None, seed=ord(name))
+        (self.state / "opens.json").write_text(json.dumps({"stars": {f"{NIGHT:%Y-%m-%d}": "archive/c"}}))
+        self.slot(NIGHT)
+        self.assertEqual(json.loads(robot.kept(self.state, f"{NIGHT:%Y-%m-%d}", "stars").read_text(encoding="utf-8"))["name"], "c")
+
     def test_the_same_photo_is_not_news_twice(self):
         self.slot(NOON)
         tomorrow = NOON + dt.timedelta(days=1)
@@ -249,7 +284,8 @@ def ready():
             self.slot(now, seed=i + 5)
             s = json.loads(robot.kept(self.state, f"{now:%Y-%m-%d}", "stars").read_text(encoding="utf-8"))
             names.append((s["kind"], s["name"]))
-        self.assertEqual(names, [("archive", "a"), ("archive", "b"), ("archive", "a")])
+        self.assertEqual({kind for kind, _ in names}, {"archive"})
+        self.assertEqual({name for _, name in names[:2]}, {"a", "b"})  # both, and then it starts again
 
     def test_the_site_gets_what_opens(self):
         self.slot(NOON)
@@ -257,20 +293,51 @@ def ready():
         gone = json.loads(robot.kept(self.state, DAY, "worlds").read_text(encoding="utf-8"))["photos"][2]["file"]
         (self.photos / gone).unlink()
         (self.state / "stories" / DAY / "stars.json").write_text("{ broken")
-        out = self.root / "site"
-        self.assertEqual(robot.for_site(self.state, self.photos, out), 2)
+        out = self.root / "public"
+        self.assertEqual(robot.for_site(self.state, self.photos, out, NOON + dt.timedelta(days=1)), 2)
         index = json.loads((out / "index.json").read_text(encoding="utf-8"))
         self.assertEqual(index["days"], ["2026-12-30", DAY])
+        self.assertEqual(index["news"], {"worlds": "2026-12-30"})
         day = json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))
         self.assertEqual([p.get("gone", False) for p in day["stories"][0]["photos"]], [False, False, True])
-        self.assertEqual(robot.for_site(self.root / "nowhere", self.photos, out), 0)
-        self.assertFalse(out.exists())
+        self.assertEqual(robot.for_site(self.root / "nowhere", self.photos, out, NOON), 0)
+        self.assertFalse((out / "index.json").exists())
+
+    def test_the_deck_of_a_project(self):
+        for name in ("a", "b"):
+            story(self.root / "modules" / "stars" / "daily" / "archive" / name, day=None, seed=ord(name), question=TWO(f"What is {name}?", f"O que é {name}?"))
+        self.slot(NOON)
+        later = NOON + dt.timedelta(days=1)
+        self.slot(later, seed=2)
+        out = self.root / "public"
+        robot.for_site(self.state, self.photos, out, later)
+        stars, worlds = (json.loads((out / "deck" / f"{p}.json").read_text(encoding="utf-8")) for p in ("stars", "worlds"))
+        self.assertEqual(sorted(stars["order"]), ["archive/a", "archive/b", "example/mira"])
+        self.assertEqual(stars["opens"], load_opens := {d: n for d, n in robot.load(self.state / "opens.json", {})["stars"].items() if d >= DAY})
+        self.assertEqual(sorted(load_opens), [DAY, "2026-12-30", "2026-12-31"])
+        self.assertEqual(list(stars["stories"]["example/mira"]), ["key"])
+        for p in stars["stories"]["archive/a"]["photos"]:
+            self.assertTrue((out / "photos" / p["file"]).is_file())
+        self.assertEqual(worlds["order"], ["day/2026-12-30"])  # the same question on two days is one story, the newest
+        self.assertEqual(worlds["opens"], {})  # what the robot finds is told on its day, and does not open the page again
+        month = robot.deck(self.state, self.photos, out, "worlds", "2027-02-05")
+        self.assertEqual(month["order"], [])
+
+    def test_the_calendar_turns_the_day_even_with_nothing_to_collect(self):
+        story(self.root / "modules" / "stars" / "daily" / "archive" / "a", day=None, seed=3)
+        self.slot(NOON)
+        early = (NOON + dt.timedelta(days=1)).replace(hour=2)  # still the same day in Brasília
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": False})
+        story(self.root / "modules" / "stars" / "daily" / "archive" / "b", day=None, seed=4)
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": True})
+        with mock.patch.object(opens, "calendar", side_effect=ValueError):
+            self.assertEqual(robot.plan(self.state, early), {"projects": [], "publish": False})
 
     def test_the_night(self):
         self.assertEqual(self.slot(NIGHT - dt.timedelta(days=1))["night"], "new")
         self.slot(NOON, seed=2)
-        out = self.root / "site"
-        robot.for_site(self.state, self.photos, out)
+        out = self.root / "public"
+        robot.for_site(self.state, self.photos, out, NOON)
         self.assertIsNone(json.loads((out / f"{DAY}.json").read_text(encoding="utf-8"))["night"])  # at noon the night of the 30th is not whole yet
         shown = json.loads((out / "2026-12-28.json").read_text(encoding="utf-8"))["night"]  # a night is on the day it opened
         self.assertEqual((shown["night"], shown["opened"]), ("2026-10-29", "2026-12-28"))

@@ -1,23 +1,39 @@
 /** One screen after another: up, wheel, arrows and space bring the next example. "Just watch" does it alone. */
 import { keyMeaning } from './band';
-import { reduced, type Mounted } from './stage';
+import { reduced } from './stage';
+
+/** What a screen can do. A scene with its band, or a story of three photos. */
+export interface Playing {
+  /** Left and right. False when the key means nothing here. */
+  readonly band: { press(key: string): boolean };
+  /** Loads and draws. Done when it is on the screen, or when it could not start. */
+  wake(): Promise<void>;
+  sleep(): void;
+  /** "Just watch" is on or off. A scene that moves by itself has no need of it. */
+  play?(yes: boolean): void;
+}
 
 export interface Slide {
   readonly section: HTMLElement;
   /** Missing on the last screen, which only invites to the next page. */
-  readonly scene?: Mounted;
+  readonly scene?: Playing;
   /** How long "just watch" stays here, in seconds. */
   readonly seconds: number;
   /** Runs the first time the slide is close. */
   readonly near?: () => void;
+  /** Runs when the visitor has stayed a moment. */
+  readonly seen?: () => void;
 }
 
-export function initParade(scroller: HTMLElement, slides: Slide[]): void {
+/** How long a screen has to stay to count as seen. */
+const A_MOMENT = 1200;
+
+export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): void } {
   const root = document.documentElement;
-  const dots = [...document.querySelectorAll<HTMLAnchorElement>('.dots a')];
-  const examples = slides.filter((s) => s.scene).length;
+  const asked = location.hash;
   let here = -1;
   let heading = 0;
+  let staying: ReturnType<typeof setTimeout> | undefined;
 
   const go = (to: number, quietly = false) => {
     heading = Math.max(0, Math.min(slides.length - 1, to));
@@ -31,9 +47,12 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): void {
   const arrive = async (i: number) => {
     if (i === here) return;
     here = heading = i;
-    dots.forEach((d, k) => (k === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
     root.classList.toggle('at-end', !slides[i]!.scene);
-    history.replaceState(null, '', i ? `#${slides[i]!.section.id}` : location.pathname + location.search);
+    // The first screen needs no name, unless the address asked for it by name
+    const name = `#${slides[i]!.section.id}`;
+    history.replaceState(null, '', i || name === asked ? name : location.pathname + location.search);
+    clearTimeout(staying);
+    staying = setTimeout(() => slides[i]!.seen?.(), A_MOMENT);
     watchFrom(i);
     slides.forEach((s, k) => Math.abs(k - i) > 1 && s.scene?.sleep());
     await slides[i]!.scene?.wake();
@@ -70,12 +89,6 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): void {
     e.preventDefault();
   });
   for (const b of document.querySelectorAll('[data-action="next"]')) b.addEventListener('click', () => go(heading + 1));
-  dots.forEach((d, k) =>
-    d.addEventListener('click', (e) => {
-      e.preventDefault();
-      go(k);
-    }),
-  );
 
   /* Just watch */
   let watching = false;
@@ -83,9 +96,10 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): void {
   let awake: WakeLockSentinel | undefined;
   const watchFrom = (i: number) => {
     clearTimeout(timer);
+    slides.forEach((s, k) => s.scene?.play?.(watching && k === i));
     if (!watching) return;
-    // The last screen is an invitation, so the parade goes back to the first example instead
-    timer = setTimeout(() => (examples > 1 ? go((i + 1) % examples, i + 1 >= examples) : watchFrom(i)), slides[i]!.seconds * 1000);
+    // Nothing is shown twice: on the last screen, which says that this was all, it stops
+    timer = setTimeout(() => (i + 1 < slides.length ? go(i + 1) : watch(false)), slides[i]!.seconds * 1000);
   };
   const watch = (on: boolean) => {
     if (on === watching) return;
@@ -113,5 +127,7 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): void {
   });
 
   const first = slides.findIndex((s) => s.section.id && `#${s.section.id}` === location.hash);
-  if (first > 0) go(first, true);
+  // Also when it is the first one: the browser may hold on to an example that has changed places
+  go(Math.max(first, 0), true);
+  return { next: () => go(heading + 1) };
 }

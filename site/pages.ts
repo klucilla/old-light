@@ -48,7 +48,10 @@ export function score(id: Id, claims = readClaims()): Score {
 }
 
 const DAILY = 'public/daily';
+/** The stories of a project, when the robot has brought them. */
+const deckOf = (id: Id) => (existsSync(resolve(root, DAILY, `deck/${id}.json`)) ? `/daily/deck/${id}.json` : null);
 /** The latest story of each project. Null when the robot has brought nothing: then the home page goes from the first screen to the projects. */
+const lastRead = () => (existsSync(resolve(root, DAILY, 'index.json')) ? (JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex).last : null);
 export function readToday(): { day: string; last: string | null; stories: Story[]; night: Night | null } | null {
   if (!existsSync(resolve(root, DAILY, 'index.json'))) return null;
   const { days, last } = JSON.parse(read(`${DAILY}/index.json`)) as DailyIndex;
@@ -64,6 +67,7 @@ const topBar = (home = false, today = '/today/') => `<nav class="top"><a class="
   <button class="lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">PT<span class="vh"> Português</span></span><span data-l="pt" lang="en">EN<span class="vh"> English</span></span></button></nav>`;
 
 function head(title: Text, description: string, path: string): string {
+  const module = MODULES.find((id) => path === `${id}/`);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title.en)}</title>
@@ -78,7 +82,7 @@ function head(title: Text, description: string, path: string): string {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#130e16">
 <script>(function(d){d.dataset.titleEn=${JSON.stringify(title.en)};d.dataset.titlePt=${JSON.stringify(title.pt)};var q=new URLSearchParams(location.search).get("lang"),k="old-light-lang";try{q?localStorage.setItem(k,/^pt/i.test(q)?"pt":"en"):q=localStorage.getItem(k)}catch(e){}if(/^pt/i.test(q||navigator.language||""))d.lang="pt-BR"})(document.documentElement)</script>
-<link rel="stylesheet" href="/src/shared/site.css">${path && path !== 'today/' ? '' : '\n<link rel="stylesheet" href="/src/today/today.css">'}${path ? '' : '\n<link rel="stylesheet" href="/src/pages/home.css">'}`;
+<link rel="stylesheet" href="/src/shared/site.css">${path && path !== 'today/' ? '' : '\n<link rel="stylesheet" href="/src/today/today.css">'}${module ? '\n<link rel="stylesheet" href="/src/today/tale.css">' : ''}${module && deckOf(module) ? `\n<link rel="preload" as="fetch" href="${deckOf(module)}" crossorigin>` : ''}${path ? '' : '\n<link rel="stylesheet" href="/src/pages/home.css">'}`;
 }
 
 /** What each page counts, for the sum on the home page. */
@@ -258,19 +262,18 @@ function example(id: Id, name: string, i: number): string {
 
 function modulePage(id: Id): string {
   const c = readContent(id), next = MODULES[(MODULES.indexOf(id) + 1) % MODULES.length]!;
-  const nth = (i: number): Text => ({ en: `Example ${i + 1}`, pt: `Exemplo ${i + 1}` });
+  const deck = deckOf(id);
   return `${topBar()}
 <div class="bar">
   <button class="pill watch" type="button" data-action="watch" aria-pressed="false"><span class="off">${both({ en: 'Just watch', pt: 'Contemplar' })}</span><span class="on">${both({ en: 'Stop', pt: 'Parar' })}</span></button>
 </div>
-<nav class="dots">
-  ${[...c.examples.map((name, i) => [name, nth(i)] as const), ['end', { en: 'Scoreboard', pt: 'Placar' }] as const].map(([name, t]) => `<a href="#${name}"><span class="vh">${both(t)}</span></a>`).join('')}
-  ${NEXT}
-</nav>
-<main class="parade">
+<nav class="dots">${NEXT}</nav>
+<main class="parade${deck ? ' wait' : ''}" data-project="${id}"${deck ? ` data-deck="${deck}"` : ''}>
 ${c.examples.map((name, i) => example(id, name, i)).join('\n')}
 <section class="end" id="end">
   <div class="score">
+    <h2>${both({ en: 'You have seen it all.', pt: 'Você já viu tudo.' })} <span class="tomorrow">${both({ en: 'There is more tomorrow.', pt: 'Amanhã tem mais.' })}</span></h2>
+    ${collectedHtml(lastRead())}
     ${scoreboard(score(id), c.hunt.what, foundIn(id)).map((t) => `<p>${both(t)}</p>`).join('\n    ')}
     <p class="more"><a href="${REPO}/blob/main/${c.hunt.record}">${both({ en: 'Everything we searched', pt: 'Tudo o que procuramos' })}</a> <a href="${REPO}">${both({ en: 'Code and data', pt: 'Código e dados' })}</a></p>
   </div>

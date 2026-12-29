@@ -20,8 +20,12 @@ const write = (key: string, value: unknown) => {
 };
 
 export const mine = () => read<string[]>(MINE, []);
-export const taught = () => read(TAUGHT, false);
-export const teach = () => write(TAUGHT, true);
+/** The example shows up once. Where storage is refused, the tab itself remembers, so that a reload does not bring it back. */
+export const taught = () => read(TAUGHT, false) || (history.state as Record<string, unknown> | null)?.[TAUGHT] === true;
+export function teach(): void {
+  write(TAUGHT, true);
+  history.replaceState({ ...(history.state as object | null), [TAUGHT]: true }, '');
+}
 
 /** The pieces that five people have already answered, and how many people answered each one. No `looks`, no word about it on the page. */
 export interface Said { done: string[]; looks?: Record<string, number> }

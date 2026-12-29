@@ -151,7 +151,7 @@ class Week(unittest.TestCase):
         self.assertEqual([sorted(r["custom_id"] for r in lot.requests) for lot in service.lots.values()], [["lead-0", "lead-1"], ["lead-0"], ["review"]])  # the reviewer goes last
         self.assertEqual({r["params"]["model"] for r in service.lots["msgbatch_2"].requests if r["custom_id"] == "review"}, {check.OPUS})
         notice = week.notice(self.facts(), got)
-        for words in ("as duas acham que cai, por isso. **Sugestão: não.**", "procurou um erro nosso e não achou.", "Na segunda medida, não apareceu mais.", "A segunda medida não deu certo.", "Ainda sem segunda medida."):
+        for words in ("as duas acham que cai, pelo motivo acima. **Sugestão: não.**", "não achou erro nosso.", "Na segunda medida, não apareceu mais.", "A segunda medida não deu certo.", "Ainda sem segunda medida."):
             self.assertIn(words, notice)
         self.assertIn("**2 itens pedem a sua resposta.**", notice)  # not the ones without a good second measure
         # half the price: 10,000 in and 4,000 out, twice Sonnet (0.03) and twice Opus (0.06)
@@ -209,7 +209,7 @@ class Week(unittest.TestCase):
         blocks = [b.strip().split("\n") for b in re.split(r"^### ", top, flags=re.M)[1:]]
         self.assertEqual([(b[0], len([x for x in b if x.startswith("- ")])) for b in blocks], [("1. Star-1 b, na lista de planetas", 4), ("2. Star-1 b, na lista de planetas", 4), ("3. Uma proposta do projeto", 4)])
         self.assertIn("- **Pode estar errado:** A lista tem 10.002, e o artigo dá 1.002,5.", blocks[0])
-        self.assertIn("- **A IA:** as duas acham que cai, por isso. **Sugestão: não.** **Revisor:** não. O artigo já explica a diferença.", blocks[0])
+        self.assertIn("- **A IA:** as duas acham que cai, pelo motivo acima. **Sugestão: não.** **Revisor:** não. O artigo já explica a diferença.", blocks[0])
         self.assertNotIn("Sugestão", "\n".join(blocks[1]))
         self.assertIn("**Revisor:** sim.", "\n".join(blocks[1]))
         self.assertIn("Ligar o aviso de toda segunda.", "\n".join(blocks[2]))

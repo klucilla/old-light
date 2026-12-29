@@ -1,6 +1,18 @@
 # A new hole on the Moon at 15.93 S, 73.07 E
 
-**State on 29 December 2026: not a candidate yet.** It passes three of the four tests of the project. The one left is a count made from scratch by a session that has not seen this one. Until then it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
+**State on 29 December 2026: not a candidate.** The change is real and we think it is a small new crater, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
+
+## Why the rule does not hold
+
+The rule was written on 27 December, before we saw this place: a hole has a dark side towards the Sun and a bright side away from it, at least 3 pixels wide in all, in the later photo of the pair and in one more later photo, and the earlier photos show flat ground.
+
+| Part of the rule | Here |
+| --- | --- |
+| In the later photo of the pair | **No.** On 15 July 2016 the Sun is high. There is a dark spot in the middle of bright soil, and the two sides of it are equally bright, 1.47 and 1.49 |
+| In one more later photo | Yes. August 2018 shows both sides, 3.2 m wide or 4 pixels. January 2026 and November 2023 show them too, under 3 pixels |
+| Flat ground before | **Not with a low Sun.** An old small crater was already there |
+
+We first wrote `crater`, and corrected it on the same day, when we read the rule again. The spot 2-1 of the [second hunt](sharp-pairs.md) was refused for the first of these reasons, so this one is too. Making the rule softer after seeing the photo would not be fair. A new rule may let any two later photos show the hole, but it has to be written first and used on ground that nobody has opened.
 
 ## What we see
 
@@ -23,9 +35,8 @@ It came from [the tests of the daily search](daily-pairs.md), which is not turne
 
 1.00 is the usual brightness of the ground 20 to 35 m away. In bold, the photos with the hole. Two more later photos, of 4 February 2017 and 26 April 2026, show the same hole and rays, with the light from the northeast and the north. We only looked at those two.
 
-- **It is a hole by the rule of the first hunt:** dark on the side of the Sun and bright on the other side, at least 3 pixels wide, in more than one later photo. In August 2018 it goes from 0.60 to 1.51 along the light, and in January 2026 from 0.40 to 1.73. In November 2023, with the Sun on the other side, it goes from 0.46 to 1.72, so the shadow changed sides with the light. The width of 3 pixels holds in four later photos: January 2016, July 2016, August 2018 and September 2021.
-- **One part of that rule does not hold as written:** it asks for flat ground before. With a high Sun the ground was flat. With a low Sun it was not, because of the old crater of the next line.
-- **It fell on the edge of an old small crater**, about 6 m wide. That is why the middle is already 0.71 and 0.83 with a low Sun before: it is the edge of the old shadow. What is new there is the bright soil with rays, and a round hole with a much darker shadow. With a high Sun, when the old crater gives no shadow, the place goes from nothing to a dark hole in a bright splash.
+- **It behaves like a hole.** With a low Sun it is dark on the side of the Sun and bright on the other side: from 0.63 to 1.51 in August 2018 and from 0.44 to 1.73 in January 2026. In November 2023, with the Sun on the other side, the shadow changed sides too, from 0.51 to 1.72. The dark part is at least 3 pixels wide in January 2016, July 2016, August 2018 and September 2021.
+- **It fell on the edge of an old small crater**, about 6 m wide. That is why the middle is already 0.71 and 0.83 with a low Sun before: it is the edge of the old shadow. The light and dark sides alone do not tell before from after: in 2011 they already went from 0.69 to 1.34. What is new, with the Sun at the same height, is how dark the middle is, 0.44 in 2026 against 0.71 in 2011, and the bright soil around it, 1.13 against 0.98. With a high Sun, when the old crater gives no shadow, the place goes from nothing to a dark hole in a bright splash.
 - **No photo between the two dates shows the place.** The archive has others from 2014 and 2015 that come close, and all of them end before it. We compared the outline of every photo in the table of the archive with the place, in any light, and opened the ones that could show it. The outlines are good to a few hundred metres.
 - **The position** is the one the archive gives for M1223190979L. Photos of the archive disagree by up to 180 m here, so take it as good to about 200 m.
 
@@ -34,11 +45,11 @@ It came from [the tests of the daily search](daily-pairs.md), which is not turne
 | Test | Result |
 | --- | --- |
 | 1. The answer key of the module | The same program found 17 of 22 published craters that no test had opened. The answer key of the module still passes |
-| 2. A count from scratch, by a session that has not seen this one | **Not done** |
+| 2. A count from scratch, by a session that has not seen this one | **Not done.** It would only make sense if this could be a candidate |
 | 3. Is it already known? | In no list we could read. See below |
-| 4. False alarm, measured | In 3,959 km2 with the same cut, 19 leads, and this is the only one with a hole. In the last photos with a low Sun, none of the ground around is as dark as the hole (less than 0.1 per cent) |
+| 4. False alarm, measured | In 3,959 km2 with the same cut, 19 leads, and this is the only one that looks like a hole. With a low Sun, less than 0.1 per cent of the ground around is as dark as the hole. Before, at the same place, it was 0.4 per cent from the east and 13 per cent from the west |
 
-**Measured twice,** in two separate runs. Each run downloaded every photo again and read it from the disk itself, not from the memory of Windows. The two outputs are the same, digit by digit. `python -m worlds.new_crater`, about 4 minutes and 200 MB.
+**Measured twice,** in two separate runs. Each run downloaded every photo again and read it from the disk itself, not from the memory of Windows. The two outputs are the same, digit by digit, and are in [new-crater.txt](new-crater.txt). `python -m worlds.new_crater`, about 4 minutes and 200 MB.
 
 ## Is it already known?
 
@@ -65,6 +76,7 @@ It came from [the tests of the daily search](daily-pairs.md), which is not turne
 
 - The old crater next to it makes the numbers of the low Sun harder to read. The photos with a high Sun do not have this problem.
 - The program measures where we told it to: we picked the place of the hole by eye, one for each light, after seeing the photos. We also changed how the width is measured after the first two runs, because the first way gave zero with a high Sun. The brightness did not change.
+- The width only means something where the dark part is real: the same measure gives 3 to 7 m in the photos from before.
 - The hole is only 4 to 6 pixels wide at best. The rays and the bright soil are much larger than that, and are the stronger proof that something happened.
 - It may be the scar of a stone thrown by a larger impact far away, and not a direct hit. We cannot tell them apart.
 - The dates rest on two photos. They show the place well, but nothing closer exists.

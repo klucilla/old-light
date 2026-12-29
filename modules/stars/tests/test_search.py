@@ -36,11 +36,11 @@ def test_only_real_changes_within_reach():
 
 def test_one_alert_alone_is_an_accident():
     star = search.moved([alert()])[0]
-    assert not search.sure(star, [alert()])
-    assert not search.sure(star, [alert(), alert(jd=2461390.8)])  # too old
-    assert not search.sure(star, [alert(), alert(jd=2461400.8, up=False)])  # the other side
-    assert search.sure(star, [alert(), alert(jd=2461400.8)])
-    assert search.sure(star, [alert(), alert(band=2)])
+    assert not search.second(star, [alert()])
+    assert not search.second(star, [alert(), alert(jd=2461390.8)])  # too old
+    assert not search.second(star, [alert(), alert(jd=2461400.8, up=False)])  # the other side
+    assert search.second(star, [alert(), alert(jd=2461400.8)])
+    assert search.second(star, [alert(), alert(band=2)])
 
 
 BLOCK = "#INFO\t-c=1\n#Table\tB_vsx_vsx:B_vsx_vsx\n#Name: B/vsx/vsx\n#Title:\n"
@@ -182,6 +182,8 @@ def test_a_lead_measured_again_has_what_the_check_reads(monkeypatch, tmp_path):
     values = dict(zip(names, (d["value"] for d in more["data"])))
     assert values["photo 1: times that the star changed more than the typical star of the field"] == 5
     assert values["from the star to the nearest other star of the catalogue, looking up to 120 arcseconds away"] == 72
+    assert values["second alert of the week: time from the first"] == -3 and values["photo 1: stars that are on it and on the normal photo"] == 30
+    assert values["photo 1: from the place of the star to its image, on the one of the two where it is brighter"] == 0.7
     assert [p.name for p in (tmp_path / "d").iterdir()] == ["again.json"]
 
 

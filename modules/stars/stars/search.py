@@ -96,14 +96,14 @@ def moved(alerts: list[dict]) -> list[dict]:
     return sorted(best.values(), key=lambda s: (-abs(s["step"]), s["oid"]))
 
 
-def sure(star: dict, alerts: list[dict]) -> bool:
+def second(star: dict, alerts: list[dict]) -> dict | None:
     """A second alert of the week, on another night or in another colour, on the same side."""
     for r in alerts:
         step = away(r)
         other = r["i:fid"] != star["band"] or math.floor(r["i:jd"]) != math.floor(star["jd"])
         if step is not None and other and -WEEK <= r["i:jd"] - star["jd"] <= 1 and step * star["step"] > 0 and abs(step) >= AGAIN and (r["i:drb"] or 0) >= REAL:
-            return True
-    return False
+            return r
+    return None
 
 
 def history(oid: str) -> list[dict]:
@@ -196,7 +196,7 @@ def beside(bright: np.ndarray, faint: np.ndarray) -> dict:
             return {"answer": "the plate does not go that deep"}
         mine = MISSING
     top = float(np.max(grew[others & clear], initial=0) / usual)
-    return {"answer": "", "grew": round(mine, 1), "next": round(top, 1)}
+    return {"answer": "", "grew": round(mine, 1), "next": round(top, 1), "off": round(float(np.hypot(*bright[me, :2])), 1), "wide": round(float(bright[me, 3]), 1), "shared": int(others.sum())}
 
 
 def look(entry: dict, rows: list[dict], p: hunt.Plates, event: hunt.Event, cut: Cut) -> list[dict]:
@@ -286,7 +286,7 @@ def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter]:
         if entry is None:
             out[why] += 1
             known.add(s["oid"])
-        elif not sure(s, history(s["oid"])):
+        elif not second(s, history(s["oid"])):
             out["no second alert this week"] += 1  # not kept: it may change again
         else:
             waiting[s["oid"]] = s | {"entry": {k: entry[k] for k in ("ref_text", "ref_number", "gsc_bin_index", "ra_deg", "dec_deg", "stdmag", "num_matches")}}
@@ -355,13 +355,19 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
             out.append({"name": name, "value": round(float(value), 2), "unit": unit, "source": source})
 
     ztf, glass = f"ZTF alerts of {star['oid']}, through Fink", "Harvard's measurements of the plates (DASCH), with each camera moved to agree with the others"
-    color, when = {1: "green", 2: "red"}.get(star["band"], "infrared"), lambda jd: 2000 + (jd - 2451544.5) / 365.25
+    color, when = lambda band: {1: "green", 2: "red"}.get(band, "infrared"), lambda jd: 2000 + (jd - 2451544.5) / 365.25
     this = next(r for r in alerts if r["i:jd"] == star["jd"])
-    say(f"usual brightness of the star today, in {color} light", star["usual"], "magnitude", ztf)
+    say(f"usual brightness of the star today, in {color(star['band'])} light", star["usual"], "magnitude", ztf)
     say("change in the alert of this week, where below zero is brighter", star["step"], "magnitudes", ztf)
     say("times that ZTF saw a change at this place, in its whole life", this["i:ndethist"], "times", ztf)
     say("alerts of this star in the 8 days up to that one", sum(-WEEK <= r["i:jd"] - star["jd"] <= 0 for r in alerts), "alerts", ztf)
+    say("score of that alert, where 1 is a real change and 0 is a flaw of the photo", this["i:drb"], "score", ztf)
+    say("from the change to the star, in the photo that ZTF compares with", this["i:distnr"], "arcseconds", ztf)
+    if other := second(star, alerts):
+        say(f"second alert of the week, in {color(other['i:fid'])} light: change, where below zero is brighter", away(other), "magnitudes", ztf)
+        say("second alert of the week: time from the first", other["i:jd"] - star["jd"], "days", ztf)
     if entry:
+        say("from the star of ZTF to the star of Harvard's catalogue", daily.apart(star["ra"], star["dec"], float(entry["ra_deg"]), float(entry["dec_deg"])), "arcseconds", "the two catalogues")
         say("brightness of the star in the catalogue used for the plates, in blue light", float(entry["stdmag"]), "magnitude", f"Harvard's catalogue, {entry['ref_text']}")
         off = lambda e: daily.apart(float(entry["ra_deg"]), float(entry["dec_deg"]), float(e["ra_deg"]), float(e["dec_deg"]))
         if other := min((e for e in near if e["ref_number"] != entry["ref_number"] and e["stdmag"] and float(e["stdmag"]) < 90), key=off, default=None):
@@ -382,8 +388,8 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
     say("ordinary stars nearby whose brightness on the same plates was compared", seen["others"], "stars", "stars/hunt.py")
     for k, s in enumerate(seen["looks"], 1):
         for which, plate, jd, mag, limit in ((f"photo {k}", s["plate"], s["jd"], s["mag"], s["limit"]), (f"normal photo beside photo {k}", s["against"], s["jd_against"], s["mag_against"], s["limit_against"])):
-            source = f"plate {plate}, https://starglass.cfa.harvard.edu/plate/{plate}"
-            say(f"{which}: when it was taken", when(jd), "year", source)
+            source = f"plate {plate}, https://starglass.cfa.harvard.edu/plate/{plate}, moved to agree with the other cameras"
+            say(f"{which}: when it was taken", when(jd), "year", source.split(", moved")[0])
             say(f"{which}: brightness of the star", mag, "magnitude", source) if math.isfinite(mag) else say(f"{which}: images of the star in the measurements", 0, "images", source)
             say(f"{which}: faintest star that it shows there", limit, "magnitude", source)
         pair = f"plates {s['plate']} and {s['against']}, measured by stars/search.py"
@@ -391,6 +397,9 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
             if s["grew"] < MISSING:
                 say(f"photo {k}: times that the star changed more than the typical star of the field", s["grew"], "times", pair)
             say(f"photo {k}: the most that any other clear star of the field changed the same way, against the typical one", s["next"], "times", pair)
+            say(f"photo {k}: stars that are on it and on the normal photo", s["shared"], "stars", pair)
+            say(f"photo {k}: from the place of the star to its image, on the one of the two where it is brighter", s["off"], "arcseconds", pair)
+            say(f"photo {k}: width of that image", s["wide"], "arcseconds", pair)
     say("photos opened that could not be compared with a normal one", sum(bool(s["answer"]) for s in seen["looks"]), "photos", "stars/search.py")
     return out
 
@@ -422,7 +431,7 @@ def again(name: str, folder: Path, to: Path) -> str:
         finally:
             api.CACHE = kept
     if not why:
-        why = "the plates do not show it again" if not seen else "it is in VSX now" if listed([star]) else "" if sure(star, alerts) else "no second alert this week"
+        why = "the plates do not show it again" if not seen else "it is in VSX now" if listed([star]) else "" if second(star, alerts) else "no second alert this week"
     body = {"id": name, "passes": not why, "numbers": numbers(star, seen) if seen else {"change_this_week": star["step"], "ra": star["ra"], "dec": star["dec"]},
             "data": facts(star, alerts, entry, near, seen), "about": about(old | star, entry)} | ({"why": why} if why else {})
     (to / "again.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf8")

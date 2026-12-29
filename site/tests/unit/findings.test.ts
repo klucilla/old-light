@@ -114,6 +114,12 @@ describe('the line of the robot', () => {
   it('counts one as one', () => {
     const said = plain(robotHtml({ day: '2026-12-28', by: [{ project: 'worlds', looked: 1, of: { en: 'pairs', pt: 'pares' }, leads: 1 }] }));
     expect(said).toContain('olhou 1 lugar e achou 1 pista.');
+    expect(said).not.toContain('asteroide');
+  });
+  it('says apart the known asteroids that were seen again', () => {
+    const seen = (known: number) => plain(robotHtml({ day: '2026-12-28', by: [{ project: 'asteroids', looked: 3, of: { en: 'pieces', pt: 'pedaços' }, leads: 0, known }] }));
+    expect(seen(1)).toContain('achou 0 pistas. Também viu um asteroide conhecido em uma foto mais antiga.');
+    expect(seen(2)).toContain('found 0 leads. It also saw 2 known asteroids in older photos.');
   });
   it('says nothing before the first search', () => {
     expect(lastSearch('2026-12-29', resolve(import.meta.dirname, 'nothing.json'))).toBeNull();

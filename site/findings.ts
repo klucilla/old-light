@@ -211,21 +211,21 @@ function cardHtml(f: Finding, i: number, image: (name: string) => string | null)
 }
 
 /** What the robot searched in one day: `searches.json`, which the robot leaves for the site. See docs/daily-search.md. */
-export interface Searched { day: string; by: { project: string; looked: number; of: Text; leads: number }[] }
-/** The last whole day: today the robot may still be searching. Without a search there is no line. */
+export interface Searched { day: string; by: { project: string; looked: number; of: Text; leads: number; known?: number }[] }
+/** The last whole day with something looked at: today the robot may still be searching. Without a search there is no line. */
 export function lastSearch(today = new Date().toISOString().slice(0, 10), file = resolve(import.meta.dirname, 'public/daily/searches.json')): Searched | null {
   if (!existsSync(file)) return null;
-  const all = JSON.parse(readFileSync(file, 'utf8')) as Searched[];
+  const all = (JSON.parse(readFileSync(file, 'utf8')) as Searched[]).filter((s) => s.by.some((x) => x.looked));
   return all.find((s) => s.day < today) ?? all[0] ?? null;
 }
 /** Real numbers, and the zero too. The page itself turns the date into "yesterday": it is built hours before somebody reads it. */
 export function robotHtml(s: Searched | null): string {
   if (!s) return '';
-  const looked = s.by.reduce((t, x) => t + x.looked, 0), leads = s.by.reduce((t, x) => t + x.leads, 0), date = dayFull(s.day);
+  const looked = s.by.reduce((t, x) => t + x.looked, 0), leads = s.by.reduce((t, x) => t + x.leads, 0), known = s.by.reduce((t, x) => t + (x.known ?? 0), 0), date = dayFull(s.day);
   const n = (k: number, locale: string) => k.toLocaleString(locale);
   return `<div class="robot"><p><span data-day="${s.day}">${both({ en: `On ${date.en},`, pt: `Em ${date.pt},` })}</span>${both({
-    en: ` the robot looked at ${n(looked, 'en-US')} place${looked === 1 ? '' : 's'} and found ${leads} lead${leads === 1 ? '' : 's'}.`,
-    pt: ` o robô olhou ${n(looked, 'pt-BR')} lugar${looked === 1 ? '' : 'es'} e achou ${leads} pista${leads === 1 ? '' : 's'}.`,
+    en: ` the robot looked at ${n(looked, 'en-US')} place${looked === 1 ? '' : 's'} and found ${leads} lead${leads === 1 ? '' : 's'}.${known ? ` It also saw ${known === 1 ? 'a known asteroid in an older photo' : `${known} known asteroids in older photos`}.` : ''}`,
+    pt: ` o robô olhou ${n(looked, 'pt-BR')} lugar${looked === 1 ? '' : 'es'} e achou ${leads} pista${leads === 1 ? '' : 's'}.${known ? ` Também viu ${known === 1 ? 'um asteroide conhecido em uma foto mais antiga' : `${known} asteroides conhecidos em fotos mais antigas`}.` : ''}`,
   })}</p>
 <details class="small"><summary>${both({ en: 'What is a lead?', pt: 'O que é uma pista?' })}</summary><p>${both({
     en: 'Something that the program noticed by itself. A lead only becomes a finding after it is checked.',

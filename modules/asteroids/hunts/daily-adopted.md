@@ -69,3 +69,13 @@ The whole number may change by one, because the files of the site are rounded.
 - **`--again` was tried without the internet:** the photos of 2018 RM2, read from the disk in place of the archive, give the same 26.43 as the file of the site. It has not been tried with the archive itself, because on this day the archive was failing and another
   search was using it.
 - **What we saw of the queue:** nothing. On this day no piece had five answers.
+
+## Changed on 29 December 2026, before any piece of the queue was measured
+
+**Why.** When the queue was packed, the noise of the sums outside the circle went from 0.83 to 1.43. In the ten public asteroids it goes only from 0.87 to 1.07, so the table above says nothing about the noisier pieces. We made the ten louder on purpose: 1.25 times gives 3, 4 and 4 false
+alarms in the three controls, and 1.64 times gives 22, 26 and 25, about 2%. With 5 noisy pieces a day that would be 0.8 false leads a week, too close to the limit.
+
+**The change.** The program measures the noise of the sum with no drift, only at more than 10 arcseconds from the middle and where there is a measurement. When it is above 1, the signal of the whole and of each half is divided by it. When it is below 1, nothing changes. So the new
+rule can only stop more, never let more through. The cut stays at 7 and 3.
+
+**What we measure now, with the new rule:** the same controls, on the ten as they are and on the ten made 1.25 and 1.64 times louder. The limit is the same, one false lead a week, and it has to hold in the three.

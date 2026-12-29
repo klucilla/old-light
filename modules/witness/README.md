@@ -62,7 +62,7 @@ uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder
 | File | What it does |
 | --- | --- |
 | `witness/find.py` | The search: which photos cover this point, between two moments |
-| `witness/zfps.py` | The three candidates in the photometry service of ZTF: the request, which only the owner sends, and [the rule of the comparison](hunts/zfps-three.md) |
+| `witness/zfps.py` | The eight candidates in the photometry service of ZTF: one request, which only the owner sends, and [the rules of the comparison](hunts/zfps-eight.md) |
 | `witness/key.py` | What the papers say, with the DOI of each number |
 | `witness/irsa.py` | Questions and downloads, IRSA archive (ZTF) |
 | `witness/photos.py` | Puts frames on one grid and measures the star |

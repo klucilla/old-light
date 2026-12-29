@@ -1,0 +1,388 @@
+"""The daily search: a star that changed this week, is not in VSX, and did something on the old plates of Harvard.
+
+    uv run --locked python -X utf8 -m stars.search --day 2026-12-30 --state <folder> --out <empty folder>
+    uv run --locked python -X utf8 -m stars.search --again <id of a lead> --state <folder> --out <empty folder>
+
+The rule, written before the first plate, is hunts/daily-changed.md, and the contract with the robot is docs/daily-search.md.
+Ends with 0 (it searched), 3 (nothing new to search) or 1 (the last line says why).
+"""
+import argparse
+import datetime as dt
+import json
+import math
+import sys
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from . import api, daily, flash, hunt
+
+FINK = "https://api.ztf.fink-portal.org/api/v1/"
+CLASSES, SLICE = ("Unknown", "Star"), 20000  # alerts in one question. The service gives up when it is asked for many more
+COLUMNS = "i:objectId,i:ra,i:dec,i:jd,i:fid,i:magpsf,i:isdiffpos,i:magnr,i:distnr,i:ndethist,i:drb"
+ON_STAR, REAL, REACH, CHANGE, ALERTS = 1.5, 0.8, 15.5, 0.3, 5  # arcseconds, score, magnitude, magnitudes from the usual, alerts in its life
+AGAIN, WEEK = 0.2, 8  # magnitudes and days: the second alert that says it was no accident
+LISTED, LIST_SIZE = 5, 300  # arcseconds around a place in VSX, and places in one question
+SAME, PLATES, WRONG = 3, 40, 1.0  # arcseconds in Harvard's catalogue, plates with the star, and magnitudes brighter that mean another star
+GOOD, A_DAY, MOST_LEADS = 20, 25, 5
+TIME = 1000  # seconds. The robot stops everything at 1200
+SPOIL = 1 << 8 | 1 << 9 | 1 << 10  # AFLAGS: more than one exposure on the glass, or a date that is not sure
+MISSING = 99.0  # the star is on one plate and not on the other, which goes that deep
+RULE = "modules/stars/hunts/daily-changed.md"
+
+
+@dataclass(frozen=True)
+class Cut:
+    """What makes a lead. The three numbers that the rule allows to tighten."""
+    cameras: int = 1
+    grew: float = 2.0
+    plates: int = 2
+
+
+CUT = Cut()
+
+
+class Nothing(Exception):
+    """Everything answered, and there is no star to look at."""
+
+
+# ---------------------------------------------------------------- the alerts
+
+def iso(jd: float) -> str:
+    return (dt.datetime(1858, 11, 17) + dt.timedelta(days=jd - 2400000.5)).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def night(day: dt.date) -> list[dict]:
+    """Every alert of one day, in UTC, from the last to the first, a slice at a time."""
+    out = {}
+    for kind in CLASSES:
+        stop = f"{day + dt.timedelta(1)} 00:00:00"
+        while True:
+            rows = json.loads(daily.get(FINK + "latests", {"class": kind, "columns": COLUMNS, "n": SLICE, "startdate": f"{day} 00:00:00", "stopdate": stop}, timeout=170, tries=4))
+            before = len(out)
+            out |= {(r["i:objectId"], r["i:jd"]): r for r in rows}
+            if len(rows) < SLICE or len(out) == before:
+                break
+            stop = iso(min(r["i:jd"] for r in rows) + 1 / 86400)
+    return list(out.values())
+
+
+def away(r: dict) -> float | None:
+    """Magnitudes between the star in this alert and its usual self, in the photo that ZTF compares with. Below zero is brighter."""
+    if not r["i:magnr"] or r["i:magnr"] < 0 or r["i:magpsf"] is None or not 0 <= (9 if r["i:distnr"] is None else r["i:distnr"]) <= ON_STAR:
+        return None
+    sign = 1 if r["i:isdiffpos"] in ("t", "1", 1, True) else -1
+    light = 10 ** (-0.4 * r["i:magnr"]) + sign * 10 ** (-0.4 * r["i:magpsf"])
+    return -2.5 * math.log10(light) - r["i:magnr"] if light > 0 else 9.0
+
+
+def moved(alerts: list[dict]) -> list[dict]:
+    """The stars within reach of a plate that are away from their usual light, those that change most first."""
+    best = {}
+    for r in alerts:
+        step = away(r)
+        if step is None or abs(step) < CHANGE or min(r["i:magnr"], r["i:magnr"] + step) > REACH or (r["i:drb"] or 0) < REAL or (r["i:ndethist"] or 0) < ALERTS:
+            continue
+        s = {"oid": r["i:objectId"], "ra": round(r["i:ra"], 5), "dec": round(r["i:dec"], 5), "usual": round(r["i:magnr"], 2), "step": round(step, 2), "jd": r["i:jd"], "band": r["i:fid"]}
+        if s["oid"] not in best or (abs(s["step"]), s["jd"]) > (abs(best[s["oid"]]["step"]), best[s["oid"]]["jd"]):
+            best[s["oid"]] = s
+    return sorted(best.values(), key=lambda s: (-abs(s["step"]), s["oid"]))
+
+
+def sure(star: dict, alerts: list[dict]) -> bool:
+    """A second alert of the week, on another night or in another colour, on the same side."""
+    for r in alerts:
+        step = away(r)
+        other = r["i:fid"] != star["band"] or math.floor(r["i:jd"]) != math.floor(star["jd"])
+        if step is not None and other and -WEEK <= r["i:jd"] - star["jd"] <= 1 and step * star["step"] > 0 and abs(step) >= AGAIN and (r["i:drb"] or 0) >= REAL:
+            return True
+    return False
+
+
+def history(oid: str) -> list[dict]:
+    return json.loads(daily.get(FINK + "objects", {"objectId": oid, "columns": COLUMNS}, timeout=60, tries=3))
+
+
+# ---------------------------------------------------------------- the lists
+
+def listed(stars: list[dict]) -> dict[str, dict]:
+    """Those that VSX has, with the kind and the two extremes."""
+    out = {}
+    for i in range(0, len(stars), LIST_SIZE):
+        part = stars[i:i + LIST_SIZE]
+        ask = f"-source=B/vsx/vsx\n-out.max=unlimited\n-out=_q,OID,Name,Type,max,f_min,min\n-c.rs={LISTED}\n-c=<<====end\n" + "\n".join(f"{s['ra']:.5f} {s['dec']:+.5f}" for s in part) + "\n====end\n"
+        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0]]
+        for k, base in enumerate(copies):
+            try:
+                found = vsx(post(base, ask.encode()), len(part))
+                break
+            except (OSError, LookupError):
+                if k == len(copies) - 1:
+                    raise
+                time.sleep(10)
+        out |= {part[n - 1]["oid"]: r for n, r in found}
+    if len(stars) >= 100 and len(out) < len(stars) / 3:  # it has 95 in 100 of them on a normal night
+        raise LookupError("VSX has too few of the stars, so the copy that answered is not whole")
+    return out
+
+
+def post(url: str, body: bytes) -> str:
+    with urllib.request.urlopen(urllib.request.Request(url, body, {"User-Agent": daily.AGENT}), timeout=150) as r:
+        text = r.read().decode("utf-8", "replace")
+    time.sleep(1)
+    return text
+
+
+def vsx(text: str, asked: int) -> list[tuple[int, dict]]:
+    """The answer of VizieR, which has one block for each place. One that is cut short must not make a known star look new."""
+    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not text.endswith(("#Title:\n", "\n\n")):
+        raise LookupError("VizieR did not answer about VSX, or not to the end")
+    rows = [line.split("\t") for line in text.splitlines() if line and line[0] != "#"]
+    return [(int(r[0]), {"name": r[2].strip(), "type": r[3].strip(), "max": r[4].strip(), "min": "" if r[5].strip() else r[6].strip()}) for r in rows if len(r) > 6 and r[0].strip().isdigit()]
+
+
+def place(star: dict, near: list[dict]) -> tuple[dict | None, str]:
+    """The star in Harvard's catalogue, or why it cannot be looked at."""
+    off = lambda e: daily.apart(star["ra"], star["dec"], float(e["ra_deg"]), float(e["dec_deg"]))
+    e = min(near, key=off, default=None)
+    if e is None or off(e) > SAME or not e["stdmag"] or float(e["stdmag"]) > 90:
+        return None, "not in the catalogue of the plates"
+    if int(e["num_matches"] or 0) < PLATES:
+        return None, "too few plates show it"
+    if float(e["stdmag"]) < star["usual"] - WRONG:
+        return None, "the plates have a brighter star there"
+    if not hunt.alone(e, near):
+        return None, "touches another star on the plates"
+    return e, ""
+
+
+def ordinary(entry: dict, reach: float = 900) -> list[dict]:
+    """Stars like this one nearby, the nearest first."""
+    near = api.catalog(round(float(entry["ra_deg"]), 5), round(float(entry["dec_deg"]), 5), reach)
+    mag, off = float(entry["stdmag"]), lambda e: daily.apart(float(entry["ra_deg"]), float(entry["dec_deg"]), float(e["ra_deg"]), float(e["dec_deg"]))
+    like = [e for e in near if e["ref_number"] != entry["ref_number"] and e["stdmag"] and abs(float(e["stdmag"]) - mag) < 1 and int(e["num_matches"] or 0) >= PLATES and hunt.alone(e, near)]
+    return sorted(like, key=off)
+
+
+# ---------------------------------------------------------------- the plates
+
+def beside(bright: np.ndarray, faint: np.ndarray) -> dict:
+    """The star on the plate where it is brighter, against the plate where it is fainter. How much more did it change than the field?"""
+    if len(bright) < 3 or len(faint) < 3:
+        return {"answer": "too few images"}
+    gap = np.hypot(bright[:, None, 0] - faint[None, :, 0], bright[:, None, 1] - faint[None, :, 1])
+    twin, partner = gap.min(1) < flash.MATCH, gap.argmin(1)
+    me = int(np.argmin(np.hypot(bright[:, 0], bright[:, 1])))
+    rest = np.arange(len(bright)) != me
+    others, clear = twin & rest, (bright[:, 4] > 10) & rest
+    if others.sum() < 5 or not clear.any() or twin[clear].mean() < 0.6:
+        return {"answer": "the field does not fit"}
+    if np.hypot(*bright[me, :2]) > max(5, bright[me, 3] / 4):
+        return {"answer": "not on the star"}
+    grew = bright[:, 2] / faint[partner, 2]
+    usual = float(np.median(grew[others]))
+    if twin[me]:
+        mine = float(grew[me] / usual)
+    else:  # it is missing on the other plate. Only stars as faint as this one can say if the plate goes that deep
+        like = rest & (bright[:, 2] > 0.4 * bright[me, 2]) & (bright[:, 2] < 1.2 * bright[me, 2])
+        if like.sum() < 3 or twin[like].mean() < 0.8:
+            return {"answer": "the plate does not go that deep"}
+        mine = MISSING
+    top = float(np.max(grew[others & clear], initial=0) / usual)
+    return {"answer": "", "grew": round(mine, 1), "next": round(top, 1)}
+
+
+def look(entry: dict, rows: list[dict], p: hunt.Plates, event: hunt.Event, cut: Cut) -> list[dict]:
+    """The odd plates of an event, each next to a normal one of the same camera."""
+    name = lambda r: f"{r['series']}{int(r['plate_number']):05d}"
+    times = Counter(name(r) for r in rows if r["date_jd"])
+    row = {name(r): r for r in rows if r["date_jd"] and times[name(r)] == 1 and int(r["solution_number"]) == 0 and not int(r["aflags"] or 0) & SPOIL}
+    state = hunt.states(p)
+    chosen, nights = [], set()
+    odd = [i for i in range(len(p.jd)) if p.plate[i] in set(event.plates) and p.plate[i] in row and state[i] == (1 if event.kind != "disappearance" else -1)]
+    for i in sorted(odd, key=lambda i: (-p.limit[i] if np.isfinite(p.limit[i]) else 0, p.jd[i])):
+        if math.floor(p.jd[i]) not in nights and len(chosen) < 4:
+            chosen.append(i)
+            nights.add(math.floor(p.jd[i]))
+    out = []
+    for i in chosen:
+        same = [j for j in range(len(p.jd)) if p.series[j] == p.series[i] and state[j] == 0 and p.plate[j] in row and np.isfinite(p.limit[j])]
+        if not same:
+            continue
+        j = min(same, key=lambda j: (abs(p.limit[j] - p.limit[i]) if np.isfinite(p.limit[i]) else 9) + abs(p.jd[j] - p.jd[i]) / 3650)
+        a, b = flash.field(entry, row[p.plate[i]]), flash.field(entry, row[p.plate[j]])
+        seen = beside(a, b) if event.kind != "disappearance" else beside(b, a)
+        out.append({"plate": str(p.plate[i]), "against": str(p.plate[j]), "jd": float(p.jd[i])} | seen
+                   | {"passed": not seen["answer"] and seen["grew"] > cut.grew and seen["grew"] > seen["next"]})
+    return out
+
+
+def judge(entry: dict, cut: Cut = CUT) -> dict:
+    """The two steps of the rule on one star. `good` below 20 means that the plates cannot say."""
+    rows = api.lightcurve(entry)
+    p = hunt.read(rows)
+    out = {"good": int(p.good.sum()), "events": 0, "opened": 0, "lead": None}
+    if out["good"] < GOOD:
+        return out
+    usual, _ = hunt.normal(p)
+    found = [e for e in hunt.events(p) if e.nights >= 2 and (e.kind != "weak" or cut.cameras < 2)]
+    if not found:
+        return out
+    others = [q for n in ordinary(entry)[:4] if (q := hunt.read(api.lightcurve(n))).good.sum() >= GOOD]
+    found = [e for e in found if not (others and hunt.shared(e, others))]
+    out["events"] = len(found)
+    for e in sorted(found, key=lambda e: (-e.size, e.start))[:6]:
+        seen = look(entry, rows, p, e, cut)
+        out["opened"] += len(seen)
+        passed = [s for s in seen if s["passed"]]
+        if len(passed) >= cut.plates:
+            out["lead"] = {"kind": "fade" if e.kind == "disappearance" else "flash", "start": e.start, "end": e.end, "nights": e.nights, "size": e.size, "usual": round(usual, 1),
+                           "plates": [s["plate"] for s in passed], "opened": len(seen), "grew": min(s["grew"] for s in passed)}
+            break
+    return out
+
+
+# ---------------------------------------------------------------- the day
+
+def year(jd: float) -> int:
+    return daily.jd_day(jd).year
+
+
+def lead(star: dict, seen: dict) -> dict:
+    when = year(seen["start"])
+    did = {"flash": ({"en": "shining more than usual", "pt": "brilhando mais que o normal"}), "fade": {"en": "almost gone", "pt": "quase sumida"}}[seen["kind"]]
+    return {
+        "id": star["oid"].lower(),
+        "what": {"en": f"A star that changed this week is {did['en']} in {len(seen['plates'])} old photos, from {when}.", "pt": f"Uma estrela que mudou nesta semana aparece {did['pt']} em {len(seen['plates'])} fotos antigas, de {when}."},
+        "numbers": numbers(star, seen),
+        "links": [f"https://ztf.fink-portal.org/{star['oid']}", *(f"https://starglass.cfa.harvard.edu/plate/{p}" for p in seen["plates"])],
+    }
+
+
+def numbers(star: dict, seen: dict) -> dict:
+    out = {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
+           "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "ra": star["ra"], "dec": star["dec"]}
+    return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
+
+
+def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter]:
+    """The new stars of the night, added to the queue, and why the others are out."""
+    out, known = Counter(), set(state["known"])
+    waiting = {s["oid"]: s for s in state["waiting"]}
+    new = [s for s in moved(night(day)) if s["oid"] not in known and s["oid"] not in waiting]
+    found = listed(new)
+    known |= set(found)
+    for s in (s for s in new if s["oid"] not in found):
+        entry, why = place(s, api.catalog(s["ra"], s["dec"], 120))
+        if entry is None:
+            out[why] += 1
+            known.add(s["oid"])
+        elif not sure(s, history(s["oid"])):
+            out["no second alert this week"] += 1  # not kept: it may change again
+        else:
+            waiting[s["oid"]] = s | {"entry": {k: entry[k] for k in ("ref_text", "ref_number", "gsc_bin_index", "ra_deg", "dec_deg", "stdmag", "num_matches")}}
+    state["known"] = sorted(known)
+    return sorted(waiting.values(), key=lambda s: (-abs(s["step"]), s["oid"])), out
+
+
+def run(day: dt.date, folder: Path, to: Path) -> str:
+    file = folder / "search.json"
+    state = json.loads(file.read_text(encoding="utf8")) if file.exists() else {"known": [], "waiting": [], "leads": {}, "last": {}}
+    to.mkdir(parents=True, exist_ok=True)
+    if state["last"].get("day") == str(day):  # the same day again: the same answer
+        answer = state["last"]["answer"]
+    else:
+        clock, data = daily.Clock(TIME), day - dt.timedelta(1)
+        queue, out = fresh(state, data)
+        left, looked, leads = [], 0, []
+
+        def one(s: dict):
+            if clock.left() < 90:
+                return s, None
+            try:
+                return s, judge(s["entry"])
+            except (OSError, RuntimeError, ValueError, LookupError):
+                return s, None
+
+        with ThreadPoolExecutor(2) as pool:
+            for s, seen in pool.map(one, queue[:A_DAY]):
+                if seen is None:
+                    out["the plates did not come"] += 1
+                    left.append(s)
+                    continue
+                state["known"].append(s["oid"])
+                if seen["good"] < GOOD:
+                    out["too few good plates"] += 1
+                    continue
+                looked += 1
+                if seen["lead"]:
+                    leads.append(lead(s, seen["lead"]))
+                    state["leads"][leads[-1]["id"]] = s
+        if len(leads) > MOST_LEADS:
+            raise RuntimeError(f"{len(leads)} leads in one day: something broke")
+        if queue and len(left) == len(queue[:A_DAY]):
+            raise OSError("Harvard did not send the plates of any star")
+        state["known"].sort()
+        state["waiting"] = left + queue[A_DAY:]
+        answer = {"looked": looked, "of": {"en": "stars that changed this week", "pt": "estrelas que mudaram nesta semana"}, "rule": RULE, "data": str(data),
+                  "left_out": [{"n": n, "why": why} for why, n in sorted(out.items())], "leads": leads} if queue or out else None
+        state["last"] = {"day": str(day), "answer": answer}
+        folder.mkdir(parents=True, exist_ok=True)
+        part = file.with_suffix(".part")
+        part.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+        part.replace(file)
+    if not answer:
+        raise Nothing("no star changed that we have not looked at")
+    (to / "search.json").write_text(json.dumps(answer, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    return f"{answer['looked']} stars looked at, {len(answer['leads'])} leads"
+
+
+def again(name: str, folder: Path, to: Path) -> str:
+    """Everything of one lead is downloaded and measured once more, from nothing."""
+    s = json.loads((folder / "search.json").read_text(encoding="utf8"))["leads"][name]
+    kept = api.CACHE
+    with tempfile.TemporaryDirectory(dir=to if to.exists() else None) as empty:
+        api.CACHE = Path(empty)
+        try:
+            entry, _ = place(s, api.catalog(s["ra"], s["dec"], 120))
+            seen = judge(entry)["lead"] if entry else None
+        finally:
+            api.CACHE = kept
+    to.mkdir(parents=True, exist_ok=True)
+    (to / "again.json").write_text(json.dumps({"id": name, "numbers": numbers(s, seen) if seen else {}, "rings": bool(seen)}, indent=2) + "\n", encoding="utf8")
+    return f"{name}: {'the same clue' if seen else 'the clue did not come back'}"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--day", type=dt.date.fromisoformat)
+    parser.add_argument("--again")
+    parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    a = parser.parse_args()
+    api.AGENT, api.TRIES, api.WAIT, api.PAUSE = daily.AGENT, 3, 60, 0.3
+    try:
+        if a.again:
+            print(again(a.again, a.state, a.out))
+        elif a.day:
+            print(run(a.day, a.state, a.out))
+        else:
+            parser.error("--day or --again")
+    except Nothing as e:
+        print(f"Nothing new: {e}")
+        return 3
+    except Exception as e:  # the robot shows the last line
+        print(f"It did not work: {type(e).__name__}, {e}".replace("\n", " "))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

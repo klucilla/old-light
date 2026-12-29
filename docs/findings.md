@@ -56,3 +56,11 @@ waits: { en: 'a second photo has to confirm it first', pt: 'antes, falta uma seg
 `waits` ends the sentence "We have not told the list yet: ..." on the page. So the page and the outbox always give the same reason. `part` has the findings that the message speaks of only in part: the outbox says so, and the step "Told" stays dark.
 
 `claims` has only the findings that the text of the message speaks of. A finding that falls keeps its file, with `status: withdrawn` and `withdrawn: { date, why: { en, pt } }`, and goes to "Knocked down" on the page.
+
+## The finding on the home page
+
+It is the first of the list, by `order`, that has nothing against it. The owner's rule, of 29 December 2026:
+
+- While nobody outside the project has confirmed it, the page says so under the question. The sentence comes from `claims/` and leaves by itself when there is a `confirmed_by`.
+- If another measurement does not confirm it, or an older record turns up, it leaves the home page and the next one goes in. Whoever learns of it writes `not_on_home`, with the day and the reason, in the file in `claims/`. If it fell, `status: withdrawn` is enough.
+- A weak candidate is never there.

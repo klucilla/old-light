@@ -117,13 +117,14 @@ def main() -> int:
     p.add_argument("what", choices=("look", "run"))
     p.add_argument("--limit", type=float, default=0)
     p.add_argument("--first", type=int, default=0)
+    p.add_argument("--skip", type=int, default=0, help="go on from where a run stopped")
     p.add_argument("--out", type=Path)
     a = p.parse_args()
     every = cases()
     if bad := problems(every):
         print("\n".join(bad))
         return 1
-    chosen = every[: a.first or None]
+    chosen = every[a.skip:][: a.first or None]
     if a.what == "look":
         for c in chosen:
             texts, missing = dossier(c)

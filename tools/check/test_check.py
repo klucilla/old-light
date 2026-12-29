@@ -63,6 +63,26 @@ class Papers(unittest.TestCase):
         loop = check.readable({"main.tex": "\\begin{document}\\input{main}\\input{b}", "b.tex": "\\input{b} end"})
         self.assertIn("end", loop)
 
+    def test_a_number_with_a_short_name_is_spelled_out(self):
+        paper = r"""\documentclass{a}
+\newcommand{\speed}{\ensuremath{1002.5^{+9.1}_{-8.7}}}
+\newcommand\mass{5.76}
+\def\both{\mass\ and \speed}
+\newcommand{\ask}[1]{do #1}
+\renewcommand{\loop}{\loop 7}
+\title{The star \mass}
+\begin{document}
+K = \speed{} m/s, M = \mass, \massive, \both, \ask{x}, \loop.
+\end{document}"""
+        text = check.readable({"main.tex": paper})
+        self.assertIn(r"K = \ensuremath{1002.5^{+9.1}_{-8.7}} m/s, M = 5.76, \massive, 5.76\ and \ensuremath{1002.5^{+9.1}_{-8.7}}, \ask{x}, \loop 7.", text)
+        self.assertIn(r"\title{The star 5.76}", text)
+        self.assertNotIn("newcommand", text)
+        table = check.readable({"main.tex": r"\newcommand{\size}{2.595}\begin{document}\import{}{rows.tex} \import{./tables/}{b}\end{document}", "rows.tex": r"HIP 41378 b & \size", "tables/b.tex": "c & 3"})
+        self.assertIn("HIP 41378 b & 2.595 c & 3", table)
+        grown = check.spell_out(r"\a" * 100, r"\newcommand{\a}{" + "9" * 300 + "}", most=3_000)
+        self.assertLess(len(grown), 3_300)
+
     def test_a_long_paper_keeps_what_is_near_the_name(self):
         text = "START " + "a " * 100_000 + "TOI--2379\\,b has K = 1002.5" + " c" * 100_000
         got = check.shorter(text, ["TOI-2379 b", "b"])

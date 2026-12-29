@@ -8,6 +8,7 @@ import datetime as dt
 import gzip
 import io
 import json
+import logging
 import os
 import re
 import tarfile
@@ -157,9 +158,40 @@ def from_pdf(body: bytes) -> dict[str, str]:
     except ImportError:
         return {}
     try:
+        logging.getLogger("pypdf").setLevel(logging.CRITICAL)  # hundreds of lines about fonts
         return {"paper.pdf": "\n\n".join(page.extract_text() for page in PdfReader(io.BytesIO(body)).pages[:80])}
     except (PyPdfError, ValueError, KeyError, TypeError, RecursionError):
         return {}
+
+
+SHORT = re.compile(r"\\(?:(?:re)?newcommand|providecommand)\*?\s*\{?\\([A-Za-z]+)\}?\s*(?=\{)|\\def\s*\\([A-Za-z]+)\s*(?=\{)")
+
+
+def spell_out(text: str, before: str, most=2_000_000) -> str:
+    """Many papers give a number a short name before the text starts, like \\newcommand{\\mass}{5.76}, and then write only \\mass. This puts the numbers back."""
+    short = {}
+    for m in SHORT.finditer(before):
+        depth, end = 0, m.end()
+        while end < min(len(before), m.end() + 400):
+            depth += {"{": 1, "}": -1}.get(before[end], 0) if before[end - 1] != "\\" else 0
+            end += 1
+            if depth == 0:
+                short[m[1] or m[2]] = before[m.end() + 1:end - 1]
+                break
+    use = re.compile(r"\\([A-Za-z]+)(?:\{\})?")
+    for _ in range(3):  # a short name inside another
+        short = {k: v if len(w := use.sub(lambda m: short.get(m[1], m[0]) if m[1] != k else m[0], v)) > 400 else w for k, v in short.items()}  # noqa: B023
+    left = most  # a paper cannot make the text grow without end
+
+    def put(m: re.Match) -> str:
+        nonlocal left
+        value = short.get(m[1])
+        if value is None or len(value) > left:
+            return m[0]
+        left -= len(value)
+        return value
+
+    return use.sub(put, text)
 
 
 def readable(files: dict[str, str]) -> str:
@@ -173,7 +205,8 @@ def readable(files: dict[str, str]) -> str:
     used = {main}
 
     def put(m: re.Match) -> str:
-        name = next((n for n in (m[1].strip(), f"{m[1].strip()}.tex") if n in clean and n not in used), None)
+        path = f"{m[1] or ''}{m[2]}".removeprefix("./")  # \\import has the folder first, and then the file
+        name = next((n for n in (path, f"{path}.tex") if n in clean and n not in used), None)
         if name is None:
             return ""
         used.add(name)
@@ -183,13 +216,13 @@ def readable(files: dict[str, str]) -> str:
     text += "".join(f"\n{t}" for n, t in clean.items() if n not in used and re.search(r"\\begin\{(table|deluxetable|longtable|tabular)", t))  # a table that the paper puts in by another command
     start = text.find("\\begin{document}")
     title = re.search(r"\\title(?:\[[^\]]*\])?\{[^\n]*", text)
-    text = (title[0] + "\n" if title and title.start() < start else "") + text[max(start, 0):]
+    text = spell_out((title[0] + "\n" if title and title.start() < start else "") + text[max(start, 0):], text[:max(start, 0)])
     text = re.sub(r"\\begin\{thebibliography\}.*?(\\end\{thebibliography\}|\Z)", "", text, flags=re.S)
     text = re.sub(r"\\includegraphics(\[[^\]]*\])?\{[^}]*\}", "", text)
     return re.sub(r"\n\s*\n+", "\n\n", re.sub(r"[ \t]+", " ", text)).strip()
 
 
-INPUT = re.compile(r"\\(?:input|include|subfile)\{?([^\s}]+)\}?")
+INPUT = re.compile(r"\\(?:input|include|subfile|(?:sub)?import\*?\s*\{([^{}]*)\})\s*\{?([^\s{}]+)\}?")
 
 
 def spelled(name: str) -> re.Pattern:

@@ -89,6 +89,7 @@ body:has(.finding){background:var(--night)}
 .best>a{display:block;color:inherit}
 .best h2{margin:8px 0 18px;font:700 clamp(30px,3.4vw,54px)/1.06 var(--antique);letter-spacing:-.012em;text-wrap:balance}
 .best p{font-size:clamp(17px,1.4vw,21px)}
+.best .yet{margin:-4px 0 22px;text-wrap:balance}
 .best .pill{padding:12px 24px;border-radius:26px;font-size:18px;border-color:var(--white)}
 
 @media(max-width:759px){

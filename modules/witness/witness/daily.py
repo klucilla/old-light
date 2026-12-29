@@ -667,7 +667,13 @@ def words(choice: dict, day: str) -> dict:
     where = far(s["z"])
     away = {k: ({"en": f" Its galaxy is about {where[k]} light-years away.", "pt": f" A galáxia dela está a cerca de {where[k]} de anos-luz."}[k] if where else "") for k in ("en", "pt")}
     shine = {b: (choice["after"][b]["mag"], choice["now"][b]["mag"]) for b in bands}
-    tell = lambda lang: ", ".join(f"{number(a, lang)} {'then' if lang == 'en' else 'naquela noite'} {'and' if lang == 'en' else 'e'} {number(z, lang)} {'now' if lang == 'en' else 'agora'} {'in the filter' if lang == 'en' else 'no filtro'} {b}" for b, (a, z) in shine.items())  # noqa: E731
+    seen = [dates[1], day_of(when(choice["now"]))]  # with Rubin, these numbers are still of the last ZTF photo
+
+    def tell(lang: str) -> str:
+        """How bright it was on each of the two days, in every filter."""
+        each = [(" and " if lang == "en" else " e ").join(f"{number(m[k], lang)} {'in the filter' if lang == 'en' else 'no filtro'} {b}" for b, m in shine.items()) for k in (0, 1)]
+        return f"{each[0]} on {said(seen[0], lang)}, then {each[1]} on {said(seen[1], lang)}" if lang == "en" else f"{each[0]} em {said(seen[0], lang)}, e depois {each[1]} em {said(seen[1], lang)}"
+
     how = [{"en": f"The star is the supernova {name}, type {s['type'].replace('SN ', '')}, already known.{away['en']} In magnitude, where a smaller number is brighter, it had {tell('en')}.",
             "pt": f"A estrela é a supernova {name}, tipo {s['type'].replace('SN ', '')}, já conhecida.{away['pt']} Em magnitude, em que número menor é mais forte, ela tinha {tell('pt')}."}]
     usable = line["usable"]

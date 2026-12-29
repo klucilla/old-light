@@ -147,6 +147,8 @@ def test_the_story_of_a_star_that_was_not_there(world, tmp_path):
     assert story["label"] == "story" and [p["date"] for p in story["photos"]] == ["2026-10-30", "2026-11-19", "2026-12-24"]
     assert "20 days later" in story["photos"][1]["phrase"]["en"] and "se apagando" in story["photos"][2]["phrase"]["pt"]
     assert "1.1 times the noise" in " ".join(p["en"] for p in story["how"])
+    assert "17.0 in the filter g and 17.0 in the filter r on 19 November 2026, then 18.0 in the filter g and 18.0 in the filter r on 24 December 2026" in story["how"][0]["en"]
+    assert "no filtro r em 19 de novembro de 2026, e depois 18,0" in story["how"][0]["pt"] and "naquela noite no" not in story["how"][0]["pt"]
     daily.run(DAY, tmp_path / "state", tmp_path / "again", AFTER)  # the same day and state: the same story, to the last byte
     for f in ("story.json", "before.webp", "after.webp", "now.webp"):
         assert (tmp_path / "out" / f).read_bytes() == (tmp_path / "again" / f).read_bytes()

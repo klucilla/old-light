@@ -29,7 +29,7 @@ A sua está no fim do seu brief. Vale para todas:
    - **O artigo tem errata?** Compare com a cópia da NASA do mesmo artigo (tabela `ps`) e olhe `updated-by` no Crossref (`https://api.crossref.org/works/<doi>`). O que ficar sem olhar vai para "What was not read", no arquivo da caçada.
    - **O catálogo mora no GitHub?** Procure também nas propostas de correção, mesmo com Issues e pull requests desligados na página: `git fetch origin "+refs/pull/*/head:refs/pr/*"` e depois `git log --all -- "systems/<nome>.xml"`. Quem notou antes recebe o crédito, com o link.
    - **A lista da NASA** de erros em artigos: https://exoplanetarchive.ipac.caltech.edu/docs/lit_discrepancies.html
-4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato". **Nada** também é resultado: vai para o placar. Quem criar, mudar ou retirar um arquivo de `claims/` atualiza a tabela de achados no `README.md` e no `README.pt-BR.md` no mesmo PR.
+4. **Conhecido** vira exemplo do desfile, com o selo "já conhecido". **Em lista nenhuma** vai para `claims/`, com o selo "candidato", e ganha um cartão em "O que já achamos". **Nada** também é resultado: vai para o placar. Quem criar, mudar ou retirar um arquivo de `claims/` atualiza a tabela de achados no `README.md` e no `README.pt-BR.md` no mesmo PR.
 5. Guarde no repositório a tabela inteira do que foi conferido, leve. Apague o arquivo bruto de cada pedaço já conferido e diga o que saiu.
 6. Candidato pronto vira um pacote no formato do site oficial, em `modules/<pasta>/drafts/`. Avise a luz-0-maestro e pare. O dono envia pelo formulário, com a conta dele.
 
@@ -79,10 +79,12 @@ PRs pequenos: um pedaço da caçada ou um exemplo de cada vez. Leva de história
 | `site/src/scenes/<pasta>/examples/<nome>.json` | Um arquivo por exemplo: frase, selo, "Como sabemos?", limites e fontes, nas duas línguas | a sessão do módulo |
 | `site/src/scenes/<pasta>/scene.ts` | O desenho, antigo e novo. Uma função só, que recebe o nome do exemplo em `stage.example` | a sessão do módulo |
 | `site/public/data/<pasta>/<nome>/` | Dados leves do exemplo, até 1,5 MB. Endereço com `dataUrl('<pasta>', '<nome>/arquivo')`, de `shared/modules.ts`. O primeiro exemplo de cada página usa a raiz da pasta | a sessão do módulo |
+| `site/src/scenes/<pasta>/findings/<nome>.json` e `site/public/data/findings/<nome>/` | Um cartão por achado na página "O que já achamos". O formato está em `docs/findings.md` | a sessão do módulo |
+| `modules/<pasta>/drafts/*.md` | As mensagens para fora. As primeiras linhas dizem para quem, em que pé está e de quais achados fala: o passo "Avisamos" sai daí | a sessão do módulo |
 | `modules/<pasta>/` | Python com uv. Bruto em `raw/` ou `cache/`, gabarito em `tests/` | a sessão do módulo |
 | `modules/<pasta>/hunts/` | A regra de cada caçada, com commit antes de olhar, e a tabela do que foi conferido | a sessão do módulo |
 | `claims/<pasta>-<nome>.yaml` | Um arquivo por achado. Modelo em `claims/_template.yaml`. Cada um tem uma linha nos dois READMEs, e um teste confere | a sessão do módulo |
-| `site/src/shared/`, `site/pages.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
+| `site/src/shared/`, `site/pages.ts`, `site/findings.ts`, `site/tests/`, `site/tools/`, `tools/`, `.github/`, `.claude/` | Faixa de luz, palco, vídeo, modelos de página, testes | só a luz-0-maestro |
 
 O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` exporta uma função que recebe o palco (`example`, `w`, `h`, `cx`, `wide`, `lang`, `where`, `still`, `host`, `tools`, `repaint`) e devolve:
 
@@ -91,7 +93,7 @@ O contrato está comentado em `site/src/shared/types.ts`. Em resumo, `scene.ts` 
 
 Para pôr um exemplo no desfile:
 
-1. Crie `examples/<nome>.json` e ponha o nome na lista `examples` de `content.json`, na ordem do desfile. O nome vira endereço: `/stars/#mira`. O primeiro da lista também é o cartão da home.
+1. Crie `examples/<nome>.json` e ponha o nome na lista `examples` de `content.json`, na ordem do desfile. O nome vira endereço, com página e prévia próprias para o WhatsApp: `/stars/mira/`. Rode `npm run stills -- <pasta> <nome>`, com o `preview` no ar, para tirar a foto que vai no link, e olhe a foto. O primeiro da lista também é o cartão da home.
 2. Em `scene.ts`, escolha o desenho por `stage.example`.
 3. A frase (`phrase`) é o único texto da tela: até 90 letras, de preferência uma pergunta. Número, nome de catálogo e explicação vão para "Como sabemos?".
 4. `seal` é `known`, `candidate` ou `possible-error`. Os dois últimos pedem `claim`, com o nome do arquivo em `claims/`.
@@ -100,11 +102,12 @@ Para pôr um exemplo no desfile:
 O que ajuda:
 
 - A mesma função desenha a página, o cartão (`where === 'home'`) e o vídeo (`where === 'clip'`). Por isso leia tamanho e língua só do palco, e use só `f.t` como relógio.
-- A barra do topo (Hoje, Projetos, Ajudar e a língua) está em todas as páginas. A altura dela é `--top`, no CSS, e o palco começa embaixo dela: `h` já vem sem ela. No modo "Contemplar" ela some.
+- A barra do topo (Hoje, Achados, Projetos, Ajudar e a língua) está em todas as páginas. No celular, "Projetos" sai da barra e fica só na página principal. A altura dela é `--top`, no CSS, e o palco começa embaixo dela: `h` já vem sem ela. No modo "Contemplar" ela some.
 - O cartão é pequeno, cerca de 350 por 233 no celular, sem controles e com `wide` falso. Mantenha leve e confira se nada fica cortado.
 - Só o exemplo da tela e os vizinhos ficam acordados. Os outros param, e a cena recomeça do zero quando volta.
 - Controle próprio da cena, como a seta dos asteroides: ponha em `host` e tire em `dispose`. Se ele mudar algo com movimento reduzido, chame `repaint()`.
-- Botão extra não fica na tela do exemplo: ponha em `tools`, a fileira de botões de "Como sabemos?".
+- Na tela do exemplo só cabem "Compartilhar" e "Contemplar". Qualquer outro botão vai em `tools`, a fileira de botões de "Como sabemos?".
+- **Sem nome de pessoa:** nenhuma página mostra o nome do dono nem o link do perfil dele. O rodapé tem três ícones: Compartilhar, Código e Dar estrela. Cada página termina com um próximo passo só.
 - Setas para cima e para baixo e espaço são do desfile. Não use essas teclas na cena.
 - A função pode ser `async`: baixe os dados nela. Ela roda de novo quando a tela muda de tamanho ou de língua, então guarde o download fora dela.
 - `bake` desenha uma vez, `lay` põe na tela a cada quadro. O resto das ferramentas está em `shared/paint.ts`.

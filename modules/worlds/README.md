@@ -55,6 +55,15 @@ uv run python -m worlds.pit                 # the small dark pit of event 2-1, a
 uv run python -m worlds.showcase            # the pictures of the other four examples
 ```
 
+## The search of every day, which is not turned on
+
+A robot could compare one pair of old photos a day, about 60 km2 of the Moon, with a tighter cut. We wrote the rule first and tested it. **It failed one of its tests**, with three false alarms in 1,193 km2 where the rule allowed one, so the robot does not run it. The rule, the numbers and the word of each lead are in [hunts/daily-pairs.md](hunts/daily-pairs.md).
+
+```powershell
+uv run python -m worlds.trial practice      # the test that failed, about 12 GB. Erases each pair when it is done
+uv run python -m worlds.close practice      # its leads close up, and how much each one changed
+```
+
 ## The story of the day
 
 Every day a robot asks for a story of Mars in three photos: the place **before**, from orbit, with nobody there; the **landing** of Perseverance; and what the rover sees **now**. The contract is in [docs/daily.md](../../docs/daily.md).

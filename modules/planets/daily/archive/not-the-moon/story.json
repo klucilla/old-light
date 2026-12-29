@@ -1,15 +1,15 @@
 {
  "label": "story",
  "idea": "changing-faces",
- "cover": "now",
+ "cover": "after",
  "photos": [
   {
    "when": "before",
    "file": "before.webp",
    "date": "1920",
    "phrase": {
-    "en": "An old photo, made through a telescope.",
-    "pt": "Uma foto antiga, feita com um telescópio."
+    "en": "An old photo, probably from the 1920s, made through a telescope.",
+    "pt": "Uma foto antiga, provavelmente dos anos 1920, feita com um telescópio."
    },
    "alt": {
     "en": "A thin white crescent on a gray circle.",
@@ -24,6 +24,24 @@
   {
    "when": "after",
    "file": "after.webp",
+   "date": "1978-12-13",
+   "phrase": {
+    "en": "A NASA spacecraft went there, and it saw a thin one too.",
+    "pt": "Uma nave da NASA foi até lá e também viu uma fininha."
+   },
+   "alt": {
+    "en": "A big golden crescent on a dark blue background.",
+    "pt": "Uma lua fininha e grande, dourada, em um fundo azul escuro."
+   },
+   "source": {
+    "name": "NASA Pioneer Venus",
+    "url": "https://images.nasa.gov/details/ARC-1978-AC78-9052",
+    "credit": "NASA/Ames"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
    "date": "2017-01-23",
    "phrase": {
     "en": "Without a telescope: on the left is the Moon. The dot on the right is the other one.",
@@ -37,24 +55,6 @@
     "name": "ESO",
     "url": "https://www.eso.org/public/images/potw1704a/",
     "credit": "R. Wesson/ESO"
-   }
-  },
-  {
-   "when": "now",
-   "file": "now.webp",
-   "date": "2023-06-19",
-   "phrase": {
-    "en": "Today it can be seen with a telescope and a phone.",
-    "pt": "Hoje dá para ver com um telescópio e um celular."
-   },
-   "alt": {
-    "en": "A bright half disk with golden and purple edges, on black.",
-    "pt": "Uma meia-lua brilhante com bordas douradas e roxas, no preto."
-   },
-   "source": {
-    "name": "Wikimedia Commons",
-    "url": "https://commons.wikimedia.org/wiki/File:Venus_seen_from_Earth.jpg",
-    "credit": "SavTheNeutrinoGuy"
    }
   }
  ],
@@ -72,8 +72,8 @@
    "pt": "Para os nossos olhos, Vênus é só um pontinho, mas é o mais brilhante do céu da noite, depois da Lua. O primeiro a ver ela mudar de forma foi Galileu, com o telescópio dele. A Lua leva um mês para dar a volta inteira nas formas. Vênus leva 584 dias."
   },
   {
-   "en": "The photos are real. Nobody knows the exact day of the first one: it was in a set of slides for schools in Canada, probably from the 1920s. The second date is the day it was shown. We only cut them. License of the last two: CC BY 4.0.",
-   "pt": "As fotos são reais. Ninguém sabe o dia certo da primeira: ela estava em uma coleção para escolas do Canadá, provavelmente dos anos 1920. A segunda data é o dia em que a foto foi mostrada. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+   "en": "The photos are real. Nobody knows the exact day of the first one: it was in a set of slides for schools in Canada, probably from the 1920s. The second one is from the spacecraft Pioneer Venus 1, and NASA also keeps it in black and white. The last date is the day the photo was shown. We only cut them. License of the last one: CC BY 4.0.",
+   "pt": "As fotos são reais. Ninguém sabe o dia certo da primeira: ela estava em uma coleção para escolas do Canadá, provavelmente dos anos 1920. A segunda é da nave Pioneer Venus 1, e a NASA também guarda essa foto em preto e branco. A última data é o dia em que a foto foi mostrada. Nós só cortamos. Licença da última: CC BY 4.0."
   }
  ]
 }

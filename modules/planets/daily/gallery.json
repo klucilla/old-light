@@ -151,8 +151,8 @@
  },
  "not-the-moon": {
   "before": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/45._Photograph_of_crescent_Venus_(22721976006).jpg", "of": 1652, "box": [230, 130, 1330, 1230]},
-  "after": {"url": "https://cdn.eso.org/images/large/potw1704a.jpg", "of": 4356, "box": [3540, 480, 4340, 1280]},
-  "now": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Venus_seen_from_Earth.jpg", "of": 1574, "box": [308, 583, 1208, 1483]}
+  "after": {"url": "https://images-assets.nasa.gov/image/ARC-1978-AC78-9052/ARC-1978-AC78-9052~orig.jpg", "of": 2048, "box": [140, 380, 1970, 2580]},
+  "now": {"url": "https://cdn.eso.org/images/large/potw1704a.jpg", "of": 4356, "box": [3540, 480, 4340, 1280]}
  },
  "face-on-jupiter": {
   "before": {"url": "https://images-assets.nasa.gov/image/PIA00020/PIA00020~orig.jpg", "of": 908, "box": [0, 0, 880, 880]},

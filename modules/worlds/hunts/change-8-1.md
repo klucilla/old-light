@@ -53,7 +53,36 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 
 **The position, more exactly, is 15.924 S, 73.067 E.** It is the median of what the corners of the 12 photos give, and the farthest one is 154 m from it. The 15.93 and 73.07 of the title come from one photo, rounded. We corrected the message, and kept the title.
 
-There is no file in `claims/` and no page on the site. An AI did all of this, and no person has checked it. Every number is in [change-8-1.txt](change-8-1.txt). The photos side by side come from `python -m worlds.show_spot`.
+There is no file in `claims/` and no page on the site. An AI found this change and made the measurements. The owner of the project compared the before and after images and sees the same change. He is not a lunar scientist, and no specialist has checked it yet. Every number is in [change-8-1.txt](change-8-1.txt).
+
+## Before and after
+
+![Six panels. Top: the same ground on 3 March 2012 and on 19 January 2016, with a high Sun. Middle: on 17 November 2012 and on 16 August 2018, with a low Sun. Bottom: the photo of January 2016 at twice the zoom, with the two measured rings](change-8-1.webp)
+
+*The same 60 m of ground in each of the four photos above, with north up, to within 5 degrees, and the same scale of brightness in each pair. The white line points to the Sun, which is at the side of the dot. **Top:** the pair with nearly the same light, 24 and 25 degrees from overhead. The later photo has a dark spot in a bright ring, with bright rays. **Middle:** a low Sun from the east, 28 and 40 degrees above the ground, so this light is close and not the same. **Bottom:** the photo of January 2016 at twice the zoom, 30 m wide, with the ring as our program measured it and as another session of this project drew it by eye. The big number is the ring in this photo. The small one is the size from all five photos, corrected by published craters. It is not the size of a crater: see [the size](#the-size).*
+
+**What the owner compared, on 29 December 2026:** 2012 with 2016, and 2012 with 2018, which are the two pairs above. The spot with rays is only in the later photos, the small craters around it are the same, and "change" is a good word for it. He did not check the measurements.
+
+Images: NASA/GSFC/Intuitive Machines. We cut them, laid them over the same ground and changed the brightness. `python -m worlds.show_spot` draws them.
+
+## The 12 images
+
+The images we used, and where the place falls in the CDR file of each one. One more image of the archive has the place inside its outline, M177156531L, taken together with the first one of the table. Columns and lines count from zero, and are good to a few pixels. The incidence is the angle of the Sun from overhead, in degrees.
+
+| Image | Day | Incidence | Column | Line | The change |
+| --- | --- | --- | --- | --- | --- |
+| M177156531R | 2011-11-28 | 66 | 336 | 24733 | not there |
+| M185404625R | 2012-03-03 | 24 | 1723 | 32201 | not there |
+| M1107803953L | 2012-11-17 | 62 | 1858 | 51264 | not there |
+| M1113687364L | 2013-01-24 | 50 | 1586 | 36145 | not there |
+| M1207882665R | 2016-01-19 | 25 | 2234 | 36910 | there |
+| M1223190979L | 2016-07-15 | 24 | 1318 | 39565 | there |
+| M1240825400R | 2017-02-04 | 21 | 2938 | 20650 | there |
+| M1289046522L | 2018-08-16 | 50 | 334 | 2248 | there |
+| M1386527935L | 2021-09-17 | 32 | 3685 | 44413 | there |
+| M1455743028L | 2023-11-27 | 72 | 602 | 35806 | there |
+| M1523660034R | 2026-01-21 | 67 | 2344 | 1895 | there |
+| M1531825002L | 2026-04-26 | 18 | 2955 | 47245 | there |
 
 ## The size
 

@@ -7,7 +7,7 @@ Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se ch
 | Testemunha | A noite do ZTF que se abriu. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
 | Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
 | Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
-| Asteroides | A prova com um asteroide conhecido deu o mesmo resultado em duas execuções separadas, em 29/12/2026. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
+| Asteroides | **Ligada em 29/12/2026.** A prova com um asteroide conhecido deu o mesmo resultado em duas execuções separadas. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
 | Mundos | **Desligada desde o começo:** duas regras foram testadas, e nenhuma passou ([o motivo](../modules/worlds/README.md)). A ideia era olhar as fotos novas do LRO e, nos outros dias, um par de fotos antigas que ninguém comparou |
 
 ## Antes de ligar
@@ -29,7 +29,7 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 - `--out`: ele deixa `search.json`.
 - Termina com **0** se procurou, **3** se hoje não havia nada novo para procurar, e outro número se não deu, com o motivo na última linha.
 - Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez. No máximo 2 conexões por site, com pausa.
-- **Asteroides tem um trabalho separado,** `slow-search.yml`, de até 2 horas e com uma conexão, porque uma foto pode levar minutos. O robô o acorda por último e não espera por ele. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
+- **Asteroides tem um trabalho separado,** `slow-search.yml`, de até 2 horas e com uma conexão, porque uma foto pode levar minutos. O robô o acorda por último e não espera por ele. Em um dia em que ele mede alguma coisa, roda uma vez só. Enquanto nenhum pedaço tem cinco respostas, ele acorda junto com cada coleta, vê isso em segundos, sem pedir foto, e para. Se ele quebrar no meio, a próxima coleta o acorda de novo, e ele começa do zero. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
 - Falta de resposta de um site não conta como lugar procurado.
 - Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado.
 - Os testes não usam a internet.

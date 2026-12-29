@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2008-01-06",
+   "phrase": {
+    "en": "One star had exploded here: the white dot on the left.",
+    "pt": "Uma estrela tinha explodido aqui: o ponto branco da esquerda."
+   },
+   "alt": {
+    "en": "A slanted purple galaxy with a bright white dot to the left of its middle.",
+    "pt": "Uma galáxia roxa, inclinada, com um ponto branco e brilhante à esquerda do meio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0823c/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2008-01-12",
+   "phrase": {
+    "en": "Six days later, another one. Did you find it?",
+    "pt": "Seis dias depois, mais uma. Você achou?"
+   },
+   "alt": {
+    "en": "The same galaxy, sharper. A yellow ring marks a new dot near its upper end.",
+    "pt": "A mesma galáxia, mais nítida. Um anel amarelo marca um ponto novo perto da ponta de cima."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0823c/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2008-02-10",
+   "phrase": {
+    "en": "A month later, the old one fades and the new one grows.",
+    "pt": "Um mês depois, a velha se apaga e a nova cresce."
+   },
+   "alt": {
+    "en": "The same galaxy with two orange dots: one near the middle, one near the upper end.",
+    "pt": "A mesma galáxia com dois pontos alaranjados: um perto do meio, um perto da ponta de cima."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0823c/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can two stars explode at the same time in the same galaxy?",
+  "pt": "Duas estrelas podem explodir ao mesmo tempo na mesma galáxia?"
+ },
+ "how": [
+  {
+   "en": "They can, but it is very rare. A galaxy has, on average, one explosion like these every hundred years. This one had two in a few weeks.",
+   "pt": "Podem, mas é muito raro. Uma galáxia tem, em média, uma explosão dessas a cada cem anos. Esta teve duas em poucas semanas."
+  },
+  {
+   "en": "The first one also helped to find the second. A space telescope was studying it, on 9 January 2008, when a flash of X-rays came from another place of the same galaxy.",
+   "pt": "A primeira ainda ajudou a achar a segunda. Um telescópio espacial estudava a primeira, em 9 de janeiro de 2008, quando um clarão de raios X veio de outro lugar da mesma galáxia."
+  },
+  {
+   "en": "The first photo is from three days before that, and the second star is not in it. The galaxy is NGC 2770, 90 million light-years away. The first explosion is SN 2007uy, and the second is SN 2008D.",
+   "pt": "A primeira foto é de três dias antes disso, e a segunda estrela não está nela. A galáxia é a NGC 2770, a 90 milhões de anos-luz. A primeira explosão é a SN 2007uy, e a segunda é a SN 2008D."
+  },
+  {
+   "en": "The three photos come from the same observatory, in Asiago, Italy. The days are written on another version of the picture, by ESO. The dark corner of the first comes from the original. We drew the yellow ring.",
+   "pt": "As três fotos vêm do mesmo observatório, em Asiago, na Itália. Os dias estão escritos em outra versão da imagem, do ESO. O canto escuro da primeira já vem no original. Nós desenhamos o anel amarelo."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "photo-that-waited",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1999",
+   "phrase": {
+    "en": "One of these stars was about to light up. Nobody noticed it.",
+    "pt": "Uma destas estrelas ia acender. Ninguém reparou nela."
+   },
+   "alt": {
+    "en": "A dark sky full of small stars. A yellow ring marks a point in the middle.",
+    "pt": "Um céu escuro cheio de estrelas pequenas. Um anel amarelo marca um ponto no meio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1531d/",
+    "credit": "ESO/Digitized Sky Survey 2. Acknowledgement: Davide De Martin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013-12-09",
+   "phrase": {
+    "en": "Years later, it could be seen without a telescope.",
+    "pt": "Anos depois, dava para vê-la sem telescópio."
+   },
+   "alt": {
+    "en": "The dome of a telescope at night, under the Milky Way. A thin circle marks a small star at the right.",
+    "pt": "A cúpula de um telescópio à noite, embaixo da Via Láctea. Um círculo fino marca uma estrela pequena à direita."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1349a/",
+    "credit": "Y. Beletsky (LCO)/ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2015-07",
+   "phrase": {
+    "en": "A year and a half later, it still beat its neighbors.",
+    "pt": "Um ano e meio depois, ela ainda ganhava das vizinhas."
+   },
+   "alt": {
+    "en": "A bright white star in the middle of many small ones.",
+    "pt": "Uma estrela branca e brilhante no meio de muitas pequenas."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1531a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can a star that nobody noticed light up all of a sudden?",
+  "pt": "Uma estrela que ninguém notava pode acender de repente?"
+ },
+ "how": [
+  {
+   "en": "It can, when it lives with another one. It pulls gas from its neighbor, and the gas piles up on it. One day the pile explodes. The star is not destroyed: it shines very strongly for a while and throws the gas away.",
+   "pt": "Pode, quando ela mora com outra. Ela puxa gás da vizinha, e o gás vai se juntando em cima dela. Um dia esse monte explode. A estrela não é destruída: ela brilha muito forte por um tempo e joga o gás para longe."
+  },
+  {
+   "en": "John Seach, in Australia, saw it first, on 2 December 2013. But its photo had been kept for decades: before it lit up, it was a faint star, the same as thousands of others, in a survey of the whole sky.",
+   "pt": "Quem viu primeiro foi John Seach, na Austrália, em 2 de dezembro de 2013. Mas a foto dela estava guardada havia décadas: antes de acender, ela era uma estrela fraca, igual a milhares de outras, num mapa do céu inteiro."
+  },
+  {
+   "en": "In its light, astronomers found lithium, the metal of the batteries of our phones. It was the first time that lithium was seen coming out of an explosion of this kind. It is called Nova Centauri 2013.",
+   "pt": "Na luz dela, os astrônomos acharam lítio, o metal das baterias dos nossos celulares. Foi a primeira vez que se viu lítio saindo de uma explosão desse tipo. Ela se chama Nova Centauri 2013."
+  },
+  {
+   "en": "The first photo was made with old glass plates. In the public archive, the ones of this point of the sky are from 1975, 1978 and 1999. We drew the yellow ring, at the place of the star in a public catalog. The circle and the name in the second photo come from the original. The three show pieces of the sky of very different sizes.",
+   "pt": "A primeira foto foi feita com chapas de vidro antigas. No arquivo público, as deste ponto do céu são de 1975, 1978 e 1999. Nós desenhamos o anel amarelo, no lugar da estrela num catálogo público. O círculo e o nome da segunda foto já vêm no original. As três mostram pedaços do céu de tamanhos bem diferentes."
+  }
+ ]
+}

@@ -15,7 +15,7 @@ from astropy.coordinates import SkyCoord, get_constellation
 from .fetch import CACHE
 
 PATHS = CACHE / "adopt" / "paths"
-FAR = 20  # degrees. An asteroid that went farther than this only starts at the place on the map, and the page says so
+FAR = 20  # degrees. For an asteroid that went farther than this the map has the place of the first photo, and the page says that we start there
 SITE = CACHE.parents[2] / "site" / "public" / "data" / "adopt"
 FROM = "https://raw.githubusercontent.com/ofrohn/d3-celestial/7e720a3de062059d4c5400a379146a601d9010e0"
 
@@ -30,15 +30,15 @@ def track(line: dict) -> np.ndarray:
 
 
 def placed(line: dict) -> dict:
-    """The line of the queue with the place on the middle one of its photos, to a tenth of a degree, its constellation, and `far` for the ones that crossed a good part of the sky."""
-    at = track(line)
-    x, y, z = at[len(at) // 2]
+    """The line of the queue with its place, to a tenth of a degree, and the constellation: on the middle one of its photos, or on the first one for those that crossed a good part of the sky, which get `far`."""
+    at, far = track(line), walked(line) > FAR
+    x, y, z = at[0 if far else len(at) // 2]
     ra, dec = round(float(np.degrees(np.arctan2(y, x)) % 360), 1), round(float(np.degrees(np.arcsin(z))), 1)
-    return {**line, "ra": ra, "dec": dec, "con": str(get_constellation(SkyCoord(ra, dec, unit="deg"), short_name=True)), **({"far": True} if walked(line) > FAR else {})}
+    return {**line, "ra": ra, "dec": dec, "con": str(get_constellation(SkyCoord(ra, dec, unit="deg"), short_name=True)), **({"far": True} if far else {})}
 
 
 def walked(line: dict) -> float:
-    """How far from the place on the map the asteroid ever was, in degrees."""
+    """How far from its place on the middle one of the photos the asteroid ever was, in degrees."""
     at = track(line)
     return float(np.degrees(np.arccos(np.clip(at @ at[len(at) // 2], -1, 1))).max())
 
@@ -72,7 +72,7 @@ def main() -> None:
     far = sorted(walked(line) for line in every)
     write("queue.json", {**q, "example": placed(q["example"]), "pieces": [placed(line) for line in q["pieces"]], "later": [placed(line) for line in q["later"]]})
     write("sky.json", sky())
-    print(f"{len(every)} places. From the place on the map, half of them never went farther than {far[len(far) // 2]:.0f} degrees, and {sum(d > FAR for d in far)} went farther than {FAR}")
+    print(f"{len(every)} places. From the middle one of the photos, half of them never went farther than {far[len(far) // 2]:.0f} degrees, and {sum(d > FAR for d in far)} went farther than {FAR}")
     print({f.name: f"{f.stat().st_size / 1024:.0f} KB" for f in (SITE / "queue.json", SITE / "sky.json")})
 
 

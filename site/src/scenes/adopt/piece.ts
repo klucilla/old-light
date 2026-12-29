@@ -2,7 +2,7 @@
 import { dataUrl } from '../../shared/modules';
 import { clamp } from '../../shared/paint';
 
-export interface Piece { id: string; name: string; H: number; found: string; weights: number[]; days: string[]; /** Where it was on the middle one of the photos, and in which constellation. */ ra: number; dec: number; con: string; /** It went farther than 20 degrees from that place, so the photos only start there. */ far?: true }
+export interface Piece { id: string; name: string; H: number; found: string; weights: number[]; days: string[]; /** Where it was on the middle one of the photos, and in which constellation. */ ra: number; dec: number; con: string; /** It went farther than 20 degrees from there, so the place is the one of the first photo. */ far?: true }
 export interface Queue { side: number; scale: number; looked: boolean; first: number; example: Piece; pieces: Piece[]; later: Piece[] }
 export interface Loaded { piece: Piece; side: number; photos: Float32Array[]; sums: Float32Array[] }
 

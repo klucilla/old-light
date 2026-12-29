@@ -1,0 +1,38 @@
+# One call to Claude, by hand, to prove that the connection without a key works. It leaves the repository once it has passed.
+name: ai-check-test
+on: workflow_dispatch
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    environment: ai-check
+    timeout-minutes: 5
+    env:
+      RULE: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ORG: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ACCOUNT: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      WORKSPACE: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+    steps:
+      - name: Fetch GitHub OIDC token
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8.0.0
+        with:
+          script: |
+            const token = await core.getIDToken('https://api.anthropic.com');
+            core.setSecret(token);
+            core.exportVariable('JWT', token);
+      - name: Exchange and call Claude once
+        run: |
+          set -euo pipefail
+          BODY=$(jq -n --arg jwt "$JWT" --arg rule "$RULE" --arg org "$ORG" --arg acc "$ACCOUNT" --arg ws "$WORKSPACE" \
+            '{grant_type:"urn:ietf:params:oauth:grant-type:jwt-bearer",assertion:$jwt,federation_rule_id:$rule,organization_id:$org,service_account_id:$acc,workspace_id:$ws}')
+          TOKEN=$(curl -sS https://api.anthropic.com/v1/oauth/token -H "content-type: application/json" --data "$BODY" \
+            | jq -er '.access_token // error("exchange refused")')
+          echo "::add-mask::$TOKEN"
+          curl -sS https://api.anthropic.com/v1/messages \
+            -H "authorization: Bearer $TOKEN" \
+            -H "anthropic-version: 2026-10-21" \
+            -H "content-type: application/json" \
+            --data '{"model":"claude-haiku-5-5","max_tokens":20,"messages":[{"role":"user","content":"Say ok"}]}' \
+            | jq -e 'if .type=="error" then error(.error.message) else .usage end'

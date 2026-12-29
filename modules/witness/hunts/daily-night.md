@@ -8,7 +8,7 @@ This search is only a source of leads. What it finds is called "automatic lead, 
 
 ## What it looks at
 
-- **The night:** the newest one that is open from the first photo to the last. Each night is searched once. If the dome stayed shut, or that night was already searched, it takes the newest of the last 7 nights that is still to be searched. If there is none, there is nothing new, and the collector says so (the 7 nights were added on 29 December, after the first real night turned out to be a shut one, and before any lead). A night only counts as shut when ZTF also sent no alert. A night that IRSA does not give today is not searched and not marked: it stays in line
+- **The night:** the newest one that is open from the first photo to the last. Each night is searched once. If the dome stayed shut, or that night was already searched, it takes the newest of the last 7 nights that is still to be searched. If there is none, there is nothing new, and the collector says so (the 7 nights were added on 29 December, after the first real night turned out to be a shut one, and before any lead). A night only counts as shut when ZTF also sent no alert. A night that IRSA does not give today is not searched and not marked. It gets another chance only on a day when every newer night is shut, silent or already searched, and only for 7 nights, so some nights are never searched
 - **The supernovas:** those of the [Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php) with a peak from that night on, whose place is in a photo of that night, and whose first ZTF alert came after the last photo of that night, by 30 days at most. The first alert is the `firstmjd` of ALeRCE
 - **The photos:** every public one of that night with the place in it, at most 6 for each supernova and 60 for the day. Supernovas with the earliest first alert go first. What is left out is counted and said
 
@@ -34,7 +34,7 @@ The same steps 1 and 2 on the photos of hunts 1 and 3 that were taken from 10 to
 | Where there is no star: 167 supernovas, 6,645 photos | 2,937 | 15 | **0** |
 | The 30 days before the first record, in the same hunts | 1,180 | 53 | 15 |
 
-Zero in 2,937 means less than 1 in 980, at 95%. With about 20 places a night, that is one false lead in 49 days at the worst.
+Zero in 2,937 means less than 1 in 980, at 95%. With about 20 places a night, that is one false lead in 49 days at the worst, or 0.6 a month.
 
 The 15 are nights of 12 supernovas, all of them already "seen" in hunts 1 and 3. So the rule finds what it has to find. It misses the weak ones: SN 2024jz does not pass, and neither does SN 2023ywa. That is the price of a rule that nobody watches.
 

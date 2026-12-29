@@ -445,9 +445,10 @@ def grain(a: np.ndarray) -> float:
     return float(1.4826 * np.median(np.abs(np.diff(a, axis=1))) / math.sqrt(2)) or 1.0
 
 
-def middle(a: np.ndarray) -> float:
+def between(a: np.ndarray) -> float:
+    """The light between the four marks, which is what the eye compares."""
     j, i = np.mgrid[: a.shape[0], : a.shape[1]]
-    return float(np.median(a[np.hypot(i - (a.shape[1] - 1) / 2, j - (a.shape[0] - 1) / 2) < 1.6]))
+    return float(np.mean(a[np.hypot(i - (a.shape[1] - 1) / 2, j - (a.shape[0] - 1) / 2) < 46 * VIEW / WIDE]))
 
 
 def strong(a: np.ndarray) -> float:
@@ -513,10 +514,13 @@ def drawn(choice: dict) -> tuple[dict, float]:
     galaxy = max(float(np.mean(gaussian_filter(flat["before"][b], 1) > 2 * noise[b])) for b in bands)
     if any(grain(flat["before"][b]) > ROUGH * noise[b] for b in bands) and choice["line"]["answer"] != "lead":
         raise ValueError("the photo of the night is mostly noise")
-    new = max(1 - max(middle(flat["before"][b]), 0) / max(middle(flat["after"][b]), 1e-6) for b in bands)
+    new = max(1 - max(between(flat["before"][b]), 0) / max(between(flat["after"][b]), 1e-6) for b in bands)
     good = min(more / 20, 1) + min(galaxy / 0.15, 1) + new + 0.5 * (len(bands) == 2)  # a star that is easy to see where there was little light, a galaxy to see it in, and colour
     top = max(30.0, float(np.percentile(np.mean([flat["after"][b] / noise[b] for b in bands], 0), 99.6)))
     out = {when: picture(m, noise, top) for when, m in flat.items()}
+    j, i = np.mgrid[:VIEW, :VIEW] - (VIEW - 1) / 2
+    there = np.mean([gaussian_filter(flat["before"][b], 0.75) / noise[b] for b in bands], 0)[np.hypot(i, j) < 46 * VIEW / WIDE].max()
+    choice["lit"] = bool(math.asinh(max(there, 0) / 3) > 0.5 * math.asinh(top / 3))  # half of the full brightness: anyone sees a light there
     if r := choice.get("rubin"):
         out["now"] = circle(out["now"], alert("rubin", "photo", oid=r["oid"], photo=r["photo"], ra=s["ra"], dec=s["dec"]))
     return out, good
@@ -634,7 +638,7 @@ def words(choice: dict, day: str) -> dict:
         before = {"en": "This photo has just opened to everyone.", "pt": "Esta foto acabou de se abrir para todos."}
     else:
         before = {"en": "This photo opened to everyone a few days ago.", "pt": "Esta foto se abriu para todos há poucos dias."}
-    look = {"en": " Look at the middle.", "pt": " Olhe bem no meio."} if lead else {"en": " No new star in the middle yet.", "pt": " No meio, nenhuma estrela nova ainda."}
+    look = {"en": " Look at the middle.", "pt": " Olhe bem no meio."} if lead else {"en": " The light by the marks is not the new star.", "pt": " A luz junto às marcas não é a estrela nova."} if choice.get("lit") else {"en": " No new star in the middle yet.", "pt": " No meio, nenhuma estrela nova ainda."}
     before = {k: before[k] + look[k] for k in look}
     after = {"en": f"{days(gap, 'en')} later, a star that exploded shines there.", "pt": f"{days(gap, 'pt')} depois, uma estrela que explodiu brilha ali."}
     if rubin:
@@ -753,7 +757,7 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     told, searched, leads = (read(state / f) for f in ("told.json", "nights.json", "leads.json"))
     last, known = newest(date, now), {n["night"] for n in searched}
     before, again = next((n for n in reversed(searched) if n.get("day") == day), None), next((t for t in told if t["day"] == day), None)
-    if before and (again or f"{last}" in known):  # the same day again: the same answer
+    if before and (again or before["last"] == f"{last}"):  # the same day again, and no other night opened: the same answer
         leave(out, "search.json", report(before, before["night"], leads))
         if again:
             write(again, drawn(again)[0], out, day)
@@ -772,7 +776,7 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
             print(f"night of {night}: IRSA does not give its photos today")
             late.append(f"{night}")
         else:
-            shut.insert(0, {"day": day, "night": f"{night}", "nothing": f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy"})
+            shut.insert(0, {"day": day, "last": f"{last}", "night": f"{night}", "nothing": f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy"})
             print(f"night of {night}: no photo, and ZTF sent no alert")
     searched += shut
     if not shot:
@@ -787,7 +791,7 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
         remember(state / "nights.json", searched)
         leave(out, "search.json", report(shut[-1], shut[-1]["night"], []))
         raise Nothing(shut[-1]["nothing"])
-    entry = {"day": day, "night": f"{night}"}
+    entry = {"day": day, "last": f"{last}", "night": f"{night}"}
 
     def close(found: list[dict], nothing: str = "") -> None:
         """The night is over: what the state keeps, and search.json from it."""

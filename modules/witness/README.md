@@ -89,7 +89,7 @@ Every day the robot of [docs/daily.md](../../docs/daily.md) asks `witness/daily.
 
 Each day it also leaves `search.json`, by the contract of docs/daily-search.md: how many places answered, what was left out and why, and the leads. `--again <lead> --out <empty folder>` asks for every file once more and measures one lead from zero.
 
-When the newest night has no photo, or IRSA does not give its photos that day, the program takes the newest of the last 7 nights that is still to be searched. A night that IRSA did not give stays in line.
+When the newest night has no photo, or IRSA does not give its photos that day, the program takes the newest of the last 7 nights that is still to be searched. A night that IRSA did not give may still be searched in those 7 nights, on a day without a newer one, or never.
 
 **Its limits:** at most 60 photos of the night, 8 minutes, one connection for each site, and only the supernovas that the ZTF Bright Transient Survey classified. "Now" is the last alert of ZTF, or of Rubin when ZTF stopped. A question comes back only after the others that fit that kind of star, and never one of the archive.
 

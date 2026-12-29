@@ -169,6 +169,19 @@ def test_a_first_photo_that_is_only_noise_is_not_shown(world, monkeypatch, tmp_p
         daily.drawn(choice)
 
 
+def test_a_light_that_was_already_there_is_not_called_nothing(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "tonight", lambda s, p: (sky(0, int(p["pid"])) + 250 * np.exp(-((np.arange(63) - 33) ** 2 + (np.arange(63)[:, None] - 32) ** 2) / 3), 26.2))
+    choice = {"star": star(), "line": {"answer": "lead", "usable": 2, "signals": [0.1], "hits": []}, "bands": "r", "before": {"r": shot("2")}, **dict(zip(("after", "now"), daily.moments(light(), "r", START)))}
+    daily.drawn(choice)
+    assert choice["lit"]
+    for day in (DAY, "2027-01-02"):
+        phrase = daily.words(choice | {"line": {"answer": "not there", "usable": 2, "signals": [0.1]}, "ask": 2}, day)["photos"][0]["phrase"]
+        assert "not the new star" in phrase["en"] and "não é a estrela nova" in phrase["pt"] and all(len(t) <= 90 for t in phrase.values())
+    monkeypatch.setattr(daily, "tonight", lambda s, p: (sky(0, int(p["pid"])), 26.2))
+    daily.drawn(choice)
+    assert not choice["lit"]
+
+
 def test_a_photo_that_opened_days_ago_did_not_just_open(world, monkeypatch, tmp_path):
     monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)] if night == NIGHT else [])
     monkeypatch.setattr(daily, "worked", lambda night: False)
@@ -272,6 +285,18 @@ def test_a_night_whose_disk_is_out_stays_and_the_one_before_is_searched(world, m
     monkeypatch.setattr(daily, "awake", lambda places: answers.pop(0))
     daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
     assert searched(tmp_path)["data"] == "2026-10-29" and [n["night"] for n in json.loads((tmp_path / "state" / "nights.json").read_text("utf-8"))] == ["2026-10-29"]
+
+
+def test_a_day_without_a_story_and_with_a_silent_night_repeats_its_answer(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "pieces", lambda night: [shot("1", "zg"), shot("2", "zr", 0.32)] if night.day in (28, 29, 30) else [])
+    monkeypatch.setattr(daily, "worked", lambda night: False)
+    monkeypatch.setattr(daily, "chosen", lambda *a: None)
+    answers = [False, True]
+    monkeypatch.setattr(daily, "awake", lambda places: answers.pop(0))  # a third question would fail
+    for out in ("out", "again"):
+        with pytest.raises(daily.Nothing, match="three good photos"):
+            daily.run(DAY, tmp_path / "state", tmp_path / out, AFTER)
+    assert searched(tmp_path) == searched(tmp_path, "again") and searched(tmp_path)["data"] == "2026-10-29"
 
 
 def test_three_tiny_pieces_say_if_a_night_can_be_read(monkeypatch):

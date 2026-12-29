@@ -22,6 +22,7 @@ AGENT = "old-light/0.1 (+https://oldlight.refute.science/)"
 LIMIT, SIZE = 118_000, 1000
 HUBBLE, ESO = "https://cdn.esahubble.org/archives/images/large/{}.jpg", "https://cdn.eso.org/images/large/{}.jpg"
 WEBB = "https://cdn.esawebb.org/archives/images/large/{}.jpg"
+NASA = "https://assets.science.nasa.gov/dynamicimage/assets/science/{}"
 SUN = "https://sdo.gsfc.nasa.gov/assets/img/browse/{}"
 
 # name: before, after, now. Each one is (what, the box to keep in parts of the photo: left, top, right, bottom)
@@ -76,7 +77,18 @@ STORIES = {
     "monster-in-the-fog": [(("mc21099", 100.3, 9.42, 14, 0, 1), WHOLE), (HUBBLE.format("heic0206c"), (0, 0, 0.92, 1)), (ESO.format("eso2215a"), WHOLE)],
     "box-of-jewels": [(("a10690", 193.42, -60.37, 9, 0, 0.8), WHOLE), (ESO.format("eso0940a"), WHOLE), (HUBBLE.format("heic0913a"), (0.03, 0, 0.53, 1))],
     # the upper half of the picture of GALEX, without the thin line that parts it from the lower one
-    "star-with-a-tail": [(("a25505", 34.837, -2.977, 10, 0, 1), WHOLE), ("https://assets.science.nasa.gov/dynamicimage/assets/science/psd/photojournal/pia/pia09/pia09961/PIA09961.jpg?w=4000&h=4000&fit=clip", (0.46, 0, 1, 0.495)), (ESO.format("potw1447a"), WHOLE)],
+    "star-with-a-tail": [(("a25505", 34.837, -2.977, 10, 0, 1), WHOLE), (NASA.format("psd/photojournal/pia/pia09/pia09961/PIA09961.jpg?w=4000&h=4000&fit=clip"), (0.46, 0, 1, 0.495)), (ESO.format("potw1447a"), WHOLE)],
+    "ring-in-the-sky": [(("a02759", 283.396, 33.029, 4, 0, 0.8), WHOLE), (HUBBLE.format("opo9901a"), WHOLE), (WEBB.format("weic2320b"), WHOLE)],
+    # the right half of a pair, without the word written at the foot
+    "mountain-with-lightning": [(("a14749", 161.05, -59.51, 14, 0, 0.8), WHOLE), (HUBBLE.format("heic1007a"), WHOLE), (HUBBLE.format("heic1007b"), (0.517, 0.038, 0.973, 0.92))],
+    "lamp-in-the-fog": [(("a23495", 123.267, -34.578, 6, 0, 1), WHOLE), (ESO.format("eso0805a"), (0.15, 0.15, 0.85, 0.85)), (HUBBLE.format("heic1323a"), (0.1, 0.05, 0.9, 0.95))],
+    "two-jets": [(("a14541", 126.43, -51.01, 10, 0, 1), WHOLE), (HUBBLE.format("potw2107a"), WHOLE), (NASA.format("missions/webb/science/2023/07/STScI-01H5309J2AAYSABKVQ89R7V44T.png?w=4000&h=2330&fit=clip"), (0.2, 0, 0.8, 1))],
+    "fireworks-of-babies": [(("a13917", 168.78, -61.26, 8, 0, 0.8), WHOLE), (HUBBLE.format("opo9920a"), WHOLE), (HUBBLE.format("opo1022a"), WHOLE)],
+    # one picture holds the three dates, one above the other
+    "echo-of-an-old-light": [(NASA.format("missions/webb/science/2025/01/STScI-01JFG6C4EZ5YRAV2HCBJEMR5CR.png?w=3000&h=4094&fit=clip"), (0.012, top, 0.425, low)) for top, low in ((0.022, 0.303), (0.355, 0.653), (0.689, 0.986))],
+    "runaway-star": [(("a10068", 249.29, -10.567, 18, 0, 1), WHOLE), (NASA.format("psd/photojournal/pia/pia16/pia16604/PIA16604.jpg?w=3000&h=3000&fit=clip"), WHOLE), (NASA.format("psd/photojournal/pia/pia13/pia13455/PIA13455.jpg?w=3000&h=3000&fit=clip"), WHOLE)],
+    # 1120 pixels around the spot, on a Sun of 4096
+    "spot-bigger-than-earth": [(SUN.format("2024/05/07/20240507_120000_4096_HMIIC.jpg"), (0.3760, 0.4932, 0.6494, 0.7666)), (SUN.format("2024/05/09/20240509_120000_4096_HMIIC.jpg"), (0.5542, 0.4956, 0.8276, 0.7690)), (SUN.format("2024/05/11/20240511_120000_4096_HMIIC.jpg"), (0.6982, 0.5005, 0.9717, 0.7739))],
 }
 
 

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "family-of-stars",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1926-07-17",
+   "phrase": {
+    "en": "In 1926, they were a blot of light.",
+    "pt": "Em 1926, eram um borrão de luz."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a clump of white light in the middle, with loose stars around it.",
+    "pt": "Uma foto antiga em preto e branco: um montinho de luz branca no meio, com estrelas soltas em volta."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a13917",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1999-03-05",
+   "phrase": {
+    "en": "Hubble saw that the blot was a crowd.",
+    "pt": "O Hubble viu que o borrão era uma multidão."
+   },
+   "alt": {
+    "en": "A crowd of small blue stars in a dark hole, with golden clouds to the right and below.",
+    "pt": "Um monte de estrelinhas azuis dentro de um buraco escuro, com nuvens douradas à direita e embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo9920a/",
+    "credit": "Wolfgang Brandner (JPL/IPAC), Eva K. Grebel (Univ. Washington), You-Hua Chu (Univ. Illinois Urbana-Champaign), and NASA/ESA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2009-12",
+   "phrase": {
+    "en": "Ten years later, with a new camera, it was a party.",
+    "pt": "Dez anos depois, com uma câmera nova, era uma festa."
+   },
+   "alt": {
+    "en": "Hundreds of golden and white stars together, like fireworks, above clouds in lilac and blue.",
+    "pt": "Centenas de estrelas douradas e brancas juntas, como fogos de artifício, em cima de nuvens lilás e azuis."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1022a/",
+    "credit": "NASA, ESA, R. O'Connell (University of Virginia), F. Paresce (National Institute for Astrophysics, Bologna, Italy), E. Young (Universities Space Research Association/Ames Research Center), the WFC3 Science Oversight Committee, and the Hubble Heritage Team (STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who set off these fireworks?",
+  "pt": "Quem soltou estes fogos?"
+ },
+ "how": [
+  {
+   "en": "They are not fireworks. They are thousands of sister stars, born almost at the same time from the same cloud. And they are young: about one million years old. If the Sun were a grandmother, they would be babies of a few days.",
+   "pt": "Não são fogos. São milhares de estrelas irmãs, que nasceram quase juntas, da mesma nuvem. E são novinhas: têm mais ou menos um milhão de anos. Se o Sol fosse uma avó, elas seriam bebês de poucos dias."
+  },
+  {
+   "en": "The biggest ones shine so much, and blow so hard, that they opened a hole in the cloud where they were born. That is why we can see them so well. The place is called NGC 3603, about 20,000 light-years from here.",
+   "pt": "As maiores brilham tanto, e sopram tão forte, que abriram um buraco na nuvem onde nasceram. É por isso que dá para ver tão bem. O lugar se chama NGC 3603 e fica a uns 20.000 anos-luz daqui."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 17 July 1926, exposed for almost two hours. The other two are from the Hubble telescope, of 5 March 1999 and of August and December 2009. The black corner of the second is the shape of the camera of that time. The colours changed because each team chose its own, not because the stars changed.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 17 de julho de 1926, com quase duas horas de luz. As outras duas são do telescópio Hubble, de 5 de março de 1999 e de agosto e dezembro de 2009. O canto preto da segunda é a forma da câmera daquela época. As cores mudaram porque cada equipe escolheu as suas, e não porque as estrelas mudaram."
+  },
+  {
+   "en": "Read more: https://esahubble.org/images/opo1022a/ and https://www.eso.org/public/news/eso1005/",
+   "pt": "Para ler mais: https://esahubble.org/images/opo1022a/ e https://www.eso.org/public/news/eso1005/"
+  }
+ ]
+}

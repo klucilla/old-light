@@ -194,4 +194,7 @@ Read on 27 December 2026.
 - **SkyMapper and DSS photos:** the CDS versions, with the credits above. The [DSS colour version](https://alasky.cds.unistra.fr/DSS/DSSColor/properties) is under ODbL 1.0.
 - **ZTF alert photos:** the alerts are public, and we found no separate licence for them. The [IPAC image policy](https://www.ipac.caltech.edu/page/image-use-policy) covers the images on its own sites, with credit.
 
-`raw/` and `cache/` hold downloads. Git ignores both.
+`raw/` and `cache/` hold downloads. Git ignores both. `../../tools/clean/proofs.csv` has the fingerprint and the address of
+the photos of the archive (`raw/shelf`) and of the answers of Harvard to the closed hunts (`cache/dasch`). Harvard wants a request
+with a body: in those addresses it is what comes after the `#`. `api.ask` with that body downloads the same answer into a file with
+the same name. The files that support SN 1986G are not there. They are in `hunts/2026-12-cache-1986g.csv`, with the plate of each one.

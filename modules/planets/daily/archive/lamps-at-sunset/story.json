@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planets-in-our-sky",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2011-05-01",
+   "phrase": {
+    "en": "Before sunrise: the Moon and four little lights.",
+    "pt": "Antes de o Sol nascer: a Lua e quatro luzinhas."
+   },
+   "alt": {
+    "en": "A dark blue sky with the Moon and small lights above black hills.",
+    "pt": "Um céu azul escuro com a Lua e luzes pequenas em cima de morros pretos."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/conjunction-paranal/",
+    "credit": "G.Hüdepohl (atacamaphoto.com)/ESO"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013-05-26",
+   "phrase": {
+    "en": "Another day, after sunset: three lights came on.",
+    "pt": "Outro dia, depois do pôr do sol: três luzes se acenderam."
+   },
+   "alt": {
+    "en": "Three white dots in an orange sky, above white telescope domes.",
+    "pt": "Três pontos brancos em um céu laranja, em cima de cúpulas de telescópios."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1322a/",
+    "credit": "Y. Beletsky (LCO)/ESO"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2013-05-26",
+   "phrase": {
+    "en": "Closer: Jupiter on top, Venus below and Mercury on the right.",
+    "pt": "Mais de perto: Júpiter em cima, Vênus embaixo e Mercúrio à direita."
+   },
+   "alt": {
+    "en": "Three white dots in a triangle, in an orange sky.",
+    "pt": "Três pontos brancos em triângulo, em um céu laranja."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1322a/",
+    "credit": "Y. Beletsky (LCO)/ESO"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned on these three lights before the stars?",
+  "pt": "Quem acendeu estas três luzes antes das estrelas?"
+ },
+ "how": [
+  {
+   "en": "The Sun! They are not stars, they are planets. A planet has no light of its own: the Sun shines on it, and we see it from here. These are Jupiter, Venus and Mercury.",
+   "pt": "O Sol! Elas não são estrelas, são planetas. Planeta não tem luz própria: o Sol bate nele, e a gente vê daqui. Estes são Júpiter, Vênus e Mercúrio."
+  },
+  {
+   "en": "They look close together, but it only seems so. They are very far from each other, and from here they fall in the same piece of the sky. You do not need a telescope to see them. Look at the sky right after sunset: the first little light may be a planet.",
+   "pt": "Eles parecem juntinhos, mas é só impressão. Eles estão muito longe uns dos outros, e daqui caem no mesmo pedaço do céu. Não precisa de telescópio para ver. Olhe para o céu logo depois do pôr do sol: a primeira luzinha pode ser um planeta."
+  },
+  {
+   "en": "The photos are real, taken in Chile, where ESO has its telescopes. The last two are the same photo. In the first one, the lights are Venus, Mercury, Jupiter and Mars. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, feitas no Chile, onde ficam os telescópios do ESO. As duas últimas são a mesma foto. Na primeira, as luzes são Vênus, Mercúrio, Júpiter e Marte. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

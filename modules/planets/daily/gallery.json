@@ -193,5 +193,40 @@
   "before": {"plate": [160.62481, -33.67126], "taken": "1995-02", "ring": 26},
   "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2512.jpg", "of": 1856, "box": [0, 0, 1856, 1856]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2512.jpg", "of": 1856, "box": [430, 270, 1430, 1570]}
+ },
+ "lost-belt": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1016b.jpg", "of": 1368, "box": [-20, -160, 1388, 1576]},
+  "after": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jupiter_on_2010-06-07_(captured_by_the_Hubble_Space_Telescope).jpg", "of": 1368, "box": [-20, -160, 1388, 1576]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1708a.jpg", "of": 2000, "box": [150, -20, 1850, 2020]}
+ },
+ "mountains-on-the-rings": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA11668/PIA11668~orig.jpg", "of": 1014, "box": [80, 30, 1000, 1014]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA11667/PIA11667~large.jpg", "of": 1920, "box": [200, -120, 1760, 1200]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA12796/PIA12796~orig.jpg", "of": 1510, "box": [0, 0, 748, 748]}
+ },
+ "waves-on-the-rings": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA11547/PIA11547~orig.jpg", "of": 1018, "box": [118, 118, 1018, 1018]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA12698/PIA12698~orig.jpg", "of": 1018, "box": [0, 0, 900, 900]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA23167/PIA23167~orig.jpg", "of": 2328, "box": [1358, 0, 2328, 970]}
+ },
+ "hot-or-cold": {
+  "before": {"plate": [330.955, -56.822], "taken": "1993-09"},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2421a.jpg", "of": 2160, "box": [180, 180, 1980, 1980]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2421a.jpg", "of": 2160, "box": [330, 500, 1330, 1800]}
+ },
+ "erased-star": {
+  "before": {"plate": [164.2626, -68.6673], "taken": "1991-04", "ring": 30},
+  "after": {"url": "https://cdn.eso.org/images/publicationjpg/eso1324c.jpg", "of": 3803, "box": [1551, 1650, 2251, 2350]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso1324a.jpg", "of": 1632, "box": [370, 60, 1270, 1230]}
+ },
+ "lamps-at-sunset": {
+  "before": {"url": "https://cdn.eso.org/images/publicationjpg/conjunction-paranal.jpg", "of": 4000, "box": [1500, 200, 3300, 2607]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1322a.jpg", "of": 3000, "box": [950, 150, 2250, 1850]},
+  "now": {"url": "https://cdn.eso.org/images/large/potw1322a.jpg", "of": 3000, "box": [1150, 150, 2050, 850]}
+ },
+ "sky-in-a-ball": {
+  "before": {"url": "https://cdn.eso.org/images/publicationjpg/potw2201a.jpg", "of": 4000, "box": [500, 100, 2300, 2682]},
+  "after": {"url": "https://cdn.eso.org/images/publicationjpg/potw2510b.jpg", "of": 4000, "box": [-40, -500, 4040, 4380]},
+  "now": {"url": "https://cdn.eso.org/images/publicationjpg/potw2510a.jpg", "of": 4000, "box": [430, 2150, 2930, 3650]}
  }
 }

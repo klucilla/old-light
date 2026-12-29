@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "rings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2009-06-26",
+   "phrase": {
+    "en": "The small spikes are shadows of waves on the edge of the ring.",
+    "pt": "Os espinhos pequenos são sombras de ondas na beira do anel."
+   },
+   "alt": {
+    "en": "Gray rings, slanted, with small dark spikes beside a gap.",
+    "pt": "Anéis cinza, inclinados, com espinhos escuros pequenos ao lado de um vão."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA11547",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2010-07-05",
+   "phrase": {
+    "en": "A white dot goes along the gap, and the edge is wavy.",
+    "pt": "Um pontinho branco anda pelo vão, e a beirada fica ondulada."
+   },
+   "alt": {
+    "en": "A white dot in a black gap between gray rings, with a wavy edge.",
+    "pt": "Um pontinho branco em um vão preto entre anéis cinza, com a beirada ondulada."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA12698",
+    "credit": "NASA/JPL/Space Science Institute"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2017-01-16",
+   "phrase": {
+    "en": "Very close: here is who makes the waves!",
+    "pt": "Bem de perto: olha quem faz as ondas!"
+   },
+   "alt": {
+    "en": "A small white moon in a black gap between brown rings, with waves behind it.",
+    "pt": "Uma lua branca pequena em um vão preto entre anéis marrons, com ondas atrás."
+   },
+   "source": {
+    "name": "NASA Cassini",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA23167",
+    "credit": "NASA/JPL-Caltech/Space Science Institute"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who makes waves on the rings of Saturn?",
+  "pt": "Quem faz ondas nos anéis de Saturno?"
+ },
+ "how": [
+  {
+   "en": "A moon called Daphnis! It is tiny: 8 kilometers, the size of a town. It travels in a gap inside the rings, like a boat in a river. Its gravity pulls the pieces on the edge, and they rise and fall in waves.",
+   "pt": "Uma lua chamada Dafne! Ela é pequenininha: 8 quilômetros, do tamanho de uma cidade pequena. Ela viaja em um vão dentro dos anéis, como um barco em um rio. A gravidade dela puxa os pedaços da beirada, e eles sobem e descem em ondas."
+  },
+  {
+   "en": "In the last photo, look at the bright hill behind the moon: it is a wave. More waves come after it, smaller and smaller, because the pieces bump into each other.",
+   "pt": "Na última foto, olhe o morrinho claro atrás da lua: é uma onda. Depois dela vêm outras, cada vez menores, porque os pedaços batem uns nos outros."
+  },
+  {
+   "en": "The photos are real, from the Cassini spacecraft. The last one is many photos put together, and its colors were made stronger. We only cut them.",
+   "pt": "As fotos são reais, da nave Cassini. A última é feita de várias fotos juntas, e as cores dela foram reforçadas. Nós só cortamos."
+  }
+ ]
+}

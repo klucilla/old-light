@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planets-in-our-sky",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022-01-03",
+   "phrase": {
+    "en": "The big light is two planets very close: Jupiter and Saturn.",
+    "pt": "A luz grande são dois planetas bem juntinhos: Júpiter e Saturno."
+   },
+   "alt": {
+    "en": "A bright double dot in a purple sky, above a dark hill.",
+    "pt": "Um ponto duplo brilhante em um céu roxo, em cima de um morro escuro."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2201a/",
+    "credit": "F. Char/ESO"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2025-02",
+   "phrase": {
+    "en": "The whole sky in one photo. There are planets here. Can you find them?",
+    "pt": "O céu inteiro em uma foto. Tem planetas aqui. Você acha?"
+   },
+   "alt": {
+    "en": "A round photo of the night sky, with telescopes around the edge.",
+    "pt": "Uma foto redonda do céu da noite, com telescópios em volta da beirada."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2510b/",
+    "credit": "B.Haeussler/ESO"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-02",
+   "phrase": {
+    "en": "The astronomers drew a line: the planets are all close to it.",
+    "pt": "Os astrônomos desenharam uma linha: os planetas estão todos perto dela."
+   },
+   "alt": {
+    "en": "A piece of the night sky with a thin curved line and names of planets.",
+    "pt": "Um pedaço do céu da noite com uma linha fina em curva e nomes de planetas."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw2510a/",
+    "credit": "B.Haeussler/ESO"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who put the sky inside a glass ball?",
+  "pt": "Quem colocou o céu dentro de uma bola de vidro?"
+ },
+ "how": [
+  {
+   "en": "A round lens, called a fisheye! It sees the whole sky at once, from one side to the other. That is why the telescopes are all around the edge. The strongest light is the Moon.",
+   "pt": "Uma lente redonda, chamada olho de peixe! Ela vê o céu inteiro de uma vez, de um lado ao outro. Por isso os telescópios ficam em volta, na beirada. A luz mais forte é a Lua."
+  },
+  {
+   "en": "And the planets walk in line! They go around the Sun almost on the same flat floor, like cars on a round track. We are on the track too. So, seen from here, they always pass along the same path in the sky, and sometimes two of them look glued.",
+   "pt": "E os planetas andam em fila! Eles dão a volta no Sol quase no mesmo chão plano, como carros em uma pista redonda. Nós também estamos na pista. Por isso, vistos daqui, eles passam sempre pelo mesmo caminho no céu, e às vezes dois parecem grudados."
+  },
+  {
+   "en": "The photos are real, taken in Chile, where ESO has its telescopes. The last two are the same photo: the astronomers drew the lines and wrote the names. The other line is the Milky Way. The date of the first one is the day it was shown. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, feitas no Chile, onde ficam os telescópios do ESO. As duas últimas são a mesma foto: os astrônomos desenharam as linhas e escreveram os nomes, em inglês. A outra linha é a Via Láctea. A data da primeira é o dia em que ela foi mostrada. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

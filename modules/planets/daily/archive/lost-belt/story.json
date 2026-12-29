@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2009-07-23",
+   "phrase": {
+    "en": "Jupiter with two brown stripes, one above and one below the middle.",
+    "pt": "Júpiter com duas listras marrons, uma em cima e outra embaixo do meio."
+   },
+   "alt": {
+    "en": "Jupiter with two brown stripes, on black.",
+    "pt": "Júpiter com duas listras marrons, no preto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo1016b/",
+    "credit": "NASA, ESA, H. Hammel (Space Science Institute, Boulder, Colo.), and the Jupiter Impact Team"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2010-06-07",
+   "phrase": {
+    "en": "Eleven months later, the stripe below is gone!",
+    "pt": "Onze meses depois, a listra de baixo sumiu!"
+   },
+   "alt": {
+    "en": "Jupiter with only one brown stripe; the other half is white.",
+    "pt": "Júpiter com uma listra marrom só; a outra metade está branca."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble, Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Jupiter_on_2010-06-07_(captured_by_the_Hubble_Space_Telescope).jpg",
+    "credit": "NASA, ESA, M.H. Wong (University of California, Berkeley), H.B. Hammel (Space Science Institute), A.A. Simon-Miller (Goddard Space Flight Center), and the Jupiter Impact Science Team"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2017-04-03",
+   "phrase": {
+    "en": "Here it is again, with the red spot next to it.",
+    "pt": "Aqui está ela de novo, com a mancha vermelha do lado."
+   },
+   "alt": {
+    "en": "Jupiter with two brown stripes and a red spot.",
+    "pt": "Júpiter com duas listras marrons e uma mancha vermelha."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/heic1708a/",
+    "credit": "NASA, ESA, and A. Simon (GSFC)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who erased a stripe from Jupiter?",
+  "pt": "Quem apagou uma listra de Júpiter?"
+ },
+ "how": [
+  {
+   "en": "White clouds! They are made of ice, but of ammonia, the thing with a strong smell in some cleaning products. In 2010 they spread high above the brown stripe and covered it, like a sheet. The stripe was still there, underneath.",
+   "pt": "Nuvens brancas! Elas são de gelo, mas de amônia, aquela coisa de cheiro forte de alguns produtos de limpeza. Em 2010 elas se espalharam por cima da listra marrom e a cobriram, como um lençol. A listra continuava lá embaixo."
+  },
+  {
+   "en": "In 2011 the stripe was back. It had already hidden before, in the early 1970s. The stripe has a name: South Equatorial Belt.",
+   "pt": "Em 2011 a listra já estava de volta. Ela já tinha se escondido antes, no começo dos anos 1970. A listra tem nome: Cinturão Equatorial Sul."
+  },
+  {
+   "en": "The three photos are real, from the Hubble telescope. We only cut them. License of the first and the last: CC BY 4.0.",
+   "pt": "As três fotos são reais, do telescópio Hubble. Nós só cortamos. Licença da primeira e da última: CC BY 4.0."
+  }
+ ]
+}

@@ -1,3 +1,11 @@
+---
+to: NASA Exoplanet Archive
+state: checking
+claims: [planets-solar-radii, planets-paper-tables, planets-other-line, planets-nasa-old-distance]
+missing: 'A resposta à primeira mensagem'
+depends: 'NASA Exoplanet Archive'
+---
+
 # Second message to the NASA Exoplanet Archive
 
 **Draft, not sent.** Only the owner of the project sends it. The first message, about energies, went out on 27 December 2026. It may be better to wait for that answer.

@@ -1,3 +1,10 @@
+---
+to: Open Exoplanet Catalogue
+state: sent
+sent: 2026-12-27
+claims: [planets-oec-nasa-labels, planets-oec-earth-units, planets-oec-old-radii, planets-oec-star-temperature, planets-single-cells]
+---
+
 # Message to the Open Exoplanet Catalogue
 
 **Sent on 27 December 2026** by the owner of the project, by email, to the address in the [README of the catalogue](https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue#readme). This is the text that was sent. The nine values and the examples were read again in the catalogue that evening, at 22:17 (UTC-3).

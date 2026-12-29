@@ -455,6 +455,26 @@ class TheSearch(unittest.TestCase):
         robot.keep(self.state, self.result(self.found(looked=3, leads=(), data="2026-10-31")), NOON)
         self.assertEqual(robot.load(robot.search_file(self.state, DAY, "planets"), {})["looked"], 203)
 
+    def test_what_is_known_is_counted_apart_and_told_once_a_week(self):
+        (self.root / "modules/asteroids/hunts").mkdir(parents=True)
+        (self.root / "modules/asteroids/hunts/daily-x.md").write_text("The rule", encoding="utf-8")
+        monday = dt.datetime(2026, 11, 2, 13, tzinfo=dt.UTC)
+        many = [f"adopted-{i}" for i in range(9)]  # no limit of 5: they are not leads
+        for days, names in ((1, many[:4]), (3, many[3:]), (7, ["adopted-10"])):
+            known = self.found("asteroids", leads=names)["leads"]
+            day = monday + dt.timedelta(days=days)
+            results = self.result(self.found("asteroids", looked=3, leads=(), known=known), "asteroids")
+            robot.save(results / "one/result.json", {**robot.load(results / "one/result.json", {}), "day": f"{day:%Y-%m-%d}"})
+            self.assertRegex(robot.keep(self.state, results, day)["asteroids-search"], r"0 leads, \d known$")
+        self.assertEqual(robot.leads(self.state), "")  # never in the notice of the leads
+        self.assertEqual(robot.known(self.state, monday + dt.timedelta(days=6)), "")
+        week = robot.known(self.state, monday + dt.timedelta(days=7), told=True)
+        self.assertEqual(week.count("### "), 9)  # all together, each one once, and the one of this Monday waits
+        self.assertIn("not new asteroids", week)
+        self.assertEqual(robot.known(self.state, monday + dt.timedelta(days=8)), "")
+        self.assertEqual(robot.known(self.state, monday + dt.timedelta(days=15)).count("### "), 1)
+        self.refused("only Asteroids", self.found(known=self.found()["leads"]))
+
     def test_nothing_to_search_is_not_a_problem_and_a_broken_one_leaves_no_trace(self):
         self.assertEqual(robot.keep(self.state, self.result(None, code=3, said="no new rows"), NOON), {"planets-search": "no new rows"})
         self.assertFalse((self.state / "searches").exists())

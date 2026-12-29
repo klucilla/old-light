@@ -34,6 +34,7 @@ from .adopt import (
 )
 from .fetch import CACHE
 from .queue import FILES, finished, fits
+from .skymap import placed
 
 ROOT = CACHE.parents[2]
 SITE = ROOT / "site" / "public" / "data" / "adopt"
@@ -207,11 +208,11 @@ def check() -> None:
                      "kilobytes": round(file.stat().st_size / 1024) if file.exists() else 0, "in_the_queue": "no" if wrong else "yes", "why_not": "; ".join(wrong)})  # fmt: skip
     near, belt = (good[kind] for kind in FILES)
     assert not problems(example, SITE)
-    keep = {f"{line['id']}.bin" for line in [example, *near, *belt]} | {"queue.json"}
+    keep = {f"{line['id']}.bin" for line in [example, *near, *belt]} | {"queue.json", "sky.json"}
     for file in SITE.iterdir():
         if file.name not in keep:
             file.unlink()
-    (SITE / "queue.json").write_text(json.dumps({"side": SIDE, "scale": SCALE, "looked": False, "first": sum(line["name"] in FRONT for line in near), "example": example, "pieces": near, "later": belt},
+    (SITE / "queue.json").write_text(json.dumps({"side": SIDE, "scale": SCALE, "looked": False, "first": sum(line["name"] in FRONT for line in near), "example": placed(example), "pieces": [placed(x) for x in near], "later": [placed(x) for x in belt]},
                                                 separators=(",", ":"), allow_nan=False), "utf8")  # fmt: skip
     SERVER.write_text(json.dumps([line["id"] for line in near + belt]) + "\n", "utf8")
     with (HUNTS / "adopt-packed.csv").open("w", newline="", encoding="utf8") as out:

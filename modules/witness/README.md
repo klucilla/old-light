@@ -52,6 +52,7 @@ uv run python -X utf8 -m witness.hunt judge # hunt 1. The other steps are at the
 uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of them can be stopped and started again
 uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily/archive/
+uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder> --out <empty folder>   # the story of the day
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -71,11 +72,26 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 | `witness/tess_list.py`, `witness/tess.py`, `witness/tess_hunt.py` | Hunt 2: makes the list, measures a TESS film, and runs the steps in the order of the rule |
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
+| `witness/daily.py` | The daily story and the daily search, below |
 | `witness/findings.py` | The photos of before and after on the page of findings, one pair for each file in `claims/` |
 | `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
 | `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
 | `witness/record.py` | Records the small files that the tests use |
 | `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
+
+## The daily story
+
+Every day the robot of [docs/daily.md](../../docs/daily.md) asks `witness/daily.py` for one supernova. ZTF opens its photos 60 days later, so each day a night of two months ago opens to everyone. The program takes the supernovas that ZTF noticed only after that night, and measures their places in the photos of the night.
+
+- **The star is not there yet:** the usual case. It becomes a story in three photos: the night that opened, the star at its strongest, and the star now
+- **The star is already there:** an automatic lead, not checked, by [a rule written before the first photo](hunts/daily-night.md). It never becomes a candidate by itself, and it does not count on the scoreboard
+- **Nothing new:** the dome was shut, or no star gave three good photos. The page then says so, and takes a story from the archive
+
+Each day it also leaves `search.json`, by the contract of docs/daily-search.md: how many places answered, what was left out and why, and the leads. `--again <lead> --out <empty folder>` asks for every file once more and measures one lead from zero.
+
+When the newest night has no photo, or IRSA does not give its photos that day, the program takes the newest of the last 7 nights that is still to be searched. A night that IRSA did not give may still be searched in those 7 nights, on a day without a newer one, or never.
+
+**Its limits:** at most 60 photos of the night, 8 minutes, one connection for each site, and only the supernovas that the ZTF Bright Transient Survey classified. "Now" is the last alert of ZTF, or of Rubin when ZTF stopped. A question comes back only after the others that fit that kind of star, and never one of the archive.
 
 ## Sources
 
@@ -92,6 +108,7 @@ uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily
 - Pickering 1896, <https://www.nature.com/articles/053256a0>. Schaefer 1995, <https://doi.org/10.1086/309549>. Cendes et al. 2020, <https://arxiv.org/abs/2001.03558>. Chen et al. 2022, <https://doi.org/10.1038/s41586-022-05252-5>. Soderberg et al. 2008, <https://doi.org/10.1038/nature06997>. Bauer et al. 2008, <https://doi.org/10.1086/589761>
 - The list of hunts 1 and 3: the [ZTF Bright Transient Survey](https://sites.astro.caltech.edu/ztf/bts/bts.php). [Fremling et al. 2020](https://doi.org/10.3847/1538-4357/ab8943), [Perley et al. 2020](https://doi.org/10.3847/1538-4357/abbd98) and [Rehemtulla et al. 2024](https://doi.org/10.3847/1538-4357/ad5666)
 - The first record of each supernova: the [Transient Name Server](https://www.wis-tns.org/), the official list of the International Astronomical Union, and the notes of ATLAS in it
+- Public Rubin alerts, when ZTF stopped looking: [NSF-DOE Vera C. Rubin Observatory](https://rubinobservatory.org/), through ALeRCE
 - Public ZTF alerts: [ALeRCE](https://alerce.science/), [Förster et al. 2021](https://doi.org/10.3847/1538-3881/abe9bc). Known asteroids: [SkyBoT](https://ssp.imcce.fr/webservices/skybot/), of the IMCCE. Papers: [ADS](https://ui.adsabs.harvard.edu/). ATLAS measurements of two supernovas: [MSF-91bg](https://github.com/mekhi-woods/MSF-91bg)
 - Photos of the stories in `daily/archive/`: [ESA/Hubble](https://esahubble.org/copyright/), [ESA/Webb](https://esawebb.org/copyright/), [ESO](https://www.eso.org/public/copyright/), [NOIRLab](https://noirlab.edu/public/copyright/) and [Spitzer](https://www.spitzer.caltech.edu/page/image-use-policy), whose photos came from the [image library of NASA](https://images.nasa.gov/). The credit of each photo, word for word, is in the `story.json` of its story. The days when Hubble and Webb took them come from the papers named there and from the list of observations of MAST.
 

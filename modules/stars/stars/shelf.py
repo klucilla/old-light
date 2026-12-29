@@ -99,7 +99,7 @@ STORIES = {
     "ghost-with-wings": [(("a13000", 191.19, -54.52, 5, 0, 1), WHOLE), (HUBBLE.format("opo0525a"), WHOLE), (ESO.format("potw1724a"), WHOLE)],
     "shadow-in-the-fan": [(("mc25757", 99.79, 8.745, 4.5, 0, 1), WHOLE), (("mc36265", 99.79, 8.745, 4.5, 0, 1), WHOLE), (HUBBLE.format("opo9935c"), WHOLE)],
     "ray-from-a-galaxy": [(("mc26423", 187.706, 12.391, 8, 0, 0.8), WHOLE), (HUBBLE.format("opo0020a"), (0, 0, 0.75, 0.75)), (ESO.format("eso2105d"), WHOLE)],
-    "nest-of-stars": [(("a04897", 22.385, -73.56, 7, 0, 0.8), WHOLE), (HUBBLE.format("heic0702a"), WHOLE), (WEBB.format("weic2425c"), (0.05, 0, 0.95, 1))],
+    "nest-of-stars": [(("a04897", 22.385, -73.56, 7, 0, 0.8), WHOLE), (HUBBLE.format("heic0702a"), WHOLE), (WEBB.format("weic2425c"), (0.07, 0, 0.93, 1))],
 }
 
 

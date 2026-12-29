@@ -23,7 +23,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 | `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |
-| `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the list of the stories still to make |
+| `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the ideas to spare |
 
 ## The answer key
 

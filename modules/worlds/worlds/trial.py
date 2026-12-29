@@ -15,7 +15,8 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from . import known, pair_search as search
+from . import known
+from . import pair_search as search
 from .choose import SEEDS, days, far, photos_at, places, sharp
 from .pairs import HERE, Pair, lookup
 

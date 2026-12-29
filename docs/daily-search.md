@@ -35,9 +35,9 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 
 Quando a busca já acontece dentro do coletor de histórias, como na Testemunha, ele deixa o mesmo `search.json` em `--out`, e não precisa de `search.py`.
 
-**Medir de novo, do zero.** Com `--again <id da pista>`, o mesmo programa baixa tudo outra vez, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. É o primeiro passo da conferência.
+**Medir de novo, do zero, no mesmo dia.** Logo depois da busca, o robô chama o mesmo programa outra vez para cada pista, com `--again <id da pista>` e os mesmos `--day`, `--state` e `--out`. Ele baixa tudo de novo, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. Quem busca dentro do coletor, como a Testemunha, atende ao `--again` em `daily.py`. São até 8 minutos por pista e 20 no total. Se um site não responde, a pista fica com o motivo e o robô tenta de novo no dia seguinte. A segunda medida entra na pista, no campo `again`.
 
-O arquivo tem mais três campos, que a [conferência pela IA](ai-check.md) lê:
+O arquivo tem mais três campos, que a [opinião da IA](ai-check.md) lê:
 
 - `data`: cada número usado na conta, com `name`, `value`, `unit` e `source`, em palavras que qualquer pessoa entende.
 - `about`: os nomes do objeto, para achar o que o artigo diz sobre ele.
@@ -78,6 +78,7 @@ Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela
 | `what` | Uma frase para gente comum. Nunca "candidato", "possível erro" ou "descoberta" |
 | `numbers` | Só números saídos do programa |
 | `links` | Onde qualquer um confere: a foto, a linha do catálogo, o artigo |
+| `soon` | Só em pista que perde o valor em dias, como um objeto em movimento visto há pouco. Vale `true`, e ela é avisada no mesmo dia. Foto antiga não conta. Nas outras, deixe o campo de fora |
 
 **Asteroide conhecido, visto em foto mais antiga** (ordem do dono, 29/12/2026): contado à parte e sem conferência da IA. O aviso é um só por semana, na segunda-feira, com todos juntos.
 

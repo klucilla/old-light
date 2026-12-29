@@ -2,9 +2,10 @@
 
     robot.py plan    --state <branch daily>                        which projects still owe today's story
     robot.py collect --state <branch daily> --project worlds --result <folder>
+    robot.py again   --state <branch daily> --project planets-search --result <folder>      right after a search: every lead is measured again
     robot.py publish --state <branch daily> --results <folder> --photos <folder for new photos>
     robot.py keep    --state <branch daily> --results <folder>      what the searches of the day found: docs/daily-search.md
-    robot.py leads   --state <branch daily>                         the leads that nobody was told about yet, for a notice
+    robot.py leads   --state <branch daily> [--soon]                the leads that nobody was told about yet, for a notice. --soon: only the ones that cannot wait
     robot.py told    --state <branch daily>                         writes down that the notice went out
     robot.py photos  --state <branch daily> --photos <folder> --repo <clone>    one rewritten commit for `daily-photos`
     robot.py site    --state <branch daily> --photos <branch daily-photos> --out site/public/daily
@@ -23,6 +24,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -37,6 +40,7 @@ SEARCH = "-search"  # "planets-search" is the search of Planets: another program
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
 AGAIN = dt.timedelta(hours=5)  # a project that told its story is asked again after this
 PATIENCE, LONG = 12 * 60, 20 * 60  # seconds for one collector, and for one search
+SECOND, SECONDS = 8 * 60, 20 * 60  # seconds to measure one lead again, and all the leads of one search
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
 LEADS = 5  # of one search in one day
 NEWS = 30  # days that a story of the robot stays in the deck of its project
@@ -197,6 +201,30 @@ def check_night(folder: Path, now: dt.datetime) -> dict:
     return n
 
 
+NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+def good_numbers(n) -> bool:
+    return isinstance(n, dict) and 1 <= len(n) <= 30 and all(re.fullmatch(r"[A-Za-z][\w ]{0,39}", k) and isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for k, v in n.items())
+
+
+def check_again(file: Path) -> dict:
+    """The second measure of a lead, or why there is none. docs/daily-search.md has the fields."""
+    try:
+        a = json.loads(file.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        raise Refused(f"again.json does not open ({type(e).__name__})") from None
+    need(isinstance(a, dict) and NAME.fullmatch(str(a.get("id"))) and file.stat().st_size <= 100_000, "the second measure: its name or its size")
+    if "failed" in a:
+        return {"id": a["id"], "at": str(a.get("at"))[:20], "failed": str(a["failed"])[:300]}
+    need(isinstance(a.get("passes"), bool) and good_numbers(a.get("numbers")), "the second measure: `passes` or its numbers")
+    a.setdefault("data", [])
+    a.setdefault("about", [])
+    need(isinstance(a["data"], list) and all(isinstance(d, dict) and {"name", "value", "unit", "source"} <= set(d) for d in a["data"]), "the second measure: its data")
+    need(isinstance(a["about"], list) and len(a["about"]) <= 20 and all(isinstance(n, str) and 0 < len(n) <= 80 for n in a["about"]), "the second measure: the names of the object")
+    return a
+
+
 def check_search(file: Path, project: str) -> dict:
     """What one search looked at, and its leads. The page adds the numbers up, and a notice shows the leads."""
     try:
@@ -216,11 +244,11 @@ def check_search(file: Path, project: str) -> dict:
     need(isinstance(known, list) and (project == "asteroids" or not known), "search: only Asteroids sees again what is known")
     need(s["looked"] or not (s["leads"] or known), "search: leads, and nothing looked at")
     for lead in (*s["leads"], *known):
-        need(isinstance(lead, dict) and set(lead) == {"id", "what", "numbers", "links"}, "lead: other fields than the ones of the contract")
-        need(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(lead["id"])) and len(lead["id"]) <= 80, f"lead: the name {str(lead['id'])[:80]!r}")
+        need(isinstance(lead, dict) and {"id", "what", "numbers", "links"} <= set(lead) <= {"id", "what", "numbers", "links", "soon"}, "lead: other fields than the ones of the contract")
+        need(lead.get("soon", True) is True and not ("soon" in lead and lead in known), "lead: `soon` is only for a lead, and only true")
+        need(NAME.fullmatch(str(lead["id"])) and len(lead["id"]) <= 80, f"lead: the name {str(lead['id'])[:80]!r}")
         what = words(lead["what"], "lead, what", 160)
-        need(isinstance(lead["numbers"], dict) and 1 <= len(lead["numbers"]) <= 30 and all(
-            re.fullmatch(r"[A-Za-z][\w ]{0,39}", k) and isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) for k, v in lead["numbers"].items()), "lead: its numbers")
+        need(good_numbers(lead["numbers"]), "lead: its numbers")
         need(isinstance(lead["links"], list) and len(lead["links"]) <= 10 and all(isinstance(u, str) and re.fullmatch(r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}", u) for u in lead["links"]), "lead: a link that is not a simple https address")
         for text in (*what.values(), *lead["numbers"]):
             need(not FORBIDDEN.search(text), f"lead: words that the robot may not write in {text!r}")
@@ -269,6 +297,29 @@ def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> st
     save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"], "read": before["read"] + read,
                 **{kind: before.get(kind, []) + fresh[kind] for kind in KINDS}, "left_out": before["left_out"] + found.get("left_out", [])})
     return f"looked at {found['looked']} {found['of']['en']}, {len(fresh['leads'])} leads" + (f", {len(fresh['known'])} known" if fresh["known"] else "")
+
+
+def waits(lead: dict) -> bool:
+    """It has no second measure yet, or the last try did not work."""
+    return "again" not in lead or "failed" in lead["again"]
+
+
+def keep_again(state: Path, name: str, folder: Path) -> str:
+    """Puts each second measure in its lead. The first one that worked stays."""
+    done, project = {}, name.removesuffix(SEARCH)
+    for file in sorted((folder / "again").glob("*.json")):
+        try:
+            a = check_again(file)
+        except Refused as e:
+            a = {"id": file.stem, "failed": str(e)}
+        for f in sorted(state.glob(f"searches/*/{project}.json")):
+            s = load(f, {})
+            for lead in s.get("leads", []):
+                if lead["id"] == a["id"] and waits(lead):
+                    lead["again"] = a
+                    done[a["id"]] = "not measured again" if "failed" in a else "still there" if a["passes"] else "gone"
+                    save(f, s)
+    return "; ".join(f"{k}: {v}" for k, v in done.items())
 
 
 def shelf(project: str) -> Path:
@@ -334,6 +385,39 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
     answer = {"project": project, "day": day, "code": code, "said": said, "at": f"{now:%Y-%m-%dT%H:%MZ}"}
     save(result / "result.json", answer)
     return answer
+
+
+def second(name: str, state: Path, result: Path, now: dt.datetime) -> dict[str, dict]:
+    """Every lead of a search is measured again, on the same day, from new downloads: another run of the same program. So are the older ones that still
+    have no second measure. Never raises: a source that is down leaves the reason, and the next day tries again."""
+    project = name.removesuffix(SEARCH)
+    program = "search" if (ROOT / "modules" / project / project / "search.py").is_file() else "daily"
+    if project not in PROJECTS or program != ("search" if name.endswith(SEARCH) else "daily"):
+        return {}
+    fresh, tables = load(result / "out" / "search.json", {}).get("leads", []), result / "state"
+    older = [x for f in sorted(state.glob(f"searches/*/{project}.json"), reverse=True) for x in load(f, {}).get("leads", []) if waits(x)]
+    done, end = {}, time.monotonic() + SECONDS
+    for lead in [x for x in dict.fromkeys(str(x.get("id")) for x in (*fresh, *older)) if NAME.fullmatch(x)][:LEADS]:
+        at = {"id": lead, "at": f"{now:%Y-%m-%dT%H:%MZ}"}
+        with tempfile.TemporaryDirectory() as folder:
+            out, mine = Path(folder) / "out", Path(folder) / "state"
+            source = tables if tables.is_dir() and any(tables.iterdir()) else state / "state" / name
+            shutil.copytree(source, mine) if source.is_dir() else mine.mkdir()
+            out.mkdir()
+            left = min(SECOND, end - time.monotonic())
+            try:
+                need(left > 30, "no time left today")
+                run = subprocess.run(["uv", "run", "--locked", "python", "-X", "utf8", "-m", f"{project}.{program}", "--day", f"{now:%Y-%m-%d}", "--state", str(mine), "--out", str(out), "--again", lead],
+                                     cwd=ROOT / "modules" / project, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=left)
+                said = next((line.strip() for line in reversed((run.stdout + "\n" + run.stderr).splitlines()) if line.strip()), "")
+                need(run.returncode == 0 and (out / "again.json").is_file(), said[:300] or f"it ended with {run.returncode}")
+                done[lead] = {**json.loads((out / "again.json").read_text(encoding="utf-8")), **at}
+            except subprocess.TimeoutExpired:
+                done[lead] = {**at, "failed": f"stopped after {left / 60:.0f} minutes"}
+            except (Refused, OSError, ValueError, TypeError) as e:
+                done[lead] = {**at, "failed": str(e)[:300]}
+        save(result / "again" / f"{lead}.json", done[lead])
+    return done
 
 
 # ---------------------------------------------------------------- publishing: the only step that writes
@@ -462,7 +546,7 @@ def keep_tables(state: Path, project: str, folder: Path) -> None:
 
 def keep(state: Path, results: Path, now: dt.datetime) -> dict:
     """The searches of the day. They run after the stories went out, and never touch them."""
-    report = {}
+    report, seconds = {}, []
     for r, name, folder in arrived(results, f"{now:%Y-%m-%d}"):
         project, file = name.removesuffix(SEARCH), folder / "out" / "search.json"
         if name != project + SEARCH or project not in PROJECTS:
@@ -474,16 +558,21 @@ def keep(state: Path, results: Path, now: dt.datetime) -> dict:
         except Refused as e:
             report[name] = str(e)
             continue
+        finally:
+            seconds.append((name, folder))
         keep_tables(state, name, folder)
+    for name, folder in seconds:
+        if again := keep_again(state, name, folder):
+            report[name] += f"; measured again: {again}"
     return report
 
 
-def leads(state: Path, told=False, kind="leads", before="9") -> str:
-    """The notice with the leads that nobody was told about yet. With `told`, it also writes down that it went out."""
+def leads(state: Path, told=False, kind="leads", before="9", soon=False) -> str:
+    """The notice with the leads that nobody was told about yet. With `told`, it also writes down that it went out. With `soon`, only the ones that lose their worth in days."""
     out = []
     for file in sorted(state.glob("searches/*/*.json")):
         s = load(file, {})
-        fresh = [x for x in s.get(kind, []) if not x.get("told")] if file.parent.name < before else []
+        fresh = [x for x in s.get(kind, []) if not x.get("told") and (x.get("soon") or not soon)] if file.parent.name < before else []
         for x in fresh:
             out += [f"### {s['project']}, {s['day']}: {x['what']['en']}", "", x["what"]["pt"], "", f"`{x['id']}`, by the rule in [{s['rule']}](https://github.com/klucilla/old-light/blob/main/{s['rule']})", "",
                     "| Number | |", "| --- | --- |", *(f"| {k} | {v} |" for k, v in x["numbers"].items()), "", *(f"- {u}" for u in x["links"]), ""]
@@ -536,6 +625,9 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
                 line["problem"] = str(e)
                 report[project] += f"; {e}"
         keep_tables(state, project, folder)
+    for _, project, folder in arrived(results, day):
+        if again := keep_again(state, project, folder):
+            report[project] = f"{report.get(project, '')}; measured again: {again}"
     if now.hour >= LAST_CALL:
         for project in PROJECTS:
             if not kept(state, day, project).is_file() and (name := from_archive(state, photos, project, day)):
@@ -707,12 +799,13 @@ def pages(links: share.Pictures, days: dict, photos: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("plan", "collect", "publish", "keep", "leads", "told", "known", "known-told", "photos", "site", "check", "shelf"))
+    parser.add_argument("step", choices=("plan", "collect", "again", "publish", "keep", "leads", "told", "known", "known-told", "photos", "site", "check", "shelf"))
     parser.add_argument("folder", type=Path, nargs="?")
     for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--project", choices=(*PROJECTS, NIGHT, *(p + SEARCH for p in PROJECTS)))
     parser.add_argument("--old", default=None)
+    parser.add_argument("--soon", action="store_true")
     parser.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
     a = parser.parse_args()
     if a.step == "plan":
@@ -722,6 +815,9 @@ def main() -> int:
         r = collect(a.project, a.state, a.result, a.now)
         if r["code"] not in (0, NOTHING_NEW):
             print(f"::warning title={a.project}::{r['said']}")
+    elif a.step == "again":
+        for lead, x in second(a.project, a.state, a.result, a.now).items():
+            print(f"{lead}: {x['failed'] if 'failed' in x else 'still there' if x.get('passes') else 'gone'}")
     elif a.step == "publish":
         for project, what in publish(a.state, a.results, a.photos, a.now).items():
             print(f"- **{project}**: {what}")
@@ -729,9 +825,9 @@ def main() -> int:
         for project, what in keep(a.state, a.results, a.now).items():
             print(f"- **{project}**: {what}")
     elif a.step == "leads":
-        print(leads(a.state))
+        print(leads(a.state, soon=a.soon))
     elif a.step == "told":
-        leads(a.state, told=True)
+        leads(a.state, told=True, soon=a.soon)
     elif a.step == "known":
         print(known(a.state, a.now))
     elif a.step == "known-told":

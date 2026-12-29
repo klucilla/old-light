@@ -1,0 +1,65 @@
+# The search of every day: two photos of the same ground of the Moon
+
+**State: written on 29 December 2026, before any photo of these lists was opened.** It is not turned on until it passes the three tests below.
+
+A robot runs it each day, with code only. What it finds is a **lead**, and nothing more. The contract is [daily-search.md](../../../docs/daily-search.md), the code is `worlds/search.py`.
+
+## What it does each day
+
+1. It takes one pair of photos of the same ground, taken at least 3 years apart.
+2. It compares them with the program of the [60 strips](sharp-pairs.md). Nothing in that program changed.
+3. It keeps the events that also pass a tighter cut, and erases the photos.
+
+It counts **square kilometers** of ground where the two photos lined up. A person understands that better than pairs, and pairs have very different sizes.
+
+## Which pair
+
+- **Both photos:** at most 1.00 m per pixel, with the same light by the rule of the first two hunts (`same_light`), and between 30 and 100 km2 in common.
+- **The list:** [daily-pairs.csv](daily-pairs.csv), 274 pairs in the order of the draw. The places are the first 800 drawn by lot with seed 4, between 50 S and 50 N. It is the draw of the second hunt: that hunt took 50 of them, and we already had the tables of the others. We keep the ones at least 1.5 degrees from each other and from every strip already opened, and take at each place the pair with most ground times years. The first 20 are for the practice test, and the rest for the days. `python -m worlds.trial draw` makes the lists from the tables of the archive, without opening a photo.
+- **New photos go first.** Each day the robot asks the archive if there are photos newer than the last ones it knows (15 September 2026 today). For 30 days after a new release, the later photo of the pair comes from it. The order is a shuffle that depends only on the release and the day. If no pair is found in 5 minutes, it takes the next one of the list.
+- A pair that is not in the archive, or does not line up anywhere, is left out, and the next one goes in. If the archive does not answer, nothing is counted and the pair waits for the next day.
+
+## What is a lead
+
+An event of the hunts (`score` of 8 or more, `halo` of 5 or more) that also has one of these:
+
+| Kind | Cut |
+| --- | --- |
+| Wide splash | `halo` of 9 or more and `score` of 10 or more |
+| Bright new soil | at least 5 per cent brighter, and `score` of 11 or more |
+
+More than 5 leads in one day means that something broke, and the search ends with an error.
+
+**A false alarm** is a lead where the ground did not change. A lead where it did change, and no hole can be shown, is a `mark`, as in the hunts. A mark is real, but the LROC team knows over 47,000, so it is not news. The two are counted apart.
+
+## Why the cut is tighter
+
+With the cut of the hunts, the 60 strips gave 0.8 false alarms and 1.6 marks for each 100 km2. A pair of the list has about 60 km2, so that is about 3 false alarms and 7 marks a week. Too many.
+
+We chose the new cut while looking at everything we had already opened. **So these are not test results:**
+
+| Already opened | Cut of the hunts | New cut |
+| --- | --- | --- |
+| False alarms in the 60 strips, 3,998 km2 | 33 | 0 |
+| Marks in the 60 strips | 65 | 11 |
+| Published craters in photos up to 1.7 m per pixel | 21 of 24 | 19 of 24 |
+| Published craters in photos up to 1.0 m per pixel | 11 of 11 | **6 of 11** |
+
+**The price:** a new crater of 5 m or more is rare, and in photos as sharp as the ones of every day, the new cut loses about half of the small craters. We take it because the robot runs every day with nobody looking.
+
+## The three tests, each one run once
+
+| Test | What | It passes with |
+| --- | --- | --- |
+| Quiet ground | 30 strips of sharp photos taken at most 200 days apart, 1,789 km2 in all, from the first 420 places of seed 1 ([daily-quiet.csv](daily-quiet.csv)) | **1 lead or fewer** in all |
+| Practice | 20 strips like the ones of every day, 1,205 km2 ([daily-practice.csv](daily-practice.csv)). Each lead is looked at in other photos, and gets the word `crater`, `mark` or `false` | **1 `false` or fewer** in all |
+| Craters | the 22 published craters of 5 m or more that no test had opened | **11 or more of 22** are leads, at most 700 m from the published place |
+
+- All three have to pass. If one fails, the search is not turned on.
+- **The craters are not a fair copy of the days.** Their photos have mostly 1.2 to 1.7 m per pixel, and no closed crater has two sharp photos. For sharp photos the only number is the 6 of 11 above.
+- If no test finds a false alarm, the true rate can still be up to about 0.1 for each 100 km2 (95 per cent), or 0.4 a week.
+- The leads of the practice strips count as any other lead: one that shows a hole goes through the four tests of the project.
+
+## What it cannot see
+
+The same as the hunts: holes without a splash, changes under about 5 m, steep slopes, shadows, and ground outside 50 S to 50 N. It also does not tell which photo came first.

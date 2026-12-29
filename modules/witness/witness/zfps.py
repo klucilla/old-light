@@ -1,4 +1,4 @@
-"""The three candidates, asked to the photometry service of ZTF. The rule is in hunts/zfps-three.md.
+"""The eight candidates, asked to the photometry service of ZTF in one request. The rules are in hunts/zfps-eight.md.
 
     python -X utf8 zfps.py test       # shows what would be sent. It opens no connection
     python -X utf8 zfps.py send       # only the owner runs this one. It asks for the e-mail and the two passwords, hidden
@@ -30,14 +30,17 @@ from collections.abc import Callable
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parents[1]
-RAW, SENT, RESULT = HOME / "raw" / "zfps", HOME / "hunts" / "zfps-three-sent.json", HOME / "hunts" / "zfps-three.csv"
+RAW, SENT, RESULT = HOME / "raw" / "zfps", HOME / "hunts" / "zfps-sent.json", HOME / "hunts" / "zfps-eight.csv"
 SITE = "https://ztfweb.ipac.caltech.edu"
 SUBMIT, STATUS = f"{SITE}/cgi-bin/batchfp.py/submit", f"{SITE}/cgi-bin/getBatchForcedPhotometryRequests.cgi"
 NEWS = f"{SITE}/batchfp.html"  # where the service says if it is down, or if the password of the site changed
 SITE_USER = "ztffps"  # the same for everybody, printed in the guide
-WORD, WAIT = "ENVIAR", 90  # the word that confirms, and the days that the guide asks between equal requests
+WORD, WAIT, NEAR = "ENVIAR", 90, 10  # the word that confirms, the days that the guide asks between equal positions, and how many arcseconds still are the same one
 
-PLACES = {"SN 2024ahv": (244.6929770, 7.4124595), "SN 2021qvv": (187.0121521, 9.8028668), "SN 2021smj": (186.6940138, 8.8826864)}
+PLACES = {"SN 2024ahv": (244.6929770, 7.4124595), "SN 2021qvv": (187.0121521, 9.8028668), "SN 2021smj": (186.6940138, 8.8826864),
+          "SN 2022ubg": (42.7431321, 41.0621203), "SN 2021bhd": (207.0615172, 68.0897023), "SN 2020xqj": (180.9564023, 29.7171323),
+          "SN 2022acfz": (114.3969420, 35.6056348), "SN 2024jz": (233.2702313, -1.6251732)}
+WEAK = {"SN 2024jz"}  # judged by the rule of its own
 START, END = 2458200.5, 2461375.5  # 23 March 2018 and 1 December 2026
 SPAN = "23/03/2018 a 01/12/2026"
 
@@ -47,9 +50,18 @@ OURS = {
     "SN 2021qvv": [("20210622192593", 59387.19260, "r", 1090.321, 22.666), ("20210622250104", 59387.25022, "r", 1103.739, 26.173),
                    ("20210622279155", 59387.27916, "g", 512.740, 53.701), ("20210622280093", 59387.28010, "g", 550.307, 49.034)],
     "SN 2021smj": [("20210707206111", 59402.20612, "g", 195.484, 17.026), ("20210707215405", 59402.21541, "r", 242.346, 17.810)],
+    "SN 2022ubg": [("20220901420602", 59823.42068, "g", 42.536, 6.235), ("20220901474792", 59823.47484, "r", 91.540, 5.965), ("20220903468600", 59825.46860, "g", 69.226, 5.825),
+                   ("20220905436644", 59827.43664, "g", 76.391, 6.348), ("20220905467407", 59827.46742, "r", 175.457, 6.092)],
+    "SN 2021bhd": [("20210117478796", 59231.47882, "r", 104.278, 8.259), ("20210118446227", 59232.44625, "i", 231.098, 12.231)],
+    "SN 2020xqj": [("20201017519931", 59139.51993, "r", 1737.328, 16.106), ("20201017524688", 59139.52469, "r", 1795.210, 17.360), ("20201017529444", 59139.52944, "r", 1758.565, 17.718)],
+    "SN 2022acfz": [("20221130392917", 59913.39294, "i", 568.470, 17.294)],
+    "SN 2024jz": [("20240102554549", 60311.55455, "r", 143.099, 32.683), ("20240102557049", 60311.55706, "r", 135.247, 29.115), ("20240102559560", 60311.55956, "r", 145.252, 27.043),
+                  ("20240102562060", 60311.56206, "r", 130.098, 30.956), ("20240102564572", 60311.56457, "r", 152.475, 27.064)],
 }
-SPOT = {"SN 2024ahv": (482, 16, 4), "SN 2021qvv": (525, 6, 3), "SN 2021smj": (525, 3, 1)}  # field, CCD, quadrant
-FIRST = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59402.28600}  # MJD of the first record in the TNS
+SPOT = {"SN 2024ahv": (482, 16, 4), "SN 2021qvv": (525, 6, 3), "SN 2021smj": (525, 3, 1), "SN 2022ubg": (699, 12, 4), "SN 2021bhd": (845, 8, 4),
+        "SN 2020xqj": (671, 2, 3), "SN 2022acfz": (663, 16, 4), "SN 2024jz": (429, 11, 2)}  # field, CCD, quadrant
+FIRST = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59402.28600, "SN 2022ubg": 59835.53825, "SN 2021bhd": 59242.58800,
+         "SN 2020xqj": 59140.69100, "SN 2022acfz": 59913.47551, "SN 2024jz": 60314.64131}  # MJD of the first record in the TNS
 SAME, DIFFER, ZERO = 25 / 86400, 0.05, 25.0
 COLUMNS = ["supernova", "photo", "mjd", "filter", "ours", "our_error", "theirs", "their_error", "factor", "zero_level", "zero_photos", "signal", "difference", "answer"]
 
@@ -142,31 +154,56 @@ def complains(text: str) -> bool:
     return bool(re.search(r"error|invalid|incorrect|denied|not (?:registered|found|recognized|valid)|unknown|fail", re.sub(r"<[^>]+>", " ", text), re.IGNORECASE))
 
 
-def note(state: str) -> None:
-    SENT.write_text(json.dumps({"state": state, "when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": int(time.time()), "places": PLACES,
-                                "jdstart": START, "jdend": END}, indent=1) + "\n", encoding="utf-8", newline="\n")
+def copies() -> list[Path]:
+    """The list of what was sent, in this copy of the project and in the others of this computer: a request from one of them counts for all."""
+    root = HOME.parents[1]
+    main = next((p.parent for p in root.parents if p.name == ".claude"), root)
+    homes = {HOME, *(r / "modules" / "witness" for r in (main, *sorted((main / ".claude" / "worktrees").glob("*"))))}
+    return [SENT, *sorted(f for h in homes if (f := h / "hunts" / SENT.name) != SENT and f.exists())]
+
+
+def requests(file: Path) -> list[dict]:
+    return json.loads(file.read_text(encoding="utf-8"))["requests"] if file.exists() else []
+
+
+def note(state: str, new: bool = False) -> None:
+    """Writes the state of the request that is being made. The older ones stay in the file."""
+    old = requests(SENT)
+    line = {"state": state, "when": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "seconds": int(time.time()), "jdstart": START, "jdend": END, "places": PLACES}
+    SENT.write_text(json.dumps({"requests": [*(old if new else old[:-1]), line]}, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+def apart(a: tuple[float, float], b: tuple[float, float]) -> float:
+    """Arcseconds between two places."""
+    return 3600 * math.hypot((abs(a[0] - b[0] + 180) % 360 - 180) * math.cos(math.radians(a[1])), a[1] - b[1])
 
 
 def blocked() -> str | None:
-    """A request that left, or that may have left, blocks another one for 90 days."""
-    if not SENT.exists():
-        return None
-    last = json.loads(SENT.read_text(encoding="utf-8"))
-    days = (time.time() - last["seconds"]) / 86400
-    if last["state"].startswith("refused") or days >= WAIT:
-        return None
-    return f"Já existe um pedido de {last['when'][:10]} ({last['state']}). O guia pede {WAIT} dias entre pedidos iguais. Nada foi enviado. Fale com a luz-0-maestro."
+    """A place that left in a request, or that may have left, cannot go in another one for 90 days."""
+    for file in copies():
+        try:
+            for last in requests(file):
+                days = (time.time() - last["seconds"]) / 86400
+                if last["state"].startswith("refused") or days >= WAIT:
+                    continue
+                same = [n for n, p in PLACES.items() if any(apart(p, q) < NEAR for q in last["places"].values())]
+                if same:
+                    return (f"Já existe um pedido de {last['when'][:10]} ({last['state']}) com {', '.join(same)}. O guia pede {WAIT} dias sem repetir uma posição: "
+                            f"faltam {math.ceil(WAIT - days)}. Nada foi enviado. Fale com a luz-0-maestro.")
+        except (ValueError, KeyError, TypeError, AttributeError, OSError):
+            return f"Não consegui ler a lista do que já foi enviado ({file.name}). Sem ela, não dá para saber se repete. Nada foi enviado. Fale com a luz-0-maestro."
+    return None
 
 
 def send() -> None:
     if why := blocked():
         raise SystemExit(why)
     print(summary())
-    print(f"\nAntes de seguir: abra {NEWS} e veja se há aviso de parada ou de senha nova do site.\nE só siga se a luz-0-maestro disse que a busca 3 está pausada.")
+    print(f"\nAntes de seguir: abra {NEWS} e veja se há aviso de parada ou de senha nova do site.\nE só siga se a luz-0-maestro disse que ninguém está usando o IRSA.")
     email, site_password, password = who()
     if input(f"\nPara enviar, escreva {WORD} e aperte Enter. Qualquer outra coisa cancela: ").strip() != WORD:
         raise SystemExit("Cancelado. Nada foi enviado.")
-    note("unknown: it left, and no answer was written down")
+    note("unknown: it left, and no answer was written down", new=True)
     try:
         status, body = ask(SUBMIT, site_password, form(email, password))
     except NoAnswer as error:
@@ -203,8 +240,8 @@ def check() -> None:
     except NoAnswer as error:
         raise SystemExit(f"O serviço não respondeu ({error}). Pode tentar mais tarde.") from None
     for where, text in texts.items():
-        seen = [n for n, (ra, _) in PLACES.items() if re.search(rf"{math.floor(ra * 1000) / 1000:.3f}\d*", text)]
-        print(f"  {where}: {', '.join(seen) or 'nenhuma das três'}" + (". O texto parece reclamar de algo" if complains(text) else ""))
+        seen = [n for n, (ra, _) in PLACES.items() if re.search(rf"(?<!\d){math.floor(ra * 1000) / 1000:.3f}\d*", text)]
+        print(f"  {where}: {len(seen)} de {len(PLACES)}" + (f" ({', '.join(seen)})" if seen else "") + (". O texto parece reclamar de algo" if complains(text) else ""))
     print("A lista do serviço pode atrasar até uma hora. Se depois disso nada aparecer, avise a luz-0-maestro e não envie de novo.")
 
 
@@ -294,20 +331,20 @@ def ready(rows: list[dict], spot: tuple[int, int, int]) -> list[dict]:
     for r in rows:
         if tuple(int(number(r, k)) if math.isfinite(number(r, k)) else -1 for k in ("field", "ccdid", "qid")) != spot:
             continue
-        scale = 10 ** (0.4 * (ZERO - number(r, "zpdiff")))
+        k = 10 ** (0.4 * (ZERO - number(r, "zpdiff")))
         out.append(r | {"mjd": number(r, "jd") - 2400000.5, "band": r["filter"][-1].lower(), "usable": usable(r),
-                        "flux": number(r, "forcediffimflux") * scale, "error": number(r, "forcediffimfluxunc") * scale})
+                        "flux": number(r, "forcediffimflux") * k, "error": number(r, "forcediffimfluxunc") * k})
     return out
 
 
 def answer(signal: float, error: float, flux: float, ours: float, noise: float) -> tuple[str, float]:
     """One usable photo: what the rule says, and how many errors apart the two numbers are. `flux` still has its zero level, as ours."""
-    apart = (flux - ours) / math.sqrt(noise**2 + error**2 + (DIFFER * ours) ** 2)
+    off = (flux - ours) / math.sqrt(noise**2 + error**2 + (DIFFER * ours) ** 2)
     if signal >= 5:
-        return ("matches" if abs(apart) <= 3 else "seen, brightness differs"), apart
+        return ("matches" if abs(off) <= 3 else "seen, brightness differs"), off
     if signal >= 3:
-        return "weak", apart
-    return ("not there" if 5 * error < ours else "not checked: too shallow"), apart
+        return "weak", off
+    return ("not there" if 5 * error < ours else "not checked: too shallow"), off
 
 
 def judge(name: str, rows: list[dict]) -> tuple[list[dict], str]:
@@ -325,8 +362,8 @@ def judge(name: str, rows: list[dict]) -> tuple[list[dict], str]:
             out |= {"theirs": round(r["flux"], 3), "their_error": round(error, 3), "factor": round(factor, 3), "zero_level": "" if level is None else round(level, 3),
                     "zero_photos": n, "signal": round(signal, 2)}
             if mine:
-                out["answer"], apart = answer(signal, error, r["flux"], *mine)
-                out["difference"] = round(apart, 2)
+                out["answer"], off = answer(signal, error, r["flux"], *mine)
+                out["difference"] = round(off, 2)
                 if signal >= 5:
                     held.append((r["flux"] / mine[0], math.hypot(error / mine[0], r["flux"] * mine[1] / mine[0] ** 2)))
             else:
@@ -340,7 +377,36 @@ def judge(name: str, rows: list[dict]) -> tuple[list[dict], str]:
     said = [x["answer"] for x in lines]
     start = OURS[name][0][1]
     before = [line("", r["mjd"], r["band"], None, r) for r in sorted(rows, key=lambda r: r["mjd"]) if r["usable"] and start - 30 <= r["mjd"] < start - SAME]
+    if name in WEAK:
+        return lines + before, faint(name, lines, held, rows, base)
     return lines + before, verdict(name, said, lines, held)
+
+
+def scale(held: list[tuple[float, float]]) -> float | None:
+    """Theirs divided by ours, when that is the same number for all the photos within 3 errors."""
+    if len(held) < 2:
+        return None
+    weights = [1 / e**2 for _, e in held]
+    mean = sum(w * q for w, (q, _) in zip(weights, held)) / sum(weights)
+    return mean if all(abs(q - mean) <= 3 * e for q, e in held) else None
+
+
+def faint(name: str, lines: list[dict], held: list[tuple[float, float]], rows: list[dict], base: dict) -> str:
+    """The rule of SN 2024jz, in hunts/zfps-eight.md. The first line that is true decides."""
+    signals = [float(x["signal"]) for x in lines if x["signal"] != ""]
+    if len(signals) < 3:
+        return f"not checked ({len(signals)} of {len(lines)} photos usable)"
+    if statistics.fmean(signals) < 3:
+        return "the service does not see it"
+    level, factor, _ = base[lines[0]["filter"]]
+    nights = {}
+    for r in rows:
+        if r["usable"] and r["band"] == lines[0]["filter"] and r["mjd"] < FIRST[name] - 30 and (r["flux"] - (level or 0)) / (r["error"] * factor) >= 5:
+            nights[int(r["mjd"])] = nights.get(int(r["mjd"]), 0) + 1
+    said = [x["answer"] for x in lines]
+    why = [w for w, bad in (("fewer than two photos at 5", len(held) < 2), ("a photo does not have it", "not there" in said),
+                            ("the brightness differs", "seen, brightness differs" in said and scale(held) is None), ("the place invents stars", max(nights.values(), default=0) >= 2)) if bad]
+    return f"still weak: {', '.join(why)}" if why else "confirmed by the service"
 
 
 def verdict(name: str, said: list[str], lines: list[dict], held: list[tuple[float, float]]) -> str:
@@ -354,11 +420,8 @@ def verdict(name: str, said: list[str], lines: list[dict], held: list[tuple[floa
         return "the first photo holds and another fails"
     if "seen, brightness differs" not in said:
         return "matches" + alone
-    if len(held) >= 2:
-        weights = [1 / e**2 for _, e in held]
-        mean = sum(w * q for w, (q, _) in zip(weights, held)) / sum(weights)
-        if all(abs(q - mean) <= 3 * e for q, e in held):
-            return f"seen, only the scale differs ({mean:.3f})"
+    if (mean := scale(held)) is not None:
+        return f"seen, only the scale differs ({mean:.3f})"
     return "seen, brightness differs" + alone
 
 
@@ -372,7 +435,7 @@ def compare(folder: Path | None = None, read: Callable[[Path], bytes] | None = N
         # Two of the places share a field, but no two share field, CCD and quadrant: the photos of the claim tell whose file it is.
         found = [n for n in PLACES if sum(any(r["band"] == b and abs(r["mjd"] - m) < SAME for r in ready(rows, SPOT[n])) for _, m, b, _, _ in OURS[n]) > 0]
         if len(found) != 1 or found[0] in verdicts:
-            raise SystemExit(f"{path.name}: this file belongs to {found or 'none of the three'}. Look at it before going on.")
+            raise SystemExit(f"{path.name}: this file belongs to {found or 'none of the eight'}. Look at it before going on.")
         lines, verdicts[found[0]] = judge(found[0], rows)
         everything += lines
         print(f"{found[0]}: {verdicts[found[0]]}   ({len(rows)} photos, sha256 {hashlib.sha256(body).hexdigest()[:16]})")

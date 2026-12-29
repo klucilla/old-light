@@ -1,6 +1,7 @@
-"""The request to the photometry service of ZTF and the rule of hunts/zfps-three.md. Every number and password here is invented."""
+"""The request to the photometry service of ZTF and the rules of hunts/zfps-eight.md. Every number and password here is invented."""
 
 import csv
+import datetime as dt
 import json
 import socket
 import subprocess
@@ -18,6 +19,7 @@ EMAIL, SITE, OWN = "someone@example.org", "site-secret-1", "own-secret-2"
 @pytest.fixture
 def place(tmp_path, monkeypatch):
     monkeypatch.setattr(zfps, "SENT", tmp_path / "sent.json")
+    monkeypatch.setattr(zfps, "copies", lambda: [zfps.SENT])
     monkeypatch.setattr(zfps, "RAW", tmp_path / "raw")
     monkeypatch.setattr(zfps, "RESULT", tmp_path / "result.csv")
     return tmp_path
@@ -41,8 +43,10 @@ def clean(text: str, folder) -> None:
 # ---- the request
 
 def test_the_period_and_the_places_hold_every_photo_that_we_measured():
-    rows = [r for r in csv.DictReader((zfps.HOME / "hunts/nearby-supernovas-photos.csv").open(encoding="utf-8")) if f"SN {r['name']}" in zfps.PLACES]
-    assert len(rows) == 266
+    hunts = zfps.HOME / "hunts"
+    rows = [r for f in ("nearby-supernovas-photos.csv", "nearby-supernovas-2-photos.csv") for r in csv.DictReader((hunts / f).open(encoding="utf-8")) if f"SN {r['name']}" in zfps.PLACES]
+    assert {f"SN {r['name']}" for r in rows} == set(zfps.PLACES) == set(zfps.OURS) == set(zfps.SPOT) == set(zfps.FIRST) and len(zfps.PLACES) == 8
+    assert len(rows) == 266 + 398 + 5  # the 5 have no difference image
     assert all(zfps.START < float(r["mjd"]) + 2400000.5 < zfps.END for r in rows)
     by = {(f"SN {r['name']}", r["exposure"]): r for r in rows if r["window"] == "hunt"}
     for name, photos in zfps.OURS.items():
@@ -50,16 +54,31 @@ def test_the_period_and_the_places_hold_every_photo_that_we_measured():
             r = by[name, photo]
             assert (abs(float(r["mjd"]) - mjd) < 1e-4, r["band"], float(r["flux"]), float(r["noise"])) == (True, "z" + band, flux, noise)
             assert (int(r["field"]), int(r["ccd"]), int(r["q"])) == zfps.SPOT[name]
-    for r in csv.DictReader((zfps.HOME / "hunts/nearby-supernovas-list.csv").open(encoding="utf-8")):
-        if at := zfps.PLACES.get(f"SN {r['name']}"):
-            assert abs(at[0] - float(r["ra"])) < 1 / 3600 and abs(at[1] - float(r["dec"])) < 1 / 3600
+    checked = 0
+    for f in ("nearby-supernovas-list.csv", "nearby-supernovas-2-list.csv"):
+        for r in csv.DictReader((hunts / f).open(encoding="utf-8")):
+            if at := zfps.PLACES.get(f"SN {r['name']}"):
+                assert zfps.apart(at, (float(r["ra"]), float(r["dec"]))) < 1
+                day = dt.datetime.fromisoformat(r["t0"]) - dt.datetime(1858, 11, 17)
+                assert abs(day / dt.timedelta(days=1) - zfps.FIRST[f"SN {r['name']}"]) < 1e-4
+                checked += 1
+    assert checked == 8
+
+
+def test_the_tables_of_the_rule_and_the_program_say_the_same():
+    said = (zfps.HOME / "hunts/zfps-eight.md").read_text(encoding="utf-8").replace("**", "")
+    for name, (ra, dec) in zfps.PLACES.items():
+        assert f"| {name} | {ra:.7f} | {dec:.7f} |" in said
+    for name in list(zfps.PLACES)[3:]:
+        for photo, mjd, band, flux, noise in zfps.OURS[name]:
+            assert f"| {name} | {photo} | {mjd:.5f} | {band} | {flux:.3f} | {noise:.3f} |" in said
 
 
 def test_the_form_is_the_one_of_the_guide():
     form = zfps.form(EMAIL, OWN)
     assert list(form) == ["ra", "dec", "jdstart", "jdend", "email", "userpass"]
-    assert json.loads(form["ra"]) == [244.692977, 187.0121521, 186.6940138]
-    assert json.loads(form["dec"]) == [7.4124595, 9.8028668, 8.8826864]
+    assert json.loads(form["ra"]) == [244.692977, 187.0121521, 186.6940138, 42.7431321, 207.0615172, 180.9564023, 114.396942, 233.2702313]
+    assert json.loads(form["dec"]) == [7.4124595, 9.8028668, 8.8826864, 41.0621203, 68.0897023, 29.7171323, 35.6056348, -1.6251732]
 
 
 def test_the_test_opens_no_connection_and_asks_nothing(place, monkeypatch, capsys):
@@ -113,7 +132,7 @@ def test_a_200_that_complains_is_not_called_sent_and_still_blocks(place, typed, 
     monkeypatch.setattr(zfps, "ask", lambda *a: (200, f"<b>Error</b>: {urllib.parse.quote(EMAIL)} is not registered".encode()))
     zfps.send()
     out = capsys.readouterr().out
-    assert "reclamar" in out and "check" in out and json.loads(zfps.SENT.read_text())["state"].startswith("unknown") and zfps.blocked()
+    assert "reclamar" in out and "check" in out and json.loads(zfps.SENT.read_text())["requests"][-1]["state"].startswith("unknown") and zfps.blocked()
     clean(out, place)
 
 
@@ -123,7 +142,7 @@ def test_check_says_which_places_are_in_the_list(place, typed, monkeypatch, caps
     monkeypatch.setattr(zfps, "ask", lambda url, *a, **k: (seen.append(url), (200, pages["Pending" if "Pending" in url else "All"].encode()))[1])
     zfps.check()
     out = capsys.readouterr().out
-    assert "na fila: SN 2024ahv, SN 2021qvv, SN 2021smj" in out and "recentes: nenhuma" in out and "http" not in out
+    assert "na fila: 3 de 8 (SN 2024ahv, SN 2021qvv, SN 2021smj)" in out and "recentes: 0 de 8" in out and "http" not in out
     assert len(seen) == 2 and not any(zfps.SUBMIT in u for u in seen) and not zfps.SENT.exists()
     clean(out, place)
 
@@ -136,11 +155,48 @@ def test_another_word_cancels(place, typed, monkeypatch):
     assert not zfps.SENT.exists()
 
 
-def test_after_90_days_it_opens_again(place):
-    zfps.note("sent: the service answered 200")
-    old = json.loads(zfps.SENT.read_text()) | {"seconds": time.time() - 91 * 86400}
-    zfps.SENT.write_text(json.dumps(old))
+def sent(file, days, places, state="sent: the service answered 200"):
+    file.parent.mkdir(parents=True, exist_ok=True)
+    old = json.loads(file.read_text())["requests"] if file.exists() else []
+    file.write_text(json.dumps({"requests": [*old, {"state": state, "when": "2026-12-30T00:00:00Z", "seconds": time.time() - days * 86400, "places": places}]}))
+
+
+def test_one_place_is_enough_to_block_for_90_days(place):
+    sent(zfps.SENT, 89.5, {"another": (10.0, 10.0)})
     assert zfps.blocked() is None
+    sent(zfps.SENT, 90.1, {"the same": zfps.PLACES["SN 2020xqj"]})
+    assert zfps.blocked() is None
+    ra, dec = zfps.PLACES["SN 2021bhd"]
+    sent(zfps.SENT, 60, {"other name": (ra + 6 / 3600, dec)})  # 2.2 arcseconds at that height of the sky
+    assert "SN 2021bhd" in zfps.blocked() and "faltam 30" in zfps.blocked() and "2020xqj" not in zfps.blocked()
+
+
+def test_a_refused_request_does_not_erase_the_older_ones(place):
+    sent(zfps.SENT, 10, {"x": zfps.PLACES["SN 2024jz"]})
+    zfps.note("unknown: it left", new=True)
+    zfps.note("refused: the service answered 401")
+    assert [r["state"][:7] for r in json.loads(zfps.SENT.read_text())["requests"]] == ["sent: t", "refused"]
+    assert "SN 2024jz" in zfps.blocked()
+
+
+def test_a_list_that_does_not_open_blocks(place):
+    for text in ("", "[]", '{"requests": [{"state": "sent"}]}'):
+        zfps.SENT.write_text(text)
+        assert "Não consegui ler" in zfps.blocked()
+
+
+def test_a_request_from_another_copy_of_the_project_counts(tmp_path, monkeypatch):
+    monkeypatch.setattr(zfps, "HOME", tmp_path / ".claude/worktrees/one/modules/witness")
+    monkeypatch.setattr(zfps, "SENT", zfps.HOME / "hunts/zfps-sent.json")
+    assert zfps.blocked() is None
+    for there in (tmp_path / "modules/witness", tmp_path / ".claude/worktrees/two/modules/witness"):
+        file = there / "hunts/zfps-sent.json"
+        sent(file, 1, zfps.PLACES)
+        assert zfps.blocked()
+        monkeypatch.setattr(zfps, "HOME", tmp_path / "modules/witness")  # and the main one sees the others
+        assert zfps.blocked()
+        monkeypatch.setattr(zfps, "HOME", tmp_path / ".claude/worktrees/one/modules/witness")
+        file.unlink()
 
 
 def test_an_error_of_the_connection_never_carries_the_address(monkeypatch):
@@ -181,7 +237,7 @@ def night(name, times=1.0, level=0.0, change=None):
     """40 quiet photos in each filter, going up and down by one error, and then the photos of the claim."""
     first = zfps.FIRST[name]
     quiet = [row(name, first - 100 - i, b, level + 20 * (-1) ** i) for b in "gri" for i in range(40)]
-    ours = [row(name, m, b, f * times, 20, **((change or {}).get(p, {}))) for p, m, b, f, _ in zfps.OURS[name]]
+    ours = [row(name, m, b, f * times, min(20, f / 6), **((change or {}).get(p, {}))) for p, m, b, f, _ in zfps.OURS[name]]
     return [{k: str(v) for k, v in r.items()} for r in quiet + ours]
 
 
@@ -189,7 +245,7 @@ def text(rows):
     return "# Forced photometry\n# jd = Julian date\n" + NAMES + "\n" + "\n".join(" ".join(r[n] for n in NAMES.split(", ")) for r in rows) + "\n"
 
 
-Q, S, A = "SN 2021qvv", "SN 2021smj", "SN 2024ahv"
+Q, S, A, J = "SN 2021qvv", "SN 2021smj", "SN 2024ahv", "SN 2024jz"
 FIRST_Q, LAST_Q = zfps.OURS[Q][0][0], zfps.OURS[Q][3][0]
 
 
@@ -246,9 +302,44 @@ def test_an_earlier_signal_is_only_a_lead():
 
 def test_compare_knows_whose_file_it_is(place, capsys):
     zfps.RAW.mkdir()
-    for i, name in enumerate((S, A, Q)):
+    for i, name in enumerate(reversed(zfps.PLACES)):
         (zfps.RAW / f"batchfp_req{i}_lc.txt").write_text(text(night(name)))
     zfps.compare(read=lambda p: p.read_bytes())
     out = capsys.readouterr().out
-    assert all(f"{n}: matches" in out for n in zfps.PLACES)
-    assert sum(1 for _ in zfps.RESULT.open()) == 8
+    assert all(f"{n}: {'confirmed by the service' if n in zfps.WEAK else 'matches'}" in out for n in zfps.PLACES)
+    assert sum(1 for _ in zfps.RESULT.open()) == 1 + 7 + 5 + 2 + 3 + 1 + 5
+
+
+# ---- the rule of SN 2024jz
+
+P = [x[0] for x in zfps.OURS[J]]
+NOISY = {"scisigpix": 44.3}  # as in the public alert of the photo 20240102564572
+
+
+def every(**change):
+    return dict.fromkeys(P, change)
+
+
+@pytest.mark.parametrize(("change", "extra", "said"), [
+    ({}, [], "confirmed by the service"),
+    (every(**NOISY), [], "not checked (0 of 5 photos usable)"),
+    ({p: NOISY for p in P[:3]}, [], "not checked (2 of 5 photos usable)"),
+    ({p: NOISY for p in P[:2]}, [], "confirmed by the service"),
+    (every(forcediffimflux=40 * 2.512), [], "the service does not see it"),
+    ({p: {"forcediffimflux": 90 * 2.512} for p in P[1:]}, [], "still weak: fewer than two photos at 5"),
+    ({P[0]: {"forcediffimflux": 0}}, [], "still weak: a photo does not have it"),
+    (every(forcediffimflux=300 * 2.512), [], "confirmed by the service"),  # twice as bright, but the same for the five: one scale
+    ({P[0]: {"forcediffimflux": 600 * 2.512}}, [], "still weak: the brightness differs"),
+    ({}, [(60200.2, 200), (60200.3, 200)], "still weak: the place invents stars"),
+    ({}, [(60200.2, 200), (60201.3, 200)], "confirmed by the service"),  # one photo on each of two nights
+    ({}, [(60290.2, 200), (60290.3, 200)], "confirmed by the service"),  # less than 30 days before: a lead, not a false alarm
+])
+def test_the_rule_of_the_weak_one(change, extra, said):
+    rows = night(J, change=change) + [{k: str(v) for k, v in row(J, m, "r", f).items()} for m, f in extra]
+    assert zfps.judge(J, zfps.table(text(rows)))[1] == said
+
+
+def test_the_one_with_a_single_photo_cannot_pass_as_a_scale():
+    c = "SN 2022acfz"
+    assert zfps.judge(c, zfps.table(text(night(c, 1.5))))[1] == "seen, brightness differs"
+    assert zfps.judge(c, zfps.table(text(night(c, change={zfps.OURS[c][0][0]: {"forcediffimfluxunc": 70 * 2.512}}))))[1] == "matches, but the only photo is below 10"

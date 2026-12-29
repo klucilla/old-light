@@ -1,0 +1,13 @@
+{
+ "cut": 5.0,
+ "photos_in_c": 2130,
+ "hits_in_c": 1,
+ "photos_to_search": 1719,
+ "expected_false_hits": 0.81,
+ "hits_in_c_at_5": 1,
+ "empty_spots": 109680,
+ "hits_in_empty_spots": 45,
+ "supernovas": 123,
+ "restless_spots": [],
+ "not_checked": []
+}

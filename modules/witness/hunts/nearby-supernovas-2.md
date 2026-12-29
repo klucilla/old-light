@@ -143,4 +143,28 @@ Every photo is one line in the table, written as soon as it is measured. The pro
   - A photo without an answer gets no line in the table, so it is asked for again. The cut can't be chosen while one is missing. This was already in the program.
   - "No difference image" is different: the archive did answer, saying that the file does not exist, and the program does not ask again. An archive in trouble could say that by mistake. So, before the cut, we ask once more whether each of those files exists. If one does, its line leaves the table and the photo is measured like any other. The same check comes after the hunt window.
   - By order of the owner, the program stopped at 13:59 UTC with 1,486 photos in the table, and got more patient: no more than two connections, and when the archive goes down, one light question after 1, 2, 5, 10, 20, 30 and 60 minutes, and then every hour. It starts again where it stopped. The rule, the formula and the cuts stay as they were.
-- **28 December 2026: the power went out**, at about 15:06 UTC, while the program was measuring. The table came back whole. By order of the owner, every photo measured by the run that was cut (it began at 14:56 UTC) is downloaded and measured again from the disk, in a separate run, before the cut is chosen: 163 lines. If the two measurements differ, the line does not count, and the photo goes through the turns written above. How many changed: written here once they are done.
+- **28 December 2026: the power went out**, at about 15:06 UTC, while the program was measuring. The table came back whole. By order of the owner, every photo measured by the run that was cut (it began at 14:56 UTC) is downloaded and measured again from the disk, in a separate run, before the cut is chosen: 163 lines. If the two measurements differ, the line does not count, and the photo goes through the turns written above. How many changed: none of the 163.
+
+## The cut, before the hunt window is opened
+
+Chosen on 29 December 2026, at about 08:28 UTC, by two separate runs that gave the same answer: [nearby-supernovas-2-cut.json](nearby-supernovas-2-cut.json). **The cut stays at 5.** No photo of the hunt window had been opened, only the lists that say which photos exist.
+
+| What | Result |
+| --- | ---: |
+| Supernovas | 123 |
+| Usable photos in windows A, B and C | 5,484 |
+| Restless spots (a hit in B) | 0 |
+| Usable photos in C | 2,130 |
+| Hits in C | 1 |
+| Photos in the hunt window | 1,719 |
+| **False hits expected in the search** | **0.81** |
+| Empty spots that pass the cut | 45 of 109,680 |
+
+- **The cut only just stays at 5.** The rule raises it when 1 or more false hits are expected. One hit is also a small number to measure with: up to about 4 false hits would still fit. So a single weak hit in the search will mean little.
+- The one hit in C is in a photo of SN 2025fpz, 338 days before T0, with a signal of 8.8. It was measured twice, with the same result. It counts as a false alarm, as the rule says, and we did not look into what it is.
+- **How faint the search can see.** Fake stars that pass the cut in the photos of C: 97% at magnitude 18, 94% at 19, 73% at 20 and 23% at 21.
+- **Measured twice:** 185 photos, the 163 of the power cut and 22 more. No pair was different.
+- **Files that the archive said it does not have:** all 164 of the control were asked for again. None was there after all.
+- **34 of the 123 have no photo in the hunt window**, so nothing can be found in them. In 26 of the 34 the Sun was less than 75 degrees away, 15 days before T0. They will be counted apart in the result.
+- 11 others have photos to search and fewer than 3 usable ones in window A. There, any hit is only a lead.
+- The archive kept failing through the night. The last photo list arrived on 29 December, at about 08:28 UTC.

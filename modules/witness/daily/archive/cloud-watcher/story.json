@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2006-12-18",
+   "phrase": {
+    "en": "The short bright line is not a star. For a while, nobody knew what it was.",
+    "pt": "O risco curto e claro não é uma estrela. Por um tempo, ninguém soube o que era."
+   },
+   "alt": {
+    "en": "Gray round photo of the whole night sky, with the Milky Way. A short bright line stands out on the left.",
+    "pt": "Foto redonda, em cinza, do céu inteiro à noite, com a Via Láctea. Um risco curto e claro se destaca à esquerda."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0648a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-01",
+   "phrase": {
+    "en": "The camera was there to watch the weather. Then this went by.",
+    "pt": "A câmera estava ali para vigiar o tempo. Aí passou isto."
+   },
+   "alt": {
+    "en": "A white and blue-green ball of light falls over a dark mountain, above a sea of clouds.",
+    "pt": "Uma bola de luz branca e verde-azulada cai sobre uma montanha escura, acima de um mar de nuvens."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2602a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-04",
+   "phrase": {
+    "en": "Another camera, another visit. Now over the dome of a telescope.",
+    "pt": "Outra câmera, outra visita. Agora sobre a cúpula de um telescópio."
+   },
+   "alt": {
+    "en": "A thick white streak crosses an orange night sky above the dome of a telescope and a sea of clouds.",
+    "pt": "Um risco branco e grosso cruza um céu alaranjado, à noite, sobre a cúpula de um telescópio e um mar de nuvens."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2614a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who watches the sky while everyone sleeps?",
+  "pt": "Quem vigia o céu enquanto todos dormem?"
+ },
+ "how": [
+  {
+   "en": "Cameras that only look at the weather. Observatories leave them on all night to know if clouds are coming. Nobody points them at anything, and sometimes something passes in front of them.",
+   "pt": "Câmeras que só olham o tempo. Os observatórios deixam essas câmeras ligadas a noite toda, para saber se vem nuvem. Ninguém aponta para nada, e às vezes alguma coisa passa na frente."
+  },
+  {
+   "en": "In the two color photos it is a fireball: a piece of space rock that burns as it enters the air, brighter than any planet in the sky. There are several thousand of them a day, and most go unnoticed, over the ocean or in daylight. Both were seen from the top of Maunakea, in Hawaii.",
+   "pt": "Nas duas fotos coloridas é uma bola de fogo: um pedaço de rocha do espaço que queima ao entrar no ar, mais brilhante que qualquer planeta no céu. São vários milhares por dia, e a maioria ninguém nota, porque cai sobre o mar ou de dia. As duas foram vistas do alto do Maunakea, no Havaí."
+  },
+  {
+   "en": "The line of the first photo was a mystery. In Chile, it became a cloud and melted away in about 45 minutes. The astronomers did the math: it was thousands of kilometers up. It was most likely a piece of a rocket launched from Japan one hour before, throwing away the fuel that was left.",
+   "pt": "O risco da primeira foto foi um mistério. No Chile, ele virou uma nuvem e se desfez em uns 45 minutos. Os astrônomos fizeram a conta: ele estava a milhares de quilômetros de altura. Era, muito provavelmente, um pedaço de um foguete lançado do Japão uma hora antes, jogando fora o combustível que sobrou."
+  },
+  {
+   "en": "The first photo shows the whole sky at once, and that is why it is round. The pages of the two color photos do not give the day when they were made: the dates here are the ones when they were published.",
+   "pt": "A primeira foto mostra o céu inteiro de uma vez, e por isso ela é redonda. As páginas das duas fotos coloridas não dizem o dia em que elas foram feitas: as datas aqui são as da publicação."
+  }
+ ]
+}

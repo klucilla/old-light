@@ -17,7 +17,7 @@ def case(project: str, truth: str, n: int, **again) -> dict:
     return {
         "lead": {"id": f"{project}-{n}", "what": {"en": "A number is far from the others.", "pt": "Um número está longe dos outros."}, "numbers": {"listed": 100 + n}, "links": []},
         "again": {"passes": True, "numbers": {"listed": 100 + n}, "data": [{"name": "listed", "value": 100 + n, "unit": "d", "source": "a list"}], "about": [f"Star-{900 + n} b"]} | again,
-        "rule": RULES[project], "truth": truth, "who": "outside", "proof": "SECRET-PROOF", "url": "https://example.org/SECRET-URL", "project": project,
+        "rule": RULES[project], "truth": truth, "who": "outside", "today": n % 2 == 0, "proof": "SECRET-PROOF", "url": "https://example.org/SECRET-URL", "project": project,
     }
 
 
@@ -55,7 +55,7 @@ class Key(unittest.TestCase):
         self.assertEqual(len(client.asked), 40)
         for asked in client.asked:
             sent = json.dumps(asked, default=str)
-            for secret in ("SECRET", "not real", '"truth"', '"proof"', "outside"):
+            for secret in ("SECRET", "not real", '"truth"', '"proof"', "outside", '"today"', '\\"today\\"'):
                 self.assertNotIn(secret, sent)
         self.assertEqual([k["model"] for k in client.asked[:2]], list(check.MODELS))
         self.assertEqual(client.asked[0]["messages"], client.asked[1]["messages"])  # the second does not see what the first said
@@ -71,7 +71,9 @@ class Key(unittest.TestCase):
         self.assertEqual(s["models"][check.SONNET]["true ones kept"], [0, 10])
         self.assertTrue(s["the bar"]["reached"])
         self.assertAlmostEqual(s["dollars"], 20 * (0.14 + 0.07))
-        self.assertIn("kept 10 of 10 true ones", key.table(results, s))
+        page = key.table(results, s)
+        self.assertIn("kept 10 of 10 true ones", page)
+        self.assertIn('would mark:** {"real": {"session": 0, "owner": 5, "falls": 0}, "not real": {"session": 0, "owner": 0, "falls": 5}}', page)
         self.assertFalse(key.score(results[:19])["the bar"]["reached"])
 
     def test_the_limit_stops_and_keeps_what_was_paid(self):

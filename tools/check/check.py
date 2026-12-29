@@ -34,7 +34,7 @@ It falls when the number is what the source gives, and something ordinary explai
     "witness": """A true lead means that the light in the photo is the star that exploded, already shining before the first alert about it.
 It falls when the light is something else: noise that passes the cut by luck, the bright core of a galaxy or a neighbour star that did not subtract well, a photo with a bad zero level, a place that had already blinked before, an asteroid that was passing, or a spot that is not at the place of the star.""",
 }
-SKIP = re.compile(r"false alarm|answer key|results|what came out|change[sd]|made with|whoever runs|happens with a lead|the story", re.I)  # these parts of a rule name known cases
+SKIP = re.compile(r"false alarm|answer key|results|what came out|change[sd]|made with|whoever runs|happens with a lead|the story|already seen|already known|possible error|counts as a find|what we read|scoreboard|half and half", re.I)  # these parts of a rule name known cases, or say what is done after
 
 SYSTEM = """You check the leads of a small astronomy project. A program found each lead, by a rule that was written before. Your only job is to try to knock the lead down: look for the ordinary explanation that the program could not see.
 

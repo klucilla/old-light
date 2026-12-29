@@ -85,7 +85,9 @@ class Papers(unittest.TestCase):
 
 class Rule(unittest.TestCase):
     def test_the_rule_goes_without_the_parts_that_name_known_cases(self):
-        for path, good, bad in (("modules/planets/hunts/daily-rows.md", ("What is a lead", "The checks"), ("TOI-2374", "## Results", "42 of 50")),
+        for path, good, bad in (("modules/planets/hunts/01-other-columns.md", ("When is it a flag", "The checks inside one catalog"), ("HD 39392", "TOI-178", "8,626")),
+                                ("modules/planets/hunts/02-density.md", ("The checks",), ("K2-123", "HD 110113", "K2-321")),
+                                ("modules/planets/hunts/daily-rows.md", ("What is a lead", "The checks"), ("TOI-2374", "## Results", "42 of 50")),
                                 ("modules/witness/hunts/daily-night.md", ("How it measures", "What it looks at"), ("SN 2024jz", "2,937"))):
             text = check.rule_of(path)
             for g in good:

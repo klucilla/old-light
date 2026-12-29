@@ -44,7 +44,12 @@ Não há troca automática de modelo (`fallbacks`): o dono escolheu os dois pelo
 
 ## O gabarito
 
-**20 casos que já conhecemos, 10 verdadeiros e 10 falsos**, sorteados com a semente 20261229 de listas escritas em `modules/planets/hunts/ai-key.json` (8 verdadeiros e 8 falsos) e `modules/witness/hunts/ai-key.json` (2 e 2). Esta divisão mudou em 29/12/2026, antes de qualquer chamada: eram 6 e 6, 4 e 4. A Testemunha só tem 2 falsos de estrelas diferentes, e nenhum foi forçado. Do lado verdadeiro, só entra caso que passa na regra de hoje, porque uma pista de verdade sempre passa. Os 2 falsos da Testemunha não passam no segundo passo da regra: é um limite deste gabarito. São os dois projetos que já mandam pistas. A resposta certa fica no arquivo e não vai para a IA: um teste confere. Cada caso diz de quem é a resposta certa, de outra equipe ou nossa.
+**20 casos que já conhecemos, 10 verdadeiros e 10 falsos.** Eles estão em `modules/planets/hunts/ai-key.json` (8 e 8) e `modules/witness/hunts/ai-key.json` (2 e 2), os dois projetos que já mandam pistas. A resposta certa fica no arquivo e não vai para a IA: um teste confere. Cada caso diz de quem é a resposta certa, de outra equipe ou nossa.
+
+- **Planetas:** sorteados com a semente 20261229 entre o que as caçadas 1 e 2 marcaram e já tem resposta, com no máximo 2 do mesmo tipo.
+- **Testemunha:** do lado verdadeiro, só 2 noites passam na regra, então não houve sorteio. Do lado falso, só há 2 estrelas diferentes, e nenhuma passa no segundo passo da regra.
+- **Nem todos seriam pista hoje.** A regra de todo dia é mais exigente que a das caçadas. Cada caso vai para a IA com a regra que o marcou, e a tabela mostra também a nota só dos que a regra de hoje marcaria.
+- **O que mudou, sempre antes de qualquer chamada (29/12/2026):** a divisão era 6 e 6, 4 e 4. No meio do caminho pedimos só casos que a regra de hoje marcaria: sobraram 8, e a condição saiu.
 
 Estrelas e Mundos ficam de fora deste gabarito. Até terem o seu, as pistas deles vão direto para uma sessão.
 

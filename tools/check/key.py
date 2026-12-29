@@ -18,6 +18,11 @@ HOW_MANY = {"planets": {"real": 8, "not real": 8}, "witness": {"real": 2, "not r
 TELLS = re.compile(r"claims/|/hunts/|verdict|not real|explained|possible error|candidate|false alarm|corrected|mistake|\bwrong\b", re.I)  # words that would give the answer
 
 
+def marks_today(c: dict) -> bool:
+    """Would the rule of every day mark this row today? In Witness the file says it for all: the true ones pass, and the false ones do not."""
+    return c.get("today", c["project"] == "witness" and c["truth"] == "real")
+
+
 def cases(root: Path = check.ROOT) -> list[dict]:
     """The cases in a fixed order that mixes the true and the false: by the name of the lead."""
     out = []
@@ -41,6 +46,8 @@ def problems(all_of_them: list[dict]) -> list[str]:
         for k in ("truth", "who", "proof", "url"):
             if not c.get(k):
                 out.append(f"{name}: no {k}")
+        if c["project"] == "planets" and not isinstance(c.get("today"), bool):
+            out.append(f"{name}: would today's rule mark it?")
         if c.get("who") not in ("outside", "this project"):
             out.append(f"{name}: who says it?")
         if not c["again"].get("about") or not c["again"].get("data"):
@@ -58,7 +65,7 @@ def dossier(c: dict, get=check.fetch, lead_to=check.where_to) -> tuple[dict[str,
     return check.texts_of(c["lead"], c["again"], check.rule_of(c["rule"]), found), missing
 
 
-def score(results: list[dict]) -> dict:
+def score(results: list[dict], whole=20) -> dict:
     """The count that the rule asks for. A true one is right when it did not fall, a false one when it fell."""
     out = {"cases": len(results), "models": {}, "road": {t: {r: sum(x["truth"] == t and x["road"] == r for x in results) for r in ("session", "owner", "falls")} for t in ("real", "not real")}}
     for n, model in enumerate(check.MODELS):
@@ -68,15 +75,15 @@ def score(results: list[dict]) -> dict:
                                 "thrown out by the code": sum(bool(x["answers"][n]["why_not"]) for x in results), "dollars": round(sum(x["answers"][n]["cost"] for x in results), 4)}
     out["dollars"] = round(sum(m["dollars"] for m in out["models"].values()), 4)
     lost, caught = out["road"]["real"]["falls"], out["road"]["not real"]["falls"] + out["road"]["not real"]["owner"]
-    out["the bar"] = {"true ones that both knocked down (at most 0)": lost, "false ones that at least one knocked down (at least 5)": caught, "reached": len(results) == 20 and lost == 0 and caught >= 5}
+    out["the bar"] = {"true ones that both knocked down (at most 0)": lost, "false ones that at least one knocked down (at least 5)": caught, "reached": len(results) == whole and lost == 0 and caught >= 5}
     return out
 
 
 def table(results: list[dict], s: dict) -> str:
     short = {check.OPUS: "Opus", check.SONNET: "Sonnet"}
-    rows = [f"| {x['id']} | {x['truth']} | {x['who']} | " + " | ".join(f"{a['verdict']}{' (thrown out)' if a['why_not'] else ''}" for a in x["answers"]) + f" | {x['road']} | {sum(a['cost'] for a in x['answers']):.2f} |" for x in results]
+    rows = [f"| {x['id']} | {x['truth']} | {x['who']} | {'yes' if x['today'] else 'no'} | " + " | ".join(f"{a['verdict']}{' (thrown out)' if a['why_not'] else ''}" for a in x["answers"]) + f" | {x['road']} | {sum(a['cost'] for a in x['answers']):.2f} |" for x in results]
     models = [f"- **{short[m]}:** kept {v['true ones kept'][0]} of {v['true ones kept'][1]} true ones, knocked down {v['false ones knocked down'][0]} of {v['false ones knocked down'][1]} false ones, {v['thrown out by the code']} answers thrown out by the code, US$ {v['dollars']:.2f}" for m, v in s["models"].items()]
-    return "\n".join(["| Case | Truth | Who says | Opus | Sonnet | Goes to | US$ |", "| --- | --- | --- | --- | --- | --- | --- |", *rows, "", *models, f"- **The bar:** {json.dumps(s['the bar'])}", f"- **Cost:** US$ {s['dollars']:.2f}"])
+    return "\n".join(["| Case | Truth | Who says | Would today's rule mark it? | Opus | Sonnet | Goes to | US$ |", "| --- | --- | --- | --- | --- | --- | --- | --- |", *rows, "", *models, f"- **Where they go:** {json.dumps(s['road'])}", f"- **Only the ones that today's rule would mark:** {json.dumps(score([x for x in results if x['today']])['road'])}", f"- **The bar:** {json.dumps(s['the bar'])}", f"- **Cost:** US$ {s['dollars']:.2f}"])
 
 
 def run(client, all_of_them: list[dict], limit: float, out: Path, get=check.fetch, lead_to=check.where_to) -> tuple[list[dict], str]:
@@ -85,7 +92,7 @@ def run(client, all_of_them: list[dict], limit: float, out: Path, get=check.fetc
     out.mkdir(parents=True, exist_ok=True)
     for c in all_of_them:
         texts, missing = dossier(c, get, lead_to)
-        x = {"id": c["lead"]["id"], "project": c["project"], "truth": c["truth"], "who": c["who"], "papers": [t for t in texts if t.startswith("http")], "missing": missing, "letters": sum(map(len, texts.values())), "answers": []}
+        x = {"id": c["lead"]["id"], "project": c["project"], "truth": c["truth"], "who": c["who"], "today": marks_today(c), "papers": [t for t in texts if t.startswith("http")], "missing": missing, "letters": sum(map(len, texts.values())), "answers": []}
         try:
             for model in check.MODELS:
                 x["answers"].append(check.ask(client, model, c["project"], texts, missing, purse))

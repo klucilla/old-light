@@ -1,0 +1,181 @@
+"""Twelve cases with a known answer, to test the check that the AI makes: hunts/ai-key.json.
+
+    uv run python -m planets.ai_key --list    # who can be drawn, without drawing
+    uv run python -m planets.ai_key           # draws and writes the file
+
+Each case looks like a lead of the daily search, made by the same functions, from the tables of 27 December 2026 in raw/.
+The rule, written before the first draw:
+
+- **Alarms, not leads.** Most of these places are smaller than the 9.7 times that the daily search asks. They are flags of hunts
+  1 and 2 with the words of a lead, because only those have an answer that is known.
+- **Real:** rows of Exoplanet.eu that the catalog corrected or explained after our notice. At most 2 with the wobble of the star,
+  and 1 with radii of the Sun. Left out: K2-168, too small to be a flag, and 11 of the 17 rows with the wobble of the star. The page
+  of those 11 cites their paper with an address that opens another paper, so nobody could check them from the link.
+- **Not real:** alarms that a paper explained, 1.5 times away or more, with the paper on arXiv and cited by the catalog for that
+  planet. At most 1 for each star and 1 for each reason. Left out: Kepler-62 c and Kepler-953 Ab, because the catalog does not cite
+  the paper, and every row where the paper only prints the number, or prints numbers that do not fit each other. There the
+  catalog is right and the number may still be wrong, so the case has no clean answer.
+- **One for each star and check,** the largest, as in the daily search. Nothing that the program itself explains.
+- **The draw:** the names in order, shuffled with the seed, and taken in that order while the limits allow, 6 of each kind. The 12 are
+  shuffled again. The draw is not repeated.
+- **Links:** only the paper that the number came from. A real lead also has the page of the catalog and up to 3 papers.
+"""
+
+import argparse
+import json
+import random
+import sys
+from collections import Counter
+from collections.abc import Iterable
+from typing import NamedTuple
+
+from planets import hunt, search, search_alarm
+from planets.search import Lead, Sky
+
+SEED = 20261229
+EACH = 6
+FILE = hunt.OUT / "ai-key.json"
+REAL, NOT_REAL = "real", "not real"
+PAGE = "https://exoplanet.eu/catalog/"
+NASA = "https://exoplanetarchive.ipac.caltech.edu/overview/"
+MOST = {"wobble": 2, "solar radii": 1}  # of one group. Any other group: 1
+
+
+class Row(NamedTuple):
+    truth: str
+    planet: str
+    star: str
+    check: str
+    group: str  # the reason
+    paper: str  # on arXiv
+    who: str
+    url: str
+    proof: str
+    catalog: str = "EU"
+
+    @property
+    def id(self) -> str:
+        return Lead("far", self.check, ((self.catalog, self.planet),), self.star, 1, 1, 0).id
+
+
+def corrected(planet: str, star: str, check: str, group: str, paper: str, page: str, proof: str) -> Row:
+    return Row(REAL, planet, star, check, group, paper, "outside", f"{PAGE}{page}/", proof)
+
+
+def wobble(planet: str, star: str, paper: str, page: str, mas: str) -> Row:
+    return corrected(planet, star, "angle", "wobble", paper, page, f"After our notice the catalog took the number out of the column. In the paper {mas} mas is the wobble of the star, not the orbit of the planet.")
+
+
+def suns(planet: str, star: str, page: str) -> Row:
+    return corrected(planet, star, "orbit", "solar radii", "1907.08244", page, "After our notice the page of the catalog has a note with the cause: the orbit was worked out from a column of the paper that is in radii of the Sun, not of the star.")
+
+
+def explained(planet: str, star: str, check: str, group: str, paper: str, proof: str, catalog: str = "EU") -> Row:
+    return Row(NOT_REAL, planet, star, check, group, paper, "this project", f"https://arxiv.org/abs/{paper}", proof, catalog)
+
+
+def limit(planet: str, star: str, paper: str, nasa: str, who: str) -> Row:
+    return Row(NOT_REAL, planet, star, "too-dense", "limit", paper, "outside", f"{NASA}{nasa}", f"The mass is an upper limit in {who}, and NASA has the same number marked as a limit. So it says nothing about the density.")
+
+
+ROWS = (
+    corrected("TOI-2379 b", "TOI-2379", "mass", "10 m/s", "2409.01239", "toi_2379_b--10714", "After our notice the catalog changed the speed of the star from 10002 to 1002.5 m/s, the number of the paper."),
+    corrected("TOI-402 Ab", "TOI-402 A", "temperature", "3109 K", "1903.05419", "toi_402_ab--7046", "After our notice the catalog changed the temperature from 3109 to 1006 K, the number of the paper."),
+    corrected("HIP 41378 b", "HIP 41378", "too-dense", "0.054", "2502.04436", "hip_41378_b--3974", "After our notice the catalog changed the size from 0.054 to 0.232 Jupiter radii, the number of the paper."),
+    corrected("K2-309 Ac", "K2-309 A", "too-dense", "0.0428", "2111.08660", "k2_309_ac--7200", "After our notice the catalog changed the size from 0.0428 to 0.4505 Jupiter radii, the number of the paper."),
+    wobble("2MASS J2057+1406 b", "2MASS J2057+1406", "2606.29001", "2mass_j2057_1406_b--12362", "0.37"),
+    wobble("HIP 105707 b", "HIP 105707", "2606.29001", "hip_105707_b--12363", "0.91"),
+    wobble("TYC 198-493-1 b", "TYC 198-493-1", "2606.29001", "tyc_198_493_1_b--12364", "1.22"),
+    wobble("HIP 60865 b", "HIP 60865", "2606.29001", "hip_60865_b--12365", "0.98"),
+    wobble("TYC 4998-437-1 b", "TYC 4998-437-1", "2606.29001", "tyc_4998_437_1_b--8999", "0.4"),
+    wobble("HD 30246 b", "HD 30246", "2609.08590", "hd_30246_b--9421", "1.6"),
+    suns("K2-43 b", "K2-43", "k2_43_b--7312"),
+    suns("K2-43 c", "K2-43", "k2_43_c--7313"),
+    suns("K2-198 b", "K2-198", "k2_198_b--7316"),
+    suns("K2-198 c", "K2-198", "k2_198_c--7317"),
+    suns("K2-198 d", "K2-198", "k2_198_d--7318"),
+    explained("RIK 72 b", "RIK 72", "temperature", "own heat", "1901.05532", "The paper measures 2722 K in the light of the brown dwarf itself. It is young and gives off its own heat, so the star does not set its temperature."),
+    limit("Kepler-37 c", "Kepler-37", "1401.4195", "Kepler-37%20c", "Marcy et al. 2014"),
+    limit("Kepler-20 Af", "Kepler-20 A", "1112.4550", "Kepler-20%20f", "Fressin et al. 2012"),
+    limit("Kepler-408 b", "Kepler-408", "1401.4195", "Kepler-408%20b", "Marcy et al. 2014"),
+    explained("Kepler-54 Ac", "Kepler-54 A", "too-dense", "limit", "1208.3499", "The mass is the largest one that the paper allows, in its Table 4, and not a measure. So it says nothing about the density."),
+    explained("HD 22946 b", "HD 22946", "mass", "limit", "2306.04468", "The speed of the star is an upper limit in the paper, and the mass in the row is an estimate from the size. The two are not measures of one thing."),
+    explained("HD 22946 d", "HD 22946", "mass", "limit", "2306.04468", "The speed of the star is an upper limit in the paper, and the mass in the row is an estimate from the size. The two are not measures of one thing."),
+    explained("GJ 229 Ba", "GJ 229", "mass", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
+    explained("GJ 229 Bb", "GJ 229", "orbit", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
+    explained("HD 97334 C", "HD 97334", "orbit", "another body", "1406.1184", "The two brown dwarfs go around each other, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
+    explained("E-592049", "E-592049", "gravity", "model", "2611.34388", "In the paper the gravity comes from the light, and the mass and the size from a model of how brown dwarfs cool. The two ways are apart in the paper itself, and the catalog copied both well."),
+    explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the gravity comes from the light, and the mass and the size from a model of how planets cool. The catalog copied both well."),
+    explained("Kepler-210 b", "Kepler-210", "orbit-in-stars", "spots", "1403.3238", "The paper has this number from the shape of the shadow, says that it does not agree with the law of Kepler, and gives the spots of the star as the cause.", "NASA"),
+    explained("Kepler-210 c", "Kepler-210", "orbit-in-stars", "spots", "1403.3238", "The paper has this number from the shape of the shadow, says that it does not agree with the law of Kepler, and gives the spots of the star as the cause.", "NASA"),
+    explained("HAT-P-26 b", "HAT-P-26", "temperature", "heat of the air", "2303.03610", "The paper reads 590 K in the light that crosses the air of the planet. It is not the average heat that comes from the star."),
+)  # fmt: skip
+
+
+def eligible(sky: Sky, papers) -> dict[str, tuple[Row, Lead]]:
+    """One for each star and check, the largest, and only what is still a flag that the program does not explain."""
+    out = {}
+    for row in ROWS:
+        p = sky.find(row.catalog, row.planet)
+        r = next(hunt.run(c, p, sky.typical[row.catalog]) for c in search.CHECKS if c.name == row.check and hunt.ready(c, p))
+        lead = Lead("far", row.check, ((row.catalog, row.planet),), p.star, r.listed, r.expected, search.strength(r.r, r.sigma), search.uses(r))
+        assert lead.id == row.id and r.flag and lead.times >= 1.5 - (row.truth == REAL), (row.planet, p.star, lead.times)
+        assert not search.explained(lead, sky, papers), row.planet
+        if row.id not in out or lead.times > out[row.id][1].times:
+            out[row.id] = row, lead
+    return out
+
+
+def draw(rows: Iterable[Row], rng: random.Random) -> list[str]:
+    """Names in order, shuffled, and taken while the limits allow. Real first, and then all together in a new order."""
+    kept = []
+    for truth in (REAL, NOT_REAL):
+        some = {r.id: r for r in rows if r.truth == truth}
+        names = sorted(some)
+        rng.shuffle(names)
+        groups, stars = Counter(), Counter()
+        taken = []
+        for name in names:
+            r = some[name]
+            if len(taken) < EACH and groups[r.group] < MOST.get(r.group, 1) and not stars[r.star]:
+                taken.append(name)
+                groups[r.group] += 1
+                stars[r.star] += 1
+        kept += taken
+    rng.shuffle(kept)
+    return kept
+
+
+def case(row: Row, lead: Lead, sky: Sky) -> dict:
+    return {
+        "lead": {"id": lead.id, "what": search.words(lead), "numbers": lead.numbers, "links": [f"https://arxiv.org/abs/{row.paper}"]},
+        "again": {"passes": True, "numbers": lead.numbers, "data": search.data(lead, sky)},
+        "rule": search.RULE,
+        "truth": row.truth, "who": row.who, "proof": row.proof, "url": row.url,
+    }  # fmt: skip
+
+
+def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
+    a = argparse.ArgumentParser(description="Twelve cases with a known answer.")
+    a.add_argument("--list", action="store_true")
+    a = a.parse_args()
+    planets = {c: list({p.name: p for p in search.READ[c][1](search_alarm.disk(search_alarm.FILES[c]))}.values()) for c in search.ORDER}
+    sky = Sky(planets)
+    pool = eligible(sky, search_alarm.Papers())
+    if a.list:
+        for name, (row, lead) in sorted(pool.items(), key=lambda x: (x[1][0].truth, x[0])):
+            print(f"{row.truth:8} {name:32} {row.group:16} {lead.times:7.2f} times {lead.sigma:6.1f} sigma")
+        return
+    names = draw([row for row, _ in pool.values()], random.Random(SEED))
+    out = {
+        "seed": SEED,
+        "eligible": {t: sorted(n for n, (row, _) in pool.items() if row.truth == t) for t in (REAL, NOT_REAL)},
+        "cases": [case(*pool[n], sky) for n in names],
+    }
+    FILE.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(names)} cases: {dict(Counter(pool[n][0].truth for n in names))}")
+
+
+if __name__ == "__main__":
+    main()

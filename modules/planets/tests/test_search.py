@@ -237,6 +237,8 @@ def test_what_is_ours_is_known_by_cell():
 
 def test_every_check_has_words():
     assert {c.name for c in search.CHECKS} | set(hunt.COMPARED) <= set(search.NOUNS)
+    assert {c.name for c in search.CHECKS} == set(search.SUMS)
+    assert {n for c in search.CHECKS for n in c.needs} | set(hunt.COMPARED) | {"e"} <= set(search.SAID)
 
 
 def test_links_are_only_simple_addresses():
@@ -249,10 +251,13 @@ def test_the_same_lead_measured_again(world):
     world.put("Fresh b", "EU", k=0.0284)
     lead = world.day("2026-12-31")[1]["leads"][0]
     again = search.again(lead["id"], world.state, world.get)
-    assert again["numbers"] == lead["numbers"] and again["rings"]
+    assert again["numbers"] == lead["numbers"] and again["passes"]
+    assert again["data"][-1]["value"] == lead["numbers"]["expected"] and all(set(x) == {"name", "value", "unit", "source"} for x in again["data"])
+    assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 0.0284
     world.rows["EU"]["Fresh b"]["k"] = 28.4  # the catalog fixed it
     again = search.again(lead["id"], world.state, world.get)
-    assert set(again["numbers"]) == set(lead["numbers"]) and not again["rings"]
+    assert set(again["numbers"]) == set(lead["numbers"]) and not again["passes"]
+    assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 28.4
     with pytest.raises(Down):
         search.again("nothing", world.state, world.get)
 

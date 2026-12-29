@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "strange-ground",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2015-06-06",
+   "phrase": {
+    "en": "On the edge of a round grey world, something stood up.",
+    "pt": "Na beirada de um mundo redondo e cinza, tinha uma coisa em pé."
+   },
+   "alt": {
+    "en": "The curved edge of a grey world, with a small bright peak near the top",
+    "pt": "A beirada curva de um mundo cinza, com um pico pequeno e claro perto do alto"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA19574",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2015-08-19",
+   "phrase": {
+    "en": "It was a mountain, with nothing like it around.",
+    "pt": "Era um monte, sem nenhum outro igual por perto."
+   },
+   "alt": {
+    "en": "A mountain seen from above, with shining white stripes on its side, beside a round hole",
+    "pt": "Um monte visto de cima, com riscos brancos e brilhantes na encosta, ao lado de um buraco redondo"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA19631",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2015-12",
+   "phrase": {
+    "en": "From lower down, you can see the slopes, one dark and one bright.",
+    "pt": "De mais baixo, dá para ver as encostas, uma escura e uma clara."
+   },
+   "alt": {
+    "en": "The same mountain in more detail, between a large round hole and a plain with small holes",
+    "pt": "O mesmo monte com mais detalhe, entre um buraco grande e redondo e uma planície com buraquinhos"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA20348",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who made this mountain, all alone?",
+  "pt": "Quem fez este monte sozinho?"
+ },
+ "how": [
+  {
+   "en": "Probably a volcano of ice. Instead of fire, something cold and salty came up from below, piled up and froze. There is salt on its slopes to this day.",
+   "pt": "Provavelmente um vulcão de gelo. No lugar do fogo, uma coisa fria e salgada subiu lá de baixo, foi se amontoando e congelou. Até hoje tem sal nas encostas."
+  },
+  {
+   "en": "The mountain is called Ahuna Mons. It is about 4 kilometres high and 20 kilometres wide. It is on Ceres, the largest world between Mars and Jupiter.",
+   "pt": "O monte se chama Ahuna Mons. Tem uns 4 quilômetros de altura e 20 de largura. Fica em Ceres, o maior mundo entre Marte e Júpiter."
+  },
+  {
+   "en": "The photos are from the Dawn spacecraft, of NASA. The last one joins several photos taken in December 2015. We only cut the photos and changed their size.",
+   "pt": "As fotos são da nave Dawn, da NASA. A última junta várias fotos tiradas em dezembro de 2015. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

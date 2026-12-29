@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "crash-of-stars",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2013-06-13",
+   "phrase": {
+    "en": "Something happened in the galaxy inside the square.",
+    "pt": "Alguma coisa aconteceu na galáxia dentro do quadrado."
+   },
+   "alt": {
+    "en": "A dark sky with a few small galaxies. A thin square marks one of them, in the middle.",
+    "pt": "Um céu escuro com poucas galáxias pequenas. Um quadrado fino marca uma delas, no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1329a/",
+    "credit": "NASA, ESA, N. Tanvir (University of Leicester), A. Fruchter (STScI), and A. Levan (University of Warwick) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2013-06-13",
+   "phrase": {
+    "en": "The arrow shows a red glow on its edge.",
+    "pt": "A seta mostra um brilho vermelho na beirada dela."
+   },
+   "alt": {
+    "en": "The galaxy up close, white and orange with a blue edge. An arrow points to a red spot.",
+    "pt": "A galáxia de perto, branca e laranja com a beirada azul. Uma seta aponta para uma mancha vermelha."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1329a/",
+    "credit": "NASA, ESA, N. Tanvir (University of Leicester), A. Fruchter (STScI), and A. Levan (University of Warwick) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2013-07-03",
+   "phrase": {
+    "en": "Three weeks later, the glow is gone.",
+    "pt": "Três semanas depois, o brilho sumiu."
+   },
+   "alt": {
+    "en": "The same galaxy. The arrow now points to a place without the red spot.",
+    "pt": "A mesma galáxia. A seta agora aponta para um lugar sem a mancha vermelha."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1329a/",
+    "credit": "NASA, ESA, N. Tanvir (University of Leicester), A. Fruchter (STScI), and A. Levan (University of Warwick) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What was this glow that lasted so little?",
+  "pt": "O que era este brilho que durou tão pouco?"
+ },
+ "how": [
+  {
+   "en": "Probably two very small and very heavy dead stars that crashed into each other. First came a flash of invisible light, which lasts a few seconds at most. Hubble went to see what was left, and caught this red glow, which was already going out.",
+   "pt": "Provavelmente duas estrelas mortas, muito pequenas e muito pesadas, que bateram uma na outra. Primeiro veio um clarão de luz invisível, que dura no máximo alguns segundos. O Hubble foi ver o que sobrou, e pegou este brilho vermelho, que já estava se apagando."
+  },
+  {
+   "en": "The astronomers call it a kilonova, because it shines about 1,000 times more than a nova, a much smaller explosion. Even so, it is far weaker than the explosion of a giant star. It was a new kind of explosion for the astronomers.",
+   "pt": "Os astrônomos chamam isso de quilonova, porque brilha umas mil vezes mais que uma nova, uma explosão bem menor. Mesmo assim, é muito mais fraca que a explosão de uma estrela gigante. Era um tipo novo de explosão para os astrônomos."
+  },
+  {
+   "en": "The flash is GRB 130603B, of 3 June 2013. The photos were made on purpose to look for the glow, on 13 June and 3 July.",
+   "pt": "O clarão é o GRB 130603B, de 3 de junho de 2013. As fotos foram feitas de propósito para procurar o brilho, em 13 de junho e em 3 de julho."
+  },
+  {
+   "en": "The three are pieces of one picture. The square and the arrows come from the original. The picture gives the day of the two close views, and we gave the first piece the day of the earliest one. The colors include light that our eyes cannot see. We cut the pieces and made them smaller.",
+   "pt": "As três são pedaços de uma imagem só. O quadrado e as setas já vêm no original. A imagem dá o dia das duas vistas de perto, e demos ao primeiro pedaço o dia da mais antiga. As cores incluem uma luz que os nossos olhos não veem. Nós cortamos e diminuímos os pedaços."
+  }
+ ]
+}

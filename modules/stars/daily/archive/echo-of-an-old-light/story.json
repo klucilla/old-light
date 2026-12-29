@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "trick-of-light",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2024-08-19",
+   "phrase": {
+    "en": "In August, the red threads were at the top.",
+    "pt": "Em agosto, os fios vermelhos estavam em cima."
+   },
+   "alt": {
+    "en": "A dark sky with stars, and a wide band of thin red threads, like the lines of wood, in the upper half.",
+    "pt": "Um céu escuro com estrelas e uma faixa larga de fios finos e vermelhos, como os veios da madeira, na metade de cima."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-light-echoes-nircam-images/",
+    "credit": "NASA, ESA, CSA, STScI, Jacob Jencson (Caltech/IPAC)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-09-16",
+   "phrase": {
+    "en": "Four weeks later, they had moved to the middle.",
+    "pt": "Quatro semanas depois, tinham ido para o meio."
+   },
+   "alt": {
+    "en": "The same piece of sky, with the band of red threads now across the middle.",
+    "pt": "O mesmo pedaço de céu, com a faixa de fios vermelhos agora no meio."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-light-echoes-nircam-images/",
+    "credit": "NASA, ESA, CSA, STScI, Jacob Jencson (Caltech/IPAC)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-09-30",
+   "phrase": {
+    "en": "Two more weeks, and they were almost out of the photo!",
+    "pt": "Mais duas semanas, e já estavam quase saindo da foto!"
+   },
+   "alt": {
+    "en": "The same piece of sky, with the red threads now down at the lower edge.",
+    "pt": "O mesmo pedaço de céu, com os fios vermelhos agora lá embaixo, na beirada."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://science.nasa.gov/asset/webb/cassiopeia-a-light-echoes-nircam-images/",
+    "credit": "NASA, ESA, CSA, STScI, Jacob Jencson (Caltech/IPAC)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Can you see light walking?",
+  "pt": "Dá para ver a luz andando?"
+ },
+ "how": [
+  {
+   "en": "Here you can! A star exploded far away and gave a very strong flash. The flash reached the Earth some 350 years ago. But part of that light went another way, and only now is it passing through a cloud of dust. Where it passes, the dust gets warm and shines. Then it goes on, and the dust goes dark again.",
+   "pt": "Aqui dá! Uma estrela explodiu bem longe e soltou um clarão muito forte. O clarão chegou à Terra há uns 350 anos. Mas um pedaço daquela luz foi por outro caminho, e só agora está passando por uma nuvem de poeira. Por onde ela passa, a poeira esquenta e brilha. Depois a luz segue, e a poeira se apaga de novo."
+  },
+  {
+   "en": "So the threads are not flying. The dust stays still, and it is the light that walks, like a torch moving over a curtain. The astronomers call it a light echo. The star that exploded left a cloud called Cassiopeia A, about 11,000 light-years from here.",
+   "pt": "Então os fios não estão voando. A poeira fica parada, e quem anda é a luz, como uma lanterna passando por uma cortina. Os astrônomos chamam isso de eco de luz. A estrela que explodiu deixou uma nuvem chamada Cassiopeia A, a uns 11.000 anos-luz daqui."
+  },
+  {
+   "en": "The three photos are from the Webb telescope, of 19 August, 16 September and 30 September 2024. Webb sees heat, which our eyes do not see, and the team chose the colours. The three came together in one picture, and we cut one side of each. The first is turned a little.",
+   "pt": "As três fotos são do telescópio Webb, de 19 de agosto, 16 de setembro e 30 de setembro de 2024. O Webb vê calor, que o nosso olho não vê, e a equipe escolheu as cores. As três vieram juntas numa imagem só, e cortamos um lado de cada uma. A primeira está um pouquinho girada."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/missions/webb/nasas-webb-reveals-intricate-layers-of-interstellar-dust-gas/ and https://science.nasa.gov/asset/webb/cassiopeia-a-light-echoes-nircam-images/",
+   "pt": "Para ler mais: https://science.nasa.gov/missions/webb/nasas-webb-reveals-intricate-layers-of-interstellar-dust-gas/ e https://science.nasa.gov/asset/webb/cassiopeia-a-light-echoes-nircam-images/"
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "trick-of-light",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1942-11-14",
+   "phrase": {
+    "en": "In 1942, there was a star with a blurred edge.",
+    "pt": "Em 1942, havia uma estrela de borda borrada."
+   },
+   "alt": {
+    "en": "An old photo in black and white: a big white dot with a faint blur around it, among small stars.",
+    "pt": "Uma foto antiga em preto e branco: um ponto branco e grande, com um borrão fraquinho em volta, entre estrelinhas."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a23495",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2007-01-27",
+   "phrase": {
+    "en": "In colour, the blur turned out to be a cloud.",
+    "pt": "Em cores, o borrão virou uma nuvem."
+   },
+   "alt": {
+    "en": "A star with a lilac cloud around it, crossed from top to bottom by a black line.",
+    "pt": "Uma estrela com uma nuvem lilás em volta, cortada de cima a baixo por uma linha preta."
+   },
+   "source": {
+    "name": "ESO, New Technology Telescope",
+    "url": "https://www.eso.org/public/images/eso0805a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2010-03-26",
+   "phrase": {
+    "en": "Hubble saw the fog, curl by curl.",
+    "pt": "O Hubble viu a neblina, cachinho por cachinho."
+   },
+   "alt": {
+    "en": "A very bright star in the middle of curls of brown, white and blue dust, like smoke lit by a lamp.",
+    "pt": "Uma estrela muito forte no meio de cachos de poeira marrom, branca e azul, como fumaça iluminada por uma lâmpada."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1323a/",
+    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration Acknowledgment: H. Bond (STScI and Penn State University) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned on a lamp in this fog?",
+  "pt": "Quem acendeu uma lâmpada nesta neblina?"
+ },
+ "how": [
+  {
+   "en": "A star, and it does not stop playing with the switch. When it is strongest, it shines almost five times more than when it is weakest. Then it fades, and it starts again every 40 days or so. The fog around it is dust, and it only shines because the star lights it.",
+   "pt": "Uma estrela, e ela não para de mexer no interruptor. Quando está mais forte, brilha quase cinco vezes mais do que quando está mais fraca. Depois enfraquece, e recomeça a cada 40 dias, mais ou menos. A neblina em volta é poeira, e só brilha porque a estrela ilumina."
+  },
+  {
+   "en": "When the star gets stronger, the fog does not light up all at once. First the near dust, then the far dust, because light takes time to get there. It is like an echo, but made of light. With this echo the astronomers measured how far the star is: about 6,500 light-years. Its name is RS Puppis.",
+   "pt": "Quando a estrela fica mais forte, a neblina não acende toda de uma vez. Primeiro acende a poeira de perto, depois a de longe, porque a luz demora para chegar lá. É como um eco, só que de luz. Com esse eco, os astrônomos mediram a distância da estrela: uns 6.500 anos-luz. O nome dela é RS Puppis."
+  },
+  {
+   "en": "The first photo is a glass plate from Harvard, of 14 November 1942, exposed for three hours. The second is from the New Technology Telescope, in Chile, of 27 January 2007. The black line in it is a gap between two pieces of the camera, not something in the sky. The last one is from the Hubble telescope, of 26 March 2010. The cross on the star is made by the telescope. We cut the last two.",
+   "pt": "A primeira foto é uma chapa de vidro de Harvard, de 14 de novembro de 1942, com três horas de luz. A segunda é do New Technology Telescope, no Chile, de 27 de janeiro de 2007. A linha preta nela é um vão entre dois pedaços da câmera, e não uma coisa do céu. A última é do telescópio Hubble, de 26 de março de 2010. A cruz em cima da estrela é feita pelo telescópio. Cortamos as duas últimas."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1323/ and https://www.eso.org/public/news/eso0805/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1323/ e https://www.eso.org/public/news/eso0805/"
+  }
+ ]
+}

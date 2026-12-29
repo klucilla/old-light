@@ -44,3 +44,13 @@ def test_a_photo_full_of_detail_gets_smaller_until_it_fits():
     body = shelf.webp(Image.effect_noise((1000, 1000), 90).convert("RGB"))
     with Image.open(io.BytesIO(body)) as photo:
         assert len(body) <= shelf.LIGHT and 400 <= photo.width < 1000
+
+
+def test_a_turned_piece_keeps_the_ring_on_its_point():
+    photo = Image.new("RGB", (900, 900))
+    photo.paste((255, 255, 255), (598, 448, 603, 453))  # 150 to the right of the middle of the piece
+    out = shelf.cut(photo, {"box": [210, 210, 690, 690], "turn": 90, "ring": [600, 450, 20]})
+    assert out.getpixel((240, 90)) == (255, 255, 255)  # a quarter of a turn against the clock: it is now above the middle
+    assert out.getpixel((260, 90)) == (255, 196, 92)
+    with pytest.raises(ValueError):
+        shelf.cut(photo, {"box": [0, 0, 480, 480], "turn": 45})

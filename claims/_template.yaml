@@ -21,3 +21,8 @@ could_be_wrong:
 #     rows: 17
 #     of: 18
 #     which: Which rows, and what changed in them. What is still open goes to `could_be_wrong`
+# Only while something speaks against it and it is not settled: another measurement did not confirm it, or an older record turned up.
+# The home page then shows the next finding of the list. A weak candidate and a finding that fell are never there, and need no line:
+# not_on_home:
+#   date: 2026-12-30
+#   why: The photometry service of ZTF does not show the star in the same photos

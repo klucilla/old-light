@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, resolve } from 'node:path';
 import type { Plugin } from 'vite';
-import { bestHtml, count, findingHtml, linkOf as linkOfFinding, lastSearch, listHtml, pathOf, readClaims, readFindings, type Claim, type Finding } from './findings.ts';
+import { bestHtml, bestOf, count, findingHtml, linkOf as linkOfFinding, lastSearch, listHtml, pathOf, readClaims, readFindings, type Claim, type Finding } from './findings.ts';
 import { footHtml, onwardHtml, REPO, shareHtml, SITE as ROOT, type Link } from './src/shared/blocks.ts';
 import type { Example, ModuleContent, Seal, Text } from './src/shared/types';
 import { nightLink, type Night } from './src/today/night.ts';
@@ -200,7 +200,7 @@ function home(): string {
     en: 'Every scene uses original photos or measurements. When part of it is drawn, a note on the picture says so. The button "How do we know?" tells where the data comes from and how it could be wrong.',
     pt: 'Todas as cenas usam fotos ou medidas originais. Quando uma parte é desenho, um aviso na imagem diz isso. O botão "Como sabemos?" conta de onde vêm os dados e como eles podem estar errados.',
   };
-  const [best] = readFindings(claims);
+  const best = bestOf(readFindings(claims));
   const today = readToday();
   const [first, ...others] = today?.stories ?? [];
   const also = !today ? [] : [...others.map((x) => storyLink(x, '/daily/', today.day)), ...(today.night ? [nightLink(today.night)] : [])];

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { count, lastSearch, readClaims, readFindings, readOutbox, robotHtml, standing, type Claim, type Message } from '../../findings';
+import { bestHtml, bestOf, count, lastSearch, readClaims, readFindings, readOutbox, robotHtml, standing, type Claim, type Finding, type Message } from '../../findings';
 import { aboutHtml } from '../../pages';
 
 const site = resolve(import.meta.dirname, '../..'), repo = resolve(site, '..');
@@ -31,6 +31,29 @@ describe('the four steps', () => {
   });
   it('count what stands, and not what fell', () => {
     expect(count([claim('a'), claim('b', { status: 'withdrawn' }), claim('c', { confirmed_by: [{ who: 'X', url: 'https://example.org' }] })])).toEqual({ all: 2, confirmed: 1, waiting: 1 });
+  });
+});
+
+describe('the finding on the home page', () => {
+  const one = (name: string, more: Partial<Finding> = {}): Finding => ({ ...cards[0]!, name, weak: false, fallen: false, held: false, ...more });
+  it('is the first one that has nothing against it', () => {
+    expect(bestOf([one('a'), one('b')])?.name).toBe('a');
+    expect(bestOf([one('a', { held: true }), one('b', { fallen: true }), one('c', { weak: true }), one('d')])?.name).toBe('d');
+    expect(bestOf([one('a', { weak: true })])).toBeUndefined(); // a weak candidate never goes there, not even when it is alone
+  });
+  it('comes from the files in claims/', () => {
+    const swap = (id: string, more: Partial<Claim>) => bestOf(readFindings(claims.map((c) => (c.id === id ? { ...c, ...more } : c))));
+    const now = bestOf(readFindings(claims))!, id = now.claims[0]!;
+    expect(now.weak || now.held || now.fallen).toBe(false);
+    for (const against of [{ not_on_home: { date: '2026-12-30', why: 'x' } }, { status: 'withdrawn' }, { claim: 'Weak candidate. x' }] as Partial<Claim>[]) expect(swap(id, against)?.name).not.toBe(now.name);
+  });
+  it('says that nobody outside has confirmed it, until somebody does', () => {
+    const n = { all: 2, confirmed: 0, waiting: 2 }, steps = { found: 1, checked: 1, told: 0, confirmed: 0 };
+    const said = bestHtml(one('a', { steps }), n);
+    expect(said).toContain('Ainda falta alguém de fora confirmar.');
+    expect(said).toContain('Nobody outside the project has confirmed it yet.');
+    expect(said.indexOf('class="yet"')).toBeGreaterThan(said.indexOf('</h2>'));
+    expect(bestHtml(one('a', { steps: { ...steps, confirmed: 1 } }), n)).not.toContain('class="yet"');
   });
 });
 

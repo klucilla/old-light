@@ -70,7 +70,7 @@ Regras:
 - Até 10 minutos. No máximo **2 conexões por site**, com pausa entre os pedidos, e `User-Agent` com o endereço do projeto e sem e-mail.
 - Testes em `modules/<pasta>/tests/`, com respostas pequenas guardadas. O teste não usa a internet.
 - Repetir o mesmo dia com o mesmo `--state` dá a mesma história.
-- **Procurar algo novo é caçada.** O coletor que usa a etiqueta `lead` tem antes um arquivo em `modules/<pasta>/hunts/` com a regra, o corte e o alarme falso medido, com commit antes da primeira busca. O robô não mexe no placar nem em `claims/`.
+- **Procurar algo novo é caçada.** O coletor que usa a etiqueta `lead` tem antes um arquivo em `modules/<pasta>/hunts/` com a regra, o corte e o alarme falso medido, com commit antes da primeira busca. O robô não mexe no placar nem em `claims/`. A busca de todo dia, que roda depois das histórias, tem contrato próprio: [daily-search.md](daily-search.md).
 - **A fila do "Adote" fica fechada.** Pedaço de céu que entra ou pode entrar nela não aparece em história, em captura nem em teste. O primeiro olhar é do visitante.
 - **Noite do ZTF:** as fotos abrem 60 dias depois, na mesma hora em que foram tiradas. A noite só está inteira depois das 14 h UTC. Antes disso, use a noite anterior. Noite nublada tem poucas fotos: diga isso, e não finja uma noite cheia.
 - O ZTF e o Rubin entram pela mesma porta: o código que pede o alerta fica em uma função só, com o nome da câmera como parâmetro.

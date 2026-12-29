@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "new-light-in-a-galaxy",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1985-05-15",
+   "phrase": {
+    "en": "A small and quiet galaxy. Nothing in it calls for attention.",
+    "pt": "Uma galáxia pequena e quieta. Nada nela chama a atenção."
+   },
+   "alt": {
+    "en": "Old gray photo: a small blurry galaxy among a few stars.",
+    "pt": "Foto antiga, em cinza: uma galáxia pequena e borrada entre algumas estrelas."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso9847b/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1998-05-04",
+   "phrase": {
+    "en": "The arrow shows what lit up on its arm: a star that had exploded.",
+    "pt": "A seta mostra o que se acendeu no braço dela: uma estrela que explodiu."
+   },
+   "alt": {
+    "en": "The same galaxy, faint and bluish. An arrow points to a very bright blue star at its edge.",
+    "pt": "A mesma galáxia, fraca e azulada. Uma seta aponta uma estrela azul muito brilhante na beira."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso9847a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2000-06-12",
+   "phrase": {
+    "en": "Two years later, only a faint dot was left inside the ring.",
+    "pt": "Dois anos depois, só restava um ponto fraco dentro do anel."
+   },
+   "alt": {
+    "en": "The galaxy seen in detail, in gray, with thousands of tiny dots. A yellow ring marks one group of them.",
+    "pt": "A galáxia vista em detalhe, em cinza, com milhares de pontinhos. Um anel amarelo marca um grupo deles."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0003b/",
+    "credit": "ESA, Stephen Holland (Danish Centre for Astrophysics with the HST), Jens Hjorth, Johan Fynbo (University of Copenhagen) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, turned and made smaller, with a ring drawn by us)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who sent a flash that no eye can see?",
+  "pt": "Quem mandou um clarão que nenhum olho vê?"
+ },
+ "how": [
+  {
+   "en": "Everything points to this star. On 25 April 1998, a satellite felt a short flash of gamma rays, a light that our eyes do not see. Telescopes in Chile photographed that piece of sky right away, to compare with older photos.",
+   "pt": "Tudo aponta para esta estrela. Em 25 de abril de 1998, um satélite sentiu um clarão curto de raios gama, uma luz que os nossos olhos não veem. Telescópios no Chile fotografaram logo aquele pedaço de céu, para comparar com fotos mais antigas."
+  },
+  {
+   "en": "There was a new star on the arm of a small galaxy. It was an explosion stronger than almost all the others seen until then. Two things so rare, at the same place and at the same time, could hardly be a coincidence.",
+   "pt": "Havia uma estrela nova no braço de uma galáxia pequena. Era uma explosão mais forte que quase todas as outras vistas até então. Duas coisas tão raras, no mesmo lugar e na mesma hora, dificilmente seriam coincidência."
+  },
+  {
+   "en": "Until then, nobody knew what made those flashes. This was a strong clue that some of them come from giant stars that die. The galaxy is about 140 million light-years away, and the explosion is called SN 1998bw.",
+   "pt": "Até ali, ninguém sabia o que fazia esses clarões. Esta foi uma pista forte de que alguns vêm de estrelas gigantes que morrem. A galáxia fica a uns 140 milhões de anos-luz, e a explosão se chama SN 1998bw."
+  },
+  {
+   "en": "The arrow comes from the original. The third photo was made by Hubble: we turned it to match the others, and drew the yellow ring where a page of the same photo marks the place. The scientists who made it think that most of the light there is the end of the explosion, perhaps with some stars behind.",
+   "pt": "A seta já vem no original. A terceira foto foi feita pelo Hubble: nós giramos a foto para combinar com as outras e desenhamos o anel amarelo onde outra página da mesma foto marca o lugar. Os cientistas que a fizeram acham que a maior parte da luz ali é o fim da explosão, talvez com algumas estrelas atrás."
+  }
+ ]
+}

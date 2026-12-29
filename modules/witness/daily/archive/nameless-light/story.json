@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2006-01",
+   "phrase": {
+    "en": "Inside the ring there is nothing. Not even a faint star.",
+    "pt": "Dentro do anel não há nada. Nem uma estrela fraca."
+   },
+   "alt": {
+    "en": "A gray and grainy piece of sky with a few blurry spots. A yellow ring marks an empty place.",
+    "pt": "Um pedaço de céu cinza e granulado, com poucas manchas borradas. Um anel amarelo marca um lugar vazio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0904b/",
+    "credit": "NASA, ESA and K. Barbary (University of California, Berkeley) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2006-05-21",
+   "phrase": {
+    "en": "Four months later, a light shone there. Nobody knew what it was.",
+    "pt": "Quatro meses depois, uma luz brilhava ali. Ninguém sabia o que era."
+   },
+   "alt": {
+    "en": "The same piece of sky. A bright white dot shines in the middle.",
+    "pt": "O mesmo pedaço de céu. Um ponto branco e forte brilha no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0904c/",
+    "credit": "NASA, ESA and K. Barbary (University of California, Berkeley) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2006-05-21",
+   "phrase": {
+    "en": "Side by side: nothing, and then a light. After some months it went out.",
+    "pt": "Lado a lado: nada, e depois uma luz. Meses mais tarde, ela se apagou."
+   },
+   "alt": {
+    "en": "Two gray pieces of sky side by side. Blue marks show an empty place on the left and a white dot on the right.",
+    "pt": "Dois pedaços de céu cinza, lado a lado. Marcas azuis mostram um lugar vazio à esquerda e um ponto branco à direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo0904a/",
+    "credit": "NASA, ESA and K. Barbary (University of California, Berkeley) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this light that nobody recognized?",
+  "pt": "Que luz é esta que ninguém reconhecia?"
+ },
+ "how": [
+  {
+   "en": "For years, nobody could say. Hubble was looking for exploding stars in a group of galaxies, and on 21 February 2006 it found this light where there was nothing: no star, no galaxy. It grew for about 100 days and faded for about 100 more.",
+   "pt": "Durante anos, ninguém soube dizer. O Hubble procurava estrelas explodindo num grupo de galáxias, e em 21 de fevereiro de 2006 achou esta luz onde não havia nada: nem estrela, nem galáxia. Ela cresceu por uns 100 dias e se apagou em mais uns 100."
+  },
+  {
+   "en": "Its light, split into colors, did not look like any known explosion. People even thought of an asteroid falling on a dead star.",
+   "pt": "A luz dela, separada em cores, não se parecia com a de nenhuma explosão conhecida. Pensaram até num asteroide caindo numa estrela morta."
+  },
+  {
+   "en": "The answer came in 2011. Another team had seen four more lights of the same kind, and showed that they were all exploding stars, about 10 times brighter than the common ones. This one was among the first pieces of a new family. Its name is SCP 06F6.",
+   "pt": "A resposta saiu em 2011. Outra equipe tinha visto mais quatro luzes do mesmo tipo, e mostrou que todas eram estrelas explodindo, umas 10 vezes mais brilhantes que as comuns. Esta era uma das primeiras peças de uma família nova. O nome dela é SCP 06F6."
+  },
+  {
+   "en": "The first photo joins images from November 2005 to January 2006. The third one shows the first two together, with the marks and the dates of the original. We drew the yellow ring.",
+   "pt": "A primeira foto junta imagens de novembro de 2005 a janeiro de 2006. A terceira mostra as duas primeiras juntas, com as marcas e as datas do original. Nós desenhamos o anel amarelo."
+  }
+ ]
+}

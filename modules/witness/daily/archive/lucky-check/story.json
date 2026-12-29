@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2010",
+   "phrase": {
+    "en": "A galaxy already photographed many times. Someone was about to be lucky.",
+    "pt": "Uma galáxia já fotografada muitas vezes. Alguém estava para dar sorte."
+   },
+   "alt": {
+    "en": "A big spiral galaxy with a bright bar and two long blue arms, among stars.",
+    "pt": "Uma grande galáxia espiral, com uma barra brilhante e dois braços azuis compridos, entre estrelas."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1037a/",
+    "credit": "ESO/IDA/Danish 1.5 m/ R. Gendler, J-E. Ovaldsen, C. Thöne, and C. Feron. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller and turned)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2012-11-10",
+   "phrase": {
+    "en": "The ring shows a new star, right above the heart of the galaxy.",
+    "pt": "O anel mostra uma estrela nova, bem em cima do coração da galáxia."
+   },
+   "alt": {
+    "en": "The same galaxy, small and dark. A yellow ring marks a white star just above its center.",
+    "pt": "A mesma galáxia, pequena e escura. Um anel amarelo marca uma estrela branca logo acima do centro."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw1323a/",
+    "credit": "ESO/IRAP-CNRS-UPS/A.Klotz (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-08-13",
+   "phrase": {
+    "en": "Ten years later, it is gone. This is the heart of the same galaxy.",
+    "pt": "Dez anos depois, ela sumiu. Este é o coração da mesma galáxia."
+   },
+   "alt": {
+    "en": "The bright heart of a galaxy, with threads and bubbles of dust in blue and pink.",
+    "pt": "O coração brilhante de uma galáxia, com fios e bolhas de poeira em azul e rosa."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/weic2306e/",
+    "credit": "NASA, ESA, CSA, and J. Lee (NOIRLab), A. Pagan (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who stumbled on a new star in this galaxy?",
+  "pt": "Quem tropeçou numa estrela nova nesta galáxia?"
+ },
+ "how": [
+  {
+   "en": "The astronomer Alain Klotz, on 27 October 2012. The job of the day was another one: to measure the light of a faint star in a photo made by a small robot telescope in Chile. In the photo there was a dot that was not in the one of three days before.",
+   "pt": "Alain Klotz, que é da astronomia, em 27 de outubro de 2012. O trabalho do dia era outro: medir a luz de uma estrela fraca, numa foto feita por um telescópio robô pequeno, no Chile. Na foto havia um ponto que não estava na de três dias antes."
+  },
+  {
+   "en": "It was a star blowing up, caught when it was still very faint. Two weeks later it reached its strongest light. Put side by side with the Sun, it would look about 3 billion times brighter.",
+   "pt": "Era uma estrela explodindo, vista quando ainda estava muito fraca. Duas semanas depois ela chegou ao auge. Lado a lado com o Sol, pareceria umas 3 bilhões de vezes mais brilhante."
+  },
+  {
+   "en": "The robot has a mirror of only 25 centimeters. It was built to run after flashes of gamma rays, and it can start a photo in one second. The galaxy is NGC 1365, 60 million light-years away, and the explosion is called SN 2012fr.",
+   "pt": "O robô tem um espelho de só 25 centímetros. Ele foi feito para correr atrás de clarões de raios gama, e começa uma foto em um segundo. A galáxia é a NGC 1365, a 60 milhões de anos-luz, e a explosão se chama SN 2012fr."
+  },
+  {
+   "en": "The page of the first photo does not give the date: 2010 is the year when it was published. We turned it to match the second one, and drew the yellow ring. The third shows only the middle of the galaxy, in infrared, with colors chosen later. Its day is in the public archive of the telescope.",
+   "pt": "A página da primeira foto não diz a data: 2010 é o ano em que ela foi publicada. Nós giramos a foto para combinar com a segunda, e desenhamos o anel amarelo. A terceira mostra só o meio da galáxia, em infravermelho, com cores escolhidas depois. O dia dela está no arquivo público do telescópio."
+  }
+ ]
+}

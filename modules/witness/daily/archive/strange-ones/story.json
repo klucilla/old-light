@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "photo-that-waited",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2026-01",
+   "phrase": {
+    "en": "A ring with a hole in the middle. It is a whole galaxy.",
+    "pt": "Um anel com um buraco no meio. É uma galáxia inteira."
+   },
+   "alt": {
+    "en": "A small red ring dotted with bright points, with a dark hole in the center and an arm coming out on the right.",
+    "pt": "Um anel vermelho e pequeno, cheio de pontos claros, com um buraco escuro no centro e um braço saindo pela direita."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2603b/",
+    "credit": "ESA/Hubble & NASA, D. O’Ryan, P. Gómez (European Space Agency), M. Zamani (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2026-01",
+   "phrase": {
+    "en": "This one does not fit any type of galaxy that people know.",
+    "pt": "Esta não se encaixa em nenhum tipo de galáxia que se conhece."
+   },
+   "alt": {
+    "en": "A galaxy with a small swirling center and two hollow loops of light, one on each side, like wings.",
+    "pt": "Uma galáxia com um centro pequeno em redemoinho e duas alças de luz ocas, uma de cada lado, como asas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2603e/",
+    "credit": "ESA/Hubble & NASA, D. O’Ryan, P. Gómez (European Space Agency), M. Zamani (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-01",
+   "phrase": {
+    "en": "The blue arc is another galaxy, far behind, bent like in a funhouse mirror.",
+    "pt": "O arco azul é outra galáxia, bem atrás, torta como num espelho de parque."
+   },
+   "alt": {
+    "en": "A small orange oval galaxy with a bright blue arc hugging its right side.",
+    "pt": "Uma galáxia oval, pequena e laranja, com um arco azul brilhante abraçado ao lado direito."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic2603g/",
+    "credit": "ESA/Hubble & NASA, D. O’Ryan, P. Gómez (European Space Agency), M. Zamani (ESA/Hubble) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who took this photo and did not notice what was in it?",
+  "pt": "Quem tirou esta foto e não reparou no que havia nela?"
+ },
+ "how": [
+  {
+   "en": "The Hubble telescope. These galaxies were in photos that were already stored in its archive, and no study had ever mentioned them.",
+   "pt": "O telescópio Hubble. Estas galáxias estavam em fotos que já moravam no arquivo dele, e nenhum estudo tinha falado delas."
+  },
+  {
+   "en": "Two researchers of the European Space Agency taught a computer program to recognize strange things. It went through almost 100 million small pieces of photos in two and a half days. Then the two looked, with their own eyes, at what the program had put at the top of the list.",
+   "pt": "Duas pessoas que pesquisam na Agência Espacial Europeia ensinaram um programa de computador a reconhecer coisas estranhas. Ele passou por quase 100 milhões de pedacinhos de fotos em dois dias e meio. Depois, as duas olharam, com os próprios olhos, o que o programa tinha posto no alto da lista."
+  },
+  {
+   "en": "More than 1,300 were really strange, and more than 800 of them were in no scientific article. The ring was made when one galaxy went straight through the middle of another. The one with two loops was left without a type, like several dozen others.",
+   "pt": "Mais de 1.300 eram mesmo estranhas, e mais de 800 delas não estavam em nenhum artigo científico. O anel nasceu quando uma galáxia atravessou outra bem pelo meio. A das duas alças ficou sem tipo, como várias dezenas de outras."
+  },
+  {
+   "en": "The pages do not say when Hubble took each photo. The date here is the one when they were published, all three on the same day.",
+   "pt": "As páginas não dizem quando o Hubble tirou cada foto. A data aqui é a da publicação, as três no mesmo dia."
+  }
+ ]
+}

@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1987",
+   "phrase": {
+    "en": "A neighbor galaxy, before. Our ring marks the place where a star would blow up.",
+    "pt": "Uma galáxia vizinha, antes. Nosso anel marca o lugar onde uma estrela ia explodir."
+   },
+   "alt": {
+    "en": "Purple and blue cloud of countless stars on a dark sky, with a small pink cloud above the brightest part. A thin ring marks a place just below the pink cloud.",
+    "pt": "Nuvem roxa e azul de incontáveis estrelas num céu escuro, com uma nuvenzinha rosa acima da parte mais clara. Um anel fino marca um lugar logo abaixo da nuvem rosa."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0708b/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, made smaller, and with a ring added)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1987",
+   "phrase": {
+    "en": "The same place, after. Now a strong light shines inside the ring.",
+    "pt": "O mesmo lugar, depois. Agora uma luz forte brilha dentro do anel."
+   },
+   "alt": {
+    "en": "The same purple cloud of stars. A bright white dot, inside a thin ring, now shines just below the pink cloud.",
+    "pt": "A mesma nuvem roxa de estrelas. Um ponto branco e brilhante, dentro de um anel fino, agora brilha logo abaixo da nuvem rosa."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0708b/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, made smaller, and with a ring added)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "1987",
+   "phrase": {
+    "en": "From closer: the strongest light in this photo is a star blowing up.",
+    "pt": "De mais perto: o ponto mais forte desta foto é uma estrela explodindo."
+   },
+   "alt": {
+    "en": "Pink clouds of gas among thousands of stars. A very bright star with four points shines on the right of the largest cloud.",
+    "pt": "Nuvens de gás cor-de-rosa entre milhares de estrelas. Uma estrela muito brilhante, com quatro pontas, brilha à direita da maior nuvem."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso0708a/",
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which of these stars became a famous explosion?",
+  "pt": "Qual destas estrelas virou uma explosão famosa?"
+ },
+ "how": [
+  {
+   "en": "The very bright one, with four points, on the right of the pink photo. It was a star that blew up in a neighbor galaxy, 163,000 light-years from here. In February 1987 people in the Southern Hemisphere saw it with the naked eye. That had not happened for 383 years.",
+   "pt": "A mais brilhante, com quatro pontas, à direita na foto rosa. Era uma estrela que explodiu numa galáxia vizinha, a 163 mil anos-luz daqui. Em fevereiro de 1987, quem estava no hemisfério sul viu essa luz a olho nu. Isso não acontecia havia 383 anos."
+  },
+  {
+   "en": "And there were older photos of that place. By chance, an observatory in Chile had taken color pictures of the galaxy just before. In one of them, from a few hours before, the new light is not there yet. Eight hours later, it was already in photos taken in Australia.",
+   "pt": "E havia fotos mais antigas daquele lugar. Por acaso, um observatório no Chile tinha feito fotos coloridas da galáxia pouco antes. Numa delas, de poucas horas antes, a luz nova ainda não está. Oito horas depois, ela já saiu em fotos feitas na Austrália."
+  },
+  {
+   "en": "In the old photos, astronomers went looking for who had blown up. In the same place there was a hot giant star that was already in an old catalog of stars.",
+   "pt": "Nas fotos antigas, os astrônomos foram procurar quem tinha explodido. No mesmo lugar havia uma estrela gigante e quente, que já estava num catálogo antigo de estrelas."
+  },
+  {
+   "en": "The first two photos are the two halves of one image of the observatory. Its page only says before and after. The year here is the one of the explosion: the first photo may be older, and we do not know if it is one of those made by chance. We put the ring where the two halves differ. The four points are made by the telescope.",
+   "pt": "As duas primeiras fotos são as duas metades de uma imagem do observatório. A página só diz antes e depois. O ano aqui é o da explosão: a primeira foto pode ser mais antiga, e não sabemos se é uma daquelas feitas por acaso. Pusemos o anel onde as duas metades são diferentes. As quatro pontas são feitas pelo telescópio."
+  }
+ ]
+}

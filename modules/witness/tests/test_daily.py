@@ -290,6 +290,7 @@ def test_three_tiny_pieces_say_if_a_night_can_be_read(monkeypatch):
 
 
 def searched(tmp_path, name="out"):
+    robot.check_search(tmp_path / name / "search.json", "witness")  # the robot has to accept every one of them
     return json.loads((tmp_path / name / "search.json").read_text("utf-8"))
 
 

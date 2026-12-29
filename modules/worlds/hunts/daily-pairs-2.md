@@ -51,14 +51,14 @@ Both were done on 29 December 2026, before this file was committed. The 19 numbe
 | Test | What it needed | What it got |
 | --- | --- | --- |
 | Craters | 11 or more of 22 | **9 of 22: fails** |
-| Practice | 1 `false` or fewer | **1 `false`** in 6 leads and 2,427 km2, and it is a doubt that we count as false. The other 5 are `mark`: **passes** |
+| Practice | 1 `false` or fewer | **2 `false`** in 6 leads and 2,427 km2, both doubts that count as false. The other 4 are `mark`: **fails** |
 
-**Both had to pass, so the search stays off.** Em português simples: a busca diária da Lua fica desligada porque, no teste, ela deixou passar 13 de 22 crateras que já conhecíamos, e só podia deixar passar 11.
+**Both had to pass, and both failed, so the search stays off.** Em português simples: a busca diária da Lua fica desligada porque, no teste, ela deixou passar 13 de 22 crateras que já conhecíamos, e só podia deixar passar 11.
 
 - **The new cut throws away real craters.** The first rule finds 17 of the 22. The new cut loses 8 of those 17, and their middle stands out 11.4 to 19.7 times. Three of them are between 18 and 20, just under the cut.
 - **It does remove leads:** 6 in 2,427 km2, where the first rule alone gives 12.
 - **We do not move the cut.** A lower one would pass this test only because we have seen it.
-- **The words** came after the result, when the other photos of each place had arrived, and we knew that they could not change it. They are in [daily-second-words.csv](daily-second-words.csv).
+- **The words** came after the result, when the other photos of each place had arrived, and we knew that they could not change it. We first wrote `mark` for 30-1, with a reason that was a doubt, and corrected it to `false` by the rule before this was merged. That one word takes the practice test from passed to failed. They are in [daily-second-words.csv](daily-second-words.csv).
 - **One lead, 13-1, stands out: a bright spot with rays at 1.84 S, 101.17 E.** It is missing on 13 October 2010 and present on 2 February and 29 July 2017. Its middle changed 352 times more than the ground around, and no other lead passes 40. **It is a `mark`, not a crater and not a candidate:** the Sun is high in the three photos, so nobody can see a hole, and [our rule for a hole](lro-pairs.md) asks for a dark and a bright side in the later photo of the pair. The closest of the [222 published craters](https://doi.org/10.1038/nature19829) is 246 km away. That list ends in April 2015, so this says little. We read no other list for it yet, only the [cold spots and 21 large new craters](https://zenodo.org/records/19472800), the closest 15 km away.
 - **What could be checked in 13-1:** the archive has three photos with a lower Sun, M1205351169L of 21 December 2015, M1230062070L of 2 October 2016 and M1235944895R of 9 December 2016. By their outlines, all three show the place. They could narrow the date and show whether there is a hole. **We did not open them:** a check like the one of [8-1](change-8-1.md) needs its rule written first.
 - **Numbers that could not be measured:** none in the 12 leads of the strips. No piece of ground was refused.

@@ -166,3 +166,31 @@ in days.
 - **What is missing:** one more separate run, with the 36 photos downloaded again and the two measures matching. The photos of the runs that stopped do not count for it. Nothing was asked for after 20:11 on this day.
 - **What the archive was like:** most photos came in 2 or 3 seconds, and some took from 2 to 14 minutes, with our pauses. The slow ones were the same in both runs: the first two, and from the 24th on.
 - With the 14 minutes of the robot, neither run would have finished the piece. On a day like this one the search would only say that the piece waits.
+
+## Changed on 29 December 2026, by an order of the owner, with no piece of the queue measured: the second run may take days
+
+Written and committed before the first photo of this run was asked for. **No limit changes:** the cut is still 7 and 3 in each half, and the two measures still have to agree within 0.5 in the signal and 1 arcsecond in the place, with the same photos.
+
+**Why.** The archive answers well for most nights and very slowly for a few. In the two runs of today the slow ones were the same: 15 August, 29 August and 1 September 2018, eight photos of the 36. The other 28 came in 2 or 3 seconds. The owner measured it again after that, on another program: the
+network is fine, it does not look like a block, the archive ignores a request for part of a photo, and a slow photo does not send even its first byte. For the owner the slow nights were 15 August and all from 29 August on.
+
+**1. The second run may take several days.**
+
+- Each photo that comes whole is kept in `cache/proof-2/`, with the hour and its sha256. The next day asks only for the ones that are missing.
+- **It counts if** the 36 photos were downloaded again after this rule was committed, none comes from the first run or from the ones that stopped, and the two measures match by the rule above. The 27 photos of today do not count.
+- The folder begins empty, and only `asteroids/proof.py` writes in it, only what the archive sends. The table `daily-adopted-proof.csv` has a line for each request, also for the ones with no answer.
+- The measure reads each photo from the disk itself, and stops if the sum is not the one that was written when it came. It is made twice, in separate runs, and both have to give the same.
+- **What it no longer shows:** that the archive gives a whole piece in one go. That is about time, and point 3 is about it.
+
+**2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.
+
+- One request at a time, and each photo has up to **10 minutes** in all. The program waits. It only asks again, inside those 10 minutes and after a pause, when the archive refuses or cuts the answer.
+- In this run the fast nights come first, and the slow ones after. Each photo is asked for once a day at most. After three photos in a row with no answer the day is over.
+- It ends on **11 January 2027**. If the run is not whole by then, we write why and stop. If the slow nights are still slow on 4 January, we prepare a short message to the people of the archive, with the nights and the times. The owner reads it and sends it.
+
+**3. The second measure of the search has its own job on GitHub,** of up to **2 hours**, with one connection. It takes the place of the 14 minutes: with them, a piece with slow nights would never end. After 1 hour and 50 minutes no other photo is asked for. While it runs, the robot does not ask this archive for
+anything else.
+
+- **No photo is kept from one day to the next on GitHub,** and a piece that does not end is done again from the start. In a public repository other people can open what a job keeps.
+- **Nothing of the queue goes to a public place, not a photo and not a name.** The squares are made in a folder that GitHub does not publish. The memory in the branch `daily`, which had the names of the pieces already measured, now has a mark in place of each name.
+- **What a mark can and cannot do.** The name is not there to be read. But the list of the pieces is public, because the page needs it, so with some work anybody can make the 131 marks and compare. Only a secret key would stop that, and this project keeps none.

@@ -18,6 +18,8 @@ site/public/data/witness/sky.json export-ignore
 site/public/today export-ignore
 docs/media export-ignore
 site/tests/daily/photos export-ignore
+site/stills export-ignore
+site/public/data/findings export-ignore
 modules/stars/hunts/**/*.png export-ignore
 modules/planets/daily/**/*.webp export-ignore
 modules/witness/daily/**/*.webp export-ignore

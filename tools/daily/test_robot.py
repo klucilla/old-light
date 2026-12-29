@@ -315,12 +315,16 @@ def ready():
         self.assertEqual(sorted(stars["order"]), ["archive/a", "archive/b", "example/mira"])
         self.assertEqual(stars["opens"], load_opens := {d: n for d, n in robot.load(self.state / "opens.json", {})["stars"].items() if d >= DAY})
         self.assertEqual(sorted(load_opens), [DAY, "2026-12-30", "2026-12-31"])
-        self.assertEqual(list(stars["stories"]["example/mira"]), ["key"])
+        self.assertEqual(list(stars["stories"]["example/mira"]), ["key", "share"])
+        self.assertIsNone(stars["stories"]["example/mira"]["share"])  # nobody has taken its picture: its link shows the one of the site
+        for lang in ("en", "pt") if robot.share.FONTS.is_dir() else ():  # the robot of the day has no fonts, and draws no picture
+            with Image.open(out / "share" / f"{stars['stories']['archive/a']['share']}.{lang}.jpg") as im:
+                self.assertEqual((im.size, im.format), ((1200, 630), "JPEG"))
         for p in stars["stories"]["archive/a"]["photos"]:
             self.assertTrue((out / "photos" / p["file"]).is_file())
         self.assertEqual(worlds["order"], ["day/2026-12-30"])  # the same question on two days is one story, the newest
         self.assertEqual(worlds["opens"], {})  # what the robot finds is told on its day, and does not open the page again
-        month = robot.deck(self.state, self.photos, out, "worlds", "2027-02-05")
+        month = robot.deck(self.state, self.photos, out, "worlds", "2027-02-05", robot.share.Pictures(out / "share"))
         self.assertEqual(month["order"], [])
 
     def test_the_calendar_turns_the_day_even_with_nothing_to_collect(self):

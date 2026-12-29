@@ -1,0 +1,64 @@
+{
+  "claims": [
+    "stars-1986g"
+  ],
+  "order": 9,
+  "question": {
+    "en": "Is this smudge a star that exploded?",
+    "pt": "Esta mancha é uma estrela que explodiu?"
+  },
+  "sentence": {
+    "en": "A weak candidate: one smudge on one plate, a day before somebody found the explosion.",
+    "pt": "Candidata fraca: uma mancha em uma chapa só, um dia antes de alguém achar a explosão."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "1986-04-15",
+    "alt": {
+      "en": "A grainy grey photo, very close: a black blob on the right and a dark cloud above. In the middle there is only grain.",
+      "pt": "Uma foto cinza e granulada, bem de perto: um borrão preto à direita e uma nuvem escura em cima. No meio só tem grão."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "1986-05-02",
+    "alt": {
+      "en": "The same place, with the same black blob and the same cloud. In the middle there is now a small dark smudge.",
+      "pt": "O mesmo lugar, com o mesmo borrão preto e a mesma nuvem. No meio agora tem uma manchinha escura."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "On these glass plates the sky is light and the stars are dark. On 2 May 1986 there is a faint smudge in the middle. On 15 April there is nothing there.",
+      "pt": "Nestas chapas de vidro, o céu é claro e as estrelas são escuras. Em 2 de maio de 1986 tem uma mancha fraquinha no meio. Em 15 de abril não tem nada ali."
+    },
+    {
+      "en": "A star exploded at that place, and Robert Evans found it about one day after the second plate.",
+      "pt": "Uma estrela explodiu nesse lugar, e Robert Evans a encontrou cerca de um dia depois da segunda chapa."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "It is one faint smudge on one plate. A flaw in the glass can look like that.",
+      "pt": "É uma mancha fraca em uma chapa só. Um defeito no vidro pode ter essa cara."
+    },
+    {
+      "en": "The same test also finds a smudge on about 1 in 100 plates where there was no explosion. We tested 97, so this one could be false.",
+      "pt": "O mesmo teste também acha uma mancha em cerca de 1 em cada 100 chapas onde não houve explosão. Testamos 97, então esta pode ser falsa."
+    },
+    {
+      "en": "We looked for a second photo in ten archives and found none. Four of them could not be asked.",
+      "pt": "Procuramos uma segunda foto em dez arquivos e não achamos nenhuma. Quatro deles não puderam ser consultados."
+    },
+    {
+      "en": "Somebody may have noticed it before, in notes that we did not read.",
+      "pt": "Alguém pode ter notado antes, em anotações que não lemos."
+    }
+  ],
+  "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool.",
+  "source": "https://dasch.cfa.harvard.edu/"
+}

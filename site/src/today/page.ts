@@ -1,5 +1,6 @@
 /** The stories of one day: `/today/#2026-12-28`, or one of them, `/today/#2026-12-28/stars`. The newest day when the address says none. */
 import { initLang } from '../shared/i18n';
+import { initShare } from '../shared/share';
 import { nightHtml } from './night';
 import { daysHtml, headHtml, inOrder, storyHtml, type DailyIndex, type Day } from './story';
 import { initStories, initToday } from './today';
@@ -21,6 +22,7 @@ async function show(index: DailyIndex): Promise<void> {
     + (night ? nightHtml(night) : '')
     + daysHtml(index.days.filter((d) => d !== day).map((d) => ({ day: d })), base, { en: 'Other days', pt: 'Outros dias' });
   initStories(main);
+  initShare(main);
   const place = what ? document.getElementById(`today-${what}`) : null;
   if (place) place.scrollIntoView({ behavior: 'instant' });
   else scrollTo({ top: 0, behavior: 'instant' });
@@ -28,6 +30,7 @@ async function show(index: DailyIndex): Promise<void> {
 
 initToday(main);
 initLang();
+initShare();
 try {
   const index = await get<DailyIndex>('index.json');
   await show(index);

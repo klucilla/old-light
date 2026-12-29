@@ -33,8 +33,8 @@
       "pt": "Nosso servidor guarda três coisas: qual asteroide, sim ou não, e a hora. Sem nome, sem e-mail, sem o endereço do seu aparelho. Ele roda na Cloudflare, que vê esse endereço enquanto responde, como qualquer site que você abre."
     },
     {
-      "en": "The name on the certificate never leaves this device. The page also works when the server is off: your answer waits here and goes on your next visit.",
-      "pt": "O nome da certidão nunca sai deste aparelho. A página também funciona com o servidor desligado: sua resposta espera aqui e vai na próxima visita."
+      "en": "The name on the certificate leaves this device only if you share the certificate. The page also works when the server is off: your answer waits here and goes on your next visit.",
+      "pt": "O nome da certidão só sai deste aparelho se você compartilhar a certidão. A página também funciona com o servidor desligado: sua resposta espera aqui e vai na próxima visita."
     },
     {
       "en": "The places where you have already looked are kept only on this device. If you clear the data of this site, the count starts again. The first example shows up only once, and this device also remembers that.",

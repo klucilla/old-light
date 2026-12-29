@@ -1,6 +1,8 @@
 /** "Adopt an asteroid": choose, watch, answer one question, take a certificate. */
+import { shareHtml } from '../../shared/blocks';
 import { getLang, initLang, onLang } from '../../shared/i18n';
 import { context } from '../../shared/paint';
+import { givePicture, initShare } from '../../shared/share';
 import { mountStage, reduced, twinText, type Mounted } from '../../shared/stage';
 import { fontsReady } from '../../shared/theme';
 import type { Example, Text } from '../../shared/types';
@@ -235,14 +237,18 @@ function certificate(l: Loaded, seen: boolean, which: Promise<number | undefined
   show('paper', `<div class="sheetlike"><canvas role="img"></canvas></div>
 <div class="side"><h1>${heading}</h1>
 <figure class="places"><canvas aria-hidden="true"></canvas><figcaption>${looked === 1 ? both('You have looked at 1 place in the sky', 'Você já olhou 1 lugar do céu') : both(`You have looked at ${looked} places in the sky`, `Você já olhou ${looked} lugares do céu`)}</figcaption></figure>
-<label for="who">${both('For the certificate, use only your first name or a nickname. It stays on this device', 'Para a certidão, use só o primeiro nome ou um apelido. Ele fica só neste aparelho')}</label>
+<label for="who">${both('Your first name or a nickname, for the certificate. It leaves this device only if you share it', 'Seu primeiro nome ou um apelido, para a certidão. Ele só sai deste aparelho se você compartilhar')}</label>
 <input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(who)}">
+${shareHtml({ path: '/adopt/', say: { en: 'I looked for a lost asteroid in old photos of the sky. Look for one too:', pt: 'Eu procurei um asteroide perdido em fotos antigas do céu. Procure um também:' } })}
 <div class="go">${button('picture', both('Save certificate', 'Salvar certidão'))}${button('video', both('Save video', 'Salvar vídeo'))}${button('more', both('Look for another', 'Procurar outro'))}</div>
 <p>${seen ? both('You saw a dot. Now we test it before we say anything.', 'Você viu um ponto. Agora nós testamos antes de dizer qualquer coisa.')
     : both('Seeing nothing is an answer too. If all five people see nothing, this asteroid goes into our list as looked for and not seen, and nobody has to look here again.', 'Não ver nada também é resposta. Se as cinco pessoas não virem nada, este asteroide entra na nossa lista como procurado e não visto, e ninguém precisa procurar aqui de novo.')}</p>
 ${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this asteroid was in these photos. A dot is a clue, not a discovery.', 'Até onde sabemos, ninguém tinha dito se este asteroide estava nestas fotos. Um ponto é uma pista, não uma descoberta.')}</p>`}</div>`);
   const now = step, shown = main.querySelector<HTMLCanvasElement>('.sheetlike canvas')!, input = main.querySelector('input')!;
+  const box = main.querySelector<HTMLElement>('.side .share')!;
   let made = paper(l, seen, queue.looked, who, getLang());
+  /** The certificate goes with the message. It is made before the finger comes: the menu of the phone does not wait. */
+  let soon: ReturnType<typeof setTimeout> | undefined;
   const draw = () => {
     if (now !== step) return;
     made = paper(l, seen, queue.looked, who, getLang());
@@ -250,6 +256,8 @@ ${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this ast
     shown.height = made.height;
     context(shown).drawImage(made, 0, 0);
     shown.setAttribute('aria-label', getLang() === 'pt' ? `Certidão de ${who || 'alguém curioso'}, asteroide ${l.piece.name}` : `Certificate of ${who || 'someone curious'}, asteroid ${l.piece.name}`);
+    clearTimeout(soon);
+    soon = setTimeout(async () => givePicture(box, new File([await toFile(made)], 'old-light.png', { type: 'image/png' })), 250);
   };
   draw();
   void fontsReady(4000).then(draw);
@@ -317,7 +325,7 @@ onLang(() => redraw?.());
 
 function finished(): void {
   show('wait', `<header><h1>${both('That is all for today', 'Por hoje acabou')}</h1><p>${both('There is nothing new for you to look at here. Thank you for looking.', 'Não há mais nada novo para você olhar aqui. Obrigado por procurar.')}</p>
-<p><a class="pill" href="${import.meta.env.BASE_URL}asteroids/">${both('See what we found', 'Ver o que achamos')}</a></p></header>`);
+<p><a class="pill main" href="${import.meta.env.BASE_URL}findings/">${both('See what we have found', 'Ver o que já achamos')}</a></p></header>`);
 }
 
 async function begin(): Promise<void> {
@@ -333,5 +341,6 @@ async function begin(): Promise<void> {
   }
 }
 initLang();
+initShare();
 void flush();
 void begin();

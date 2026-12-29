@@ -389,3 +389,17 @@ O fluxo está em [rhythm.md](rhythm.md).
 > Os consertos podem ser incorporados com os testes verdes. O 186, não.
 >
 > PARADA, com o aviso novo e o resultado das duas buscas.
+
+## Resposta à PARADA, 29/12/2026, 18h
+
+> RESPOSTA À PARADA, 29/12, 18h
+>
+> 1. 186: SIM, podem ligar. Antes, o aviso passa a dizer onde eu respondo: "Copie, responda pelos números e cole na sessão luz-0-maestro". Nenhum programa lê comentário no GitHub.
+> 2. ASTEROIDES: uma tentativa por dia, quando o arquivo de fotos responder. Se a segunda prova passar, juntem a 149. Se não passar até 11/01, escrevam o motivo e parem de tentar.
+> 3. MUNDOS: fica desligada. Sem terceira regra por enquanto. O clarão 13-1 fica só anotado.
+> 4. LUGAR 8-1: ponham na página hunts/change-8-1.md a foto de antes e depois, com legenda em inglês, e a tabela das 12 imagens, com coluna e linha. Crédito: NASA/GSFC/Intuitive Machines. Continua fora do site.
+> 5. MENSAGEM À LROC: o formulário só aceita texto puro. O Claude do chat fez uma versão curta, e eu envio depois do item 4. Quando eu disser "enviei", guardem o texto que saiu e mudem o estado para "sent".
+> 6. LIMPEZA: fechem os servidores de teste abertos no PC do dono.
+> 7. SESSÕES: não arquivo nenhuma. Depois disto, descansem: nenhuma rodada nova até segunda, fora o item 2.
+>
+> Podem juntar tudo isto com os testes verdes.

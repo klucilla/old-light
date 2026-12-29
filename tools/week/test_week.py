@@ -216,6 +216,8 @@ class Week(unittest.TestCase):
         self.assertIn("Ligar o aviso de toda segunda.", "\n".join(blocks[2]))
         self.assertIn("<summary>Ver detalhes: 2 pistas esperando, ", closed)
         shown = re.sub(r"<!--.*?-->|\]\([^)]*\)", "", notice)
+        self.assertIn(f"Copie, responda pelos números e cole na sessão {week.WHERE}, por exemplo: \"1 não\". Nenhum programa lê comentário aqui no GitHub.", top)
+        shown = shown.replace(week.WHERE, "")  # the only name of a session that he has to know
         for code in ("a-1", "b-2", "c-3", "did not answer", "An English title", "luz-", "speed", "F1"):
             self.assertNotIn(code, shown)
         self.assertIn("<!-- 1: a-1 -->", notice)  # for the session that reads the answer

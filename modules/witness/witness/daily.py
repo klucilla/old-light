@@ -2,9 +2,13 @@
 
     uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder> --out <empty folder>
 
+    uv run --locked python -X utf8 -m witness.daily --again 2026-10-30-sn2026abc --out <empty folder>
+
 The contract with the robot is docs/daily.md. Was the star already there, before the first ZTF alert? That question is a search,
 and its rule is hunts/daily-night.md: what passes is an automatic lead, not checked, and never more than that.
-Ends with 0 (a story in --out), 3 (nothing new, and the last line says why) or 1 (it did not work, and the last line says why).
+What was searched goes to search.json, also in --out, by the contract of docs/daily-search.md.
+Ends with 0 (a story in --out), 3 (no story, and the last line says why) or 1 (it did not work, and the last line says why).
+With --again, one lead is measured from zero, with every file asked again, and the numbers go to again.json.
 """
 import argparse
 import csv
@@ -281,7 +285,7 @@ def answer(s: dict, night: dt.date) -> dict:
         return line | {"why": "a known asteroid passed there"}
     if any(start <= m["mjd"] < start + 0.65 and m["snr"] >= CUT for m in alert("ztf", "public", oid=s["oid"])):
         return line | {"why": "already public in the ZTF alerts"}
-    return line | {"answer": "lead", "hits": [{"exposure": h["exposure"], "pid": h["pid"], "mjd": float(h["mjd"]), "band": h["band"][-1], "snr": round(h["snr"], 1), "mag": round(hunt.ZERO - 2.5 * math.log10(float(h["flux"])), 2)} for h in hits]}
+    return line | {"answer": "lead", "ra": round(s["ra"], 6), "dec": round(s["dec"], 6), "hits": [{"exposure": h["exposure"], "pid": h["pid"], "mjd": float(h["mjd"]), "band": h["band"][-1], "snr": round(h["snr"], 1), "mag": round(hunt.ZERO - 2.5 * math.log10(float(h["flux"])), 2)} for h in hits]}
 
 
 def hunt_list(s: dict, start: float) -> list[dict]:
@@ -312,6 +316,64 @@ def search(places: list[dict], night: dt.date, clock: Clock) -> list[dict]:
                 raise
             out.append({"night": f"{night}", "name": s["name"], "oid": s["oid"], "days": round(s["days"], 2), "photos": n, "usable": 0, "signals": [], "why": f"{e}", "answer": "no answer"})
     return out
+
+
+# ---------------------------------------------------------------- what was searched: docs/daily-search.md
+
+RULE = "modules/witness/hunts/daily-night.md"
+OF = {"en": "places where a star exploded", "pt": "lugares onde uma estrela explodiu"}
+MOST_LEADS = 5  # more than this in one day means that something broke
+LOOKED = ("lead", "not there", "unclear")
+LEFT = {"no usable photo": "the photos of that night can't be used", "no answer": "the archive of the photos did not answer", "not searched": "no room for more photos in one day"}
+
+
+def lead_id(line: dict) -> str:
+    return f"{line['night']}-{re.sub('[^a-z0-9]', '', line['name'].lower())}"
+
+
+def numbers(line: dict) -> dict:
+    """What a lead says in numbers. The second measurement uses the same names."""
+    hits = line.get("hits", [])
+    best = max(hits, key=lambda h: h["snr"], default=None)
+    return {"signal": best["snr"] if best else max(line["signals"], default=None), "magnitude": best["mag"] if best else None, "photos": len(hits), "days_before_first_alert": line["days"]}
+
+
+def places_to_check(line: dict) -> list[str]:
+    return [f"https://alerce.online/object/{line['oid']}", f"https://www.wis-tns.org/object/{line['name'].removeprefix('SN')}"]
+
+
+def report(entry: dict | None, night: dt.date | str, leads: list[dict]) -> dict:
+    """search.json, from what the state keeps of one night. A star that was already a lead does not come back."""
+    rows = entry.get("rows", []) if entry else []
+    known = {x["name"] for x in leads if x["night"] < f"{night}"}
+    new = [x for x in leads if x["night"] == f"{night}" and x["name"] not in known]
+    if len(new) > MOST_LEADS:
+        raise ValueError(f"{len(new)} leads in one night: something broke")
+    left = [{"n": n, "why": why} for answer, why in LEFT.items() if (n := sum(x["answer"] == answer for x in rows))]
+    if n := entry and entry.get("too_late"):
+        left.append({"n": n, "why": f"noticed more than {LATE} days after that night"})
+    return {"looked": sum(x["answer"] in LOOKED for x in rows), "of": OF, "rule": RULE, "data": f"{night}", "left_out": left,
+            "leads": [{"id": lead_id(x), "numbers": numbers(x), "links": places_to_check(x),
+                       "what": {"en": f"A program saw light at the place of a star that exploded, {days(math.ceil(x['days']), 'en')} before the first ZTF alert about it.",
+                                "pt": f"Um programa viu luz no lugar de uma estrela que explodiu, {days(math.ceil(x['days']), 'pt')} antes do primeiro alerta do ZTF sobre ela."}} for x in new]}
+
+
+def leave(out: Path, name: str, what: dict) -> None:
+    out.mkdir(parents=True, exist_ok=True)
+    (out / name).write_text(json.dumps(what, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
+
+
+def once_more(lead: str, out: Path) -> str:
+    """One lead, from zero: the list, the night, the place, the photos and the year before are all asked again. Nothing comes from the state."""
+    if not re.fullmatch(r"\d{4}-\d\d-\d\d-sn\d{4}[a-z]+", lead):
+        raise ValueError(f"{lead} is not the name of a lead")
+    night, name = dt.date.fromisoformat(lead[:10]), lead[11:]
+    places = [s for s in later(supernovas(night), pieces(night)) if s["name"].lower() == name]
+    if not places:
+        raise ValueError(f"{name} is no longer among the supernovas that ZTF noticed after the night of {night}")
+    line = answer(places[0], night)
+    leave(out, "again.json", {"id": lead, "passes": line["answer"] == "lead", "answer": line["answer"], "why": line["why"], "numbers": numbers(line), "hits": line.get("hits", []), "rule": RULE})
+    return f"{lead}: {line['answer']}{', ' if line['why'] else ''}{line['why']}"
 
 
 # ---------------------------------------------------------------- the three photos
@@ -657,55 +719,73 @@ def choose(places: list[dict], lines: list[dict], told: list[dict], day: dt.date
 
 
 def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
-    hunt.AGENT, hunt.ASKING.tries = {"User-Agent": AGENT}, 4
     clock, date = Clock(TIME), dt.date.fromisoformat(day)
     told, searched, leads = (read(state / f) for f in ("told.json", "nights.json", "leads.json"))
-    again = next((t for t in told if t["day"] == day), None)
-    if again:
-        write(again, drawn(again)[0], out, day)
-        return f"{again['star']['name']}, told again"
+    before = next((n for n in searched if n.get("day") == day), None)
+    if before:  # the same day again: the same answer
+        leave(out, "search.json", report(before, before["night"], leads))
+        if again := next((t for t in told if t["day"] == day), None):
+            write(again, drawn(again)[0], out, day)
+            return f"{again['star']['name']}, told again"
+        raise Nothing(before["nothing"])
     night = newest(date, now)
     if any(n["night"] == f"{night}" for n in searched):
+        leave(out, "search.json", report(None, night, []))
         raise Nothing(f"the night of {night} was already searched, and the next one opens after 14:00 UTC")
+    entry = {"day": day, "night": f"{night}"}
+
+    def close(found: list[dict], nothing: str = "") -> None:
+        """The night is over: what the state keeps, and search.json from it."""
+        entry["nothing"] = nothing
+        result = report(entry, night, [*leads, *found])
+        remember(state / "nights.json", [*searched, entry])
+        remember(state / "leads.json", [*leads, *found])
+        leave(out, "search.json", result)
+
     shot = pieces(night)
     if not shot:
-        remember(state / "nights.json", [*searched, {"night": f"{night}", "photos": 0}])
-        raise Nothing(f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy")
+        close([], f"no photo of the night of {night} is public: the dome stayed shut, or it was cloudy")
+        raise Nothing(entry["nothing"])
     places = later(supernovas(night), shot)
     lines = search(places, night, clock)
     found = [x for x in lines if x["answer"] == "lead"]
     count = {a: sum(x["answer"] == a for x in lines) for a in ("lead", "not there", "unclear", "no usable photo", "no answer", "not searched")}
-    searched.append({"night": f"{night}", "photos": len({p["expid"] for p in shot}), "places": len(places), "too_late": len(places) - len(lines), **count,
-                     "rows": [{k: v for k, v in x.items() if k not in ("night", "hits")} for x in lines]})
+    entry |= {"photos": len({p["expid"] for p in shot}), "places": len(places), "too_late": len(places) - len(lines), **count,
+              "rows": [{k: v for k, v in x.items() if k not in ("night", "hits", "ra", "dec")} for x in lines]}
     for x in lines:
         if x["answer"] != "not searched":
             print(f"  {x['name']}: {x['answer']}, {x['signals']} {x['why']}")
-    print(f"night of {night}: {searched[-1]['photos']} photos, {len(places)} supernovas noticed only later, {count}")
+    print(f"night of {night}: {entry['photos']} photos, {len(places)} supernovas noticed only later, {count}")
     if not lines:
-        remember(state / "nights.json", searched)
-        raise Nothing(f"no supernova was noticed in the 30 days after the night of {night}, in the places it photographed")
+        close([], f"no supernova was noticed in the {LATE} days after the night of {night}, in the places it photographed")
+        raise Nothing(entry["nothing"])
     try:
         choice, photos = choose(places, lines, told, date, clock)
-    except Nothing:
+    except Nothing as e:
         if count["no answer"]:  # not a day without news: the night stays to be searched again
             raise OSError(f"IRSA did not answer about {count['no answer']} of {len(lines)} supernovas") from None
-        remember(state / "nights.json", searched)
-        remember(state / "leads.json", leads + found)
+        close(found, f"{e}")
         raise
+    close(found)
     write(choice, photos, out, day)
-    remember(state / "nights.json", searched)
-    remember(state / "leads.json", leads + found)
     remember(state / "told.json", [*told, {"day": day} | choice])
     return f"{choice['star']['name']}, {choice['line']['answer']}, {round(TIME - clock.left())} s"
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--day", required=True)
-    parser.add_argument("--state", type=Path, required=True)
+    parser.add_argument("--day")
+    parser.add_argument("--state", type=Path)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--again", metavar="LEAD")
     a = parser.parse_args()
+    if not a.again and not (a.day and a.state):
+        parser.error("--day and --state are needed, or --again")
+    hunt.AGENT, hunt.ASKING.tries = {"User-Agent": AGENT}, 4
     try:
+        if a.again:
+            print(once_more(a.again, a.out))
+            return 0
         print(run(a.day, a.state, a.out, dt.datetime.now(dt.UTC)))
     except Nothing as e:
         print(f"Nothing new: {e}")

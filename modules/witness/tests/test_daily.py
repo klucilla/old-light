@@ -191,7 +191,7 @@ def test_a_closed_dome_is_said(world, monkeypatch, tmp_path):
     monkeypatch.setattr(daily, "pieces", lambda night: [])
     with pytest.raises(daily.Nothing, match="dome"):
         daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
-    assert not (tmp_path / "out").exists()
+    assert [p.name for p in (tmp_path / "out").iterdir()] == ["search.json"] and searched(tmp_path)["looked"] == 0
 
 
 def test_rubin_is_asked_when_ztf_stops(world, tmp_path):
@@ -223,6 +223,69 @@ def test_an_archive_that_does_not_answer_is_not_a_night_without_a_star(world, mo
     with pytest.raises(hunt.NoAnswer):
         daily.run(DAY, tmp_path / "two", tmp_path / "b", AFTER)
     assert not (tmp_path / "two").exists()  # so the next run searches this night again
+
+
+def searched(tmp_path, name="out"):
+    return json.loads((tmp_path / name / "search.json").read_text("utf-8"))
+
+
+def test_what_was_searched_is_said_and_only_what_answered_counts(world, monkeypatch, tmp_path):
+    once = hunt.one
+
+    def one(name, *rest):
+        if name == "SN2026aaa":
+            raise hunt.NoAnswer("IRSA did not give a photo")
+        return once(name, *rest) | ({"status": "clouds"} if name == "SN2026bbb" else {})
+    monkeypatch.setattr(hunt, "one", one)
+    world["stars"] = [star(n) for n in ("SN2026aaa", "SN2026bbb", "SN2026abc")] + [star("SN2026ccc", days=40)]
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    s = searched(tmp_path)
+    assert s["looked"] == 1 and s["data"] == "2026-10-30" and s["leads"] == [] and [x["n"] for x in s["left_out"]] == [1, 1, 1]
+    assert all(len(t) <= 40 for t in s["of"].values()) and (Path(__file__).parents[3] / s["rule"]).is_file()
+
+
+def test_a_lead_is_said_once_and_the_same_day_says_the_same(world, tmp_path):
+    world["signal"] = {"1": 12.0, "2": 15.5}
+    for out in ("out", "again"):
+        daily.run(DAY, tmp_path / "state", tmp_path / out, AFTER)
+    assert (tmp_path / "out" / "search.json").read_bytes() == (tmp_path / "again" / "search.json").read_bytes()
+    lead, = searched(tmp_path)["leads"]
+    assert lead["id"] == "2026-10-30-sn2026abc" and lead["numbers"] == {"signal": 15.5, "magnitude": pytest.approx(lead["numbers"]["magnitude"]), "photos": 2, "days_before_first_alert": 4.0}
+    assert not any(w in f"{lead['what']}".lower() for w in ("candidat", "discover", "descob", "erro"))
+    with pytest.raises(daily.Nothing):  # the next night shows the same star
+        daily.run("2026-12-30", tmp_path / "state", tmp_path / "next", AFTER + dt.timedelta(days=1))
+    assert searched(tmp_path, "next")["looked"] == 1 and searched(tmp_path, "next")["leads"] == []
+
+
+def test_a_day_without_a_story_says_the_same_when_repeated(world, monkeypatch, tmp_path):
+    monkeypatch.setattr(daily, "chosen", lambda *a: None)
+    for out in ("out", "again"):
+        with pytest.raises(daily.Nothing, match="three good photos"):
+            daily.run(DAY, tmp_path / "state", tmp_path / out, AFTER)
+    assert searched(tmp_path) == searched(tmp_path, "again") and searched(tmp_path)["looked"] == 1
+
+
+def test_too_many_leads_stop_the_search(world, tmp_path):
+    world["signal"], world["stars"] = {"1": 12.0, "2": 15.5}, [star(f"SN2026ab{x}") for x in "abcdef"]
+    with pytest.raises(ValueError, match="broke"):
+        daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    assert not (tmp_path / "state").exists()
+
+
+def test_a_lead_is_measured_again_from_zero(world, monkeypatch, tmp_path):
+    world["signal"] = {"1": 12.0, "2": 15.5}
+    daily.run(DAY, tmp_path / "state", tmp_path / "out", AFTER)
+    lead, before = searched(tmp_path)["leads"][0], len(world["asked"])
+    monkeypatch.setattr(sys, "argv", ["daily", "--again", lead["id"], "--out", str(tmp_path / "b")])
+    assert daily.main() == 0 and len(world["asked"]) > before
+    again = json.loads((tmp_path / "b" / "again.json").read_text("utf-8"))
+    assert again["passes"] and again["numbers"] == lead["numbers"] and again["id"] == lead["id"]
+    world["before"] = [12.0] * 12
+    assert daily.main() == 0
+    again = json.loads((tmp_path / "b" / "again.json").read_text("utf-8"))
+    assert not again["passes"] and set(again["numbers"]) == set(lead["numbers"]) and "year before" in again["why"]
+    monkeypatch.setattr(sys, "argv", ["daily", "--again", "2026-10-30-sn2026xyz", "--out", str(tmp_path / "c")])
+    assert daily.main() == 1
 
 
 def test_the_day_has_a_limit(world):

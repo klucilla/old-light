@@ -46,6 +46,8 @@ These photos were already known to us, so this is a measurement of a rule that w
 
 - The story of the day is about it, with the label `lead`
 - The numbers go to `leads.json`, in the folder of the state of this collector, in the branch `daily`
+- It also goes to `search.json`, for the daily search of the robot, with the name of the night and of the star. The same star is never a lead twice
+- `--again <lead>` is the first step of the check: the list, the night, the photos and the year before are asked again, and the same rule is applied. No number of the first time is used
 - Someone from the project then checks it by the rule of hunt 3: a second measurement, from the disk, the TNS, the papers, the other lists. Only that can make it a candidate, in a file of `claims/`
 
 **Out of the stories by decision of the owner:** SN 2024jz, until the photometry service of ZTF confirms it. Its name is in the code, in `KEEP_OUT`.

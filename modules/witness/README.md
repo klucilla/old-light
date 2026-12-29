@@ -86,6 +86,8 @@ Every day the robot of [docs/daily.md](../../docs/daily.md) asks `witness/daily.
 - **The star is already there:** an automatic lead, not checked, by [a rule written before the first photo](hunts/daily-night.md). It never becomes a candidate by itself, and it does not count on the scoreboard
 - **Nothing new:** the dome was shut, or no star gave three good photos. The page then says so, and takes a story from the archive
 
+Each day it also leaves `search.json`, by the contract of docs/daily-search.md: how many places answered, what was left out and why, and the leads. `--again <lead> --out <empty folder>` asks for every file once more and measures one lead from zero.
+
 **Its limits:** at most 60 photos of the night, 8 minutes, one connection for each site, and only the supernovas that the ZTF Bright Transient Survey classified. "Now" is the last alert of ZTF, or of Rubin when ZTF stopped. A question comes back only after the others that fit that kind of star, and never one of the archive.
 
 ## Sources

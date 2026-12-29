@@ -3,6 +3,8 @@
     python -X utf8 -m unittest discover -s tools/clean
 """
 
+import contextlib
+import io
 import json
 import os
 import shutil
@@ -69,7 +71,7 @@ class Planted(unittest.TestCase):
         self.root.mkdir()
         git(self.top, "init", "-q", "--bare", "-b", "main", str(self.hub))
         git(self.root, "init", "-q", "-b", "main")
-        put(self.root / ".gitignore", b"site/dist/\nsite/test-results/\ncaptures/\nmodules/*/raw/\nmodules/*/cache/\n.env\nnode_modules/\n.claude/worktrees/\n")
+        put(self.root / ".gitignore", b"site/dist/\nsite/test-results/\nsite/playwright-report/\nsite/public/daily/\ncaptures/\nmodules/*/raw/\nmodules/*/cache/\n.env\n.venv/\nnode_modules/\n.claude/worktrees/\n")
         put(self.root / "claims/one.yaml")
         put(self.root / "modules/m/hunts/a-sums.csv", b"file,sha256\ncut.fits,00\n")
         git(self.root, "add", "."), git(self.root, "commit", "-qm", "first")
@@ -142,10 +144,60 @@ class Planted(unittest.TestCase):
         self.assertFalse([p for p in items if "secret" in p])
         self.assertTrue(secret.exists())
 
-    def test_a_worktree_with_a_junction_stays(self):
-        self.link(self.tree("side") / "node_modules", self.top / "hub.git")
+    def test_a_worktree_with_another_junction_stays(self):
+        self.link(self.tree("side") / "captures", self.top / "hub.git")
         items, _ = self.look()
         self.assertNotIn(c.OUT, {i.verdict for i in items.values()})
+
+    def test_only_the_junction_of_node_modules_leaves(self):
+        shared = put(self.root / "site/node_modules/a/index.js")
+        self.link(self.tree("side") / "site/node_modules", shared.parents[1])
+        items, _ = self.look()
+        name = ".claude/worktrees/side/site/node_modules"
+        self.assertEqual((items[name].kind, items[name].bytes, items[name].verdict), ("link", 0, c.OUT))
+        self.assertNotIn("site/node_modules", {p for p, i in items.items() if i.verdict == c.OUT})
+        for wrong in (name + "/a", "site/node_modules", ".claude/worktrees/side", "../outside"):
+            with self.subTest(wrong), self.assertRaises(c.Refused):
+                c.unlink(self.root, wrong)
+        with self.assertRaises(c.Refused):  # and the Recycle Bin never gets it
+            c.send(self.root, name, FakeBin(self.top / "aside"))
+        good, bin_ = self.approve(), FakeBin(self.top / "aside")
+        said = self.clean(good, bin_)
+        self.links.clear()
+        self.assertIn("junction gone", said[0])
+        self.assertIn("in the Recycle Bin", said[1])
+        self.assertTrue(shared.exists())
+        self.assertFalse((self.root / ".claude/worktrees/side").exists())
+
+    def test_a_junction_with_a_new_target_stays(self):
+        put(self.root / "site/node_modules/a.js"), put(self.top / "other/b.js")
+        side = self.tree("side")
+        put(side / ".env")
+        link = self.link(side / "site/node_modules", self.root / "site/node_modules")
+        good = self.approve()
+        self.assertEqual([i["kind"] for i in good["items"]], ["link"])
+        os.rmdir(link), junction(link, self.top / "other")
+        self.assertIn("stays", self.clean(good, FakeBin(self.top / "aside"))[0])
+        self.assertTrue(os.path.lexists(link))
+
+    def test_node_modules_leave_only_from_a_finished_worktree(self):
+        side = self.tree("side")
+        put(side / ".env")
+        for place in (side, self.root):
+            put(place / "site/node_modules/a.js"), put(place / "site/public/daily/a.webp")
+        name = ".claude/worktrees/side/site/node_modules"
+        seen = {p: i.verdict for p, i in self.look()[0].items()}
+        self.assertEqual((seen[name], seen["site/node_modules"]), (c.OUT, c.OTHER))
+        self.assertNotIn(c.OUT, {v for p, v in seen.items() if "daily" in p})
+        user = self.tree("user")  # it takes the folder from the finished one
+        put(user / "new.txt")
+        self.link(user / "site/node_modules", self.root / name)
+        self.assertEqual(self.look()[0][name].verdict, c.STAYS)
+
+    def test_node_modules_of_a_worktree_in_use_stay(self):
+        side = self.tree("side")
+        put(side / "site/node_modules/a.js"), put(side / "new.txt")
+        self.assertEqual(self.look()[0][".claude/worktrees/side/site/node_modules"].verdict, c.OTHER)
 
     # --- what is shown
 
@@ -191,6 +243,31 @@ class Planted(unittest.TestCase):
         self.assertIn("IRSA", items["modules/m/raw/cut.fits"].why)
         proofs[0]["tested"] = ""
         self.assertEqual(self.look(proofs)[0]["modules/m/raw/good.bin"].verdict, c.UNPROVEN)
+
+    def test_one_proof_for_a_folder(self):
+        folder = self.root / "modules/m/cache/many"
+        for name in ("a", "deep/b"):
+            put(folder / name, name.encode())
+        put(self.root / "modules/m/cache/alone")
+        line = c.prove(self.root, str(folder)).split(",")
+        self.assertEqual(line[:2], ["modules/m/cache/many/", "7"])
+        proof = dict(zip(("file", "bytes", "sha256"), line, strict=True)) | {"url": "https://example.org/", "start": "", "tested": "2026-12-29: the same"}
+        items, _ = self.look([proof])
+        self.assertEqual((items["modules/m/cache/many"].verdict, items["modules/m/cache/many"].files), (c.OUT, 2))
+        self.assertEqual(items["modules/m/cache/alone"].verdict, c.UNPROVEN)
+        put(folder / "a", b"z")
+        self.assertEqual(self.look([proof])[0]["modules/m/cache/many/a"].verdict, c.UNPROVEN)
+        put(folder / "a", b"a")
+        stays = KEEP | {"files": [{"match": "modules/m/cache/many/deep/*", "why": "open"}]}
+        items, _ = c.look(self.root, c.Hub({}, set()), stays, [proof])
+        self.assertNotIn(c.OUT, {i.verdict for i in items if "many" in i.path})
+
+    def test_the_fingerprint_comes_from_the_disk(self):
+        file = put(self.root / "modules/m/raw/a.bin", os.urandom((1 << 23) + 4097))
+        self.assertEqual(c.straight(file), c.sha256(file))
+        for wrong in ("site", "../outside", "modules/m/hunts"):
+            with self.subTest(wrong), self.assertRaises(c.Refused):
+                c.prove(self.root, str(self.root / wrong))
 
     def test_captures(self):
         for name in ("used.png", "again.png", "new.png", "pagina-achados/used.png"):
@@ -286,6 +363,17 @@ class Planted(unittest.TestCase):
         self.assertTrue(said[-1].startswith("STOPPED"))
         self.assertEqual(bin_.n, 1)
 
+    def test_the_small_ones_go_first_and_the_first_doubt_stops(self):
+        put(self.root / "site/dist/a.js", b"x" * 900), put(self.root / "site/test-results/a.txt", b"x" * 5), put(self.root / "site/playwright-report/a.txt", b"x" * 60)
+        good = self.approve()
+        self.assertEqual(len(good["items"]), 3)
+        said = self.clean(good, FakeBin(self.top / "aside", lies=True))
+        self.assertTrue(len(said) == 1 and said[0].startswith("STOPPED") and "test-results" in said[0])
+        self.assertTrue((self.root / "site/dist/a.js").exists())
+        put(self.root / "site/test-results/a.txt", b"x" * 5)
+        said = self.clean(good, FakeBin(self.top / "aside2"))
+        self.assertEqual([s.rsplit("/", 1)[1] for s in said if "Bin" in s], ["test-results", "playwright-report", "dist"])
+
     def test_a_name_that_is_too_long_stays(self):
         put(self.root / "site/dist/a.js")
         with mock.patch.object(c, "LONGEST", 10), self.assertRaisesRegex(c.Refused, "too long"):
@@ -309,6 +397,48 @@ class Planted(unittest.TestCase):
             self.assertEqual(c.send(self.root, name, real), size)
             print(f"\n{name}: Recycle Bin before {before}, after {real.holds()}")
             self.assertFalse((self.root / name).exists())
+
+    @unittest.skipUnless(os.environ.get("CLEAN_REAL_BIN"), "set CLEAN_REAL_BIN=1 to send a planted worktree and a large file to the real Recycle Bin")
+    def test_from_end_to_end(self):
+        """`clean.py --out` and `clean.py clean`, as a person runs them. Only the word is typed by the test, and GitHub is a folder."""
+        side = self.tree("side")
+        put(side / "site/dist/a.js", b"x" * 700)
+        put(side / ".venv/lib/b.py", b"x" * 800)
+        shared = put(self.root / "site/node_modules/keep.js")
+        self.link(side / "site/node_modules", shared.parent)
+        big = put(self.root / "site/dist/old-light-clean-test.bin", b"")
+        subprocess.run(["fsutil", "sparse", "setflag", str(big)], check=True, capture_output=True)
+        with big.open("r+b") as f:  # more than one part, and no room on the disk
+            f.truncate(c.PART + 12345)
+        os.utime(big, (OLD, OLD))
+        heads = dict(reversed(line.replace("refs/heads/", "").split("\t")) for line in git(self.root, "ls-remote", "--heads", "origin").splitlines())
+        listed, real = self.root / "captures/clean-list.json", c.Bin(self.root)
+        listed.parent.mkdir()
+
+        def run(*words: str) -> str:
+            said = io.StringIO()
+            with (
+                mock.patch.object(sys, "argv", ["clean.py", *words]), mock.patch.object(c, "find_root", lambda: self.root), mock.patch.object(c, "reviewed", lambda root: None),
+                mock.patch.object(c, "rules", lambda: (KEEP, [])), mock.patch.object(c, "ask_github", lambda root: c.Hub(heads, set())),
+                mock.patch("builtins.input", lambda text: text.split("type ")[1].rstrip(": ")), mock.patch.object(c, "ask", lambda word: input(f"type {word}: ") == word),
+                contextlib.redirect_stdout(said),
+            ):  # fmt: skip
+                c.main()
+            return said.getvalue()
+
+        self.assertIn("3 things", run("--out", str(listed)))
+        self.assertTrue(big.exists() and side.exists())
+        before = real.holds()
+        said = run("clean", str(listed)).splitlines()
+        after = real.holds()
+        self.links.clear()
+        print("\n" + "\n".join(said).replace(str(self.root), "<planted>"), f"\nRecycle Bin before {before}, after {after}")
+        self.assertEqual([s.split(":")[0].split(",")[0] for s in said[:3]], ["junction gone", "in the Recycle Bin", "in the Recycle Bin"])
+        self.assertIn("side", said[1])
+        self.assertEqual(after[1] - before[1], 2)
+        self.assertGreater(after[0] - before[0], c.PART)
+        self.assertTrue(shared.exists())
+        self.assertFalse(big.exists() or side.exists())
 
 
 if __name__ == "__main__":

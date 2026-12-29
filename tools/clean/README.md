@@ -9,6 +9,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 | Mode | What it does |
 | --- | --- |
 | show, the default | Reads sizes, dates and git, and prints a table. It touches nothing. `--long` gives one line for each folder. `--out captures/clean-list.json` also writes the list, which is the only file it ever writes |
+| `prove <file or folder>` | Reads it twice straight from the disk and prints the first columns of its line in `proofs.csv`. It writes nothing |
 | `clean <list>` | Sends an approved list to the Recycle Bin. A person types a word that has part of the hash of that list. Only after the owner says yes |
 
 ## What may leave
@@ -17,9 +18,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 - Pictures in `captures/` that already have their light copy on the branch `captures`.
 - `site/dist` and the results of tests. One command makes them again.
 - A whole worktree, when its branch is in main, nobody uses it, and everything git ignores in it could leave or be made again.
+- `node_modules` and `.venv` of a finished worktree: its branch is in main, nothing is unsaved, and nobody touched it for 48 hours. One command makes them again. In the main folder they stay.
 - Names of branches already in main. The commits stay, and the program prints the command that brings each name back. It never writes on GitHub: for a branch there it only prints the command.
 
-`node_modules` and `.venv` are not in the owner's order. They are counted apart, and leave only inside a whole worktree.
+**When `node_modules` is a junction** to the folder of another worktree, only the junction leaves, and never what is behind it. It has no content, so it does not go to the Recycle Bin: the program prints the command that makes it again. A folder that a worktree in use reaches through a junction stays.
 
 ## What stays
 
@@ -35,11 +37,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 3. Only plain names inside the project. It refuses `..`, a disk, a network place, a wildcard, the root, `.git`, `claims/` and `hunts/`, and it refuses to work if the project is, or holds, a folder of Windows or of a person.
 4. It never goes through a junction or a link. A folder that has one inside is not sent.
 5. Always the Recycle Bin. It reads the limit of the bin, leaves 10% free, sends at most 1 GB at a time, and does not send what does not fit, because Windows would delete it, or older things, for good. It does not silence that warning of Windows.
-6. After each piece the bin has to hold exactly that many bytes more, in one thing more. If not, it stops.
+6. The small ones go first. After each piece the bin has to hold exactly that many bytes more, in one thing more. If not, it stops.
 
 ## To add a proof
 
-Read the file twice from the disk and take its SHA-256. Ask the archive for a few small pieces, never the whole file, and compare. Then write the line in `proofs.csv`; `start` is the byte of the original where our file begins. Only for a hunt that is closed.
+Each session does it for its own hunts, and only for the closed ones.
+
+1. `python -X utf8 tools/clean/clean.py prove modules/worlds/raw/a.bin` gives the name, the size and the SHA-256. For many small files, name the folder: it gets one line and one fingerprint for all of it, and later any change in it cancels the proof.
+2. Ask the archive for a few small pieces, never for the whole file, and compare. For something our program made, make a sample again and compare.
+3. Write the line in `proofs.csv`. `url` is where the original is, `start` is the byte of the original where our file begins, and `tested` begins with the date and says what was compared.
+
+A rule in `keep.json` always wins over a proof.
 
 ## Tests
 
@@ -47,4 +55,4 @@ Read the file twice from the disk and take its SHA-256. Ask the archive for a fe
 python -X utf8 -m unittest discover -s tools/clean
 ```
 
-They plant small projects inside `captures/`, with their own GitHub. With `CLEAN_REAL_BIN=1`, one more test sends a file of 3 KB and a folder of 5 KB, made by itself, to the real Recycle Bin. They stay there.
+They plant small projects inside `captures/`, with their own GitHub. With `CLEAN_REAL_BIN=1`, two more tests use the real Recycle Bin, only with things they make: a file of 3 KB and a folder of 5 KB, and then the whole program, with a planted worktree, a junction and a file of 1 GB that takes no room on the disk. What they send stays in the Recycle Bin.

@@ -10,6 +10,8 @@
   "site/adopt-tests": "the owner named it on 29 December 2026, so it does not wait 48 hours"
  },
  "files": [
+  {"match": "modules/worlds/cache/events/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
+  {"match": "modules/worlds/cache/third/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
   {"match": "captures/pagina-achados/*", "why": "belongs to the owner"},
   {"match": "modules/asteroids/cache/*", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
   {"match": "modules/asteroids/raw/*", "why": "supports the open candidate of 14 January 2020"},

@@ -17,7 +17,7 @@
    "source": {
     "name": "NASA/ESA Hubble Space Telescope",
     "url": "https://esahubble.org/images/heic0602a/",
-    "credit": "ESA & NASA. Acknowledgements: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), Y.-H. Chu (University of Illinois, Urbana). Image processing: Davide De Martin (ESA/Hubble). CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum. NOAO image: G. Jacoby, B. Bohannan, M. Hanna/NOAO/AURA/NSF (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller, with a ring drawn by us)"
+    "credit": "Image: European Space Agency & NASA Acknowledgements: Project Investigators for the original Hubble data: K.D. Kuntz (GSFC), F. Bresolin (University of Hawaii), J. Trauger (JPL), J. Mould (NOAO), and Y.-H. Chu (University of Illinois, Urbana) Image processing: Davide De Martin (ESA/Hubble) CFHT image: Canada-France-Hawaii Telescope/J.-C. Cuillandre/Coelum NOAO image: George Jacoby, Bruce Bohannan, Mark Hanna/NOAO/AURA/NSF (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller, with a ring drawn by us)"
    }
   },
   {
@@ -53,7 +53,7 @@
    "source": {
     "name": "NOIRLab",
     "url": "https://noirlab.edu/public/images/noirlab2315a/",
-    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Image Processing: J. Miller, M. Rodriguez, M. Zamani, T.A. Rector & D. de Martin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA Image Processing: J. Miller (Gemini Observatory/NSF NOIRLab), M. Rodriguez (Gemini Observatory/NSF NOIRLab), M. Zamani (NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab) & D. de Martin (NSF NOIRLab). Astronomical processing done with DRAGONS 3.1. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
    }
   }
  ],

@@ -368,6 +368,12 @@ def places_to_check(line: dict) -> list[str]:
     return [f"https://alerce.online/object/{line['oid']}", f"https://www.wis-tns.org/object/{line['name'].removeprefix('SN')}"]
 
 
+def called(line: dict) -> list[str]:
+    """How a paper may write the name of the star."""
+    short = line["name"].removeprefix("SN")
+    return [f"SN {short}", short, line["oid"]]
+
+
 def as_lead(line: dict) -> dict:
     n = math.ceil(line["days"])
     return {"id": lead_id(line), "numbers": numbers(line), "links": places_to_check(line),
@@ -431,7 +437,7 @@ def once_more(lead: str, out: Path) -> str:
         raise ValueError(f"{name} is no longer among the supernovas that ZTF noticed after the night of {night}")
     seen: dict = {}
     line = answer(places[0], night, seen)
-    leave(out, "again.json", {"id": lead, "passes": line["answer"] == "lead", "answer": line["answer"], "why": line["why"], "numbers": numbers(line), "hits": line.get("hits", []), "data": facts(seen["night"], seen.get("before", [])), "rule": RULE})
+    leave(out, "again.json", {"id": lead, "passes": line["answer"] == "lead", "answer": line["answer"], "why": line["why"], "numbers": numbers(line), "hits": line.get("hits", []), "about": called(line), "data": facts(seen["night"], seen.get("before", [])), "rule": RULE})
     return f"{lead}: {line['answer']}{', ' if line['why'] else ''}{line['why']}"
 
 

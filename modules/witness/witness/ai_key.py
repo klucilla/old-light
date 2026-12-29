@@ -62,7 +62,7 @@ def nights() -> dict[str, dict]:
         line = {"night": f"{daily.day_of(start)}", "name": f"SN{name}", "oid": objects[name], "days": round(left, 2), "signals": [], "hits": [daily.as_hit(r) for r in near if r["snr"] >= daily.CUT]}
         passes = daily.judge(good, before)[0]
         out[daily.lead_id(line)] = {
-            "lead": daily.as_lead(line), "again": {"numbers": daily.numbers(line), "hits": line["hits"], "data": daily.facts(good, before)}, "rule": daily.RULE,
+            "lead": daily.as_lead(line), "again": {"numbers": daily.numbers(line), "hits": line["hits"], "about": daily.called(line), "data": daily.facts(good, before)}, "rule": daily.RULE,
             "truth": truth, "who": "outside" if truth == "real" else "this project",
             "proof": f"{proof} It {'passes' if passes else 'does not pass'} steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.", "url": url}
     return out

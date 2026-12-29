@@ -38,6 +38,7 @@ def test_a_case_looks_like_a_lead_of_the_day():
         lead = c["lead"]
         assert set(lead) == set(daily.as_lead(row)) and set(lead["numbers"]) == set(daily.numbers(row)) and c["rule"] == daily.RULE
         assert 0 < lead["numbers"]["days_before_first_alert"] <= daily.LATE and lead["numbers"] == c["again"]["numbers"]
+        assert c["again"]["about"][:2] == [f"SN {lead['id'][13:]}", lead["id"][13:]] and lead["links"][0].endswith(c["again"]["about"][2])
 
 
 def test_nothing_gives_the_answer_away():

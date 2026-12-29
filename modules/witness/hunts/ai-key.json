@@ -87,6 +87,11 @@
       "mag": 18.38
      }
     ],
+    "about": [
+     "SN 2021ass",
+     "2021ass",
+     "ZTF21aafepon"
+    ],
     "data": [
      {
       "name": "usable photos of the night",
@@ -427,6 +432,11 @@
       "mag": 16.57
      }
     ],
+    "about": [
+     "SN 2020uxz",
+     "2020uxz",
+     "ZTF20achlced"
+    ],
     "data": [
      {
       "name": "usable photos of the night",
@@ -699,6 +709,11 @@
       "mag": 19.37
      }
     ],
+    "about": [
+     "SN 2025fpz",
+     "2025fpz",
+     "ZTF25aajuqtp"
+    ],
     "data": [
      {
       "name": "usable photos of the night",
@@ -886,6 +901,11 @@
       "snr": 137.6,
       "mag": 16.83
      }
+    ],
+    "about": [
+     "SN 2024iss",
+     "2024iss",
+     "ZTF24aankvcy"
     ],
     "data": [
      {
@@ -1154,6 +1174,11 @@
       "snr": 7.2,
       "mag": 18.63
      }
+    ],
+    "about": [
+     "SN 2020aatb",
+     "2020aatb",
+     "ZTF20acrzwvx"
     ],
     "data": [
      {
@@ -1498,6 +1523,11 @@
       "snr": 49.6,
       "mag": 16.71
      }
+    ],
+    "about": [
+     "SN 2024muv",
+     "2024muv",
+     "ZTF24aatbpbr"
     ],
     "data": [
      {

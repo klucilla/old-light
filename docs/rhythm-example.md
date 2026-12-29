@@ -33,7 +33,7 @@ Ele vai no último lote, sozinho, porque lê o que os outros modelos disseram de
 
 ## O aviso de exemplo
 
-Saiu [desta rodada](https://github.com/klucilla/old-light/actions/runs/52601675991), na versão `ec4883d`, sem nenhuma mudança à mão. Depois dela, o programa só ganhou o conserto da rodada parada, o título de uma pista sem nome e a recusa de código e de inglês nas frases da IA. Na página do GitHub, "Ver detalhes" vem fechado. Em um e-mail, pode vir aberto: isso ninguém testou.
+Saiu [desta rodada](https://github.com/klucilla/old-light/actions/runs/52601675991), na versão `ec4883d`, sem nenhuma mudança à mão. Depois dela, o programa só ganhou o conserto da rodada parada, o título de uma pista sem nome, a recusa de código e de inglês nas frases da IA e a frase que diz onde o dono responde. Na página do GitHub, "Ver detalhes" vem fechado. Em um e-mail, pode vir aberto: isso ninguém testou.
 
 ---
 

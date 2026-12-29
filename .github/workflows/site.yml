@@ -44,6 +44,9 @@ jobs:
       - name: The outbox
         working-directory: .
         run: python3 -m unittest discover tools/outbox
+
+      - name: The check by the AI, without calling it
+        run: python3 -m unittest discover -b tools/check
       - name: What the next release would hold
         working-directory: .
         run: python3 tools/release.py

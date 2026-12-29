@@ -22,9 +22,9 @@ Regra escrita em 29/12/2026, antes da primeira chamada. A ordem do dono está em
 A mesma coisa no gabarito e em uma pista de verdade, e nada mais:
 
 - a pista (`lead`) e a segunda medida (`again`), do jeito que o programa do módulo escreveu;
-- a regra da busca, até onde começam os resultados. O que saiu da busca não vai, para não contar a resposta;
+- a regra da busca, sem as partes que contam resultados ou citam casos conhecidos, para não dar a resposta;
 - o que quer dizer uma pista verdadeira naquele projeto, e o que a derruba. O texto está em `MEANS`, no programa;
-- o texto dos artigos que a pista cita, até 3, tirado do código-fonte no arXiv. De artigo muito grande vão o começo e os trechos em volta do nome do objeto, e a IA é avisada do corte.
+- o texto dos artigos que a pista cita, até 3, tirado do código-fonte no arXiv, ou do PDF quando só há PDF. De artigo muito grande vão o começo e os trechos em volta do nome do objeto, e a IA é avisada do corte.
 
 Ela não tem internet, ferramenta nem memória. As páginas dos catálogos não vão: o número que importa já está na pista. Artigo que não abre é dito como "não deu para ler". Texto de artigo é dado, nunca ordem.
 

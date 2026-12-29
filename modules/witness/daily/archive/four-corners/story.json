@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2016",
+   "phrase": {
+    "en": "A small galaxy, lost among stars. Nothing strange so far.",
+    "pt": "Uma galáxia pequena, perdida entre estrelas. Nada de estranho até aqui."
+   },
+   "alt": {
+    "en": "A dark sky with bright stars that have long spikes. A small orange smudge is below the middle.",
+    "pt": "Um céu escuro com estrelas fortes, de pontas compridas. Uma manchinha alaranjada fica abaixo do meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1710b/",
+    "credit": "ESA/Hubble, NASA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, not cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2016",
+   "phrase": {
+    "en": "Closer: there is something in the heart of it.",
+    "pt": "Mais de perto: há alguma coisa no coração dela."
+   },
+   "alt": {
+    "en": "A faint orange galaxy. A white square marks bright dots in its middle.",
+    "pt": "Uma galáxia fraca e alaranjada. Um quadrado branco marca pontos brilhantes no meio dela."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1710a/",
+    "credit": "ESA/Hubble, NASA, Sloan Digital Sky Survey, Palomar Observatory/California Institute of Technology (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016",
+   "phrase": {
+    "en": "Four lights around it. And the four are the same star.",
+    "pt": "Quatro luzes em volta. E as quatro são a mesma estrela."
+   },
+   "alt": {
+    "en": "Four bright yellow and orange dots in a ring, around a blue spot.",
+    "pt": "Quatro pontos amarelos e alaranjados em roda, em volta de uma mancha azul."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1710a/",
+    "credit": "ESA/Hubble, NASA, Sloan Digital Sky Survey, Palomar Observatory/California Institute of Technology (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who made four copies of the same light?",
+  "pt": "Quem fez quatro cópias da mesma luz?"
+ },
+ "how": [
+  {
+   "en": "The galaxy did. It is exactly in front of a star that blew up much farther away. Its weight bends the light that passes by, like a lens, and the light of the explosion gets here by four different ways.",
+   "pt": "Foi a galáxia. Ela está bem na frente de uma estrela que explodiu muito mais longe. O peso dela entorta a luz que passa por perto, como uma lente, e a luz da explosão chega aqui por quatro caminhos diferentes."
+  },
+  {
+   "en": "The lens also helped us: it made the explosion look 52 times brighter. Its light traveled for 4.3 billion years to get here. The galaxy in front is nearer, at 2.5 billion light-years.",
+   "pt": "A lente também nos ajudou: ela fez a explosão parecer 52 vezes mais brilhante. A luz dela viajou por 4,3 bilhões de anos para chegar aqui. A galáxia da frente está mais perto, a 2,5 bilhões de anos-luz."
+  },
+  {
+   "en": "The four copies do not arrive together, because one way is a little longer than the other. The team calculated a difference of less than 35 hours. The explosion is iPTF16geu. A telescope that scans the sky by itself, in California, saw it first.",
+   "pt": "As quatro cópias não chegam juntas, porque um caminho é um pouco mais comprido que o outro. A equipe calculou uma diferença de menos de 35 horas. A explosão é a iPTF16geu. Quem a viu primeiro foi um telescópio da Califórnia que varre o céu sozinho."
+  },
+  {
+   "en": "The photos were made on purpose, to study it. The page does not give the day: by the public archive, Hubble looked at it in October and November 2016. The square and the lines come from the original picture. We cut two of the photos.",
+   "pt": "As fotos foram feitas de propósito, para estudá-la. A página não diz o dia: pelo arquivo público, o Hubble olhou para ela em outubro e novembro de 2016. O quadrado e os traços já vêm na imagem original. Nós cortamos duas das fotos."
+  }
+ ]
+}

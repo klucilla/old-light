@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2003",
+   "phrase": {
+    "en": "The rings of Uranus stand up, like a wheel.",
+    "pt": "Os anéis de Urano ficam em pé, como uma roda."
+   },
+   "alt": {
+    "en": "A light blue ball, with a thin ring that goes over it and under it.",
+    "pt": "Uma bola azul clara, com um anel fino que passa por cima e por baixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0732a/",
+    "credit": "NASA, ESA, and M. Showalter (SETI Institute)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2007-08-14",
+   "phrase": {
+    "en": "Four years later, the wheel was seen from the side: only a line.",
+    "pt": "Quatro anos depois, a roda estava de lado: só um risco."
+   },
+   "alt": {
+    "en": "A blue ball with a thin bright line above it and another below it.",
+    "pt": "Uma bola azul com um risco claro em cima e outro embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0732a/",
+    "credit": "NASA, ESA, and M. Showalter (SETI Institute)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-01",
+   "phrase": {
+    "en": "Now we see the planet almost from its top, in the middle of the rings.",
+    "pt": "Agora a gente vê o planeta quase por cima, no meio dos anéis."
+   },
+   "alt": {
+    "en": "A light blue and red ball in the middle of round gray rings.",
+    "pt": "Uma bola azul clara e vermelha no meio de anéis redondos e cinzentos."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/weic2602a/",
+    "credit": "ESA/Webb, NASA, CSA, STScI, P. Tiranti, H. Melin, M. Zamani (ESA/Webb)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who knocked this planet over?",
+  "pt": "Quem derrubou este planeta?"
+ },
+ "how": [
+  {
+   "en": "Nobody saw it, but maybe it was a big crash! The other planets spin almost standing up, like a top. Uranus lies on its side, and goes around the Sun like a ball that rolls. The astronomers think that something as big as the Earth may have hit it, a very long time ago.",
+   "pt": "Ninguém viu, mas talvez tenha sido uma batida enorme! Os outros planetas quase todos giram em pé, como um pião. Urano gira deitado e anda em volta do Sol como uma bola que rola. Os astrônomos acham que alguma coisa do tamanho da Terra pode ter batido nele, há muito tempo."
+  },
+  {
+   "en": "The rings lie with it. One trip of Uranus around the Sun takes 84 years, so we see it slowly from the side, and then from the top. This is why the rings look like a wheel, then a line, then a target.",
+   "pt": "Os anéis deitaram junto. Uma volta de Urano ao Sol demora 84 anos, e por isso a gente vê o planeta de lado e, bem devagar, por cima. É assim que os anéis parecem uma roda, depois um risco e depois um alvo."
+  },
+  {
+   "en": "The photos are real, but the first two were put together: the rings are too faint, so the team joined slow photos of the rings and a quick one of the planet. The last one shows a light that our eyes do not see, and its colors were chosen. With it, Webb looked for the faint glow of gases high above the clouds. We cut them and covered the letters and the lines of the frame. License: CC BY 4.0.",
+   "pt": "As fotos são reais, mas as duas primeiras são montagens: os anéis são fracos demais, então a equipe juntou fotos demoradas dos anéis e uma rápida do planeta. A última mostra uma luz que os nossos olhos não veem, e as cores foram escolhidas. Com ela, o Webb procurava o brilho fraco de gases bem acima das nuvens. Nós cortamos e apagamos as letras e os riscos da moldura. Licença: CC BY 4.0."
+  }
+ ]
+}

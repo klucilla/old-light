@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1996-05",
+   "raw": "https://images-assets.nasa.gov/image/sts077-737-096/sts077-737-096~orig.jpg",
+   "box": [
+    0.52,
+    0.1,
+    1,
+    0.55
+   ],
+   "phrase": {
+    "en": "Someone up there saw a little ring in the red ground.",
+    "pt": "Alguém lá em cima viu uma rodinha no chão vermelho."
+   },
+   "alt": {
+    "en": "Red ground seen from space, with a small dark ring and rows of hills beside it",
+    "pt": "Chão vermelho visto do espaço, com uma rodinha escura e fileiras de morros ao lado"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/sts077-737-096",
+    "credit": "NASA"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2002-08-14",
+   "raw": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e002142/GSFC_20171208_Archive_e002142~orig.jpg",
+   "box": [
+    0.25,
+    0.27,
+    0.75,
+    0.73
+   ],
+   "phrase": {
+    "en": "Look carefully: it is a circle of hills.",
+    "pt": "Olhando bem, ela é uma roda de morros."
+   },
+   "alt": {
+    "en": "A circle of hills in the middle of an orange plain, among striped mountains",
+    "pt": "Uma roda de morros no meio de uma planície alaranjada, entre montanhas listradas"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002142",
+    "credit": "NASA Earth Observatory. Image provided by the USGS EROS Data Center Satellite Systems Branch as part of the Earth as Art II image series"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2003-05-20",
+   "raw": "https://images-assets.nasa.gov/image/iss007e05697/iss007e05697~orig.jpg",
+   "box": [
+    0.25,
+    0.08,
+    0.8,
+    0.88
+   ],
+   "phrase": {
+    "en": "The next year, the light was another one, and the ring was there.",
+    "pt": "No ano seguinte, a luz era outra, e a rodinha estava lá."
+   },
+   "alt": {
+    "en": "Bluish ground seen from space, with a ring of hills in the middle and long ridges on the sides",
+    "pt": "Chão azulado visto do espaço, com uma roda de morros no meio e serras compridas dos lados"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/iss007e05697",
+    "credit": "NASA"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who put these hills in a circle?",
+  "pt": "Quem pôs estes morros em roda?"
+ },
+ "how": [
+  {
+   "en": "A rock from space, or a comet. It hit here a very long time ago, long before there were people. The hole was much bigger. With time its edge wore away, and the hills of the middle were left.",
+   "pt": "Uma pedra do espaço, ou um cometa. Bateu aqui há muito tempo, bem antes de existir gente. O buraco era bem maior. Com o tempo, a beirada dele se gastou, e sobraram os morros do meio."
+  },
+  {
+   "en": "The place is called Gosses Bluff, in Australia. The crash was about 142 million years ago. The circle of hills is about 4.5 kilometres wide.",
+   "pt": "O lugar se chama Gosses Bluff e fica na Austrália. A batida foi há uns 142 milhões de anos. A roda de morros tem uns 4,5 quilômetros de largura."
+  },
+  {
+   "en": "The first and the last photos were taken by astronauts, and the second by the Landsat 7 satellite. We only cut the photos and changed their size.",
+   "pt": "A primeira e a última foto foram tiradas por astronautas, e a segunda pelo satélite Landsat 7. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

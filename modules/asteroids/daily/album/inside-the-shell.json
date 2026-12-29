@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2021-09-29",
+   "raw": "https://images-assets.nasa.gov/image/KSC-20210929-PH-JBS01_0093/KSC-20210929-PH-JBS01_0093~orig.jpg",
+   "box": [
+    0,
+    0.08,
+    1,
+    0.98
+   ],
+   "phrase": {
+    "en": "Something wrapped in silver was waiting beside half of a giant shell.",
+    "pt": "Uma coisa embrulhada em prateado esperava ao lado de meia casca gigante."
+   },
+   "alt": {
+    "en": "A machine wrapped in silver next to a tall curved half shell, with people in white below",
+    "pt": "Uma máquina embrulhada em prateado ao lado de uma meia casca alta e curva, com pessoas de branco embaixo"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-20210929-PH-JBS01_0093",
+    "credit": "NASA/Ben Smegelsky"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2021-09-30",
+   "raw": "https://images-assets.nasa.gov/image/KSC-20210930-PH-JBS01_0121/KSC-20210930-PH-JBS01_0121~orig.jpg",
+   "box": [
+    0,
+    0.02,
+    1,
+    0.92
+   ],
+   "phrase": {
+    "en": "The next day, the two halves were closed around it.",
+    "pt": "No dia seguinte, fecharam as duas metades em volta dela."
+   },
+   "alt": {
+    "en": "A tall white shell with a pointed top, almost closed, with a dark gap in the middle",
+    "pt": "Uma casca branca, alta e pontuda, quase fechada, com uma fresta escura no meio"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-20210930-PH-JBS01_0121",
+    "credit": "NASA/Ben Smegelsky"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2025-04-20",
+   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/lucy/final_0798443319_dec.png",
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "phrase": {
+    "en": "Years later, far away, it took this photo: a rock with a waist.",
+    "pt": "Anos depois, bem longe, ela tirou esta foto: uma pedra com cintura."
+   },
+   "alt": {
+    "en": "A gray rock in space, made of two lumps joined by a narrow neck, with small craters",
+    "pt": "Uma pedra cinza no espaço, feita de dois pedaços unidos por um pescoço estreito, com pequenas crateras"
+   },
+   "source": {
+    "name": "NASA Science",
+    "url": "https://science.nasa.gov/image-article/missions/lucy/nasas-lucy-spacecraft-images-asteroid-donaldjohanson/",
+    "credit": "NASA/Goddard/SwRI/Johns Hopkins APL/NOIRLab"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is hidden inside this shell?",
+  "pt": "O que está escondido nesta casca?"
+ },
+ "how": [
+  {
+   "en": "A spacecraft that travels to see asteroids. The shell is the tip of the rocket: it protects the spacecraft on the way up. It left the Earth two weeks later.",
+   "pt": "Uma nave que viaja para ver asteroides. A casca é a ponta do foguete: ela protege a nave na subida. Ela saiu da Terra duas semanas depois."
+  },
+  {
+   "en": "The spacecraft is called Lucy, and it is from NASA. The rock is the asteroid Donaldjohanson, about 8 kilometres long. It does not fit whole in the photo. It seems to have formed when two smaller pieces joined.",
+   "pt": "A nave se chama Lucy e é da NASA. A pedra é o asteroide Donaldjohanson, com uns 8 quilômetros de comprimento. Ele não coube inteiro na foto. Parece que se formou quando dois pedaços menores se juntaram."
+  },
+  {
+   "en": "The main asteroids of the trip are farther away, near the path of Jupiter. We only cut the photos and changed their size.",
+   "pt": "Os principais asteroides da viagem ficam mais longe, perto do caminho de Júpiter. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

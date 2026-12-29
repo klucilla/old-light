@@ -1,6 +1,6 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 61, so 22 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 63, so 24 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
@@ -8,7 +8,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 - Changed on 28 December 2026: lines 20 to 22 tell other stories than before. The asteroid with six tails left, because all its photos come from one picture.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
-- Ready on 28 December 2026: 56 of the 60. The ones that came from the list have their name at the end of the line.
+- Ready on 28 December 2026: 57 of the 60. The ones that came from the list have their name at the end of the line.
 - Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
 
 | Idea | Ready before | New in the list | Total |
@@ -26,10 +26,10 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `falling-apart` | 0 | 4 | 4 |
 | `scar-on-earth` | 0 | 7 | 7 |
 | `brought-home` | 0 | 6 | 6 |
-| `falling-stone` | 0 | 6 | 6 |
-| `who-goes-there` | 0 | 4 | 4 |
+| `falling-stone` | 0 | 7 | 7 |
+| `who-goes-there` | 0 | 5 | 5 |
 | `listening` | 0 | 1 | 1 |
-| All | 21 | 61 | 82 |
+| All | 21 | 63 | 84 |
 
 ## Ready before
 
@@ -117,6 +117,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 41. A stone of iron on Mars: "De onde veio esta pedra brilhante?" *To confirm.*
 42. The pattern inside a stone of iron: "Quem desenhou dentro desta pedra?"
 61. The Geminids, a rain of meteors that comes from an asteroid: "De onde vem esta chuva de riscos?" **Ready: `rain-of-streaks`**
+63. The stone that fell from Mars, and a slice of it that went back there on a rover: "De onde veio esta pedra?" The pages of the photos (PIA22245, PIA26520) do not say the day they were taken.
 
 ## looks-like
 
@@ -143,6 +144,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 55. The blue engine of the Psyche spacecraft, 2020: "Que anel azul é este?" **Ready: `blue-ring`**
 58. The round mirror of the telescope that will look for dark asteroids, 2024: "O que este espelho foi feito para procurar?" **Ready: `face-in-the-mirror`**
 59. The solar wing of the Psyche spacecraft, folded and open, 2022: "De quem é esta asa gigante?" **Ready: `giant-wing`**
+62. The Lucy spacecraft closed in the tip of its rocket, 2021, and the asteroid it saw, 2025: "O que está escondido nesta casca?" **Ready: `inside-the-shell`**
 
 ## listening
 

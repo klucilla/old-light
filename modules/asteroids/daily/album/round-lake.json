@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "scar-on-earth",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2002-08-17",
+   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/8000/8472/newquebec_l7_2002229_lrg.jpg",
+   "box": [
+    0.05,
+    0.1,
+    0.6,
+    0.8
+   ],
+   "phrase": {
+    "en": "Among many crooked lakes, one is perfectly round.",
+    "pt": "No meio de muitos lagos tortos, um é bem redondo."
+   },
+   "alt": {
+    "en": "Brown land full of dark crooked lakes, with one small round lake",
+    "pt": "Uma terra marrom cheia de lagos escuros e tortos, com um lago pequeno e redondo"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/pingualuit-crater-canada-8472/",
+    "credit": "NASA image created by Jesse Allen, using Landsat data provided by the University of Maryland’s Global Land Cover Facility"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2012-11-25",
+   "raw": "https://assets.science.nasa.gov/dynamicimage/assets/science/esd/eo/images/imagerecords/79000/79743/Ungavalakes_tmo_2012330_lrg.jpg",
+   "box": [
+    0.22,
+    0.35,
+    0.7,
+    1
+   ],
+   "phrase": {
+    "en": "The snow covered everything but two round lakes: it, at the top, and a bigger one.",
+    "pt": "A neve cobriu tudo, menos dois lagos redondos: ele, no alto, e um maior."
+   },
+   "alt": {
+    "en": "White land under snow, with one round black spot and a much smaller one at the top right",
+    "pt": "Uma terra branca de neve, com uma mancha preta e redonda e outra bem menor no alto, à direita"
+   },
+   "source": {
+    "name": "NASA Earth Observatory",
+    "url": "https://science.nasa.gov/earth/earth-observatory/ice-free-crater-lakes-on-ungava-peninsula-79743/",
+    "credit": "NASA image courtesy Jeff Schmaltz, LANCE MODIS Rapid Response Team at NASA GSFC"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2021-10-01",
+   "raw": "https://images-assets.nasa.gov/image/PIA25276/PIA25276~orig.jpg",
+   "box": [
+    0.05,
+    0.12,
+    0.95,
+    1
+   ],
+   "phrase": {
+    "en": "From closer, you can see a pale edge all around it.",
+    "pt": "Mais de perto, dá para ver uma borda clara em volta."
+   },
+   "alt": {
+    "en": "A round black lake with a pale rim, on orange and green ground",
+    "pt": "Um lago preto e redondo, com a borda clara, num chão laranja e verde"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA25276",
+    "credit": "NASA/METI/AIST/Japan Space Systems, and U.S./Japan ASTER Science Team"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who dug this round lake?",
+  "pt": "Quem cavou este lago redondo?"
+ },
+ "how": [
+  {
+   "en": "A stone that fell from space. It hit so hard that it dug a round hole, and today the hole is full of water.",
+   "pt": "Uma pedra que caiu do espaço. Ela bateu com tanta força que cavou um buraco redondo, e hoje o buraco está cheio de água."
+  },
+  {
+   "en": "It is the Pingualuit crater, in the north of Canada. The Inuit call it the Crystal Eye. It is about 3.4 kilometres wide and 1.4 million years old, and its lake is more than 240 metres deep. The crew of a plane noticed it in 1943.",
+   "pt": "É a cratera Pingualuit, no norte do Canadá. Os inuítes a chamam de Olho de Cristal. Tem uns 3,4 quilômetros de largura e 1,4 milhão de anos, e o lago tem mais de 240 metros de fundura. A tripulação de um avião reparou nela em 1943."
+  },
+  {
+   "en": "The bigger lake in the second photo is Couture, also dug by a stone from space. They are so deep that they take longer to freeze. The three photos were taken by satellites. We only cut the photos and changed their size.",
+   "pt": "O lago maior da segunda foto é o Couture, também cavado por uma pedra do espaço. Eles são tão fundos que demoram mais para congelar. As três fotos são de satélites. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

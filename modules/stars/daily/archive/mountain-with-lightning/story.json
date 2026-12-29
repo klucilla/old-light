@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "cloud-shape",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1930-06-02",
+   "phrase": {
+    "en": "In 1930, it was hidden in a pale cloud.",
+    "pt": "Em 1930, ela estava escondida numa nuvem clara."
+   },
+   "alt": {
+    "en": "An old photo in black and white, full of stars, with a pale cloud in the lower half.",
+    "pt": "Uma foto antiga em preto e branco, cheia de estrelas, com uma nuvem clara na metade de baixo."
+   },
+   "source": {
+    "name": "Harvard, DASCH, plate a14749",
+    "url": "https://dasch.cfa.harvard.edu/",
+    "credit": "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women’s History Initiative Pool."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2010-02",
+   "phrase": {
+    "en": "Hubble saw towers, with jets coming out of the tips.",
+    "pt": "O Hubble viu torres, com jatos saindo das pontas."
+   },
+   "alt": {
+    "en": "Towers of golden and brown cloud, like the peaks of a mountain, with thin bright jets at the tips, on a blue and pink sky.",
+    "pt": "Torres de nuvem dourada e marrom, como os picos de uma montanha, com jatos finos e claros nas pontas, num céu azul e rosa."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1007a/",
+    "credit": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2010-03",
+   "phrase": {
+    "en": "In another light, the mountain is almost gone!",
+    "pt": "Em outra luz, a montanha quase some!"
+   },
+   "alt": {
+    "en": "The same towers, now see-through and blue, with hundreds of golden stars behind and inside them.",
+    "pt": "As mesmas torres, agora azuis e transparentes, com centenas de estrelas douradas atrás e dentro delas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1007b/",
+    "credit": "NASA, ESA, M. Livio and the Hubble 20th Anniversary Team (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What mountain is this, up in the sky?",
+  "pt": "Que montanha é esta, lá no céu?"
+ },
+ "how": [
+  {
+   "en": "It is a mountain of gas and dust, and nobody could climb it. It is so tall that light takes three years to go from the foot to the top. Bright stars nearby wear it away, as the wind and the rain do with the mountains here.",
+   "pt": "É uma montanha de gás e poeira, e ninguém conseguiria subir nela. É tão alta que a luz leva três anos para ir do pé até o topo. Estrelas fortes que ficam por perto vão gastando a montanha, como o vento e a chuva fazem com as daqui."
+  },
+  {
+   "en": "And the thin lines at the tips? Baby stars are hidden inside, and they shoot out jets of gas. In the last photo, taken in a light that goes through dust, we can see what the mountain was hiding.",
+   "pt": "E as linhas finas nas pontas? Lá dentro tem estrelas bebês escondidas, e elas soltam jatos de gás. Na última foto, feita numa luz que atravessa a poeira, dá para ver o que a montanha escondia."
+  },
+  {
+   "en": "It is in the Carina Nebula, about 7,500 light-years from here. The first photo is a glass plate from Harvard, of 2 June 1930, exposed for 90 minutes, and it covers a much bigger piece of sky. The other two are from the Hubble telescope, of February and March 2010. The teams chose the colours. The last one was half of a pair, and we cut it.",
+   "pt": "Ela fica na Nebulosa de Carina, a uns 7.500 anos-luz daqui. A primeira foto é uma chapa de vidro de Harvard, de 2 de junho de 1930, com 90 minutos de luz, e mostra um pedaço de céu muito maior. As outras duas são do telescópio Hubble, de fevereiro e março de 2010. As equipes escolheram as cores. A última era metade de um par, e nós cortamos."
+  },
+  {
+   "en": "Read more: https://esahubble.org/news/heic1007/ and https://science.nasa.gov/asset/hubble/comparison-views-of-mystic-mountain/",
+   "pt": "Para ler mais: https://esahubble.org/news/heic1007/ e https://science.nasa.gov/asset/hubble/comparison-views-of-mystic-mountain/"
+  }
+ ]
+}

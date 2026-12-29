@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "from-afar",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2025-07-21",
+   "raw": "https://cdn.esahubble.org/archives/images/large/heic2509a.jpg",
+   "box": [
+    0.12,
+    0.05,
+    0.75,
+    0.95
+   ],
+   "phrase": {
+    "en": "A comet nobody knew came in from outside.",
+    "pt": "Um cometa que ninguém conhecia chegou de fora."
+   },
+   "alt": {
+    "en": "A small blue glowing ball among short bright lines, on a black sky",
+    "pt": "Uma bolinha azul e brilhante no meio de risquinhos claros, num céu preto"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/heic2509a/",
+    "credit": "NASA, ESA, D. Jewitt (UCLA); Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2025-08-27",
+   "raw": "https://noirlab.edu/public/media/archives/images/large/noirlab2525a.jpg",
+   "box": [
+    0.1,
+    0.1,
+    1,
+    0.95
+   ],
+   "phrase": {
+    "en": "A month later, it had a tail.",
+    "pt": "Um mês depois, ele já tinha um rabo."
+   },
+   "alt": {
+    "en": "A pale comet with a short tail, among small stripes with the colours of the rainbow",
+    "pt": "Um cometa claro com um rabo curto, no meio de risquinhos com as cores do arco-íris"
+   },
+   "source": {
+    "name": "NOIRLab, Gemini South",
+    "url": "https://noirlab.edu/public/images/noirlab2525a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/Shadow the Scientist Image Processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), T.A. Rector (University of Alaska Anchorage/NSF NOIRLab), M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2025-11-30",
+   "raw": "https://cdn.esahubble.org/archives/images/large/opo2520.jpg",
+   "box": [
+    0.18,
+    0.08,
+    0.85,
+    0.92
+   ],
+   "phrase": {
+    "en": "In November, it had already passed the Sun and was leaving.",
+    "pt": "Em novembro, ele já tinha passado pelo Sol e estava indo embora."
+   },
+   "alt": {
+    "en": "A large soft blue glow with a bright dot in the middle",
+    "pt": "Um brilho azul grande e macio com um pontinho claro no meio"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/opo2520/",
+    "credit": "NASA, ESA, STScI, D. Jewitt (UCLA). Image Processing: J. DePasquale (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Where is this comet going?",
+  "pt": "Para onde este cometa vai?"
+ },
+ "how": [
+  {
+   "en": "Away, and it will never come back. It was born near another star, very far from here. It passed by our Sun only once, and now it is on its way, alone, to the dark between the stars.",
+   "pt": "Embora, e não volta nunca mais. Ele nasceu perto de outra estrela, muito longe daqui. Passou uma vez só pelo nosso Sol e segue viagem, sozinho, para o escuro entre as estrelas."
+  },
+  {
+   "en": "It is the comet 3I/ATLAS, the third visitor from outside ever seen. It was found on 1 July 2025. It never came closer to the Earth than 270 million kilometres.",
+   "pt": "É o cometa 3I/ATLAS, o terceiro visitante de fora já visto. Ele foi achado em 1º de julho de 2025. Nunca chegou a menos de 270 milhões de quilômetros da Terra."
+  },
+  {
+   "en": "The telescopes followed the comet, and so the stars became little lines. In the second photo they are coloured because each colour was taken at a different moment. The first and the last are from the Hubble telescope, and the second is from Gemini South, in Chile. We only cut the photos and changed their size.",
+   "pt": "Os telescópios seguiram o cometa, e por isso as estrelas viraram risquinhos. Na segunda foto elas são coloridas porque cada cor foi tirada num momento diferente. A primeira e a última são do telescópio Hubble, e a segunda é do Gemini Sul, no Chile. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

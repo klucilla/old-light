@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "planet-nursery",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1995",
+   "phrase": {
+    "en": "Two bright halves, a dark line in the middle, and a straw.",
+    "pt": "Duas metades brilhantes, uma linha escura no meio e um canudo."
+   },
+   "alt": {
+    "en": "A glowing orange shape like a burger, with a long thin line going up.",
+    "pt": "Uma forma laranja brilhante, parecida com um hambúrguer, com um risco comprido para cima."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0032c/",
+    "credit": "NASA, Alan Watson (Universidad Nacional Autonoma de Mexico), Karl Stapelfeldt (Jet Propulsion Laboratory), John Krist and Chris Burrows (European Space Agency / Space Telescope Science Institute)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2000",
+   "phrase": {
+    "en": "Five years later, the straw had changed a little.",
+    "pt": "Cinco anos depois, o canudo tinha mudado um pouco."
+   },
+   "alt": {
+    "en": "The same orange shape, with the line a little different.",
+    "pt": "A mesma forma laranja, com o risco um pouco diferente."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0032c/",
+    "credit": "NASA, Alan Watson (Universidad Nacional Autonoma de Mexico), Karl Stapelfeldt (Jet Propulsion Laboratory), John Krist and Chris Burrows (European Space Agency / Space Telescope Science Institute)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-02-04",
+   "phrase": {
+    "en": "The Webb telescope saw it much better, in other colors.",
+    "pt": "O telescópio Webb viu muito melhor, em outras cores."
+   },
+   "alt": {
+    "en": "A blue and golden shape like a burger, with a purple line going up and a blue tail.",
+    "pt": "Uma forma azul e dourada, parecida com um hambúrguer, com um risco roxo para cima e uma cauda azul."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA Webb",
+    "url": "https://esawebb.org/images/potm2501a/",
+    "credit": "ESA/Webb, NASA & CSA, Tazaki et al."
+   }
+  }
+ ],
+ "question": {
+  "en": "What burger with a straw is this in space?",
+  "pt": "Que hambúrguer com canudo é este no espaço?"
+ },
+ "how": [
+  {
+   "en": "The filling is a disk of dust, seen from the side, like a plate at the height of your eyes. There is a very young star in the middle, but the disk hides it. The bread is the light of this star, shining on the dust above and below.",
+   "pt": "O recheio é um disco de poeira, visto de lado, como um prato na altura dos seus olhos. Bem no meio há uma estrela muito nova, mas o disco esconde ela. O pão é a luz dessa estrela, que ilumina a poeira de cima e de baixo."
+  },
+  {
+   "en": "The straw is a jet of gas that shoots out very fast. In disks like this one, the dust sticks together, becomes pebbles, and in the end planets. Our Sun probably had a disk like this. The name of this one is HH 30.",
+   "pt": "O canudo é um jato de gás que sai muito rápido. Em discos assim, a poeira se junta, vira pedrinhas e, no fim, planetas. O nosso Sol provavelmente teve um disco parecido. O nome deste é HH 30."
+  },
+  {
+   "en": "The photos are real, and the colors were chosen. The last one is in infrared, a light that our eyes do not see, and its date is the day it was shown. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, e as cores foram escolhidas. A última é em infravermelho, uma luz que os nossos olhos não veem, e a data dela é o dia em que foi mostrada. Nós só cortamos. Licença: CC BY 4.0."
+  }
+ ]
+}

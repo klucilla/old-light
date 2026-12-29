@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "falling-apart",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2013-10-29",
+   "raw": "https://cdn.esahubble.org/archives/images/large/heic1405a.jpg",
+   "box": [
+    0.012,
+    0.04,
+    0.253,
+    0.96
+   ],
+   "phrase": {
+    "en": "It should have been one dot. There were several, inside a cloud.",
+    "pt": "Era para ser um ponto só. Tinha vários, dentro de uma nuvem."
+   },
+   "alt": {
+    "en": "Bright dots inside a long blue cloud",
+    "pt": "Pontos brilhantes dentro de uma nuvem azul e comprida"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/heic1405a/",
+    "credit": "NASA, ESA, D. Jewitt (UCLA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2013-11-15",
+   "raw": "https://cdn.esahubble.org/archives/images/large/heic1405a.jpg",
+   "box": [
+    0.26,
+    0.04,
+    0.497,
+    0.96
+   ],
+   "phrase": {
+    "en": "Seventeen days later, the pieces were moving apart.",
+    "pt": "Dezessete dias depois, os pedaços estavam se afastando."
+   },
+   "alt": {
+    "en": "The same dots, a little farther from each other, in a fainter cloud",
+    "pt": "Os mesmos pontos, um pouco mais longe um do outro, numa nuvem mais fraca"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/heic1405a/",
+    "credit": "NASA, ESA, D. Jewitt (UCLA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2014-01-14",
+   "raw": "https://cdn.esahubble.org/archives/images/large/heic1405a.jpg",
+   "box": [
+    0.755,
+    0.04,
+    0.986,
+    0.96
+   ],
+   "phrase": {
+    "en": "Two months later, the cloud was almost gone and the pieces were scattered.",
+    "pt": "Dois meses depois, a nuvem quase sumiu, e sobraram pedaços espalhados."
+   },
+   "alt": {
+    "en": "Six or seven small faint dots, scattered on a dark blue sky",
+    "pt": "Seis ou sete pontinhos fracos, espalhados num céu azul-escuro"
+   },
+   "source": {
+    "name": "ESA/Hubble",
+    "url": "https://esahubble.org/images/heic1405a/",
+    "credit": "NASA, ESA, D. Jewitt (UCLA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who broke this rock?",
+  "pt": "Quem quebrou esta pedra?"
+ },
+ "how": [
+  {
+   "en": "Probably the light of the Sun. It pushes a little, very little, and over a very long time it can make a rock spin faster and faster. This one was already cracked inside, and it came apart.",
+   "pt": "Provavelmente a luz do Sol. Ela empurra um pouquinho, bem pouquinho, e em muito, muito tempo pode fazer uma pedra girar cada vez mais depressa. Esta já era rachada por dentro, e se desfez."
+  },
+  {
+   "en": "It is the asteroid P/2013 R3. Hubble counted ten pieces, each with its own tail of dust. They moved apart at 1.5 kilometres per hour, slower than a person walking. The largest had up to 200 metres in radius.",
+   "pt": "É o asteroide P/2013 R3. O Hubble contou dez pedaços, cada um com seu rabo de poeira. Eles se afastavam a 1,5 quilômetro por hora, mais devagar do que uma pessoa andando. Os maiores tinham até 200 metros de raio."
+  },
+  {
+   "en": "The three photos are pieces of one picture by the Hubble telescope, which shows four dates side by side. We only cut the photos and changed their size.",
+   "pt": "As três fotos são pedaços de uma imagem só do telescópio Hubble, que mostra quatro datas lado a lado. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

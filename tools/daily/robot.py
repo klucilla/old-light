@@ -203,7 +203,7 @@ def check_search(file: Path, project: str) -> dict:
         s = json.loads(file.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         raise Refused(f"search.json does not open ({type(e).__name__})") from None
-    need(isinstance(s, dict) and {"looked", "of", "rule", "leads"} <= set(s) <= {"looked", "of", "rule", "leads", "data", "left_out"}, "search: other fields than the ones of the contract")
+    need(isinstance(s, dict) and {"looked", "of", "rule", "leads"} <= set(s) <= {"looked", "of", "rule", "leads", "data", "left_out", "known"}, "search: other fields than the ones of the contract")
     whole = lambda n: isinstance(n, int) and not isinstance(n, bool) and n >= 0  # noqa: E731
     need(whole(s["looked"]), "search: how many it looked at is not a whole number")
     words(s["of"], "search, of", 40)
@@ -212,8 +212,10 @@ def check_search(file: Path, project: str) -> dict:
     for x in s.get("left_out", []):
         need(isinstance(x, dict) and set(x) == {"n", "why"} and whole(x["n"]) and isinstance(x["why"], str) and 0 < len(x["why"]) <= 200, "search: what was left out needs a number and a reason")
     need(isinstance(s["leads"], list) and len(s["leads"]) <= LEADS, f"search: more than {LEADS} leads in one day means that something broke")
-    need(s["looked"] or not s["leads"], "search: leads, and nothing looked at")
-    for lead in s["leads"]:
+    known = s.get("known", [])  # an asteroid that already has a name, seen in an older photo. It is not a lead, and it has no limit of the day
+    need(isinstance(known, list) and (project == "asteroids" or not known), "search: only Asteroids sees again what is known")
+    need(s["looked"] or not (s["leads"] or known), "search: leads, and nothing looked at")
+    for lead in (*s["leads"], *known):
         need(isinstance(lead, dict) and set(lead) == {"id", "what", "numbers", "links"}, "lead: other fields than the ones of the contract")
         need(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", str(lead["id"])) and len(lead["id"]) <= 80, f"lead: the name {str(lead['id'])[:80]!r}")
         what = words(lead["what"], "lead, what", 160)
@@ -222,7 +224,7 @@ def check_search(file: Path, project: str) -> dict:
         need(isinstance(lead["links"], list) and len(lead["links"]) <= 10 and all(isinstance(u, str) and re.fullmatch(r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}", u) for u in lead["links"]), "lead: a link that is not a simple https address")
         for text in (*what.values(), *lead["numbers"]):
             need(not FORBIDDEN.search(text), f"lead: words that the robot may not write in {text!r}")
-    need(len({x["id"] for x in s["leads"]}) == len(s["leads"]), "lead: the same one twice")
+    need(len({x["id"] for x in (*s["leads"], *known)}) == len(s["leads"]) + len(known), "lead: the same one twice")
     return s
 
 
@@ -246,22 +248,27 @@ def night_file(state: Path, date) -> Path:
     return state / "nights" / f"{date}.json"
 
 
+KINDS = ("leads", "known")
+FIRST = {"leads": "An automatic lead, not checked yet. The program found it by a rule that was written before, and nobody has looked.",
+         "known": "Asteroids that already have a name, seen in photos older than their first report. The program measured each one twice. They are not new asteroids, and nothing has to be done."}
+
+
 def search_file(state: Path, day: str, project: str) -> Path:
     return state / "searches" / day / f"{project}.json"
 
 
 def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> str:
     """Adds one search to its day. A lead that was already told, on any day, does not come back, and the same data do not count twice."""
-    known = {x["id"] for f in state.glob(f"searches/*/{project}.json") for x in load(f, {}).get("leads", [])}
-    fresh = [x for x in found["leads"] if x["id"] not in known]
+    told = {x["id"] for f in state.glob(f"searches/*/{project}.json") for kind in KINDS for x in load(f, {}).get(kind, [])}
+    fresh = {kind: [x for x in found.get(kind, []) if x["id"] not in told] for kind in KINDS}
     file = search_file(state, day, project)
     before = load(file, {"looked": 0, "leads": [], "left_out": [], "read": []})
     read = [found["data"]] if found.get("data") else []
     if read and any(read[0] in load(f, {}).get("read", []) for f in state.glob(f"searches/*/{project}.json")):
         return f"it had already searched {read[0]}"
     save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"], "read": before["read"] + read,
-                "leads": before["leads"] + fresh, "left_out": before["left_out"] + found.get("left_out", [])})
-    return f"looked at {found['looked']} {found['of']['en']}, {len(fresh)} leads"
+                **{kind: before.get(kind, []) + fresh[kind] for kind in KINDS}, "left_out": before["left_out"] + found.get("left_out", [])})
+    return f"looked at {found['looked']} {found['of']['en']}, {len(fresh['leads'])} leads" + (f", {len(fresh['known'])} known" if fresh["known"] else "")
 
 
 def shelf(project: str) -> Path:
@@ -471,19 +478,24 @@ def keep(state: Path, results: Path, now: dt.datetime) -> dict:
     return report
 
 
-def leads(state: Path, told=False) -> str:
+def leads(state: Path, told=False, kind="leads", before="9") -> str:
     """The notice with the leads that nobody was told about yet. With `told`, it also writes down that it went out."""
     out = []
     for file in sorted(state.glob("searches/*/*.json")):
         s = load(file, {})
-        fresh = [x for x in s["leads"] if not x.get("told")]
+        fresh = [x for x in s.get(kind, []) if not x.get("told")] if file.parent.name < before else []
         for x in fresh:
             out += [f"### {s['project']}, {s['day']}: {x['what']['en']}", "", x["what"]["pt"], "", f"`{x['id']}`, by the rule in [{s['rule']}](https://github.com/klucilla/old-light/blob/main/{s['rule']})", "",
                     "| Number | |", "| --- | --- |", *(f"| {k} | {v} |" for k, v in x["numbers"].items()), "", *(f"- {u}" for u in x["links"]), ""]
             x["told"] = True
         if fresh and told:
             save(file, s)
-    return "\n".join(["An automatic lead, not checked yet. The program found it by a rule that was written before, and nobody has looked.", "", *out]) if out else ""
+    return "\n".join([FIRST[kind], "", *out]) if out else ""
+
+
+def known(state: Path, now: dt.datetime, told=False) -> str:
+    """What was seen again, all together, once a week: on Monday, or on the first run after it, with everything up to Sunday."""
+    return leads(state, told, "known", f"{now.date() - dt.timedelta(days=now.weekday()):%Y-%m-%d}")
 
 
 def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
@@ -645,7 +657,7 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
         try:
             s = json.loads(file.read_text(encoding="utf-8"))
             need(DATE.fullmatch(file.parent.name) and file.stem in PROJECTS, "a name that the site does not know")
-            searched.setdefault(file.parent.name, []).append({"project": file.stem, "looked": s["looked"], "of": s["of"], "leads": len(s["leads"])})
+            searched.setdefault(file.parent.name, []).append({"project": file.stem, "looked": s["looked"], "of": s["of"], "leads": len(s["leads"]), **({"known": len(s["known"])} if s.get("known") else {})})
         except (Refused, ValueError, KeyError, TypeError) as e:
             print(f"::warning::the search in {file.parent.name}, {file.name}: {type(e).__name__} {e}")
     if searched:
@@ -695,7 +707,7 @@ def pages(links: share.Pictures, days: dict, photos: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("plan", "collect", "publish", "keep", "leads", "told", "photos", "site", "check", "shelf"))
+    parser.add_argument("step", choices=("plan", "collect", "publish", "keep", "leads", "told", "known", "known-told", "photos", "site", "check", "shelf"))
     parser.add_argument("folder", type=Path, nargs="?")
     for name in ("state", "result", "results", "photos", "repo", "out"):
         parser.add_argument(f"--{name}", type=Path)
@@ -720,6 +732,10 @@ def main() -> int:
         print(leads(a.state))
     elif a.step == "told":
         leads(a.state, told=True)
+    elif a.step == "known":
+        print(known(a.state, now))
+    elif a.step == "known-told":
+        known(a.state, now, told=True)
     elif a.step == "photos":
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
     elif a.step == "site":

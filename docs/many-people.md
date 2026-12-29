@@ -259,3 +259,25 @@ Palavra por palavra, menos os códigos da conexão, que estão nas variáveis do
 >
 > ORDEM: terminem os botões de compartilhar e a página de achados. Em paralelo: A, C1 a C5, D2 e E em modo mostrar. Depois B. Por último, o resto de C.
 > REGRAS: pesquisa livre em internet, artigos, GitHub e fóruns. Processadores 0 a 7 livres, sem usar 12, 13, 20 e 21. Trabalho longo pode ser retomado. Subagentes só depois de perguntar quantos e dizer o custo. Mostrem cada tela em imagem antes de publicar.
+
+## RESPOSTAS DE 29/12, 11h30
+
+1. **#143, página de achados:** sim, publiquem. Antes, corrijam /findings/moving-dot/: ela diz "Falta avisar o centro mundial de asteroides", e a caixa de saída diz que falta outra noite que confirme. Vale a caixa de saída. Depois de publicar, confiram que cada achado tem a própria figura na prévia do link.
+2. **#141, mapa do "Adote":** sim, depois do #143. Resolvam o conflito com a main. Nos 8 asteroides que andam muito: "Vamos começar por aqui, na constelação ...".
+3. **"Acha que está errado?":** sim para a versão 3 do servidor e as duas tabelas novas, só no Worker e no banco old-light. Testem antes, liguem o botão depois. Não toquem em mais nada da conta Cloudflare.
+4. **#149, busca do "Adote":** sim, com três mudanças antes de ligar.
+   a. O resultado não é "pista". É "asteroide conhecido, visto em foto mais antiga", contado à parte.
+   b. Um aviso só por semana, com todos juntos. Nunca um por dia.
+   c. Não passa pela conferência da IA e não ocupa o limite de 5 pistas por dia. O código mede de novo, e isso basta.
+5. **#147, limpeza:** aprovo a lista 24c136094c84, 0 arquivos e 62 branches. Podem incorporar o programa, limpar os nomes locais e apagar site/adopt-tests no GitHub. Para a próxima lista:
+   a. Cada sessão faz a prova das próprias buscas encerradas: Testemunha 3,4 GB, Mundos 1,1 GB, Estrelas 1,0 GB, Planetas 0,2 GB.
+   b. Mantenham a regra das 48 horas.
+   c. node_modules e .venv podem sair das worktrees já encerradas.
+   d. Comecem por uma pasta pequena e confirmem na Lixeira antes das grandes.
+   e. captures/pagina-achados pode ir para a Lixeira quando a página estiver no ar.
+   Mostrem a nova lista e esperem o meu sim.
+6. **Release:** texto aprovado. Depois do #143 no ar, atualizem o que mudou e deixem o rascunho do Zenodo pronto até a última tela. Eu confiro e clico em Publish.
+7. **Conferência pela IA:** a conexão passou. Façam o gabarito de 20 casos, com até US$ 20. Mostrem acertos, erros e custo antes de ligar.
+8. **Buscas diárias:** Planetas e Testemunha podem ligar quando os testes passarem. Mundos continua. Estrelas ainda não tem branch de busca: comecem, ou digam por que não dá.
+
+Subagentes só depois de perguntar quantos e dizer o custo. PARADA quando 1, 2 e 3 estiverem no ar e o rascunho do release estiver pronto.

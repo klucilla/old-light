@@ -1,0 +1,68 @@
+{
+  "claims": [
+    "witness-sn-2020xqj"
+  ],
+  "order": 1,
+  "question": {
+    "en": "Who photographed this explosion before the news?",
+    "pt": "Quem fotografou esta explosão antes do aviso?"
+  },
+  "sentence": {
+    "en": "The star was already shining in this photo 28 hours before the first official record.",
+    "pt": "A estrela já brilhava nesta foto 28 horas antes do primeiro registro oficial."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2019-11-05",
+    "alt": {
+      "en": "A thin, tilted galaxy, like a streak of grey light. No bright dot on it.",
+      "pt": "Uma galáxia fina e inclinada, como um risco de luz cinza. Nenhum ponto forte nela."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2020-10-17",
+    "alt": {
+      "en": "The same streak of light, now with a bright white dot in the middle.",
+      "pt": "O mesmo risco de luz, agora com um ponto branco e forte no meio."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The streak is a galaxy seen from the side. The dot in the middle is a star that exploded there.",
+      "pt": "O risco é uma galáxia vista de lado. O ponto no meio é uma estrela que explodiu ali."
+    },
+    {
+      "en": "Two more photos, 7 and 14 minutes later, show the same dot in the same place.",
+      "pt": "Outras duas fotos, 7 e 14 minutos depois, mostram o mesmo ponto no mesmo lugar."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The three photos are from the same 14 minutes. Nothing on other nights supports them.",
+      "pt": "As três fotos são dos mesmos 14 minutos. Nada em outras noites reforça o que elas mostram."
+    },
+    {
+      "en": "Another telescope looked a day after us and, at first, wrote down nothing there. Four hours later it saw the star. We don't know why.",
+      "pt": "Outro telescópio olhou um dia depois de nós e, primeiro, anotou que não havia nada ali. Quatro horas depois, viu a estrela. Não sabemos por quê."
+    },
+    {
+      "en": "One public list has a point half an hour before our photo. We think its date is wrong. If it is right, that point is older than ours.",
+      "pt": "Uma lista pública tem um ponto meia hora antes da nossa foto. Achamos que a data está errada. Se estiver certa, ele é mais antigo que o nosso."
+    },
+    {
+      "en": "The telescope's public alerts do not have these photos. The team may have seen the star and not said so in public.",
+      "pt": "Os avisos públicos do telescópio não têm estas fotos. A equipe pode ter visto a estrela e não ter dito em público."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

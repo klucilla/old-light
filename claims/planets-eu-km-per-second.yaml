@@ -37,6 +37,10 @@ data:
     retrieved: 2026-12-27
     detail: 'Table 1, K of Gaia-15 B b, 3.03 ± 0.15 km/s. Submitted and not yet accepted'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-29
+    what: 'The nine numbers were read a second time, in the paper and in the catalog of the day, on another day than the first. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. A second reading does not find a source that we never saw.'
 could_be_wrong:
   - 'Sent to the catalog on 27 December 2026. On 28 December 2026 the nine rows were still the same. HD 30774 b, Kepler-2002 b and Gaia-15 B b went as hints, because their papers had not been read for that message.'
   - 'The csv file does not name the unit of k. We took m/s from the planet pages and from the other rows.'

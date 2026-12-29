@@ -1,0 +1,70 @@
+{
+  "claims": [
+    "planets-eu-earth-masses",
+    "planets-eu-km-per-second",
+    "planets-eu-gravity-units",
+    "planets-oec-earth-units"
+  ],
+  "order": 6,
+  "question": {
+    "en": "Which is heavier: this planet or Jupiter?",
+    "pt": "Quem pesa mais: este planeta ou Júpiter?"
+  },
+  "sentence": {
+    "en": "A worldwide list mixed up two measures, and the planet became 318 times too heavy.",
+    "pt": "Uma lista mundial confundiu duas medidas, e o planeta ficou 318 vezes mais pesado."
+  },
+  "before": {
+    "file": "before.webp",
+    "label": {
+      "en": "in the list",
+      "pt": "na lista"
+    },
+    "alt": {
+      "en": "A balance with a blue planet and Jupiter. The side of the blue planet is down.",
+      "pt": "Uma balança com um planeta azul e Júpiter. O lado do planeta azul está embaixo."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "label": {
+      "en": "in the paper",
+      "pt": "no artigo"
+    },
+    "alt": {
+      "en": "The same balance. Now the side of Jupiter is down.",
+      "pt": "A mesma balança. Agora o lado de Júpiter está embaixo."
+    }
+  },
+  "drawn": true,
+  "see": [
+    {
+      "en": "Jupiter is the one with the red spot. The list says that the blue planet weighs more than 13 Jupiters. The paper says a little more than 13 Earths.",
+      "pt": "Júpiter é o da mancha vermelha. A lista diz que o planeta azul pesa mais de 13 Júpiteres. O artigo diz pouco mais de 13 Terras."
+    },
+    {
+      "en": "The balance shows which one is heavier, not by how much. The size of the blue planet is our choice.",
+      "pt": "A balança mostra quem pesa mais, e não quanto. O tamanho do planeta azul é escolha nossa."
+    },
+    {
+      "en": "It is one of 19 planets with mixed measures, in two lists. We told both on 27 December 2026. On the 29th, none had been put right.",
+      "pt": "Ele é um de 19 planetas com medidas trocadas, em duas listas. Avisamos as duas em 27 de dezembro de 2026. No dia 29, nenhum tinha sido acertado."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "The list may use a weight from another paper that we did not find.",
+      "pt": "A lista pode usar um peso de outro artigo, que não achamos."
+    },
+    {
+      "en": "The file of the list does not name all its measures. We took some from the pages of the planets and from the other rows.",
+      "pt": "O arquivo da lista não diz todas as medidas que usa. Tiramos algumas das páginas dos planetas e das outras linhas."
+    },
+    {
+      "en": "For one of the 19, the paper itself gives the wrong name to the measure, and the list copied it.",
+      "pt": "Em um dos 19, o próprio artigo dá o nome errado à medida, e a lista copiou."
+    }
+  ],
+  "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS.",
+  "source": "https://exoplanet.eu/"
+}

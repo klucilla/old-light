@@ -73,6 +73,7 @@ uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
 | `witness/daily.py` | The daily story and the daily search, below |
+| `witness/findings.py` | The photos of before and after on the page of findings, one pair for each file in `claims/` |
 | `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
 | `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
 | `witness/record.py` | Records the small files that the tests use |

@@ -29,6 +29,10 @@ data:
     retrieved: 2026-12-28
     detail: 'Table 3 corrected, period 4.4247173 ± 0.0000012 days'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-28
+    what: 'The two numbers were read a second time, in the errata and in the files of the catalogue. Record in modules/planets/hunts/03-errata.md and at the top of modules/planets/drafts/open-exoplanet-catalogue-2.md'
+    limits: 'Same project, so it does not count as confirmed by other people. On 29 December the catalogue still had the two numbers, and the errata were not opened again.'
 could_be_wrong:
   - 'Not sent to the catalogue yet.'
   - 'These are old values and not slips of the catalogue. TOI-1408 b came in in October 2023, before the erratum of March 2024.'

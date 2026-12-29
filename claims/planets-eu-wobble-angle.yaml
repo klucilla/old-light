@@ -36,6 +36,10 @@ confirmed_by:
     rows: 17
     of: 18
     which: 'The number was taken out of the column angular_distance in the 17 rows that we sent. The column is now empty in them. LHS 1610 b was not sent and did not change'
+checks:
+  - date: 2026-12-29
+    what: 'The 17 numbers that were sent were read a second time in the papers. In the catalog of the day their column is empty. LHS 1610 b was read a second time on 28 December, in the paper and in the catalog (modules/planets/hunts/01-other-columns.md), and still has 0.001294 on the 29th. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. The 17 separations that we worked out were not measured by anybody.'
 could_be_wrong:
   - '17 of the rows were sent to the catalog on 27 December 2026, and were corrected by the catalog after our notice. Still open: LHS 1610 b, which was found on 28 December and was not sent. It still has 0.001294.'
   - 'For HD 30246 one paper gives both numbers. For the other 17 we worked out the separation from the orbit and the distance in the same row.'

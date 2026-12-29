@@ -5,6 +5,8 @@ export type Told = Story & { key: string };
 /** One of the examples of the page: its words and its scene are already in the page. */
 export interface Fixed {
   key: string;
+  /** The picture that goes with its link. */
+  share?: string | null;
 }
 export interface Deck {
   /** Which story opens the page on each day, from yesterday to two weeks ahead. The robot chose them. */
@@ -19,6 +21,9 @@ export interface Deck {
 /** The story of the day changes at midnight in Brasília, for everybody. Brazil has no summer time. */
 export const dayInBrasilia = (now: Date): string => new Date(now.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
 export const idOf = (name: string): string => name.slice(name.indexOf('/') + 1);
+
+/** The story in the address: `/stars/mira/`, or `/stars/#mira` in the links of before. */
+export const askedIn = ({ pathname, hash }: { pathname: string; hash: string }): string => decodeURIComponent(hash.slice(1) || (pathname.split('/')[2] ?? ''));
 
 export interface Dealt {
   /** The story of the day. Null when no story has rested enough: the page then goes straight to the deck. */

@@ -25,6 +25,10 @@ data:
     retrieved: 2026-12-27
     detail: 'TOI-1411.01, 1.36 ± 0.16 Earth radii'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-29
+    what: 'The three numbers were read a second time, in the paper and in the catalog of the day, on another day than the first. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. The erratum of TOI-2076 c was read in the copy at NASA, because the page of the journal was not opened again.'
 could_be_wrong:
   - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'TOI-2076 c is about 15 times too wide, and not 11, because the authors also corrected its size in 2022.'

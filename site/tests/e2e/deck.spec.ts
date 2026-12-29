@@ -15,23 +15,26 @@ const deck = (example: string) => ({
 });
 
 let example = '';
-async function open(page: Page, day = '2027-01-05', hash = '') {
+/** The page, with or without the name of a story in its address. The invented stories have no page of their own in the build. */
+const PAGE = /\/stars\/([\w-]+\/)?(#.*)?$/;
+const whole = (url: string) => new URL('/stars/', url).href;
+async function open(page: Page, day = '2027-01-05', place = '') {
   await page.clock.setFixedTime(new Date(`${day}T15:00:00Z`));
-  await page.route(/\/stars\/(#.*)?$/, async (route) => {
-    const answer = await route.fetch();
+  await page.route(PAGE, async (route) => {
+    const answer = await route.fetch({ url: whole(route.request().url()) });
     const html = await answer.text();
     example = [...html.matchAll(/data-example="([^"]+)"/g)].at(1)![1]!;
     await route.fulfill({ response: answer, body: html.replace('data-project="stars"', 'data-project="stars" data-deck="/daily/deck/stars.json"') });
   });
   await page.route(DECK, (route) => route.fulfill({ json: deck(example) }));
-  await page.goto(`stars/${hash}`);
+  await page.goto(`stars/${place}`);
   await page.waitForSelector('.ex[data-ready="true"]');
 }
-const ids = (page: Page) => page.locator('.parade>*').evaluateAll((all) => all.map((x) => x.id));
+const ids = (page: Page) => page.locator('.parade>section').evaluateAll((all) => all.map((x) => x.id));
 const onScreen = (page: Page) =>
   page.evaluate(() => {
     const { top } = document.querySelector('.parade')!.getBoundingClientRect();
-    return [...document.querySelectorAll('.parade>*')].find((s) => Math.abs(s.getBoundingClientRect().top - top) < 2)?.id ?? 'between';
+    return [...document.querySelectorAll('.parade>section')].find((s) => Math.abs(s.getBoundingClientRect().top - top) < 2)?.id ?? 'between';
   });
 const seen = (page: Page) => page.evaluate(() => (JSON.parse(localStorage.getItem('old-light-seen') ?? '{}').stars ?? []) as string[]);
 
@@ -95,12 +98,23 @@ test('what was seen does not come back, and the end says so', async ({ page }) =
   await expect(page.locator('.score h2')).toHaveText('You have seen it all.', { useInnerText: true });
 });
 
-test('a story that somebody sent comes first, also when it was seen', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('old-light-seen', '{"stars":["three"]}'));
-  await open(page, '2027-01-05', '#2027-01-04');
-  expect((await ids(page)).slice(0, 2)).toEqual(['2027-01-04', 'one']);
-  expect(await onScreen(page)).toBe('2027-01-04');
-  expect(page.url()).toContain('#2027-01-04');
+for (const place of ['2027-01-04/', '#2027-01-04']) // the second is how the first links were
+  test(`a story that somebody sent comes first, also when it was seen (${place})`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('old-light-seen', '{"stars":["three"]}'));
+    await open(page, '2027-01-05', place);
+    expect((await ids(page)).slice(0, 2)).toEqual(['2027-01-04', 'one']);
+    expect(await onScreen(page)).toBe('2027-01-04');
+    await expect(page).toHaveURL(/\/stars\/2027-01-04\/$/);
+  });
+
+test('each story goes to WhatsApp with its own address', async ({ page }) => {
+  await open(page);
+  await page.locator('[data-action="lang"]').click();
+  const sent = await page.locator('#one .share .wa:visible').getAttribute('href');
+  expect(new URL(sent!).searchParams.get('text')).toBe('Who is one? (pt) Veja a resposta: https://oldlight.refute.science/stars/one/');
+  await page.keyboard.press('ArrowDown');
+  await expect(page).toHaveURL(/\/stars\/2027-01-04\/$/);
+  expect(await page.locator('#\\32 027-01-04 .share').getAttribute('data-url')).toBe('https://oldlight.refute.science/stars/2027-01-04/');
 });
 
 test('without the deck the page shows its examples', async ({ page }) => {
@@ -153,8 +167,8 @@ test('an open page says that news arrived, and shows them first', async ({ page 
   await page.clock.install({ time: new Date('2027-01-05T15:00:00Z') });
   let news = '2027-01-03';
   await page.route('**/daily/index.json', (route) => route.fulfill({ json: { last: '2027-01-05T14:00Z', projects: {}, days: [news], news: { stars: news } } }));
-  await page.route(/\/stars\/(#.*)?$/, async (route) => {
-    const answer = await route.fetch();
+  await page.route(PAGE, async (route) => {
+    const answer = await route.fetch({ url: whole(route.request().url()) });
     const html = await answer.text();
     example = [...html.matchAll(/data-example="([^"]+)"/g)].at(1)![1]!;
     await route.fulfill({ response: answer, body: html.replace('data-project="stars"', 'data-project="stars" data-deck="/daily/deck/stars.json"') });

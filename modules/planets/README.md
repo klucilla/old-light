@@ -41,6 +41,7 @@ uv run python -m planets.density         # hunt 2, with its false alarm
 uv run python -m planets.distances       # hunt 4. First: python -m planets.distances get a, and later get b
 uv run python -m planets.labels          # masses that lost their label on the way from NASA
 uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
+uv run python -m planets.findings        # draws the pairs of the page of findings. The words are in site/src/scenes/planets/findings/
 ```
 
 The catalogs change every day, so a new download gives slightly different counts. The tables of 27 December 2026 are in `hunts/`.

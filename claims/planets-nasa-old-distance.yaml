@@ -45,6 +45,13 @@ data:
     retrieved: 2026-12-28
     detail: 'Parallax 2.105 ± 0.015 and 1.068 ± 0.012 mas, which give 475 and 936 parsecs'
 reproduce: 'uv run python -m planets.distances get a, later get b, and then uv run python -m planets.distances. The numbers of Gaia and of the older versions were asked by hand: the queries are in modules/planets/hunts/04-old-distances.md. The rows are in uv run python -m planets.slips'
+checks:
+  - date: 2026-12-28
+    what: 'The two tables were downloaded twice, at different times, and compared star by star. The two gave the same list. Gaia was asked twice about the finds. Record in modules/planets/hunts/04-old-distances.md'
+    limits: 'Same project, so it does not count as confirmed by other people. The version 7 of the TESS Input Catalog was read once.'
+  - date: 2026-12-29
+    what: 'The paper of Gl 725 B was read a second time, 3.5231 parsecs, and NASA still had the three old distances. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people.'
 could_be_wrong:
   - 'Not sent to NASA yet.'
   - 'This is an old value and not a slip of NASA. The makers of the TESS Input Catalog found the problem in their own catalog and corrected it. What we did not find is anybody saying that the copy at NASA still has the old number.'

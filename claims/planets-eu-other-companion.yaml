@@ -13,6 +13,10 @@ data:
     retrieved: 2026-12-27
     detail: 'Table B.1, mass of the inferred companion, the same four numbers in Jupiter masses, at 1.75 to 1.90 au. Section 4.2 says that the known planets are within 0.1 au and of Neptune size, and that Gaia shows additional companions'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-29
+    what: 'The four numbers were read a second time, in the paper and in the catalog of the day, on another day than the first. They are in the column of the smallest mass, beside a distance of 1.75 to 1.90 au. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. A second reading does not find a source that we never saw.'
 could_be_wrong:
   - 'Sent to the catalog on 27 December 2026. On 28 December 2026 the four rows were still the same.'
   - 'The catalog may use the number as an upper limit on purpose. For K2-321 b its page shows an error that reaches almost zero. For the other three it shows no error.'

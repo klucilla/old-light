@@ -1,3 +1,10 @@
+---
+to: Exoplanet.eu
+state: sent
+sent: 2026-12-27
+claims: [planets-eu-earth-masses, planets-eu-km-per-second]
+---
+
 # Message to Exoplanet.eu
 
 **Sent on 27 December 2026** by the owner of the project, by email, to the address at the bottom of <https://exoplanet.eu/home/>. This is the text that was sent.

@@ -23,7 +23,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 | `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |
-| `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the list of the stories still to make |
+| `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the ideas to spare |
 
 ## The answer key
 
@@ -130,6 +130,8 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - Hubble, Hubble's Variable Nebula on 5 February 1995, <https://esahubble.org/images/opo9935c/>. NASA/ESA and The Hubble Heritage Team (AURA/STScI). The day is from [NASA](https://science.nasa.gov/asset/hubble/hubbles-variable-nebula-ngc-2261/)
 - Hubble, the jet of M87 in February 1998, <https://esahubble.org/images/opo0020a/>. The Hubble Heritage Team (STScI/AURA) and NASA/ESA. The month is from [NASA](https://science.nasa.gov/asset/hubble/black-hole-powered-jet-of-electrons-and-sub-atomic-particles-streams-from-center-of-galaxy-m87/)
 - ALMA, the jet of M87 in April 2017, <https://www.eso.org/public/images/eso2105d/>. ALMA (ESO/NAOJ/NRAO), Goddi et al. The month is from the [paper](https://arxiv.org/abs/2105.02272)
+- Hubble, NGC 602 in July 2004, <https://esahubble.org/images/heic0702a/>. NASA, ESA and the Hubble Heritage Team (STScI/AURA)-ESA/Hubble Collaboration. The month is from MAST, programme 10248
+- Webb, NGC 602 in April and July 2023, <https://esawebb.org/images/weic2425c/>. ESA/Webb, NASA & CSA, P. Zeidler, E. Sabbi, A. Nota, M. Zamani (ESA/Webb). The page has no day. The months are the only ones that MAST has before the photo came out, programme 2662
 - Webb, WR 140 on 27 July 2022, <https://esawebb.org/images/weic2501e/>, and in September 2023, <https://esawebb.org/images/weic2501d/>. NASA, ESA, CSA, STScI, E. Lieb (University of Denver), R. Lau (NSF NOIRLab), J. Hoffman (University of Denver). The day of the first is from [MAST](https://mast.stsci.edu/), programme 1349
 - VLT and NTT, Barnard 68 in March 1999, <https://www.eso.org/public/images/eso0102a/> and <https://www.eso.org/public/images/eso0102b/>. ESO. The dates are in the [press release](https://www.eso.org/public/news/eso0102/)
 - Solar Dynamics Observatory, the Sun on 10 December 2019, 8 August 2024 and 15 December 2026, and its north pole on 14, 17 and 18 March 2023, with the same credit as below. How many spots there were in August 2024: [NOAA](https://www.spaceweather.gov/news/solar-cycle-25-likely-reached-highest-sunspot-number-over-20-years). What the tornado was: [The Weather Network](https://www.theweathernetwork.com/en/news/science/space/nasa-spots-magnetic-plasma-tornado-swirling-on-the-sun)

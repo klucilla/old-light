@@ -1,6 +1,6 @@
-# The stories of the archive still to make
+# The stories of the archive, and the ideas to spare
 
-Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 53 stories ready make 59, so 1 is missing. Here are 12, one line each, in groups by idea with 8 at most. That is 11 to spare, so that the weak ones can be refused.
+Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 54 stories ready make 60, so the goal is met. The 11 below, one line each, in groups by idea with 8 at most, are to spare: one of them takes the place of a story that has to leave.
 
 The first idea, a star that lights up and goes out (`star-that-fades`), is full with 8: `bt-mon`, `cz-ori`, `v0384-gem`, `w-aur` and four of the six examples of the page. The other two examples are explosions, and count in that group. Names that are gone are never used again: `al-mon`, `asas-j065158-1452-0`, `cc-cnc`, `dt-aur`, `eu-ori`, `fz-gem`, `gz-cnc`, `ty-lep`, `v0631-mon`, `v0653-ori`, `v1258-tau` and `x-leo`.
 
@@ -59,11 +59,9 @@ Full, with 8.
 
 ## Families of stars
 
-`idea`: `family-of-stars`. Ready: `ball-of-stars`, `glowing-spider`, `box-of-jewels`, `fireworks-of-babies`, `party-ribbons`, `nursery`, `tower-that-points`.
+`idea`: `family-of-stars`. Ready: `ball-of-stars`, `glowing-spider`, `box-of-jewels`, `fireworks-of-babies`, `party-ribbons`, `nursery`, `tower-that-points`, `nest-of-stars`.
 
-| Name | Question | Photos | |
-| --- | --- | --- | --- |
-| `seven-sisters` | Quantas irmãs você consegue contar? | The Pleiades: a sky survey (`opo0420a`) and Spitzer (`PIA09263`), both without a day. The plates cut only a piece of the group | part |
+Full, with 8. `seven-sisters`, the Pleiades, left the list: the two photos in colour have no day, and the plates cut only a piece of the group.
 
 ## What a star breathes out
 

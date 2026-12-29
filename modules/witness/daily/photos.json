@@ -145,7 +145,7 @@
   "now": {"url": "https://cdn.eso.org/images/large/eso0823c.jpg", "box": [2932, 393, 4012, 1743]}
  },
  "who-stayed": {
-  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [493, 128, 1047, 682]},
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [568, 204, 968, 604]},
   "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [1076, 128, 1630, 682]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [1749, 128, 2303, 682]}
  },

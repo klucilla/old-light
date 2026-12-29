@@ -23,7 +23,7 @@ data:
     url: https://github.com/mekhi-woods/MSF-91bg
     retrieved: 2026-12-29
     detail: >-
-      old_data/combined_norm/2022ubg.txt. The average of the night of 2022-09-03, made by us, has 4.9 times the noise, two days after our first photo. The ZTF points there start on 2022-09-17
+      old_data/combined_norm/2022ubg.txt. Averages by night, made by us, in microjansky, with c for cyan and o for orange: -2.3 ± 8.9 (o) on 2022-08-26, -15.7 ± 5.6 (c) on 08-28, 13.3 ± 5.6 (c) and 16.9 ± 9.0 (o) on 08-30, 10.2 ± 6.0 (c) on 09-01, 37.0 ± 7.6 (o) on 09-03, 41.9 ± 14.8 (o) on 09-07 and 126.2 ± 15.0 (o) on 09-10. Ours are 15 (g) and 33 (r) on 09-01. The ZTF points there start on 2022-09-17
 reproduce: uv run python -X utf8 -m witness.hunt3 judge
 checks:
   - date: 2026-12-29
@@ -34,6 +34,8 @@ could_be_wrong:
     The alert robot of ZTF lists all five photos as ones without a detection, and the TNS page copies that for the last one, with a limit of 20.7. In four of the five the star is brighter than the limit. We see the star in the photos and don't know why the robot made no alert
   - >-
     The photos in the i filter can't be used here. The difference is negative at the spot, also a year before
+  - >-
+    The public ATLAS measurements suggest the rise and do not prove it. The 4.9 times the noise of 2022-09-03 is worth less than it looks, because a night with no star, 2022-08-28, reaches -2.8
   - >-
     ATLAS lists no detection on 2022-09-07, five days after our first photo, and in one photo of 2022-09-11, with a limit of 18.9. The star was close to what ATLAS can see
   - >-

@@ -25,6 +25,8 @@ could_be_wrong:
   - >-
     The TNS page has an empty photo of Gaia, limit 21.5, on 2020-10-18 at 12:21 UTC, a day after ours and four hours before Gaia's own detection at 17.1. The two photos of Gaia do not agree with each other, and we don't know why
   - >-
+    The Open Supernova Catalog has a point at MJD 59139.5, magnitude 17.1, half an hour before our first photo, with no filter and no telescope. We read it as the day of the discovery written half a day early, because three other supernovas have the same kind of point. If it were a measurement, it would be older than ours
+  - >-
     These photos are not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
   - >-
     Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

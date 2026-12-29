@@ -211,23 +211,43 @@ A candidate here means a photo that we found in no list. The supernovas themselv
 **What speaks against them.**
 
 - **The alert robot of ZTF did not see two of them.** The public alerts, and the TNS pages that copy them, list the first photo of SN 2021bhd and all five of SN 2022ubg as photos without a detection, although in five of those six photos the star is brighter than the limit written there. In the first one of SN 2022ubg it is a little fainter. We opened the photos: the star is in the difference image, at the right place, and it is not in the photo from days before. The limit in an alert is [an estimate for the whole image](https://zwickytransientfacility.github.io/ztf-avro-alert/schema.html), and a photo gets it when the robot made no alert at that spot. We don't know why it made none.
+- **SN 2021bhd is weak in the green photo of the same night.** It was taken 1.2 hours before our first hit and has only 3.5 times the noise, so it is not a hit. In red the star has 12.6. A very red star would do that, and it would also explain why ATLAS saw nothing on 24 January in its cyan filter. That is our reading, not a measurement.
 - **SN 2024jz shows nothing clear in one photo alone.** After opening the photos we added the five of that night together. This step was not in the rule. The sum has a point at the right place, 7.5 times the noise, and the next strongest point in it has 4.7. The same sum with five photos of the same spot, a year before, gives 0.3 there. All five photos are from the same 15 minutes, so a flaw of that night could be in all of them.
+- **The photos of SN 2024jz have diagonal stripes.** Our limit that night, 5 times the noise, is magnitude 19.5 to 19.7. The alerts give 18.0 to 18.3 for the same photos. In the other candidates the two are only 0.3 to 0.6 apart. So we checked whether our noise is too small there, after the result, on the image cutouts we already had:
+  - In these five photos, and in no other photo of the candidates that we checked, single pixels are twice as noisy as the noise at the size of a star would suggest. That is the stripes. They mostly cancel out over the size of a star, and that is where we measure. That can explain most of the gap.
+  - Our noise holds up: of the 100 random spots around the star in these photos, the highest has 2.3. In three of the five, one other point passes 4, always beside the same bright star, 17 to 20 arcseconds away, which does not subtract well. The fake stars of magnitude 19 come out at 8.8 to 10.3 times the noise.
+  - But part of the noise repeats from one photo to another. In some pairs the match is up to 0.45, against 0.11 at most in six older photos of the same spot. **So the five photos are not five separate proofs.** The code of this check and of the sum is not in this repository.
 - **SN 2022acfz is one single photo.** SkyBoT knows no asteroid there.
 
-**What speaks for two of them: another telescope.** Somebody asked ATLAS for its measurements of SN 2022ubg and SN 2024jz and published them in [MSF-91bg](https://github.com/mekhi-woods/MSF-91bg), on GitHub. We averaged them night by night. In microjansky:
+**What another telescope says about two of them.** Somebody asked ATLAS for its measurements of SN 2022ubg and SN 2024jz and published them in [MSF-91bg](https://github.com/mekhi-woods/MSF-91bg), on GitHub. We averaged them night by night. In microjansky:
 
 | Supernova | Nights of ATLAS, and our photos between them |
 | --- | --- |
 | SN 2024jz | 1 ± 11 on 1 January 2024. **Ours: 54 on 2 January.** 88 ± 13 on 3 January. 281 ± 10 on 5 January |
-| SN 2022ubg | **Ours: 33 on 1 September 2022, 64 on 5 September.** ATLAS has 37 ± 8 on 3 September, two days after our first photo, and 126 ± 15 on 10 September |
 
-The filters are not the same, so only the rise can be compared, and it fits. This is a comparison made by us. It does not count as confirmed by other people.
+For SN 2022ubg, every night from the first one in that file until ATLAS reported it. The c filter is cyan and the o filter is orange:
+
+| Night, 2022 | ATLAS | Times the noise | Ours |
+| --- | --- | ---: | --- |
+| 26 August | -2.3 ± 8.9 (o) | -0.3 | no hit |
+| 28 August | -15.7 ± 5.6 (c) | -2.8 | no hit |
+| 30 August | 13.3 ± 5.6 (c) | 2.4 | |
+| 30 August | 16.9 ± 9.0 (o) | 1.9 | |
+| 1 September | 10.2 ± 6.0 (c) | 1.7 | **15 (g), 33 (r)** |
+| 3 September | 37.0 ± 7.6 (o) | 4.9 | **25 (g)** |
+| 5 September | | | **28 (g), 64 (r)** |
+| 7 September | 41.9 ± 14.8 (o) | 2.8 | |
+| 10 September | 126.2 ± 15.0 (o) | 8.4 | |
+
+A night with no star in it reaches -2.8 times the noise, so the real noise of ATLAS there is larger than the errors say, and the 4.9 of 3 September is worth less than it looks. The filters are not the same either, so only the rise can be compared. For both supernovas this **suggests that the star was already there, and does not prove it**. It is a comparison made by us, and does not count as confirmed by other people.
 
 **Did the idea hold? Not in this list.** In hunt 1, 7 of the 29 supernovas that another telescope recorded first were in an older ZTF photo, 24%. Here it is 17 of 123, 14%, and only 10, 8%, without the leads. Of the 21 that ZTF itself recorded first, in hunt 1, it was 2, 10%. We wrote before looking that finding less than hunt 1 would mean the idea is wrong, and we found less. The numbers of hunt 1 are small, so a weaker version of the idea could still be true.
 
 **False alarms.** 0.81 false hits were expected in the search, measured before opening it. The eye found one hit that is not a star, SN 2025fpz, the same supernova that gave the only false hit of the control. SN 2021aevx and SN 2023yzv could be others.
 
-**Measured twice.** All 73 hits were measured again from the disk in a separate run, with 424 more photos of the search. None changed. The verdicts were also worked out in two separate runs, and are the same.
+**Measured twice.** All 73 hits, 72 of the 123 supernovas and 1 of the loose end SN 2021wlw, were measured again from the disk in a separate run, with 424 more photos of the search. None changed. The verdicts were also worked out in two separate runs, and are the same.
+
+**A trap in an old catalog.** The Open Supernova Catalog, in its files [2020 to 2024](https://github.com/astrocatalogs/sne-2020-2024), has a point for SN 2020xqj at MJD 59139.5, magnitude 17.1, half an hour before our first photo. It has no filter and no telescope. We read it as the day of the discovery written half a day early, not as an earlier measurement: SN 2021bhd, SN 2019spk and SN 2019upv have the same kind of point, and in all four it is exactly the day of the discovery minus 0.5, with the magnitude of the first report. The measurements of Gaia in the same file start at 59140.69.
 
 ## The two loose ends, closed
 

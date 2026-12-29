@@ -23,7 +23,7 @@ data:
     url: https://github.com/mekhi-woods/MSF-91bg
     retrieved: 2026-12-29
     detail: >-
-      old_data/ATLAS-norm/ATLAS2024jz.txt. Averages by night, made by us, in microjansky: 1 ± 11 on 2024-01-01, 88 ± 13 on 2024-01-03 and 281 ± 10 on 2024-01-05. Ours is 54 on 2024-01-02
+      old_data/ATLAS-norm/ATLAS2024jz.txt. Averages by night, made by us, in microjansky: 1 ± 11 on 2024-01-01, 88 ± 13 on 2024-01-03 and 281 ± 10 on 2024-01-05. Ours is 54 on 2024-01-02. This suggests the rise and does not prove it
 reproduce: uv run python -X utf8 -m witness.hunt3 judge
 checks:
   - date: 2026-12-29
@@ -34,6 +34,8 @@ could_be_wrong:
     No star is clear in one photo alone. It shows only when the five are added together, 7.5 times the noise, and we added them after opening the photos. That step was not in the rule. The same sum a year before gives 0.3
   - >-
     All five photos are from the same 15 minutes, so a flaw of that night could be in all of them
+  - >-
+    The photos have diagonal stripes. Our limit there, 5 times the noise, is magnitude 19.5 to 19.7, and the ZTF alerts give 18.0 to 18.3 for the same photos, a gap of about 1.4 against 0.3 to 0.6 in the other candidates. The stripes mostly cancel out over the size of a star, and 100 random spots around it reach only 2.3 times the noise, but part of the noise repeats from one photo to another. So the five photos are not five separate proofs
   - >-
     The search expects about one false hit, and both hits are just above the cut
   - >-

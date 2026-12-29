@@ -293,7 +293,7 @@ def short(i: Item) -> str:
     """The same, for a table that a person reads."""
     tree = m[0] if (m := re.match(r"\.claude/worktrees/[^/]+/", i.folder)) else ""
     if i.verdict == OTHER:
-        return tree + " (node_modules, .venv and the like)"
+        return (tree or "the main folder") + " (node_modules, .venv and the like)"
     return tree + (m[0] if (m := re.match(DATA, i.folder[len(tree):])) else i.folder[len(tree):])
 
 
@@ -433,13 +433,13 @@ def table(items: list[Item], branches: list[dict], long: bool = False) -> str:
     out = ["| Folder | Out now | Later, a session uses it | No proof | Stays | Not in the order | Why |", "| --- | ---: | ---: | ---: | ---: | ---: | --- |"]
     small = 0
     for folder, r in sorted(rows.items(), key=lambda x: -sum(x[1].values())):
-        if not long and sum(r.values()) < 1e6 and not r[OUT] and not r[LATER]:
+        if not long and sum(r.values()) < 1e6 and not r[OUT]:
             small += 1
             continue
         why = "; ".join(w for w, _ in sorted(whys[folder].items(), key=lambda x: -x[1])[:2])
         out.append(f"| {folder} | {' | '.join(mb(r[v]) for v in (OUT, LATER, UNPROVEN, STAYS, OTHER))} | {why} |")
     if small:
-        out.append(f"| {small} more, under 1 MB each, none to leave | | | | | | `--long` shows them |")
+        out.append(f"| {small} more, under 1 MB each, none to leave now | | | | | | `--long` shows them |")
     total = {v: sum(i.bytes for i in items if i.verdict == v) for v in (OUT, LATER, UNPROVEN, STAYS, OTHER)}
     out.append(f"| **Together, in MB** | {' | '.join(f'**{mb(n)}**' for n in total.values())} | |")
     for where in ("this computer", "GitHub"):

@@ -27,6 +27,7 @@ import outbox  # noqa: E402
 
 ON = True  # the owner said yes. The clock (.github/workflows/clock.yml) wakes week.yml and draft.yml
 CAP = 10.0  # dollars in one month
+WHERE = "luz-0-maestro"  # the session where the owner answers
 CLOCK, LONG = "week, by the clock", 8  # the name of a run that the clock started, and the hours after which it is stuck: a slow one takes less than seven
 REPO = "https://github.com/klucilla/old-light"
 OURS = {"klucilla", "app/dependabot", "dependabot[bot]", "github-actions[bot]", "app/github-actions"}  # whose words may go to the reviewer and to the notice
@@ -338,7 +339,7 @@ def notice(f: dict, answers: dict | None) -> str:
     many = lambda n, one, more: f"{n} {one if n == 1 else more}"  # noqa: E731
     short = [many(len(quiet), "pista esperando", "pistas esperando")] * bool(quiet) + [many(len(known), "asteroide conhecido", "asteroides conhecidos")] * bool(known)
     short += [many(len(mail), "mensagem à espera", "mensagens à espera"), many(len(prs), "proposta", "propostas"), many(len(wrong), "problema", "problemas")]
-    say = f"**{many(len(asks), 'item pede', 'itens pedem')} a sua resposta.** Responda pelo número, por exemplo: \"1 não\". Sem resposta, nada sai e nada muda." if asks else "**Nada pede a sua resposta nesta semana.**"
+    say = f"**{many(len(asks), 'item pede', 'itens pedem')} a sua resposta.** Copie, responda pelos números e cole na sessão {WHERE}, por exemplo: \"1 não\". Nenhum programa lê comentário aqui no GitHub. Sem resposta, nada sai e nada muda." if asks else "**Nada pede a sua resposta nesta semana.**"
     head = ["# TESTE. Isto é um ensaio, e não um aviso de verdade", ""] if f["trial"] else []
     ids = [f"<!-- {n}: {x.get('lead') or x['links'][0]} -->" for n, x in enumerate(asks, 1)]  # for the session that reads the answer. It does not show
     return "\n".join([*head, f"## A semana do Old Light, de {day(f['week'])}", "", say, "", *top, "<details>", f"<summary>Ver detalhes: {', '.join(short)} e {dollars(now)} nesta semana</summary>",

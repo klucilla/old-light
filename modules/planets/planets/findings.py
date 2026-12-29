@@ -127,7 +127,7 @@ def jupiter(size: int) -> Image.Image:
 
 def far(photo, light_years: float) -> Image.Image:
     """The way from the Earth to a star, with one bead for each year that light takes."""
-    start, end, most = np.array([92.0, 540.0]), np.array([556.0, 96.0]), 22.4
+    start, end, most = np.array([92.0, 456.0]), np.array([556.0, 96.0]), 22.4  # the label of the page covers the last 100 pixels
     place = lambda years: start + (end - start) * years / most  # noqa: E731
     picture = night(photo, 0.6)
     picture = line(picture, np.array([start, place(light_years)]), (120, 150, 200), 2)

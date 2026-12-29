@@ -234,9 +234,9 @@ def choose() -> None:
 # --- looking ---
 
 
-def opened(url: str) -> bytes:
+def opened(url: str, longest: float = 60) -> bytes:
     """What the archive sends. A page that says it is closed is not a photo, and neither is half of one."""
-    with urllib.request.urlopen(url, timeout=60) as answer:
+    with urllib.request.urlopen(url, timeout=longest) as answer:
         data = answer.read()
     if ".fits" in url and (data[:6] != b"SIMPLE" or len(data) % 2880):
         raise ConnectionError("what came is not a whole photo")
@@ -277,15 +277,21 @@ def keep(file: Path, data: bytes) -> None:
     part.replace(file)
 
 
+def address(x: dict, ra: float, dec: float, side: int = SIDE) -> str:
+    day = x["filefracday"]
+    name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_{x['imgtypecode']}_q{x['qid']}_scimrefdiffimg.fits.fz"
+    return f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={side}arcsec&gzip=false"
+
+
 def cut(x: dict, ra: float, dec: float, side: int = SIDE):
     """A square of the archive's difference photo, or None when the archive has none."""
     file = CUTS / f"{x['filefracday']}-{x['ccdid']}-{x['qid']}-{ra:.4f}{dec:+.4f}-{side}.fits"
     if not file.exists():
-        day = x["filefracday"]
-        name = f"ztf_{day}_{int(x['field']):06d}_{x['filtercode']}_c{int(x['ccdid']):02d}_{x['imgtypecode']}_q{x['qid']}_scimrefdiffimg.fits.fz"
-        url = f"{IBE}/data/ztf/products/sci/{day[:4]}/{day[4:8]}/{day[8:]}/{name}?center={ra:.6f},{dec:.6f}&size={side}arcsec&gzip=false"
-        keep(file, patient(url))
-    data = disk(file)
+        keep(file, patient(address(x, ra, dec, side)))
+    return picture(disk(file))
+
+
+def picture(data: bytes):
     if not data:
         return None
     with fits.open(io.BytesIO(data)) as hdus:

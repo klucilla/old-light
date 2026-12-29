@@ -7,7 +7,7 @@ Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se ch
 | Testemunha | A noite do ZTF que se abriu. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
 | Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
 | Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
-| Asteroides | **Ainda desligada:** falta a segunda prova com um asteroide conhecido. Desde 29/12/2026 ela pode levar vários dias, até 11/01/2027, porque o arquivo das fotos demora muito em algumas noites. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
+| Asteroides | A prova com um asteroide conhecido deu o mesmo resultado em duas execuções separadas, em 29/12/2026. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
 | Mundos | **Desligada desde o começo:** duas regras foram testadas, e nenhuma passou ([o motivo](../modules/worlds/README.md)). A ideia era olhar as fotos novas do LRO e, nos outros dias, um par de fotos antigas que ninguém comparou |
 
 ## Antes de ligar

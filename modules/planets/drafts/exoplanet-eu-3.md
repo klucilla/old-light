@@ -61,8 +61,10 @@ The two errors of omega of HD 48948 b, 4448.0, look like +48 and -44 degrees joi
 
 We may be missing a source that you used. If so, please tell us and we will correct our notes.
 
-The project is at [https://github.com/klucilla/old-light](https://github.com/klucilla/old-light). These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.
+The project is at [https://github.com/klucilla/old-light](https://github.com/klucilla/old-light). An AI assistant (Claude) made these checks. No person has checked them yet.
 
 Best regards,  
-Klauber Lucilla  
-ORCID 0009-0002-4519-5457
+Klauber Johanes Lucilla  
+ORCID https://orcid.org/0009-0002-4519-5457  
+https://oldlight.refute.science/  
+https://doi.org/10.5281/zenodo.25760119

@@ -1,6 +1,7 @@
 """The week, without the AI: the facts that code gathers, the one notice of Monday, and what is written down after it. The rule is in docs/rhythm.md.
 
-    python week.py due     --state <branch daily>                                   prints go=yes when the notice of this week is still owed
+    python week.py due     --state <branch daily> [--runs runs.json --me <run>]     prints go=yes when the notice of this week is still owed, and no other run of the clock is on its way
+    python week.py out     --state <branch daily> --facts facts.json                prints yes when the notice of that week is already out
     python week.py facts   --state <branch daily> --hub <folder> --out facts.json [--trial]
     python week.py notice  --facts facts.json [--answers answers.json] --out notice.md
     python week.py keep    --state <branch daily> --facts facts.json [--answers answers.json] [--notice <address>]
@@ -20,10 +21,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/outbox"))
+sys.path.insert(0, str(ROOT / "tools/check"))
+import check  # noqa: E402
 import outbox  # noqa: E402
 
-ON = False  # the weekly hour. Only with the owner's yes: docs/rhythm.md says what else changes with it
+FIRST = dt.date(2027, 1, 4)  # the Monday of the first notice of all: the owner said yes in the middle of a week, on 29 December 2026
+ON = True  # the owner said yes. The clock (.github/workflows/clock.yml) wakes week.yml and draft.yml
 CAP = 10.0  # dollars in one month
+WHERE = "luz-0-maestro"  # the session where the owner answers
+CLOCK, LONG = "week, by the clock", 8  # the name of a run that the clock started, and the hours after which it is stuck: a slow one takes less than seven
 REPO = "https://github.com/klucilla/old-light"
 OURS = {"klucilla", "app/dependabot", "dependabot[bot]", "github-actions[bot]", "app/github-actions"}  # whose words may go to the reviewer and to the notice
 BRASILIA = dt.timezone(dt.timedelta(hours=-3))
@@ -69,13 +75,22 @@ def weeks(state: Path) -> list[dict]:
     return [load(f, {}) for f in sorted(state.glob("week/????-??-??.json"))]
 
 
+def on_its_way(runs: list[dict] | None, me: int, now: dt.datetime) -> bool:
+    """Is an older run of the clock still working on it? On 29 December 2026 GitHub left a run waiting for good, could not cancel it, and what came behind it
+    never started. So the runs of the clock do not wait in a line, and one that has not ended after LONG hours does not count."""
+    age = lambda r: (now - dt.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00"))).total_seconds() / 3600  # noqa: E731
+    return any(r["status"] != "completed" and r["displayTitle"] == CLOCK and r["databaseId"] < me and age(r) < LONG for r in runs or [])
+
+
+def is_out(state: Path, week: str) -> bool:
+    return (state / "week" / f"{week}.json").is_file()
+
+
 def due(state: Path, now: dt.datetime) -> bool:
     """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine.
-    A Monday that failed is tried again on the next days, but the first notice of all is on a Monday, whatever the day on which the hour is turned on."""
+    A Monday that failed is tried again on the next days, and so is the first one."""
     here = now.astimezone(BRASILIA)
-    if here.weekday() > 0 and not any((state / "week").glob("*.json")):
-        return False
-    return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 4)
+    return ON and here.date() >= FIRST and not is_out(state, f"{monday(now)}") and (here.weekday() > 0 or here.hour >= 4)
 
 
 # ---------------------------------------------------------------- the leads
@@ -236,7 +251,8 @@ def of_lead(x: dict) -> dict:
     """The fact of one lead. It asks for the owner when it is still there, or when a week has passed and it could not be measured again."""
     said, test = re.subn(r"^TESTE\. ", "", x["lead"]["what"]["pt"])
     name = ((x["again"] or {}).get("about") or [""])[0]
-    title = f"{'TESTE: ' if test else ''}{name}{', ' if name else ''}{WHAT[x['project']]}"
+    where = WHAT[x["project"]]
+    title = f"{'TESTE: ' if test else ''}{name + ', ' + where if name else where[0].upper() + where[1:]}"  # a lead that was not measured again has no name yet
     failed = (x["again"] or {}).get("failed", "")
     down = f": sem resposta de {m[1]}" if (m := re.search(r"did not answer: ([^;:]+)", failed)) else ""
     word = {"still": "Medimos duas vezes, e continua lá.", "gone": "Na segunda medida, não apareceu mais.", "failed": f"A segunda medida não deu certo{down}.", "none": "Ainda sem segunda medida."}[x["second"]]
@@ -261,9 +277,9 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
 # ---------------------------------------------------------------- the notice
 
 def brief(a: dict) -> str:
-    """The one sentence of a model for the owner, or its first reason."""
+    """The one sentence of a model for the owner, or its first reason without a code and without English. Or nothing."""
     said = a.get("said") or {}
-    return safe(said.get("short") or (said.get("reasons") or [{"pt": ""}])[0]["pt"], 220)
+    return safe(next((w for w in (said.get("short") or "", *(r["pt"] for r in said.get("reasons") or [])) if w and not check.foreign(w)), ""), 220)
 
 
 def opinion(x: dict, said: dict | None) -> tuple[str, str]:
@@ -280,10 +296,11 @@ def opinion(x: dict, said: dict | None) -> tuple[str, str]:
     if one["verdict"] != "falls":
         return doubt, f"{'não achou erro nosso' if one['verdict'] == 'stands' else 'não soube dizer'}. {brief(one)}"
     if not two or two["why_not"]:
-        return brief(one), "a primeira acha que cai, e a segunda não respondeu."
+        return brief(one) or doubt, "a primeira acha que cai, e a segunda não respondeu."
     if two["verdict"] == "falls":
-        return brief(two), "as duas acham que cai, pelo motivo acima. **Sugestão: não.**"
-    return brief(one), f"a primeira acha que cai, e a segunda não. {brief(two)}"
+        why = brief(two) or brief(one)
+        return why or doubt, f"as duas acham que cai{', pelo motivo acima' if why else ''}. **Sugestão: não.**"
+    return brief(one) or doubt, f"a primeira acha que cai, e a segunda não. {brief(two)}"
 
 
 def notice(f: dict, answers: dict | None) -> str:
@@ -321,7 +338,7 @@ def notice(f: dict, answers: dict | None) -> str:
     many = lambda n, one, more: f"{n} {one if n == 1 else more}"  # noqa: E731
     short = [many(len(quiet), "pista esperando", "pistas esperando")] * bool(quiet) + [many(len(known), "asteroide conhecido", "asteroides conhecidos")] * bool(known)
     short += [many(len(mail), "mensagem à espera", "mensagens à espera"), many(len(prs), "proposta", "propostas"), many(len(wrong), "problema", "problemas")]
-    say = f"**{many(len(asks), 'item pede', 'itens pedem')} a sua resposta.** Responda pelo número, por exemplo: \"1 não\". Sem resposta, nada sai e nada muda." if asks else "**Nada pede a sua resposta nesta semana.**"
+    say = f"**{many(len(asks), 'item pede', 'itens pedem')} a sua resposta.** Copie, responda pelos números e cole na sessão {WHERE}, por exemplo: \"1 não\". Nenhum programa lê comentário aqui no GitHub. Sem resposta, nada sai e nada muda." if asks else "**Nada pede a sua resposta nesta semana.**"
     head = ["# TESTE. Isto é um ensaio, e não um aviso de verdade", ""] if f["trial"] else []
     ids = [f"<!-- {n}: {x.get('lead') or x['links'][0]} -->" for n, x in enumerate(asks, 1)]  # for the session that reads the answer. It does not show
     return "\n".join([*head, f"## A semana do Old Light, de {day(f['week'])}", "", say, "", *top, "<details>", f"<summary>Ver detalhes: {', '.join(short)} e {dollars(now)} nesta semana</summary>",
@@ -347,7 +364,7 @@ def keep(state: Path, f: dict, answers: dict | None, address: str | None) -> lis
         path = state / "spent" / b["at"][:7] / f"{re.sub(r'[^A-Za-z0-9_-]', '', b['batch'])}.json"
         if load(path, {"worst": True})["worst"]:  # a line that is already closed stays as it is
             save(path, b)
-    if not f["trial"]:
+    if not f["trial"] and not is_out(state, f["week"]):  # a run that was stuck, and woke up after the notice, writes only what it spent
         short = lambda x: {k: ({"verdict": v["verdict"], "why_not": v["why_not"], "said": v.get("said")} if k in ("sonnet", "opus") else v) for k, v in x.items()}  # noqa: E731
         save(state / "week" / f"{f['week']}.json", {"week": f["week"], "at": f["at"], "notice": address, "leads": [x["id"] for x in f["leads"]], "asked": {str(n): x.get("lead") or x["links"][0] for n, x in enumerate([x for x in f["facts"] if x["yours"]], 1)}, "known": [x["id"] for x in f["known"]],
                                                     "opinions": {i: short(x) for i, x in a.get("opinions", {}).items()}, "review": a.get("review"), "problems": [*f["lost"], *a.get("problems", [])], "dollars": round(sum(b["dollars"] for b in a.get("bill", [])), 4)})
@@ -356,18 +373,21 @@ def keep(state: Path, f: dict, answers: dict | None, address: str | None) -> lis
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("step", choices=("on", "due", "facts", "notice", "keep", "title", "drafted"))
-    for name in ("state", "hub", "out", "facts", "answers"):
+    p.add_argument("step", choices=("on", "due", "out", "facts", "notice", "keep", "title", "drafted"))
+    for name in ("state", "hub", "out", "facts", "answers", "runs"):
         p.add_argument(f"--{name}", type=Path)
     p.add_argument("--notice")
     p.add_argument("--tag")
+    p.add_argument("--me", type=int, default=0)
     p.add_argument("--trial", action="store_true")
     p.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
     a = p.parse_args()
     if a.step == "on":
         print("yes" if ON else "no")
     elif a.step == "due":
-        print(f"go={'yes' if due(a.state, a.now) else 'no'}")
+        print(f"go={'yes' if due(a.state, a.now) and not (a.runs and on_its_way(load(a.runs, None), a.me, a.now)) else 'no'}")
+    elif a.step == "out":
+        print("yes" if is_out(a.state, load(a.facts, {})["week"]) else "no")
     elif a.step == "facts":
         f = facts(a.state, a.hub, a.now, a.trial)
         a.out.write_text(json.dumps(f, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")

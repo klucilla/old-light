@@ -1,6 +1,6 @@
 """The change found in the extra strips of the daily search, lead 8-1: what is there before, and what is there after?
 
-    uv run python -m worlds.spot       prints the table in hunts/change-8-1-first.md. Writes cache/third/spot-8-1.png
+    uv run python -m worlds.spot       prints the table in hunts/change-8-1-first.md. Writes cache/third/spot-8-1.png and the cut photos, spot-8-1.npz
 
 Every photo of the place that shows it, in any light, is downloaded again (about 15 MB each, 200 MB in all), read back
 from the disk itself, laid over the same ground and erased. Photos are laid over each other by the old small craters
@@ -190,7 +190,9 @@ def main() -> None:
             across = width(*line(seen[name], m["at"], sun(photo, frame)[::-1] * [1, -1]))
             print(told + f", dark part {width(steps, value):.1f} m along the light and {across:.1f} m across")
             print("     every 0.5 m from the side of the Sun:", " ".join(f"{v:.2f}" for v in value))
+    (HERE / "cache" / "third").mkdir(parents=True, exist_ok=True)
     draw(seen, frame)
+    np.savez(HERE / "cache" / "third" / "spot-8-1.npz", **seen)
 
 
 if __name__ == "__main__":

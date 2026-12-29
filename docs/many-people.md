@@ -389,3 +389,28 @@ O fluxo está em [rhythm.md](rhythm.md).
 > Os consertos podem ser incorporados com os testes verdes. O 186, não.
 >
 > PARADA, com o aviso novo e o resultado das duas buscas.
+
+## Resposta à PARADA, 29/12/2026, 18h
+
+> RESPOSTA À PARADA, 29/12, 18h
+>
+> 1. 186: SIM, podem ligar. Antes, o aviso passa a dizer onde eu respondo: "Copie, responda pelos números e cole na sessão luz-0-maestro". Nenhum programa lê comentário no GitHub.
+> 2. ASTEROIDES: uma tentativa por dia, quando o arquivo de fotos responder. Se a segunda prova passar, juntem a 149. Se não passar até 11/01, escrevam o motivo e parem de tentar.
+> 3. MUNDOS: fica desligada. Sem terceira regra por enquanto. O clarão 13-1 fica só anotado.
+> 4. LUGAR 8-1: ponham na página hunts/change-8-1.md a foto de antes e depois, com legenda em inglês, e a tabela das 12 imagens, com coluna e linha. Crédito: NASA/GSFC/Intuitive Machines. Continua fora do site.
+> 5. MENSAGEM À LROC: o formulário só aceita texto puro. O Claude do chat fez uma versão curta, e eu envio depois do item 4. Quando eu disser "enviei", guardem o texto que saiu e mudem o estado para "sent".
+> 6. LIMPEZA: fechem os servidores de teste abertos no PC do dono.
+> 7. SESSÕES: não arquivo nenhuma. Depois disto, descansem: nenhuma rodada nova até segunda, fora o item 2.
+>
+> Podem juntar tudo isto com os testes verdes.
+
+### Complemento, 29/12/2026, 18h10
+
+> 1. LUGAR 8-1: em 29/12 eu comparei as fotos de antes e depois (2012 com 2016, e 2012 com 2018). A mancha com raios aparece só depois, os buraquinhos em volta são os mesmos, e "mudança" descreve bem o que vi. Não conferi as medidas. Na página hunts/change-8-1.md e no rascunho, troquem "no person has checked it" por: "An AI found this change and made the measurements. The owner of the project compared the before and after images and sees the same change. He is not a lunar scientist, and no specialist has checked it yet."
+> 2. TODA MENSAGEM NOVA termina com o nome dele, o ORCID, o site e o DOI do projeto, https://doi.org/10.5281/zenodo.25760119. Se o achado ainda não estiver na versão publicada, a mensagem diz isso.
+> 3. TODA MENSAGEM diz o que a IA fez e o que eu conferi. Só escrevam que eu conferi depois que eu disser o quê. Nunca "revisado por especialista" sem um especialista.
+> 4. Isto vale para os rascunhos que ainda esperam. Os que já saíram não mudam.
+
+### A mensagem à LROC saiu, 29/12/2026
+
+> ENVIEI, 29/12. A mensagem à equipe da LROC saiu pelo formulário, que só aceita texto puro e no máximo 1000 caracteres. Anotem esse limite no rascunho. Mudem o estado de lroc-change-8-1 para "sent", com a data de hoje, e guardem o texto que saiu. Nenhuma outra mensagem à LROC antes da resposta.

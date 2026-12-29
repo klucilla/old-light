@@ -464,11 +464,16 @@ def ask(client, model: str, project: str, texts: dict[str, str], missing: list[s
 ENGLISH = re.compile(r"\b(the|and|of|is|are|was|with|by|from|star|planet|speed|mass|paper|orbit|error|row|list)\b", re.I)
 
 
+def foreign(words: str) -> bool:
+    """Has it a word in English, a code of ours, or the number of a fact? The owner reads the notice, and it has none of them."""
+    return bool(ENGLISH.search(words) or re.search(r"\w_\w|[a-z]+-[a-z0-9]+-[a-z0-9]+|\bF\d+\b", words))
+
+
 def one_sentence(said: dict, texts: dict[str, str]) -> str:
     """The sentence for the owner, or nothing: when it is too long, has English in it, a code, or a number that is in no text."""
     short = re.sub(r"\s+", " ", str(said.get("short") or "")).strip()
     known = set().union(*(values(t) for t in texts.values()))
-    return "" if not 10 <= len(short) <= 220 or ENGLISH.search(short) or re.search(r"https?:|\w_\w|[a-z]+-[a-z0-9]+-[a-z0-9]+", short) or invented(short, known, comma=True) else short
+    return "" if not 10 <= len(short) <= 220 or foreign(short) or "http" in short or invented(short, known, comma=True) else short
 
 
 def read(got, texts: dict[str, str]) -> dict:

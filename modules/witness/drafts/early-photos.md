@@ -25,6 +25,15 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 | SN 2021smj | 2021-07-07 04:57 | 59402.2061 | g | 19.27 | 0.09 | 20210707206111 |
 | SN 2021smj | 2021-07-07 05:10 | 59402.2154 | r | 19.04 | 0.08 | 20210707215405 |
 
+An AI assistant (Claude) found these detections and made the measurements. No person has checked them yet.
+
+Klauber Johanes Lucilla  
+ORCID https://orcid.org/0009-0002-4519-5457  
+https://oldlight.refute.science/  
+https://doi.org/10.5281/zenodo.25760119
+
+**The text ends here.**
+
 **Before sending:** ask the ZTF forced photometry service for the same three positions, and compare. They go in [one request with the other five](../hunts/zfps-eight.md). It needs an account, so it is the owner's step. What counts as a match is in [hunts/zfps-three.md](../hunts/zfps-three.md), written before the request.
 
 **Second measurement, recorded on 28 December 2026.** The project measured the three supernovas again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. It is the same project and the same photos, so do not present it as an independent confirmation.

@@ -1,6 +1,6 @@
 # The change at 15.93 S, 73.07 E: the first check
 
-**State on 29 December 2026: not a candidate.** The change is real, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI, and no person has checked it.
+**State on 29 December 2026: not a candidate.** The change is real, but [our own rule for a hole](lro-pairs.md), as written, does not hold here. So its word is `mark`, and it has no file in `claims/`. Everything here was done by an AI. What a person has compared since then is in [change-8-1.md](change-8-1.md).
 
 **Later on the same day** the owner asked for the size, the date and the lists to be checked again, and decided that the word is change: [change-8-1.md](change-8-1.md). That file is newer, and where the two differ it is the one that counts. This one says "hole" for the dark spot. It also read the table of Powell et al. 2026, which this one had not.
 

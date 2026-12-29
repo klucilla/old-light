@@ -2,7 +2,7 @@
 
 Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.md](many-people.md). O programa é `tools/week/`, e o fluxo no GitHub é `week.yml`.
 
-**O horário semanal está desligado.** Ele só liga com o sim do dono, depois do ensaio. Até lá, tudo roda à mão, e cada pista nova ainda é avisada no dia.
+**O horário semanal está ligado.** O relógio acorda o fluxo a cada três horas, e ele só segue da segunda, 4h de Brasília, até o aviso sair. Por isso o aviso pode atrasar algumas horas, e nunca some: se a segunda falhar, ele sai na próxima acordada.
 
 ## O caminho
 
@@ -35,6 +35,7 @@ Regra do dono, 29/12/2026, 16h30: ele responde em dois minutos, no celular.
 - **Em cima, só o que pede resposta.** Cada item tem até quatro linhas curtas: o que vimos, por que pode estar errado, o que a IA achou e o que acontece com um sim. A opinião do revisor vai nessa terceira linha.
 - **Se os dois modelos acham que cai, o aviso sugere "não"** e diz por quê. A pista continua na fila do mesmo jeito, até ele responder.
 - **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo.
+- **Onde ele responde** (regra do dono, 29/12/2026, 18h): ele copia o aviso, responde pelos números e cola na sessão luz-0-maestro. Nenhum programa lê comentário no GitHub, e o aviso diz isso. A luz-0-maestro confere os números com o campo `asked` da semana do título.
 - **Português simples.** Nenhum código interno, nenhuma palavra em inglês. Para a sessão que lê a resposta, o número de cada item está em um comentário escondido no fim do aviso e em `week/<segunda>.json`, no campo `asked`.
 - **Uma proposta do GitHub só vai para cima se pedir o dono**, com esta linha no texto dela, em português: `Precisa do dono: o quê | por que pode dar errado | o que acontece com um sim`. Só vale em proposta do próprio projeto.
 - **Uma mensagem pronta** vai para cima. O cabeçalho dela pode ter `about`, que completa "É sobre ...", e `doubt`, que diz por que pode estar errada.
@@ -83,14 +84,14 @@ Em 29/12/2026. O ensaio está em [rhythm-example.md](rhythm-example.md).
 | Os fatos da semana | A recusa de uma linha do revisor: nas rodadas de verdade ele não escreveu nenhuma que o código recusasse | O horário: o relógio acordando a semana, a espera até as 9h e a publicação do aviso |
 | Medir uma pista de novo no mesmo dia, em Planetas | O aviso quando a primeira máquina quebra | Uma pista de verdade, de qualquer projeto. As do ensaio eram de TESTE |
 | O Sonnet, e o Opus quando o Sonnet derruba | O aviso diário só com o que perde valor em dias | A segunda medida, no GitHub, de uma pista de Testemunha ou de Estrelas |
-| O revisor com os fatos reais | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
-| O aviso, com cada um dos cinco problemas | Um caso novo do gabarito, vindo de `decided.csv` | |
+| O revisor com os fatos reais e com a opinião dos outros na mão | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
+| O aviso refeito, com cada um dos cinco problemas | Um caso novo do gabarito, vindo de `decided.csv` | |
 | O livro do dinheiro, e o lote pago que uma rodada não conhecia | | |
 
-**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde.
+**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde. No ensaio, o GitHub deixou uma rodada parada para sempre, sem conseguir cancelar, e a seguinte ficou presa atrás dela. Por isso as rodadas do relógio não esperam em fila: uma que não termina em oito horas deixa de contar, a próxima acordada faz o aviso, e nunca saem dois na mesma semana. Isso só foi visto nos testes do programa.
 
 **Opinião sem gabarito.** Planetas e Testemunha passaram pelo gabarito, e o programa mudou depois dele. Estrelas nunca passou por um. Por isso a opinião aparece no aviso como opinião, e nada muda por causa dela.
 
 ## Como se liga
 
-Ligado no meio de uma semana, o primeiro aviso ainda espera a segunda-feira. Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.
+Ligado em 29/12/2026, com o sim do dono. O primeiro aviso é o de segunda, 04/01/2027 (`FIRST`), e se ela falhar os dias seguintes tentam de novo. São duas mudanças que andam juntas: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. Para desligar, basta desfazer as duas. O horário do próprio GitHub não serve: neste repositório ele não disparou.

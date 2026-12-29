@@ -1,47 +1,40 @@
 ---
 to: LROC team
-state: ready
+state: sent
+sent: 2026-12-29
 claims: []
+checked: 'em 29/12/2026, as fotos de antes e depois, 2012 com 2016 e 2012 com 2018: vê a mesma mudança. Não conferiu as medidas'
 about: 'uma mudança no chão da Lua, entre 2013 e 2016'
 doubt: 'A equipe pode já conhecer: a lista completa dela não é pública.'
 ---
 
 # Message to the LROC team: a change at 15.924 S, 73.067 E
 
-**Not sent.** Only the owner of the project sends it, with their own account, by the form at https://lroc.im-ldi.com/contact ("I have a general inquiry"). It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
+**Sent on 29 December 2026** by the owner of the project, with their own account, by the form at https://lroc.im-ldi.com/contact. It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
 
-**Text:**
+- **The form takes only plain text, and at most 1000 characters.** A longer version, with the table of the 12 images, did not fit. The table is in [change-8-1.md](../hunts/change-8-1.md), and the longer version is in the history of this file.
+- **No other message to the LROC team before they answer.** That is the owner's order of the same day.
 
+**What went out:**
+
+```text
 Hello,
 
-Comparing NAC images of the same ground, we noticed a change at about 15.924 S, 73.067 E (planetocentric). That is the median of what the corners of the 12 images below give, and they differ from it by up to about 150 m. Do you already have it in your list of surface changes?
+Do you already have a surface change at about 15.924 S, 73.067 E in your list?
 
-- Last image without it: M1113687364L, 24 January 2013. First image with it: M1207882665R, 19 January 2016. We found no NAC image of the place between the two.
-- Best pair, with nearly the same light: M185404625R (3 March 2012, incidence 24 degrees) and M1207882665R (incidence 25 degrees).
-- What changed: with a high Sun, the later images show a dark spot inside a bright ring, with bright rays. The ring is 6.4 to 7.4 m across, from its brightest point on one side to the other, in five images. A second AI session, which as far as we can tell had not seen that number, drew circles of 5.3 to 6.0 m by eye on the same five images. With a low Sun, the spot is dark on the side of the Sun.
-- What makes us careful: an older small crater was already at this spot, and the feature is only a few pixels wide. We are not calling it a new crater.
+Last NAC image without it: M1113687364L (24 Jan 2013). First with it: M1207882665R (19 Jan 2016; CDR column 2234, line 36910). Best earlier image in the same light: M185404625R (3 Mar 2012).
 
-It is not in your public list of 222 new craters, where the closest entry is 289 km away. The images behind that list end in April 2015, before the first image with this change, so that says little.
+Later images show a dark spot in a bright ring about 5 to 7 m across, with rays. An older small crater was already there, so we are not calling it a new crater.
 
-Where it falls in the CDR files, counting columns and lines from zero, good to a few pixels:
+An AI found and measured it. I compared the images myself and see the same change, but I am not a lunar scientist and no specialist has checked it.
 
-| Image | Day | Incidence | Column | Line | The change |
-| --- | --- | --- | --- | --- | --- |
-| M177156531R | 2011-11-28 | 66 | 336 | 24733 | not there |
-| M185404625R | 2012-03-03 | 24 | 1723 | 32201 | not there |
-| M1107803953L | 2012-11-17 | 62 | 1858 | 51264 | not there |
-| M1113687364L | 2013-01-24 | 50 | 1586 | 36145 | not there |
-| M1207882665R | 2016-01-19 | 25 | 2234 | 36910 | there |
-| M1223190979L | 2016-07-15 | 24 | 1318 | 39565 | there |
-| M1240825400R | 2017-02-04 | 21 | 2938 | 20650 | there |
-| M1289046522L | 2018-08-16 | 50 | 334 | 2248 | there |
-| M1386527935L | 2021-09-17 | 32 | 3685 | 44413 | there |
-| M1455743028L | 2023-11-27 | 72 | 602 | 35806 | there |
-| M1523660034R | 2026-01-21 | 67 | 2344 | 1895 | there |
-| M1531825002L | 2026-04-26 | 18 | 2955 | 47245 | there |
+Photos, all 12 images and what could be wrong:
+https://github.com/klucilla/old-light/blob/main/modules/worlds/hunts/change-8-1.md
 
-An AI made this comparison, and no person has checked it yet. The method, the measurements and what could be wrong are at https://github.com/klucilla/old-light/blob/main/modules/worlds/hunts/change-8-1.md
+Thank you,
+Klauber Johanes Lucilla
+https://orcid.org/0009-0002-4519-5457
+Old Light, open source: https://doi.org/10.5281/zenodo.25760119 (does not include this change yet)
+```
 
-Thank you for keeping these images open to everyone.
-
-**Checked on 29 December 2026, the second time after 16:30:** the days, the incidence angles and the list of images against the archive's table, asked again; the position, which the first version gave as 15.93 S, 73.07 E, rounded so much that one image was 340 m away; the address of the form; the columns, the lines, the ring and the circles against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.
+**Every number in it is the one of our tables:** we read the text again after it went out. The facts behind it were checked on the same day, before: the days, the incidence angles and the list of images against the archive's table; the position, from the corners of the 12 images; the columns, the lines, the ring and the circles against [change-8-1.txt](../hunts/change-8-1.txt).

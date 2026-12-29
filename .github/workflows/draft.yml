@@ -1,5 +1,5 @@
 # The draft of a version for Zenodo: on the first working day of the month, and when a finding is confirmed. The rule is in docs/rhythm.md.
-# It is started by hand only, and by hand it only shows what it would write. The hour waits for the owner's yes, like week.yml.
+# The clock wakes it, and it goes on only when a draft is due. By hand it only shows what it would write.
 # It never publishes. A draft goes nowhere: Zenodo only hears of a version when the owner clicks on Publish.
 name: draft
 

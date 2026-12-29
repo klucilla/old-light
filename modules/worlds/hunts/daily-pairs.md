@@ -1,6 +1,6 @@
 # The search of every day: two photos of the same ground of the Moon
 
-**State: written on 29 December 2026, before any photo of these lists was opened.** It is not turned on until it passes the three tests below.
+**State: written on 29 December 2026, before any photo of these lists was opened. This first rule failed one of its tests, so it is not turned on.** See [What came out](#what-came-out).
 
 A robot runs it each day, with code only. What it finds is a **lead**, and nothing more. The contract is [daily-search.md](../../../docs/daily-search.md), the code is `worlds/search.py`.
 
@@ -67,6 +67,26 @@ The practice test ran on the wrong 20 strips. An earlier draw, with seed 5, was 
 - The wrong strips were chosen by the same rule, by lot, and nobody had opened them. They are in [daily-extra.csv](daily-extra.csv): 1,090 km2, **8 leads**. We keep them as an extra test.
 - The practice test now runs on its own 20 strips.
 - **To be turned on, the search needs 1 `false` or fewer in each of the two.** We wrote this knowing the number of leads of the extra strips, and before opening a picture of any of them.
+
+## What came out
+
+*Written on 29 December 2026, after every lead was looked at in the photos of the pair, in the other photos of the place with similar light, and close up in the later photo divided by the earlier one.*
+
+| Test | Ground | Leads | Result |
+| --- | --- | --- | --- |
+| Quiet ground | 1,676 km2 | 1 | **passes** (1 or fewer) |
+| Craters | 22 published craters | 17 of 22 | **passes** (11 or more) |
+| Practice | 1,193 km2 | 10: 7 `mark`, 3 `false` | **fails** (1 `false` or fewer) |
+| Extra strips | 1,090 km2 | 8: 1 `crater`, 4 `mark`, 3 `false` | **fails** (1 `false` or fewer) |
+
+**So the search is not turned on with this cut.** The word of each lead, and why, is in [daily-words.csv](daily-words.csv).
+
+- **False alarms:** 6 in 2,283 km2 of ordinary strips, or about 1.1 a week with 60 km2 a day. The limit of the project is 1 a week. Two of the six are doubts that we count as false (2-1 and 11-2 of the extra strips).
+- **Where they are:** all of them on rough ground, walls or edges of old craters, or in a photo with camera stripes. The light is not exactly the same, so the slopes change everywhere around, and the program picks one of many differences.
+- **All leads:** 18 in 2,283 km2, about 3 a week. We had expected 1.2.
+- **The lead of the quiet ground** is a real change: a new very bright point with two streaks at 21.52 S, 4.89 W, between 29 January and 26 July 2018. No hole can be shown, so by the rule of this test it counts as a false alarm, and it is not a finding.
+- **The `crater`** is 8-1 of the extra strips, at 15.93 S, 73.07 E. It goes through the four tests of the project by itself.
+- **Time:** one pair takes about 1 min 20 s on our computer, with 2 connections and about 630 MB. On a GitHub machine we did not measure it. The limit is 20 minutes.
 
 ## What it cannot see
 

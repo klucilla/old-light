@@ -3,6 +3,7 @@ to: Open Exoplanet Catalogue
 state: sent
 sent: 2026-12-27
 claims: [planets-oec-nasa-labels, planets-oec-earth-units, planets-oec-old-radii, planets-oec-star-temperature, planets-single-cells]
+part: [planets-paper-tables]  # only LHS 1140, one of its five papers
 ---
 
 # Message to the Open Exoplanet Catalogue

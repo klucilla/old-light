@@ -29,9 +29,9 @@ def webp(picture: Image.Image, most: int = 118_000) -> bytes:
     raise ValueError("the picture does not fit in 120 kB")
 
 
-def night(photo: Image.Image, light: float = 0.8) -> Image.Image:
+def night(photo: Image.Image, light: float = 0.8, size: tuple[int, int] = (W, H)) -> Image.Image:
     """The real sky, a little darker, so that the drawing stands out."""
-    sky = np.asarray(photo.convert("RGB").resize((W, H), Image.LANCZOS), dtype=float)
+    sky = np.asarray(photo.convert("RGB").resize(size, Image.LANCZOS), dtype=float)
     light = min(light, 22 / max(1, sky.mean()))  # toward the middle of the Milky Way the stars would hide the drawing
     sky = sky * light + np.array([5, 8, 18])
     return Image.fromarray(sky.clip(0, 255).astype("uint8"))
@@ -119,7 +119,7 @@ def globe(name: str, size: int, kelvin: float | None = None, gas: bool = True) -
 
 
 def glow(picture: Image.Image, x: float, y: float, radius: float, color: tuple, strength: float = 1.0) -> Image.Image:
-    yy, xx = np.mgrid[0:H, 0:W]
+    yy, xx = np.mgrid[0 : picture.height, 0 : picture.width]
     fall = np.exp(-((np.hypot(xx - x, yy - y) / radius) ** 1.3)) * strength
     base = np.asarray(picture.convert("RGB"), dtype=float)
     return Image.fromarray((base + fall[..., None] * np.array(color)).clip(0, 255).astype("uint8"))

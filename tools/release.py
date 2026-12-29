@@ -3,8 +3,9 @@
     python tools/release.py            looks at the last commit
     python tools/release.py --keep x   also leaves the file open in the folder x, to run the tests from there
 
-It stops with 1 when a picture that has terms of its own is in the file (see DATA.md), when a file of a hunt is missing, or when
-the file is too heavy. It does not make a release: the owner does that, by hand.
+It stops with 1 when a picture that has terms of its own is in the file (see DATA.md), when a file of a hunt is missing, when
+the file is too heavy, or when .zenodo.json is not valid or has an old number (see zenodo.py). It does not make a release: the
+owner does that, by hand.
 """
 import argparse
 import io
@@ -14,13 +15,15 @@ import sys
 import zipfile
 from pathlib import Path
 
+import zenodo
+
 ROOT = Path(__file__).parents[1]
 LIMIT = 25_000_000  # bytes
-OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "docs/media/")
+OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "site/stills/", "site/public/data/findings/", "docs/media/")
 PICTURE = re.compile(r"\.(webp|png|jpe?g|gif|avif|bin|fits)$", re.I)
 # the only places where a picture may be, and whose they are in DATA.md
-PICTURES = ("site/public/data/asteroids/", "site/public/data/worlds/", "modules/worlds/tests/photos/", "modules/worlds/daily/", "site/public/og.jpg")
-NEEDED = ("LICENSE", "DATA.md", "CITATION.cff", "README.md", "README.pt-BR.md")
+PICTURES = ("site/public/data/asteroids/", "site/public/data/worlds/", "modules/worlds/tests/photos/", "modules/worlds/daily/", "site/public/og.en.jpg", "site/public/og.pt.jpg")
+NEEDED = ("LICENSE", "DATA.md", ".zenodo.json", "CITATION.cff", "README.md", "README.pt-BR.md")
 
 
 def git(*args: str) -> bytes:
@@ -45,11 +48,12 @@ def main() -> int:
     data = git("archive", "--format=zip", "HEAD")
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         names = [n for n in z.namelist() if not n.endswith("/")]
+        shown = zenodo.problems(zenodo.Files(names, z.read))
         if a.keep:
             z.extractall(a.keep)
     kept = git("ls-tree", "-r", "--name-only", "HEAD").decode().splitlines()
     print(f"{git('rev-parse', '--short', 'HEAD').decode().strip()}: {len(names)} of {len(kept)} files, {len(data) / 1e6:.1f} MB")
-    found = problems(names, kept, len(data))
+    found = list(dict.fromkeys(problems(names, kept, len(data)) + shown))
     print("\n".join(found) or "nothing out of place")
     return 1 if found else 0
 

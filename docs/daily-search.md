@@ -62,13 +62,16 @@ Quando a busca já acontece dentro do coletor de histórias, como na Testemunha,
 | `looked` | Quantos foram procurados de verdade, com resposta. Zero vale |
 | `of` | De quê, no plural, até 40 letras, para caber em "Ontem o robô olhou 214 lugares do céu" |
 | `rule` | O arquivo da regra, que precisa existir |
-| `data` | De que dia ou versão é o dado, se fizer sentido |
+| `data` | De que dia ou versão é o dado, como `2026-10-30`. O robô não conta duas vezes a mesma. Deixe de fora se um dia puder ter duas levas iguais |
 | `left_out` | O que ficou de fora e por quê, em inglês |
 | `leads` | As pistas, no máximo 5 por dia. Se passarem de 5, algo quebrou: a busca termina com erro |
+| `known` | Só Asteroides, e só se houver: "asteroide conhecido, visto em foto mais antiga". Os mesmos campos de uma pista. O programa mede duas vezes antes de pôr aqui. Não conta como pista, não tem limite por dia e não passa pela IA |
 | `id` | Letras minúsculas, números e hífen. A mesma pista nunca volta com outro nome, e a que já foi contada não volta |
 | `what` | Uma frase para gente comum. Nunca "candidato", "possível erro" ou "descoberta" |
 | `numbers` | Só números saídos do programa |
 | `links` | Onde qualquer um confere: a foto, a linha do catálogo, o artigo |
+
+**Asteroide conhecido, visto em foto mais antiga** (ordem do dono, 29/12/2026): contado à parte e sem conferência da IA. O aviso é um só por semana, na segunda-feira, com todos juntos.
 
 Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
 

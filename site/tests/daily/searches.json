@@ -1,0 +1,34 @@
+[
+ {
+  "day": "2026-12-28",
+  "by": [
+   {
+    "project": "planets",
+    "looked": 193,
+    "of": {
+     "en": "rows of a catalog",
+     "pt": "linhas de catálogo"
+    },
+    "leads": 0
+   },
+   {
+    "project": "witness",
+    "looked": 20,
+    "of": {
+     "en": "supernovas",
+     "pt": "supernovas"
+    },
+    "leads": 0
+   },
+   {
+    "project": "worlds",
+    "looked": 1,
+    "of": {
+     "en": "pairs of photos of the Moon",
+     "pt": "pares de fotos da Lua"
+    },
+    "leads": 0
+   }
+  ]
+ }
+]

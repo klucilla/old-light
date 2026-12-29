@@ -48,6 +48,10 @@ confirmed_by:
     rows: 4
     of: 7
     which: 'TOI-2379 b, k from 10002 to 1002.5. TOI-402 Ab, temp_calculated from 3109 to 1006. HIP 41378 b, radius from 0.054 to 0.232. K2-309 Ac (V1298 Tau c), radius from 0.0428 to 0.4505'
+checks:
+  - date: 2026-12-29
+    what: 'The seven numbers were read a second time in the papers. In the catalogs of the day, four are corrected and three are as we found them. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. A second reading does not find a source that we never saw.'
 could_be_wrong:
   - 'Sent to the two catalogs on 27 December 2026. Still open on 28 December 2026: the mass of TOI-2374 Bb (1.194) and the wobble speed of TOI-677 b (0.2) in Exoplanet.eu, and the temperature of the star TOI-2445 (333 K) in the Open Exoplanet Catalogue.'
   - 'On 28 December 2026 the wobble speed of TOI-2374 Bb changed from 29.6 to 112.9 m/s, which is the value of TOI-677 b. That is not a correction, and it is in planets-other-line.'

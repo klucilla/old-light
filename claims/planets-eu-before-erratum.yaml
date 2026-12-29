@@ -25,6 +25,10 @@ data:
     retrieved: 2026-12-28
     detail: 'NASA has the old numbers and the new ones in two rows, and shows the new ones first. That row was updated on 19 November 2026'
 reproduce: uv run python -m planets.old_numbers
+checks:
+  - date: 2026-12-28
+    what: 'The five numbers were read a second time, in the erratum and in the catalog of the day. Record at the top of modules/planets/drafts/exoplanet-eu-3.md'
+    limits: 'Same project, so it does not count as confirmed by other people. On 29 December the catalog still had the five numbers, and the erratum was not opened again.'
 could_be_wrong:
   - 'Not sent to the catalogue yet.'
   - 'These are old values and not slips of the catalogue. The rows are from June 2024, before the erratum.'

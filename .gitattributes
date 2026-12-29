@@ -18,9 +18,14 @@ site/public/data/witness/sky.json export-ignore
 site/public/today export-ignore
 docs/media export-ignore
 site/tests/daily/photos export-ignore
+site/stills export-ignore
+site/public/data/findings export-ignore
 modules/stars/hunts/**/*.png export-ignore
 modules/planets/daily/**/*.webp export-ignore
 modules/witness/daily/**/*.webp export-ignore
 modules/stars/daily/**/*.webp export-ignore
 modules/asteroids/daily/**/*.webp export-ignore
 modules/worlds/daily/**/*.webp export-ignore
+
+# Each session only adds lines at the end, so two sessions never collide there
+tools/clean/proofs.csv merge=union

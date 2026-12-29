@@ -380,8 +380,27 @@ def test_a_lead_is_measured_again_from_zero(world, monkeypatch, tmp_path):
     assert daily.main() == 0
     again = json.loads((tmp_path / "b" / "again.json").read_text("utf-8"))
     assert not again["passes"] and set(again["numbers"]) == set(lead["numbers"]) and "year before" in again["why"]
+    monkeypatch.setattr(daily, "later", lambda known, shot: known)
     monkeypatch.setattr(sys, "argv", ["daily", "--again", "2026-10-30-sn2026xyz", "--out", str(tmp_path / "c")])
     assert daily.main() == 1
+
+
+def test_the_robot_measures_again_without_the_state(world, monkeypatch, tmp_path):
+    """The command of docs/daily-search.md, on another machine: the state says nothing of this lead, and is left as it was."""
+    world["signal"], sent = {"1": 12.0, "2": 15.5}, []
+    monkeypatch.setattr(daily, "supernovas", lambda night: [star("SN2026aaa"), star("SN2026abc"), star("SN2026zzz")])
+    monkeypatch.setattr(daily, "later", lambda known, shot: sent.extend(s["name"] for s in known) or known)
+    (tmp_path / "state").mkdir()
+    monkeypatch.setattr(sys, "argv", ["daily", "--day", DAY, "--state", str(tmp_path / "state"), "--out", str(tmp_path / "out"), "--again", "2026-10-30-sn2026abc"])
+    assert daily.main() == 0 and sent == ["SN2026abc"]
+    assert [f.name for f in (tmp_path / "out").iterdir()] == ["again.json"] and not any((tmp_path / "state").iterdir())
+    assert json.loads((tmp_path / "out" / "again.json").read_text("utf-8"))["passes"]
+
+    def silent(*a):
+        raise hunt.NoAnswer("IRSA did not give a photo")
+    monkeypatch.setattr(hunt, "one", silent)
+    monkeypatch.setattr(sys, "argv", [*sys.argv[:-3], str(tmp_path / "b"), *sys.argv[-2:]])
+    assert daily.main() == 1 and not (tmp_path / "b").exists()  # no answer is not a lead that fell
 
 
 def test_the_day_has_a_limit(world):

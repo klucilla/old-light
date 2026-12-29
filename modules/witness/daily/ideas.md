@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 27 stories ready and the 29 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 26 stories ready and the 30 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -36,7 +36,6 @@ The archive needs 60: 6 fixed examples, 27 stories ready and the 29 below. No id
 | three-weeks-of-glow | crash-of-stars | O que era este brilho que durou tão pouco? |
 | flash-that-came-back | caught-in-the-act | O que é que explode mais de uma vez no mesmo dia? |
 | brightest-flash | caught-in-the-act | Quanto tempo o clarão mais brilhante de todos leva para se apagar? |
-| lamp-in-the-corner | new-light-in-a-galaxy | Uma estrela só pode brilhar quase tanto quanto uma galáxia? |
 | far-from-home | crash-of-stars | Quem jogou esta luz para tão longe de casa? |
 | four-corners | one-light-many-times | Quem fez quatro cópias da mesma luz? |
 | lucky-telescope | caught-by-chance | O que passou na frente do telescópio? |
@@ -107,12 +106,13 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
 | two-into-one | Duas estrelas podem virar uma só? | V1309 Scorpii, to look for |
 
-### new-light-in-a-galaxy: 5 ready and 3 to do
+### new-light-in-a-galaxy: 4 ready and 4 to do
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
+| lamp-in-the-corner | Uma estrela só pode brilhar tanto quanto uma galáxia? | SN 1994D in NGC 4526, Hubble opo9919h and opo9919i, seen. A photo from after the explosion is still to look for. Not potw1442a: its page names two filters that the archive has only from 9 May 1994, the day of the photo with the explosion |
 | arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |

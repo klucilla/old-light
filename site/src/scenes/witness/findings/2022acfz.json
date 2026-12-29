@@ -1,0 +1,68 @@
+{
+  "claims": [
+    "witness-sn-2022acfz"
+  ],
+  "order": 6,
+  "question": {
+    "en": "Can you see a star in the glare of a galaxy?",
+    "pt": "Dá para ver uma estrela no clarão de uma galáxia?"
+  },
+  "sentence": {
+    "en": "Hardly. It touches the bright heart. This photo is from 2 hours before the first official record.",
+    "pt": "Quase não dá. Ela encosta no centro forte. A foto é de 2 horas antes do primeiro registro oficial."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2021-11-03",
+    "alt": {
+      "en": "A tilted oval galaxy with a small bright heart in the middle.",
+      "pt": "Uma galáxia oval e inclinada, com um centro pequeno e forte no meio."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2022-11-30",
+    "alt": {
+      "en": "The same galaxy. Its bright heart looks only a little longer than before.",
+      "pt": "A mesma galáxia. O centro forte parece só um pouco mais comprido que antes."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The star that exploded is so close to the heart of the galaxy that the two lights join.",
+      "pt": "A estrela que explodiu está tão perto do centro da galáxia que as duas luzes se juntam."
+    },
+    {
+      "en": "To find it, the computer takes the old light of the galaxy away. What is left is the star.",
+      "pt": "Para achá-la, o computador tira a luz antiga da galáxia. O que sobra é a estrela."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "It is a single photo. Another telescope with a photo of those hours would test it.",
+      "pt": "É uma foto só. Outro telescópio com uma foto daquelas horas serviria de prova."
+    },
+    {
+      "en": "So close to the heart of a galaxy, taking the old light away can fail. The other good photos show nothing there.",
+      "pt": "Tão perto do centro de uma galáxia, tirar a luz antiga pode dar errado. As outras fotos boas não mostram nada ali."
+    },
+    {
+      "en": "A slow asteroid that is on no list could be there by chance. The list we checked has none so close.",
+      "pt": "Um asteroide lento, fora das listas, poderia estar ali por acaso. A lista que olhamos não tem nenhum tão perto."
+    },
+    {
+      "en": "The telescope's public alerts do not have this photo. The team may have seen the star and not said so in public.",
+      "pt": "Os avisos públicos do telescópio não têm esta foto. A equipe pode ter visto a estrela e não ter dito em público."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

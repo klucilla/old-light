@@ -1,6 +1,8 @@
 /** "Adopt an asteroid": choose, watch, answer one question, take a certificate. */
+import { shareHtml } from '../../shared/blocks';
 import { getLang, initLang, onLang } from '../../shared/i18n';
 import { context } from '../../shared/paint';
+import { givePicture, initShare } from '../../shared/share';
 import { mountStage, reduced, twinText, type Mounted } from '../../shared/stage';
 import { fontsReady } from '../../shared/theme';
 import type { Example, Text } from '../../shared/types';
@@ -8,8 +10,9 @@ import './adopt.css';
 import { GLASS, paper, toFile } from './paper';
 import { load, loadQueue, lot, open, type Loaded, type Piece, type Queue } from './piece';
 import { compare, inWords } from './size';
+import { constellation, fly, keepsake, loadSky, span, type Sky } from './sky';
 import { answer, flush, mine, said, taught, teach, type Said } from './store';
-import { watch } from './watch';
+import { SAMPLE, watch } from './watch';
 import words from './words.json';
 
 const main = document.querySelector<HTMLElement>('main.adopt')!;
@@ -121,12 +124,12 @@ function choose(): void {
 }
 
 /* 2. Watch, and 3. answer */
-const screen = (heading: string, note: string, rest = '') => `<section class="s ex" style="--glass:${GLASS}">
-<div class="layer old"><div class="txt"><h1>${heading}</h1><div class="go">${rest}</div></div></div>
+const screen = (heading: string, note: string, example: boolean) => `<section class="s ex${example ? ' sample' : ''}" style="--glass:${example ? SAMPLE : GLASS}">
+<div class="layer old"><div class="txt"><h1>${heading}</h1><div class="go"></div></div></div>
 <div class="stage"><canvas aria-hidden="true"></canvas>${note ? `<p class="note">${note}</p>` : ''}</div></section>`;
 
-function play(l: Loaded, seconds: number, heading: string, note: string, ended: () => void): void {
-  show('watch', screen(heading, note));
+function play(l: Loaded, seconds: number, heading: string, note: string, ended: () => void, example = false): void {
+  show('watch', screen(heading, note, example));
   const mineStep = step, section = main.querySelector<HTMLElement>('section')!;
   twinText(section);
   // The scene is made again when the screen turns or the language changes, and the question comes only once
@@ -135,35 +138,75 @@ function play(l: Loaded, seconds: number, heading: string, note: string, ended: 
     if (asked || mineStep !== step) return;
     asked = true;
     queueMicrotask(ended);
-  }) });
+  }, example) });
   void stage.wake();
 }
 
+function broken(again: () => void): void {
+  show('wait', `<header><h1>${both('The photos did not arrive', 'As fotos não chegaram')}</h1><p>${button('again', both('Try again', 'Tentar de novo'))}</p></header>`);
+  on('again', again);
+}
+
+/** The example comes first, and only once on a device. It must never look like the real photos. */
 async function adopt(piece: Piece): Promise<void> {
-  show('wait', `<header><h1>${both('Bringing the old photos', 'Buscando as fotos antigas')}</h1></header>`);
+  if (taught()) return map(piece);
+  show('wait', `<header><h1>${both('First, a quick example', 'Primeiro, um exemplo rápido')}</h1></header>`);
   const now = step;
   try {
-    const first = !taught(), [own, example] = await Promise.all([load(queue, piece), first ? load(queue, queue.example) : undefined]);
+    const example = await load(queue, queue.example);
     if (now !== step) return;
-    if (!example) return search(own);
-    play(example, 4, both('First, an example. The dot is a real asteroid', 'Primeiro, um exemplo. O ponto é um asteroide de verdade'), both('Example, already known', 'Exemplo, já conhecido'), () => {
-      const here = step;
-      const go = () => {
-        if (here !== step) return;
-        teach();
-        search(own);
-      };
-      const later = reduced.matches ? undefined : setTimeout(go, 2600);
+    teach();
+    play(example, 4, `<span class="unseen">${both('Example.', 'Exemplo.')} </span>${both('Like this. The dot is an asteroid we already know', 'É assim. O ponto é um asteroide que já conhecemos')}`, '', () => {
       for (const box of main.querySelectorAll('.go')) box.innerHTML = button('go', both('Now mine', 'Agora o meu'));
-      on('go', go);
-      leave = () => clearTimeout(later);
-    });
+      for (const b of main.querySelectorAll<HTMLElement>('.layer.new button')) b.tabIndex = -1;
+      on('go', () => map(piece));
+    }, true);
   } catch (error) {
     if (now !== step) return;
     console.error(error);
-    show('wait', `<header><h1>${both('The photos did not arrive', 'As fotos não chegaram')}</h1><p>${button('again', both('Try again', 'Tentar de novo'))}</p></header>`);
-    on('again', () => void adopt(piece));
+    broken(() => void adopt(piece));
   }
+}
+
+/** Before the photos: where in the sky they are, how many and from when. They arrive while the map moves. */
+let stars: Sky | undefined;
+function map(piece: Piece): void {
+  const n = piece.days.length, { en, pt } = constellation(piece.con);
+  show('map', `<canvas role="img"></canvas>
+<div class="say"><h1>${piece.far ? both(`We will start here, in the constellation of ${en}`, `Vamos começar por aqui, na constelação ${pt}`) : both(`We will look here, in the constellation of ${en}`, `Vamos olhar aqui, na constelação ${pt}`)}</h1>
+<p>${both(`${n} old photos, ${span(piece.days, 'en')}`, `${n} fotos antigas, ${span(piece.days, 'pt')}`)}</p>
+<div class="go">${button('go', both('See the photos', 'Ver as fotos'), 'big')}</div></div>`);
+  const now = step, c = main.querySelector('canvas')!, photos = load(queue, piece);
+  const name = () => c.setAttribute('aria-label', getLang() === 'pt' ? `Mapa do céu, com um círculo na constelação ${pt}` : `Map of the sky, with a circle in the constellation of ${en}`);
+  photos.catch(() => {}); // said below, when somebody asks for them
+  name();
+  // Without the stars the words still say where it is, and the photos go on
+  void Promise.all([stars ?? loadSky(), fontsReady()]).then(([s]) => {
+    stars = s;
+    if (now !== step) return;
+    const flight = fly(c, s, piece, reduced.matches, getLang);
+    c.addEventListener('pointerdown', () => flight.skip());
+    redraw = () => (name(), flight.again());
+    leave = () => {
+      flight.stop();
+      redraw = undefined;
+    };
+  }).catch((error: unknown) => console.error(error));
+  on('go', async (b) => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    b.setAttribute('aria-disabled', 'true');
+    const slow = setTimeout(() => (b.innerHTML = both('Bringing the photos', 'Buscando as fotos')), 250);
+    try {
+      const own = await photos;
+      if (now === step) search(own);
+    } catch (error) {
+      if (now !== step) return;
+      console.error(error);
+      broken(() => map(piece));
+    } finally {
+      clearTimeout(slow);
+    }
+  });
 }
 
 function search(l: Loaded): void {
@@ -188,16 +231,24 @@ let who = '';
 function certificate(l: Loaded, seen: boolean, which: Promise<number | undefined>): void {
   const heading = queue.looked ? both('This was a test. We had already looked here', 'Isto foi um teste. Nós já tínhamos olhado aqui')
     : both('You are among the first people to look here', 'Você está entre as primeiras pessoas a procurar aqui');
+  // What this device keeps, and nothing else. An asteroid that has left the list has no place to show
+  const every = new Map([...queue.pieces, ...queue.later].map((p) => [p.id, p]));
+  const places = [...new Set(mine())].flatMap((id) => every.get(id) ?? []), looked = places.length;
   show('paper', `<div class="sheetlike"><canvas role="img"></canvas></div>
 <div class="side"><h1>${heading}</h1>
-<label for="who">${both('Your name, for the certificate. It stays on this device', 'Seu nome, para a certidão. Ele fica só neste aparelho')}</label>
+<figure class="places"><canvas aria-hidden="true"></canvas><figcaption>${looked === 1 ? both('You have looked at 1 place in the sky', 'Você já olhou 1 lugar do céu') : both(`You have looked at ${looked} places in the sky`, `Você já olhou ${looked} lugares do céu`)}</figcaption></figure>
+<label for="who">${both('Your first name or a nickname, for the certificate. It leaves this device only if you share it', 'Seu primeiro nome ou um apelido, para a certidão. Ele só sai deste aparelho se você compartilhar')}</label>
 <input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(who)}">
+${shareHtml({ path: '/adopt/', say: { en: 'I looked for a lost asteroid in old photos of the sky. Look for one too:', pt: 'Eu procurei um asteroide perdido em fotos antigas do céu. Procure um também:' } })}
 <div class="go">${button('picture', both('Save certificate', 'Salvar certidão'))}${button('video', both('Save video', 'Salvar vídeo'))}${button('more', both('Look for another', 'Procurar outro'))}</div>
 <p>${seen ? both('You saw a dot. Now we test it before we say anything.', 'Você viu um ponto. Agora nós testamos antes de dizer qualquer coisa.')
     : both('Seeing nothing is an answer too. If all five people see nothing, this asteroid goes into our list as looked for and not seen, and nobody has to look here again.', 'Não ver nada também é resposta. Se as cinco pessoas não virem nada, este asteroide entra na nossa lista como procurado e não visto, e ninguém precisa procurar aqui de novo.')}</p>
 ${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this asteroid was in these photos. A dot is a clue, not a discovery.', 'Até onde sabemos, ninguém tinha dito se este asteroide estava nestas fotos. Um ponto é uma pista, não uma descoberta.')}</p>`}</div>`);
-  const now = step, shown = main.querySelector('canvas')!, input = main.querySelector('input')!;
+  const now = step, shown = main.querySelector<HTMLCanvasElement>('.sheetlike canvas')!, input = main.querySelector('input')!;
+  const box = main.querySelector<HTMLElement>('.side .share')!;
   let made = paper(l, seen, queue.looked, who, getLang());
+  /** The certificate goes with the message. It is made before the finger comes: the menu of the phone does not wait. */
+  let soon: ReturnType<typeof setTimeout> | undefined;
   const draw = () => {
     if (now !== step) return;
     made = paper(l, seen, queue.looked, who, getLang());
@@ -205,11 +256,25 @@ ${queue.looked ? '' : `<p>${both('As far as we know, nobody had said if this ast
     shown.height = made.height;
     context(shown).drawImage(made, 0, 0);
     shown.setAttribute('aria-label', getLang() === 'pt' ? `Certidão de ${who || 'alguém curioso'}, asteroide ${l.piece.name}` : `Certificate of ${who || 'someone curious'}, asteroid ${l.piece.name}`);
+    clearTimeout(soon);
+    soon = setTimeout(async () => givePicture(box, new File([await toFile(made)], 'old-light.png', { type: 'image/png' })), 250);
   };
   draw();
   void fontsReady(4000).then(draw);
   redraw = draw;
-  leave = () => (redraw = undefined);
+  const dots = () => stars && now === step && keepsake(main.querySelector<HTMLCanvasElement>('.places canvas')!, stars, places);
+  void (stars ? Promise.resolve(stars) : loadSky()).then((s) => {
+    stars = s;
+    dots();
+  }).catch((error: unknown) => {
+    console.error(error);
+    if (now === step) main.querySelector('.places canvas')?.remove();
+  });
+  addEventListener('resize', dots);
+  leave = () => {
+    redraw = undefined;
+    removeEventListener('resize', dots);
+  };
   void which.then((n) => {
     if (n && now === step && !queue.looked) main.querySelector('h1')!.innerHTML = n === 1 ? both('You are the first person to look here', 'Você é a primeira pessoa a olhar aqui')
       : both(`You are number ${n} of the five people who look here`, `Você é a ${n}ª das cinco pessoas que olham aqui`);
@@ -260,7 +325,7 @@ onLang(() => redraw?.());
 
 function finished(): void {
   show('wait', `<header><h1>${both('That is all for today', 'Por hoje acabou')}</h1><p>${both('There is nothing new for you to look at here. Thank you for looking.', 'Não há mais nada novo para você olhar aqui. Obrigado por procurar.')}</p>
-<p><a class="pill" href="${import.meta.env.BASE_URL}asteroids/">${both('See what we found', 'Ver o que achamos')}</a></p></header>`);
+<p><a class="pill main" href="${import.meta.env.BASE_URL}findings/">${both('See what we have found', 'Ver o que já achamos')}</a></p></header>`);
 }
 
 async function begin(): Promise<void> {
@@ -276,5 +341,6 @@ async function begin(): Promise<void> {
   }
 }
 initLang();
+initShare();
 void flush();
 void begin();

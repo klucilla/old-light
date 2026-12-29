@@ -28,15 +28,17 @@ export interface Slide {
 /** How long a screen has to stay to count as seen. */
 const A_MOMENT = 1200;
 
-export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): void } {
+/** `base` is the address of the page, and each screen adds its own name: `/stars/` and `/stars/mira/`. `asked` is the name in the address. */
+export function initParade(scroller: HTMLElement, slides: Slide[], { base, asked }: { base: string; asked: string }): { next(): void } {
   const root = document.documentElement;
-  const asked = location.hash;
   let here = -1;
   let heading = 0;
   let staying: ReturnType<typeof setTimeout> | undefined;
 
   const go = (to: number, quietly = false) => {
-    heading = Math.max(0, Math.min(slides.length - 1, to));
+    // After the last screen there is only the foot of the page
+    if (to >= slides.length) return scroller.scrollTo({ top: scroller.scrollHeight, behavior: reduced.matches ? 'instant' : 'smooth' });
+    heading = Math.max(0, to);
     // The keyboard follows: a light band that is out of sight must not keep the focus
     const focused = document.activeElement, section = slides[heading]!.section;
     if (focused?.classList.contains('grip') && !section.contains(focused)) section.querySelector<HTMLElement>('.grip')?.focus({ preventScroll: true });
@@ -49,8 +51,8 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): vo
     here = heading = i;
     root.classList.toggle('at-end', !slides[i]!.scene);
     // The first screen needs no name, unless the address asked for it by name
-    const name = `#${slides[i]!.section.id}`;
-    history.replaceState(null, '', i || name === asked ? name : location.pathname + location.search);
+    const name = slides[i]!.section.id;
+    history.replaceState(null, '', (slides[i]!.scene && (i || name === asked) ? `${base}${name}/` : base) + location.search);
     clearTimeout(staying);
     staying = setTimeout(() => slides[i]!.seen?.(), A_MOMENT);
     watchFrom(i);
@@ -72,6 +74,8 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): vo
   );
   for (const s of slides) look.observe(s.section);
 
+  const atFoot = () => heading === slides.length - 1 && scroller.scrollTop > slides[heading]!.section.offsetTop + 8;
+
   addEventListener('keydown', (e) => {
     const target = e.target as Element;
     if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]')) return;
@@ -80,7 +84,7 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): vo
     const meaning = keyMeaning(e);
     if (!meaning) return;
     if (meaning === 'next') go(heading + 1);
-    else if (meaning === 'previous') go(heading - 1);
+    else if (meaning === 'previous') go(atFoot() ? heading : heading - 1);
     else {
       const band = slides[here]?.scene?.band;
       if (!band) return;
@@ -126,7 +130,7 @@ export function initParade(scroller: HTMLElement, slides: Slide[]): { next(): vo
     if (!document.fullscreenElement) watch(false);
   });
 
-  const first = slides.findIndex((s) => s.section.id && `#${s.section.id}` === location.hash);
+  const first = slides.findIndex((s) => s.section.id && s.section.id === asked);
   // Also when it is the first one: the browser may hold on to an example that has changed places
   go(Math.max(first, 0), true);
   return { next: () => go(heading + 1) };

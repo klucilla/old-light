@@ -4,6 +4,7 @@ state: checking
 claims: [planets-digits, planets-other-line, planets-oec-before-errata]
 missing: 'A resposta à primeira mensagem'
 depends: 'Open Exoplanet Catalogue'
+waits: { en: 'we are waiting for the answers to our first messages', pt: 'esperamos a resposta às primeiras mensagens' }
 ---
 
 # Second message to the Open Exoplanet Catalogue

@@ -159,9 +159,9 @@ in days.
 
 | Run | Hours (UTC) | Photos from the archive | What it says |
 | --- | --- | --- | --- |
-| First | 17:52 to 18:25 | 36 of 36, equal byte for byte to the ones of 27 December | **The two measures match:** signal 26.43 in the files of the site and 26.43 in the photos downloaded again, with the dot in the same place. 35 photos count in both |
+| First | 17:52 to 18:25 | 36 of 36, equal byte for byte to the ones of 27 December (corrected below: 35, and one that does not exist) | **The two measures match:** signal 26.43 in the files of the site and 26.43 in the photos downloaded again, with the dot in the same place. 35 photos count in both |
 | Second | 18:26 to 18:41 | none | The first photo did not come in four tries. No measure |
-| Second, from the start | 19:12 to 20:11 | 27 of 36, all equal | The 28th photo did not come in four tries. No measure |
+| Second, from the start | 19:12 to 20:11 | 27 of 36, all equal (corrected below: 26) | The 28th photo did not come in four tries. No measure |
 
 - **What is missing:** one more separate run, with the 36 photos downloaded again and the two measures matching. The photos of the runs that stopped do not count for it. Nothing was asked for after 20:11 on this day.
 - **What the archive was like:** most photos came in 2 or 3 seconds, and some took from 2 to 14 minutes, with our pauses. The slow ones were the same in both runs: the first two, and from the 24th on.
@@ -186,6 +186,18 @@ network is fine, it does not look like a block, the archive ignores a request fo
 - **Corrected on the same day, after the 28 photos of the fast nights were asked for and before anything was measured with them: the 36 are 35 photos and one that the archive does not have.** The list of the archive names `20180818367419`, of 18 August 2018, but there is no such photo. It said so on
   27 December, in the first run, and again now, and each time it did send another photo that we know it has. We wrote "36 of 36, equal byte for byte" for the first run, and "27 of 36" for the one that stopped: each of the two counted this empty answer as a photo. They were 35 photos and 26. The numbers of the measure do
   not change, because it already said that 35 photos count. So the second run is whole with **35 photos downloaded again and the same answer for the other one**, with its hour in the table. If the archive ever sends it, the two measures no longer have the same photos, and that is "did not match".
+
+**What came out on 29 December 2026: the second run passed.** The rule was committed at 21:29 UTC, the program at 21:33:25, and the first photo was asked for at 21:33:38.
+
+| What | Result |
+| --- | --- |
+| Photos | 35 of 35 downloaded again, from 21:33 to 21:45 UTC, one at a time. The archive said again that it does not have the other one. The table was committed before any measure |
+| The files of the site | Signal 26.43, and 16.55 and 20.88 in the two halves |
+| The photos downloaded again | Signal 26.44, and 16.56 and 20.88 in the two halves, with the dot in the same place |
+| Measured twice, in separate runs, from the disk | Every number the same |
+| The slow nights | 15 August: 102 and 92 seconds. 29 August: 141 and 106. 1 September: 33, 113, 47 and 13. All the others: from 2 to 7 |
+
+The 35 photos are also equal, byte for byte, to the ones of 27 December. So the proof is whole with one day of requests: the other days were not needed. The 0.01 between the two signals is the rounding of the list, as said above.
 
 **2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.
 

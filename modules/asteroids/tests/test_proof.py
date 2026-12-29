@@ -14,6 +14,7 @@ NAMES = [x["filefracday"] for x in search.wanted(proof.NAME, proof.LIST)]
 def folder(tmp_path, monkeypatch):
     monkeypatch.setattr(proof, "KEPT", tmp_path / "kept")
     monkeypatch.setattr(proof, "TABLE", tmp_path / "table.csv")
+    monkeypatch.setattr(disk, "SUMS", {})  # each test is another run of the program
     return tmp_path
 
 

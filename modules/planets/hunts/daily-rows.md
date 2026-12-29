@@ -72,7 +72,43 @@ The 118 cells of our own claims, in the files of 27 December, with the list of w
 
 ## Results
 
-Not run yet.
+Measured on 29 December 2026, twice, in separate runs that gave the same numbers: `uv run python -m planets.search_alarm`.
+
+**About one false lead every one to three months. The limit is four a month.**
+
+| Where | Rows | With something to compare | Ring |
+| --- | --- | --- | --- |
+| Changed in the last 90 days, NASA | 287 | 287 | 0 |
+| Changed in the last 90 days, Exoplanet.eu | 718 | 611 | 1 |
+| 2,000 with no change, drawn | 2,000 | 1,870 | 7 |
+| All with no change | 19,545 | 18,413 | 21 |
+| From 27 to 29 December, as the robot does it | 35 | 14 | 0 |
+
+- **Counted directly:** one ring in 13 weeks, 0.3 a month. It is TOI-2374, a second entry of a planet, with numbers that do not fit. With only one case, the true rate could be as high as 1.6 a month (95%).
+- **By volume:** 78 rows change in a week. With the 7 in 2,000 of the drawn rows, that is 0.27 a week, or 1.2 a month. The Open Exoplanet Catalogue does not say when a row changed, so it is not in the 78. None of its rows changed from 27 to 29 December.
+- **By chance:** `digit` has 11 pairs where shuffled numbers give 4.5. `unit` has 17 where ratios near other numbers give 4. So about four in ten of the `digit` pairs, and a quarter of the `unit` ones, are chance. A `digit` lead is the weakest one.
+
+**These numbers are kinder than the truth may be.** The cut was chosen on the tables of 27 December, and the first four rows of the table are the same tables. Only the last row is data that nobody had looked at, and it is short. After four weeks of real days, count again.
+
+The first real day: 35 rows of Exoplanet.eu had a new number, and none at NASA or at the Open Exoplanet Catalogue. 14 had something to compare. No lead.
+
+**The answer key:** 45 of the 111 planets of our claims ring again.
+
+| Kind | Rings |
+| --- | --- |
+| Swapped units: `eu-earth-masses`, `eu-gravity-units`, `eu-km-per-second` | 15 of 16 |
+| The wobble of the star as an orbit: `eu-wobble-angle` | 16 of 18 |
+| One digit or the point: `digits` | 4 of 7 |
+| Earths in a column of Jupiters, and the heat of the star, at the Open Exoplanet Catalogue | 2 of 5 |
+| Single cells | 2 of 7 |
+| Numbers of another line or another thing: `other-line`, `eu-other-companion` | 3 of 23 |
+| Radii of the Sun: `solar-radii` | 2 of 16 |
+| Tables of papers: `paper-tables` | 1 of 7 |
+| Old numbers, from before a correction | 0 of 12 |
+
+**Planted slips, 500 of each kind in quiet rows:** Earths as Jupiters 69% in the mass and 89% in the size, km/s as m/s 88%, the point one place away 75%, one wrong digit in the period 73%, the heat of the star 79%, the number of the neighbour 46%.
+
+So a quiet day does not say that the new rows are right. It says that they have no large slip of these kinds.
 
 ## Changes
 
@@ -81,3 +117,8 @@ Not run yet.
 1. A planet that rings in more than one check, or against two catalogs, is one lead. TOI-2374 rang twice for one cause. The other names are kept, so that they do not come back later.
 2. The first text said 42 of 51 flags of 10 times or more. It is 42 of 50.
 3. The answer key counts planets, and there are 111 of them in the 118 cells.
+
+**29 December 2026, after the first real day.** Two repairs in the program. The cut is the same.
+
+1. Three planets with no number at all counted as new every day. The first run said 39 rows, and it was 35. No lead changed.
+2. The robot only takes `https` addresses, and Exoplanet.eu writes some of its links with `http`. One of those would have thrown away the search of the whole day.

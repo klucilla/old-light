@@ -38,6 +38,7 @@ ORDER = tuple(CATALOGS)
 WHOLE = 0.95  # a shorter file is a broken download
 FLOOR = {"NASA": 6000, "EU": 7500, "OEC": 4500}  # planets, on the first day
 MOST = 5  # leads in one day
+SIMPLE = r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}"  # the only addresses that the robot takes
 
 FAR, STRONG = 9.7, 5
 UNITS = (10, 100, 1000, hunt.EARTHS_IN_JUPITER_MASS, hunt.EARTHS_IN_JUPITER_RADIUS)
@@ -131,7 +132,7 @@ def news(before: dict[str, dict[str, str]], planets: list[Planet]) -> dict[str, 
     gone = {key(name): name for name in before if name not in here}
     out = {}
     for p in planets:
-        old = before.get(p.name) or next((before[gone[k]] for k in sorted(p.keys) if k in gone), None)
+        old = before[p.name] if p.name in before else next((before[gone[k]] for k in sorted(p.keys) if k in gone), None)
         now = written(p)
         what = set(now) | {"new"} if old is None else changed(old, now)
         if what:
@@ -374,7 +375,7 @@ def ask_eu(planet: str) -> str:
 def cited(page: str, most: int = 3) -> list[str]:
     """The papers on the page of a planet, the newest first, as the catalog puts them."""
     found = re.findall(r'href="\s*(https?://(?:dx\.)?(?:doi\.org|arxiv\.org)/[^"\s]+)\s*"', page)
-    return list(dict.fromkeys(found))[:most]
+    return list(dict.fromkeys(u.replace("http://", "https://", 1) for u in found))[:most]
 
 
 def links(lead: Lead, sky: Sky, raw: dict[str, dict[str, dict]], get: Fetch, eu: Callable[[str], str] = ask_eu) -> list[str]:
@@ -395,7 +396,8 @@ def links(lead: Lead, sky: Sky, raw: dict[str, dict[str, dict]], get: Fetch, eu:
                 out.append("https://exoplanet.eu/catalog/")
         else:  # this catalog keeps one file for each star, and cites no paper in it
             out.append(f"https://github.com/OpenExoplanetCatalogue/open_exoplanet_catalogue/blob/master/systems/{urllib.parse.quote(raw['OEC'].get(name, name))}.xml")
-    return list(dict.fromkeys(out))
+    out = [u.replace("http://", "https://", 1) for u in out]
+    return [u for u in dict.fromkeys(out) if re.fullmatch(SIMPLE, u)][:10]
 
 
 # one day

@@ -1,3 +1,11 @@
+---
+to: Open Exoplanet Catalogue
+state: checking
+claims: [planets-digits, planets-other-line, planets-oec-before-errata]
+missing: 'A resposta à primeira mensagem'
+depends: 'Open Exoplanet Catalogue'
+---
+
 # Second message to the Open Exoplanet Catalogue
 
 **Draft, not sent.** Only the owner of the project sends it. The first message (`open-exoplanet-catalogue.md`) went out on 27 December 2026. Every row was read again in the files of the catalogue on GitHub and in the paper on 28 December 2026. They have to be read once more on the day it goes out.

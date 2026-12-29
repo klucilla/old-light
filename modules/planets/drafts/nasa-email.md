@@ -1,3 +1,10 @@
+---
+to: NASA Exoplanet Archive
+state: sent
+sent: 2026-12-27
+claims: [planets-exofop-energies, planets-toi-6478-b]
+---
+
 # Message to the NASA Exoplanet Archive
 
 **Sent on 27 December 2026** by the owner of the project, through the archive's own help desk: <https://exoplanetarchive.ipac.caltech.edu/support/helpdesk/>. This is the text that was sent.

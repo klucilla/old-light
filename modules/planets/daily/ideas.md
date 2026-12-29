@@ -1,6 +1,6 @@
 # The 60 stories of Planets
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. Forty-six of the 47 are ready. This is the last one.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 8 stars that moved + 47 of other ideas. All 47 are ready.
 
 - The questions are drafts. A line in the list is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - The Earth, all the moons, the ground of the worlds, Saturn against the Sun, and the hexagon and the rose of Saturn belong to luz-5. The Sun belongs to luz-3, except Venus and Mercury passing in front of it, which are ours.
@@ -10,7 +10,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | Idea | Ready | To do | Total |
 | --- | --- | --- | --- |
 | `moving-stars` | 8 | 0 | 8 |
-| `wrong-numbers` | 5, the fixed examples | 1 | 6 |
+| `wrong-numbers` | 6, five of them the fixed examples | 0 | 6 |
 | `giant-storms` | 8 | 0 | 8 |
 | `crashes` | 1 | 0 | 1 |
 | `rings` | 8 | 0 | 8 |
@@ -19,11 +19,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `planets-in-our-sky` | 2 | 0 | 2 |
 | `distant-worlds` | 8 | 0 | 8 |
 | `planet-nursery` | 8 | 0 | 8 |
-| All | 59 | 1 | 60 |
-
-## wrong-numbers
-
-1. HIP 41378 b, the planet that a catalog had 4 times too small and then corrected, through `claim`: "Como este planeta cresceu 4 vezes em um dia?" It is ready, in a pull request of its own, and waits for the owner.
+| All | 60 | 0 | 60 |
 
 ## The ideas that left the list
 

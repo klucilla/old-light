@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 
 import pytest
 
-from worlds import search
+from worlds import pair_search as search
 
 HUNTS = Path(__file__).resolve().parents[1] / "hunts"
 TOOLS = Path(__file__).resolve().parents[3] / "tools/daily"

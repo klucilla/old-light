@@ -2,7 +2,7 @@
 
 **State: written on 29 December 2026, before any photo of these lists was opened. This first rule failed one of its tests, so it is not turned on.** See [What came out](#what-came-out).
 
-A robot runs it each day, with code only. What it finds is a **lead**, and nothing more. The contract is [daily-search.md](../../../docs/daily-search.md), the code is `worlds/search.py`.
+A robot runs it each day, with code only. What it finds is a **lead**, and nothing more. The contract is [daily-search.md](../../../docs/daily-search.md), the code is `worlds/pair_search.py`. The robot only runs a file with the name `search.py`, so this one stays off.
 
 ## What it does each day
 
@@ -70,23 +70,32 @@ The practice test ran on the wrong 20 strips. An earlier draw, with seed 5, was 
 
 ## What came out
 
-*Written on 29 December 2026, after every lead was looked at in the photos of the pair, in the other photos of the place with similar light, and close up in the later photo divided by the earlier one.*
+*Written on 29 December 2026, after every lead was looked at in the photos of the pair, close up in the later photo divided by the earlier one, and in the other photos of the place when they exist. The words were given by an AI, and no person has checked them.*
 
 | Test | Ground | Leads | Result |
 | --- | --- | --- | --- |
 | Quiet ground | 1,676 km2 | 1 | **passes** (1 or fewer) |
 | Craters | 22 published craters | 17 of 22 | **passes** (11 or more) |
-| Practice | 1,193 km2 | 10: 7 `mark`, 3 `false` | **fails** (1 `false` or fewer) |
-| Extra strips | 1,090 km2 | 8: 1 `crater`, 4 `mark`, 3 `false` | **fails** (1 `false` or fewer) |
+| Practice | 1,193 km2 | 10: 7 `mark`, 3 `false` | **fails** (1 `false` or fewer). None of the three is in doubt |
+| Extra strips | 1,090 km2 | 8: 1 `crater`, 4 `mark`, 3 `false` | **fails** (1 `false` or fewer), but two of the three are doubts that we count as false |
 
-**So the search is not turned on with this cut.** The word of each lead, and why, is in [daily-words.csv](daily-words.csv).
+**So the search is not turned on with this cut.** The practice test alone decides it. The word of each lead, and why, is in [daily-words.csv](daily-words.csv). `middle` is the change of brightness in the 5 m around the lead, and `middle_noise` is how many times it is larger than the usual change around it (`python -m worlds.close`).
 
-- **False alarms:** 6 in 2,283 km2 of ordinary strips, or about 1.1 a week with 60 km2 a day. The limit of the project is 1 a week. Two of the six are doubts that we count as false (2-1 and 11-2 of the extra strips).
-- **Where they are:** all of them on rough ground, walls or edges of old craters, or in a photo with camera stripes. The light is not exactly the same, so the slopes change everywhere around, and the program picks one of many differences.
+- **False alarms:** 4 sure ones and 2 doubts in 2,283 km2 of ordinary strips. With 60 km2 a day that is **between 0.7 and 1.1 a week**. The limit of the project is 1 a week, so this cut is at the limit, not under it.
+- **Where they are:** on walls and rough slopes of old craters, on rough ground, or in a photo with camera stripes. The light is never exactly the same, so slopes change everywhere around, and the program picks one of many differences.
 - **All leads:** 18 in 2,283 km2, about 3 a week. We had expected 1.2.
 - **The lead of the quiet ground** is a real change: a new very bright point with two streaks at 21.52 S, 4.89 W, between 29 January and 26 July 2018. No hole can be shown, so by the rule of this test it counts as a false alarm, and it is not a finding.
 - **The `crater`** is 8-1 of the extra strips, at 15.93 S, 73.07 E. It goes through the four tests of the project by itself.
-- **Time:** one pair takes about 1 min 20 s on our computer, with 2 connections and about 630 MB. On a GitHub machine we did not measure it. The limit is 20 minutes.
+- **Time:** one pair takes about 1 min 20 s on our computer, with 4 processes, 2 connections and about 630 MB. We did not run it on a GitHub machine. If everything there were five times slower, it would take 7 minutes of the 20. Up to 5 minutes more go to choosing a pair when there are new photos.
+
+### Would a third photo help?
+
+We looked at this in the leads above, so it is **not a test result**.
+
+- A third photo is only useful to a program when its light is close to the light of the pair, at most about 10 degrees away. **Only 8 of the 18 leads have one that shows the place.**
+- To ask for it would drop the four leads above that are false for lack of a photo, and with them 6 of the 12 real changes. The other two false ones have a third photo, so it would have to tell them apart.
+- **Something cheaper separates them better:** how much the middle stands out from the ground around it, which needs no other photo. The false ones have 0.8 to 16.1 times the usual change. The new crater has 64.5, and 9 of the 11 marks have 20 or more. The other two marks, with 5.7 and 13.6, would be lost.
+- That cut was seen in these leads, so it proves nothing yet. It would need a second rule, in its own file, with a commit before opening strips that nobody has opened.
 
 ## What it cannot see
 

@@ -1,10 +1,12 @@
 """The search of every day: two photos of the same ground of the Moon, taken years apart. Where did it change?
 
-    python -m worlds.search --day 2026-12-30 --state <what we kept> --out <empty folder>
-    python -m worlds.search --day 2026-12-30 --state <...> --out <...> --again <id of a lead>
+    python -m worlds.pair_search --day 2026-12-30 --state <what we kept> --out <empty folder>
+    python -m worlds.pair_search --day 2026-12-30 --state <...> --out <...> --again <id of a lead>
 
 Ends with 0 when it searched, 3 when there is nothing to search today, and 1 when something failed. The rule is in
 hunts/daily-pairs.md and the contract in docs/daily-search.md.
+
+**It is not turned on.** The robot only runs a file with the name search.py, and this cut failed one of its tests.
 """
 
 from __future__ import annotations

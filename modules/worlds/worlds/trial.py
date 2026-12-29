@@ -1,4 +1,4 @@
-"""The lists of the daily search, and the three tests it had to pass before it was turned on. The rule is in hunts/daily-pairs.md.
+"""The lists of the daily search, and the three tests it has to pass before it is turned on. It failed one. See hunts/daily-pairs.md.
 
     uv run python -m worlds.trial draw            writes hunts/daily-quiet.csv, daily-practice.csv and daily-pairs.csv. Opens no photo
     uv run python -m worlds.trial quiet           strips taken a few months apart: every lead is a false alarm
@@ -15,7 +15,7 @@ import json
 import sys
 from concurrent.futures import ThreadPoolExecutor
 
-from . import known, search
+from . import known, pair_search as search
 from .choose import SEEDS, days, far, photos_at, places, sharp
 from .pairs import HERE, Pair, lookup
 
@@ -47,7 +47,7 @@ def long_pair(lon: float, lat: float) -> Pair | None:
     return search.best(sharp(photos_at(lon, lat)))
 
 
-def draw(kind, seed: int, count: int, want: int, used: list[tuple[float, float]]) -> list[list]:  # noqa: ANN001
+def draw(kind, seed: int, count: int, want: int, used: list[tuple[float, float]]) -> list[list]:
     spots, out = places(seed, count), []
     for start in range(0, len(spots), 16):
         some = [s for s in spots[start : start + 16] if all(far(s, q) for q in used)]
@@ -107,7 +107,7 @@ def craters() -> None:
         hits = [c for c in out.get("changes", []) if search.is_lead(c)]
         near = [c for c in hits if c["away_m"] <= known.NEAR]
         found += bool(near)
-        body.append([r["before_img"], r["after_img"], r["diam_m"], bool(near), out["found"] if "found" in out else False, len(hits) - len(near), out.get("km2", ""), out.get("refused", ""), search.brief(out.get("changes", []), 3)])
+        body.append([r["before_img"], r["after_img"], r["diam_m"], bool(near), out.get("found", False), len(hits) - len(near), out.get("km2", ""), out.get("refused", ""), search.brief(out.get("changes", []), 3)])
         print(*body[-1], flush=True)
     write("checked-daily-craters", ["before_img", "after_img", "diam_m", "lead", "event", "leads_elsewhere", "km2", "refused", "strongest: score/halo/light, > is an event"], body)
     print(f"{found} of {len(body)} craters")

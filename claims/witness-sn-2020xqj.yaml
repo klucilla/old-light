@@ -19,13 +19,15 @@ checks:
   - date: 2026-12-29
     what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
     limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+  - date: 2026-12-29
+    what: >-
+      The Open Supernova Catalog has a point at MJD 59139.5, magnitude 17.1, half an hour before our first photo. It is not a measurement. Its own file says it came from the list Latest Supernovae (https://www.rochesterastronomy.org/snimages/snredshiftall.html), which gives the discovery by Gaia at JD 2459141.192 and the day of the maximum as 2459140, with the same magnitude. That column has only whole days, in all 217,218 rows with dates
+    limits: We read the list and the program of the catalog as they are today, not as they were on the day of the copy
 could_be_wrong:
   - >-
     The three photos are from the same 14 minutes, so they are one look at the sky, and nothing on other nights supports them. The star does not move between them
   - >-
-    The TNS page has an empty photo of Gaia, limit 21.5, on 2020-10-18 at 12:21 UTC, a day after ours and four hours before Gaia's own detection at 17.1. The two photos of Gaia do not agree with each other, and we don't know why
-  - >-
-    The Open Supernova Catalog has a point at MJD 59139.5, magnitude 17.1, half an hour before our first photo, with no filter and no telescope. We read it as the day of the discovery written half a day early, because three other supernovas have the same kind of point. If it were a measurement, it would be older than ours
+    Gaia may have recorded the star before its first detection in the TNS. Its own table (http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia20evm/) marks two passes on 2020-10-18, at 10:37 and 12:23, as "untrusted", which for Gaia means that something was recorded but the brightness can't be used. They are 22 and 24 hours after our first photo, not before it. The TNS shows the second one as an empty photo, limit 21.5
   - >-
     These photos are not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
   - >-

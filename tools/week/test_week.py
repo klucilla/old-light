@@ -189,7 +189,7 @@ class Week(unittest.TestCase):
         self.assertIn("pede para esperar", words[3]["text"])
         self.assertNotIn("pede para esperar", words[4]["text"])
         self.assertIn("teste vermelho", words[5]["text"])
-        self.assertEqual({n: x["yours"] for n, x in words.items()}, {1: True, 2: True, 3: False, 4: False, 5: True})
+        self.assertEqual({n: x["yours"] for n, x in words.items()}, {1: True, 2: True, 3: False, 4: False, 5: False})
 
     # ---------------------------------------------------------------- the five problems: the notice goes out, and says what is missing
 
@@ -263,6 +263,7 @@ class Week(unittest.TestCase):
         self.assertEqual([(b["batch"], b["dollars"]) for b in got["bill"]], [("msgbatch_lost", 0.06), ("msgbatch_0", 0.06)])
         wrote = week.keep(self.state, self.facts(trial=True), got, None)
         self.assertEqual(wrote, ["spent/2027-01/msgbatch_lost.json", f"spent/{got['bill'][1]['at'][:7]}/msgbatch_0.json"])  # a trial writes the money, and nothing else
+        self.assertEqual(week.keep(self.state, self.facts(trial=True), {"bill": [{**got["bill"][1], "what": "found again"}]}, None), [])  # a run beside it does not change a closed line
         self.assertEqual(sum(b["dollars"] for b in week.spent(self.state, "2026-12")) - sum(b["dollars"] for b in got["bill"] if b["at"][:7] == "2026-12"), 4.80)
 
     def test_the_service_that_does_not_answer(self):
@@ -312,10 +313,11 @@ class Week(unittest.TestCase):
         with mock.patch.object(week, "ON", True):
             self.assertTrue(week.due(self.state, NOW))
             self.assertFalse(week.due(self.state, NOW - dt.timedelta(hours=3)))  # Monday, 1:30 in Brasilia
-            self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=2)))  # the machine was asleep on Monday
+            self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))  # turned on in the middle of a week: the first notice waits for Monday
             week.keep(self.state, self.facts(), None, None)
             self.assertFalse(week.due(self.state, NOW + dt.timedelta(days=2)))
             self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=7)))
+            self.assertTrue(week.due(self.state, NOW + dt.timedelta(days=9)))  # that Monday failed, so the next days try again
 
     def test_the_draft_of_a_version(self):
         out = lambda tag, is_draft=False: {"tagName": tag, "isDraft": is_draft, "publishedAt": "2026-12-29T15:27:45Z"}  # noqa: E731

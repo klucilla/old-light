@@ -31,7 +31,7 @@ The AI only gives an opinion. The answer key, in `docs/ai-check.md`, had 20 case
 
 | Month | Spent on the AI | Limit |
 | --- | --- | --- |
-| December 2026 | US$ 4.80 on the answer key, and the rehearsals, in the branch `daily`, folder `spent/` | US$ 10 a month |
+| December 2026 | US$ 5.23: 4.80 on the answer key and 0.43 on the rehearsals. The book is in the branch `daily`, folder `spent/` | US$ 10 a month |
 
 ## Stories ready
 

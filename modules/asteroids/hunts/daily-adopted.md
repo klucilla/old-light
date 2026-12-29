@@ -91,3 +91,8 @@ rule can only stop more, never let more through. The cut stays at 7 and 3.
 - The ten still come back, all of them. Only 2019 CE5 changes, from 10.1 to 9.4. In the louder rows this proves nothing, because there the asteroid was made brighter together with the noise. The fakes were not, so they are the test.
 - The false leads stay at about one in 7 months, also in a noisy piece.
 - Louder photos made here are not the same as a piece with something left of the stars, which can leave spots. The three controls cannot say how often that happens in the queue. That is one more reason to check every lead.
+
+## Said more plainly: what the public can work out
+
+"With some work", written above, is too mild. The memory of the robot is in the public branch `daily`, with the pieces measured each day. When all the pieces of a day give a lead, and we expect that on most days, that list already says which ones they are, with no work at all. The place where the orbit
+puts each one is public too. What stays private is only what we measure: how far from that place the dot is, up to 3.5 arcseconds, and its drift. The program cannot do better, because it has to remember what it measured and the server already lists the finished pieces.

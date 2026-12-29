@@ -142,3 +142,12 @@ Hawaii. Our photos of it are from June and July 2022, so the sentence is not tru
   the way out for a silent archive was tried for real. The second measure was not, and the search stays off until it is.
 - **29 December 2026, 15:51 to 17:13 UTC: no answer again.** One photo only, the first of 2018 RM2, asked for five times, at 15:51, 15:57, 16:08, 16:29 and 17:12, with longer pauses each time. The archive took the connection every time, and in 60 seconds the photo did not come. So there is still no second measure with the archive
   itself, and nothing here says anything about the asteroid.
+- **29 December 2026, 17:46 to 17:51 UTC: the reason.** The archive is slow today, and we did not wait long enough. A list of folders took 10 seconds, the list of one night did not come in 60, and the same first photo of 2018 RM2 came whole, equal byte for byte to the one of 27 December, after **159 seconds**. Our limit was 60. It does
+  not look like a block: the pages of the archive open in a second, there was no refusal, and the collection of Witness, on another computer, got photos of 9 places today and the same silence in 3.
+
+## Changed on 29 December 2026, with no piece of the queue measured: 3 minutes for a photo
+
+**The archive has up to 3 minutes to answer for each photo**, and no longer 1. The rest of point 4 stays: one connection, one photo at a time, the same pauses, four tries. Point 5 stays too: after 14 minutes no other photo is asked for, so the longest day has 17, below the 20 of the robot. On a day as slow as this one a piece does not fit, and
+it waits for another day.
+
+**The answer key runs without the 14 minutes**, only on this computer and only for 2018 RM2, because it is about the numbers and not about the time. What counts: two separate runs, each with its 36 photos downloaded again, and in each one the two measures match by point 2.

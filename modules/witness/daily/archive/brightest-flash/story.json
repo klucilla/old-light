@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-in-the-act",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022-10-10",
+   "phrase": {
+    "en": "In the circle, what was left of the brightest flash ever seen from Earth.",
+    "pt": "No círculo, o que sobrou do clarão mais brilhante já visto da Terra."
+   },
+   "alt": {
+    "en": "White dots on a dark sky. A thin blue circle marks a bright one in the middle.",
+    "pt": "Pontos brancos no céu escuro. Um círculo azul fino marca um brilhante, no meio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2313a/",
+    "credit": "ESO/Malesani et al., The Stargate collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-10-20",
+   "phrase": {
+    "en": "Ten days later, you almost need to guess where it is.",
+    "pt": "Dez dias depois, quase é preciso adivinhar onde está."
+   },
+   "alt": {
+    "en": "The same dots. Inside the circle there is only a very weak one.",
+    "pt": "Os mesmos pontos. Dentro do círculo só existe um bem fraco."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2313a/",
+    "credit": "ESO/Malesani et al., The Stargate collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-10-27",
+   "phrase": {
+    "en": "One more week, and it says goodbye.",
+    "pt": "Mais uma semana, e ele se despede."
+   },
+   "alt": {
+    "en": "The same dots again. The circle looks empty.",
+    "pt": "Os mesmos pontos de novo. O círculo parece vazio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/potw2313a/",
+    "credit": "ESO/Malesani et al., The Stargate collaboration (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How long does the brightest flash of all take to go out?",
+  "pt": "Quanto tempo o clarão mais brilhante de todos leva para se apagar?"
+ },
+ "how": [
+  {
+   "en": "The flash itself lasted about ten hours. What it left behind took weeks to fade, and that is what the photos show. It was the brightest one ever seen from Earth since the first satellites of this kind went up, 55 years before.",
+   "pt": "O clarão mesmo durou umas dez horas. O que ele deixou levou semanas para sumir, e é isso que as fotos mostram. Foi o mais brilhante já visto da Terra desde que os primeiros satélites desse tipo subiram, 55 anos antes."
+  },
+  {
+   "en": "The flash was made of gamma rays, which our eyes cannot see. It was telescopes in space that caught it. One team estimates that a flash so strong and so near happens about once in 1,000 years.",
+   "pt": "O clarão era feito de raios gama, que os nossos olhos não veem. Quem o pegou foram telescópios no espaço. Uma equipe calcula que um clarão tão forte e tão perto aconteça mais ou menos uma vez a cada mil anos."
+  },
+  {
+   "en": "Near is a way of speaking. It happened about 2.4 billion light-years away. The flash is GRB 221009A, of 9 October 2022.",
+   "pt": "Perto é modo de dizer. Ele aconteceu a uns 2,4 bilhões de anos-luz. O clarão é o GRB 221009A, de 9 de outubro de 2022."
+  },
+  {
+   "en": "The three photos were made on purpose, by the VLT, in Chile. The circles come from the original picture. The pieces are small in the original, so we made them a little larger.",
+   "pt": "As três fotos foram feitas de propósito, pelo VLT, no Chile. Os círculos já vêm na imagem original. Os pedaços são pequenos no original, e por isso nós os aumentamos um pouco."
+  }
+ ]
+}

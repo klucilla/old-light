@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1979",
+   "phrase": {
+    "en": "Clouds of Jupiter, long ago. Can you find an animal here?",
+    "pt": "Nuvens de Júpiter, há muito tempo. Você acha algum bicho aqui?"
+   },
+   "alt": {
+    "en": "Orange, white and dark blue clouds that curl, with a white oval.",
+    "pt": "Nuvens laranja, brancas e azuis escuras que se enrolam, com uma bola branca."
+   },
+   "source": {
+    "name": "NASA Voyager 1",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA00020",
+    "credit": "NASA/JPL"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-02-25",
+   "phrase": {
+    "en": "And here? Each person sees one thing.",
+    "pt": "E aqui? Cada pessoa vê uma coisa."
+   },
+   "alt": {
+    "en": "Pale gray and pink clouds, curled like thick paint.",
+    "pt": "Nuvens cinzentas e rosadas, enroladas como tinta grossa."
+   },
+   "source": {
+    "name": "NASA Juno",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA25691",
+    "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS. Image processing: Kevin M. Gill CC BY 3.0"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-09-07",
+   "phrase": {
+    "en": "This time somebody seems to look back at us!",
+    "pt": "Desta vez, parece que alguém olha para a gente!"
+   },
+   "alt": {
+    "en": "Pale clouds that look like a face, with two dark eyes, a nose and a mouth.",
+    "pt": "Nuvens claras que parecem um rosto, com dois olhos escuros, nariz e boca."
+   },
+   "source": {
+    "name": "NASA Juno",
+    "url": "https://photojournal.jpl.nasa.gov/catalog/PIA25727",
+    "credit": "Image data: NASA/JPL-Caltech/SwRI/MSSS. Image processing by Vladimir Tarasov © CC BY"
+   }
+  }
+ ],
+ "question": {
+  "en": "Whose face is this on Jupiter?",
+  "pt": "De quem é este rosto em Júpiter?"
+ },
+ "how": [
+  {
+   "en": "It is nobody's! They are clouds and storms that spin. Our brain loves to find faces: in the clouds, in a power outlet, in the front of a car. This even has a name: pareidolia.",
+   "pt": "De ninguém! São nuvens e tempestades que giram. O nosso cérebro adora achar rostos: nas nuvens, na tomada, na frente de um carro. Isso até tem nome: pareidolia."
+  },
+  {
+   "en": "It was the Juno spacecraft that took the photo, passing close to the north of Jupiter. The black part is the night. The Sun was very low there, and the shadows make the clouds look taller, as in the late afternoon.",
+   "pt": "Quem tirou a foto foi a nave Juno, ao passar perto do norte de Júpiter. A parte preta é a noite. O Sol estava bem baixo ali, e as sombras deixam as nuvens com cara de altas, como no fim da tarde."
+  },
+  {
+   "en": "The photos are real, and their colors were made stronger. NASA gives the photos of Juno to everyone, and two people who love space prepared the last two. We only cut them. License of the last two: CC BY.",
+   "pt": "As fotos são reais, e as cores foram reforçadas. A NASA entrega as fotos da Juno para todo mundo, e duas pessoas que amam o espaço prepararam as duas últimas. Nós só cortamos. Licença das duas últimas: CC BY."
+  }
+ ]
+}

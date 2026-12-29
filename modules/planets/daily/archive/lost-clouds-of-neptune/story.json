@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "giant-storms",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1996",
+   "phrase": {
+    "en": "Neptune had only a few white clouds.",
+    "pt": "Netuno tinha poucas nuvens brancas."
+   },
+   "alt": {
+    "en": "A blue and green ball with a few pale clouds.",
+    "pt": "Uma bola azul e verde com poucas nuvens claras."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0317a/",
+    "credit": "NASA/ESA, L. Sromovsky, and P. Fry (University of Wisconsin-Madison)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2002-08",
+   "phrase": {
+    "en": "Six years later, it was full of them.",
+    "pt": "Seis anos depois, estava cheio delas."
+   },
+   "alt": {
+    "en": "A blue and green ball with many bright white clouds.",
+    "pt": "Uma bola azul e verde com muitas nuvens brancas e brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo0317a/",
+    "credit": "NASA/ESA, L. Sromovsky, and P. Fry (University of Wisconsin-Madison)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2020",
+   "phrase": {
+    "en": "And then, almost nothing.",
+    "pt": "E depois, quase nada."
+   },
+   "alt": {
+    "en": "A smooth dark blue ball with no clouds.",
+    "pt": "Uma bola azul escura e lisa, sem nuvens."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo2319a/",
+    "credit": "NASA, ESA, E. Chavez (UC Berkeley), I. de Pater (UC Berkeley)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Neptune lost these white clouds. Where did they go?",
+  "pt": "Netuno perdeu estas nuvens brancas. Para onde elas foram?"
+ },
+ "how": [
+  {
+   "en": "They faded away, and they can come back! The clouds of Neptune come and go. The astronomers looked at almost 30 years of photos and found a surprise: who seems to be in charge of them is the Sun, even from so far away.",
+   "pt": "Elas se desfizeram, e podem voltar! As nuvens de Netuno vão e voltam. Os astrônomos olharam quase 30 anos de fotos e tiveram uma surpresa: quem parece mandar nelas é o Sol, mesmo de tão longe."
+  },
+  {
+   "en": "The Sun has calm years and busy years, and the busy ones come back about every 11 years. Some two years after a busy time, more clouds show up on Neptune. The idea is that the strong light of the Sun changes the air there. In 2019 the clouds began to vanish, in a few months.",
+   "pt": "O Sol tem anos calmos e anos agitados, e os agitados voltam mais ou menos a cada 11 anos. Uns dois anos depois da agitação, aparecem mais nuvens em Netuno. A ideia é que a luz forte do Sol muda o ar de lá. Em 2019, as nuvens começaram a sumir, em poucos meses."
+  },
+  {
+   "en": "The photos are real, from the Hubble telescope, and the colors were chosen. The last one was made with other colors, so do not compare the blue: compare the clouds. We cut them and made the background black. License: CC BY 4.0.",
+   "pt": "As fotos são reais, do telescópio Hubble, e as cores foram escolhidas. A última foi feita com outras cores, então não compare o azul: compare as nuvens. Nós cortamos e deixamos o fundo preto. Licença: CC BY 4.0."
+  }
+ ]
+}

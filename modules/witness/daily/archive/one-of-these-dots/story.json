@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2003-02",
+   "phrase": {
+    "en": "A galaxy with thousands of stars. One of them had little time left.",
+    "pt": "Uma galáxia com milhares de estrelas. Uma delas tinha pouco tempo."
+   },
+   "alt": {
+    "en": "The golden heart of a galaxy on the right, and blue stars and brown dust spreading to the left.",
+    "pt": "O coração dourado de uma galáxia à direita, com estrelas azuis e poeira marrom se espalhando para a esquerda."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw1341a/",
+    "credit": "ESA/Hubble & NASA. Acknowledgement: Claude Cornen (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2003-02",
+   "phrase": {
+    "en": "It was in this corner of the photo, inside the ring.",
+    "pt": "Ela estava neste canto da foto, dentro do anel."
+   },
+   "alt": {
+    "en": "Thousands of tiny blue and red stars. A thin ring marks a place between them.",
+    "pt": "Milhares de estrelinhas azuis e vermelhas. Um anel fino marca um lugar entre elas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw1341a/",
+    "credit": "ESA/Hubble & NASA. Acknowledgement: Claude Cornen (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, turned, and with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-04-11",
+   "phrase": {
+    "en": "Twenty-one years later, it blew up.",
+    "pt": "Vinte e um anos depois, ela explodiu."
+   },
+   "alt": {
+    "en": "The galaxy in black and white. A circle at the bottom marks a bright new star.",
+    "pt": "A galáxia em preto e branco. Um círculo embaixo marca uma estrela nova e brilhante."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso2520b/",
+    "credit": "ESO/Y. Yang et al. (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which of these dots was going to explode?",
+  "pt": "Qual destes pontinhos ia explodir?"
+ },
+ "how": [
+  {
+   "en": "A red giant, hundreds of times wider than the Sun. Hubble photographed this galaxy in 2003, for other reasons, and the star was there, among thousands. After the explosion, the astronomers opened the old photos and found it: https://arxiv.org/abs/2405.07699",
+   "pt": "Uma gigante vermelha, centenas de vezes mais larga que o Sol. O Hubble fotografou esta galáxia em 2003, por outros motivos, e a estrela estava lá, no meio de milhares. Depois da explosão, os astrônomos abriram as fotos antigas e a acharam: https://arxiv.org/abs/2405.07699"
+  },
+  {
+   "en": "The explosion was seen on 10 April 2024. The scientist Yi Yang had just landed from a long flight. Twelve hours later, the request for a giant telescope was sent. It looked only 26 hours after the first alert. For the first time, people saw the shape of an explosion at the moment when it breaks through the surface of the star.",
+   "pt": "A explosão foi vista em 10 de abril de 2024. O cientista Yi Yang tinha acabado de descer de um voo longo. Doze horas depois, o pedido para usar um telescópio gigante já estava enviado. Ele olhou só 26 horas depois do primeiro aviso. Pela primeira vez, alguém viu a forma de uma explosão no momento em que ela rompe a superfície da estrela."
+  },
+  {
+   "en": "The galaxy is NGC 3621, about 22 million light-years away, and the explosion is SN 2024ggi. The third photo was made on purpose, to study it, and its circle comes from the original picture.",
+   "pt": "A galáxia é a NGC 3621, a uns 22 milhões de anos-luz, e a explosão é a SN 2024ggi. A terceira foto foi feita de propósito, para estudá-la, e o círculo já vem na imagem original."
+  },
+  {
+   "en": "The first two are pieces of one photo. Its page does not give the day: in the public archive, the images of this camera from before that page are from February 2003. We turned the second piece to stand like the third. Its ring is ours: we measured the place by the stars that are in both photos, and we do not say which dot it was.",
+   "pt": "As duas primeiras são pedaços de uma foto só. A página dela não diz o dia: no arquivo público, as imagens dessa câmera anteriores à página são de fevereiro de 2003. Giramos o segundo pedaço para ficar igual à terceira. O anel dele é nosso: medimos o lugar pelas estrelas que estão nas duas fotos, e não dizemos qual pontinho era."
+  }
+ ]
+}

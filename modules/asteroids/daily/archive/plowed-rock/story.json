@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "strange-ground",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2011-07-24",
+   "phrase": {
+    "en": "There are long lines on the ground of this world of stone.",
+    "pt": "Tem riscos compridos no chão deste mundo de pedra."
+   },
+   "alt": {
+    "en": "The grey ground of a round world, with holes at the top and long lines below",
+    "pt": "O chão cinza de um mundo redondo, com buracos em cima e riscos compridos embaixo"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA14894",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2011-08-11",
+   "phrase": {
+    "en": "From closer, they are ditches, and they go all the way to the edge.",
+    "pt": "Mais de perto, são valas, e elas vão até a beirada."
+   },
+   "alt": {
+    "en": "Curved ditches side by side on the ground of an asteroid, going to its edge against the black sky",
+    "pt": "Valas curvas, lado a lado, no chão de um asteroide, indo até a beirada, com o céu preto atrás"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA14686",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2011-08-26",
+   "phrase": {
+    "en": "In another place, the ground is all wrinkled.",
+    "pt": "Em outro canto, o chão é todo enrugado."
+   },
+   "alt": {
+    "en": "The curved edge of an asteroid, with small holes and wrinkled ground",
+    "pt": "A beirada curva de um asteroide, com buracos pequenos e o chão enrugado"
+   },
+   "source": {
+    "name": "NASA, Dawn",
+    "url": "https://images.nasa.gov/details/PIA14717",
+    "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "Who plowed this stone?",
+  "pt": "Quem passou o arado nesta pedra?"
+ },
+ "how": [
+  {
+   "en": "Nobody. Two enormous rocks hit it, far to the south. The blows were so strong that they shook the whole world, and the ground cracked far from there, in long ditches.",
+   "pt": "Ninguém. Duas pedras enormes bateram nela, lá no sul. As pancadas foram tão fortes que sacudiram o mundo inteiro, e o chão rachou longe dali, em valas compridas."
+  },
+  {
+   "en": "It is Vesta, one of the largest asteroids. The ditches are usually hundreds of kilometres long, up to 15 kilometres wide and more than 1 kilometre deep. Most of them go around its middle.",
+   "pt": "É Vesta, um dos maiores asteroides. As valas costumam ter centenas de quilômetros de comprimento, até 15 quilômetros de largura e mais de 1 quilômetro de fundura. A maioria dá a volta pelo meio dele."
+  },
+  {
+   "en": "The photos are from the Dawn spacecraft of NASA, which arrived at Vesta in July 2011. We only cut the photos and changed their size.",
+   "pt": "As fotos são da nave Dawn, da NASA, que chegou a Vesta em julho de 2011. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

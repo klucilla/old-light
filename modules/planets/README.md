@@ -86,7 +86,7 @@ It downloads no catalog. The changes and today's values come from the branch `ca
 
 The planets, their stars and the lines are drawings, marked `drawn`, with the sizes to scale. The sky behind them is a real photo of the star of that planet.
 
-`daily/archive/` has the stories for the days without news. Twenty of them show planets, or the dust where planets are born, in photos of telescopes and spacecraft. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
+`daily/archive/` has the stories for the days without news. Thirty-four of them show planets, or the dust where planets are born, in photos of telescopes and spacecraft. `daily/gallery.json` says where each photo comes from, which piece we show and which letters we covered, and `uv run --locked python -X utf8 -m planets.gallery` builds the photos. [daily/ideas.md](daily/ideas.md) has the list of the next ones.
 
 The other 8 are stars with planets that moved across the sky in 70 years, with three real photos of each. They are not finds of ours. `uv run --with astropy python -X utf8 -m planets.moving` builds them on the PC. It uses no photo from a night that is in the closed queue of "Adopt an asteroid". The plates show only the month.
 

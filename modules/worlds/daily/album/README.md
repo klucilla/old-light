@@ -32,7 +32,7 @@ The word between marks is the `idea` in `story.json`: at most 8 of each, with th
 | fountain-moon | `strange-moon` | O que está jorrando desta lua? |
 | scratched-moon | `strange-moon` | Quem riscou esta bola de gelo? |
 | rose-storm | `giant-planet` | Isto é uma rosa ou uma tempestade? |
-| tiny-dot | `home-from-afar` | Onde você está nesta foto? |
+| tiny-dot | `home-from-afar` | Você mora nesta foto. Onde? |
 | earth-rise | `home-from-afar` | O que está nascendo atrás da Lua? |
 | footprint | `left-behind` | Esta pegada ainda está lá? |
 | dirty-robot | `left-behind` | Quem sujou este robô? |

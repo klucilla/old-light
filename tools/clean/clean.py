@@ -334,6 +334,9 @@ def judge(repo: Repo, tree: Path, name: str, f: Seen) -> tuple[str, str, str]:
         if fnmatchcase(name, rule["match"]):
             return kind, STAYS, rule["why"]
     if kind == "capture":
+        for rule in repo.keep.get("leave", []):  # what the owner said by name that may leave, though it has no copy
+            if fnmatchcase(name, rule["match"]):
+                return kind, OUT, rule["why"]
         parts = name.split("/")
         if len(parts) == 2 and f.when / 1e9 <= repo.published.get(Path(parts[1]).stem, 0):
             return kind, OUT, "used: its light copy is on the branch captures"

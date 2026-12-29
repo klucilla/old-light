@@ -9,10 +9,12 @@
  "asked": {
   "site/adopt-tests": "the owner named it on 29 December 2026, so it does not wait 48 hours"
  },
+ "leave": [
+  {"match": "captures/pagina-achados/*", "why": "the owner said on 29 December 2026 that it may leave when the page of findings is on the site, and it is"}
+ ],
  "files": [
   {"match": "modules/worlds/cache/events/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
   {"match": "modules/worlds/cache/third/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
-  {"match": "captures/pagina-achados/*", "why": "belongs to the owner"},
   {"match": "modules/asteroids/cache/*", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
   {"match": "modules/asteroids/raw/*", "why": "supports the open candidate of 14 January 2020"},
   {"match": "modules/witness/cache/tess/*", "why": "the hunt of the TESS films left two signals that are not settled"},

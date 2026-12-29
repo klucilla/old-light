@@ -99,9 +99,9 @@ class Planted(unittest.TestCase):
                 os.utime(f, (OLD, OLD))
         return path
 
-    def look(self, proofs: list = (), now: float | None = None):
+    def look(self, proofs: list = (), now: float | None = None, keep: dict = KEEP):
         heads = dict(reversed(line.replace("refs/heads/", "").split("\t")) for line in git(self.root, "ls-remote", "--heads", "origin").splitlines())
-        items, branches = c.look(self.root, c.Hub(heads, set()), KEEP, list(proofs), now)
+        items, branches = c.look(self.root, c.Hub(heads, set()), keep, list(proofs), now)
         return {i.path: i for i in items}, branches
 
     # --- what is refused
@@ -281,6 +281,14 @@ class Planted(unittest.TestCase):
         git(self.root, "fetch", "-q")
         items, _ = self.look()
         self.assertEqual([items[f"captures/{n}"].verdict for n in ("used.png", "again.png", "new.png", "pagina-achados/used.png")], [c.OUT, c.UNPROVEN, c.UNPROVEN, c.STAYS])
+
+    def test_a_capture_that_the_owner_named(self):
+        put(self.root / "captures/named/a.png"), put(self.root / "captures/other/a.png")
+        put(self.root / "modules/m/raw/a.bin")
+        items, _ = self.look(keep=KEEP | {"leave": [{"match": "captures/named/*", "why": "said so"}, {"match": "modules/*", "why": "never"}]})
+        seen = {n: i.verdict for n, i in items.items()}
+        self.assertEqual((seen["captures/named/a.png"], seen["captures/other/a.png"]), (c.OUT, c.UNPROVEN))
+        self.assertNotIn(c.OUT, {v for n, v in seen.items() if n.startswith("modules")})
 
     def test_showing_changes_nothing(self):
         put(self.tree("side") / "site/dist/a.js")

@@ -16,6 +16,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 
 - `raw/` and `cache/` of closed hunts, when `proofs.csv` has the fingerprint (SHA-256), the address and the day when a part was downloaded again and compared. The file on the disk is read and has to match.
 - Pictures in `captures/` that already have their light copy on the branch `captures`.
+- Pictures that the owner named, under `leave` in `keep.json`.
 - `site/dist` and the results of tests. One command makes them again.
 - A whole worktree, when its branch is in main, nobody uses it, and everything git ignores in it could leave or be made again.
 - `node_modules` and `.venv` of a finished worktree: its branch is in main, nothing is unsaved, and nobody touched it for 48 hours. One command makes them again. In the main folder they stay.

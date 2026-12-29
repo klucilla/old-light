@@ -17,6 +17,10 @@ data:
     retrieved: 2026-12-27
     detail: 'The right sizes: 2.50 ± 0.06, 3.16 ± 0.09 and 1.258 ± 0.040 Earth radii. The first ones were too large by the size of the star'
 reproduce: uv run python -m planets.slips
+checks:
+  - date: 2026-12-29
+    what: 'The three numbers were read a second time, in the paper and in the catalog of the day, on another day than the first. Nothing changed. Record in modules/planets/hunts/second-reading.md'
+    limits: 'Same project, so it does not count as confirmed by other people. The erratum was read in the copy at NASA, because the page of the journal was not opened again.'
 could_be_wrong:
   - 'Sent to the catalog on 27 December 2026, no answer yet.'
   - 'This is an old value and not a slip of the catalog. It was right to copy it in July 2021, seven months before the correction.'

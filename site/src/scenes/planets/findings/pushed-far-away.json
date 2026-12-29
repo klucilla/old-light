@@ -1,0 +1,73 @@
+{
+  "claims": [
+    "planets-nasa-old-distance",
+    "planets-eu-before-erratum",
+    "planets-oec-before-errata"
+  ],
+  "order": 7,
+  "question": {
+    "en": "Who pushed this star so far away?",
+    "pt": "Quem empurrou esta estrela para tão longe?"
+  },
+  "sentence": {
+    "en": "It is at about half that distance. A world list still has an old number, already corrected at its source.",
+    "pt": "Ela está a cerca de metade disso. Uma lista mundial ainda tem um número antigo, já corrigido na fonte."
+  },
+  "before": {
+    "file": "before.webp",
+    "label": {
+      "en": "in the list",
+      "pt": "na lista"
+    },
+    "alt": {
+      "en": "The Earth at the bottom, a long row of blue beads and an orange star far away, at the top.",
+      "pt": "A Terra embaixo, uma fila comprida de contas azuis e uma estrela laranja bem longe, no alto."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "label": {
+      "en": "in the paper",
+      "pt": "no artigo"
+    },
+    "alt": {
+      "en": "The same Earth and a row half as long. The orange star is now in the middle.",
+      "pt": "A mesma Terra e uma fila com metade do tamanho. A estrela laranja agora está no meio."
+    }
+  },
+  "drawn": true,
+  "see": [
+    {
+      "en": "Each bead is one year of travel for the light, and the first ones are behind the Earth. The list says 22 years. The paper says about 11 and a half.",
+      "pt": "Cada conta é um ano de viagem da luz, e as primeiras estão atrás da Terra. A lista diz 22 anos. O artigo diz cerca de 11 e meio."
+    },
+    {
+      "en": "This card joins three finds with old numbers, in three lists: the distances of three stars, and the numbers of five planets from before the authors corrected them.",
+      "pt": "Este cartão junta três achados com números antigos, em três listas: a distância de três estrelas e os números de cinco planetas de antes da correção dos autores."
+    },
+    {
+      "en": "We have not told the lists yet.",
+      "pt": "Ainda não avisamos as listas."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "These are old values, not slips of the lists. Other people found the problems and corrected them.",
+      "pt": "São valores antigos, e não enganos das listas. Outras pessoas acharam os problemas e corrigiram."
+    },
+    {
+      "en": "The list may be keeping one version for all its stars on purpose.",
+      "pt": "A lista pode manter uma versão só para todas as estrelas dela, de propósito."
+    },
+    {
+      "en": "For another of the three stars, the new distance is not exact either.",
+      "pt": "Para outra das três estrelas, a distância nova também não é exata."
+    },
+    {
+      "en": "In two of the five planets, the change is small.",
+      "pt": "Em dois dos cinco planetas, a mudança é pequena."
+    }
+  ],
+  "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS.",
+  "source": "https://exoplanetarchive.ipac.caltech.edu/"
+}

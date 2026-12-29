@@ -1,0 +1,72 @@
+{
+  "claims": [
+    "planets-eu-wobble-angle",
+    "planets-solar-radii"
+  ],
+  "order": 2,
+  "question": {
+    "en": "Who glued this world to its star?",
+    "pt": "Quem colou este mundo na estrela dele?"
+  },
+  "sentence": {
+    "en": "A world list had another number in place of the distance. We told them, and they removed or explained it.",
+    "pt": "Uma lista mundial trocou a distância por outro número. Avisamos, e ela tirou ou explicou."
+  },
+  "before": {
+    "file": "before.webp",
+    "label": {
+      "en": "in the list",
+      "pt": "na lista"
+    },
+    "alt": {
+      "en": "A small blue world drawn on top of its star.",
+      "pt": "Um mundo azul pequeno, desenhado em cima da estrela dele."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "label": {
+      "en": "in the paper",
+      "pt": "no artigo"
+    },
+    "alt": {
+      "en": "The same star with a wide path around it, and the blue world far out on that path.",
+      "pt": "A mesma estrela com um caminho largo em volta, e o mundo azul bem longe, nesse caminho."
+    }
+  },
+  "drawn": true,
+  "see": [
+    {
+      "en": "On the right, the distance is 25 times larger. The list had the size of the small wobble of the star, not the distance of the world.",
+      "pt": "À direita, a distância é 25 vezes maior. A lista tinha o tamanho do balanço da estrela, e não a distância do mundo."
+    },
+    {
+      "en": "There are 18 cases like this one, and the list took the wrong number out of 17. Seven other planets had an orbit too small for another reason, and their pages now explain it.",
+      "pt": "São 18 casos como este, e a lista tirou o número errado de 17. Outros sete planetas tinham a órbita pequena demais por outro motivo, e as páginas deles agora explicam."
+    },
+    {
+      "en": "The distance is to scale. The world and the star are drawn much larger than they would look.",
+      "pt": "A distância está na escala. O mundo e a estrela estão desenhados bem maiores do que pareceriam."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "For the seven planets with an explanation, one column of the list still has the old numbers.",
+      "pt": "Nos sete planetas com explicação, uma coluna da lista ainda tem os números antigos."
+    },
+    {
+      "en": "The authors of the paper about those seven may have used another definition, which the paper does not explain.",
+      "pt": "Os autores do artigo sobre esses sete podem ter usado outra definição, que o artigo não explica."
+    },
+    {
+      "en": "For 17 of the 18, the right distance is our calculation. Only this world has both numbers in one paper.",
+      "pt": "Em 17 dos 18, a distância certa é conta nossa. Só este mundo tem os dois números em um artigo."
+    },
+    {
+      "en": "A second list has a similar problem in nine planets, and we have not told that one yet.",
+      "pt": "Uma segunda lista tem um problema parecido em nove planetas, e essa nós ainda não avisamos."
+    }
+  ],
+  "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS.",
+  "source": "https://exoplanet.eu/"
+}

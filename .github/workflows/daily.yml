@@ -50,9 +50,11 @@ jobs:
     timeout-minutes: 5
     permissions:
       contents: read
+      actions: read # to see if the slow search is asking the archive of ZTF
     outputs:
       projects: ${{ steps.plan.outputs.projects }}
       searches: ${{ steps.plan.outputs.searches }}
+      alone: ${{ steps.plan.outputs.alone }}
       publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -60,7 +62,12 @@ jobs:
           persist-credentials: false
       - run: bash tools/daily/state.sh ../state
       - id: plan
-        run: python3 tools/daily/robot.py plan --state ../state | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # If GitHub does not say, it goes on
+          gh run list --workflow slow-search.yml --limit 10 --json status,createdAt > "$RUNNER_TEMP/slow.json" || echo '[]' > "$RUNNER_TEMP/slow.json"
+          python3 tools/daily/robot.py plan --state ../state --slow "$RUNNER_TEMP/slow.json" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
 
   collect:
     needs: plan
@@ -221,12 +228,17 @@ jobs:
           pattern: search-*
           path: ../results
       - name: Check each search and keep what passed
-        run: |
-          mkdir -p ../results
-          python3 tools/daily/robot.py keep --state ../state --results ../results | tee -a "$GITHUB_STEP_SUMMARY"
-          bash tools/daily/say-leads.sh ../state || echo '::warning::the notice of the leads did not go out'
-          cd ../state
-          git add -A
-          git diff --cached --quiet && exit 0
-          git commit -q -m "The search of the day, $(date -u '+%F %H:%M') UTC"
-          bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .
+        run: bash tools/daily/keep-searches.sh ../state ../results
+
+  slow: # the last thing of all: the search that may take two hours goes on in slow-search.yml, and this run does not wait for it
+    needs: [plan, collect, publish, search, keep]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.alone != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh workflow run slow-search.yml --ref main

@@ -154,9 +154,55 @@ def test_a_day_a_repeated_day_and_the_next(monkeypatch, tmp_path):
     search.run(DAY + dt.timedelta(1), tmp_path / "s", tmp_path / "c")  # the star was looked at: it never comes back
     after = json.loads((tmp_path / "c" / "search.json").read_text(encoding="utf8"))
     assert after["looked"] == 0 and after["leads"] == []
-    search.again(lead["id"], tmp_path / "s", tmp_path / "d")
-    more = json.loads((tmp_path / "d" / "again.json").read_text())
-    assert more["rings"] and more["numbers"].keys() == lead["numbers"].keys()
+
+
+def once_more(monkeypatch, tmp_path, passes=True, known=()):
+    """A lead of the state measured again, with the curve and the fields of a plate made up."""
+    monkeypatch.setattr(api, "catalog", lambda ra, dec, radius=20: [entry(), entry(dec=20.02, mag=17.5, ref=2)])
+    monkeypatch.setattr(api, "lightcurve", lambda e: curve_rows((40, 41)))
+    monkeypatch.setattr(search, "ordinary", lambda e: [])
+    monkeypatch.setattr(search.flash, "field", lambda e, row: field((5000 if passes else 1100) if row["magcal_magdep"] == "11.0" else 1000))
+    monkeypatch.setattr(search, "history", lambda oid: [alert(), alert(jd=2461400.8), alert(jd=2461410.8, step_mag=12.0)])  # the last came after the lead
+    monkeypatch.setattr(search, "listed", lambda stars: {s["oid"]: {} for s in stars if s["oid"] in known})
+    star = search.moved([alert()])[0] | {"entry": entry()}
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "search.json").write_text(json.dumps({"known": [], "waiting": [], "leads": {"ztf18aaa": star}, "last": {}}))
+    said = search.again("ztf18aaa", tmp_path / "s", tmp_path / "d")
+    return json.loads((tmp_path / "d" / "again.json").read_text(encoding="utf8")), said, star
+
+
+def test_a_lead_measured_again_has_what_the_check_reads(monkeypatch, tmp_path):
+    more, said, star = once_more(monkeypatch, tmp_path)
+    seen = search.judge(entry())["lead"]
+    assert more["passes"] is True and "why" not in more and said == "ztf18aaa: the same clue"
+    assert more["numbers"] == search.lead(star, seen)["numbers"]
+    assert more["about"] == ["ZTF18aaa", "x"]
+    names = [d["name"] for d in more["data"]]
+    assert len(set(names)) == len(names) and all(d.keys() == {"name", "value", "unit", "source"} and isinstance(d["value"], float) and d["unit"] and d["source"] for d in more["data"])
+    values = dict(zip(names, (d["value"] for d in more["data"])))
+    assert values["photo 1: times that the star changed more than the typical star of the field"] == 5
+    assert values["from the star to the nearest other star of the catalogue, looking up to 120 arcseconds away"] == 72
+    assert [p.name for p in (tmp_path / "d").iterdir()] == ["again.json"]
+
+
+@pytest.mark.parametrize("passes,known,why", [(False, (), "the plates do not show it again"), (True, ("ZTF18aaa",), "it is in VSX now")])
+def test_a_lead_that_does_not_come_back(monkeypatch, tmp_path, passes, known, why):
+    more, _, _ = once_more(monkeypatch, tmp_path, passes, known)
+    assert more["passes"] is False and more["why"] == why and more["data"] and more["numbers"]["change_this_week"]
+
+
+def test_a_service_that_is_down_does_not_knock_a_lead_down(monkeypatch, tmp_path):
+    once_more(monkeypatch, tmp_path)
+    monkeypatch.setattr(search, "history", lambda oid: [])
+    with pytest.raises(LookupError):
+        search.again("ztf18aaa", tmp_path / "s", tmp_path / "e")
+    with pytest.raises(LookupError):
+        search.again("other", tmp_path / "s", tmp_path / "e")
+    assert not (tmp_path / "e" / "again.json").exists()
+
+
+def test_the_name_as_a_paper_writes_it():
+    assert search.about({"oid": "ZTF1a"}, {"ref_text": "APASS_J052859.6-033352"}) == ["ZTF1a", "APASS J052859.6-033352", "J052859.6-033352"]
 
 
 def test_no_answer_from_harvard_is_not_a_star_looked_at(monkeypatch, tmp_path):

@@ -219,7 +219,8 @@ def look(entry: dict, rows: list[dict], p: hunt.Plates, event: hunt.Event, cut: 
         j = min(same, key=lambda j: (abs(p.limit[j] - p.limit[i]) if np.isfinite(p.limit[i]) else 9) + abs(p.jd[j] - p.jd[i]) / 3650)
         a, b = flash.field(entry, row[p.plate[i]]), flash.field(entry, row[p.plate[j]])
         seen = beside(a, b) if event.kind != "disappearance" else beside(b, a)
-        out.append({"plate": str(p.plate[i]), "against": str(p.plate[j]), "jd": float(p.jd[i])} | seen
+        out.append({"plate": str(p.plate[i]), "against": str(p.plate[j]), "jd": float(p.jd[i]), "jd_against": float(p.jd[j]),
+                    "mag": float(p.mag[i]), "mag_against": float(p.mag[j]), "limit": float(p.limit[i]), "limit_against": float(p.limit[j])} | seen
                    | {"passed": not seen["answer"] and seen["grew"] > cut.grew and seen["grew"] > seen["next"]})
     return out
 
@@ -244,7 +245,8 @@ def judge(entry: dict, cut: Cut = CUT) -> dict:
         passed = [s for s in seen if s["passed"]]
         if len(passed) >= cut.plates:
             out["lead"] = {"kind": "fade" if e.kind == "disappearance" else "flash", "start": e.start, "end": e.end, "nights": e.nights, "size": e.size, "usual": round(usual, 1),
-                           "plates": [s["plate"] for s in passed], "opened": len(seen), "grew": min(s["grew"] for s in passed)}
+                           "plates": [s["plate"] for s in passed], "opened": len(seen), "grew": min(s["grew"] for s in passed),
+                           "looks": seen, "missing": e.missing, "good": out["good"], "events": out["events"], "first": float(p.jd[p.good][0]), "last": float(p.jd[p.good][-1]), "others": len(others)}
             break
     return out
 
@@ -344,20 +346,87 @@ def run(day: dt.date, folder: Path, to: Path) -> str:
     return f"{answer['looked']} stars looked at, {len(answer['leads'])} leads"
 
 
+def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], seen: dict | None) -> list[dict]:
+    """Each number behind a lead, for whoever tries to knock it down: only what was measured, and no verdict."""
+    out: list[dict] = []
+
+    def say(name: str, value: float | None, unit: str, source: str) -> None:
+        if value is not None and math.isfinite(value):
+            out.append({"name": name, "value": round(float(value), 2), "unit": unit, "source": source})
+
+    ztf, glass = f"ZTF alerts of {star['oid']}, through Fink", "Harvard's measurements of the plates (DASCH), with each camera moved to agree with the others"
+    color, when = {1: "green", 2: "red"}.get(star["band"], "infrared"), lambda jd: 2000 + (jd - 2451544.5) / 365.25
+    this = next(r for r in alerts if r["i:jd"] == star["jd"])
+    say(f"usual brightness of the star today, in {color} light", star["usual"], "magnitude", ztf)
+    say("change in the alert of this week, where below zero is brighter", star["step"], "magnitudes", ztf)
+    say("times that ZTF saw a change at this place, in its whole life", this["i:ndethist"], "times", ztf)
+    say("alerts of this star in the 8 days up to that one", sum(-WEEK <= r["i:jd"] - star["jd"] <= 0 for r in alerts), "alerts", ztf)
+    if entry:
+        say("brightness of the star in the catalogue used for the plates, in blue light", float(entry["stdmag"]), "magnitude", f"Harvard's catalogue, {entry['ref_text']}")
+        off = lambda e: daily.apart(float(entry["ra_deg"]), float(entry["dec_deg"]), float(e["ra_deg"]), float(e["dec_deg"]))
+        if other := min((e for e in near if e["ref_number"] != entry["ref_number"] and e["stdmag"] and float(e["stdmag"]) < 90), key=off, default=None):
+            say("from the star to the nearest other star of the catalogue, looking up to 120 arcseconds away", off(other), "arcseconds", "Harvard's catalogue")
+            say("brightness of that other star, in blue light", float(other["stdmag"]), "magnitude", "Harvard's catalogue")
+    if not seen:
+        return out
+    say("good measurements of the star on the plates", seen["good"], "plates", glass)
+    say("the first of them", when(seen["first"]), "year", glass)
+    say("the last of them", when(seen["last"]), "year", glass)
+    say("usual brightness of the star on the plates, in blue light", seen["usual"], "magnitude", glass)
+    say("times that the star left its usual brightness on two or more nights", seen["events"], "times", "stars/hunt.py")
+    say("this time: the first plate", when(seen["start"]), "year", glass)
+    say("this time: from the first plate to the last", seen["end"] - seen["start"], "days", glass)
+    say("this time: nights with a plate away from the usual", seen["nights"], "nights", glass)
+    say("this time: plates where the star does not show up", seen["missing"], "plates", glass)
+    say("this time: change from the usual, where below zero is brighter", seen["size"] if seen["kind"] == "fade" else -seen["size"], "magnitudes", glass)
+    say("ordinary stars nearby whose brightness on the same plates was compared", seen["others"], "stars", "stars/hunt.py")
+    for k, s in enumerate(seen["looks"], 1):
+        for which, plate, jd, mag, limit in ((f"photo {k}", s["plate"], s["jd"], s["mag"], s["limit"]), (f"normal photo beside photo {k}", s["against"], s["jd_against"], s["mag_against"], s["limit_against"])):
+            source = f"plate {plate}, https://starglass.cfa.harvard.edu/plate/{plate}"
+            say(f"{which}: when it was taken", when(jd), "year", source)
+            say(f"{which}: brightness of the star", mag, "magnitude", source) if math.isfinite(mag) else say(f"{which}: images of the star in the measurements", 0, "images", source)
+            say(f"{which}: faintest star that it shows there", limit, "magnitude", source)
+        pair = f"plates {s['plate']} and {s['against']}, measured by stars/search.py"
+        if not s["answer"]:
+            if s["grew"] < MISSING:
+                say(f"photo {k}: times that the star changed more than the typical star of the field", s["grew"], "times", pair)
+            say(f"photo {k}: the most that any other clear star of the field changed the same way, against the typical one", s["next"], "times", pair)
+    say("photos opened that could not be compared with a normal one", sum(bool(s["answer"]) for s in seen["looks"]), "photos", "stars/search.py")
+    return out
+
+
+def about(star: dict, entry: dict | None) -> list[str]:
+    """How a paper may write the name of the star. It is in no list of variable stars, so it has only names made of its place."""
+    name = (entry or star.get("entry") or {}).get("ref_text", "").replace("_", " ").strip()
+    return [star["oid"], *([name, name.split()[-1]] if " " in name else [name] if name else [])]
+
+
 def again(name: str, folder: Path, to: Path) -> str:
-    """Everything of one lead is downloaded and measured once more, from nothing."""
-    s = json.loads((folder / "search.json").read_text(encoding="utf8"))["leads"][name]
-    kept = api.CACHE
-    with tempfile.TemporaryDirectory(dir=to if to.exists() else None) as empty:
+    """Everything of one lead is downloaded and measured once more, from nothing: the alerts, the list of known stars and the plates."""
+    old = json.loads((folder / "search.json").read_text(encoding="utf8"))["leads"].get(name)
+    if old is None:
+        raise LookupError(f"{name} is not a lead of this search")
+    alerts, night_of = history(old["oid"]), lambda jd: math.floor(jd + 0.5)  # the day in UTC
+    star = next(iter(moved([r for r in alerts if night_of(r["i:jd"]) == night_of(old["jd"])])), None)
+    if star is None:
+        raise LookupError("Fink did not send the alert of this lead")
+    kept, seen = api.CACHE, None
+    to.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=to) as empty:
         api.CACHE = Path(empty)
         try:
-            entry, _ = place(s, api.catalog(s["ra"], s["dec"], 120))
-            seen = judge(entry)["lead"] if entry else None
+            near = api.catalog(star["ra"], star["dec"], 120)
+            entry, why = place(star, near)
+            if entry:
+                seen = judge(entry)["lead"]
         finally:
             api.CACHE = kept
-    to.mkdir(parents=True, exist_ok=True)
-    (to / "again.json").write_text(json.dumps({"id": name, "numbers": numbers(s, seen) if seen else {}, "rings": bool(seen)}, indent=2) + "\n", encoding="utf8")
-    return f"{name}: {'the same clue' if seen else 'the clue did not come back'}"
+    if not why:
+        why = "the plates do not show it again" if not seen else "it is in VSX now" if listed([star]) else "" if sure(star, alerts) else "no second alert this week"
+    body = {"id": name, "passes": not why, "numbers": numbers(star, seen) if seen else {"change_this_week": star["step"], "ra": star["ra"], "dec": star["dec"]},
+            "data": facts(star, alerts, entry, near, seen), "about": about(old | star, entry)} | ({"why": why} if why else {})
+    (to / "again.json").write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
+    return f"{name}: {why or 'the same clue'}"
 
 
 def main() -> int:

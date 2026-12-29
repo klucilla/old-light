@@ -37,6 +37,18 @@ class Outbox(unittest.TestCase):
         for wrong in (letter(missing=""), letter(depends=""), letter(waits=""), letter("sent", sent=""), letter(sent="2026-12-27"), letter("lost"), letter(claims=["stars-x", "stars-y"])):
             self.assertEqual(len(outbox.problems([find()], [wrong])), 1, wrong)
 
+    def test_a_message_that_waits_ends_with_who_he_is_and_says_what_each_one_did(self):
+        good = "**Text:**\n\nAn AI made this.\n\n" + "  \n".join(outbox.END) + "\n"
+        ready = letter("ready", text=good, checked="as fotos")
+        self.assertEqual(outbox.problems([find()], [ready]), [])
+        for wrong, said in (({"text": good.replace(outbox.END[3], "")}, "four lines"), ({"text": good.replace("An AI", "We")}, "what the AI did"), ({"checked": ""}, "what the owner checked")):
+            self.assertIn(said, outbox.ending({**ready, **wrong})[0])
+        self.assertIn("published version", outbox.ending({**ready, "claims": []})[0])
+        self.assertEqual(outbox.ending({**ready, "claims": [], "text": good + "This is not in the published version yet."}), [])
+        self.assertEqual(outbox.ending(letter("checking", text=good)), [], "nobody says what he checked before he does")
+        self.assertEqual(outbox.ending(letter("sent", text="the old end")), [], "the ones that went out do not change")
+        self.assertEqual(outbox.ending(letter("checking", text="**On hold, and not written.**")), [])
+
     def test_the_line_says_where_each_place_stands(self):
         rows = {"who": "Exoplanet.eu", "rows": "4", "of": "7"}
         self.assertEqual(outbox.lines(find(by=[rows]), [letter("corrected")]), [("Exoplanet.eu", "enviado em 27/12/2026, ele já corrigiu 4 das 7 linhas do achado", "a correção do resto", "Exoplanet.eu")])

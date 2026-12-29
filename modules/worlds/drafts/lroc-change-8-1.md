@@ -2,6 +2,7 @@
 to: LROC team
 state: ready
 claims: []
+checked: 'em 29/12/2026, as fotos de antes e depois, 2012 com 2016 e 2012 com 2018: vê a mesma mudança. Não conferiu as medidas'
 about: 'uma mudança no chão da Lua, entre 2013 e 2016'
 doubt: 'A equipe pode já conhecer: a lista completa dela não é pública.'
 ---
@@ -40,8 +41,17 @@ Where it falls in the CDR files, counting columns and lines from zero, good to a
 | M1523660034R | 2026-01-21 | 67 | 2344 | 1895 | there |
 | M1531825002L | 2026-04-26 | 18 | 2955 | 47245 | there |
 
-An AI made this comparison, and no person has checked it yet. The method, the measurements and what could be wrong are at https://github.com/klucilla/old-light/blob/main/modules/worlds/hunts/change-8-1.md
+An AI found this change and made the measurements. The owner of the project compared the before and after images and sees the same change. He is not a lunar scientist, and no specialist has checked it yet.
+
+The before and after images, the measurements and what could be wrong are at https://github.com/klucilla/old-light/blob/main/modules/worlds/hunts/change-8-1.md
+
+This change is not in the published version of the project (v2026.12) yet.
 
 Thank you for keeping these images open to everyone.
+
+Klauber Johanes Lucilla  
+ORCID https://orcid.org/0009-0002-4519-5457  
+https://oldlight.refute.science/  
+https://doi.org/10.5281/zenodo.25760119
 
 **Checked on 29 December 2026, the second time after 16:30:** the days, the incidence angles and the list of images against the archive's table, asked again; the position, which the first version gave as 15.93 S, 73.07 E, rounded so much that one image was 340 m away; the address of the form; the columns, the lines, the ring and the circles against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.

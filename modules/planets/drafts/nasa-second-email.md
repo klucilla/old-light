@@ -48,4 +48,11 @@ Thank you for the archive. We compared the values in the table pscomppars of 27 
 
 We may have misread a definition. If so, we would like to know and will correct our notes.
 
-These checks were made with the help of an AI assistant (Claude). No other person has reviewed them yet.
+An AI assistant (Claude) made these checks. No specialist has checked them yet.
+
+Thank you,
+
+Klauber Johanes Lucilla  
+ORCID https://orcid.org/0009-0002-4519-5457  
+https://oldlight.refute.science/  
+https://doi.org/10.5281/zenodo.25760119

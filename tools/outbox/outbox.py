@@ -16,6 +16,8 @@ ROOT = Path(__file__).parents[2]
 PAGE = ROOT / "docs" / "outbox.md"
 STATES = ("checking", "ready", "sent", "answered", "corrected")
 GONE = ("sent", "answered", "corrected")
+# How every new message ends, by the owner's order of 29 December 2026: who he is, the site and the permanent address of the project.
+END = ("Klauber Johanes Lucilla", "ORCID https://orcid.org/0009-0002-4519-5457", "https://oldlight.refute.science/", "https://doi.org/10.5281/zenodo.25760119")
 
 
 def fields(text: str) -> dict[str, str]:
@@ -29,8 +31,9 @@ def messages(root: Path = ROOT) -> list[dict]:
     for f in sorted(root.glob("modules/*/drafts/*.md")):
         head = fields(f.read_text("utf8"))
         if head:
-            title = re.search(r"^# (.+)$", f.read_text("utf8"), re.M)
-            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "part": re.findall(r"[\w-]+", head.get("part", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem})
+            text = f.read_text("utf8")
+            title = re.search(r"^# (.+)$", text, re.M)
+            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "part": re.findall(r"[\w-]+", head.get("part", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem, "text": text})
     return out
 
 
@@ -80,6 +83,23 @@ def lines(finding: dict, post: list[dict]) -> list[tuple[str, str, str, str]]:
     return out
 
 
+def ending(m: dict) -> list[str]:
+    """What is missing at the end of a message that still waits. The ones that went out do not change, and one with no text yet has no end."""
+    text = m.get("text", "")
+    if m.get("state") in GONE or not text or "and not written" in text:
+        return []
+    out = []
+    if not re.search(r" *\r?\n".join(map(re.escape, END)), text):
+        out.append("it has to end with the four lines of END, in tools/outbox/outbox.py")
+    if not re.search(r"\bAn AI\b", text):
+        out.append("say what the AI did")
+    if m["state"] == "ready" and not m.get("checked"):
+        out.append("say in `checked` what the owner checked, after he says it")
+    if not m["claims"] and "not in the published version" not in text:
+        out.append("say that this is not in the published version of the project yet")
+    return out
+
+
 def problems(all_findings: list[dict], post: list[dict]) -> list[str]:
     out = []
     known = {f["id"] for f in all_findings}
@@ -93,6 +113,7 @@ def problems(all_findings: list[dict], post: list[dict]) -> list[str]:
         if m.get("state") == "checking" and not (m.get("missing") and m.get("depends") and m.get("waits")):
             out.append(f"{m['file']}: say what is missing, who it depends on, and why it waits, for the page")
         out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] + m.get("part", []) if c not in known]
+        out += [f"{m['file']}: {w}" for w in ending(m)]
     for to in {m["to"] for m in post}:
         if len([m for m in post if m["to"] == to and m["state"] == "ready"]) > 1:
             out.append(f"{to}: two messages are ready, and only one goes out at a time")

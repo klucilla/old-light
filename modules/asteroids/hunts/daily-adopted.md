@@ -183,6 +183,9 @@ network is fine, it does not look like a block, the archive ignores a request fo
 - The list of the 36 photos is now in the repository, `daily-adopted-example.csv`, rounded like the one of the queue, so anybody can repeat this. The first run used the numbers before rounding. With the old copies of the disk the rounded list gives 26.44 where the first run gave 26.43, and we saw
   that before this run began.
 - **What it no longer shows:** that the archive gives a whole piece in one go. That is about time, and point 3 is about it.
+- **Corrected on the same day, after the 28 photos of the fast nights were asked for and before anything was measured with them: the 36 are 35 photos and one that the archive does not have.** The list of the archive names `20180818367419`, of 18 August 2018, but there is no such photo. It said so on
+  27 December, in the first run, and again now, and each time it did send another photo that we know it has. We wrote "36 of 36, equal byte for byte" for the first run, and "27 of 36" for the one that stopped: each of the two counted this empty answer as a photo. They were 35 photos and 26. The numbers of the measure do
+  not change, because it already said that 35 photos count. So the second run is whole with **35 photos downloaded again and the same answer for the other one**, with its hour in the table. If the archive ever sends it, the two measures no longer have the same photos, and that is "did not match".
 
 **2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.
 

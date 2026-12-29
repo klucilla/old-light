@@ -17,11 +17,16 @@ def folder(tmp_path, monkeypatch):
     return tmp_path
 
 
+GONE = "20180818367419"  # in the list, and the archive does not have it
+
+
 def archive(asked, silent=()):
     def get(url):
         name = next(n for n in NAMES if n in url)
         asked.append(name)
-        return (b"", "no answer") if name[:8] in silent else (f"photo {name}".encode(), proof.CAME)
+        if name == GONE:
+            return b"", proof.NONE
+        return (b"", proof.SILENT) if name[:8] in silent else (f"photo {name}".encode(), proof.CAME)
 
     return get
 
@@ -82,6 +87,23 @@ def test_a_photo_that_changed_on_the_disk_or_came_before_the_rule_is_not_here(fo
     assert proof.measure() == 3
     disk.SUMS.clear()
     assert go(more, days=1) == 0 and sorted(more) == sorted([NAMES[5], NAMES[9]])
+
+
+def test_a_photo_that_the_archive_does_not_have_is_an_answer_and_not_a_silence(folder, monkeypatch, capsys):
+    asked, seen = [], {}
+    assert go(asked) == 0
+    assert "35 photos are here, and 1 that the archive does not have, of 36" in capsys.readouterr().out
+    assert not (proof.KEPT / f"{GONE}.fits").exists()
+
+    def packed(line, listed, q, get):
+        seen.update({x["filefracday"]: get(proof.adopt.address(x, x["ra"], x["dec"])) for x in listed})
+        return line["days"], search.piece(line, q)
+
+    monkeypatch.setattr(search, "packed", packed)
+    assert proof.measure() == 0
+    assert seen.pop(GONE) == b"" and all(data == f"photo {name}".encode() for name, data in seen.items()) and len(seen) == 35
+    monkeypatch.setattr(search, "packed", lambda *a: (packed(*a)[0][1:], packed(*a)[1]))
+    assert proof.measure() == 4  # not the same photos
 
 
 def test_after_the_last_day_nobody_asks(folder):

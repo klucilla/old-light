@@ -4,7 +4,7 @@
     uv run --locked python -X utf8 -m asteroids.proof measure    with the 36 here: do the two measures match? Asks the archive for nothing
 
 Only 2018 RM2, which is public: it is the example of the page. Nothing of the queue goes through here. `ask` may be stopped and started again: a photo
-that was asked for today is not asked for again, and the ones that came stay. It ends with 0 when the 36 are here, 3 when some are missing and 4 when the two measures do not match.
+that was asked for today is not asked for again, and the ones that came stay. It ends with 0 when there is an answer for the 36, 3 when some are missing and 4 when the two measures do not match.
 """
 
 import csv
@@ -24,7 +24,7 @@ FIELDS = ("photo", "asked", "seconds", "result", "bytes", "sha256")
 RULE_AT = "2026-12-29T21:29:40Z"  # when the rule was committed. A photo that came before does not count
 LAST = dt.date(2027, 1, 11)
 IN_A_ROW = 3  # photos with no answer, one after the other: the day is over
-CAME = "came"
+CAME, NONE, SILENT = "came", "the archive says that it has no such photo", "no answer"
 
 
 def slow(night: str) -> int:
@@ -49,22 +49,29 @@ def note(row: dict) -> None:
 
 
 def here(rows: list[dict]) -> dict[str, dict]:
-    """The photos that came, whose file is on the disk with the sum of the table."""
+    """The photos that came, whose file is on the disk with the sum of the table, and the ones that the archive says it does not have."""
     good = {}
     for r in rows:
+        if r["result"] == NONE and r["asked"] >= RULE_AT:
+            good[r["photo"]] = r
         file = KEPT / f"{r['photo']}.fits"
         if r["result"] == CAME and r["asked"] >= RULE_AT and file.exists() and hashlib.sha256(disk(file)).hexdigest() == r["sha256"]:
             good[r["photo"]] = r
     return good
 
 
+def count(good: dict[str, dict]) -> str:
+    came = sum(r["result"] == CAME for r in good.values())
+    return f"{came} photos are here, and {len(good) - came} that the archive does not have"
+
+
 def one(url: str, clock=time.monotonic) -> tuple[bytes, str]:
     """One photo, or in few words why it did not come."""
     try:
         data = search.download(url, clock=clock)
-        return (data, CAME) if data else (b"", "the archive says that it has no such photo")
+        return (data, CAME) if data else (b"", NONE)
     except search.Silent:
-        return b"", "no answer"
+        return b"", SILENT
 
 
 def ask(now=lambda: dt.datetime.now(dt.UTC), get=one, clock=time.monotonic) -> int:
@@ -79,10 +86,10 @@ def ask(now=lambda: dt.datetime.now(dt.UTC), get=one, clock=time.monotonic) -> i
     missing = [x for x in listed if x["filefracday"] not in good and x["filefracday"] not in {r["photo"] for r in today}]
     # the ones that did not come before go after the others of the same kind, so that they never hold them
     missing.sort(key=lambda x: (slow(x["filefracday"][:8]), tries.get(x["filefracday"], 0), x["filefracday"]))
-    silent = [r["result"] != CAME for r in today][-IN_A_ROW:]
+    silent = [r["result"] == SILENT for r in today][-IN_A_ROW:]
     for x in missing:
         if len(silent) == IN_A_ROW and all(silent):
-            print(f"{IN_A_ROW} photos in a row did not come: the day is over")
+            print(f"{IN_A_ROW} photos in a row with no answer: the day is over")
             break
         name, at, begin = x["filefracday"], now(), clock()
         data, result = get(adopt.address(x, x["ra"], x["dec"]))
@@ -91,11 +98,13 @@ def ask(now=lambda: dt.datetime.now(dt.UTC), get=one, clock=time.monotonic) -> i
             part = KEPT / f"{name}.part"
             part.write_bytes(data)
             part.replace(KEPT / f"{name}.fits")
-            good[name] = {}
-        note({"photo": name, "asked": f"{at:%Y-%m-%dT%H:%M:%SZ}", "seconds": f"{took:.1f}", "result": result, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest() if data else ""})
-        silent = [*silent, not data][-IN_A_ROW:]
+        row = {"photo": name, "asked": f"{at:%Y-%m-%dT%H:%M:%SZ}", "seconds": f"{took:.1f}", "result": result, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest() if data else ""}
+        note(row)
+        if result != SILENT:
+            good[name] = row
+        silent = [*silent, result == SILENT][-IN_A_ROW:]
         print(f"{at.astimezone():%H:%M:%S} {name}: {result}, {took:.0f} s", flush=True)
-    print(f"{len(good)} of {len(listed)} photos are here")
+    print(f"{count(good)}, of {len(listed)}")
     return 0 if len(good) == len(listed) else 3
 
 
@@ -103,11 +112,11 @@ def measure() -> int:
     q, listed = search.queue(), search.wanted(NAME, LIST)
     line, good = q["example"], here(table())
     if len(good) < len(listed):
-        print(f"{len(good)} of {len(listed)} photos are here, so there is nothing to measure yet")
+        print(f"{count(good)}, of {len(listed)}. There is nothing to measure yet")
         return 3
-    files = {adopt.address(x, x["ra"], x["dec"]): KEPT / f"{x['filefracday']}.fits" for x in listed}
+    files = {adopt.address(x, x["ra"], x["dec"]): KEPT / f"{x['filefracday']}.fits" for x in listed if good[x["filefracday"]]["result"] == CAME}
     first = search.measure(search.piece(line, q))[0]
-    days, p = search.packed(line, listed, q, lambda url: disk(files[url]))
+    days, p = search.packed(line, listed, q, lambda url: disk(files[url]) if url in files else b"")
     second = search.measure(p)[0] if p else None
     for what, m in (("the files of the site", first), ("the photos downloaded again", second)):
         if m:

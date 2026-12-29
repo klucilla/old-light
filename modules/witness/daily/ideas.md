@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 26 stories ready and the 30 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 32 stories ready and 22 more, out of the 27 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -39,12 +39,18 @@ The archive needs 60: 6 fixed examples, 26 stories ready and the 30 below. No id
 | far-from-home | crash-of-stars | Quem jogou esta luz para tão longe de casa? |
 | four-corners | one-light-many-times | Quem fez quatro cópias da mesma luz? |
 | lucky-telescope | caught-by-chance | O que passou na frente do telescópio? |
+| swan-map | crash-of-stars | O que era a estrela nova deste mapa antigo? |
+| lost-in-the-crowd | photo-that-waited | Uma estrela que ninguém notava pode acender de repente? |
+| two-lamps | new-light-in-a-galaxy | Duas estrelas podem explodir ao mesmo tempo na mesma galáxia? |
+| who-stayed | years-after | Quem ficou sozinha depois da explosão? |
+| one-minus-the-other | photo-that-waited | Como achar numa foto o que ninguém consegue ver? |
+| five-lights | one-light-many-times | Destas cinco luzes, quantas são de verdade? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
 ## The next ones
 
-### photo-that-waited: 3 fixed and 5 to do
+### photo-that-waited: 3 fixed, 2 ready and 3 to do, out of 5 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -62,14 +68,13 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
-### one-light-many-times: 1 fixed, 4 ready and 2 to do
+### one-light-many-times: 1 fixed, 5 ready and 1 to do
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
-| five-stars | Destas cinco luzes, quantas são de verdade? | A quasar in five copies, Hubble heic0606, seen in the search |
 
 ### star-before-the-blast: 5 ready and 3 to do
 
@@ -79,7 +84,7 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
-### years-after: 1 ready and 5 to do
+### years-after: 2 ready and 4 to do
 
 Light echoes, and the clouds that old explosions left, are in the list of Stars.
 
@@ -87,7 +92,6 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | --- | --- | --- |
 | hidden-heart | O que ficou escondido no meio desta explosão? | SN 1987A, Webb weic2404a, seen. It may not show the same photo as `necklace-of-light` |
 | dust-maker | Uma explosão pode fazer poeira? | SN 2004et and SN 2017eaw, Webb dustysupernovae1, seen |
-| who-stayed | Quem ficou sozinha depois da explosão? | The companion of SN 1993J, Hubble, to look for |
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
@@ -99,14 +103,13 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 
-### crash-of-stars: 3 ready and 2 to do
+### crash-of-stars: 4 ready and 1 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
-| two-into-one | Duas estrelas podem virar uma só? | V1309 Scorpii, to look for |
 
-### new-light-in-a-galaxy: 4 ready and 4 to do
+### new-light-in-a-galaxy: 5 ready and 3 to do, out of 4 ideas
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 

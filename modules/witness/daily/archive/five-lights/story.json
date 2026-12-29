@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2005-12",
+   "phrase": {
+    "en": "A crowd of galaxies. In the middle, something repeats.",
+    "pt": "Uma multidão de galáxias. No meio, alguma coisa se repete."
+   },
+   "alt": {
+    "en": "Dozens of orange and white galaxies on a black sky. Near the middle there are blue lights with spikes.",
+    "pt": "Dezenas de galáxias alaranjadas e brancas num céu preto. Perto do meio há luzes azuis com pontas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0606a/",
+    "credit": "European Space Agency, NASA, Keren Sharon (Tel-Aviv University) and Eran Ofek (CalTech) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2005-12",
+   "phrase": {
+    "en": "Four blue lights with spikes. The four are the same one.",
+    "pt": "Quatro luzes azuis com pontas. As quatro são a mesma."
+   },
+   "alt": {
+    "en": "Four blue-white lights with spikes around a big orange galaxy.",
+    "pt": "Quatro luzes branco-azuladas, com pontas, em volta de uma galáxia grande e alaranjada."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0606a/",
+    "credit": "European Space Agency, NASA, Keren Sharon (Tel-Aviv University) and Eran Ofek (CalTech) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2005-12",
+   "phrase": {
+    "en": "And the fifth? Here: the bluish point beside the heart.",
+    "pt": "E a quinta? Aqui: o ponto azulado ao lado do coração."
+   },
+   "alt": {
+    "en": "An orange galaxy seen from close. A bluish point shines just to the right of its center.",
+    "pt": "Uma galáxia alaranjada vista de perto. Um ponto azulado brilha logo à direita do centro."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic0606a/",
+    "credit": "European Space Agency, NASA, Keren Sharon (Tel-Aviv University) and Eran Ofek (CalTech) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Of these five lights, how many are real?",
+  "pt": "Destas cinco luzes, quantas são de verdade?"
+ },
+ "how": [
+  {
+   "en": "Only one. Far behind these galaxies there is a very bright light: the heart of another galaxy, where a black hole is swallowing gas. The weight of the galaxies in front bends its light, like a lens, and it gets here by five different ways.",
+   "pt": "Só uma. Muito atrás destas galáxias há uma luz fortíssima: o coração de outra galáxia, onde um buraco negro engole gás. O peso das galáxias da frente entorta essa luz, como uma lente, e ela chega aqui por cinco caminhos diferentes."
+  },
+  {
+   "en": "Four copies were already known. The fifth is almost always too weak and lost in the glow of the galaxy in front. Here the Hubble telescope managed to separate it, just to the right of the center.",
+   "pt": "Quatro cópias já eram conhecidas. A quinta quase sempre é fraca demais e se perde no brilho da galáxia da frente. Aqui o telescópio Hubble conseguiu separá-la, logo à direita do centro."
+  },
+  {
+   "en": "The light in the back is 10 billion light-years away, and the galaxies in front, 7 billion. And there was a surprise: when they compared this photo with one from a year before, the researchers found a star that had exploded in one of the galaxies.",
+   "pt": "A luz de trás está a 10 bilhões de anos-luz, e as galáxias da frente, a 7 bilhões. E houve uma surpresa: ao comparar esta foto com outra de um ano antes, os pesquisadores acharam uma estrela que tinha explodido numa das galáxias."
+  },
+  {
+   "en": "The three are pieces of one photo, made on purpose to study this lens, which is called SDSS J1004+4112. The page does not give the day: in the public archive, one of its colors exists only in photos of December 2005. We cut the last two, and enlarged the last one.",
+   "pt": "As três são pedaços de uma foto só, feita de propósito para estudar esta lente, que se chama SDSS J1004+4112. A página não diz o dia: no arquivo público, uma das cores dela só existe em fotos de dezembro de 2005. Nós cortamos as duas últimas e aumentamos a última."
+  }
+ ]
+}

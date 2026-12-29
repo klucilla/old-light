@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "years-after",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2002",
+   "phrase": {
+    "en": "A star is exploding here. It was not alone.",
+    "pt": "Uma estrela está explodindo aqui. Ela não estava sozinha."
+   },
+   "alt": {
+    "en": "A big white dot on a dark sky with faint bluish points.",
+    "pt": "Um ponto branco e grande num céu escuro com pontinhos azulados."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1820a/",
+    "credit": "NASA, ESA, S. Ryder (Australian Astronomical Observatory), and O. Fox (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2004",
+   "phrase": {
+    "en": "Two years later, the great light in the square is gone.",
+    "pt": "Dois anos depois, a luz forte do quadrado sumiu."
+   },
+   "alt": {
+    "en": "Small faint blue and red points. A white square marks an almost empty place.",
+    "pt": "Pontos fracos, azuis e vermelhos. Um quadrado branco marca um lugar quase vazio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1820a/",
+    "credit": "NASA, ESA, S. Ryder (Australian Astronomical Observatory), and O. Fox (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2016",
+   "phrase": {
+    "en": "With the light gone, the one that stayed showed up.",
+    "pt": "Com a luz apagada, apareceu quem ficou."
+   },
+   "alt": {
+    "en": "An arrow points to a small blue dot between two bright ones.",
+    "pt": "Uma seta aponta para um pontinho azul entre dois pontos brilhantes."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/opo1820a/",
+    "credit": "NASA, ESA, S. Ryder (Australian Astronomical Observatory), and O. Fox (STScI) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who was left alone after the explosion?",
+  "pt": "Quem ficou sozinha depois da explosão?"
+ },
+ "how": [
+  {
+   "en": "The companion. They were two stars, one turning around the other, about once a year. One exploded. The other survived, and was hidden by the light of the explosion for years.",
+   "pt": "A companheira. Eram duas estrelas, uma girando em volta da outra, mais ou menos uma volta por ano. Uma explodiu. A outra sobreviveu, e ficou anos escondida pela luz da explosão."
+  },
+  {
+   "en": "It was not innocent. Long before the explosion, it had stolen almost all the hydrogen of its neighbor, and that is what left the neighbor unstable.",
+   "pt": "Ela não era inocente. Muito antes da explosão, ela tinha roubado quase todo o hidrogênio da vizinha, e foi isso que deixou a vizinha instável."
+  },
+  {
+   "en": "The astronomers wrote down the exact place in 2002, looked again in 2004, and waited. In 2016 the Hubble telescope found the small blue dot. NASA says that it was the first photo of a star that survived the explosion of its companion.",
+   "pt": "Os astrônomos anotaram o lugar exato em 2002, olharam de novo em 2004 e esperaram. Em 2016 o telescópio Hubble achou o pontinho azul. A NASA diz que foi a primeira foto de uma estrela que sobreviveu à explosão da companheira."
+  },
+  {
+   "en": "The explosion is SN 2001ig, 40 million light-years away. The three photos are from three telescopes, in Chile and in space, and were made on purpose. The last one is a close-up of the square, in ultraviolet, a light that our eyes do not see. The words, the lines and the arrow come from the original.",
+   "pt": "A explosão é a SN 2001ig, a 40 milhões de anos-luz. As três fotos são de três telescópios, no Chile e no espaço, e foram feitas de propósito. A última é o quadrado visto de perto, em ultravioleta, uma luz que os nossos olhos não veem. As palavras, os traços e a seta já vêm no original."
+  }
+ ]
+}

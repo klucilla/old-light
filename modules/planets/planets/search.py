@@ -38,6 +38,7 @@ ORDER = tuple(CATALOGS)
 WHOLE = 0.95  # a shorter file is a broken download
 FLOOR = {"NASA": 6000, "EU": 7500, "OEC": 4500}  # planets, on the first day
 MOST = 5  # leads in one day
+NAMES = 12  # of one planet, for the check
 ASK = 20  # shapes in one day before NASA is asked for a paper. In 90 days of changed rows there were 2
 SIMPLE = r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}"  # the only addresses that the robot takes
 
@@ -378,14 +379,79 @@ NOUNS = {
 
 def words(lead: Lead) -> dict[str, str]:
     en, pt = NOUNS[lead.check]
-    n = f"{lead.times:,.0f}" if lead.times < 1e6 else ""
-    times_en, times_pt = (f"about {n} times", f"cerca de {n.replace(',', '.')} vezes") if n else ("more than a million times", "mais de um milhão de vezes")
+    n = (f"{lead.times:.1f}" if lead.times < 9.5 else f"{lead.times:,.0f}") if lead.times < 1e6 else ""
+    times_en, times_pt = (f"about {n} times", f"cerca de {n.translate(str.maketrans(',.', '.,'))} vezes") if n else ("more than a million times", "mais de um milhão de vezes")
+    if lead.check == "too-dense":  # what these two compare with is not another number of the row
+        return {"en": f"In a world list, the weight and the size of a planet make it {times_en} as dense as a ball of iron of the same weight.", "pt": f"Em uma lista mundial, o peso e o tamanho de um planeta dão {times_pt} a densidade de uma bola de ferro do mesmo peso."}
+    if lead.check == "too-light":
+        return {"en": f"In a world list, the weight and the size of a planet make it {times_en} less dense than the puffiest planets that we know.", "pt": f"Em uma lista mundial, o peso e o tamanho de um planeta dão uma densidade {times_pt} menor que a dos planetas mais fofos que conhecemos."}
     return {
         "unit": {"en": f"Two world lists disagree by {times_en} on the {en} of the same planet.", "pt": f"Duas listas mundiais discordam em {times_pt} sobre {pt} do mesmo planeta."},
         "digit": {"en": f"Two world lists give the {en} of the same planet with one digit of difference.", "pt": f"Duas listas mundiais dão {pt} do mesmo planeta com um algarismo de diferença."},
         "neighbour": {"en": f"In a world list, the {en} of a planet does not fit, and one of its numbers is the same as its neighbour's.", "pt": f"Em uma lista mundial, {pt} de um planeta não encaixa, e um dos números dele é igual ao do vizinho."},
         "far": {"en": f"In a world list, the {en} of a planet is {times_en} away from what its other numbers give.", "pt": f"Em uma lista mundial, {pt} de um planeta está a {times_pt} do que os outros números dele dão."},
     }[lead.shape]  # fmt: skip
+
+
+SAID = {
+    "teq": ("temperature of the planet", "K"), "radius_earth": ("size of the planet", "Earth radii"), "radius": ("size of the planet", "Jupiter radii"),
+    "mass_earth": ("mass of the planet", "Earth masses"), "anymass": ("mass of the planet", "Jupiter masses"), "mass": ("mass of the planet", "Jupiter masses"),
+    "msini": ("mass of the planet × sin of the inclination", "Jupiter masses"), "density": ("density of the planet", "g/cm³"),
+    "logg": ("gravity of the planet", "log10 of cm/s²"), "a": ("orbit", "au"), "a_stars": ("orbit", "radii of the star"), "angle": ("orbit, as seen from here", "arcseconds"),
+    "k": ("speed of the star, pulled by the planet", "m/s"), "period": ("period", "days"), "e": ("eccentricity", ""), "inc": ("inclination", "degrees"),
+    "ratio": ("size of the planet / size of the star", ""), "st_teff": ("temperature of the star", "K"), "st_rad": ("size of the star", "Suns"),
+    "st_mass": ("mass of the star", "Suns"), "dist": ("distance from us", "parsecs"), "plx": ("parallax", "milliarcseconds"),
+}  # fmt: skip
+SUMS = {  # check: what it compares, the unit, and how the expected value is worked out
+    "temperature": ("temperature of the planet", "K", "temperature of the star × √(size of the star / (2 × orbit)), with the orbit from Kepler's third law"),
+    "size": ("size of the planet", "Earth radii", "size of the star × the ratio of the two sizes"),
+    "size-units": ("size of the planet", "Earth radii", "the size in Jupiter radii × 11.209"),
+    "mass-units": ("mass of the planet", "Earth masses", "the mass in Jupiter masses × 317.83"),
+    "mass": ("mass of the planet × sin of the inclination", "Jupiter masses", "the speed and the mass of the star, the period and the eccentricity"),
+    "density": ("density of the planet", "g/cm³", "the mass and the size of the planet"),
+    "gravity": ("gravity of the planet", "cm/s²", "the mass and the size of the planet"),
+    "orbit": ("orbit", "au", "Kepler's third law, with the mass of the star and the period"),
+    "orbit-in-stars": ("orbit", "radii of the star", "Kepler's third law, with the mass of the star and the period, divided by the size of the star"),
+    "distance": ("distance from us", "parsecs", "1000 / parallax"),
+    "angle": ("orbit, as seen from here", "arcseconds", "the orbit / the distance from us"),
+    "too-dense": ("density of the planet", "g/cm³", "a ball of iron with the mass of the planet"),
+    "too-light": ("density of the planet", "g/cm³", "the lowest density that the rule takes"),
+}
+
+
+def data(lead: Lead, sky: Sky) -> list[dict]:
+    """The numbers that the sum used, as the catalogs have them, and what the sum gives. Of two catalogs, the two numbers."""
+
+    def item(name: str, value: float, unit: str, source: str) -> dict:
+        return {"name": name, "value": float(f"{value:.12g}"), "unit": unit, "source": source}
+
+    out = []
+    for c, planet in lead.rows:
+        values = sky.find(c, planet).values
+        used = [n for n in SAID if (c, planet, n) in lead.uses]
+        out += [item(SAID[n][0], values[n][0], SAID[n][1], ", ".join(filter(None, (f"{CATALOGS[c]}, row of {planet}", values[n][2])))) for n in used]
+    if len(lead.rows) == 2:
+        return out
+    if lead.check == "mass":  # what `hunt.getter` takes when the row does not say
+        for n, v in (("e", 0), ("inc", 90)):
+            if n not in used and (n == "e" or "mass" in used):
+                out.append(item(SAID[n][0], v, SAID[n][1], "not in the row, taken as this"))
+    name, unit, how = SUMS[lead.check]
+    if not any(x["value"] == lead.numbers["listed"] and x["unit"] == unit for x in out):
+        out.append(item(f"{name}, from the row", lead.listed, unit, "the numbers above"))
+    return [*out, item(f"{name}, expected", lead.expected, unit, how)]
+
+
+def about(lead: Lead, sky: Sky) -> list[str]:
+    """The names of the planet and then of its star, as a paper writes them, to find the right place in a long paper."""
+    planets = [sky.find(*r) for r in lead.rows]
+    exact = [n for p in planets for n in (p.name, *p.names)]
+    letters = r"(.+?)(?: |(?<=[\dA-Z)]))\(?[A-Z]*\)?[a-z]|(.+) [B-Z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b, Gl 417 C, but not Dimidium
+    stars = [p.star for p in planets] + [m[1] or m[2] for p in planets for m in (re.fullmatch(letters, n) for n in p.names) if m]
+    once = {}
+    for n in (x for n in (*exact, *stars) for x in dict.fromkeys((n, re.sub(r"^(GJ|Gl) ", "Gliese ", n, flags=re.I)))):
+        once.setdefault(re.sub(r"[\s_\-.]+", "", n).lower(), n)
+    return [n for n in once.values() if re.search(r"[A-Za-z].*\d|\d.*[A-Za-z]|([A-Za-z].*){4}", n)][:NAMES]
 
 
 def ask_eu(planet: str) -> str:
@@ -552,7 +618,7 @@ def line(x: Lead, day: str, how: str) -> dict[str, str]:
 
 
 def again(name: str, state: Path, get: Fetch = fetch) -> dict:
-    """The same lead, from new downloads: the same names in `numbers`. `rings` says if it would still be one."""
+    """The same lead, from new downloads: the same names in `numbers`. `passes` says if it would still be one."""
     row = next((r for r in csv.DictReader((state / "known.csv").open(encoding="utf-8")) if r["id"] == name), None)
     if row is None:
         raise Down(f"{name} is not in the state")
@@ -567,16 +633,17 @@ def again(name: str, state: Path, get: Fetch = fetch) -> dict:
     checks = [lead for _, lead in every(sky) if lead and lead.id == name]
     if checks:
         lead = pick(checks)[0][0]
-        return {"id": name, "numbers": lead.numbers, "rings": not explained(lead, sky, get)}
+        return {"id": name, "passes": not explained(lead, sky, get), "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
     if len(both) == 2:
         q = next((q for q in hunt.compare([tuple(both)], sky.typical) if q.what == row["check"]), None)
-        values = q and (*q.values, strength(q.r, q.sigma))
+        values = q and (*q.values, strength(q.r, q.sigma), frozenset((p.catalog, p.name, q.what) for p in both))
     else:
         r = next((run(c, both[0], sky.typical[both[0].catalog]) for c in CHECKS if c.name == row["check"] and hunt.ready(c, both[0])), None)
-        values = r and (r.listed, r.expected, strength(r.r, r.sigma))
+        values = r and (r.listed, r.expected, strength(r.r, r.sigma), uses(r))
     if not values:
         raise Down("the number is not in the catalog any more")
-    return {"id": name, "numbers": Lead("far", row["check"], tuple(rows), "", *values).numbers, "rings": False}
+    lead = Lead("far", row["check"], tuple(rows), "", *values)
+    return {"id": name, "passes": False, "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
 
 
 def main() -> int:
@@ -596,7 +663,7 @@ def main() -> int:
         print(error)
         return 1
     (a.out / name).write_text(json.dumps(body, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
-    print(f"{body['looked']} rows looked at, {len(body['leads'])} leads" if name == "search.json" else f"{a.again}: {'still there' if body['rings'] else 'gone'}")
+    print(f"{body['looked']} rows looked at, {len(body['leads'])} leads" if name == "search.json" else f"{a.again}: {'still there' if body['passes'] else 'gone'}")
     return code
 
 

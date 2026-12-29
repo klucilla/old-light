@@ -2,6 +2,9 @@
 to: NASA Exoplanet Archive
 state: checking
 claims: [planets-solar-radii, planets-paper-tables, planets-other-line, planets-nasa-old-distance]
+missing: 'A resposta à primeira mensagem'
+depends: 'NASA Exoplanet Archive'
+waits: { en: 'we are waiting for the answers to our first messages', pt: 'esperamos a resposta às primeiras mensagens' }
 ---
 
 # Second message to the NASA Exoplanet Archive

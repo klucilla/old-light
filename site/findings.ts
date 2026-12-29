@@ -33,6 +33,8 @@ export interface Message {
   state: 'checking' | 'ready' | 'sent' | 'answered' | 'corrected';
   sent?: string | Date;
   claims: string[];
+  /** Why it has not gone out, for the page: the end of the sentence "We have not told the list yet: ...". */
+  waits?: Text;
 }
 export function readOutbox(): Message[] {
   return MODULES.flatMap((id) => {
@@ -103,12 +105,17 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
   const numbers = module === 'planets';
   if (!steps.checked) stands.push({ en: 'We have not checked it a second time yet.', pt: 'Ainda não conferimos uma segunda vez.' });
   else stands.push(numbers
-    ? { en: `We read${part(steps.checked).en || ' the numbers'} twice, in the list and in the paper.`, pt: `Lemos${part(steps.checked).pt || ' os números'} duas vezes, na lista e no artigo.` }
+    ? { en: `We checked${part(steps.checked).en || ' the numbers'} twice.`, pt: `Conferimos${part(steps.checked).pt || ' os números'} duas vezes.` }
     : { en: `We measured the photos twice.`, pt: `Medimos as fotos duas vezes.` });
 
   const letters = [...new Map(claims.flatMap(about).map((m) => [m.file, m])).values()].sort((a, b) => day(a.sent!).localeCompare(day(b.sent!)));
   if (!letters.length && claims.every(isWeak)) stands.push({ en: 'We have told nobody, because the proof is still weak.', pt: 'Não avisamos ninguém, porque a prova ainda é fraca.' });
-  else if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
+  else if (!letters.length) {
+    // The reason is the one of the outbox, so that the page never asks for a notice that has to wait
+    const why = [...new Map(outbox.filter((m) => m.state === 'checking' && m.waits && claims.some((c) => m.claims.includes(c.id))).map((m) => [m.waits!.en, m.waits!])).values()];
+    const end = (lang: 'en' | 'pt') => (why.length ? `: ${list(why.map((w) => w[lang]), lang === 'en' ? 'and' : 'e')}.` : '.');
+    stands.push({ en: `We have not told ${WHO[module].en} yet${end('en')}`, pt: `Ainda não avisamos ${WHO[module].pt}${end('pt')}` });
+  }
   else {
     const to = [...new Set(letters.map((m) => m.to))], on = dayFull(day(letters[0]!.sent!)), some = part(steps.told);
     stands.push({ en: `We told ${list(to.map((x) => called(x).en), 'and')} on ${on.en}${some.en && `, about${some.en}`}.`, pt: `Avisamos ${list(to.map((x) => called(x).pt), 'e')} em ${on.pt}${some.pt && `, sobre${some.pt}`}.` });

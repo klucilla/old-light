@@ -2,7 +2,7 @@
 to: Open Exoplanet Catalogue
 state: sent
 sent: 2026-12-27
-claims: [planets-oec-nasa-labels, planets-oec-earth-units, planets-oec-old-radii, planets-oec-star-temperature, planets-single-cells]
+claims: [planets-oec-nasa-labels, planets-oec-earth-units, planets-oec-old-radii, planets-oec-star-temperature, planets-single-cells, planets-paper-tables]
 ---
 
 # Message to the Open Exoplanet Catalogue

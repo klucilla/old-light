@@ -65,7 +65,7 @@ def lines(finding: dict, post: list[dict]) -> list[tuple[str, str, str, str]]:
         if gone:
             state.append(f"enviado em {day(min(m['sent'] for m in gone))}")
         if by and "rows" in by[0]:
-            state.append(f"corrigido em {by[0]['rows']} de {by[0]['of']}")
+            state.append(f"ele já corrigiu {by[0]['rows']} das {by[0]['of']} linhas do achado")
         elif by:
             state.append("explicado por ele em uma nota")
         for m in waiting:
@@ -89,8 +89,8 @@ def problems(all_findings: list[dict], post: list[dict]) -> list[str]:
             out.append(f"{m['file']}: it went out, and the day is missing")
         if m.get("state") not in GONE and "sent" in m:
             out.append(f"{m['file']}: it has a day of sending, and did not go out")
-        if m.get("state") == "checking" and not (m.get("missing") and m.get("depends")):
-            out.append(f"{m['file']}: say what is missing, and who it depends on")
+        if m.get("state") == "checking" and not (m.get("missing") and m.get("depends") and m.get("waits")):
+            out.append(f"{m['file']}: say what is missing, who it depends on, and why it waits, for the page")
         out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] if c not in known]
     for to in {m["to"] for m in post}:
         if len([m for m in post if m["to"] == to and m["state"] == "ready"]) > 1:

@@ -52,6 +52,7 @@ jobs:
       contents: read
     outputs:
       projects: ${{ steps.plan.outputs.projects }}
+      searches: ${{ steps.plan.outputs.searches }}
       publish: ${{ steps.plan.outputs.publish }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -128,6 +129,9 @@ jobs:
           fi
           new=$(uv run --no-project --with "$PILLOW" python tools/daily/robot.py photos --state ../state --photos ../photos --repo . --old "$old" | tail -1)
           git push -q --force origin "$new:refs/heads/daily-photos"
+      - name: Say that there are leads
+        continue-on-error: true # the stories go out all the same, and the notice is tried again
+        run: bash tools/daily/say-leads.sh ../state
       - name: The stories and the tables
         id: keep
         env:
@@ -156,3 +160,65 @@ jobs:
           elif [ -n "$number" ]; then gh issue edit "$number" --body-file ../low.md
           else gh issue create --title "$TITLE" --body-file ../low.md
           fi
+
+  # The search of each day: docs/daily-search.md. After the stories, so that a slow one never holds them.
+  search:
+    needs: [plan, publish]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.searches != '[]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # one at a time: two of them ask the same archive for photos
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.searches) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/daily/state.sh ../state
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Search
+        env:
+          PROJECT: ${{ matrix.project }}
+        run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: search-${{ matrix.project }}
+          path: ${{ runner.temp }}/result
+          include-hidden-files: true
+          retention-days: 3
+
+  keep:
+    needs: search
+    if: ${{ !cancelled() && needs.search.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Identity of the robot
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - run: bash tools/daily/state.sh ../state
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: search-*
+          path: ../results
+      - name: Check each search and keep what passed
+        run: |
+          mkdir -p ../results
+          python3 tools/daily/robot.py keep --state ../state --results ../results | tee -a "$GITHUB_STEP_SUMMARY"
+          bash tools/daily/say-leads.sh ../state || echo '::warning::the notice of the leads did not go out'
+          cd ../state
+          git add -A
+          git diff --cached --quiet && exit 0
+          git commit -q -m "The search of the day, $(date -u '+%F %H:%M') UTC"
+          git push -q origin HEAD:refs/heads/daily

@@ -24,6 +24,16 @@ def test_the_file_is_what_the_program_makes():
     assert KEY == json.loads(json.dumps(ai_key.key()))
     drawn = [c["lead"]["id"] for c in KEY["cases"]]
     assert len({i[11:] for i in drawn}) == len(drawn)  # a star comes once
+    assert sorted(c["truth"] for c in KEY["cases"]) == ["not real"] * 2 + ["real"] * 2
+
+
+def test_the_real_ones_pass_the_rule_and_the_limit_of_the_others_is_said():
+    able = ai_key.nights()
+    assert {t: {"It passes steps 1 and 2" in c["proof"] for c in able.values() if c["truth"] == t} for t in KEY["eligible"]} == {"real": {True}, "not real": {False}}
+    assert KEY["limit"] == ai_key.LIMIT and "None of the not real cases passes step 2" in KEY["limit"]
+
+
+def test_every_case_says_who_and_where():
     assert all(c["lead"]["id"] in KEY["eligible"][c["truth"]] and c["who"] == {"real": "outside", "not real": "this project"}[c["truth"]] and c["url"].startswith("https://") for c in KEY["cases"])
 
 

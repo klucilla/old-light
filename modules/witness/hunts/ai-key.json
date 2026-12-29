@@ -1,12 +1,10 @@
 {
  "seed": 20261229,
+ "limit": "None of the not real cases passes step 2 of the rule, so none of them would have reached the AI as a lead. The real ones pass steps 1 and 2. This key does not say how the AI does with a false lead that passes the whole rule: we know none.",
  "eligible": {
   "real": [
    "2020-10-05-sn2020uxz",
-   "2020-11-20-sn2020aatb",
-   "2021-01-17-sn2021ass",
-   "2024-05-12-sn2024iss",
-   "2024-11-14-sn2024abfl"
+   "2021-01-17-sn2021ass"
   ],
   "not real": [
    "2024-05-27-sn2024muv",
@@ -388,6 +386,247 @@
    "who": "outside",
    "proof": "Das et al., https://doi.org/10.1088/1538-3873/ae33f5: their public light curve, https://doi.org/10.5281/zenodo.17667990, has these photos. It passes steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
    "url": "https://doi.org/10.1088/1538-3873/ae33f5:"
+  },
+  {
+   "lead": {
+    "id": "2024-06-20-sn2024muv",
+    "numbers": {
+     "signal": 48.2,
+     "magnitude": 17.02,
+     "photos": 1,
+     "days_before_first_alert": 6.0
+    },
+    "links": [
+     "https://alerce.online/object/ZTF24aatbpbr",
+     "https://www.wis-tns.org/object/2024muv"
+    ],
+    "what": {
+     "en": "A program saw light at the place of a star that exploded, 6 days before the first ZTF alert about it.",
+     "pt": "Um programa viu luz no lugar de uma estrela que explodiu, 6 dias antes do primeiro alerta do ZTF sobre ela."
+    }
+   },
+   "again": {
+    "numbers": {
+     "signal": 48.2,
+     "magnitude": 17.02,
+     "photos": 1,
+     "days_before_first_alert": 6.0
+    },
+    "hits": [
+     {
+      "exposure": "20240620227627",
+      "pid": "2727227634515",
+      "mjd": 60481.22764,
+      "band": "g",
+      "snr": 48.2,
+      "mag": 17.02
+     }
+    ],
+    "about": [
+     "SN 2024muv",
+     "2024muv",
+     "ZTF24aatbpbr"
+    ],
+    "data": [
+     {
+      "name": "usable photos of the night",
+      "value": 1,
+      "unit": "photos",
+      "source": "counted by witness/daily.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: time after photo 1",
+      "value": 0.0,
+      "unit": "minutes",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: light at the place of the star, minus an older photo of it",
+      "value": 48.2,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 0.24,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: faintest star it could show at 5 times the noise",
+      "value": 19.5,
+      "unit": "magnitude",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: width of a star, blurred by the air",
+      "value": 2.5,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "photo 1 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
+      "value": 1.65,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20240620227627, measured by witness/hunt.py"
+     },
+     {
+      "name": "usable photos of the same place, from 395 to 365 days before the night",
+      "value": 12,
+      "unit": "photos",
+      "source": "counted by witness/daily.py"
+     },
+     {
+      "name": "a year before, photo 1, filter r: light at the place of the star, minus an older photo of it",
+      "value": 85.4,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230524247442, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 1, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.06,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230524247442, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 2, filter i: light at the place of the star, minus an older photo of it",
+      "value": 45.6,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230525190741, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 2, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.47,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230525190741, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 3, filter g: light at the place of the star, minus an older photo of it",
+      "value": 18.2,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230529302315, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 3, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.79,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230529302315, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 4, filter g: light at the place of the star, minus an older photo of it",
+      "value": 47.0,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230603193507, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 4, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.14,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230603193507, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 5, filter g: light at the place of the star, minus an older photo of it",
+      "value": 56.2,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230605193229, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 5, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.91,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230605193229, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 6, filter r: light at the place of the star, minus an older photo of it",
+      "value": 79.6,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230607183715, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 6, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.05,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230607183715, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 7, filter i: light at the place of the star, minus an older photo of it",
+      "value": 51.8,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230610189398, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 7, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.07,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230610189398, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 8, filter r: light at the place of the star, minus an older photo of it",
+      "value": 102.9,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230610250185, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 8, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 0.95,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230610250185, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 9, filter i: light at the place of the star, minus an older photo of it",
+      "value": 1.0,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230615192095, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 9, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 0.57,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230615192095, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 10, filter g: light at the place of the star, minus an older photo of it",
+      "value": 73.5,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230616232072, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 10, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.79,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230616232072, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 11, filter i: light at the place of the star, minus an older photo of it",
+      "value": 11.7,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230619187639, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 11, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 2.35,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230619187639, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 12, filter g: light at the place of the star, minus an older photo of it",
+      "value": 17.0,
+      "unit": "times the noise",
+      "source": "ZTF exposure 20230620249780, measured by witness/hunt.py"
+     },
+     {
+      "name": "a year before, photo 12, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
+      "value": 1.86,
+      "unit": "arcseconds",
+      "source": "ZTF exposure 20230620249780, measured by witness/hunt.py"
+     }
+    ]
+   },
+   "rule": "modules/witness/hunts/daily-night.md",
+   "truth": "not real",
+   "who": "this project",
+   "proof": "Hunt 1: the bright core of the galaxy does not subtract well there, and leaves a white and a black mark, already a year before the star. It does not pass steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
+   "url": "https://github.com/klucilla/old-light/blob/main/modules/witness/hunts/nearby-supernovas.md"
   },
   {
    "lead": {
@@ -866,905 +1105,6 @@
    "who": "this project",
    "proof": "Hunt 3, by eye: the core of the galaxy does not subtract well, and leaves the same white and black marks in older photos. It does not pass steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
    "url": "https://github.com/klucilla/old-light/blob/main/modules/witness/hunts/nearby-supernovas-2.md"
-  },
-  {
-   "lead": {
-    "id": "2024-05-12-sn2024iss",
-    "numbers": {
-     "signal": 137.6,
-     "magnitude": 16.83,
-     "photos": 1,
-     "days_before_first_alert": 1.02
-    },
-    "links": [
-     "https://alerce.online/object/ZTF24aankvcy",
-     "https://www.wis-tns.org/object/2024iss"
-    ],
-    "what": {
-     "en": "A program saw light at the place of a star that exploded, 2 days before the first ZTF alert about it.",
-     "pt": "Um programa viu luz no lugar de uma estrela que explodiu, 2 dias antes do primeiro alerta do ZTF sobre ela."
-    }
-   },
-   "again": {
-    "numbers": {
-     "signal": 137.6,
-     "magnitude": 16.83,
-     "photos": 1,
-     "days_before_first_alert": 1.02
-    },
-    "hits": [
-     {
-      "exposure": "20240512281597",
-      "pid": "2688281605815",
-      "mjd": 60442.28161,
-      "band": "i",
-      "snr": 137.6,
-      "mag": 16.83
-     }
-    ],
-    "about": [
-     "SN 2024iss",
-     "2024iss",
-     "ZTF24aankvcy"
-    ],
-    "data": [
-     {
-      "name": "usable photos of the night",
-      "value": 1,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: time after photo 1",
-      "value": 0.0,
-      "unit": "minutes",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: light at the place of the star, minus an older photo of it",
-      "value": 137.6,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.17,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: faintest star it could show at 5 times the noise",
-      "value": 20.4,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: width of a star, blurred by the air",
-      "value": 1.9,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter i: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 1.73,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240512281597, measured by witness/hunt.py"
-     },
-     {
-      "name": "usable photos of the same place, from 395 to 365 days before the night",
-      "value": 12,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "a year before, photo 1, filter r: light at the place of the star, minus an older photo of it",
-      "value": -0.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230415327222, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 1, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.31,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230415327222, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.2,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230416346829, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.96,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230416346829, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: light at the place of the star, minus an older photo of it",
-      "value": -1.5,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230417224722, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.99,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230417224722, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter g: light at the place of the star, minus an older photo of it",
-      "value": -1.6,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230417360498, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.92,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230417360498, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: light at the place of the star, minus an older photo of it",
-      "value": -2.6,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230418339062, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.8,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230418339062, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: light at the place of the star, minus an older photo of it",
-      "value": 1.7,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230420297326, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.77,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230420297326, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter g: light at the place of the star, minus an older photo of it",
-      "value": 0.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230422290567, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.97,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230422290567, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230424320104, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.99,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230424320104, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230428427801, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.97,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230428427801, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 10, filter g: light at the place of the star, minus an older photo of it",
-      "value": -1.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230430235567, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 10, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.93,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230430235567, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 11, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.2,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230503290764, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 11, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.92,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230503290764, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 12, filter r: light at the place of the star, minus an older photo of it",
-      "value": 0.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230512438681, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 12, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.19,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230512438681, measured by witness/hunt.py"
-     }
-    ]
-   },
-   "rule": "modules/witness/hunts/daily-night.md",
-   "truth": "real",
-   "who": "outside",
-   "proof": "Yete et al. 2026, https://arxiv.org/abs/2603.20375, gives this photo. It does not pass steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
-   "url": "https://arxiv.org/abs/2603.20375"
-  },
-  {
-   "lead": {
-    "id": "2020-11-20-sn2020aatb",
-    "numbers": {
-     "signal": 30.4,
-     "magnitude": 18.53,
-     "photos": 5,
-     "days_before_first_alert": 3.02
-    },
-    "links": [
-     "https://alerce.online/object/ZTF20acrzwvx",
-     "https://www.wis-tns.org/object/2020aatb"
-    ],
-    "what": {
-     "en": "A program saw light at the place of a star that exploded, 4 days before the first ZTF alert about it.",
-     "pt": "Um programa viu luz no lugar de uma estrela que explodiu, 4 dias antes do primeiro alerta do ZTF sobre ela."
-    }
-   },
-   "again": {
-    "numbers": {
-     "signal": 30.4,
-     "magnitude": 18.53,
-     "photos": 5,
-     "days_before_first_alert": 3.02
-    },
-    "hits": [
-     {
-      "exposure": "20201120311088",
-      "pid": "1419311080815",
-      "mjd": 59173.31109,
-      "band": "r",
-      "snr": 29.1,
-      "mag": 18.55
-     },
-     {
-      "exposure": "20201120311551",
-      "pid": "1419311550815",
-      "mjd": 59173.31155,
-      "band": "r",
-      "snr": 30.4,
-      "mag": 18.53
-     },
-     {
-      "exposure": "20201120326227",
-      "pid": "1419326220815",
-      "mjd": 59173.32623,
-      "band": "g",
-      "snr": 21.8,
-      "mag": 18.72
-     },
-     {
-      "exposure": "20201120327627",
-      "pid": "1419327620815",
-      "mjd": 59173.32763,
-      "band": "g",
-      "snr": 20.3,
-      "mag": 18.61
-     },
-     {
-      "exposure": "20201120347500",
-      "pid": "1419347503615",
-      "mjd": 59173.3475,
-      "band": "g",
-      "snr": 7.2,
-      "mag": 18.63
-     }
-    ],
-    "about": [
-     "SN 2020aatb",
-     "2020aatb",
-     "ZTF20acrzwvx"
-    ],
-    "data": [
-     {
-      "name": "usable photos of the night",
-      "value": 5,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: time after photo 1",
-      "value": 0.0,
-      "unit": "minutes",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: light at the place of the star, minus an older photo of it",
-      "value": 29.1,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.17,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: faintest star it could show at 5 times the noise",
-      "value": 20.5,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: width of a star, blurred by the air",
-      "value": 2.1,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter r: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 2.62,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120311088, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: time after photo 1",
-      "value": 0.7,
-      "unit": "minutes",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: light at the place of the star, minus an older photo of it",
-      "value": 30.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.17,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: faintest star it could show at 5 times the noise",
-      "value": 20.5,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: width of a star, blurred by the air",
-      "value": 1.7,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter r: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 2.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120311551, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: time after photo 1",
-      "value": 21.8,
-      "unit": "minutes",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: light at the place of the star, minus an older photo of it",
-      "value": 21.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.29,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: faintest star it could show at 5 times the noise",
-      "value": 20.3,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: width of a star, blurred by the air",
-      "value": 2.5,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 3 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 1.97,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120326227, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: time after photo 1",
-      "value": 23.8,
-      "unit": "minutes",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: light at the place of the star, minus an older photo of it",
-      "value": 20.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.29,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: faintest star it could show at 5 times the noise",
-      "value": 20.1,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: width of a star, blurred by the air",
-      "value": 2.4,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 4 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 1.85,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120327627, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: time after photo 1",
-      "value": 52.4,
-      "unit": "minutes",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: light at the place of the star, minus an older photo of it",
-      "value": 7.2,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.29,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: faintest star it could show at 5 times the noise",
-      "value": 19.0,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: width of a star, blurred by the air",
-      "value": 1.8,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 5 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 1.6,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20201120347500, measured by witness/hunt.py"
-     },
-     {
-      "name": "usable photos of the same place, from 395 to 365 days before the night",
-      "value": 9,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "a year before, photo 1, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191022520394, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 1, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.58,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191022520394, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter g: light at the place of the star, minus an older photo of it",
-      "value": 1.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191025458634, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.81,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191025458634, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: light at the place of the star, minus an older photo of it",
-      "value": 3.2,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191028459421, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.91,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191028459421, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter r: light at the place of the star, minus an older photo of it",
-      "value": 2.7,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191028542326, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.97,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191028542326, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: light at the place of the star, minus an older photo of it",
-      "value": 0.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191031418426, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.95,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191031418426, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: light at the place of the star, minus an older photo of it",
-      "value": 0.5,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191031502535, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.5,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191031502535, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter g: light at the place of the star, minus an older photo of it",
-      "value": -0.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191103354572, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.7,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191103354572, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter r: light at the place of the star, minus an older photo of it",
-      "value": 1.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191106470428, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.87,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191106470428, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter r: light at the place of the star, minus an older photo of it",
-      "value": -0.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20191117334664, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.89,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20191117334664, measured by witness/hunt.py"
-     }
-    ]
-   },
-   "rule": "modules/witness/hunts/daily-night.md",
-   "truth": "real",
-   "who": "outside",
-   "proof": "Hinds et al. 2025, https://doi.org/10.1093/mnras/staf888: their public light curve, https://doi.org/10.5281/zenodo.15229515, has this photo. It does not pass steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
-   "url": "https://doi.org/10.1093/mnras/staf888:"
-  },
-  {
-   "lead": {
-    "id": "2024-06-18-sn2024muv",
-    "numbers": {
-     "signal": 49.6,
-     "magnitude": 16.71,
-     "photos": 1,
-     "days_before_first_alert": 8.02
-    },
-    "links": [
-     "https://alerce.online/object/ZTF24aatbpbr",
-     "https://www.wis-tns.org/object/2024muv"
-    ],
-    "what": {
-     "en": "A program saw light at the place of a star that exploded, 9 days before the first ZTF alert about it.",
-     "pt": "Um programa viu luz no lugar de uma estrela que explodiu, 9 dias antes do primeiro alerta do ZTF sobre ela."
-    }
-   },
-   "again": {
-    "numbers": {
-     "signal": 49.6,
-     "magnitude": 16.71,
-     "photos": 1,
-     "days_before_first_alert": 8.02
-    },
-    "hits": [
-     {
-      "exposure": "20240618188044",
-      "pid": "2725188203215",
-      "mjd": 60479.18821,
-      "band": "g",
-      "snr": 49.6,
-      "mag": 16.71
-     }
-    ],
-    "about": [
-     "SN 2024muv",
-     "2024muv",
-     "ZTF24aatbpbr"
-    ],
-    "data": [
-     {
-      "name": "usable photos of the night",
-      "value": 2,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: time after photo 1",
-      "value": 0.0,
-      "unit": "minutes",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: light at the place of the star, minus an older photo of it",
-      "value": 49.6,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.86,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: faintest star it could show at 5 times the noise",
-      "value": 19.2,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: width of a star, blurred by the air",
-      "value": 3.6,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 1 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 6.33,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240618188044, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: time after photo 1",
-      "value": 30.8,
-      "unit": "minutes",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: light at the place of the star, minus an older photo of it",
-      "value": 40.7,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.79,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: faintest star it could show at 5 times the noise",
-      "value": 19.6,
-      "unit": "magnitude",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: width of a star, blurred by the air",
-      "value": 2.8,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "photo 2 of the night, filter g: strongest light in 20 random spots, 8 to 40 arcseconds from the place",
-      "value": 1.7,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20240618209583, measured by witness/hunt.py"
-     },
-     {
-      "name": "usable photos of the same place, from 395 to 365 days before the night",
-      "value": 12,
-      "unit": "photos",
-      "source": "counted by witness/daily.py"
-     },
-     {
-      "name": "a year before, photo 1, filter g: light at the place of the star, minus an older photo of it",
-      "value": 92.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230521212106, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 1, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.27,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230521212106, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter i: light at the place of the star, minus an older photo of it",
-      "value": 77.4,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230521310683, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 2, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.95,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230521310683, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: light at the place of the star, minus an older photo of it",
-      "value": 69.1,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230524273542, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 3, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.59,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230524273542, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter i: light at the place of the star, minus an older photo of it",
-      "value": 86.1,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230525191678, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 4, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.47,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230525191678, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: light at the place of the star, minus an older photo of it",
-      "value": 47.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230603193507, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 5, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.14,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230603193507, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: light at the place of the star, minus an older photo of it",
-      "value": 26.7,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230604232373, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 6, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 2.37,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230604232373, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter r: light at the place of the star, minus an older photo of it",
-      "value": 85.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230607185625, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 7, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.34,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230607185625, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter i: light at the place of the star, minus an older photo of it",
-      "value": 51.8,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230610189398, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 8, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.07,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230610189398, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter r: light at the place of the star, minus an older photo of it",
-      "value": 133.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230610231898, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 9, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.06,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230610231898, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 10, filter i: light at the place of the star, minus an older photo of it",
-      "value": 1.0,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230615192095, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 10, filter i: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 0.57,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230615192095, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 11, filter g: light at the place of the star, minus an older photo of it",
-      "value": 73.5,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230616232072, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 11, filter g: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.79,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230616232072, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 12, filter r: light at the place of the star, minus an older photo of it",
-      "value": 57.3,
-      "unit": "times the noise",
-      "source": "ZTF exposure 20230618210764, measured by witness/hunt.py"
-     },
-     {
-      "name": "a year before, photo 12, filter r: from the place of the star to the nearest peak of light, looking up to 3 arcseconds away",
-      "value": 1.68,
-      "unit": "arcseconds",
-      "source": "ZTF exposure 20230618210764, measured by witness/hunt.py"
-     }
-    ]
-   },
-   "rule": "modules/witness/hunts/daily-night.md",
-   "truth": "not real",
-   "who": "this project",
-   "proof": "Hunt 1: the bright core of the galaxy does not subtract well there, and leaves a white and a black mark, already a year before the star. It does not pass steps 1 and 2 of the rule of today. Steps 3 and 4 were not asked again.",
-   "url": "https://github.com/klucilla/old-light/blob/main/modules/witness/hunts/nearby-supernovas.md"
   }
  ]
 }

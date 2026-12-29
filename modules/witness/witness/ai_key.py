@@ -5,8 +5,8 @@
 The AI may see only `lead`, `again` and `rule`. The rest of a case is the answer.
 
 - **Who can be drawn:** a night of one place that passes step 1 of the rule of every day, from the day before the first ZTF alert to 30 days
-  before it, with 3 usable photos or more of the same place a year before. "Real": hunt 1 or 3 found the light in what another team published.
-  "Not real": hunt 1 or 3 wrote that the light is not the star. The candidates of this project and what is not settled stay out.
+  before it, with 3 usable photos or more of the same place a year before. "Real": hunt 1 or 3 found the light in what another team published, and
+  the night also passes step 2, as every real lead does. "Not real": hunt 1 or 3 wrote that the light is not the star. None of these passes step 2. The candidates of this project and what is not settled stay out.
 - **How it is drawn:** by the seed. One night for each star, because two nights of one place are the same question twice.
 - **Step 1 and not the whole rule:** no known false signal passes step 2, so `passes`, `answer` and `why` would give the answer away. They
   are not in `again`, and `proof` says what the rule does. For the same reason `signal` is the one of step 1, before the year before is taken into account.
@@ -20,7 +20,8 @@ from collections import defaultdict
 from witness import daily, hunt, hunt3
 
 OUT = hunt.HOME / "hunts" / "ai-key.json"
-SEED, EACH = 20261229, 4
+SEED, EACH = 20261229, 2
+LIMIT = "None of the not real cases passes step 2 of the rule, so none of them would have reached the AI as a lead. The real ones pass steps 1 and 2. This key does not say how the AI does with a false lead that passes the whole rule: we know none."
 FIRST = {  # MJD of the first alert of each star, `firstmjd` in ALeRCE, as hunts 1 and 3 read it
     "2019uat": 58792.51755, "2019yvr": 58850.5211, "2020aatb": 59176.372, "2020uxz": 59129.26552, "2021ass": 59232.1453, "2021gmj": 59293.24211, "2023fyq": 60051.31897,
     "2023wcr": 60249.49073, "2024abfl": 60635.24664, "2024iss": 60443.3035, "2024muv": 60487.22755, "2025fpz": 60756.24118}
@@ -61,6 +62,8 @@ def nights() -> dict[str, dict]:
         proof, url = truths[truth][name]
         line = {"night": f"{daily.day_of(start)}", "name": f"SN{name}", "oid": objects[name], "days": round(left, 2), "signals": [], "hits": [daily.as_hit(r) for r in near if r["snr"] >= daily.CUT]}
         passes = daily.judge(good, before)[0]
+        if truth == "real" and not passes:
+            continue
         out[daily.lead_id(line)] = {
             "lead": daily.as_lead(line), "again": {"numbers": daily.numbers(line), "hits": line["hits"], "about": daily.called(line), "data": daily.facts(good, before)}, "rule": daily.RULE,
             "truth": truth, "who": "outside" if truth == "real" else "this project",
@@ -76,7 +79,7 @@ def key() -> dict:
         stars = sorted({i[11:] for i in ids})
         cases += [able[dice.choice([i for i in ids if i[11:] == star])] for star in dice.sample(stars, min(EACH, len(stars)))]
     dice.shuffle(cases)
-    return {"seed": SEED, "eligible": eligible, "cases": cases}
+    return {"seed": SEED, "limit": LIMIT, "eligible": eligible, "cases": cases}
 
 
 if __name__ == "__main__":

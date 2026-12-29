@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 41 stories ready and at least 13 more, out of the 25 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 46 stories ready and at least 8 more, out of the 22 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -54,6 +54,11 @@ The archive needs 60: 6 fixed examples, 41 stories ready and at least 13 more, o
 | two-messages | new-light-in-a-galaxy | Quem mandou um clarão que nenhum olho vê? |
 | lucky-check | caught-by-chance | Quem tropeçou numa estrela nova nesta galáxia? |
 | two-in-one | new-light-in-a-galaxy | Você acha as duas estrelas que explodiram aqui? |
+| cloud-watcher | caught-by-chance | Quem vigia o céu enquanto todos dormem? |
+| red-sky | caught-by-chance | Quem pintou este céu de vermelho? |
+| bent-by-a-giant | one-light-many-times | Por que esta galáxia parece uma cobra? |
+| dust-maker | years-after | De onde vem a poeira do espaço? |
+| earth-eater | star-before-the-blast | Qual destas luzes engoliria a Terra? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -75,15 +80,11 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
-### one-light-many-times: 1 fixed, 5 ready and 1 to do
+### one-light-many-times: 1 fixed, 6 ready and 1 to do, with no idea yet
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
-| Name | Question | Photos |
-| --- | --- | --- |
-| bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
-
-### star-before-the-blast: 6 ready and 2 to do, out of 3 ideas
+### star-before-the-blast: 7 ready and 1 to do, out of 3 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -91,25 +92,23 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
-### years-after: 2 ready and 4 to do
+### years-after: 3 ready and 3 to do
 
 Light echoes, and the clouds that old explosions left, are in the list of Stars.
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | hidden-heart | O que ficou escondido no meio desta explosão? | SN 1987A, Webb weic2404a, seen. It may not show the same photo as `necklace-of-light` |
-| dust-maker | Uma explosão pode fazer poeira? | SN 2004et and SN 2017eaw, Webb dustysupernovae1, seen |
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 6 ready and 2 to do, out of 4 ideas
+### caught-by-chance: 8 ready, full. The 3 ideas below wait for a place
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | nameless-light | Que luz é esta que ninguém reconhecia? | SCP 06F6, Hubble opo0904a, b and c, 2005 and 2006. The story is good, but the photos are a white dot on gray grain, and nobody asks "what is this?" in 3 seconds. It waits for a better photo |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
-| cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 
 ### crash-of-stars: 5 ready and 1 to do
 

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "one-light-many-times",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "A crowd of galaxies. Two red snakes are hiding among them.",
+    "pt": "Uma multidão de galáxias. Duas cobras vermelhas se escondem no meio delas."
+   },
+   "alt": {
+    "en": "Dozens of white and golden galaxies on a black sky. Two long red arcs stand among them.",
+    "pt": "Dezenas de galáxias brancas e douradas num céu preto. Dois arcos vermelhos e compridos estão no meio delas."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/H0pe/",
+    "credit": "NASA, ESA, CSA, STScI, B. Frye (University of Arizona), R. Windhorst (Arizona State University), S. Cohen (Arizona State University), J. D’Silva (University of Western Australia, Perth), A. Koekemoer (Space Telescope Science Institute), J. Summers (Arizona State University). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "Closer, the snake is a galaxy. Each circle holds the same exploding star.",
+    "pt": "De perto, a cobra é uma galáxia. Cada círculo guarda a mesma estrela explodindo."
+   },
+   "alt": {
+    "en": "A long glowing orange arc, bent like a snake, with three small dashed circles on it.",
+    "pt": "Um arco laranja, comprido e brilhante, curvado como uma cobra, com três círculos tracejados pequenos."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/H0pe/",
+    "credit": "NASA, ESA, CSA, STScI, B. Frye (University of Arizona), R. Windhorst (Arizona State University), S. Cohen (Arizona State University), J. D’Silva (University of Western Australia, Perth), A. Koekemoer (Space Telescope Science Institute), J. Summers (Arizona State University). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "Even closer: the tiny dot in the circle is one star at its end.",
+    "pt": "Mais de perto ainda: o pontinho no círculo é uma estrela no fim da vida."
+   },
+   "alt": {
+    "en": "A piece of the orange arc seen from very close. A dashed circle marks a small dot.",
+    "pt": "Um pedaço do arco laranja visto de muito perto. Um círculo tracejado marca um pontinho."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/H0pe/",
+    "credit": "NASA, ESA, CSA, STScI, B. Frye (University of Arizona), R. Windhorst (Arizona State University), S. Cohen (Arizona State University), J. D’Silva (University of Western Australia, Perth), A. Koekemoer (Space Telescope Science Institute), J. Summers (Arizona State University). (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Why does this galaxy look like a snake?",
+  "pt": "Por que esta galáxia parece uma cobra?"
+ },
+ "how": [
+  {
+   "en": "Because there is a giant on the way. The galaxy is far behind a heap of other galaxies, so heavy that it bends the light that passes near it. The galaxy was stretched as in a funhouse mirror, and it shows up more than once.",
+   "pt": "Porque há um gigante no caminho. A galáxia está muito atrás de um monte de outras galáxias, tão pesado que entorta a luz que passa perto dele. A galáxia ficou esticada, como num espelho de parque, e aparece mais de uma vez."
+  },
+  {
+   "en": "When the photo arrived, the team asked: what are these three dots that were not there before? A photo made by Hubble in 2015 did not have them. It was one star blowing up, seen three times.",
+   "pt": "Quando a foto chegou, a equipe perguntou: o que são estes três pontos que não estavam aqui antes? Uma foto feita pelo Hubble em 2015 não tinha nada disso. Era uma única estrela explodindo, vista três vezes."
+  },
+  {
+   "en": "Each light took a path of a different length, so each circle shows a different moment of the same explosion. The delay between them helps to measure how fast the universe grows. That is why it was named SN H0pe: hope, in English, with the symbol of that number, H0, inside.",
+   "pt": "Cada luz veio por um caminho de tamanho diferente, e por isso cada círculo mostra um momento diferente da mesma explosão. O atraso entre eles ajuda a medir a que velocidade o universo cresce. Por isso o nome é SN H0pe: esperança, em inglês, com o símbolo dessa medida, H0, dentro."
+  },
+  {
+   "en": "The three photos are pieces of the same image, made by Webb in infrared, with colors chosen later. The dashed circles, the frame and the lines come from the original. The page does not give the day, and the year is in the public archive of the telescope. The heap of galaxies is 3.6 billion light-years away.",
+   "pt": "As três fotos são pedaços da mesma imagem, feita pelo Webb em infravermelho, com cores escolhidas depois. Os círculos tracejados, a moldura e as linhas já vêm no original. A página não diz o dia, e o ano está no arquivo público do telescópio. O monte de galáxias fica a 3,6 bilhões de anos-luz."
+  }
+ ]
+}

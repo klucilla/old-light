@@ -72,8 +72,8 @@ def lines(finding: dict, post: list[dict]) -> list[tuple[str, str, str, str]]:
             state.append("pronto" if m["state"] == "ready" else "o resto em conferência" if gone else "em conferência")
             missing.append(m.get("missing", "") if m["state"] != "ready" else "o seu sim")
             depends.append(m.get("depends", "") if m["state"] != "ready" else "dono")
-        if gone and not waiting and not (by and by[0].get("rows") == by[0].get("of")):
-            missing.append("a correção do resto" if by else "a resposta")
+        if gone and not waiting and not (by and "rows" in by[0] and by[0]["rows"] == by[0]["of"]):
+            missing.append("a resposta" if not by else "a correção do resto" if "rows" in by[0] else "os números da tabela, que ainda são os antigos")
             depends.append(to)
         out.append((to, ", ".join(state), "; ".join(missing) or "nada", "; ".join(dict.fromkeys(depends)) or "ninguém"))
     return out
@@ -113,11 +113,11 @@ def page(all_findings: list[dict], post: list[dict]) -> str:
     out += [f"**{len(standing)} achados. {how_many} para sair.**", ""]
     out += ["## Depende do dono", "", *([f"- Dar o sim: [{m['title']}](../{m['file']})" for m in ready] + [f"- {y[0].upper()}{y[1:]}" for y in yours] or ["Nada agora."]), ""]
     out += ["## As mensagens", "", "| Destino | Mensagem | Estado | O que falta | De quem depende |", "| --- | --- | --- | --- | --- |"]
-    words = {"checking": "em conferência", "ready": "pronta", "sent": "enviada", "answered": "respondida", "corrected": "o catálogo já corrigiu uma parte"}
+    words = {"checking": "em conferência", "ready": "pronta", "sent": "", "answered": ", e respondida", "corrected": ", e o catálogo já corrigiu uma parte"}
     for m in sorted(post, key=lambda m: (m["to"], STATES.index(m["state"]) * -1, m.get("sent", ""), m["file"])):
         gone = m["state"] in GONE
         missing, depends = ("a resposta" if m["state"] == "sent" else "a correção do resto", m["to"]) if gone else (m.get("missing", "o sim"), m.get("depends", "dono"))
-        out.append(f"| {m['to']} | [{Path(m['file']).stem}](../{m['file']}) | {words[m['state']]}{', em ' + day(m['sent']) if gone else ''} | {missing} | {depends} |")
+        out.append(f"| {m['to']} | [{Path(m['file']).stem}](../{m['file']}) | {'enviada em ' + day(m['sent']) if gone else ''}{words[m['state']]} | {missing} | {depends} |")
     out += ["", "## Os achados", "", "| | Achado | Destino | Estado | O que falta | De quem depende |", "| --- | --- | --- | --- | --- | --- |"]
     for n, f in enumerate(standing, 1):
         for k, (to, state, missing, depends) in enumerate(lines(f, post)):

@@ -10,7 +10,7 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 | --- | --- | --- |
 | Todo dia | Puxa, procura e mede de novo cada pista, no mesmo dia. A pista entra na fila da semana | código |
 | No mesmo dia | Aviso só do que perde valor em dias, como um objeto em movimento (`soon`) | código |
-| Segunda, 3h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
+| Segunda, das 4h às 7h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
 | Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista, e o Opus 5.6 revisa a semana | IA |
 | Se o Sonnet derrubou | Lote 2: o Opus 5.6 olha a mesma pista, sem saber que alguém já olhou | IA |
 | Segunda, 9h | Um aviso só, no GitHub, com itens numerados | código |

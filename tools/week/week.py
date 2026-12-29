@@ -58,9 +58,9 @@ def weeks(state: Path) -> list[dict]:
 
 
 def due(state: Path, now: dt.datetime) -> bool:
-    """From three in the morning of Monday, in Brasilia, until the notice goes out."""
+    """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine."""
     here = now.astimezone(BRASILIA)
-    return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 3)
+    return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 4)
 
 
 # ---------------------------------------------------------------- the leads
@@ -188,7 +188,7 @@ def dollars(x: float) -> str:
 
 
 def of_lead(x: dict) -> str:
-    word = {"still": "medida de novo no mesmo dia, ela continua lá", "gone": "medida de novo, ela não apareceu mais", "failed": f"a segunda medida não deu certo: {(x['again'] or {}).get('failed')}", "none": "ainda sem segunda medida"}[x["second"]]
+    word = {"still": "medida de novo no mesmo dia, ela continua lá", "gone": "medida de novo, ela não apareceu mais", "failed": f"a segunda medida não deu certo: {(x['again'] or {}).get('failed', '').replace('did not answer:', 'sem resposta de')}", "none": "ainda sem segunda medida"}[x["second"]]
     return f"Pista automática \"{x['id']}\", de {NAMES[x['project']]}, {days(x['days'])}: {x['lead']['what']['pt']} {word[0].upper()}{word[1:]}."
 
 
@@ -199,7 +199,7 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
     looked, wrong = of_robot(state, now)
     month = f"{now:%Y-%m}"
     bill = spent(state, month)
-    of_leads = [{"kind": "lead", "text": of_lead(x), "links": x["lead"]["links"] or [f"{REPO}/blob/main/{x['rule']}"], "numbers": x["lead"]["numbers"], "yours": x["second"] != "gone", "lead": x["id"]} for x in leads]
+    of_leads = [{"kind": "lead", "text": of_lead(x), "links": x["lead"]["links"] or [f"{REPO}/blob/main/{x['rule']}"], "numbers": x["lead"]["numbers"], "yours": x["second"] == "still" or x["second"] != "gone" and not x["new"], "lead": x["id"]} for x in leads]
     money = {"kind": "money", "text": f"A API da Claude gastou {dollars(sum(b['dollars'] for b in bill))} neste mês, de {dollars(CAP)}.", "links": [f"{REPO}/blob/main/docs/rhythm.md"], "yours": False}
     every = [{"id": f"F{n}", **f} for n, f in enumerate([*of_leads, *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
     return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "lost": lost, "spent": bill, "new_cases": len(decided(root)), "facts": every}
@@ -258,7 +258,7 @@ def notice(f: dict, answers: dict | None) -> str:
     parts = []
     new = [x for x in by("lead") if leads[x["lead"]]["new"]]
     old = [x for x in by("lead") if not leads[x["lead"]]["new"]]
-    show = lambda x: item(x["text"], *opinion(leads[x["lead"]], opinions.get(x["lead"])), *(["Para dar o passo seguinte, responda sim: uma sessão confere com os quatro testes."] if x["yours"] else ["Ela sai da fila."]), links=x["links"], fact=x["id"])  # noqa: E731
+    show = lambda x: item(x["text"], *opinion(leads[x["lead"]], opinions.get(x["lead"])), *(["Para dar o passo seguinte, responda sim: uma sessão confere com os quatro testes."] if x["yours"] else ["Ela sai da fila."] if leads[x["lead"]]["second"] == "gone" else ["O robô mede de novo amanhã. Se ela continuar sem segunda medida, o próximo aviso pergunta."]), links=x["links"], fact=x["id"])  # noqa: E731
     searched = [f"{NAMES[x['project']]}: {x['looked']} {x['of']}" for x in f["looked"] if x["days"]]
     silent = [NAMES[x["project"]] for x in f["looked"] if not x["days"]]
     parts.append(("Pistas", [line for x in new for line in show(x)] or ["Nenhuma pista nova nesta semana."]))
@@ -286,7 +286,9 @@ def notice(f: dict, answers: dict | None) -> str:
     guess = any(b["worst"] for b in bill)
     parts.append(("Gasto", item(f"{dollars(now)} nesta semana{' (no pior caso: o lote não fechou)' if guess else ''}, e {dollars(before + now)} no mês, de {dollars(CAP)}.", fact=next(x["id"] for x in by("money")))))
     if review and (review["items"] or review["refused"]):
-        said = [line for x in review["items"] for line in item(f"Sobre o item {place[x['fact']]}: **{SAY[x['say']]}**. {safe(x['why'])}", links=[x["link"]])]
+        # the reviewer is in the same batch as the opinion, so it has not read it
+        blind = {x["id"] for x in by("lead") if any((opinions.get(x["lead"], {}).get(m) or {}).get("verdict") in ("falls", "stands") for m in ("sonnet", "opus"))}
+        said = [line for x in review["items"] for line in item(f"Sobre o item {place[x['fact']]}: **{SAY[x['say']]}**. {safe(x['why'])}" + (f" Ele falou sem ver a opinião da IA que está no item {place[x['fact']]}." if x["fact"] in blind else ""), links=[x["link"]])]
         no = [f"O código recusou {len(review['refused'])} {'linha' if len(review['refused']) == 1 else 'linhas'} do revisor: {'; '.join(safe(x['refused'], 120) for x in review['refused'])}."] if review["refused"] else []
         parts.append(("O que o revisor diria (é uma IA, e não decide)", [*said, *no]))
     elif review and not review.get("failed"):

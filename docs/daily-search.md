@@ -8,7 +8,7 @@ Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se ch
 | Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
 | Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
 | Asteroides | Pedaços do "Adote" que já têm cinco respostas. O programa mede só depois das cinco |
-| Mundos | Fotos novas do LRO quando saírem. Nos outros dias, um par de fotos antigas que ninguém comparou |
+| Mundos | **Desligada desde o começo:** duas regras foram testadas, e nenhuma passou ([o motivo](../modules/worlds/README.md)). A ideia era olhar as fotos novas do LRO e, nos outros dias, um par de fotos antigas que ninguém comparou |
 
 ## Antes de ligar
 

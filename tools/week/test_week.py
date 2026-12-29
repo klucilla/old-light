@@ -221,6 +221,7 @@ class Week(unittest.TestCase):
         week.keep(self.state, self.facts(), got, None)
         kept = json.loads(next((self.state / "week").glob("*.json")).read_text("utf8"))
         self.assertEqual(kept["asked"], {"1": "a-1", "2": "b-2", "3": "https://github.com/x/pull/1"})
+        self.assertIn("- Na lista de planetas. Um peso não combina. A segunda medida não deu certo: sem resposta de Exoplanet.eu.", closed)
         self.assertIn("Sugestão: não", week.notice(self.facts(), None))  # the opinion of another week is still there
 
     def test_the_one_sentence_of_the_ai(self):

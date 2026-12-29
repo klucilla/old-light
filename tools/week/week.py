@@ -236,7 +236,8 @@ def of_lead(x: dict) -> dict:
     """The fact of one lead. It asks for the owner when it is still there, or when a week has passed and it could not be measured again."""
     said, test = re.subn(r"^TESTE\. ", "", x["lead"]["what"]["pt"])
     name = ((x["again"] or {}).get("about") or [""])[0]
-    title = f"{'TESTE: ' if test else ''}{name}{', ' if name else ''}{WHAT[x['project']]}"
+    where = WHAT[x["project"]]
+    title = f"{'TESTE: ' if test else ''}{name + ', ' + where if name else where[0].upper() + where[1:]}"  # a lead that was not measured again has no name yet
     failed = (x["again"] or {}).get("failed", "")
     down = f": sem resposta de {m[1]}" if (m := re.search(r"did not answer: ([^;:]+)", failed)) else ""
     word = {"still": "Medimos duas vezes, e continua lá.", "gone": "Na segunda medida, não apareceu mais.", "failed": f"A segunda medida não deu certo{down}.", "none": "Ainda sem segunda medida."}[x["second"]]

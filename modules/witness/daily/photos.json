@@ -131,11 +131,11 @@
  },
  "swan-map": {
   "before": {"url": "https://cdn.eso.org/images/large/eso1511a.jpg"},
-  "after": {"url": "https://cdn.eso.org/images/large/eso1511d.jpg", "box": [3064, 2551, 4064, 3551]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso1511d.jpg", "box": [3062, 2584, 4062, 3584]},
   "now": {"url": "https://cdn.eso.org/images/large/eso1511b.jpg"}
  },
  "lost-in-the-crowd": {
-  "before": {"url": "https://cdn.eso.org/images/large/eso1531d.jpg", "box": [1332, 1335, 2232, 2235], "ring": [1782, 1785, 45]},
+  "before": {"url": "https://cdn.eso.org/images/large/eso1531d.jpg", "box": [1344, 1335, 2244, 2235], "ring": [1794, 1785, 30]},
   "after": {"url": "https://cdn.eso.org/images/large/potw1349a.jpg", "box": [450, 150, 2550, 2330]},
   "now": {"url": "https://cdn.eso.org/images/large/eso1531a.jpg"}
  },

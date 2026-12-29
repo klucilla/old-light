@@ -7,6 +7,7 @@ authors:
   - family-names: Lucilla
     given-names: Klauber Johanes
     orcid: https://orcid.org/0009-0002-4519-5457
+doi: 10.5281/zenodo.25760119  # all the versions, at Zenodo
 repository-code: https://github.com/klucilla/old-light
 url: https://oldlight.refute.science/
 license: Apache-2.0

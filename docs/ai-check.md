@@ -83,4 +83,6 @@ O código do GitHub e o que a Anthropic devolve só existem na memória do progr
 
 ## O que saiu
 
-Ainda nada. A primeira rodada entra aqui.
+**O caso que roda antes dos outros (29/12/2026, 16h31 UTC).** SN 2020uxz, um verdadeiro. Os dois modelos disseram "fica de pé", por US$ 0,11. O caminho sem chave funcionou. Um erro do workflow: o GitHub não guardou o arquivo com as razões, porque o endereço dele tinha `..`. Consertado, sem mudar nada do que a IA recebe. O conserto dos números curtos, acima, é de antes: o commit `1e3e604` é das 16h31m05s, e a primeira chamada foi depois.
+
+Os 20 casos entram aqui.

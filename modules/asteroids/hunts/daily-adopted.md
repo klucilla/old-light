@@ -127,3 +127,8 @@ day. What is not finished is done from the start on another day, behind the ones
 pieces with two measures that agree. The ones that wait, that did not match or that have an older report are in `left_out`, with the reason.
 
 **7. The answer key for the second measure** is the known example, 2018 RM2, with the archive itself. It is done when the archive is free, and before the search is turned on.
+
+## Changed on 29 December 2026, before any piece of the queue was measured: two lists for the date
+
+What NASA/JPL calls the first observation is the first one that its orbit uses, and it can leave older reports out. So the program also asks the Minor Planet Center for every report it has of that asteroid, in its public list of observations. The first report is **the older of the two dates**. If one of
+the two does not answer, the piece waits for another day. A report that somebody sent and that is still waiting there, or that was never tied to this asteroid, is in neither list. The sentence cannot know about that.

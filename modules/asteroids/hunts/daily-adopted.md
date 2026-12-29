@@ -96,3 +96,34 @@ rule can only stop more, never let more through. The cut stays at 7 and 3.
 
 "With some work", written above, is too mild. The memory of the robot is in the public branch `daily`, with the pieces measured each day. When all the pieces of a day give a lead, and we expect that on most days, that list already says which ones they are, with no work at all. The place where the orbit
 puts each one is public too. What stays private is only what we measure: how far from that place the dot is, up to 3.5 arcseconds, and its drift. The program cannot do better, because it has to remember what it measured and the server already lists the finished pieces.
+
+## Changed on 29 December 2026, by an order of the owner, before any piece of the queue was measured
+
+The owner turned the search on, with three changes: what passes is **not a lead**. It is "a known asteroid, seen in an older photo", counted apart. There is one notice a week, with all of them together. And it does not go to the check by the AI: the code measures again, and that is enough.
+Where this section and the ones above do not agree, this one counts. The cut does not change: 7, 3 in each half, 3.5 arcseconds, divided by the noise when it is above 1.
+
+**1. The date comes first.** The program asks NASA/JPL for the first report of the asteroid, as it is on that day. If a photo of the piece is not older than that day, the sentence "older than its first report" is not true. Then the piece is left out, and nobody measures it.
+
+**2. Two measures for each piece, by the program itself.**
+
+- The first, with the squares of the site.
+- The second, with every photo downloaded again from the archive and packed again by the same steps.
+- **Every piece gets both, also when the first one says no.** A list of "the ones that wait for the second measure" would say in public which ones passed the first.
+
+**3. The two agree** when they have the same photos, by number and by day, and
+- both pass, the two signals differ by 0.5 or less, and the two dots are 1 arcsecond or less from each other in the middle of the time. Then it goes to `known`. Or
+- both do not pass. Then it was looked at, and there is nothing to say.
+
+Anything else is **"did not match"**: it is not in `known`, it stays in the memory with the numbers and without the name of the piece, and it counts in `left_out`. It is not tried again on its own. A session looks at it.
+
+**What the second measure is good for.** It uses the same photos of the sky, so it catches a mistake of a file, of a computer or of the packing. It does not catch a dot that is in the photos and is not the asteroid. For that there is only the false alarm above: about one false in 7 months.
+
+**4. The archive is asked gently.** One connection, one photo at a time, a pause of 1 second between them. When it does not answer, the program waits 30, 60 and 90 seconds, and then stops for the day.
+
+**5. The time.** A photo took about 3 seconds when the queue was packed, and the pieces have 20 photos in the middle and 60 at most. After 14 minutes the program does not ask for another photo. A piece that would not fit in the time that is left is not begun, except the first one of the
+day. What is not finished is done from the start on another day, behind the ones that were not tried yet. No photo is kept from one day to the next.
+
+**6. What it writes.** `leads` is always empty. `known` has a name for each one, with a number that goes by the strength of the first signal among the pieces of that day, and may skip some. The two signals are whole numbers. Still no name of a piece, no place and no number of photos. `looked` counts only the
+pieces with two measures that agree. The ones that wait, that did not match or that have an older report are in `left_out`, with the reason.
+
+**7. The answer key for the second measure** is the known example, 2018 RM2, with the archive itself. It is done when the archive is free, and before the search is turned on.

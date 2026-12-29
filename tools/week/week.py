@@ -21,6 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/outbox"))
+sys.path.insert(0, str(ROOT / "tools/check"))
+import check  # noqa: E402
 import outbox  # noqa: E402
 
 ON = False  # the weekly hour. Only with the owner's yes: docs/rhythm.md says what else changes with it
@@ -275,9 +277,9 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
 # ---------------------------------------------------------------- the notice
 
 def brief(a: dict) -> str:
-    """The one sentence of a model for the owner, or its first reason."""
+    """The one sentence of a model for the owner, or its first reason without a code and without English. Or nothing."""
     said = a.get("said") or {}
-    return safe(said.get("short") or (said.get("reasons") or [{"pt": ""}])[0]["pt"], 220)
+    return safe(next((w for w in (said.get("short") or "", *(r["pt"] for r in said.get("reasons") or [])) if w and not check.foreign(w)), ""), 220)
 
 
 def opinion(x: dict, said: dict | None) -> tuple[str, str]:
@@ -294,10 +296,11 @@ def opinion(x: dict, said: dict | None) -> tuple[str, str]:
     if one["verdict"] != "falls":
         return doubt, f"{'não achou erro nosso' if one['verdict'] == 'stands' else 'não soube dizer'}. {brief(one)}"
     if not two or two["why_not"]:
-        return brief(one), "a primeira acha que cai, e a segunda não respondeu."
+        return brief(one) or doubt, "a primeira acha que cai, e a segunda não respondeu."
     if two["verdict"] == "falls":
-        return brief(two), "as duas acham que cai, pelo motivo acima. **Sugestão: não.**"
-    return brief(one), f"a primeira acha que cai, e a segunda não. {brief(two)}"
+        why = brief(two) or brief(one)
+        return why or doubt, f"as duas acham que cai{', pelo motivo acima' if why else ''}. **Sugestão: não.**"
+    return brief(one) or doubt, f"a primeira acha que cai, e a segunda não. {brief(two)}"
 
 
 def notice(f: dict, answers: dict | None) -> str:

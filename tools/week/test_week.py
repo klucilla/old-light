@@ -167,7 +167,8 @@ class Week(unittest.TestCase):
         self.assertEqual(ask.refused(line(), by, set()), "")
         self.assertEqual(ask.refused(line(why="Está na fila há 2 dias, e a lista tem 10.002."), by, set()), "")
         for bad, why in ((line(fact="F99"), "não existe"), (line(link="https://evil.example/"), "não é desse fato"), (line(why="São 731 casos assim."), "731"), (line(why="ok"), "curto"),
-                         (line(why="Veja https://evil.example agora mesmo."), "um link"), (line(why="Chame @someone para ver."), "sinal"), (line(why="É uma descoberta importante."), "descoberta")):
+                         (line(why="Veja https://evil.example agora mesmo."), "um link"), (line(why="Chame @someone para ver."), "sinal"), (line(why="É uma descoberta importante."), "descoberta"),
+                         (line(why="A pista eu-star-1-mass precisa de conferência."), "código"), (line(why="O fato F1 é o mais importante."), "código"), (line(why="Confira a speed antes de dizer sim."), "inglês")):
             self.assertIn(why, ask.refused(bad, by, set()))
         self.assertIn("duas vezes", ask.refused(line(), by, {"F1"}))
         got, _ = self.asked(lambda m, b: {"items": [line(), line(), line(fact="F2", why="Gastou 999 dólares neste mês.", link=by["F2"]["links"][0])]} if "The facts" in b else word("stands"))
@@ -230,6 +231,16 @@ class Week(unittest.TestCase):
         self.assertTrue(good("A lista tem 10.002, e o artigo dá 1.002,5."))
         for bad in ("speed of the star, pulled by the planet: 10002", "O artigo dá 731.", "x" * 230, "A pista eu-star-1 cai.", "Veja https://x.org agora mesmo.", None):
             self.assertEqual(good(bad), "")
+
+    def test_a_reason_with_english_does_not_reach_the_owner(self):
+        self.search(lead(again=again()))
+        bad = word(short="The star is wrong.") | {"reasons": [{"en": "x", "pt": p, "quote": "$K = 1002.5 \\pm 1.7$ m/s", "from": PAPER} for p in ("O campo mass_max está vazio.", "O peso é só um limite.")]}
+        got, _ = self.asked(lambda m, b: bad)
+        self.assertIn("- **Pode estar errado:** O peso é só um limite.", week.notice(self.facts(), got))
+        got, _ = self.asked(lambda m, b: bad | {"reasons": bad["reasons"][:1]})
+        notice = week.notice(self.facts(), got)
+        self.assertIn(f"- **Pode estar errado:** {week.DOUBT['planets']}", notice)
+        self.assertIn("- **A IA:** as duas acham que cai. **Sugestão: não.**", notice)
 
     # ---------------------------------------------------------------- the five problems: the notice goes out, and says what is missing
 

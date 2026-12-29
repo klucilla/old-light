@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "photo-that-waited",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022",
+   "phrase": {
+    "en": "The arrow shows a light beside the heart of this galaxy.",
+    "pt": "A seta mostra uma luz ao lado do coração desta galáxia."
+   },
+   "alt": {
+    "en": "A pale spiral galaxy. A blue arrow points to a small dot beside its bright middle.",
+    "pt": "Uma galáxia espiral clara. Uma seta azul aponta um ponto pequeno ao lado do meio brilhante."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/JADES8/",
+    "credit": "NASA, ESA, CSA, STScI (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "A year later, it had gone out. It was a star that had exploded.",
+    "pt": "Um ano depois, ela tinha se apagado. Era uma estrela que explodiu."
+   },
+   "alt": {
+    "en": "The same galaxy, without the dot.",
+    "pt": "A mesma galáxia, sem o ponto."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/JADES8/",
+    "credit": "NASA, ESA, CSA, STScI (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made larger)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023",
+   "phrase": {
+    "en": "There were dozens more. Each circle marks one light that changed.",
+    "pt": "Havia dezenas de outras. Cada círculo marca uma luz que mudou."
+   },
+   "alt": {
+    "en": "Hundreds of small galaxies on a dark sky. A few blue circles mark some of them.",
+    "pt": "Centenas de galáxias pequenas num céu escuro. Alguns círculos azuis marcam certos pontos."
+   },
+   "source": {
+    "name": "NASA/ESA/CSA James Webb Space Telescope",
+    "url": "https://esawebb.org/images/JADES7/",
+    "credit": "NASA, ESA, CSA, STScI (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "How many explosions were hidden in this photo?",
+  "pt": "Quantas explosões estavam escondidas nesta foto?"
+ },
+ "how": [
+  {
+   "en": "There were 79, in a piece of sky as wide as a grain of rice held at arm's length. To find them, a team put side by side photos of the same place, made up to one year apart, and looked for what had appeared or gone out.",
+   "pt": "Eram 79, num pedaço de céu da largura de um grão de arroz na ponta do braço esticado. Para achá-las, uma equipe pôs lado a lado fotos do mesmo lugar, feitas com até um ano de diferença, e procurou o que tinha aparecido ou sumido."
+  },
+  {
+   "en": "One photo alone does not tell. An exploding star so far away looks like any other dot. Only the second photo shows that the dot was not a part of the galaxy.",
+   "pt": "Uma foto sozinha não conta nada. Uma estrela explodindo tão longe parece um ponto qualquer. Só a segunda foto mostra que aquele ponto não era parte da galáxia."
+  },
+  {
+   "en": "One of them exploded when the universe was only 1.8 billion years old. When this was told, in 2024, no exploding star so far away had been confirmed by its light split into colors.",
+   "pt": "Uma delas explodiu quando o universo tinha só 1,8 bilhão de anos. Quando isso foi contado, em 2024, nenhuma estrela explodindo tão longe tinha sido confirmada pela luz separada em cores."
+  },
+  {
+   "en": "The arrow and the circles come from the originals. The whole third photo has 83 circles, and here you see only a piece of it. Its page does not give the day: the photos that were compared are from 2022 and 2023. They were made in infrared, with colors chosen later.",
+   "pt": "A seta e os círculos já vêm nos originais. A terceira foto inteira tem 83 círculos, e aqui aparece só um pedaço dela. A página não diz o dia: as fotos comparadas são de 2022 e 2023. Elas foram feitas em infravermelho, com cores escolhidas depois."
+  }
+ ]
+}

@@ -241,6 +241,14 @@ def test_every_check_has_words():
     assert {n for c in search.CHECKS for n in c.needs} | set(hunt.COMPARED) | {"e"} <= set(search.SAID)
 
 
+def test_the_names_of_the_star_come_from_the_names_of_the_planet():
+    p = planet("EU", "TOI-402 Ab", WORLD)
+    p.star, p.names = "TOI-402", ["TOI-402 Ab", "WASP-83b", "BEBOP-3 (AB)b", "51 Peg b", "Dimidium"]
+    sky = search.Sky({"EU": [p]})
+    lead = search.Lead("far", "orbit", (("EU", p.name),), p.star, 1, 1, 0)
+    assert search.about(lead, sky) == [*p.names, "TOI-402", "WASP-83", "BEBOP-3", "51 Peg"]
+
+
 def test_links_are_only_simple_addresses():
     page = '<a href="http://dx.doi.org/10.3847/1538-3881/ad3068 ">paper</a> <a href="https://arxiv.org/abs/2308.09617">arxiv</a> <a href="https://example.org/x">other</a>'
     assert search.cited(page) == ["https://dx.doi.org/10.3847/1538-3881/ad3068", "https://arxiv.org/abs/2308.09617"]

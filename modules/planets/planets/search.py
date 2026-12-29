@@ -442,7 +442,7 @@ def about(lead: Lead, sky: Sky) -> list[str]:
     """The names of the planet and then of its star, as a paper writes them, to find the right place in a long paper."""
     planets = [sky.find(*r) for r in lead.rows]
     exact = [n for p in planets for n in (p.name, *p.names)]
-    letters = r"(.+?) ?\(?[A-Z]*\)?[a-z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b
+    letters = r"(.+?)(?: |(?<=[\dA-Z)]))\(?[A-Z]*\)?[a-z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b, but not Dimidium
     stars = [p.star for p in planets] + [m[1] for p in planets for m in (re.fullmatch(letters, n) for n in p.names) if m]
     once = {}
     for n in (x for n in (*exact, *stars) for x in dict.fromkeys((n, re.sub(r"^(GJ|Gl) ", "Gliese ", n, flags=re.I)))):

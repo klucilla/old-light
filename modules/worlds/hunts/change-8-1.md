@@ -51,6 +51,8 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 | The same in one more later photo, at least 3 pixels wide | Holds, in August 2018 |
 | Flat ground in the earlier photos | **Fails.** An old small crater was already there |
 
+**The position, more exactly, is 15.924 S, 73.067 E.** It is the median of what the corners of the 12 photos give, and the farthest one is 154 m from it. The 15.93 and 73.07 of the title come from one photo, rounded. We corrected the message, and kept the title.
+
 There is no file in `claims/` and no page on the site. An AI did all of this, and no person has checked it. Every number is in [change-8-1.txt](change-8-1.txt). The photos side by side come from `python -m worlds.show_spot`.
 
 ## The size
@@ -65,8 +67,35 @@ There is no file in `claims/` and no page on the site. An AI did all of this, an
 
 - The median is 6.9 m, and the five photos agree within 8 per cent.
 - **The answer key failed its own limit.** The program measured 6 of 21 published craters, from 0.71 to 1.61 of the published size, with a spread of 0.28. The limit was 0.20. So we give no size for a crater. If it is one, 6.9 divided by 1.61 and by 0.71 says it has **4 to 10 m**, and no better than that.
-- **Measured twice** by the program, in two separate runs, with every photo downloaded again and read from the disk itself. The outputs are the same. The other half of the second measurement, by eyes that did not see ours, is **not done**.
+- **Measured twice** by the program, in two separate runs, with every photo downloaded again and read from the disk itself. The outputs are the same.
+- **Measured again by other eyes,** which did not see ours: 6.5 m against our 7.0 m, both corrected. See the next part.
 - The 3 to 4 m of [change-8-1-first.md](change-8-1-first.md) is only the dark part in the middle.
+
+### The other eyes
+
+Another session of this project, luz-3, drew circles by eye on the 26 shuffled pictures, five of them of this place. Its table was [committed as it came](change-8-1-blind.csv), before we compared it. The key is [change-8-1-blind-key.csv](change-8-1-blind-key.csv), and `python -m worlds.rim compare` does the sum.
+
+| | The other eyes | The program |
+| --- | --- | --- |
+| Pictures of the place where it found a ring | 5 of 5 | 5 of 5 |
+| Size as drawn | 5.3 to 6.0 m, median 5.4 | 6.4 to 7.4 m, median 6.9 |
+| Measured over published, median of the key | 0.82, 18 craters | 0.99, 6 craters |
+| **Size after the correction** | **6.5 m** | **7.0 m** |
+
+- **The rule holds.** It allowed `cannot tell` in two of the five and a difference of 30 per cent. There was none, and the difference is 6 per cent.
+- **It is the same ring.** In all five photos the two centres are less than 1 m apart.
+- **It does not give a size either.** The spread of the key is 0.27, also above our limit of 0.20. The smallest and the largest ratio give 4 to 10 m again.
+- **Many circles of the key are not on the published crater.** We only saw this afterwards: 10 of the 18 are more than 8 m from the point we have for the crater, which is as far as our program looks. The rule said nothing about it, so the sum above keeps them all. With only the other 8, the place has 6.7 m, and the spread is 0.21.
+
+**What these eyes had seen before.** The first request told luz-3 to stop if it had ever opened `claims/`. It had, so it stopped before it opened any picture, and told us this:
+
+- In `claims/` it had read four files and part of another, listed the folder, and searched every file there for one word.
+- It had read `docs/status.md` and parts of the two READMEs.
+- In `modules/worlds/` it had listed a folder of `daily/archive`, and looked for a file of another kind inside `hunts/`. So it may have seen names of files there. It opened none.
+- No command of it opened the outbox or PRs 175 and 179, but their numbers may have appeared in lists.
+- The word "crater" was in some answers it had received. It did not read them again, so **it could not promise that none was about this place**.
+
+We looked in the files it named, and none has a size, a photo or a measurement of this place. `docs/many-people.md`, which every session reads, gives its position and calls it a crater, with no size. The stop for `claims/` was ours and was not in the rule above. **We, luz-5, decided to take it back** and let it measure, before any picture was measured. It is also the same kind of AI as ours, not a person.
 
 ## The date
 
@@ -104,7 +133,7 @@ There is no file in `claims/` and no page on the site. An AI did all of this, an
 | 3. Shadow | Holds: dark on the east side with the Sun in the east (2018, 2026) and on the west side with the Sun in the west (2023) |
 | 4. Light | Holds: the soil is brighter with a high Sun and with a low Sun from both sides. In each pair the light is close, not the same: the Sun differs by 1, 12 and 22 degrees of height |
 | 5. Defect of the photo | Holds: 8 photos from two cameras, in columns from 334 to 3685 |
-| 6. Other eyes | **Not done**, so this check is not complete |
+| 6. Other eyes | Holds: a ring in 5 of 5, and a size 6 per cent from ours. The limits were half and 30 per cent |
 | 7. Somebody published it | Not that we could read |
 
 ## What could still be wrong
@@ -113,4 +142,4 @@ There is no file in `claims/` and no page on the site. An AI did all of this, an
 - **It may not be a crater at all.** Our own rule does not accept it as a hole, for the two reasons at the top.
 - **If it is a crater, it may not be a direct hit.** A stone thrown by a larger impact far away makes one too.
 - **The size is loose**, for the reason above. The old crater under it also bends the ring.
-- **The measurement by other eyes is not fully blind.** Five of the 26 pictures would be this place, and its rays look alike.
+- **The measurement by other eyes is not fully blind.** Five of the 26 pictures are this place, and its rays look alike. Both measurements use the same five photos, so an error that is in the photos is in both.

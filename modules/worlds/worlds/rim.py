@@ -3,6 +3,7 @@
     uv run python -m worlds.rim key          on published craters, against the size the camera's team gives
     uv run python -m worlds.rim place       on the place of hunts/change-8-1.md, in every photo with a high Sun
     uv run python -m worlds.rim blind DIR    pictures without names for somebody else to measure, all shuffled. The answers stay in cache/third
+    uv run python -m worlds.rim compare      what somebody else measured on those pictures, against the published sizes and against ours
 
 A fresh crater seen under a high Sun is a dark middle inside a bright ring. We measure from the brightest point of the ring
 on one side to the brightest point on the other, in 18 directions. The size is the median.
@@ -12,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -120,12 +122,42 @@ def blind(folder: Path) -> None:
         picture = cv2.warpAffine(im, np.column_stack([a, 320 + np.array([dx, dy]) * zoom - a @ [c, c]]), (640, 640), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
         low, high = np.nanpercentile(picture, [1, 99.7])
         cv2.imwrite(str(folder / f"{number:02}.png"), (np.clip((picture - low) / (high - low), 0, 1) * 255).astype(np.uint8))
-        answers.append({"picture": number, "photo": name, "pixels_per_metre": round(zoom, 3), "metres_per_photo_pixel": pixel, "published_m": wide})
+        # the point of the ground at (0, 0) falls at x0, y0 of the picture, which is turned by `turn` degrees after the mirror
+        centre = {"x0": round(320 + dx * zoom, 1), "y0": round(320 + dy * zoom, 1), "turn": round(np.degrees(turn), 2), "mirror": flip}
+        answers.append({"picture": number, "photo": name, "pixels_per_metre": round(zoom, 3), "metres_per_photo_pixel": pixel, "published_m": wide, **centre})
     with (HERE / "cache" / "third" / "rim-answers.csv").open("w", encoding="utf8", newline="") as f:
         table = csv.DictWriter(f, list(answers[0]))
         table.writeheader()
         table.writerows(answers)
     print(len(answers), "pictures")
+
+
+def compare() -> None:
+    """The circles of change-8-1-blind.csv in metres. A picture with no published size is the place."""
+    read = lambda name: list(csv.DictReader((HERE / "hunts" / name).open(encoding="utf8")))  # noqa: E731
+    ours = {m[1]: [float(q) for q in m.groups()[1:]] for m in re.finditer(r"(M\d+[LR]) .*'size': ([\d.]+).*'x': (-?[\d.]+), 'y': (-?[\d.]+)", (HERE / "hunts" / "change-8-1.txt").read_text(encoding="utf8"))}
+    seen = []
+    for a, b in zip(read("change-8-1-blind-key.csv"), read("change-8-1-blind.csv"), strict=True):
+        assert int(a["picture"]) == int(b["picture"])
+        what = f"{a['picture']:>2} {a['photo']} {'published ' + a['published_m'] + ' m' if a['published_m'] else 'the place'}"
+        if not b["diameter_px"]:
+            print(what, b["word"])
+            seen.append((a["published_m"], None, None))
+            continue
+        zoom, turn = float(a["pixels_per_metre"]), np.radians(float(a["turn"]))
+        east, south = (float(b["x"]) - float(a["x0"])) / zoom, (float(b["y"]) - float(a["y0"])) / zoom
+        x, y = (np.cos(turn) * east + np.sin(turn) * south) * int(a["mirror"]), np.cos(turn) * south - np.sin(turn) * east
+        wide, away, mine = float(b["diameter_px"]) / zoom, float(np.hypot(x, y)), ours.get(a["photo"])
+        seen.append((a["published_m"], wide, away))
+        print(what, f"circle {wide:.1f} m, {away:.1f} m from the point given", f"| the program {mine[0]} m, centres {np.hypot(x - mine[1], y - mine[2]):.1f} m apart" if mine else "| the program: none")
+    place = [w for p, w, _ in seen if not p]
+    print(f"\nthe place: {sum(w is None for w in place)} of {len(place)} cannot tell, circles {min(filter(None, place)):.1f} to {max(filter(None, place)):.1f} m")
+    program = np.median([ours[n][0] for n in HIGH if n != BEFORE]) / 0.99  # 0.99: the median of the answer key, in change-8-1.txt
+    for words, limit in (("the rule, every circle", np.inf), (f"only circles within {NEAR:.0f} m of the point given", NEAR)):
+        ratio = [w / float(p) for p, w, away in seen if p and w and away <= limit]
+        eyes = np.median([w for p, w, away in seen if not p and w and away <= limit]) / np.median(ratio)
+        print(f"{words}: {len(ratio)} published, circle over published: median {np.median(ratio):.2f}, from {min(ratio):.2f} to {max(ratio):.2f}, spread {np.std(ratio):.2f}")
+        print(f"  the place, corrected: {eyes:.1f} m, the program {program:.1f} m, {100 * (eyes / program - 1):+.0f} per cent")
 
 
 def main() -> None:
@@ -134,6 +166,8 @@ def main() -> None:
         key(sys.argv[2:] or ["blind", "blind2"])
     elif sys.argv[1] == "blind":
         blind(Path(sys.argv[2]))
+    elif sys.argv[1] == "compare":
+        compare()
     else:
         for name, im in crater().items():
             photo = lookup(name)

@@ -1,25 +1,24 @@
 ---
 to: LROC team
-state: checking
+state: ready
 claims: []
-missing: 'A medida do tamanho por quem não viu a primeira, e o sim do dono'
-depends: 'luz-5 e dono'
-waits: { en: 'first somebody who did not see our measurement has to repeat it', pt: 'antes, alguém que não viu a nossa medida precisa repetir' }
+about: 'uma mudança no chão da Lua, entre 2013 e 2016'
+doubt: 'A equipe pode já conhecer: a lista completa dela não é pública.'
 ---
 
-# Message to the LROC team: a change at 15.93 S, 73.07 E
+# Message to the LROC team: a change at 15.924 S, 73.067 E
 
-**Not sent.** Only the owner of the project sends it, with their own account, by the form at https://lroc.im-ldi.com/about/contact ("I have a general inquiry"). It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
+**Not sent.** Only the owner of the project sends it, with their own account, by the form at https://lroc.im-ldi.com/contact ("I have a general inquiry"). It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
 
 **Text:**
 
 Hello,
 
-Comparing NAC images of the same ground, we noticed a change at about 15.93 S, 73.07 E (planetocentric, good to about 200 m). Do you already have it in your list of surface changes?
+Comparing NAC images of the same ground, we noticed a change at about 15.924 S, 73.067 E (planetocentric). That is the median of what the corners of the 12 images below give, and they differ from it by up to about 150 m. Do you already have it in your list of surface changes?
 
 - Last image without it: M1113687364L, 24 January 2013. First image with it: M1207882665R, 19 January 2016. We found no NAC image of the place between the two.
 - Best pair, with nearly the same light: M185404625R (3 March 2012, incidence 24 degrees) and M1207882665R (incidence 25 degrees).
-- What changed: with a high Sun, the later images show a dark spot inside a bright ring, with bright rays. The ring is 6.4 to 7.4 m across, from its brightest point on one side to the other, in five images. With a low Sun, the spot is dark on the side of the Sun.
+- What changed: with a high Sun, the later images show a dark spot inside a bright ring, with bright rays. The ring is 6.4 to 7.4 m across, from its brightest point on one side to the other, in five images. A second AI session, which as far as we can tell had not seen that number, drew circles of 5.3 to 6.0 m by eye on the same five images. With a low Sun, the spot is dark on the side of the Sun.
 - What makes us careful: an older small crater was already at this spot, and the feature is only a few pixels wide. We are not calling it a new crater.
 
 It is not in your public list of 222 new craters, where the closest entry is 289 km away. The images behind that list end in April 2015, before the first image with this change, so that says little.
@@ -45,4 +44,4 @@ An AI made this comparison, and no person has checked it yet. The method, the me
 
 Thank you for keeping these images open to everyone.
 
-**Checked on 29 December 2026:** the days, the incidence angles and the list of images against the archive's table; the columns, the lines and the ring against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.
+**Checked on 29 December 2026, the second time after 16:30:** the days, the incidence angles and the list of images against the archive's table, asked again; the position, which the first version gave as 15.93 S, 73.07 E, rounded so much that one image was 340 m away; the address of the form; the columns, the lines, the ring and the circles against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.

@@ -51,7 +51,7 @@ How to answer:
 - Give at most 4 reasons, each one or two short sentences, in plain words, in English and in Brazilian Portuguese.
 - Each reason has a quote of 8 to 300 characters, copied exactly from one of the texts, with its LaTeX commands if there are any, and "from", the name of that text.
 - Every number that you write must be in the texts. You may round it, and keep at least two digits. Do not work out new numbers. You may compare, in words.
-- In "short", say the one thing that the owner has to know, in one sentence of at most 160 characters. It is read on a phone, by somebody who is not an astronomer. Brazilian Portuguese only, with no word in English, no code and no name of a field. When the lead falls, it is the reason. When it stands, it is what you checked, or which number looks wrong and what the paper gives.
+- In "short", say the one thing that the owner has to know, in one sentence of at most 110 characters. It is read on a phone, by somebody who is not an astronomer. Brazilian Portuguese only, with no word in English, no code and no name of a field. When the lead falls, it is the reason. When it stands, it is what you checked, or which number looks wrong and what the paper gives.
 - In "number", say which number looks wrong, by its name and as it is written, or null when none does.
 - You do not measure and you do not confirm. When you find nothing against the lead, that does not make it true.
 - Do not say whether the object is well known, or what you remember about it. Use only the texts.
@@ -464,11 +464,16 @@ def ask(client, model: str, project: str, texts: dict[str, str], missing: list[s
 ENGLISH = re.compile(r"\b(the|and|of|is|are|was|with|by|from|star|planet|speed|mass|paper|orbit|error|row|list)\b", re.I)
 
 
+def foreign(words: str) -> bool:
+    """Has it a word in English, a code of ours, or the number of a fact? The owner reads the notice, and it has none of them."""
+    return bool(ENGLISH.search(words) or re.search(r"\w_\w|[a-z]+-[a-z0-9]+-[a-z0-9]+|\bF\d+\b", words))
+
+
 def one_sentence(said: dict, texts: dict[str, str]) -> str:
     """The sentence for the owner, or nothing: when it is too long, has English in it, a code, or a number that is in no text."""
     short = re.sub(r"\s+", " ", str(said.get("short") or "")).strip()
     known = set().union(*(values(t) for t in texts.values()))
-    return "" if not 10 <= len(short) <= 220 or ENGLISH.search(short) or re.search(r"https?:|\w_\w|[a-z]+-[a-z0-9]+-[a-z0-9]+", short) or invented(short, known, comma=True) else short
+    return "" if not 10 <= len(short) <= 220 or foreign(short) or "http" in short or invented(short, known, comma=True) else short
 
 
 def read(got, texts: dict[str, str]) -> dict:

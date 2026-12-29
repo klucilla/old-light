@@ -1,5 +1,5 @@
 # The week: what the robot found, one opinion of the AI, one reviewer and one notice. The rule is in docs/rhythm.md.
-# It is started by hand only, and by hand it is always a trial unless somebody says `real`. The weekly hour waits for the owner's yes: tools/week/week.py, ON.
+# The clock wakes it, and it goes on only when the week is due: tools/week/week.py. By hand it is a trial, unless somebody says `real`.
 # There is no key: GitHub says who we are, and Anthropic lends an entry for a few minutes. Neither is ever printed or written to a file.
 # The job that talks to Claude cannot write anywhere. The job that writes cannot talk to Claude.
 name: week

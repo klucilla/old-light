@@ -2,7 +2,7 @@
 
 Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.md](many-people.md). O programa é `tools/week/`, e o fluxo no GitHub é `week.yml`.
 
-**O horário semanal está desligado.** Ele só liga com o sim do dono, depois do ensaio. Até lá, tudo roda à mão, e cada pista nova ainda é avisada no dia.
+**O horário semanal está ligado.** O relógio acorda o fluxo a cada três horas, e ele só segue da segunda, 4h de Brasília, até o aviso sair. Por isso o aviso pode atrasar algumas horas, e nunca some: se a segunda falhar, ele sai na próxima acordada.
 
 ## O caminho
 
@@ -94,4 +94,4 @@ Em 29/12/2026. O ensaio está em [rhythm-example.md](rhythm-example.md).
 
 ## Como se liga
 
-Ligado no meio de uma semana, o primeiro aviso ainda espera a segunda-feira. Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.
+Ligado em 29/12/2026, com o sim do dono. O primeiro aviso é o de segunda, 04/01/2027 (`FIRST`), e se ela falhar os dias seguintes tentam de novo. São duas mudanças que andam juntas: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. Para desligar, basta desfazer as duas. O horário do próprio GitHub não serve: neste repositório ele não disparou.

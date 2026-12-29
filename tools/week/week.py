@@ -25,7 +25,8 @@ sys.path.insert(0, str(ROOT / "tools/check"))
 import check  # noqa: E402
 import outbox  # noqa: E402
 
-ON = False  # the weekly hour. Only with the owner's yes: docs/rhythm.md says what else changes with it
+FIRST = dt.date(2027, 1, 4)  # the Monday of the first notice of all: the owner said yes in the middle of a week, on 29 December 2026
+ON = True  # the owner said yes. The clock (.github/workflows/clock.yml) wakes week.yml and draft.yml
 CAP = 10.0  # dollars in one month
 WHERE = "luz-0-maestro"  # the session where the owner answers
 CLOCK, LONG = "week, by the clock", 8  # the name of a run that the clock started, and the hours after which it is stuck: a slow one takes less than seven
@@ -87,11 +88,9 @@ def is_out(state: Path, week: str) -> bool:
 
 def due(state: Path, now: dt.datetime) -> bool:
     """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine.
-    A Monday that failed is tried again on the next days, but the first notice of all is on a Monday, whatever the day on which the hour is turned on."""
+    A Monday that failed is tried again on the next days, and so is the first one."""
     here = now.astimezone(BRASILIA)
-    if here.weekday() > 0 and not any((state / "week").glob("*.json")):
-        return False
-    return ON and not is_out(state, f"{monday(now)}") and (here.weekday() > 0 or here.hour >= 4)
+    return ON and here.date() >= FIRST and not is_out(state, f"{monday(now)}") and (here.weekday() > 0 or here.hour >= 4)
 
 
 # ---------------------------------------------------------------- the leads

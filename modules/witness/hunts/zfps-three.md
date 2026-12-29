@@ -1,5 +1,7 @@
 # The three candidates, measured by the program of ZTF
 
+**Note of 29 December 2026, before anything was sent:** the request now holds eight places, by decision of the owner, and is described in [zfps-eight.md](zfps-eight.md). The rule below did not change. It decides for these three, and for four of the five new ones.
+
 Rule written on 28 December 2026, before the request was sent. Nobody on this project has seen a number from this service for these three supernovas.
 
 The ZTF Forced Photometry Service measures any place in the sky in every ZTF photo, with the program of the team that runs the telescope. We ask it for our three candidates: SN 2024ahv, SN 2021qvv and SN 2021smj. The guide is [Masci et al. 2023](https://irsa.ipac.caltech.edu/data/ZTF/docs/ztf_zfps_userguide.pdf).

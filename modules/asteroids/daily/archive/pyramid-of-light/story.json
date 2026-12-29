@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "space-dust",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2009-09",
+   "phrase": {
+    "en": "The Sun had already set, and a pyramid of light stayed in the sky.",
+    "pt": "O Sol já tinha ido embora, e ficou uma pirâmide de luz no céu."
+   },
+   "alt": {
+    "en": "A tall pale triangle of light in a starry sky, above an orange horizon and clouds",
+    "pt": "Um triângulo de luz alto e claro num céu estrelado, em cima de um horizonte alaranjado e de nuvens"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/zodiacal_beletsky_potw/",
+    "credit": "ESO/Y. Beletsky (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "before.webp"
+  },
+  {
+   "when": "after",
+   "date": "2014",
+   "phrase": {
+    "en": "Years later, someone stood still in the desert to look at it.",
+    "pt": "Anos depois, alguém parou no deserto para olhar."
+   },
+   "alt": {
+    "en": "The dark shape of a person standing on rocks, in front of a column of pale light with a bright dot",
+    "pt": "A silhueta de uma pessoa em pé nas pedras, na frente de uma coluna de luz clara com um ponto brilhante"
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1614a/",
+    "credit": "ESO/B. Tafreshi (twanight.org) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and resized)"
+   },
+   "file": "after.webp"
+  },
+  {
+   "when": "now",
+   "date": "2021-03-01",
+   "phrase": {
+    "en": "In another country, it was so weak that it was easy to miss.",
+    "pt": "Em outro país, estava tão fraca que era fácil não ver."
+   },
+   "alt": {
+    "en": "A dark blue starry sky with a very faint column of light rising from the horizon",
+    "pt": "Um céu estrelado azul-escuro com uma coluna de luz muito fraca subindo do horizonte"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA24432",
+    "credit": "NASA/JPL-Caltech"
+   },
+   "file": "now.webp"
+  }
+ ],
+ "question": {
+  "en": "What is this pyramid in the sky?",
+  "pt": "Que pirâmide é esta no céu?"
+ },
+ "how": [
+  {
+   "en": "It is dust shining. Between the planets there is a lot of very fine dust. After the Sun sets, its light still reaches that dust, far away, and the dust shines.",
+   "pt": "É poeira brilhando. Entre os planetas tem muita poeira bem fininha. Depois que o Sol se põe, a luz dele ainda chega nessa poeira, lá longe, e ela brilha."
+  },
+  {
+   "en": "For a long time, people have thought that the dust comes from comets and asteroids. In 2021, a team that works with a spacecraft of NASA said that it may come from Mars.",
+   "pt": "Há muito tempo se pensa que a poeira vem de cometas e asteroides. Em 2021, uma equipe que trabalha com uma nave da NASA disse que ela pode vir de Marte."
+  },
+  {
+   "en": "It is called zodiacal light. It needs a very dark sky, without the Moon and far from cities. The first two photos are from Chile, and the last is from the United States. We only cut the photos and changed their size.",
+   "pt": "Ela se chama luz zodiacal. Precisa de um céu bem escuro, sem Lua e longe das cidades. As duas primeiras fotos são do Chile, e a última é dos Estados Unidos. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

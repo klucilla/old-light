@@ -275,6 +275,21 @@ class Planted(unittest.TestCase):
         items, *_ = c.look(self.root, c.Hub({}, set()), stays, [proof])
         self.assertNotIn(c.OUT, {i.verdict for i in items if "many" in i.path})
 
+    def test_what_the_owner_took_out_of_a_rule_still_needs_its_proof(self):
+        for name in ("proof/a.fits", "proof/notes.txt", "other/a.fits"):
+            put(self.root / "modules/m/cache" / name, name.encode())
+        rule = {"match": "modules/m/cache/*", "but": ["modules/m/cache/proof/*.fits"], "why": "open"}
+        looked = lambda proofs: {name: i.verdict for name, i in self.look(proofs, keep=KEEP | {"files": [rule]})[0].items()}  # noqa: E731
+        bare = looked([])
+        self.assertEqual(bare["modules/m/cache/proof/a.fits"], c.UNPROVEN)
+        self.assertEqual({bare["modules/m/cache/proof/notes.txt"], bare["modules/m/cache/other/a.fits"]}, {c.STAYS})
+        folder = self.root / "modules/m/cache/proof"
+        proof = lambda: dict(zip(("file", "bytes", "sha256"), c.prove(self.root, str(folder)).split(","), strict=True)) | {"url": "https://example.org/", "start": "", "tested": "2026-12-29: the same"}  # noqa: E731
+        self.assertNotIn(c.OUT, {v for p, v in looked([proof()]).items() if "proof" in p})  # a file that the rule still holds is in the folder
+        (folder / "notes.txt").unlink()
+        self.assertEqual(looked([proof()])["modules/m/cache/proof"], c.OUT)
+        self.assertEqual(looked([proof()])["modules/m/cache/other/a.fits"], c.STAYS)
+
     def test_the_fingerprint_comes_from_the_disk(self):
         file = put(self.root / "modules/m/raw/a.bin", os.urandom((1 << 23) + 4097))
         self.assertEqual(c.straight(file), c.sha256(file))

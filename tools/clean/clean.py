@@ -442,14 +442,18 @@ def named(repo: Repo, name: str) -> str:
     return next((rule["why"] for rule in repo.keep.get("leave", []) if name.startswith("captures/") and fnmatchcase(name, rule["match"])), "")
 
 
+def held(repo: Repo, name: str) -> str:
+    """The reason why a rule of keep.json holds a file, or nothing. `but` is what the owner took out of a rule by name, and it still needs its proof."""
+    return next((r["why"] for r in repo.keep["files"] if fnmatchcase(name, r["match"]) and not any(fnmatchcase(name, b) for b in r.get("but", []))), "")
+
+
 def judge(repo: Repo, tree: Path, name: str, f: Seen) -> tuple[str, str, str]:
     """Kind, verdict and reason of one file that git ignores. `name` begins at the worktree."""
     kind = "data" if DATA.match(name) else "capture" if name.startswith("captures/") else "build" if BUILD.match(name.rsplit("/", 1)[0]) else "other"
     if kind == "data" and (name.split("/")[1], name.rsplit("/", 1)[1]) in repo.sums:
         return kind, UNPROVEN, "fingerprint kept, download not tested: IRSA"
-    for rule in repo.keep["files"]:
-        if fnmatchcase(name, rule["match"]):
-            return kind, STAYS, rule["why"]
+    if why := held(repo, name):
+        return kind, STAYS, why
     if kind == "capture":
         if why := named(repo, name):
             return kind, OUT, why

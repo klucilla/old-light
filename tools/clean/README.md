@@ -72,7 +72,7 @@ Each session does it for its own hunts, and only for the closed ones.
 2. Ask the archive for a few small pieces, never for the whole file, and compare. For something our program made, make a sample again and compare.
 3. Write the line in `proofs.csv`. `url` is where the original is, `start` is the byte of the original where our file begins, and `tested` begins with the date and says what was compared.
 
-A rule in `keep.json` always wins over a proof.
+A rule in `keep.json` always wins over a proof. Only the owner takes something out of a rule, by name, and it goes in the `but` of that rule. It still needs everything else: the proof, the line of the session, the 48 hours and the approved list.
 
 ## Tests
 

@@ -15,7 +15,7 @@
  "files": [
   {"match": "modules/worlds/cache/events/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
   {"match": "modules/worlds/cache/third/*", "why": "the pictures behind the words of the 98 places on the Moon, that no person has checked yet"},
-  {"match": "modules/asteroids/cache/*", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
+  {"match": "modules/asteroids/cache/*", "but": ["modules/asteroids/cache/proof-2/*.fits"], "but_why": "the owner said on 29 December 2026 that the photos of the second proof go on the cleaning list", "why": "supports the open candidate of 14 January 2020, and the queue of Adopt, still running"},
   {"match": "modules/asteroids/raw/*", "why": "supports the open candidate of 14 January 2020"},
   {"match": "modules/witness/cache/tess/*", "why": "the hunt of the TESS films left two signals that are not settled"},
   {"match": "modules/witness/cache/*", "why": "supports the eight supernovas that are open candidates"},

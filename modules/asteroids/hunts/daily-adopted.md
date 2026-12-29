@@ -203,11 +203,13 @@ For the last four photos, from 21:41 UTC, the daily robot was also asking this a
 
 The 0.01 between the two signals is the rounding of the list, as said above.
 
+**The search is on since 29 December 2026, 22:33 UTC.** The owner said yes after reading two points: the 35 photos and the answer "no such photo" for the other one, and the mark and the rounded strength of point 3, because a piece is measured only after five people answered. The sums of the 35 photos were also done again outside this project's sessions, by the Claude of the owner's chat, and they are the same. That is not a check by another person.
+
 **2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.
 
 - One request at a time, and each photo has up to **10 minutes** in all. The program waits. It only asks again, inside those 10 minutes and after a pause, when the archive refuses or cuts the answer.
 - In this run the fast nights come first, and the slow ones after. Each photo is asked for once a day at most. After three photos in a row with no answer the day is over.
-- It ends on **11 January 2027**. If the run is not whole by then, we write why and stop. If the slow nights are still slow on 4 January, we prepare a short message to the people of the archive, with the nights and the times. The owner reads it and sends it.
+- It ends on **11 January 2027**. If the run is not whole by then, we write why and stop. If the slow nights are still slow on 4 January, we prepare a short message to the people of the archive, with the nights and the times. The owner reads it and sends it. **Changed by the owner on the same day, at 19h30:** the run is whole, so there is no message on 4 January. We prepare one only if the search of the day stays stopped for seven days because of the archive. The notice of each Monday says how many times a data site did not answer.
 
 **3. The second measure of the search has its own job on GitHub,** of up to **2 hours**, with one connection. It takes the place of the 14 minutes: with them, a piece with slow nights would never end. After 1 hour and 50 minutes no other photo is asked for. While it runs, the robot does not ask this archive for
 anything else.

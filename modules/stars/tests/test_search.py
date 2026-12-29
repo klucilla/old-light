@@ -38,19 +38,25 @@ def test_one_alert_alone_is_an_accident():
     assert search.sure(star, [alert(), alert(band=2)])
 
 
-LIST = "\n".join(["#Name: B/vsx", "_q\tOID\tName\tType\tmax\tf_min\tmin", "\t\t\t\tmag\t\tmag", "---\t---\t---\t---\t---\t---\t---", "2\t77\tW Aur\tM\t 8.0\t \t15.3", "#END#", ""])
+BLOCK = "#INFO\t-c=1\n#Table\tB_vsx_vsx:B_vsx_vsx\n#Name: B/vsx/vsx\n#Title:\n"
+FOUND = "_q\tOID\tName\tType\tmax\tf_min\tmin\n \t \t \t \tmag\t \tmag\n---\t---\t---\t---\t---\t---\t---\n     2\t   77\tW Aur\tM\t 8.0\t \t15.3\n\n"
+
+
+def answer(places):
+    """The second place is in the list."""
+    return "#Name: B/vsx\n\n" + "".join(BLOCK + FOUND * (i == 1) for i in range(places))
 
 
 def test_a_list_cut_short_is_not_an_answer():
-    assert search.vsx(LIST) == [(2, {"name": "W Aur", "type": "M", "max": "8.0", "min": "15.3"})]
-    with pytest.raises(LookupError):
-        search.vsx(LIST.replace("#END#", ""))
-    with pytest.raises(LookupError):
-        search.vsx("<html>try later</html>")
+    assert search.vsx(answer(2), 2) == search.vsx(answer(3), 3) == [(2, {"name": "W Aur", "type": "M", "max": "8.0", "min": "15.3"})]
+    assert search.vsx(answer(1), 1) == []
+    for text, asked in ((answer(2), 3), (answer(2)[:-9], 2), ("<html>try later</html>", 1)):
+        with pytest.raises(LookupError):
+            search.vsx(text, asked)
 
 
 def test_a_list_with_almost_nobody_is_not_believed(monkeypatch):
-    monkeypatch.setattr(search, "post", lambda url, body: LIST)
+    monkeypatch.setattr(search, "post", lambda url, body: answer(body.count(b" +")))
     stars = [{"oid": str(i), "ra": 1.0, "dec": 1.0} for i in range(120)]
     with pytest.raises(LookupError):
         search.listed(stars)

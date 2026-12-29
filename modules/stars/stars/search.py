@@ -12,6 +12,7 @@ import json
 import math
 import sys
 import tempfile
+import time
 import urllib.parse
 import urllib.request
 from collections import Counter
@@ -116,13 +117,15 @@ def listed(stars: list[dict]) -> dict[str, dict]:
     for i in range(0, len(stars), LIST_SIZE):
         part = stars[i:i + LIST_SIZE]
         ask = f"-source=B/vsx/vsx\n-out.max=unlimited\n-out=_q,OID,Name,Type,max,f_min,min\n-c.rs={LISTED}\n-c=<<====end\n" + "\n".join(f"{s['ra']:.5f} {s['dec']:+.5f}" for s in part) + "\n====end\n"
-        for k, base in enumerate(daily.VIZIER):
+        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0]]
+        for k, base in enumerate(copies):
             try:
-                found = vsx(post(base, ask.encode()))
+                found = vsx(post(base, ask.encode()), len(part))
                 break
             except (OSError, LookupError):
-                if k == len(daily.VIZIER) - 1:
+                if k == len(copies) - 1:
                     raise
+                time.sleep(10)
         out |= {part[n - 1]["oid"]: r for n, r in found}
     if len(stars) >= 100 and len(out) < len(stars) / 3:  # it has 95 in 100 of them on a normal night
         raise LookupError("VSX has too few of the stars, so the copy that answered is not whole")
@@ -130,20 +133,18 @@ def listed(stars: list[dict]) -> dict[str, dict]:
 
 
 def post(url: str, body: bytes) -> str:
-    import time
-
     with urllib.request.urlopen(urllib.request.Request(url, body, {"User-Agent": daily.AGENT}), timeout=150) as r:
         text = r.read().decode("utf-8", "replace")
     time.sleep(1)
     return text
 
 
-def vsx(text: str) -> list[tuple[int, dict]]:
-    """The answer of VizieR. One that is cut short must not make a known star look new."""
-    if "#Name: B/vsx" not in text or "#END#" not in text[-40:]:
+def vsx(text: str, asked: int) -> list[tuple[int, dict]]:
+    """The answer of VizieR, which has one block for each place. One that is cut short must not make a known star look new."""
+    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not text.endswith(("#Title:\n", "\n\n")):
         raise LookupError("VizieR did not answer about VSX, or not to the end")
     rows = [line.split("\t") for line in text.splitlines() if line and line[0] != "#"]
-    return [(int(r[0]), {"name": r[2].strip(), "type": r[3].strip(), "max": r[4].strip(), "min": "" if r[5].strip() else r[6].strip()}) for r in rows[3:] if len(r) > 6 and r[0].strip().isdigit()]
+    return [(int(r[0]), {"name": r[2].strip(), "type": r[3].strip(), "max": r[4].strip(), "min": "" if r[5].strip() else r[6].strip()}) for r in rows if len(r) > 6 and r[0].strip().isdigit()]
 
 
 def place(star: dict, near: list[dict]) -> tuple[dict | None, str]:

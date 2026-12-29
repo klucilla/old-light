@@ -128,5 +128,35 @@
   "before": {"url": "https://cdn.eso.org/images/large/eso0424b.jpg", "box": [0, 1390, 2349, 2070]},
   "after": {"url": "https://cdn.eso.org/images/large/eso0424a.jpg", "box": [252, 40, 1945, 1890]},
   "now": {"url": "https://cdn.eso.org/images/large/eso0424a.jpg", "box": [540, 180, 1140, 780]}
+ },
+ "swan-map": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso1511a.jpg"},
+  "after": {"url": "https://cdn.eso.org/images/large/eso1511d.jpg", "box": [3062, 2584, 4062, 3584]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso1511b.jpg"}
+ },
+ "lost-in-the-crowd": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso1531d.jpg", "box": [1344, 1335, 2244, 2235], "ring": [1794, 1785, 30]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1349a.jpg", "box": [450, 150, 2550, 2330]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso1531a.jpg"}
+ },
+ "two-lamps": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso0823c.jpg", "box": [250, 400, 1330, 1750]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso0823c.jpg", "box": [1590, 400, 2670, 1750], "ring": [2511, 614, 45]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso0823c.jpg", "box": [2932, 393, 4012, 1743]}
+ },
+ "who-stayed": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [568, 204, 968, 604]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [1076, 128, 1630, 682]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo1820a.jpg", "box": [1749, 128, 2303, 682]}
+ },
+ "one-minus-the-other": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0109a.jpg", "box": [1000, 152, 2320, 1265]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0109a.jpg", "box": [120, 1300, 1178, 2400]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo0109a.jpg", "box": [1262, 1300, 2318, 2400]}
+ },
+ "five-lights": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg"},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg", "box": [800, 450, 1500, 1150]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic0606a.jpg", "box": [1083, 709, 1203, 829]}
  }
 }

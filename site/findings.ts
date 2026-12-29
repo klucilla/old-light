@@ -245,8 +245,8 @@ export function findingHtml(f: Finding, next: Finding, image: (name: string) => 
 <h2>${both({ en: 'Where it stands', pt: 'Em que pé está' })}</h2>${stepsHtml(f)}<p>${f.stands.map(both).join(' ')}</p>
 <div class="do">${shareHtml(linkOf(f, image(`finding-${f.name}`)))}<a class="pill" href="${pathOf(next)}">${both({ en: 'Next finding', pt: 'Próximo achado' })}</a></div>
 ${doubtHtml(f, says)}
-<p class="small">${f.claims.length === 1 ? `<a href="${claim(f.claims[0]!)}">${both(FOR)}</a>` : `<details><summary>${both(FOR)}</summary><ul>${f.claims.map((id) => `<li><a href="${claim(id)}">${esc(id)}</a></li>`).join('')}</ul></details>`}</p>
-<p class="small">${both({ en: f.drawn ? 'Data' : 'Photos', pt: f.drawn ? 'Dados' : 'Fotos' })}: <a href="${esc(f.source)}" lang="en">${esc(f.credit)}</a></p></div>
+${f.claims.length === 1 ? `<p class="small"><a href="${claim(f.claims[0]!)}">${both(FOR)}</a></p>` : `<details class="small"><summary>${both(FOR)}</summary><ul>${f.claims.map((id) => `<li><a href="${claim(id)}">${esc(id)}</a></li>`).join('')}</ul></details>`}
+<details class="small"><summary>${both(f.drawn ? { en: 'Where the numbers come from', pt: 'De onde vêm os números' } : { en: 'Who took the photos', pt: 'Quem tirou as fotos' })}</summary><p lang="en"><a href="${esc(f.source)}">${esc(f.credit)}</a></p></details></div>
 </main>`;
 }
 

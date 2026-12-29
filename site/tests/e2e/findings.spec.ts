@@ -62,6 +62,7 @@ test('one finding stays still when motion is reduced', async ({ page }) => {
 });
 
 test('three reasons, one tap, and only the link of a publication is asked', async ({ page }) => {
+  await page.route('**/say', (route) => route.fulfill({ status: 503 })); // it waits on the device
   const card = all.find((f) => !f.drawn)!;
   await page.goto(`${pathOf(card)}?lang=pt`);
   const doubt = page.locator('.doubt');

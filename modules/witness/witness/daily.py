@@ -57,11 +57,11 @@ class Clock:
 
 # ---------------------------------------------------------------- asking: one question at a time in each site, and a pause
 
-def get(url: str, params: dict | list | None = None, timeout: float = 90) -> bytes | None:
+def get(url: str, params: dict | list | None = None, timeout: float = 90, turns: int = 3) -> bytes | None:
     """None when there is no such file."""
     if params:
         url += "?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
-    for turn in range(3):
+    for turn in range(turns):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=timeout) as r:
                 body = r.read(40_000_000)
@@ -70,10 +70,10 @@ def get(url: str, params: dict | list | None = None, timeout: float = 90) -> byt
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            if e.code not in (429, 500, 502, 503, 504) or turn == 2:
+            if e.code not in (429, 500, 502, 503, 504) or turn == turns - 1:
                 raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if turn == 2:
+            if turn == turns - 1:
                 raise
         time.sleep(8 * (turn + 1))
 
@@ -222,9 +222,11 @@ def later(known: list[dict], shot: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------- the search: hunts/daily-night.md
 
 def gently(url: str) -> bytes | None:
-    body = hunt.ask(url)
-    time.sleep(0.4)
-    return body
+    """One small file from IRSA. When a disk of theirs is out, the file hangs, so the wait is short."""
+    try:
+        return get(url, timeout=30, turns=2)
+    except OSError as e:
+        raise hunt.NoAnswer(f"IRSA did not give a photo ({type(e).__name__})") from None
 
 
 def spread(rows: list, most: int) -> list:
@@ -292,7 +294,7 @@ def hunt_list(s: dict, start: float) -> list[dict]:
 
 def search(places: list[dict], night: dt.date, clock: Clock) -> list[dict]:
     """Every place that the rule covers, until the photos or the time of the day are over."""
-    out, used = [], 0
+    out, used, silent = [], 0, 0
     for s in places:
         if s["days"] > LATE:
             continue
@@ -301,7 +303,14 @@ def search(places: list[dict], night: dt.date, clock: Clock) -> list[dict]:
             out.append({"night": f"{night}", "name": s["name"], "oid": s["oid"], "days": round(s["days"], 2), "photos": 0, "usable": 0, "signals": [], "why": "no room today", "answer": "not searched"})
             continue
         used += n
-        out.append(answer(s, night))
+        try:
+            out.append(answer(s, night))
+            silent = 0
+        except hunt.NoAnswer as e:  # not the same as a bad photo
+            silent += 1
+            if silent == 3:
+                raise
+            out.append({"night": f"{night}", "name": s["name"], "oid": s["oid"], "days": round(s["days"], 2), "photos": n, "usable": 0, "signals": [], "why": f"{e}", "answer": "no answer"})
     return out
 
 
@@ -640,7 +649,7 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     places = later(supernovas(night), shot)
     lines = search(places, night, clock)
     found = [x for x in lines if x["answer"] == "lead"]
-    count = {a: sum(x["answer"] == a for x in lines) for a in ("lead", "not there", "unclear", "no usable photo", "not searched")}
+    count = {a: sum(x["answer"] == a for x in lines) for a in ("lead", "not there", "unclear", "no usable photo", "no answer", "not searched")}
     searched.append({"night": f"{night}", "photos": len({p["expid"] for p in shot}), "places": len(places), "too_late": len(places) - len(lines), **count,
                      "rows": [{k: v for k, v in x.items() if k not in ("night", "hits")} for x in lines]})
     print(f"night of {night}: {searched[-1]['photos']} photos, {len(places)} supernovas noticed only later, {count}")
@@ -650,6 +659,8 @@ def run(day: str, state: Path, out: Path, now: dt.datetime) -> str:
     try:
         choice, photos = choose(places, lines, told, date, clock)
     except Nothing:
+        if count["no answer"]:  # not a day without news: the night stays to be searched again
+            raise OSError(f"IRSA did not answer about {count['no answer']} of {len(lines)} supernovas") from None
         remember(state / "nights.json", searched)
         remember(state / "leads.json", leads + found)
         raise

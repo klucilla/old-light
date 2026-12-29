@@ -187,6 +187,27 @@ def test_rubin_is_asked_when_ztf_stops(world, tmp_path):
     assert now["date"] == "2026-12-27" and "Rubin" in now["source"]["name"] and "ZTF is supported" in now["source"]["credit"]
 
 
+def test_an_archive_that_does_not_answer_is_not_a_night_without_a_star(world, monkeypatch, tmp_path):
+    once = hunt.one
+
+    def silent(name, *rest):
+        if name in broken:
+            raise hunt.NoAnswer("IRSA did not give a photo")
+        return once(name, *rest)
+    monkeypatch.setattr(hunt, "one", silent)
+    world["stars"], broken = [star("SN2026aaa"), star("SN2026abc")], {"SN2026aaa"}
+    daily.run(DAY, tmp_path / "one", tmp_path / "out", AFTER)
+    assert json.loads((tmp_path / "one" / "nights.json").read_text("utf-8"))[0]["no answer"] == 1
+    broken.add("SN2026abc")
+    with pytest.raises(OSError):
+        daily.run(DAY, tmp_path / "two", tmp_path / "b", AFTER)
+    world["stars"] = [star(f"SN2026ab{x}") for x in "abcdef"]
+    broken |= {s["name"] for s in world["stars"]}
+    with pytest.raises(hunt.NoAnswer):
+        daily.run(DAY, tmp_path / "two", tmp_path / "b", AFTER)
+    assert not (tmp_path / "two").exists()  # so the next run searches this night again
+
+
 def test_the_day_has_a_limit(world):
     many = [star(f"SN2026{k:03d}", photos=[shot(str(1 + n % 2)) for n in range(9)]) for k in range(12)] + [star("SN2026zzz", days=31)]
     lines = daily.search(many, NIGHT, daily.Clock(999))

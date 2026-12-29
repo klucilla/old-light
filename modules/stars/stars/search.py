@@ -351,7 +351,7 @@ def again(name: str, folder: Path, to: Path) -> str:
     with tempfile.TemporaryDirectory(dir=to if to.exists() else None) as empty:
         api.CACHE = Path(empty)
         try:
-            entry, why = place(s, api.catalog(s["ra"], s["dec"], 120))
+            entry, _ = place(s, api.catalog(s["ra"], s["dec"], 120))
             seen = judge(entry)["lead"] if entry else None
         finally:
             api.CACHE = kept

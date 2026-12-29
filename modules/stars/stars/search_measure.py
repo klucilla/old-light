@@ -73,11 +73,11 @@ def lists(days: list[str]) -> None:
             if e["ref_number"] not in seen:
                 seen.add(e["ref_number"])
                 plain.append({"oid": f"{e['gsc_bin_index']}-{e['ref_number']}", "ra": float(e["ra_deg"]), "dec": float(e["dec_deg"]), "entry": {k: e[k] for k in KEYS}})
-    known = {}
+    have = {}
     for i in range(0, len(plain), 90):  # small questions: here it is normal that VSX has almost none
-        known |= search.listed(plain[i:i + 90])
-    plain = [p for p in plain if p["oid"] not in known]
-    print("ordinary", len(plain), "without", len(known), "that VSX has", flush=True)
+        have |= search.listed(plain[i:i + 90])
+    plain = [p for p in plain if p["oid"] not in have]
+    print("ordinary", len(plain), "without", len(have), "that VSX has", flush=True)
     (OUT / "lists.json").write_text(json.dumps({"days": days, "key": key, "ordinary": plain}, separators=(",", ":")), encoding="utf8")
 
 

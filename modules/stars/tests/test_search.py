@@ -2,11 +2,16 @@
 import datetime as dt
 import json
 import re
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
 
-from stars import api, daily, hunt, search
+from stars import api, daily, hunt, search, search_measure
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools" / "daily"))
+import robot  # noqa: E402
 
 DAY = dt.date(2026, 12, 30)
 
@@ -141,6 +146,7 @@ def test_a_day_a_repeated_day_and_the_next(monkeypatch, tmp_path):
     assert first["looked"] == 1 and first["data"] == "2026-12-29" and calls == [dt.date(2026, 12, 29)]
     assert first["left_out"] == [{"n": 1, "why": "no second alert this week"}]
     lead = first["leads"][0]
+    robot.check_search(tmp_path / "a" / "search.json", "stars")  # the robot reads it before it shows it
     assert re.fullmatch(r"[a-z0-9-]+", lead["id"]) and all(len(first["of"][k]) <= 40 for k in ("en", "pt"))
     assert not re.search("candidat|discover|descobert|possible error|possível erro", json.dumps(lead, ensure_ascii=False))
     search.run(DAY, tmp_path / "s", tmp_path / "b")
@@ -170,3 +176,13 @@ def test_an_empty_night_is_nothing_new(monkeypatch, tmp_path):
 def test_the_rule_is_where_the_answer_says():
     assert (api.CACHE.parents[3] / search.RULE).exists() or (search.Path(search.__file__).resolve().parents[3] / search.RULE).exists()
     assert search.CUT == search.Cut() and hunt.STEP[0] == 1.0 and daily.VIZIER
+
+
+def test_who_is_measured_leaves_out_what_vsx_has(monkeypatch, tmp_path):
+    monkeypatch.setattr(search_measure, "OUT", tmp_path)
+    monkeypatch.setattr(search, "night", lambda day: [alert()])
+    monkeypatch.setattr(search, "listed", lambda stars: {s["oid"]: {"name": "x", "type": "EA", "max": "9", "min": "10"} for s in stars if s["oid"] == "9-3"})
+    monkeypatch.setattr(api, "catalog", lambda ra, dec, radius=20: [entry()])
+    monkeypatch.setattr(search, "ordinary", lambda e: [entry(ref=2), entry(ref=3)])
+    search_measure.lists(["2026-12-28"])
+    assert [p["oid"] for p in json.loads((tmp_path / "lists.json").read_text())["ordinary"]] == ["9-2"]

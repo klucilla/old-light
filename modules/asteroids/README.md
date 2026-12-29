@@ -129,12 +129,12 @@ On 28 December 2026 there were 862 in the group of the stories. How many become 
 
 ## The search of the day
 
-When five people have looked at an asteroid of "Adopt", a program measures it. It uses the photos that are already on the site, says how many it measured and how many show up, and never says which one or where. On the ten public asteroids the same cut finds 10 of 10, with 1 false alarm in 3,240 tries. The rule, written before, is in [`hunts/daily-adopted.md`](hunts/daily-adopted.md).
+When five people have looked at an asteroid of "Adopt", a program measures it twice: with the photos that are already on the site, and with the same photos downloaded again from the archive. The two have to agree. Before that it asks NASA/JPL if our photos are still older than the first report. What passes is a known asteroid, seen in older photos, and not a new one. The program says how many, and never which one or where. On the ten public asteroids the same cut finds 10 of 10, with 1 false alarm in 3,240 tries. The rule, written before, is in [`hunts/daily-adopted.md`](hunts/daily-adopted.md).
 
 ```powershell
 uv run --locked python -X utf8 -m asteroids.search --day 2026-12-30 --state <folder> --out <empty folder>
-uv run --locked python -X utf8 -m asteroids.search --again <lead> --state <folder> --out <empty folder>   # downloads the photos of that one again
-uv run --locked python -X utf8 -m asteroids.alarm                                                         # the false alarms, with the photos of the ten in cache/
+uv run --locked python -X utf8 -m asteroids.search --again <name> --state <folder> --out <empty folder>   # measures one of them again, from the archive
+uv run --locked python -X utf8 -m asteroids.alarm                                                          # the false alarms, with the photos of the ten in cache/
 ```
 
 ## Sources

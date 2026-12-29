@@ -19,8 +19,9 @@ QUEUE = json.loads((search.SITE / "queue.json").read_text("utf8"))
 DAY = dt.date(2026, 12, 30)
 
 
-def answers(*ids):
-    return lambda url: json.dumps({"done": list(ids), "looks": {i: 5 for i in ids}}).encode()
+def answers(*ids, first="2018-09-06"):
+    """The server of Adopt and NASA/JPL, both made here."""
+    return lambda url: json.dumps({"orbit": {"first_obs": first}} if "jpl" in url else {"done": list(ids), "looks": {i: 5 for i in ids}}).encode()
 
 
 def noise(line, scale, seed, height=0.0):
@@ -45,44 +46,66 @@ def site(tmp_path, monkeypatch):
     return tmp_path
 
 
+@pytest.fixture(autouse=True)
+def archive(monkeypatch):
+    """The second measure takes the squares of the site as if the archive had sent them. `asked` has the pieces, and `change` can make one of them different."""
+    asked, change = [], {}
+
+    def same(i, folder, get=None):
+        asked.append(i)
+        line, p = search.lines(search.queue())[i], search.piece(search.lines(search.queue())[i], QUEUE)
+        return change[i](line, p) if i in change else (line["days"], p)
+
+    monkeypatch.setattr(search, "from_the_start", same)
+    return asked, change
+
+
 def found(folder):
     return json.loads((folder / "search.json").read_text("utf8"))
 
 
-def test_the_known_example_comes_back_and_the_empty_ones_do_not(site, capsys):
+def go(day, state, out, ask, **more):
+    return search.run(day, state, out, ask, wait=lambda s: None, **more)
+
+
+ALL = EXAMPLE, *(f"empty-{k}" for k in range(7))
+
+
+def test_the_known_example_comes_back_and_the_empty_ones_do_not(site, archive, capsys):
     state, out = site / "state", site / "out"
-    assert search.run(DAY, state, out, answers(EXAMPLE, "empty-0", "empty-3")) == 0
+    assert go(DAY, state, out, answers(EXAMPLE, "empty-0", "empty-3")) == 0
     got = found(out)
-    assert got["looked"] == 3 and [x["id"] for x in got["leads"]] == ["2026-12-30-adopt-1"]
-    assert got["leads"][0]["numbers"] == {"signal": 26}
+    assert got["looked"] == 3 and got["leads"] == [] and got["left_out"] == []
+    assert [x["id"] for x in got["known"]] == ["2026-12-30-adopt-1"] and got["known"][0]["numbers"] == {"signal": 26, "signal again": 26}
+    assert set(got["known"][0]) == {"id", "what", "numbers", "links"}
+    assert len(archive[0]) == 3  # also the ones that did not pass the first time
     said = json.dumps(got) + capsys.readouterr().out
-    assert not any(word in said.lower() for word in (EXAMPLE, "2018 rm2", "empty", "candidat", "discover", "descobert"))
+    assert not any(word in said.lower() for word in (EXAMPLE, "2018 rm2", "empty", "candidat", "discover", "descobert", "lead ", "pista"))
 
 
 def test_a_day_with_no_new_piece_ends_with_3_and_leaves_nothing(site):
     state, out = site / "state", site / "out"
-    assert search.run(DAY, state, out, answers()) == 3
-    assert search.run(DAY, state, out, answers("somebody-else")) == 3
+    assert go(DAY, state, out, answers()) == 3
+    assert go(DAY, state, out, answers("somebody-else")) == 3
     assert not out.exists() and not state.exists()
 
 
-def test_the_same_day_again_says_the_same_and_a_measured_piece_does_not_come_back(site):
+def test_the_same_day_again_says_the_same_and_a_measured_piece_does_not_come_back(site, archive):
     state = site / "state"
-    search.run(DAY, state, site / "a", answers(EXAMPLE))
-    search.run(DAY, state, site / "b", answers(EXAMPLE, "empty-1"))  # one more came in the meantime
-    assert found(site / "a") == found(site / "b")
-    assert search.run(DAY + dt.timedelta(1), state, site / "c", answers(EXAMPLE, "empty-1")) == 0
-    assert found(site / "c")["looked"] == 1 and found(site / "c")["leads"] == []
-    assert search.run(DAY + dt.timedelta(2), state, site / "d", answers(EXAMPLE, "empty-1")) == 3
+    go(DAY, state, site / "a", answers(EXAMPLE))
+    go(DAY, state, site / "b", answers(EXAMPLE, "empty-1"))  # one more came in the meantime
+    assert found(site / "a") == found(site / "b") and archive[0] == [EXAMPLE]
+    assert go(DAY + dt.timedelta(1), state, site / "c", answers(EXAMPLE, "empty-1")) == 0
+    assert found(site / "c")["looked"] == 1 and found(site / "c")["known"] == []
+    assert go(DAY + dt.timedelta(2), state, site / "d", answers(EXAMPLE, "empty-1")) == 3
 
 
 def test_five_pieces_a_day_at_most_and_the_others_wait(site):
-    everybody = answers(EXAMPLE, *(f"empty-{k}" for k in range(7)))
-    search.run(DAY, site / "state", site / "a", everybody)
+    go(DAY, site / "state", site / "a", answers(*ALL))
     assert found(site / "a")["looked"] == 5 and found(site / "a")["left_out"][0]["n"] == 3
-    search.run(DAY, site / "state", site / "again", everybody)
+    go(DAY, site / "state", site / "again", answers(*ALL))
     assert found(site / "again") == found(site / "a")
-    search.run(DAY + dt.timedelta(1), site / "state", site / "b", everybody)
+    go(DAY + dt.timedelta(1), site / "state", site / "b", answers(*ALL))
     assert found(site / "b")["looked"] == 3
 
 
@@ -91,7 +114,65 @@ def test_no_answer_from_the_server_is_not_a_day_with_nothing_new(site):
         raise TimeoutError
 
     with pytest.raises(search.Trouble):
-        search.run(DAY, site / "state", site / "out", silent, wait=lambda s: None)
+        go(DAY, site / "state", site / "out", silent)
+
+
+@pytest.mark.parametrize("change, why", [
+    (lambda line, p: (line["days"], Photos(p.signal * 0.9, p.weight, p.hours, p.dx, p.dy)), "the signal is not the same"),
+    (lambda line, p: (line["days"], Photos(np.roll(p.signal, 2, 2), np.roll(p.weight, 2, 2), p.hours, p.dx, p.dy)), "the place is not the same"),
+    (lambda line, p: (line["days"], Photos(-p.signal, p.weight, p.hours, p.dx, p.dy)), "only one of the two passes"),
+    (lambda line, p: (line["days"][1:], p.part(slice(1, None))), "not the same photos"),
+    (lambda line, p: (line["days"][:3], None), "not the same photos"),
+])  # fmt: skip
+def test_two_measures_that_do_not_match_are_kept_apart(site, archive, change, why):
+    archive[1][EXAMPLE] = change
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, "empty-0"))
+    got, kept = found(site / "a"), json.loads((site / "state" / "measured.json").read_text("utf8"))["days"][DAY.isoformat()]
+    assert got["known"] == [] and got["looked"] == 1 and got["left_out"] == [{"n": 1, "why": "the two measures did not match"}]
+    assert [x["why"] for x in kept["apart"]] == [why] and kept["apart"][0]["numbers"]["signal"] == 26
+    assert EXAMPLE not in json.dumps(kept["apart"])
+    assert go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE, "empty-0")) == 3
+
+
+def test_a_report_as_old_as_our_photos_leaves_the_piece_out_before_anything_is_measured(site, archive):
+    last = QUEUE["example"]["days"][-1]
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, first=last))
+    got = found(site / "a")
+    assert got["looked"] == 0 and got["known"] == [] and archive[0] == [] and "NASA/JPL has a report" in got["left_out"][0]["why"]
+    assert go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE)) == 3
+
+
+def test_without_a_date_from_nasa_the_piece_waits(site, archive):
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, first=None))
+    assert found(site / "a")["looked"] == 0 and archive[0] == [] and "did not say" in found(site / "a")["left_out"][0]["why"]
+    go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE))
+    assert len(found(site / "b")["known"]) == 1
+
+
+def test_a_silent_archive_ends_the_day_and_that_piece_goes_to_the_end_of_the_line(site, archive):
+    def silent(line, p):
+        raise search.Silent("the archive of the photos did not answer")
+
+    archive[1][EXAMPLE] = silent
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, "empty-0"))
+    assert found(site / "a")["looked"] == 0 and archive[0] == [EXAMPLE]
+    assert [x["n"] for x in found(site / "a")["left_out"]] == [1, 1]
+    archive[1].clear()
+    go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE, "empty-0"))
+    assert archive[0] == [EXAMPLE, "empty-0", EXAMPLE] and len(found(site / "b")["known"]) == 1
+
+
+def test_a_piece_that_does_not_fit_in_the_time_is_not_begun(site, archive, monkeypatch):
+    now = [0.0]
+    monkeypatch.setattr(search, "wanted", lambda i: [None] * 60)  # 4 minutes each
+
+    def slow(line, p):
+        now[0] += 240
+        return line["days"], p
+
+    archive[1].update({i: slow for i in ALL})
+    go(DAY, site / "state", site / "a", answers(*ALL), clock=lambda: now[0])
+    assert found(site / "a")["looked"] == 3 and found(site / "a")["left_out"] == [{"n": 5, "why": "they also have five answers, and wait for another day"}]
 
 
 def flat(n=20, height=0.0, seed=1, only=None):
@@ -125,6 +206,26 @@ def test_a_slow_drift_is_followed_and_a_dot_farther_away_is_not_ours():
     assert not search.measure(flat(40), [(0, 0)])[0]["passes"]
 
 
+def test_a_photo_is_asked_for_again_with_longer_pauses_and_never_after_the_time(monkeypatch):
+    from asteroids import adopt
+
+    asked, pauses = [], []
+
+    def closed(url):
+        asked.append(url)
+        raise TimeoutError
+
+    monkeypatch.setattr(adopt, "opened", closed)
+    with pytest.raises(search.Silent):
+        search.download("x", pauses.append)
+    assert len(asked) == 4 and pauses == [30, 60, 90]
+    with pytest.raises(search.Late):
+        search.download("x", pauses.append, lambda: True)
+    assert len(asked) == 4
+    monkeypatch.setattr(adopt, "opened", lambda url: b"photo")
+    assert search.download("x", pauses.append) == b"photo" and pauses[-1] == 1
+
+
 # ---------------------------------------------------------------- again
 
 
@@ -142,9 +243,13 @@ def photo(listed, seed, height):
     return file.getvalue()
 
 
+REAL = search.from_the_start
+
+
 @pytest.fixture
-def lead(site, monkeypatch):
-    search.run(DAY, site / "state", site / "out", answers(EXAMPLE))
+def one(site, monkeypatch):
+    go(DAY, site / "state", site / "out", answers(EXAMPLE))
+    monkeypatch.setattr(search, "from_the_start", REAL)
     start = dt.datetime(1858, 11, 17)
     rows = []
     for day in QUEUE["example"]["days"]:
@@ -155,12 +260,12 @@ def lead(site, monkeypatch):
 
 
 @pytest.mark.parametrize("height, passes", [(25, True), (0, False)])
-def test_again_measures_from_the_archive_and_leaves_no_photo(lead, height, passes, capsys):
-    site, rows = lead
+def test_again_measures_from_the_archive_and_leaves_no_photo(one, height, passes, capsys):
+    site, rows = one
     seeds = iter(range(1000))
     assert search.again("2026-12-30-adopt-1", site / "state", site / "again", get=lambda url: photo(rows[0], next(seeds), height)) == 0
     got = json.loads((site / "again" / "again.json").read_text("utf8"))
-    assert got["passes"] is passes and got["numbers"].keys() == {"signal"}
+    assert got["passes"] is passes and got["numbers"].keys() == {"signal", "signal again"} and got["different"]
     assert [f.name for f in (site / "again").iterdir()] == ["again.json"]
     said = capsys.readouterr().out.lower()
     assert "rm2" not in said and "arcsec" not in said

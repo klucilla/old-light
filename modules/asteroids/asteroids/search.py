@@ -1,11 +1,11 @@
 """The search of the day: asteroids of "Adopt" with five answers. No person sees the photos of the queue, and neither does this program say what it saw where.
 
     uv run --locked python -X utf8 -m asteroids.search --day 2026-12-30 --state <folder> --out <empty folder>
-    ... --again <lead>     downloads the photos of that lead again and measures from the start
+    ... --again <name>     measures one of them again, from the archive
     ... --tell             with --again, on the computer of who checks: also says on the screen which piece it is and where. Refused on GitHub
 
-The rule is in hunts/daily-adopted.md. Ends with 0 (searched), 3 (no new piece with five answers) or 1 (the last line says why). The logs of GitHub are public: no name of
-a piece, no place and no address of a photo is printed.
+Each piece is measured twice: with the squares of the site, and with every photo downloaded again. The rule is in hunts/daily-adopted.md. Ends with 0 (searched), 3 (no new piece
+with five answers) or 1 (the last line says why). The logs of GitHub are public: no name of a piece, no place and no address of a photo is printed.
 """
 
 import argparse
@@ -14,10 +14,13 @@ import datetime as dt
 import http.client
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
+from collections.abc import Callable
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +31,7 @@ HERE = Path(__file__).parents[1]
 SITE = HERE.parents[1] / "site" / "public" / "data" / "adopt"
 PHOTOS = HERE / "hunts" / "adopt-queue-photos.csv"
 RULE = "modules/asteroids/hunts/daily-adopted.md"
+FIRST = "https://ssd-api.jpl.nasa.gov/sbdb.api?"
 DONE = "https://old-light-adopt.old-light.workers.dev/done"
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 
@@ -36,11 +40,21 @@ A_DAY = 5  # pieces
 NEAR = 3.5  # arcseconds from the middle, from the first photo to the last
 CIRCLE = 10  # arcseconds: the noise is measured outside of it
 STEP = 0.7  # of the drift, in arcseconds from the middle of the time to its end
-TRIES, PAUSE = 4, 30  # for each photo of --again, and seconds, longer each time
+SAME, CLOSE = 0.5, 1.0  # the two measures agree: difference of the signal, and arcseconds between the two dots
+TRIES, PAUSE, GAP = 4, 30, 1  # for each photo, seconds when there is no answer, longer each time, and seconds between two photos
+BUDGET, PACE = 14 * 60, 4  # seconds: after the first no other photo is asked for. A photo takes about the second, with its pause
 
 
 class Trouble(Exception):
     """What went wrong, in words that may be public."""
+
+
+class Silent(Trouble):
+    """The archive does not answer, so the day ends here."""
+
+
+class Late(Trouble):
+    """The time of the day is over."""
 
 
 # --- the measure ---
@@ -126,61 +140,20 @@ def five(ask=ask, wait=time.sleep) -> set[str]:
     raise Trouble("the list of the pieces with five answers did not come")
 
 
-# --- the day ---
+def first_report(name: str, ask=ask, wait=time.sleep) -> str | None:
+    """The day of the oldest report that NASA/JPL has today, or nothing when it does not answer."""
+    for turn in range(3):
+        try:
+            day = json.loads(ask(FIRST + urllib.parse.urlencode({"des": name})))["orbit"]["first_obs"]
+            if re.fullmatch(r"\d{4}-\d\d-\d\d", day):
+                return day
+        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
+            pass
+        wait(5 * (turn + 1))
+    return None
 
 
-def remembered(state: Path) -> dict[str, dict]:
-    """Day: the pieces measured on it, and how many had to wait."""
-    file = state / "measured.json"
-    return json.loads(file.read_text("utf8")) if file.exists() else {}
-
-
-def leads_of(day: str, ids: list[str], q: dict) -> list[tuple[str, str, dict]]:
-    """The leads of a day, the strongest first: the name of the lead, the piece and the measure."""
-    known = lines(q)
-    got = [(i, measure(piece(known[i], q))[0]) for i in ids]
-    got = sorted((g for g in got if g[1]["passes"]), key=lambda g: -g[1]["signal"])
-    return [(f"{day}-adopt-{n}", i, m) for n, (i, m) in enumerate(got, 1)]
-
-
-def numbers(m: dict) -> dict:
-    return {"signal": round(m["signal"])}
-
-
-def run(day: dt.date, state: Path, out: Path, ask=ask, wait=time.sleep) -> int:
-    q, memory, today = queue(), remembered(state), day.isoformat()
-    if today not in memory:
-        done, before = five(ask, wait), {i for old in memory.values() for i in old["pieces"]}
-        new = [i for i in lines(q) if i in done and i not in before]
-        if not new:
-            print("no new piece with five answers")
-            return 3
-        memory[today] = {"pieces": new[:A_DAY], "wait": len(new[A_DAY:])}
-    ids, waiting = memory[today]["pieces"], memory[today]["wait"]
-    leads = leads_of(today, ids, q)
-    found = {
-        "looked": len(ids),
-        "of": {"en": "asteroids of Adopt", "pt": "asteroides do Adote"},
-        "rule": RULE,
-        "data": today,
-        "left_out": [{"n": waiting, "why": "they also have five answers, and wait for another day"}] if waiting else [],
-        "leads": [{
-            "id": name,
-            "what": {"en": "An asteroid that already has a name seems to be in photos older than its first report.",
-                     "pt": "Um asteroide que já tem nome parece estar em fotos de antes do primeiro aviso sobre ele."},
-            "numbers": numbers(m),
-            "links": [f"https://github.com/klucilla/old-light/blob/main/{RULE}", "https://oldlight.refute.science/adopt/"],
-        } for name, _, m in leads],
-    }  # fmt: skip
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "search.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n", "utf8")
-    state.mkdir(parents=True, exist_ok=True)
-    (state / "measured.json").write_text(json.dumps(memory, indent=1) + "\n", "utf8")
-    print(f"{len(ids)} measured, {len(leads)} leads, {waiting} wait")
-    return 0
-
-
-# --- again, from the start ---
+# --- the second measure, from the archive ---
 
 
 def wanted(i: str) -> list[dict]:
@@ -188,59 +161,167 @@ def wanted(i: str) -> list[dict]:
         return [{**r, **{k: float(r[k]) for k in ("seeing", "jd", "V", "ra", "dec")}} for r in csv.DictReader(f) if r["piece"] == i]
 
 
-def download(url: str, wait=time.sleep) -> bytes:
+def download(url: str, wait=time.sleep, over: Callable[[], bool] = lambda: False) -> bytes:
     """One photo, or nothing when the archive says that it has none. No answer is not the same as no photo."""
     from .adopt import awake, opened
 
     for turn in range(TRIES):
+        if over():
+            raise Late("the time of the day is over")
         try:
-            return opened(url)
+            data = opened(url)
+            wait(GAP)
+            return data
         except urllib.error.HTTPError as e:
             if e.code == 404 and awake():
                 return b""
         except (OSError, http.client.HTTPException):
             pass
-        wait(PAUSE * (turn + 1))
-    raise Trouble("the archive of the photos did not answer")
+        if turn < TRIES - 1:
+            wait(PAUSE * (turn + 1))
+    raise Silent("the archive of the photos did not answer")
 
 
-def from_the_start(i: str, folder: Path, get=download) -> Photos:
-    """Every photo of the piece from the archive, one at a time, with the same steps as when the queue was packed."""
+def from_the_start(i: str, folder: Path, get=download) -> tuple[list[str], Photos | None]:
+    """The days and the squares of the piece, with every photo from the archive, one at a time, by the same steps as when the queue was packed."""
     from . import adoption
 
     listed, q = wanted(i), queue()
     if not listed:
         raise Trouble("the list of the photos does not have this piece")
     r = {"pdes": lines(q)[i]["name"], "H": 0, "first_obs": lines(q)[i]["found"], "photos": listed}
-    line = adoption.pack(r, "again", folder, lambda x: adoption.fresh(x, get))["line"]
-    if len(line["days"]) < adoption.FEWEST:
-        raise Trouble("the archive has fewer photos now than the rule asks")
-    return piece({**line, "id": i}, q, folder)
-
-
-def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
-    q, memory = queue(), remembered(state)
-    day = name[:10]
-    found = {lead: (i, m) for lead, i, m in leads_of(day, memory.get(day, {"pieces": []})["pieces"], q)}
-    if name not in found:
-        raise Trouble("this lead is not in the memory")
-    i, before = found[name]
-    out.mkdir(parents=True, exist_ok=True)
-    folder = out / "photos"
     try:
-        now = measure(from_the_start(i, folder, get))[0]
+        line = adoption.pack(r, "again", folder, lambda x: adoption.fresh(x, get))["line"]
+        return line["days"], piece({**line, "id": i}, q, folder) if len(line["days"]) >= adoption.FEWEST else None
     finally:  # the squares never stay in the folder that GitHub publishes
         for file in folder.glob("*.bin"):
             file.unlink()
         if folder.exists():
             folder.rmdir()
-    (out / "again.json").write_text(json.dumps({"id": name, "passes": now["passes"], "numbers": numbers(now)}, indent=2) + "\n", "utf8")
-    print(f"{name}: {'passes again' if now['passes'] else 'does not pass again'}")
+
+
+def compared(line: dict, one: dict, days: list[str], two: dict | None) -> str:
+    """Nothing when the two measures agree. If not, what is different."""
+    if two is None or days != line["days"]:
+        return "not the same photos"
+    if one["passes"] != two["passes"]:
+        return "only one of the two passes"
+    if one["passes"] and abs(one["signal"] - two["signal"]) > SAME:
+        return "the signal is not the same"
+    if one["passes"] and np.hypot(one["x"] - two["x"], one["y"] - two["y"]) > CLOSE:
+        return "the place is not the same"
+    return ""
+
+
+# --- the day ---
+
+
+def remembered(state: Path) -> dict:
+    """`days`: what was done on each day, with the pieces and what it said. `late`: the pieces that did not fit in a day, and how many times."""
+    file = state / "measured.json"
+    return json.loads(file.read_text("utf8")) if file.exists() else {"days": {}, "late": {}}
+
+
+def ranked(day: str, ids: list[str], q: dict) -> dict[str, tuple[str, dict]]:
+    """The name in public of each piece measured on a day, by the strength of the first measure: the piece and that measure."""
+    got = sorted(((i, measure(piece(lines(q)[i], q))[0]) for i in ids), key=lambda g: -g[1]["signal"])
+    return {f"{day}-adopt-{n}": g for n, g in enumerate(got, 1)}
+
+
+def numbers(one: dict, two: dict | None) -> dict:
+    return {"signal": round(one["signal"]), **({"signal again": round(two["signal"])} if two else {})}
+
+
+def one_day(day: str, new: list[str], q: dict, late: dict[str, int], out: Path, ask, get, wait, clock) -> dict:
+    """Both measures of as many pieces as fit. What it gives back goes to the memory, so the same day again says the same."""
+    end, known = clock() + BUDGET, lines(q)
+    second, older, why, begun = {}, [], [], False
+    for i in new[:A_DAY]:
+        if begun and clock() + PACE * len(wanted(i)) > end:
+            continue
+        report = first_report(known[i]["name"], ask, wait)
+        if report is None:
+            late[i] = late.get(i, 0) + 1
+            why.append("NASA/JPL did not say when the first report was")
+        elif not all(d < report for d in known[i]["days"]):
+            older.append(i)
+        else:
+            begun = True
+            try:
+                days, p = from_the_start(i, out / "photos", lambda url: get(url, wait, lambda: clock() > end))
+            except (Silent, Late) as e:
+                late[i] = late.get(i, 0) + 1
+                why.append(str(e))
+                break
+            second[i] = days, measure(p)[0] if p else None
+    said, apart = [], []
+    for name, (i, one) in ranked(day, list(second), q).items():
+        days, two = second[i]
+        if different := compared(known[i], one, days, two):
+            apart.append({"id": name, "why": different, "numbers": numbers(one, two)})
+        elif one["passes"]:
+            said.append({"id": name, "numbers": numbers(one, two)})
+    for i in [*second, *older]:
+        late.pop(i, None)
+    out_of_it = [(len(apart), "the two measures did not match"), (len(older), "NASA/JPL has a report as old as one of our photos"), *((1, w) for w in why),
+                 (len(new) - len(second) - len(older) - len(why), "they also have five answers, and wait for another day")]  # fmt: skip
+    return {"pieces": list(second), "older": older, "known": said, "apart": apart, "left_out": [{"n": n, "why": w} for n, w in out_of_it if n]}
+
+
+def run(day: dt.date, state: Path, out: Path, ask=ask, get=download, wait=time.sleep, clock=time.monotonic) -> int:
+    q, memory, today = queue(), remembered(state), day.isoformat()
+    if today not in memory["days"]:
+        done, before = five(ask, wait), {i for old in memory["days"].values() for i in old["pieces"] + old["older"]}
+        new = sorted((i for i in lines(q) if i in done and i not in before), key=lambda i: memory["late"].get(i, 0))
+        if not new:
+            print("no new piece with five answers")
+            return 3
+        memory["days"][today] = one_day(today, new, q, memory["late"], out, ask, get, wait, clock)
+    d = memory["days"][today]
+    found = {
+        "looked": len(d["pieces"]) - len(d["apart"]),
+        "of": {"en": "asteroids of Adopt", "pt": "asteroides do Adote"},
+        "rule": RULE,
+        "data": today,
+        "left_out": d["left_out"],
+        "leads": [],
+        "known": [{
+            "id": k["id"],
+            "what": {"en": "A known asteroid, seen in photos older than its first report.", "pt": "Um asteroide conhecido, visto em fotos mais antigas que o primeiro registro dele."},
+            "numbers": k["numbers"],
+            "links": [f"https://github.com/klucilla/old-light/blob/main/{RULE}", "https://oldlight.refute.science/adopt/"],
+        } for k in d["known"]],
+    }  # fmt: skip
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "search.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n", "utf8")
+    state.mkdir(parents=True, exist_ok=True)
+    (state / "measured.json").write_text(json.dumps(memory, indent=1) + "\n", "utf8")
+    print(f"{found['looked']} measured twice, {len(d['known'])} known asteroids in older photos, {sum(x['n'] for x in d['left_out'])} left out")
+    return 0
+
+
+# --- one of them again ---
+
+
+def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
+    q, day = queue(), remembered(state)["days"].get(name[:10], {"pieces": []})
+    names = ranked(name[:10], day["pieces"], q)
+    if name not in names:
+        raise Trouble("this name is not in the memory")
+    i, before = names[name]
+    line = lines(q)[i]
+    out.mkdir(parents=True, exist_ok=True)
+    days, p = from_the_start(i, out / "photos", get)
+    now = measure(p)[0] if p else None
+    different = compared(line, before, days, now)
+    passes = bool(now and now["passes"])
+    (out / "again.json").write_text(json.dumps({"id": name, "passes": passes, "different": different, "numbers": numbers(before, now)}, indent=2) + "\n", "utf8")
+    print(f"{name}: {'passes again' if passes else 'does not pass again'}{f', and {different}' if different else ''}")
     if tell:
-        line = lines(q)[i]
         for when, m in (("the files of the site", before), ("the archive, now", now)):
-            print(f"{line['name']}, {when}: signal {m['signal']:.2f}, halves {m['first']:.2f} and {m['second']:.2f}, {m['x']:+.0f} arcseconds west and {m['y']:+.0f} south of the predicted "
-                  f"place, drift {m['vx']:+.1f} and {m['vy']:+.1f}")  # fmt: skip
+            if m:
+                print(f"{line['name']}, {when}: signal {m['signal']:.2f}, halves {m['first']:.2f} and {m['second']:.2f}, {m['x']:+.0f} arcseconds west and {m['y']:+.0f} south of the "
+                      f"predicted place, drift {m['vx']:+.1f} and {m['vy']:+.1f}")  # fmt: skip
     return 0
 
 

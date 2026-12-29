@@ -1,0 +1,61 @@
+id,day,how,shape,check,catalog,planet,catalog_2,planet_2
+eu-2mass-j1839-plus-4424-angle,2026-12-29,first day,far,angle,EU,2MASS J1839+4424 b,,
+eu-55-cnc-a-mass,2026-12-29,first day,far,mass,EU,55 Cnc Ad,,
+eu-bd-14-3065-a-mass,2026-12-29,first day,far,mass,EU,BD-14 3065 Ab,,
+eu-corot-15-mass,2026-12-29,first day,far,mass,EU,CoRoT-15 b,,
+eu-g-123-45-mass,2026-12-29,first day,far,mass,EU,G 123-45 b,,
+eu-gj-229-mass,2026-12-29,first day,neighbour,mass,EU,GJ 229 Ba,,
+eu-gj-229-orbit,2026-12-29,first day,neighbour,orbit,EU,GJ 229 Bb,,
+eu-hd-164922-mass,2026-12-29,first day,neighbour,mass,EU,HD 164922 d,,
+eu-hd-30774-mass,2026-12-29,first day,far,mass,EU,HD 30774 b,,
+eu-hd-6718-mass,2026-12-29,first day,far,mass,EU,HD 6718 b,,
+eu-k2-166-too-dense,2026-12-29,first day,far,too-dense,EU,K2-166 c,,
+eu-kepler-2002-mass,2026-12-29,first day,far,mass,EU,Kepler-2002 b,,
+eu-oec-hd-110113-mass,2026-12-29,first day,unit,mass,EU,HD 110113 b,OEC,HD 110113 b
+eu-oec-hd-39392-a,2026-12-29,first day,unit,a,EU,HD 39392 b,OEC,HD 39392 b
+eu-oec-k2-216-dist,2026-12-29,first day,unit,dist,EU,K2-216 b,OEC,K2-216 b
+eu-oec-k2-37-dist,2026-12-29,first day,unit,dist,EU,K2-37 b,OEC,EPIC 203826436 b
+eu-oec-kepler-416-a,2026-12-29,first day,digit,a,EU,Kepler-416 b,OEC,KOI-1860 b
+eu-oec-ross-458-dist,2026-12-29,first day,unit,dist,EU,Ross 458 (AB)b,OEC,Ross 458 C
+eu-oec-toi-139-mass,2026-12-29,first day,unit,mass,EU,TOI-139 b,OEC,TOI-139 b
+eu-oec-toi-1683-period,2026-12-29,first day,digit,period,EU,TOI-1683 b,OEC,TOI-1683 b
+eu-oec-wasp-83-period,2026-12-29,first day,digit,period,EU,WASP-83 b,OEC,WASP-83 b
+eu-psr-j1555-2908-mass,2026-12-29,first day,far,mass,EU,PSR J1555-2908 b,,
+eu-rho-crb-mass,2026-12-29,first day,far,mass,EU,rho CrB b,,
+eu-ross-458-angle,2026-12-29,first day,far,angle,EU,Ross 458 (AB)b,,
+eu-scr-j1214-2345-angle,2026-12-29,first day,far,angle,EU,SCR J1214-2345 b,,
+eu-tic-13344668-mass,2026-12-29,first day,far,mass,EU,TIC 13344668 b,,
+eu-tic-65910228-gravity,2026-12-29,first day,far,gravity,EU,TIC 65910228 b,,
+eu-toi-139-mass,2026-12-29,first day,far,mass,EU,TOI-139 b,,
+eu-toi-1422-gravity,2026-12-29,first day,far,gravity,EU,TOI-1422 b,,
+eu-toi-1444-mass,2026-12-29,first day,far,mass,EU,TOI-1444 c,,
+eu-toi-2530-mass,2026-12-29,first day,far,mass,EU,TOI-2530 b,,
+eu-toi-4701-mass,2026-12-29,first day,far,mass,EU,TOI-4701 b,,
+eu-toi-677-mass,2026-12-29,first day,far,mass,EU,TOI-677 b,,
+eu-wasp-59-a-mass,2026-12-29,first day,far,mass,EU,WASP-59 Ab,,
+eu-wasp-63-angle,2026-12-29,first day,far,angle,EU,WASP-63 b,,
+eu-wolf-503-mass,2026-12-29,first day,far,mass,EU,Wolf 503 b,,
+eu-xest08-049-angle,2026-12-29,first day,far,angle,EU,KPNO-Tau 9,,
+nasa-eu-bebop-3-period,2026-12-29,first day,digit,period,NASA,BEBOP-3 b,EU,BEBOP-3 (AB)b
+nasa-eu-hd-175167-period,2026-12-29,first day,digit,period,NASA,HD 175167 b,EU,HD 175167 b
+nasa-eu-kepler-104-msini,2026-12-29,first day,unit,msini,NASA,Kepler-104 d,EU,Kepler-104 Ad
+nasa-eu-kmt-2023-blg-1431l-mass,2026-12-29,first day,unit,mass,NASA,KMT-2023-BLG-1431L b,EU,KMT-2023-BLG-1431L b
+nasa-eu-toi-2154-period,2026-12-29,first day,digit,period,NASA,TOI-2154 b,EU,TOI-2154 b
+nasa-eu-toi-3693-period,2026-12-29,first day,digit,period,NASA,TOI-3693 b,EU,TOI-3693 b
+nasa-eu-wasp-83-period,2026-12-29,first day,digit,period,NASA,WASP-83 b,EU,WASP-83 b
+nasa-oec-hd-110113-mass,2026-12-29,first day,unit,mass,NASA,HD 110113 b,OEC,HD 110113 b
+nasa-oec-hd-13189-a,2026-12-29,first day,digit,a,NASA,HD 13189 b,OEC,HD 13189 b
+nasa-oec-k2-216-dist,2026-12-29,first day,unit,dist,NASA,K2-216 b,OEC,K2-216 b
+nasa-oec-k2-37-dist,2026-12-29,first day,unit,dist,NASA,K2-37 c,OEC,EPIC 203826436 c
+nasa-oec-moa-2008-blg-310l-dist,2026-12-29,first day,unit,dist,NASA,MOA-2008-BLG-310L b,OEC,MOA 2008-BLG-310L b
+nasa-oec-toi-2154-period,2026-12-29,first day,digit,period,NASA,TOI-2154 b,OEC,TOI-2154 b
+nasa-oec-toi-3693-period,2026-12-29,first day,digit,period,NASA,TOI-3693 b,OEC,TOI-3693 b
+nasa-oec-toi-451-radius,2026-12-29,first day,unit,radius,NASA,TOI-451 d,OEC,TOI-451 d
+nasa-toi-2049-size,2026-12-29,first day,far,size,NASA,TOI-2049 b,,
+nasa-v1298-tau-mass,2026-12-29,first day,far,mass,NASA,V1298 Tau e,,
+nasa-ztf-j1230-2655-orbit-in-stars,2026-12-29,first day,far,orbit-in-stars,NASA,ZTF J1230-2655 b,,
+nasa-ztf-j1828-plus-2308-orbit-in-stars,2026-12-29,first day,far,orbit-in-stars,NASA,ZTF J1828+2308 b,,
+oec-epic-228813918-too-dense,2026-12-29,first day,far,too-dense,OEC,EPIC 22881391 b,,
+oec-hd-39392-orbit,2026-12-29,first day,far,orbit,OEC,HD 39392 b,,
+oec-kepler-1984-too-dense,2026-12-29,first day,far,too-dense,OEC,Kepler-1984 b,,
+oec-qatar-3-temperature,2026-12-29,first day,neighbour,temperature,OEC,Qatar-3 b,,

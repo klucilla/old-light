@@ -1,0 +1,28 @@
+{
+ "day": "2026-12-29",
+ "code": 3,
+ "search": {
+  "looked": 0,
+  "of": {
+   "en": "rows of planets in three lists",
+   "pt": "linhas de planetas em três listas"
+  },
+  "rule": "modules/planets/hunts/daily-rows.md",
+  "data": "2026-12-29",
+  "left_out": [
+   {
+    "n": 1,
+    "why": "a catalog read for the first time, only kept: Exoplanet.eu"
+   },
+   {
+    "n": 1,
+    "why": "a catalog read for the first time, only kept: NASA Exoplanet Archive"
+   },
+   {
+    "n": 1,
+    "why": "a catalog read for the first time, only kept: Open Exoplanet Catalogue"
+   }
+  ],
+  "leads": []
+ }
+}

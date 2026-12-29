@@ -243,10 +243,12 @@ def test_every_check_has_words():
 
 def test_the_names_of_the_star_come_from_the_names_of_the_planet():
     p = planet("EU", "TOI-402 Ab", WORLD)
-    p.star, p.names = "TOI-402", ["TOI-402 Ab", "WASP-83b", "BEBOP-3 (AB)b", "51 Peg b", "Dimidium"]
+    p.star, p.names = "TOI-402", ["TOI-402 Ab", "WASP-83b", "BEBOP-3 (AB)b", "51 Peg b", "GU Psc b"]
     sky = search.Sky({"EU": [p]})
     lead = search.Lead("far", "orbit", (("EU", p.name),), p.star, 1, 1, 0)
-    assert search.about(lead, sky) == [*p.names, "TOI-402", "WASP-83", "BEBOP-3", "51 Peg"]
+    assert search.about(lead, sky) == [*p.names, "TOI-402", "WASP-83", "BEBOP-3", "51 Peg", "GU Psc"]
+    p.star, p.names = "51 Peg", ["Dimidium", "Gl 417 C"]
+    assert search.about(lead, sky) == ["TOI-402 Ab", "Dimidium", "Gl 417 C", "Gliese 417 C", "51 Peg", "Gl 417", "Gliese 417"]
 
 
 def test_links_are_only_simple_addresses():

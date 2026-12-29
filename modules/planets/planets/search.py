@@ -381,6 +381,10 @@ def words(lead: Lead) -> dict[str, str]:
     en, pt = NOUNS[lead.check]
     n = (f"{lead.times:.1f}" if lead.times < 9.5 else f"{lead.times:,.0f}") if lead.times < 1e6 else ""
     times_en, times_pt = (f"about {n} times", f"cerca de {n.translate(str.maketrans(',.', '.,'))} vezes") if n else ("more than a million times", "mais de um milhão de vezes")
+    if lead.check == "too-dense":  # what these two compare with is not another number of the row
+        return {"en": f"In a world list, the weight and the size of a planet make it {times_en} as dense as a ball of iron of the same weight.", "pt": f"Em uma lista mundial, o peso e o tamanho de um planeta dão {times_pt} a densidade de uma bola de ferro do mesmo peso."}
+    if lead.check == "too-light":
+        return {"en": f"In a world list, the weight and the size of a planet make it {times_en} less dense than the puffiest planets that we know.", "pt": f"Em uma lista mundial, o peso e o tamanho de um planeta dão uma densidade {times_pt} menor que a dos planetas mais fofos que conhecemos."}
     return {
         "unit": {"en": f"Two world lists disagree by {times_en} on the {en} of the same planet.", "pt": f"Duas listas mundiais discordam em {times_pt} sobre {pt} do mesmo planeta."},
         "digit": {"en": f"Two world lists give the {en} of the same planet with one digit of difference.", "pt": f"Duas listas mundiais dão {pt} do mesmo planeta com um algarismo de diferença."},
@@ -442,12 +446,12 @@ def about(lead: Lead, sky: Sky) -> list[str]:
     """The names of the planet and then of its star, as a paper writes them, to find the right place in a long paper."""
     planets = [sky.find(*r) for r in lead.rows]
     exact = [n for p in planets for n in (p.name, *p.names)]
-    letters = r"(.+?)(?: |(?<=[\dA-Z)]))\(?[A-Z]*\)?[a-z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b, but not Dimidium
-    stars = [p.star for p in planets] + [m[1] for p in planets for m in (re.fullmatch(letters, n) for n in p.names) if m]
+    letters = r"(.+?)(?: |(?<=[\dA-Z)]))\(?[A-Z]*\)?[a-z]|(.+) [B-Z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b, Gl 417 C, but not Dimidium
+    stars = [p.star for p in planets] + [m[1] or m[2] for p in planets for m in (re.fullmatch(letters, n) for n in p.names) if m]
     once = {}
     for n in (x for n in (*exact, *stars) for x in dict.fromkeys((n, re.sub(r"^(GJ|Gl) ", "Gliese ", n, flags=re.I)))):
         once.setdefault(re.sub(r"[\s_\-.]+", "", n).lower(), n)
-    return [n for n in once.values() if re.search(r"[A-Za-z].*\d|\d.*[A-Za-z]|[a-z]{3}", n)][:NAMES]
+    return [n for n in once.values() if re.search(r"[A-Za-z].*\d|\d.*[A-Za-z]|([A-Za-z].*){4}", n)][:NAMES]
 
 
 def ask_eu(planet: str) -> str:

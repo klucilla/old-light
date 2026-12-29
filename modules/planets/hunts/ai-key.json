@@ -5,16 +5,255 @@
       "eu-2mass-j2057-plus-1406-angle",
       "eu-hd-30246-angle",
       "eu-hip-105707-angle",
+      "eu-hip-41378-too-dense",
       "eu-hip-60865-angle",
+      "eu-k2-198-orbit",
+      "eu-k2-309-a-too-dense",
+      "eu-k2-43-orbit",
       "eu-toi-2379-mass",
+      "eu-toi-402-a-temperature",
       "eu-tyc-198-493-1-angle",
       "eu-tyc-4998-437-1-angle"
     ],
     "not real": [
-      "eu-gj-229-orbit"
+      "eu-e-592049-gravity",
+      "eu-gj-229-orbit",
+      "eu-gu-psc-gravity",
+      "eu-hat-p-26-temperature",
+      "eu-hd-22946-mass",
+      "eu-hd-97334-orbit",
+      "eu-kepler-20-a-too-dense",
+      "eu-kepler-37-too-dense",
+      "eu-kepler-408-too-dense",
+      "eu-kepler-54-a-too-dense",
+      "eu-rik-72-temperature",
+      "nasa-kepler-210-orbit-in-stars"
     ]
   },
   "cases": [
+    {
+      "lead": {
+        "id": "eu-hat-p-26-temperature",
+        "what": {
+          "en": "In a world list, the temperature of a planet is about 1.7 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a temperatura de um planeta está a cerca de 1,7 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 590.0,
+          "expected": 993.700896411,
+          "times": 1.68424,
+          "sigma": 8.38718
+        },
+        "links": [
+          "https://arxiv.org/abs/2303.03610"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 590.0,
+          "expected": 993.700896411,
+          "times": 1.68424,
+          "sigma": 8.38718
+        },
+        "data": [
+          {
+            "name": "temperature of the planet",
+            "value": 590.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of HAT-P-26 b"
+          },
+          {
+            "name": "period",
+            "value": 4.234502,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of HAT-P-26 b"
+          },
+          {
+            "name": "temperature of the star",
+            "value": 5079.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of HAT-P-26 b"
+          },
+          {
+            "name": "size of the star",
+            "value": 0.788,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of HAT-P-26 b"
+          },
+          {
+            "name": "mass of the star",
+            "value": 0.816,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of HAT-P-26 b"
+          },
+          {
+            "name": "temperature of the planet, expected",
+            "value": 993.700896411,
+            "unit": "K",
+            "source": "temperature of the star × √(size of the star / (2 × orbit)), with the orbit from Kepler's third law"
+          }
+        ],
+        "about": [
+          "HAT-P-26 b",
+          "TOI-5632.01",
+          "TOI-5632 b",
+          "GSC 0320-01027 b",
+          "HAT-P-26",
+          "TOI-5632",
+          "GSC 0320-01027"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The paper reads 590 K in the light that crosses the air of the planet. It is not the average heat that comes from the star.",
+      "url": "https://arxiv.org/abs/2303.03610"
+    },
+    {
+      "lead": {
+        "id": "eu-rik-72-temperature",
+        "what": {
+          "en": "In a world list, the temperature of a planet is about 10 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a temperatura de um planeta está a cerca de 10 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 2722.0,
+          "expected": 281.702547166,
+          "times": 9.66267,
+          "sigma": 28.5739
+        },
+        "links": [
+          "https://arxiv.org/abs/1901.05532"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 2722.0,
+          "expected": 281.702547166,
+          "times": 9.66267,
+          "sigma": 28.5739
+        },
+        "data": [
+          {
+            "name": "temperature of the planet",
+            "value": 2722.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of RIK 72 b"
+          },
+          {
+            "name": "period",
+            "value": 97.84,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of RIK 72 b"
+          },
+          {
+            "name": "temperature of the star",
+            "value": 3349.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of RIK 72 b"
+          },
+          {
+            "name": "size of the star",
+            "value": 0.961,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of RIK 72 b"
+          },
+          {
+            "name": "mass of the star",
+            "value": 0.439,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of RIK 72 b"
+          },
+          {
+            "name": "temperature of the planet, expected",
+            "value": 281.702547166,
+            "unit": "K",
+            "source": "temperature of the star × √(size of the star / (2 × orbit)), with the orbit from Kepler's third law"
+          }
+        ],
+        "about": [
+          "RIK 72 b",
+          "EPIC 205207894 b",
+          "TIC 9848368 b",
+          "RIK 72",
+          "EPIC 205207894",
+          "TIC 9848368"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The paper measures 2722 K in the light of the brown dwarf itself. It is young and gives off its own heat, so the star does not set its temperature.",
+      "url": "https://arxiv.org/abs/1901.05532"
+    },
+    {
+      "lead": {
+        "id": "eu-2mass-j2057-plus-1406-angle",
+        "what": {
+          "en": "In a world list, the distance from its star of a planet is about 18 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 18 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 0.00037,
+          "expected": 0.00681013347862,
+          "times": 18.4058,
+          "sigma": 214.405
+        },
+        "links": [
+          "https://arxiv.org/abs/2606.29001"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 0.00037,
+          "expected": 0.00681013347862,
+          "times": 18.4058,
+          "sigma": 214.405
+        },
+        "data": [
+          {
+            "name": "orbit",
+            "value": 0.75,
+            "unit": "au",
+            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+          },
+          {
+            "name": "orbit, as seen from here",
+            "value": 0.00037,
+            "unit": "arcseconds",
+            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+          },
+          {
+            "name": "distance from us",
+            "value": 110.13,
+            "unit": "parsecs",
+            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+          },
+          {
+            "name": "orbit, as seen from here, expected",
+            "value": 0.00681013347862,
+            "unit": "arcseconds",
+            "source": "the orbit / the distance from us"
+          }
+        ],
+        "about": [
+          "2MASS J2057+1406 b",
+          "2MASS J20570943+1406590 b",
+          "Gaia DR3 1761619456801656064 b",
+          "2MASS J2057+1406",
+          "2MASS J20570943+1406590",
+          "Gaia DR3 1761619456801656064"
+        ]
+      },
+      "rule": "modules/planets/hunts/daily-rows.md",
+      "today": true,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the catalog took the number out of the column. In the paper 0.37 mas is the wobble of the star, not the orbit of the planet.",
+      "url": "https://exoplanet.eu/catalog/2mass_j2057_1406_b--12362/"
+    },
     {
       "lead": {
         "id": "eu-toi-2379-mass",
@@ -95,10 +334,514 @@
         ]
       },
       "rule": "modules/planets/hunts/daily-rows.md",
+      "today": true,
       "truth": "real",
       "who": "outside",
       "proof": "After our notice the catalog changed the speed of the star from 10002 to 1002.5 m/s, the number of the paper.",
       "url": "https://exoplanet.eu/catalog/toi_2379_b--10714/"
+    },
+    {
+      "lead": {
+        "id": "eu-k2-198-orbit",
+        "what": {
+          "en": "In a world list, the distance from its star of a planet is about 1.3 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 1,3 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 0.09083,
+          "expected": 0.120318286381,
+          "times": 1.32465,
+          "sigma": 7.06722
+        },
+        "links": [
+          "https://arxiv.org/abs/1907.08244"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 0.09083,
+          "expected": 0.120318286381,
+          "times": 1.32465,
+          "sigma": 7.06722
+        },
+        "data": [
+          {
+            "name": "orbit",
+            "value": 0.09083,
+            "unit": "au",
+            "source": "Exoplanet.eu, row of K2-198 b"
+          },
+          {
+            "name": "period",
+            "value": 17.0428683,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of K2-198 b"
+          },
+          {
+            "name": "mass of the star",
+            "value": 0.8,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of K2-198 b"
+          },
+          {
+            "name": "orbit, expected",
+            "value": 0.120318286381,
+            "unit": "au",
+            "source": "Kepler's third law, with the mass of the star and the period"
+          }
+        ],
+        "about": [
+          "K2-198 b",
+          "2MASS J13152252-0627535 b",
+          "EPIC 212768333 b",
+          "EPIC 212768333.03",
+          "TYC 4964-1269-1 b",
+          "WISE J131522.49-062753.9 b",
+          "K2-198",
+          "2MASS J13152252-0627535",
+          "EPIC 212768333",
+          "TYC 4964-1269-1",
+          "WISE J131522.49-062753.9"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the page of the catalog has a note: this orbit comes from the a/R* of Hedges et al. 2019, and the law of Kepler gives another one. The number in the column is still the old one.",
+      "url": "https://exoplanet.eu/catalog/k2_198_b--7316/"
+    },
+    {
+      "lead": {
+        "id": "eu-kepler-54-a-too-dense",
+        "what": {
+          "en": "In a world list, the weight and the size of a planet make it about 5.9 times as dense as a ball of iron of the same weight.",
+          "pt": "Em uma lista mundial, o peso e o tamanho de um planeta dão cerca de 5,9 vezes a densidade de uma bola de ferro do mesmo peso."
+        },
+        "numbers": {
+          "listed": 344.925619835,
+          "expected": 58.0288786615,
+          "times": 5.94403,
+          "sigma": 6.17237
+        },
+        "links": [
+          "https://arxiv.org/abs/1208.3499"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 344.925619835,
+          "expected": 58.0288786615,
+          "times": 5.94403,
+          "sigma": 6.17237
+        },
+        "data": [
+          {
+            "name": "size of the planet",
+            "value": 0.11,
+            "unit": "Jupiter radii",
+            "source": "Exoplanet.eu, row of Kepler-54 Ac"
+          },
+          {
+            "name": "mass of the planet",
+            "value": 0.37,
+            "unit": "Jupiter masses",
+            "source": "Exoplanet.eu, row of Kepler-54 Ac"
+          },
+          {
+            "name": "density of the planet, from the row",
+            "value": 344.925619835,
+            "unit": "g/cm³",
+            "source": "the numbers above"
+          },
+          {
+            "name": "density of the planet, expected",
+            "value": 58.0288786615,
+            "unit": "g/cm³",
+            "source": "a ball of iron with the mass of the planet"
+          }
+        ],
+        "about": [
+          "Kepler-54 Ac",
+          "2MASS J19390574+4303226 c",
+          "K00886.02",
+          "KIC 7455287 c",
+          "KOI-886 c",
+          "KOI-886.02",
+          "WISE J193905.74+430322.4  c",
+          "Kepler-54 A",
+          "Kepler-54",
+          "2MASS J19390574+4303226",
+          "KIC 7455287",
+          "KOI-886"
+        ]
+      },
+      "rule": "modules/planets/hunts/02-density.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The mass is the largest one that the paper allows, in its Table 4, and not a measure. So it says nothing about the density.",
+      "url": "https://arxiv.org/abs/1208.3499"
+    },
+    {
+      "lead": {
+        "id": "eu-k2-309-a-too-dense",
+        "what": {
+          "en": "In a world list, the weight and the size of a planet make it about 33 times as dense as a ball of iron of the same weight.",
+          "pt": "Em uma lista mundial, o peso e o tamanho de um planeta dão cerca de 33 vezes a densidade de uma bola de ferro do mesmo peso."
+        },
+        "numbers": {
+          "listed": 838.776679676,
+          "expected": 25.0884756549,
+          "times": 33.4327,
+          "sigma": 3.55838
+        },
+        "links": [
+          "https://arxiv.org/abs/2111.08660"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 838.776679676,
+          "expected": 25.0884756549,
+          "times": 33.4327,
+          "sigma": 3.55838
+        },
+        "data": [
+          {
+            "name": "size of the planet",
+            "value": 0.0428,
+            "unit": "Jupiter radii",
+            "source": "Exoplanet.eu, row of K2-309 Ac"
+          },
+          {
+            "name": "mass of the planet",
+            "value": 0.053,
+            "unit": "Jupiter masses",
+            "source": "Exoplanet.eu, row of K2-309 Ac"
+          },
+          {
+            "name": "density of the planet, from the row",
+            "value": 838.776679676,
+            "unit": "g/cm³",
+            "source": "the numbers above"
+          },
+          {
+            "name": "density of the planet, expected",
+            "value": 25.0884756549,
+            "unit": "g/cm³",
+            "source": "a ball of iron with the mass of the planet"
+          }
+        ],
+        "about": [
+          "K2-309 Ac",
+          "*V1298 Tau c",
+          "K2-309 A",
+          "K2-309",
+          "*V1298 Tau"
+        ]
+      },
+      "rule": "modules/planets/hunts/02-density.md",
+      "today": false,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the catalog changed the size from 0.0428 to 0.4505 Jupiter radii, the number of the paper.",
+      "url": "https://exoplanet.eu/catalog/k2_309_ac--7200/"
+    },
+    {
+      "lead": {
+        "id": "eu-hip-41378-too-dense",
+        "what": {
+          "en": "In a world list, the weight and the size of a planet make it about 9.4 times as dense as a ball of iron of the same weight.",
+          "pt": "Em uma lista mundial, o peso e o tamanho de um planeta dão cerca de 9,4 vezes a densidade de uma bola de ferro do mesmo peso."
+        },
+        "numbers": {
+          "listed": 170.993750953,
+          "expected": 18.256034394,
+          "times": 9.36642,
+          "sigma": 10.8497
+        },
+        "links": [
+          "https://arxiv.org/abs/2502.04436"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 170.993750953,
+          "expected": 18.256034394,
+          "times": 9.36642,
+          "sigma": 10.8497
+        },
+        "data": [
+          {
+            "name": "size of the planet",
+            "value": 0.054,
+            "unit": "Jupiter radii",
+            "source": "Exoplanet.eu, row of HIP 41378 b"
+          },
+          {
+            "name": "mass of the planet",
+            "value": 0.0217,
+            "unit": "Jupiter masses",
+            "source": "Exoplanet.eu, row of HIP 41378 b"
+          },
+          {
+            "name": "density of the planet, from the row",
+            "value": 170.993750953,
+            "unit": "g/cm³",
+            "source": "the numbers above"
+          },
+          {
+            "name": "density of the planet, expected",
+            "value": 18.256034394,
+            "unit": "g/cm³",
+            "source": "a ball of iron with the mass of the planet"
+          }
+        ],
+        "about": [
+          "HIP 41378 b",
+          "K2-93 b",
+          "HIP 41378",
+          "K2-93"
+        ]
+      },
+      "rule": "modules/planets/hunts/02-density.md",
+      "today": false,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the catalog changed the size from 0.054 to 0.232 Jupiter radii, the number of the paper.",
+      "url": "https://exoplanet.eu/catalog/hip_41378_b--3974/"
+    },
+    {
+      "lead": {
+        "id": "eu-toi-402-a-temperature",
+        "what": {
+          "en": "In a world list, the temperature of a planet is about 3.1 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a temperatura de um planeta está a cerca de 3,1 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 3109.0,
+          "expected": 989.566269818,
+          "times": 3.14178,
+          "sigma": 56.4322
+        },
+        "links": [
+          "https://arxiv.org/abs/1903.05419"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 3109.0,
+          "expected": 989.566269818,
+          "times": 3.14178,
+          "sigma": 56.4322
+        },
+        "data": [
+          {
+            "name": "temperature of the planet",
+            "value": 3109.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of TOI-402 Ab"
+          },
+          {
+            "name": "period",
+            "value": 4.7559804,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of TOI-402 Ab"
+          },
+          {
+            "name": "temperature of the star",
+            "value": 5131.0,
+            "unit": "K",
+            "source": "Exoplanet.eu, row of TOI-402 Ab"
+          },
+          {
+            "name": "size of the star",
+            "value": 0.839,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of TOI-402 Ab"
+          },
+          {
+            "name": "mass of the star",
+            "value": 0.851,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of TOI-402 Ab"
+          },
+          {
+            "name": "temperature of the planet, expected",
+            "value": 989.566269818,
+            "unit": "K",
+            "source": "temperature of the star × √(size of the star / (2 × orbit)), with the orbit from Kepler's third law"
+          }
+        ],
+        "about": [
+          "TOI-402 Ab",
+          "HD 15337 b",
+          "TOI-402 A",
+          "TOI-402",
+          "HD 15337"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the catalog changed the temperature from 3109 to 1006 K, the number of the paper.",
+      "url": "https://exoplanet.eu/catalog/toi_402_ab--7046/"
+    },
+    {
+      "lead": {
+        "id": "eu-hd-22946-mass",
+        "what": {
+          "en": "In a world list, the weight of a planet is about 5.1 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, o peso de um planeta está a cerca de 5,1 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 0.00820638645158,
+          "expected": 0.0419260564533,
+          "times": 5.10895,
+          "sigma": 9.9571
+        },
+        "links": [
+          "https://arxiv.org/abs/2306.04468"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 0.00820638645158,
+          "expected": 0.0419260564533,
+          "times": 5.10895,
+          "sigma": 9.9571
+        },
+        "data": [
+          {
+            "name": "mass of the planet",
+            "value": 0.00821,
+            "unit": "Jupiter masses",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "speed of the star, pulled by the planet",
+            "value": 5.05,
+            "unit": "m/s",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "period",
+            "value": 4.040295,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "eccentricity",
+            "value": 0.126,
+            "unit": "",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "inclination",
+            "value": 88.3,
+            "unit": "degrees",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "mass of the star",
+            "value": 1.104,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of HD 22946 b"
+          },
+          {
+            "name": "mass of the planet × sin of the inclination, from the row",
+            "value": 0.00820638645158,
+            "unit": "Jupiter masses",
+            "source": "the numbers above"
+          },
+          {
+            "name": "mass of the planet × sin of the inclination, expected",
+            "value": 0.0419260564533,
+            "unit": "Jupiter masses",
+            "source": "the speed and the mass of the star, the period and the eccentricity"
+          }
+        ],
+        "about": [
+          "HD 22946 b",
+          "TOI-411 b",
+          "HD 22946",
+          "TOI-411"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The speed of the star is an upper limit in the paper, and the mass in the row is an estimate from the size. The two are not measures of one thing.",
+      "url": "https://arxiv.org/abs/2306.04468"
+    },
+    {
+      "lead": {
+        "id": "eu-hd-97334-orbit",
+        "what": {
+          "en": "In a world list, the distance from its star of a planet is about 2.2 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 2,2 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 2.85,
+          "expected": 6.3964534998,
+          "times": 2.24437,
+          "sigma": 16.8682
+        },
+        "links": [
+          "https://arxiv.org/abs/1406.1184"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 2.85,
+          "expected": 6.3964534998,
+          "times": 2.24437,
+          "sigma": 16.8682
+        },
+        "data": [
+          {
+            "name": "orbit",
+            "value": 2.85,
+            "unit": "au",
+            "source": "Exoplanet.eu, row of HD 97334 C"
+          },
+          {
+            "name": "period",
+            "value": 5712.25,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of HD 97334 C"
+          },
+          {
+            "name": "mass of the star",
+            "value": 1.07,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of HD 97334 C"
+          },
+          {
+            "name": "orbit, expected",
+            "value": 6.3964534998,
+            "unit": "au",
+            "source": "Kepler's third law, with the mass of the star and the period"
+          }
+        ],
+        "about": [
+          "HD 97334 C",
+          "Gl 417 C",
+          "Gliese 417 C",
+          "HD 97334",
+          "Gl 417",
+          "Gliese 417"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The two brown dwarfs go around each other, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold.",
+      "url": "https://arxiv.org/abs/1406.1184"
     },
     {
       "lead": {
@@ -158,6 +901,7 @@
         ]
       },
       "rule": "modules/planets/hunts/daily-rows.md",
+      "today": true,
       "truth": "real",
       "who": "outside",
       "proof": "After our notice the catalog took the number out of the column. In the paper 0.98 mas is the wobble of the star, not the orbit of the planet.",
@@ -165,68 +909,71 @@
     },
     {
       "lead": {
-        "id": "eu-2mass-j2057-plus-1406-angle",
+        "id": "nasa-kepler-210-orbit-in-stars",
         "what": {
-          "en": "In a world list, the distance from its star of a planet is about 18 times away from what its other numbers give.",
-          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 18 vezes do que os outros números dele dão."
+          "en": "In a world list, the distance from its star of a planet is about 2.4 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 2,4 vezes do que os outros números dele dão."
         },
         "numbers": {
-          "listed": 0.00037,
-          "expected": 0.00681013347862,
-          "times": 18.4058,
-          "sigma": 214.405
+          "listed": 4.429,
+          "expected": 10.7940859429,
+          "times": 2.43714,
+          "sigma": 16.0211
         },
         "links": [
-          "https://arxiv.org/abs/2606.29001"
+          "https://arxiv.org/abs/1403.3238"
         ]
       },
       "again": {
         "numbers": {
-          "listed": 0.00037,
-          "expected": 0.00681013347862,
-          "times": 18.4058,
-          "sigma": 214.405
+          "listed": 4.429,
+          "expected": 10.7940859429,
+          "times": 2.43714,
+          "sigma": 16.0211
         },
         "data": [
           {
             "name": "orbit",
-            "value": 0.75,
-            "unit": "au",
-            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+            "value": 4.429,
+            "unit": "radii of the star",
+            "source": "NASA Exoplanet Archive, row of Kepler-210 b, Ioannidis et al. 2014"
           },
           {
-            "name": "orbit, as seen from here",
-            "value": 0.00037,
-            "unit": "arcseconds",
-            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+            "name": "period",
+            "value": 2.453234,
+            "unit": "days",
+            "source": "NASA Exoplanet Archive, row of Kepler-210 b, Rowe et al. 2014"
           },
           {
-            "name": "distance from us",
-            "value": 110.13,
-            "unit": "parsecs",
-            "source": "Exoplanet.eu, row of 2MASS J2057+1406 b"
+            "name": "size of the star",
+            "value": 0.65,
+            "unit": "Suns",
+            "source": "NASA Exoplanet Archive, row of Kepler-210 b, Rowe et al. 2014"
           },
           {
-            "name": "orbit, as seen from here, expected",
-            "value": 0.00681013347862,
-            "unit": "arcseconds",
-            "source": "the orbit / the distance from us"
+            "name": "mass of the star",
+            "value": 0.77,
+            "unit": "Suns",
+            "source": "NASA Exoplanet Archive, row of Kepler-210 b, Morton et al. 2016"
+          },
+          {
+            "name": "orbit, expected",
+            "value": 10.7940859429,
+            "unit": "radii of the star",
+            "source": "Kepler's third law, with the mass of the star and the period, divided by the size of the star"
           }
         ],
         "about": [
-          "2MASS J2057+1406 b",
-          "2MASS J20570943+1406590 b",
-          "Gaia DR3 1761619456801656064 b",
-          "2MASS J2057+1406",
-          "2MASS J20570943+1406590",
-          "Gaia DR3 1761619456801656064"
+          "Kepler-210 b",
+          "Kepler-210"
         ]
       },
-      "rule": "modules/planets/hunts/daily-rows.md",
-      "truth": "real",
-      "who": "outside",
-      "proof": "After our notice the catalog took the number out of the column. In the paper 0.37 mas is the wobble of the star, not the orbit of the planet.",
-      "url": "https://exoplanet.eu/catalog/2mass_j2057_1406_b--12362/"
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "The number is the one of the paper, Table 2, from the shape of the shadow. The paper says itself that it does not fit the star, and gives very oval orbits as the most likely cause.",
+      "url": "https://arxiv.org/abs/1403.3238"
     },
     {
       "lead": {
@@ -288,10 +1035,149 @@
         ]
       },
       "rule": "modules/planets/hunts/daily-rows.md",
+      "today": true,
       "truth": "not real",
       "who": "this project",
       "proof": "The 0.0424 au are the number of the paper. It goes around the other brown dwarf of the pair, and the mass of the star in the row belongs to the star that both go around, so the sum does not hold.",
       "url": "https://arxiv.org/abs/2410.11953"
+    },
+    {
+      "lead": {
+        "id": "eu-k2-43-orbit",
+        "what": {
+          "en": "In a world list, the distance from its star of a planet is about 1.9 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a distância até a estrela de um planeta está a cerca de 1,9 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 0.0148,
+          "expected": 0.0274388779722,
+          "times": 1.85398,
+          "sigma": 6.81899
+        },
+        "links": [
+          "https://arxiv.org/abs/1907.08244"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 0.0148,
+          "expected": 0.0274388779722,
+          "times": 1.85398,
+          "sigma": 6.81899
+        },
+        "data": [
+          {
+            "name": "orbit",
+            "value": 0.0148,
+            "unit": "au",
+            "source": "Exoplanet.eu, row of K2-43 c"
+          },
+          {
+            "name": "period",
+            "value": 2.198884,
+            "unit": "days",
+            "source": "Exoplanet.eu, row of K2-43 c"
+          },
+          {
+            "name": "mass of the star",
+            "value": 0.57,
+            "unit": "Suns",
+            "source": "Exoplanet.eu, row of K2-43 c"
+          },
+          {
+            "name": "orbit, expected",
+            "value": 0.0274388779722,
+            "unit": "au",
+            "source": "Kepler's third law, with the mass of the star and the period"
+          }
+        ],
+        "about": [
+          "K2-43 c",
+          "EPIC 201205469 c",
+          "EPIC 201205469.02",
+          "TOI-5523.02",
+          "2MASS J11162811-0358315 c",
+          "WISE J111628.09-035831.5 c",
+          "K2-43",
+          "EPIC 201205469",
+          "2MASS J11162811-0358315",
+          "WISE J111628.09-035831.5"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "real",
+      "who": "outside",
+      "proof": "After our notice the page of the catalog has a note: this orbit comes from the a/R* of Hedges et al. 2019, and the law of Kepler gives another one. The number in the column is still the old one.",
+      "url": "https://exoplanet.eu/catalog/k2_43_c--7313/"
+    },
+    {
+      "lead": {
+        "id": "eu-gu-psc-gravity",
+        "what": {
+          "en": "In a world list, the gravity of a planet is about 2.1 times away from what its other numbers give.",
+          "pt": "Em uma lista mundial, a gravidade de um planeta está a cerca de 2,1 vezes do que os outros números dele dão."
+        },
+        "numbers": {
+          "listed": 31622.7766017,
+          "expected": 14962.4142661,
+          "times": 2.11348,
+          "sigma": 7.10157
+        },
+        "links": [
+          "https://arxiv.org/abs/1405.2932"
+        ]
+      },
+      "again": {
+        "numbers": {
+          "listed": 31622.7766017,
+          "expected": 14962.4142661,
+          "times": 2.11348,
+          "sigma": 7.10157
+        },
+        "data": [
+          {
+            "name": "size of the planet",
+            "value": 1.35,
+            "unit": "Jupiter radii",
+            "source": "Exoplanet.eu, row of GU Psc b"
+          },
+          {
+            "name": "mass of the planet",
+            "value": 11.0,
+            "unit": "Jupiter masses",
+            "source": "Exoplanet.eu, row of GU Psc b"
+          },
+          {
+            "name": "gravity of the planet",
+            "value": 4.5,
+            "unit": "log10 of cm/s²",
+            "source": "Exoplanet.eu, row of GU Psc b"
+          },
+          {
+            "name": "gravity of the planet, from the row",
+            "value": 31622.7766017,
+            "unit": "cm/s²",
+            "source": "the numbers above"
+          },
+          {
+            "name": "gravity of the planet, expected",
+            "value": 14962.4142661,
+            "unit": "cm/s²",
+            "source": "the mass and the size of the planet"
+          }
+        ],
+        "about": [
+          "GU Psc b",
+          "GU Psc"
+        ]
+      },
+      "rule": "modules/planets/hunts/01-other-columns.md",
+      "today": false,
+      "truth": "not real",
+      "who": "this project",
+      "proof": "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The row has the gravity of the light beside the mass and the size of the model.",
+      "url": "https://arxiv.org/abs/1405.2932"
     }
   ]
 }

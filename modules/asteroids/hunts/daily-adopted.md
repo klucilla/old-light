@@ -132,3 +132,6 @@ pieces with two measures that agree. The ones that wait, that did not match or t
 
 What NASA/JPL calls the first observation is the first one that its orbit uses, and it can leave older reports out. So the program also asks the Minor Planet Center for every report it has of that asteroid, in its public list of observations. The first report is **the older of the two dates**. If one of
 the two does not answer, the piece waits for another day. A report that somebody sent and that is still waiting there, or that was never tied to this asteroid, is in neither list. The sentence cannot know about that.
+
+**What came out of the two lists, on 29 December 2026.** From lists only, for all the 131 pieces and the example. The two dates are the same for 131 of the 132. The other one is 2022 OQ16: NASA/JPL says 26 July 2022, and the Minor Planet Center has four reports of the night of 18 May 2017, from Pan-STARRS 1 in
+Hawaii. Our photos of it are from June and July 2022, so the sentence is not true for it, and the program will leave it out. For the other 130 it is true on this day. The page of Adopt says only since when an asteroid is known, and nothing there has to change.

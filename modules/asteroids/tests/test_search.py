@@ -17,16 +17,25 @@ from asteroids import search
 from asteroids.stack import Photos
 
 sys.path.insert(0, str(Path(__file__).parents[3] / "tools" / "daily"))
-import robot  # noqa: E402
+import robot
 
 EXAMPLE = "2018-rm2"
 QUEUE = json.loads((search.SITE / "queue.json").read_text("utf8"))
 DAY = dt.date(2026, 12, 30)
 
 
-def answers(*ids, first="2018-09-06"):
-    """The server of Adopt and NASA/JPL, both made here."""
-    return lambda url: json.dumps({"orbit": {"first_obs": first}} if "jpl" in url else {"done": list(ids), "looks": {i: 5 for i in ids}}).encode()
+def answers(*ids, first="2018-09-06", listed="2018-09-06"):
+    """The server of Adopt, NASA/JPL and the Minor Planet Center, all made here."""
+
+    def answer(url, body=None):
+        if "jpl" in url:
+            return json.dumps({"orbit": {"first_obs": first}}).encode()
+        if "minorplanetcenter" in url:
+            days = ["2020-01-02", listed, "2019-03-04"] if listed else []
+            return json.dumps([{"OBS80": "".join(f"     K18R02M* C{d.replace('-', ' ')}.39775 22 47 53.30 +01 40 16.5          20.6 GV~2kThG96\n" for d in days)}]).encode()
+        return json.dumps({"done": list(ids), "looks": {i: 5 for i in ids}}).encode()
+
+    return answer
 
 
 def noise(line, scale, seed, height=0.0):
@@ -140,16 +149,20 @@ def test_two_measures_that_do_not_match_are_kept_apart(site, archive, change, wh
     assert go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE, "empty-0")) == 3
 
 
-def test_a_report_as_old_as_our_photos_leaves_the_piece_out_before_anything_is_measured(site, archive):
-    last = QUEUE["example"]["days"][-1]
-    go(DAY, site / "state", site / "a", answers(EXAMPLE, first=last))
+LAST = QUEUE["example"]["days"][-1]
+
+
+@pytest.mark.parametrize("dates", [{"first": LAST}, {"listed": LAST}])
+def test_a_report_as_old_as_our_photos_leaves_the_piece_out_before_anything_is_measured(site, archive, dates):
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, **dates))
     got = found(site / "a")
-    assert got["looked"] == 0 and got["known"] == [] and archive[0] == [] and "NASA/JPL has a report" in got["left_out"][0]["why"]
+    assert got["looked"] == 0 and got["known"] == [] and archive[0] == [] and "reported it before" in got["left_out"][0]["why"]
     assert go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE)) == 3
 
 
-def test_without_a_date_from_nasa_the_piece_waits(site, archive):
-    go(DAY, site / "state", site / "a", answers(EXAMPLE, first=None))
+@pytest.mark.parametrize("dates", [{"first": None}, {"listed": None}])
+def test_without_one_of_the_two_dates_the_piece_waits(site, archive, dates):
+    go(DAY, site / "state", site / "a", answers(EXAMPLE, **dates))
     assert found(site / "a")["looked"] == 0 and archive[0] == [] and "did not say" in found(site / "a")["left_out"][0]["why"]
     go(DAY + dt.timedelta(1), site / "state", site / "b", answers(EXAMPLE))
     assert len(found(site / "b")["known"]) == 1
@@ -299,3 +312,12 @@ def test_every_piece_has_its_photos_in_the_list():
     for i, line in search.lines(QUEUE).items():
         listed = Counter((dt.date(1858, 11, 17) + dt.timedelta(days=x["jd"] - 2400000.5)).isoformat() for x in search.wanted(i))
         assert not Counter(line["days"]) - listed, i
+
+
+def test_a_whole_day_with_the_photos_as_the_archive_sends_them(one):
+    """Nothing in the place of the second measure here: the photos are files made above, with a star on each."""
+    site, rows = one
+    seeds = iter(range(1000))
+    got = search.one_day("2026-12-31", [EXAMPLE], search.queue(), {}, site / "day", answers(), lambda url, *a: photo(rows[0], next(seeds), 25), lambda s: None, lambda: 0.0)
+    assert got["pieces"] == [EXAMPLE] and got["known"] == [] and got["apart"][0]["why"] == "the signal is not the same"  # they are not the photos of the site
+    assert got["apart"][0]["numbers"].keys() == {"signal", "signal again"} and not list((site / "day").rglob("*.*"))

@@ -32,6 +32,7 @@ SITE = HERE.parents[1] / "site" / "public" / "data" / "adopt"
 PHOTOS = HERE / "hunts" / "adopt-queue-photos.csv"
 RULE = "modules/asteroids/hunts/daily-adopted.md"
 FIRST = "https://ssd-api.jpl.nasa.gov/sbdb.api?"
+REPORTS = "https://data.minorplanetcenter.net/api/get-obs"
 DONE = "https://old-light-adopt.old-light.workers.dev/done"
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 
@@ -125,8 +126,9 @@ def piece(line: dict, q: dict, folder: Path | None = None) -> Photos:
     return photos(planes, line["weights"], line["days"], q["scale"])
 
 
-def ask(url: str) -> bytes:
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=60) as answer:
+def ask(url: str, body: bytes | None = None) -> bytes:
+    kind = {"Content-Type": "application/json"} if body else {}
+    with urllib.request.urlopen(urllib.request.Request(url, body, {"User-Agent": AGENT, **kind}, method="GET"), timeout=60) as answer:
         return answer.read()
 
 
@@ -140,17 +142,33 @@ def five(ask=ask, wait=time.sleep) -> set[str]:
     raise Trouble("the list of the pieces with five answers did not come")
 
 
+def jpl(name: str, ask) -> str:
+    """The first report that the orbit of NASA/JPL uses."""
+    return json.loads(ask(FIRST + urllib.parse.urlencode({"des": name})))["orbit"]["first_obs"]
+
+
+def mpc(name: str, ask) -> str:
+    """The oldest report in the list of the Minor Planet Center. It wants the question in the body. In its lines of 80 letters the date begins at the 16th."""
+    lines = json.loads(ask(REPORTS, json.dumps({"desigs": [name], "output_format": ["OBS80"]}).encode()))[0]["OBS80"].splitlines()
+    return min(line[15:25] for line in lines if len(line) == 80).replace(" ", "-")
+
+
 def first_report(name: str, ask=ask, wait=time.sleep) -> str | None:
-    """The day of the oldest report that NASA/JPL has today, or nothing when it does not answer."""
-    for turn in range(3):
-        try:
-            day = json.loads(ask(FIRST + urllib.parse.urlencode({"des": name})))["orbit"]["first_obs"]
-            if re.fullmatch(r"\d{4}-\d\d-\d\d", day):
-                return day
-        except (OSError, http.client.HTTPException, ValueError, KeyError, TypeError):
-            pass
-        wait(5 * (turn + 1))
-    return None
+    """The older of the two dates, as they are today, or nothing when one of them does not come."""
+    days = []
+    for one in (jpl, mpc):
+        for turn in range(3):
+            try:
+                day = one(name, ask)
+                if re.fullmatch(r"\d{4}-\d\d-\d\d", day):
+                    days.append(day)
+                    break
+            except (OSError, http.client.HTTPException, ValueError, LookupError, TypeError, AttributeError):
+                pass
+            wait(5 * (turn + 1))
+        else:
+            return None
+    return min(days)
 
 
 # --- the second measure, from the archive ---
@@ -242,7 +260,7 @@ def one_day(day: str, new: list[str], q: dict, late: dict[str, int], out: Path, 
         report = first_report(known[i]["name"], ask, wait)
         if report is None:
             late[i] = late.get(i, 0) + 1
-            why.append("NASA/JPL did not say when the first report was")
+            why.append("the lists did not say when the first report was")
         elif not all(d < report for d in known[i]["days"]):
             older.append(i)
         else:
@@ -263,7 +281,7 @@ def one_day(day: str, new: list[str], q: dict, late: dict[str, int], out: Path, 
             said.append({"id": name, "numbers": numbers(one, two)})
     for i in [*second, *older]:
         late.pop(i, None)
-    out_of_it = [(len(apart), "the two measures did not match"), (len(older), "NASA/JPL has a report as old as one of our photos"), *((1, w) for w in why),
+    out_of_it = [(len(apart), "the two measures did not match"), (len(older), "somebody reported it before one of our photos"), *((1, w) for w in why),
                  (len(new) - len(second) - len(older) - len(why), "they also have five answers, and wait for another day")]  # fmt: skip
     return {"pieces": list(second), "older": older, "known": said, "apart": apart, "left_out": [{"n": n, "why": w} for n, w in out_of_it if n]}
 

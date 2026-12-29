@@ -103,7 +103,7 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
   const numbers = module === 'planets';
   if (!steps.checked) stands.push({ en: 'We have not checked it a second time yet.', pt: 'Ainda não conferimos uma segunda vez.' });
   else stands.push(numbers
-    ? { en: `We read${part(steps.checked).en || ' the numbers'} twice, in the list and in the paper.`, pt: `Lemos${part(steps.checked).pt || ' os números'} duas vezes, na lista e no artigo.` }
+    ? { en: `We checked${part(steps.checked).en || ' the numbers'} twice.`, pt: `Conferimos${part(steps.checked).pt || ' os números'} duas vezes.` }
     : { en: `We measured the photos twice.`, pt: `Medimos as fotos duas vezes.` });
 
   const letters = [...new Map(claims.flatMap(about).map((m) => [m.file, m])).values()].sort((a, b) => day(a.sent!).localeCompare(day(b.sent!)));

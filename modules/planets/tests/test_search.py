@@ -176,6 +176,34 @@ def test_no_answer_at_all_and_too_many_leads_are_errors(world):
     assert {f.name: f.read_bytes() for f in world.state.iterdir()} == before
 
 
+def test_a_broken_day_stops_before_it_asks_nasa(world, monkeypatch):
+    world.day("2026-12-30")
+    asked = []
+    monkeypatch.setattr(search, "papers_of", lambda name, get: asked.append(name) or [])
+    for i in range(search.ASK + 1):
+        world.put(f"Broken {i} b", "NASA", k=0.0284)
+    with pytest.raises(Down, match="something broke"):
+        world.day("2026-12-31")
+    assert asked == []
+
+
+def test_questions_are_polite():
+    asked = []
+
+    def get(url):
+        asked.append(url)
+        if url == "down":
+            raise Down("503")
+        return b"x"
+
+    ask = search.politely(get, pause=0)
+    assert ask("a") == ask("a") == b"x"
+    for url in ("down", "b"):
+        with pytest.raises(Down, match="503"):
+            ask(url)
+    assert asked == ["a", "down"]
+
+
 def test_what_is_not_a_change():
     old = {"kind": "transits; Mass", "period": "0.5", "k": "28.4"}
     assert search.changed(old, old | {"period": "0.50"}) == set()

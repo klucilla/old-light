@@ -17,7 +17,6 @@ from collections import Counter, defaultdict
 
 from planets import catalogs, hunt, search
 from planets.archive import TAP
-from planets.catalogs import key
 from planets.search import ORDER, Lead, Sky
 
 DAYS = 90
@@ -140,15 +139,12 @@ def by_chance(sky: Sky, rng: random.Random) -> dict[str, float]:
             "unit, as they are": sum(search.unit(r) for r in ratios), "unit, near other numbers": sum(search.unit(r, s) for r in ratios for s in shifts) / len(shifts)}  # fmt: skip
 
 
-def answer_key(checks: list, sky: Sky) -> tuple[Counter, Counter]:
-    """How many planets of our claims ring, by claim. The list of what is ours is off, and the filters too."""
-    names = defaultdict(set)
-    short = {v: k for k, v in search.CATALOGS.items()}
-    for file in ("01-slips.csv", "01-other-quantity.csv"):
-        for r in csv.DictReader((hunt.OUT / file).open(encoding="utf-8")):
-            names[r["claim"]].add((short[r["catalog"]], key(r["name_in_catalog"])))
-    loud = {(c, k) for _, lead in checks if lead for c, name in lead.rows for k in sky.find(c, name).keys}
-    return Counter({c: len(v & loud) for c, v in names.items()}), Counter({c: len(v) for c, v in names.items()})
+def answer_key(checks: list, sky: Sky, papers: Papers) -> tuple[Counter, Counter]:
+    """How many cells of our claims would be a lead, by claim: a lead that stands on that number, and that no paper explains. Only the
+    list of what is ours is off."""
+    loud = {x for _, lead in checks if lead and not search.explained(lead, sky, papers) for x in search.stands_on_cells(lead, sky)}
+    cells = search.cells()
+    return Counter(claim for claim, cell in cells if cell & loud), Counter(claim for claim, _ in cells)
 
 
 def main() -> None:
@@ -176,7 +172,7 @@ def main() -> None:
     report("2,000 rows with no change", {c: {n for k, n in drawn if k == c} for c in ORDER})
     report("every row with no change", {c: {n for k, n in still if k == c} for c in ORDER})
     print("by chance:", {k: round(v, 1) for k, v in by_chance(sky, rng).items()})
-    loud, all_of = answer_key(checks, sky)
+    loud, all_of = answer_key(checks, sky, papers)
     print(f"answer key: {sum(loud.values())} of {sum(all_of.values())}")
     for c in sorted(all_of):
         print(f"    {c}: {loud[c]} of {all_of[c]}")

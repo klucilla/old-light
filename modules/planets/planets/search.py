@@ -38,6 +38,7 @@ ORDER = tuple(CATALOGS)
 WHOLE = 0.95  # a shorter file is a broken download
 FLOOR = {"NASA": 6000, "EU": 7500, "OEC": 4500}  # planets, on the first day
 MOST = 5  # leads in one day
+ASK = 20  # shapes in one day before NASA is asked for a paper. In 90 days of changed rows there were 2
 SIMPLE = r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}"  # the only addresses that the robot takes
 
 FAR, STRONG = 9.7, 5
@@ -66,6 +67,26 @@ def fetch(url: str) -> bytes:
                 raise Down(f"{type(error).__name__}: {str(error)[:100]}") from error
             time.sleep(wait)
     raise AssertionError
+
+
+def politely(get: Fetch, pause: float = 1) -> Fetch:
+    """The same address only once, a pause between two, and no more questions after the first one without an answer."""
+    known, silent = {}, []
+
+    def ask(url: str) -> bytes:
+        if silent:
+            raise Down(silent[0])
+        if url not in known:
+            if known:
+                time.sleep(pause)
+            try:
+                known[url] = get(url)
+            except Down as error:
+                silent.append(str(error))
+                raise
+        return known[url]
+
+    return ask
 
 
 def table(body: bytes) -> list[dict]:
@@ -273,34 +294,44 @@ def swapped(q: hunt.Pair, sky: Sky) -> bool:
 # what does not come out
 
 
-def ours() -> set[tuple[str, str, str]]:
-    """(catalog, planet, number) of every cell that is already in claims/. The planet as `key` writes it, or a star for its own numbers."""
+def cells() -> list[tuple[str, set[tuple[str, str, str]]]]:
+    """(claim, the same cell under each of its names) for every cell of the two tables behind claims/. A cell is (catalog, planet as
+    `key` writes it, number). The weight has several numbers here, because the checks use the one that the row has."""
     short = {v: k for k, v in CATALOGS.items()}
     names = {
         "NASA": {c: n for n, c in (NASA | NASA_SYSTEM).items()},
         "EU": {c: n for n, c in EXO_EU.items()} | {"angular_distance": "angle"},
         "OEC": {c: n for n, c in OEC_PLANET.items()} | {f"star {c}": n for n, c in OEC_STAR.items()} | {"star temperature": "st_teff", "mass": "mass", "distance": "dist"},
     }  # fmt: skip
-    out = set()
+    weights = {"mass": ("mass", "msini", "anymass"), "msini": ("mass", "msini", "anymass"), "anymass": ("mass", "msini", "anymass", "mass_earth")}
+    out = []
     for file in ("01-slips.csv", "01-other-quantity.csv"):
         for r in csv.DictReader((hunt.OUT / file).open(encoding="utf-8")):
             c = short[r["catalog"]]
             number = names[c].get(r["column"])
-            for n in {"mass": ("mass", "msini", "anymass"), "msini": ("mass", "msini", "anymass"), "anymass": ("mass", "msini", "anymass", "mass_earth")}.get(number, (number,)):
-                out |= {(c, key(r[x]), n) for x in ("planet", "name_in_catalog") if n}
+            out.append((r["claim"], {(c, key(r[x]), n) for x in ("planet", "name_in_catalog") for n in weights.get(number, (number,)) if n}))
+    return out
+
+
+def ours() -> set[tuple[str, str, str]]:
+    """Every cell that is already in claims/."""
+    out = {x for _, cell in cells() for x in cell}
     for r in csv.DictReader((hunt.OUT / "02-oec-labels.csv").open(encoding="utf-8")):
         out |= {("OEC", key(r["planet"]), n) for n in ("mass", "msini")}
     return out
 
 
-def is_ours(lead: Lead, sky: Sky, known: set) -> bool:
+def stands_on_cells(lead: Lead, sky: Sky) -> set[tuple[str, str, str]]:
+    out = set()
     for c, name, number in lead.uses:
         p = sky.find(c, name)
-        if number == "teq" and "ExoFOP" in p.values["teq"][2]:
-            return True
-        if any((c, k, number) in known for k in (*p.keys, *(key(x) for x in (p.star, p.name)))):
-            return True
-    return False
+        out |= {(c, k, number) for k in (*p.keys, key(p.star), key(p.name))}
+    return out
+
+
+def is_ours(lead: Lead, sky: Sky, known: set) -> bool:
+    exofop = any(number == "teq" and "ExoFOP" in sky.find(c, name).values["teq"][2] for c, name, number in lead.uses)
+    return exofop or bool(stands_on_cells(lead, sky) & known)
 
 
 def papers_of(planet: str, get: Fetch) -> list[Planet]:
@@ -461,15 +492,19 @@ def search(day: str, state: Path, get: Fetch = fetch, eu: Callable[[str], str] =
         if lead and any(c in first for c, _ in lead.rows):
             known.setdefault(lead.id, line(lead, day, "first day"))
 
-    looked, found, waiting = set(), [], set()
+    looked, shapes, found, waiting = set(), [], [], set()
     for stands_on, lead in checks:
         if any(c in first for c, _, _ in stands_on) or not fresh(stands_on, new):
             continue
         looked |= {(c, name) for c, name, number in stands_on if number in new[c].get(name, ())}
-        if not lead or lead.id in known or is_ours(lead, sky, claimed):
-            continue
+        if lead and lead.id not in known and not is_ours(lead, sky, claimed):
+            shapes.append(lead)
+    if len(names := sorted({x.id for x in shapes})) > ASK:
+        raise Down(f"{len(names)} places ring in one day, so something broke: {', '.join(names[:8])}")
+    ask = politely(get)
+    for lead in shapes:
         try:
-            if not explained(lead, sky, get):
+            if not explained(lead, sky, ask):
                 found.append(lead)
         except Down:
             waiting |= {(c, name) for c, name in lead.rows}

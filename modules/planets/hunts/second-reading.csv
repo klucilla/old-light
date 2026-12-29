@@ -1,0 +1,119 @@
+claim,catalog,planet,column,listed_when_found,listed_on_2026-12-29,paper_read_again,url
+planets-eu-earth-masses,Exoplanet.eu,KMT-2023-BLG-1431L b,mass,13.5,13.5,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2311.13097
+planets-eu-earth-masses,Exoplanet.eu,TOI-1444 c,mass_sini,11.8,11.8,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2105.08844
+planets-eu-earth-masses,Exoplanet.eu,Kepler-104 d,mass,5.54,5.54,"2026-12-29, copy of the paper at NASA (table ps)",https://arxiv.org/abs/2304.00071
+planets-eu-earth-masses,Exoplanet.eu,TOI-139 b,mass,6.6119,6.6119,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2301.09865
+planets-eu-earth-masses,Exoplanet.eu,55 Cnc d,mass_sini,0.01202,0.01202,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2510.11523
+planets-eu-km-per-second,Exoplanet.eu,CoRoT-15 b,k,7.36,7.36,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1010.0179
+planets-eu-km-per-second,Exoplanet.eu,BD-14 3065 b,k,1.21,1.21,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2403.12311
+planets-eu-km-per-second,Exoplanet.eu,WASP-59 b,k,0.1096,0.1096,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1704.00373
+planets-eu-km-per-second,Exoplanet.eu,TOI-2530 b,k,0.862,0.862,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2602.02836
+planets-eu-km-per-second,Exoplanet.eu,TOI-4701 b,k,1.915,1.915,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2602.02836
+planets-eu-km-per-second,Exoplanet.eu,TIC 13344668 b,k,4.8,4.8,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2602.02836
+planets-eu-km-per-second,Exoplanet.eu,HD 30774 b,k,5.0,5.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2303.16717
+planets-eu-km-per-second,Exoplanet.eu,Kepler-2002 b,k,2.0,2.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2302.07713
+planets-eu-km-per-second,Exoplanet.eu,Gaia-15 B b,k,3.03,3.03,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2612.39110
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-451 d,radius,4.03,4.03,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2102.06049
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-2076 c,radius,4.438,4.438,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ac4477
+planets-oec-earth-units,Open Exoplanet Catalogue,TOI-1411 b,radius,1.36,1.36,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2201.12661
+planets-oec-star-temperature,Open Exoplanet Catalogue,Qatar-3 b,temperature,6007,6007.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1606.06882
+planets-oec-star-temperature,Open Exoplanet Catalogue,TOI-2236 b,temperature,6248,6248.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2205.09728
+planets-single-cells,Exoplanet.eu,TOI-2374 b,mass,1.194,1.194,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2509.11565
+planets-single-cells,Exoplanet.eu,TOI-677 b,k,0.2,0.2,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2402.07346
+planets-single-cells,Exoplanet.eu,TOI-2379 b,k,10002.0,1002.5,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2409.01239
+planets-single-cells,Exoplanet.eu,TOI-402 Ab,temp_calculated,3109.0,1006.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1903.05419
+planets-single-cells,Exoplanet.eu,HIP 41378 b,radius,0.054,0.232,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2502.04436
+planets-single-cells,Exoplanet.eu,V1298 Tau c,radius,0.0428,0.4505,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2111.08660
+planets-single-cells,Open Exoplanet Catalogue,TOI-2445 b,star temperature,333,333.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2201.12661
+planets-oec-before-errata,Open Exoplanet Catalogue,Kepler-538 b,semimajoraxis,0.466900,0.466900,2026-12-28,https://doi.org/10.3847/1538-3881/ab5e5e
+planets-oec-before-errata,Open Exoplanet Catalogue,TOI-1408 b,period,4.42471100,4.42471100,2026-12-28,https://doi.org/10.1093/mnrasl/slae027
+planets-digits,Exoplanet.eu,BEBOP-3 (AB)b,orbital_period,347.0,347.0,2026-12-28,https://arxiv.org/abs/2506.14615
+planets-digits,Exoplanet.eu,HD 134113 b,eccentricity,0.0891,0.0891,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1602.02749
+planets-digits,Exoplanet.eu,SCR J1214-2345 b,semi_major_axis,370.0,370.0,2026-12-28,https://arxiv.org/abs/2103.00144
+planets-digits,Exoplanet.eu,WASP-63 b,angular_distance,0.001739,0.001739,2026-12-28,https://arxiv.org/abs/1204.5095
+planets-digits,Exoplanet.eu,Ross 458 (AB)b,angular_distance,10.245614,10.245614,2026-12-28,https://arxiv.org/abs/1002.2637
+planets-digits,Open Exoplanet Catalogue,WASP-91 b,period,1.798581,1.798581,2026-12-28,https://arxiv.org/abs/1701.03776
+planets-digits,Exoplanet.eu,Kepler-808 b,semi_major_axis,0.0166,0.0166,2026-12-28,https://exoplanetarchive.ipac.caltech.edu/docs/API_kepcandidate_columns.html
+planets-eu-before-erratum,Exoplanet.eu,HD 48948 b,temp_calculated,957.0,957.0,2026-12-28,https://doi.org/10.1093/mnras/stae2228
+planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,temp_calculated,553.0,553.0,2026-12-28,https://doi.org/10.1093/mnras/stae2228
+planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,temp_calculated,349.0,349.0,2026-12-28,https://doi.org/10.1093/mnras/stae2228
+planets-eu-before-erratum,Exoplanet.eu,HD 48948 c,eccentricity,0.55,0.55,2026-12-28,https://doi.org/10.1093/mnras/stae2228
+planets-eu-before-erratum,Exoplanet.eu,HD 48948 d,eccentricity,0.055,0.055,2026-12-28,https://doi.org/10.1093/mnras/stae2228
+planets-nasa-old-distance,NASA Exoplanet Archive,Gl 725 B c,sy_dist,6.84235700,6.84235700,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2601.22815
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-636 b,sy_dist,310.30100000,310.30100000,2026-12-28,https://arxiv.org/abs/2108.04778
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-633 b,sy_dist,680.54000000,680.54000000,2026-12-28,https://arxiv.org/abs/2108.04778
+planets-nasa-old-distance,NASA Exoplanet Archive,Kepler-633 c,sy_dist,680.54000000,680.54000000,2026-12-28,https://arxiv.org/abs/2108.04778
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J0933-5828 b,angular_distance,0.00035,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J0323-4542 b,angular_distance,0.000425,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J0844-4814 b,angular_distance,0.000617,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J2041-0326 b,angular_distance,0.000838,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,G 145-23 b,angular_distance,0.00011,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J1653-5741 b,angular_distance,0.000127,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,UCAC4 042-004661 b,angular_distance,0.000134,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,HD 43920 Bb,angular_distance,0.00014,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,L 83-26 b,angular_distance,0.000148,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J1926-1045 b,angular_distance,0.0021,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,L 386-14 b,angular_distance,0.0027,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2611.41859
+planets-eu-wobble-angle,Exoplanet.eu,2MASS J2057+1406 b,angular_distance,0.00037,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2606.29001
+planets-eu-wobble-angle,Exoplanet.eu,HIP 105707 b,angular_distance,0.00091,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2606.29001
+planets-eu-wobble-angle,Exoplanet.eu,TYC 198-493-1 b,angular_distance,0.00122,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2606.29001
+planets-eu-wobble-angle,Exoplanet.eu,HIP 60865 b,angular_distance,0.00098,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2606.29001
+planets-eu-wobble-angle,Exoplanet.eu,TYC 4998-437-1 b,angular_distance,0.0004,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2606.29001
+planets-eu-wobble-angle,Exoplanet.eu,HD 30246 b,angular_distance,0.0016,(empty),"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2609.08590
+planets-eu-gravity-units,Exoplanet.eu,TIC 65910228 b,log_g,95.0,95.1,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2602.13125
+planets-eu-gravity-units,Exoplanet.eu,TOI-1422 b,log_g,6.37,6.37,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2511.11492
+planets-solar-radii,NASA Exoplanet Archive,K2-168 c,pl_ratdor,16.18,16.180000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-168 c,semi_major_axis,0.06231,0.06231,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-198 c,pl_ratdor,8.76,8.760000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-198 c,semi_major_axis,0.03077,0.03077,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-198 d,pl_ratdor,14.9,14.900000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-198 d,semi_major_axis,0.05234,0.05234,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-198 b,pl_ratdor,25.86,25.860000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-198 b,semi_major_axis,0.09083,0.09083,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-43 b,pl_ratdor,8,8.000000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-43 b,semi_major_axis,0.0201,0.0201,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-168 b,pl_ratdor,25.42,25.420000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-168 b,semi_major_axis,0.0979,0.0979,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,K2-43 c,pl_ratdor,5.9,5.900000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,Exoplanet.eu,K2-43 c,semi_major_axis,0.0148,0.0148,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1907.08244
+planets-solar-radii,NASA Exoplanet Archive,ZTF J1230-2655 b,pl_ratdor,1.4,1.400000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2501.14333
+planets-solar-radii,NASA Exoplanet Archive,ZTF J1828+2308 b,pl_ratdor,0.838,0.838000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2501.14333
+planets-paper-tables,NASA Exoplanet Archive,GJ 3929 b,pl_ratror,0.0156,0.01560000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2207.10672
+planets-paper-tables,NASA Exoplanet Archive,TOI-2049 b,pl_ratror,1.49,1.49000000,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ae6449
+planets-paper-tables,NASA Exoplanet Archive,Kepler-539 b,pl_rvamp,132.30000,132.30000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1504.04625
+planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 b,temperature,378.9,3.78900000000e+02,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2010.06928
+planets-paper-tables,Open Exoplanet Catalogue,LHS 1140 c,temperature,708.9,7.08900000000e+02,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2010.06928
+planets-paper-tables,NASA Exoplanet Archive,TOI-4427 b,pl_ratror,0.1073,0.10730000,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ae6449
+planets-paper-tables,Exoplanet.eu,PSR B1802-07 b,orbital_period,0.071092,0.071092,2026-12-28,https://arxiv.org/abs/0906.2163
+planets-eu-other-companion,Exoplanet.eu,K2-123 b,mass,8.9,8.9,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-153 b,mass,9.0,9.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-174 b,mass,8.6,8.6,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2409.16993
+planets-eu-other-companion,Exoplanet.eu,K2-321 b,mass,7.8,7.8,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2409.16993
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 b,radius,0.2928,0.2928,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ac4477
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-2076 d,radius,0.3693,0.3693,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ac4477
+planets-oec-old-radii,Open Exoplanet Catalogue,TOI-1807 b,radius,0.16496,0.16496,"2026-12-29, copy of the paper at NASA (table ps)",https://doi.org/10.3847/1538-3881/ac4477
+planets-other-line,Exoplanet.eu,HD 164922 d,semi_major_axis,0.12292,0.12292,2026-12-28,https://arxiv.org/abs/2105.11583
+planets-other-line,Exoplanet.eu,HD 164922 d,mass_sini,0.0331,0.0331,2026-12-28,https://arxiv.org/abs/2105.11583
+planets-other-line,Exoplanet.eu,TOI-2537 c,mass_sini,1.3,1.3,2026-12-28,https://arxiv.org/abs/2412.08527
+planets-other-line,Exoplanet.eu,HD 219134 c,mass_sini,0.004754,0.004754,2026-12-28,https://arxiv.org/abs/1703.01430
+planets-other-line,Exoplanet.eu,TOI-5734 b,k,20.2,20.2,2026-12-28,https://arxiv.org/abs/2602.18108
+planets-other-line,Exoplanet.eu,TOI-2796 b,semi_major_axis,0.04089,0.04089,2026-12-28,https://arxiv.org/abs/2210.15473
+planets-other-line,Exoplanet.eu,WASP-13 b,k,137.7,137.7,2026-12-28,https://arxiv.org/abs/2610.12677
+planets-other-line,Exoplanet.eu,PSR J1555-2908 b,k,397.0,397.0,2026-12-28,https://arxiv.org/abs/2202.05111
+planets-other-line,Exoplanet.eu,G 123-45 b,k,209.03,209.03,2026-12-28,https://arxiv.org/abs/2004.11225
+planets-other-line,Exoplanet.eu,HD 89839 b,star_distance,17.65,17.65,2026-12-28,https://arxiv.org/abs/1012.3830
+planets-other-line,Open Exoplanet Catalogue,WASP-60 b,star mass,0.514,0.514,2026-12-28,https://arxiv.org/abs/1211.0810
+planets-other-line,Open Exoplanet Catalogue,LTT 1445 A c,semimajoraxis,0.0396,0.0396,2026-12-28,https://arxiv.org/abs/2107.14737
+planets-other-line,NASA Exoplanet Archive,TIC 279401253 c,pl_ratdor,75.2,75.200000,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2302.10838
+planets-other-line,Exoplanet.eu,HD 167665 b,mass,20.5,20.5,2026-12-28,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,semi_major_axis,2.929,2.929,2026-12-28,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,orbital_period,1757.986,1757.986,2026-12-28,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,eccentricity,0.2131,0.2131,2026-12-28,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,HD 167665 b,inclination,117.3,117.3,2026-12-28,https://arxiv.org/abs/2508.08374
+planets-other-line,Exoplanet.eu,UScoCTIO 66 b,semi_major_axis,31.7,31.7,2026-12-28,https://arxiv.org/abs/astro-ph/0507453
+planets-other-line,Exoplanet.eu,[DRS2009] 1996 b,semi_major_axis,232.5,232.5,2026-12-28,https://arxiv.org/abs/2004.13924
+planets-other-line,Exoplanet.eu,PSR J1810+1744 b,orbital_period,0.070833333,0.070833333,2026-12-28,https://arxiv.org/abs/1302.1790
+planets-other-line,Exoplanet.eu,KIC 9451096 (AB)b,k,167.023,167.023,2026-12-28,https://doi.org/10.3847/1538-3881/aea3f1
+planets-other-line,Exoplanet.eu,HD 99706 c,orbital_period,1123.0,1123.0,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/1601.07595
+planets-other-line,Exoplanet.eu,TOI-2374 b,k,112.9,112.9,"2026-12-29, source of the paper on arXiv",https://arxiv.org/abs/2509.11565
+planets-eu-wobble-angle,Exoplanet.eu,LHS 1610 b,angular_distance,0.001294,0.001294,2026-12-28,https://arxiv.org/abs/2310.07827

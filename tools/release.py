@@ -16,10 +16,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 LIMIT = 25_000_000  # bytes
-OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "docs/media/")
+OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "site/stills/", "site/public/data/findings/", "docs/media/")
 PICTURE = re.compile(r"\.(webp|png|jpe?g|gif|avif|bin|fits)$", re.I)
 # the only places where a picture may be, and whose they are in DATA.md
-PICTURES = ("site/public/data/asteroids/", "site/public/data/worlds/", "modules/worlds/tests/photos/", "modules/worlds/daily/", "site/public/og.jpg")
+PICTURES = ("site/public/data/asteroids/", "site/public/data/worlds/", "modules/worlds/tests/photos/", "modules/worlds/daily/", "site/public/og.en.jpg", "site/public/og.pt.jpg")
 NEEDED = ("LICENSE", "DATA.md", "CITATION.cff", "README.md", "README.pt-BR.md")
 
 

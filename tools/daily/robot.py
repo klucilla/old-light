@@ -28,6 +28,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import night  # noqa: E402
 import opens  # noqa: E402
+import share  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 PROJECTS = ("planets", "witness", "stars", "asteroids", "worlds")
@@ -41,6 +42,10 @@ LEADS = 5  # of one search in one day
 NEWS = 30  # days that a story of the robot stays in the deck of its project
 FRESH = 30  # days: how old the photo of "now" may be in a new story
 NOTHING_NEW = 3
+# What the pictures of these links ask
+TODAY = {"en": "What is new in the sky today?", "pt": "O que há de novo no céu hoje?"}
+FOUND = {"en": "What have we found in old photos?", "pt": "O que já achamos em fotos antigas?"}
+ADOPT = {"en": "Do you see a dot in the circle?", "pt": "Você vê um ponto no círculo?"}
 
 FORBIDDEN = re.compile(r"candidat|possible errors?|poss[ií]ve(l|is) erros?|descobrimos|we (have )?(found|discovered)|confirmed discovery|descoberta confirmada|\u2014|[\w.]+@\w+\.\w+", re.I)
 DATE = re.compile(r"\d{4}(-\d\d(-\d\d)?)?")
@@ -570,14 +575,15 @@ def key(question: dict) -> str:
     return hashlib.sha256(question["pt"].strip().lower().encode()).hexdigest()[:8]
 
 
-def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict:
+def deck(state: Path, photos: Path, out: Path, project: str, today: str, links: share.Pictures) -> dict:
     """The page of a project: what opens each day, and every story in the order of the deck, news first. The plan is only read here."""
     scenes = ROOT / "site/src/scenes" / project / "examples"
     stories = {}
     for name in opens.ready(project):
         kind, short = name.split("/")
         if kind == "example":
-            stories[name] = {"key": key(json.loads((scenes / f"{short}.json").read_text(encoding="utf-8"))["phrase"])}
+            example = json.loads((scenes / f"{short}.json").read_text(encoding="utf-8"))
+            stories[name] = {"key": key(example["phrase"]), "share": links.example(project, short, example)}
             continue
         try:
             story = check(shelf(project) / short)
@@ -587,7 +593,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
         raw = json.loads((shelf(project) / short / "story.json").read_text(encoding="utf-8"))
         for p, file in zip(story["photos"], raw["photos"]):
             shutil.copyfile(shelf(project) / short / file["file"], out / "photos" / p["file"])
-        stories[name] = {"key": key(story["question"]), "project": project, "kind": "archive", "name": short, **story}
+        stories[name] = {"key": key(story["question"]), "project": project, "kind": "archive", "name": short, **story, "share": links.story(story, out / "photos")}
     news, asked = {}, {s["key"] for s in stories.values()}
     since = f"{dt.date.fromisoformat(today) - dt.timedelta(days=NEWS)}"
     for file in sorted(state.glob(f"stories/*/{project}.json"), reverse=True):
@@ -596,7 +602,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
             continue
         if all((photos / p["file"]).is_file() for p in story["photos"]):
             asked.add(key(story["question"]))
-            news[f"day/{file.parent.name}"] = {"key": key(story["question"]), **story}
+            news[f"day/{file.parent.name}"] = {"key": key(story["question"]), **story, "share": links.story(story, photos)}
     plan = load(state / "opens.json", {}).get(project, {})
     yesterday = f"{dt.date.fromisoformat(today) - dt.timedelta(days=1)}"
     return {
@@ -610,7 +616,7 @@ def deck(state: Path, photos: Path, out: Path, project: str, today: str) -> dict
 def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
     """What the site copies. A file that does not open is left out: a bad day never stops the site."""
     shutil.rmtree(out, ignore_errors=True)
-    days = {}
+    days, links = {}, share.Pictures(out / "share")
     for file in sorted(state.glob("stories/*/*.json")):
         try:
             story = json.loads(file.read_text(encoding="utf-8"))
@@ -621,6 +627,7 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
                     shutil.copyfile(photos / p["file"], out / "photos" / p["file"])
                 else:
                     p["gone"] = True  # it left the shelf. The words and the link stay
+            story["share"] = links.story(story, photos)
             days.setdefault(file.parent.name, {})[file.stem] = story
         except (Refused, ValueError, KeyError, TypeError) as e:
             print(f"::warning::{file.parent.name}, {file.name}: {type(e).__name__} {e}")
@@ -652,10 +659,38 @@ def for_site(state: Path, photos: Path, out: Path, now: dt.datetime) -> int:
         try:
             file = out / "deck" / f"{project}.json"
             file.parent.mkdir(exist_ok=True)
-            file.write_text(json.dumps(deck(state, photos, out, project, opens.today(now)), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            file.write_text(json.dumps(deck(state, photos, out, project, opens.today(now), links), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         except (Refused, OSError, ValueError, KeyError, TypeError) as e:  # its page then shows the examples, as before
             print(f"::warning::the deck of {project}: {type(e).__name__} {e}")
+    try:
+        pages(links, days, photos)
+    except Exception as e:  # these links then show the picture of the site
+        print(f"::warning::the pictures of the links: {type(e).__name__} {e}")
+    print(f"{links.draw()} pictures for the links")
     return len(days)
+
+
+def pages(links: share.Pictures, days: dict, photos: Path) -> None:
+    """The links of the pages themselves: `page-stars` and so on. The home page has its own picture in the site."""
+    scenes = ROOT / "site/src/scenes"
+    for project in PROJECTS:
+        content = json.loads((scenes / project / "content.json").read_text(encoding="utf-8"))
+        if not content["examples"]:
+            continue
+        first = content["examples"][0]
+        links.example(project, first, json.loads((scenes / project / "examples" / f"{first}.json").read_text(encoding="utf-8")), f"page-{project}", content["question"])
+    words = json.loads((scenes / "adopt/words.json").read_text(encoding="utf-8"))
+    links.example(".", "adopt", {**words, "seal": "known"}, "page-adopt", ADOPT)
+    cards = [(f, json.loads(f.read_text(encoding="utf-8"))) for f in sorted(scenes.glob("*/findings/*.json"))]
+    for f, card in cards:
+        weak = any(re.search(r"^claim:\s*(>-\s*)?weak candidate", (ROOT / "claims" / f"{c}.yaml").read_text(encoding="utf-8"), re.I | re.M) for c in card["claims"])
+        links.finding(card, f"finding-{f.stem}", ROOT / "site/public/data/findings" / f.stem, weak=weak)
+    if cards:
+        f, card = min(cards, key=lambda x: (x[1]["order"], bool(x[1].get("drawn"))))
+        links.finding(card, "page-findings", ROOT / "site/public/data/findings" / f.stem, FOUND)
+    if days:
+        newest = sorted(days[max(days)].values(), key=lambda s: s["kind"] != "new")
+        links.story(newest[0], photos, "page-today", TODAY)
 
 
 def main() -> int:

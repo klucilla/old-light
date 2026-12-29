@@ -1,0 +1,64 @@
+{
+  "claims": [
+    "witness-sn-2024ahv"
+  ],
+  "order": 4,
+  "question": {
+    "en": "What did this photo see two days before the news?",
+    "pt": "O que esta foto viu dois dias antes do aviso?"
+  },
+  "sentence": {
+    "en": "A star that exploded. It is faint, but it is already there, 2 days before the first official record.",
+    "pt": "Uma estrela que explodiu. Fraquinha, mas já está ali, 2 dias antes do primeiro registro oficial."
+  },
+  "before": {
+    "file": "before.webp",
+    "date": "2021-02-22",
+    "alt": {
+      "en": "A bright, blurry galaxy that fades to black on its right side.",
+      "pt": "Uma galáxia forte e borrada, que some no preto do lado direito."
+    }
+  },
+  "after": {
+    "file": "after.webp",
+    "date": "2024-01-14",
+    "alt": {
+      "en": "The same galaxy, with a small, soft dot in the middle, on its fading side.",
+      "pt": "A mesma galáxia, com um pontinho suave no meio, no lado onde ela some."
+    }
+  },
+  "mark": [
+    50,
+    50
+  ],
+  "see": [
+    {
+      "en": "The white shape is the bright part of a galaxy. The soft dot in the middle is a star that exploded there.",
+      "pt": "A forma branca é a parte forte de uma galáxia. O ponto suave no meio é uma estrela que explodiu ali."
+    },
+    {
+      "en": "In a photo of four days before, the star is not there.",
+      "pt": "Em uma foto de quatro dias antes, a estrela não está lá."
+    },
+    {
+      "en": "Both are real photos from the same telescope: same place, same size, same contrast.",
+      "pt": "As duas são fotos de verdade, do mesmo telescópio: mesmo lugar, mesmo tamanho, mesmo contraste."
+    }
+  ],
+  "wrong": [
+    {
+      "en": "It is a single photo, just above our limit. Another telescope with a photo of that night would test it.",
+      "pt": "É uma foto só, um pouco acima do nosso limite. Outro telescópio com uma foto daquela noite serviria de prova."
+    },
+    {
+      "en": "A slow asteroid that is on no list could be there by chance. The list we checked has none so close.",
+      "pt": "Um asteroide lento, fora das listas, poderia estar ali por acaso. A lista que olhamos não tem nenhum tão perto."
+    },
+    {
+      "en": "Somebody may already have this in a measurement that we did not find.",
+      "pt": "Alguém já pode ter isto em uma medida que não encontramos."
+    }
+  ],
+  "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley , the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW.",
+  "source": "https://irsa.ipac.caltech.edu/Missions/ztf.html"
+}

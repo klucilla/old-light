@@ -41,6 +41,7 @@ uv run python -m planets.density         # hunt 2, with its false alarm
 uv run python -m planets.distances       # hunt 4. First: python -m planets.distances get a, and later get b
 uv run python -m planets.labels          # masses that lost their label on the way from NASA
 uv run python -m planets.neighbors       # writes the map of nearby stars for the page, from raw/
+uv run python -m planets.findings        # draws the pairs of the page of findings. The words are in site/src/scenes/planets/findings/
 ```
 
 The catalogs change every day, so a new download gives slightly different counts. The tables of 27 December 2026 are in `hunts/`.
@@ -66,6 +67,16 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 | `lalande-21185` | `neighbors.ts` | `planets.neighbors`: directions and distances from Exoplanet.eu, the wrong distances from NASA's table |
 | `qatar-3-b` | `twins.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 | `kmt-2023-blg-1431l-b` | `scales.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
+
+## The daily search
+
+Every day a robot takes the rows that are new or changed in the three catalogs, and puts them through the checks of hunts 1 and 2 with a much harder cut. What comes out is a lead for a person to read, and never a finding. The rule, the false alarm and what it cannot see are in [hunts/daily-rows.md](hunts/daily-rows.md). The contract is [docs/daily-search.md](../../docs/daily-search.md).
+
+```
+uv run --locked python -X utf8 -m planets.search --day 2026-12-30 --state <folder> --out <empty folder>
+uv run --locked python -X utf8 -m planets.search --day 2026-12-30 --state <folder> --out <empty folder> --again <id>   # one lead, measured again
+uv run --locked python -X utf8 -m planets.search_alarm   # the false alarm. First: python -m planets.catalogs
+```
 
 ## The daily story
 

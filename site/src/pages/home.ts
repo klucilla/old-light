@@ -1,4 +1,5 @@
 import { initLang } from '../shared/i18n';
+import { initShare } from '../shared/share';
 import { isModule, loadScene } from '../shared/modules';
 import { mountStage, twinText, type Mounted } from '../shared/stage';
 import { sky } from '../scenes/home/sky';
@@ -60,3 +61,4 @@ for (const section of document.querySelectorAll<HTMLElement>('.card')) {
   near.observe(section);
 }
 initLang();
+initShare();

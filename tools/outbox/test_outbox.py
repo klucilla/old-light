@@ -14,7 +14,7 @@ def find(name="stars-x", status="candidate", by=()):
 
 def letter(state="checking", to="Exoplanet.eu", file="modules/stars/drafts/a.md", **more):
     base = {"to": to, "state": state, "claims": ["stars-x"], "file": file, "title": "A message"}
-    return {**base, **({"missing": "outra foto", "depends": "luz-3"} if state == "checking" else {}), **({"sent": "2026-12-27"} if state in outbox.GONE else {}), **more}
+    return {**base, **({"missing": "outra foto", "depends": "luz-3", "waits": "{ en: 'a', pt: 'b' }"} if state == "checking" else {}), **({"sent": "2026-12-27"} if state in outbox.GONE else {}), **more}
 
 
 class Outbox(unittest.TestCase):
@@ -34,16 +34,17 @@ class Outbox(unittest.TestCase):
         self.assertEqual(outbox.problems([find()], [letter("ready"), letter("ready", to="NASA")]), [])
 
     def test_a_message_says_what_is_missing_and_the_day_it_went_out(self):
-        for wrong in (letter(missing=""), letter(depends=""), letter("sent", sent=""), letter(sent="2026-12-27"), letter("lost"), letter(claims=["stars-x", "stars-y"])):
+        for wrong in (letter(missing=""), letter(depends=""), letter(waits=""), letter("sent", sent=""), letter(sent="2026-12-27"), letter("lost"), letter(claims=["stars-x", "stars-y"])):
             self.assertEqual(len(outbox.problems([find()], [wrong])), 1, wrong)
 
     def test_the_line_says_where_each_place_stands(self):
         rows = {"who": "Exoplanet.eu", "rows": "4", "of": "7"}
-        self.assertEqual(outbox.lines(find(by=[rows]), [letter("corrected")]), [("Exoplanet.eu", "enviado em 27/12/2026, corrigido em 4 de 7", "a correção do resto", "Exoplanet.eu")])
+        self.assertEqual(outbox.lines(find(by=[rows]), [letter("corrected")]), [("Exoplanet.eu", "enviado em 27/12/2026, ele já corrigiu 4 das 7 linhas do achado", "a correção do resto", "Exoplanet.eu")])
         self.assertEqual(outbox.lines(find(by=[{**rows, "rows": "7"}]), [letter("corrected")])[0][2:], ("nada", "ninguém"))
         self.assertIn("ainda são os antigos", outbox.lines(find(by=[{"who": "Exoplanet.eu"}]), [letter("corrected")])[0][2])
         self.assertEqual(outbox.lines(find(), [letter("sent"), letter()]), [("Exoplanet.eu", "enviado em 27/12/2026, o resto em conferência", "outra foto", "luz-3")])
         self.assertEqual(outbox.lines(find(by=[rows]), [letter("sent", to="NASA")])[0][1], "enviado em 27/12/2026")
+        self.assertEqual(outbox.lines(find(), [letter("sent", claims=[], part=["stars-x"])])[0][1:3], ("só uma parte, enviada em 27/12/2026", "a resposta"))
 
     def test_the_notice_numbers_only_what_is_ready(self):
         self.assertEqual(outbox.notice([find()], [letter(), letter("sent")]), "")

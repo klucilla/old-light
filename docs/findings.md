@@ -53,6 +53,6 @@ waits: { en: 'a second photo has to confirm it first', pt: 'antes, falta uma seg
 ---
 ```
 
-`waits` ends the sentence "We have not told the list yet: ..." on the page. So the page and the outbox always give the same reason.
+`waits` ends the sentence "We have not told the list yet: ..." on the page. So the page and the outbox always give the same reason. `part` has the findings that the message speaks of only in part: the outbox says so, and the step "Told" stays dark.
 
 `claims` has only the findings that the text of the message speaks of. A finding that falls keeps its file, with `status: withdrawn` and `withdrawn: { date, why: { en, pt } }`, and goes to "Knocked down" on the page.

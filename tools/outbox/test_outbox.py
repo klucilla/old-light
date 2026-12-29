@@ -44,6 +44,7 @@ class Outbox(unittest.TestCase):
         self.assertIn("ainda são os antigos", outbox.lines(find(by=[{"who": "Exoplanet.eu"}]), [letter("corrected")])[0][2])
         self.assertEqual(outbox.lines(find(), [letter("sent"), letter()]), [("Exoplanet.eu", "enviado em 27/12/2026, o resto em conferência", "outra foto", "luz-3")])
         self.assertEqual(outbox.lines(find(by=[rows]), [letter("sent", to="NASA")])[0][1], "enviado em 27/12/2026")
+        self.assertEqual(outbox.lines(find(), [letter("sent", claims=[], part=["stars-x"])])[0][1:3], ("só uma parte, enviada em 27/12/2026", "a resposta"))
 
     def test_the_notice_numbers_only_what_is_ready(self):
         self.assertEqual(outbox.notice([find()], [letter(), letter("sent")]), "")

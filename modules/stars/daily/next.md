@@ -1,6 +1,6 @@
 # The stories of the archive still to make
 
-Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 45 stories ready make 51, so 9 are missing. Here are 17, one line each, in groups by idea with 8 at most. That is 8 to spare, so that the weak ones can be refused.
+Sixty is the goal ([docs/many-people.md](../../../docs/many-people.md)). The six examples of the page and the 53 stories ready make 59, so 1 is missing. Here are 12, one line each, in groups by idea with 8 at most. That is 11 to spare, so that the weak ones can be refused.
 
 The first idea, a star that lights up and goes out (`star-that-fades`), is full with 8: `bt-mon`, `cz-ori`, `v0384-gem`, `w-aur` and four of the six examples of the page. The other two examples are explosions, and count in that group. Names that are gone are never used again: `al-mon`, `asas-j065158-1452-0`, `cc-cnc`, `dt-aur`, `eu-ori`, `fz-gem`, `gz-cnc`, `ty-lep`, `v0631-mon`, `v0653-ori`, `v1258-tau` and `x-leo`.
 
@@ -10,11 +10,9 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## Clouds that look like something
 
-`idea`: `cloud-shape`. Ready: `horse-in-the-sky`, `towers-of-dust`, `hole-in-the-sky`, `cat-in-the-sky`, `monster-in-the-fog`, `ring-in-the-sky`, `mountain-with-lightning`.
+`idea`: `cloud-shape`. Ready: `horse-in-the-sky`, `towers-of-dust`, `hole-in-the-sky`, `cat-in-the-sky`, `monster-in-the-fog`, `ring-in-the-sky`, `mountain-with-lightning`, `ghost-with-wings`.
 
-| Name | Question | Photos | |
-| --- | --- | --- | --- |
-| `ghost-with-wings` | Este fantasma tem asas? | Boomerang Nebula: a plate, Hubble 1998 and 2005 | to look for |
+Full, with 8.
 
 ## Stars that exploded
 
@@ -22,17 +20,17 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
-| `new-dot-in-the-galaxy` | Quem acendeu esta luz numa galáxia? | A supernova in M82, 2014: before, bright, after | to look for |
+| `new-dot-in-the-galaxy` | Quem acendeu esta luz numa galáxia? | A supernova in M82, 2014: Hubble in March 2006 (`heic0604a`), and on 31 January 2014 (`potw1409a`), where the new star is only in a small box. A photo with the star in its place is missing | part |
 | `same-star-four-times` | A mesma estrela pode explodir quatro vezes? | Supernova Refsdal, seen four times by a natural lens: Hubble at the end of 2014 (`heic1505a`, `heic1505b`) and on 11 December 2015. The last one is small and grey, and a photo from before is missing | part |
 | `bubble-of-a-star` | Quem soprou esta bolha? | SNR 0509: Hubble, two dates and one from the ground | to look for |
 
 ## Tricks of light
 
-`idea`: `trick-of-light`. Ready: `flash-in-the-dust`, `searchlights`, `lamp-in-the-fog`, `echo-of-an-old-light`.
+`idea`: `trick-of-light`. Ready: `flash-in-the-dust`, `searchlights`, `lamp-in-the-fog`, `echo-of-an-old-light`, `shadow-in-the-fan`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
-| `shadow-in-the-fan` | Quem passa na frente deste farol? | Hubble's Variable Nebula: Harvard plates and a later photo | to look for |
+| `square-in-the-sky` | Tem um quadrado no céu? | The Red Rectangle, two cones seen from the side: a plate (`a25647`, 1947), Hubble on 17 March 1999 (`heic0408a`, only 690 by 526) and later (`potw1007a`, 1154 by 817). The middle one needs a bigger photo | part |
 | `fan-that-changes` | Este leque abre e fecha sozinho? | PV Cephei: 1952 plate, later plate, Hubble | part |
 | `ghost-by-a-star` | De que é feito este fantasma? | The cloud by Merope, in the Pleiades: a plate, and Hubble (`opo0036a`, only 645 by 724). It needs a bigger one | part |
 
@@ -47,11 +45,9 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## The Sun
 
-`idea`: `the-sun`. Ready: `smiling-sun`, `bite-out-of-the-sun`, `sun-with-freckles`, `tornado-on-the-sun`, `flash-on-the-sun`, `colours-of-the-sun`, `spot-bigger-than-earth`.
+`idea`: `the-sun`. Ready: `smiling-sun`, `bite-out-of-the-sun`, `sun-with-freckles`, `tornado-on-the-sun`, `flash-on-the-sun`, `colours-of-the-sun`, `spot-bigger-than-earth`, `coil-on-the-sun`.
 
-| Name | Question | Photos | |
-| --- | --- | --- | --- |
-| `loops-on-the-sun` | Quem fez estes arcos no Sol? | SDO: loops of hot gas at the edge, before, during and after | to look for |
+Full, with 8.
 
 ## The face of a star
 
@@ -63,25 +59,21 @@ The last column is what was done on 28 December 2026. **Part:** some of the phot
 
 ## Families of stars
 
-`idea`: `family-of-stars`. Ready: `ball-of-stars`, `glowing-spider`, `box-of-jewels`, `fireworks-of-babies`.
+`idea`: `family-of-stars`. Ready: `ball-of-stars`, `glowing-spider`, `box-of-jewels`, `fireworks-of-babies`, `party-ribbons`, `nursery`, `tower-that-points`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |
-| `seven-sisters` | Quantas irmãs você consegue contar? | The Pleiades: a Harvard plate, a sky survey, Hubble | to look for |
-| `nursery` | Onde nascem as estrelas? | Orion Nebula: Hubble 2004 to 2005 and Webb 2022 have dates; the plates seen are burnt white in the middle | part |
-| `biggest-bubble-house` | Quantas estrelas moram nesta nuvem? | NGC 346: a plate, Hubble (`heic2502a`), Webb (`weic2301a`). The days were not looked for | part |
+| `seven-sisters` | Quantas irmãs você consegue contar? | The Pleiades: a sky survey (`opo0420a`) and Spitzer (`PIA09263`), both without a day. The plates cut only a piece of the group | part |
 
 ## What a star breathes out
 
-`idea`: `breath-of-a-star`. Ready: `star-in-a-cocoon`, `last-breath`, `fingerprint`, `two-balloons`, `butterfly`, `hourglass`, `spiral-around-a-star`.
+`idea`: `breath-of-a-star`. Ready: `star-in-a-cocoon`, `last-breath`, `fingerprint`, `two-balloons`, `butterfly`, `hourglass`, `spiral-around-a-star`, `soap-bubble`.
 
-| Name | Question | Photos | |
-| --- | --- | --- | --- |
-| `soap-bubble` | Esta estrela está soprando uma bolha de sabão? | Bubble Nebula: a plate, Hubble 1999 and 2016 (`heic1608a`) | part |
+Full, with 8.
 
 ## Black holes
 
-`idea`: `black-hole`. Ready: `ring-of-fire`.
+`idea`: `black-hole`. Ready: `ring-of-fire`, `ray-from-a-galaxy`.
 
 | Name | Question | Photos | |
 | --- | --- | --- | --- |

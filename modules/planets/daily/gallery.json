@@ -133,5 +133,40 @@
   "before": {"plate": [73.94102, 30.55117], "taken": "1954-12"},
   "after": {"url": "https://cdn.eso.org/images/large/eso2008a.jpg", "of": 664, "box": [0, 0, 664, 664]},
   "now": {"url": "https://cdn.eso.org/images/large/eso2008c.jpg", "of": 1390, "box": [712, 32, 1358, 678]}
+ },
+ "dust-over-mars": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0131a.jpg", "of": 3000, "box": [80, 225, 1545, 1690]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0131a.jpg", "of": 3000, "box": [1500, 225, 2965, 1690], "clear": [[2895, 0, 3000, 2000, 2700, 200], [1480, 0, 1590, 2000, 2700, 200]]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1609a.jpg", "of": 2000, "box": [250, 250, 1750, 1750]}
+ },
+ "planet-that-fell": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0732a.jpg", "of": 3000, "box": [-20, 540, 1300, 1860], "clear": [[1000, 150, 1320, 2300, 900, 250], [700, 640, 1000, 800, 900, 250], [0, 150, 110, 2300, 900, 250]]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0732a.jpg", "of": 3000, "box": [1835, 540, 3155, 1860], "clear": [[1800, 150, 2060, 2300, 2100, 250], [2620, 640, 2935, 800, 2100, 250], [2890, 150, 3000, 2300, 2100, 250]]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2602a.jpg", "of": 2058, "box": [75, 0, 1985, 1910]}
+ },
+ "lost-clouds-of-neptune": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0317a.jpg", "of": 3000, "box": [85, 79, 1205, 1199], "round": [645, 639, 531]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0317a.jpg", "of": 3000, "box": [1784, 80, 2904, 1200], "round": [2344, 640, 531]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo2319a.jpg", "of": 2000, "box": [1560, 632, 1940, 1012], "round": [1750, 822, 176]}
+ },
+ "not-the-moon": {
+  "before": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/45._Photograph_of_crescent_Venus_(22721976006).jpg", "of": 1652, "box": [230, 130, 1330, 1230]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1704a.jpg", "of": 4356, "box": [3540, 480, 4340, 1280]},
+  "now": {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/Venus_seen_from_Earth.jpg", "of": 1574, "box": [308, 583, 1208, 1483]}
+ },
+ "face-on-jupiter": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA00020/PIA00020~orig.jpg", "of": 908, "box": [0, 0, 880, 880]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA25691/PIA25691~orig.jpg", "of": 1920, "box": [0, 0, 1070, 1070]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA25727/PIA25727~orig.jpg", "of": 1096, "box": [0, 200, 900, 1300]}
+ },
+ "which-dots-are-planets": {
+  "before": {"plate": [201.30011, -64.93916], "taken": "1997-02", "ring": 26},
+  "after": {"url": "https://cdn.eso.org/images/large/eso2011c.jpg", "of": 990, "box": [60, 60, 980, 980]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso2011a.jpg", "of": 1310, "box": [0, 0, 1310, 1310]}
+ },
+ "dot-with-a-ring": {
+  "before": {"url": "https://images-assets.nasa.gov/image/NHQ202012130001/NHQ202012130001~large.jpg", "of": 1920, "box": [130, 0, 1281, 1151]},
+  "after": {"url": "https://images-assets.nasa.gov/image/NHQ202012170003/NHQ202012170003~large.jpg", "of": 1920, "box": [442, 0, 1545, 1103]},
+  "now": {"url": "https://images-assets.nasa.gov/image/NHQ202012210002/NHQ202012210002~orig.tif", "of": 2524, "box": [974, 389, 1514, 1064]}
  }
 }

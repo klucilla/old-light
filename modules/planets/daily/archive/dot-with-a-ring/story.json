@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "crossings",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2020-12-13",
+   "phrase": {
+    "en": "Two dots in the sky, close to each other.",
+    "pt": "Dois pontinhos no céu, perto um do outro."
+   },
+   "alt": {
+    "en": "A dark blue evening sky with two small dots above a mountain.",
+    "pt": "Um céu azul escuro de fim de tarde com dois pontinhos acima de uma montanha."
+   },
+   "source": {
+    "name": "NASA HQ Photo",
+    "url": "https://images.nasa.gov/details/NHQ202012130001",
+    "credit": "NASA/Bill Ingalls"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2020-12-17",
+   "phrase": {
+    "en": "Four days later, with a good lens. They are getting closer.",
+    "pt": "Quatro dias depois, com uma lente boa. Eles estão se aproximando."
+   },
+   "alt": {
+    "en": "Two bright dots on black, one up and one down, with tiny dots near the lower one.",
+    "pt": "Dois pontos brilhantes no preto, um em cima e um embaixo, com pontinhos perto do de baixo."
+   },
+   "source": {
+    "name": "NASA HQ Photo",
+    "url": "https://images.nasa.gov/details/NHQ202012170003",
+    "credit": "NASA/Joel Kowsky"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2020-12-21",
+   "phrase": {
+    "en": "And on this night they almost touched. Look closely.",
+    "pt": "E nesta noite eles quase se encostaram. Olhe bem de perto."
+   },
+   "alt": {
+    "en": "A bright round dot and a golden dot stretched like an egg, on a dark sky.",
+    "pt": "Um ponto redondo e brilhante e um ponto dourado, esticado como um ovo, no céu escuro."
+   },
+   "source": {
+    "name": "NASA HQ Photo",
+    "url": "https://images.nasa.gov/details/NHQ202012210002",
+    "credit": "NASA/Bill Ingalls"
+   }
+  }
+ ],
+ "question": {
+  "en": "One of these dots has a ring around it. Which one?",
+  "pt": "Um destes pontinhos tem um anel em volta. Qual?"
+ },
+ "how": [
+  {
+   "en": "The golden one: it is Saturn! The ring makes it look stretched. The white one is Jupiter, and the tiny dots near it are its moons. Both are planets, and that night they looked almost glued together.",
+   "pt": "O dourado: é Saturno! O anel deixa ele com cara de esticado. O branco é Júpiter, e os pontinhos perto dele são as luas dele. Os dois são planetas, e nessa noite pareciam quase grudados."
+  },
+  {
+   "en": "But they only looked close. One was hundreds of millions of kilometers behind the other, like a person near you and a mountain behind. Jupiter passes by Saturn in the sky about every 20 years. So close as this, it had not happened for almost 400 years.",
+   "pt": "Mas era só de jeito de olhar. Um estava centenas de milhões de quilômetros atrás do outro, como uma pessoa perto de você e uma montanha lá no fundo. Júpiter passa por Saturno no céu mais ou menos a cada 20 anos. Tão perto assim, não acontecia havia quase 400 anos."
+  },
+  {
+   "en": "The photos are real, made by photographers of NASA in the United States. We only cut them.",
+   "pt": "As fotos são reais, feitas por fotógrafos da NASA nos Estados Unidos. Nós só cortamos."
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "now",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1920",
+   "phrase": {
+    "en": "An old photo, made through a telescope.",
+    "pt": "Uma foto antiga, feita com um telescópio."
+   },
+   "alt": {
+    "en": "A thin white crescent on a gray circle.",
+    "pt": "Uma lua fininha e branca em um círculo cinza."
+   },
+   "source": {
+    "name": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:45._Photograph_of_crescent_Venus_(22721976006).jpg",
+    "credit": "Community Archives of Belleville and Hastings County"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2017-01-23",
+   "phrase": {
+    "en": "Without a telescope: above is the Moon. The little dot is the other one.",
+    "pt": "Sem telescópio: em cima está a Lua. O pontinho é a outra."
+   },
+   "alt": {
+    "en": "A blue sky with a small Moon and, below it, a white dot.",
+    "pt": "Um céu azul com uma Lua pequena e, abaixo dela, um pontinho branco."
+   },
+   "source": {
+    "name": "ESO",
+    "url": "https://www.eso.org/public/images/potw1704a/",
+    "credit": "R. Wesson/ESO"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2023-06-19",
+   "phrase": {
+    "en": "Today it can be seen with a telescope and a phone.",
+    "pt": "Hoje dá para ver com um telescópio e um celular."
+   },
+   "alt": {
+    "en": "A bright half disk with golden and purple edges, on black.",
+    "pt": "Uma meia-lua brilhante com bordas douradas e roxas, no preto."
+   },
+   "source": {
+    "name": "Wikimedia Commons",
+    "url": "https://commons.wikimedia.org/wiki/File:Venus_seen_from_Earth.jpg",
+    "credit": "SavTheNeutrinoGuy"
+   }
+  }
+ ],
+ "question": {
+  "en": "Is this the Moon?",
+  "pt": "Isto é a Lua?"
+ },
+ "how": [
+  {
+   "en": "No, it is a planet! It is Venus, our neighbor. The Sun lights only one side of it. Venus goes around the Sun, and from here we see more or less of the bright side. So it looks full, half or very thin, just like the Moon.",
+   "pt": "Não, é um planeta! É Vênus, a nossa vizinha. O Sol ilumina só um lado dela. Vênus anda em volta do Sol, e daqui a gente vê um pedaço maior ou menor do lado claro. Por isso ela fica cheia, meia ou fininha, igual à Lua."
+  },
+  {
+   "en": "To our eyes Venus is only a dot, but it is the brightest one in the night sky after the Moon. The first person to see it change shape was Galileo, with his telescope. The Moon takes a month to go from new to new. Venus takes 584 days.",
+   "pt": "Para os nossos olhos, Vênus é só um pontinho, mas é o mais brilhante do céu da noite, depois da Lua. O primeiro a ver ela mudar de forma foi Galileu, com o telescópio dele. A Lua leva um mês para dar a volta inteira nas formas. Vênus leva 584 dias."
+  },
+  {
+   "en": "The photos are real. Nobody knows the exact day of the first one: it was in a set of slides for schools in Canada, probably from the 1920s. The second date is the day it was shown. We only cut them. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. Ninguém sabe o dia certo da primeira: ela estava em uma coleção para escolas do Canadá, provavelmente dos anos 1920. A segunda data é o dia em que a foto foi mostrada. Nós só cortamos. Licença das duas últimas: CC BY 4.0."
+  }
+ ]
+}

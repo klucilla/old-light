@@ -1,0 +1,90 @@
+{
+ "day": "2026-12-29",
+ "project": "worlds",
+ "kind": "archive",
+ "name": "torn-wheel",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2012-09-09",
+   "file": "009a30c2e8425440.webp",
+   "w": 973,
+   "h": 649,
+   "bytes": 80676,
+   "phrase": {
+    "en": "A new wheel on Mars. These square holes were made on purpose.",
+    "pt": "Uma roda nova em Marte. Estes furos quadrados foram feitos de propósito."
+   },
+   "alt": {
+    "en": "A metal wheel with a zigzag tread and neat rows of square holes",
+    "pt": "Uma roda de metal com riscos em zigue-zague e fileiras certinhas de furos quadrados"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA16134",
+    "credit": "NASA/JPL-Caltech/Malin Space Science Systems"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2013-11-30",
+   "file": "1f5583eff48fc03a.webp",
+   "w": 1200,
+   "h": 799,
+   "bytes": 69800,
+   "phrase": {
+    "en": "One year later. These other holes, nobody planned.",
+    "pt": "Um ano depois. Estes outros furos, ninguém planejou."
+   },
+   "alt": {
+    "en": "The wheel of a robot with torn and dented metal",
+    "pt": "A roda de um robô com o metal rasgado e amassado"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA17751",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2017-03-19",
+   "file": "b096d76204f7b735.webp",
+   "w": 1200,
+   "h": 800,
+   "bytes": 50966,
+   "phrase": {
+    "en": "More tears, and a piece of the tread is loose. It kept on driving.",
+    "pt": "Mais rasgos, e um pedaço da borda se soltou. Ele continuou andando."
+   },
+   "alt": {
+    "en": "Two wheels of a robot, one with a broken piece at the top",
+    "pt": "Duas rodas de um robô, uma com um pedaço quebrado no alto"
+   },
+   "source": {
+    "name": "NASA, Curiosity",
+    "url": "https://images.nasa.gov/details/PIA21486",
+    "credit": "NASA/JPL-Caltech/MSSS"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who made holes in this wheel?",
+  "pt": "Quem furou esta roda?"
+ },
+ "how": [
+  {
+   "en": "The stones of Mars. The wheel is made of thin metal, and the robot is as heavy as a car. On rough ground, the sharp stones pushed through it.",
+   "pt": "As pedras de Marte. A roda é de um metal fino, e o robô pesa tanto quanto um carro. No chão mais duro, as pedras pontudas atravessaram o metal."
+  },
+  {
+   "en": "The neat square holes are different: they were made on Earth. They write three letters in a code of dots and dashes, and leave them in the sand at each turn. The robot looks at these marks to know how far it went.",
+   "pt": "Os furos quadrados e certinhos são outra coisa: foram feitos na Terra. Eles escrevem três letras em um código de pontos e traços, que ficam na areia a cada volta. O robô olha essas marcas para saber quanto andou."
+  },
+  {
+   "en": "The robot is called Curiosity, and it took the photos itself, with the camera on its arm. The three photos do not show the same wheel.",
+   "pt": "O robô se chama Curiosity e tirou as fotos ele mesmo, com a câmera do braço. As três fotos não mostram a mesma roda."
+  }
+ ]
+}

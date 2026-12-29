@@ -60,7 +60,7 @@ The archive needs 60: 6 fixed examples, 50 stories ready and at least 4 more, ou
 | dust-maker | years-after | De onde vem a poeira do espaço? |
 | earth-eater | star-before-the-blast | Qual destas luzes engoliria a Terra? |
 | strange-ones | photo-that-waited | Quem tirou esta foto e não reparou no que havia nela? |
-| star-of-1987 | star-before-the-blast | Qual destas luzes não estava aqui antes? |
+| star-of-1987 | star-before-the-blast | Qual destas estrelas virou uma explosão famosa? |
 | hidden-heart | years-after | O que se esconde no meio desta explosão? |
 | sea-of-stars | caught-in-the-act | O que se escondia atrás deste mar de estrelas? |
 

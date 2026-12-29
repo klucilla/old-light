@@ -235,7 +235,7 @@
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2603g.jpg", "box": [0, 0, 623, 623]}
  },
  "star-of-1987": {
-  "before": {"url": "https://cdn.eso.org/images/large/eso0708b.jpg", "box": [282, 267, 1122, 1107]},
+  "before": {"url": "https://cdn.eso.org/images/large/eso0708b.jpg", "box": [282, 267, 1122, 1107], "ring": [702, 687, 30]},
   "after": {"url": "https://cdn.eso.org/images/large/eso0708b.jpg", "box": [2088, 266, 2928, 1106], "ring": [2508, 686, 30]},
   "now": {"url": "https://cdn.eso.org/images/large/eso0708a.jpg", "box": [380, 800, 1500, 2200]}
  },

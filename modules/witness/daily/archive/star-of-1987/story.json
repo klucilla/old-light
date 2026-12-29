@@ -8,17 +8,17 @@
    "file": "before.webp",
    "date": "1987",
    "phrase": {
-    "en": "A neighbor galaxy, on a common night. One of these stars is about to blow up.",
-    "pt": "Uma galáxia vizinha, numa noite comum. Uma destas estrelas está para explodir."
+    "en": "A neighbor galaxy, before. Our ring marks the place where a star would blow up.",
+    "pt": "Uma galáxia vizinha, antes. Nosso anel marca o lugar onde uma estrela ia explodir."
    },
    "alt": {
-    "en": "Purple and blue cloud of countless stars on a dark sky, with a small pink cloud above the brightest part.",
-    "pt": "Nuvem roxa e azul de incontáveis estrelas num céu escuro, com uma nuvenzinha rosa acima da parte mais clara."
+    "en": "Purple and blue cloud of countless stars on a dark sky, with a small pink cloud above the brightest part. A thin ring marks a place just below the pink cloud.",
+    "pt": "Nuvem roxa e azul de incontáveis estrelas num céu escuro, com uma nuvenzinha rosa acima da parte mais clara. Um anel fino marca um lugar logo abaixo da nuvem rosa."
    },
    "source": {
     "name": "European Southern Observatory (ESO)",
     "url": "https://www.eso.org/public/images/eso0708b/",
-    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+    "credit": "ESO (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, made smaller, and with a ring added)"
    }
   },
   {
@@ -26,8 +26,8 @@
    "file": "after.webp",
    "date": "1987",
    "phrase": {
-    "en": "The same place. There is one more bright dot, inside our ring.",
-    "pt": "O mesmo lugar. Há um ponto brilhante a mais, dentro do nosso anel."
+    "en": "The same place, after. Now a strong light shines inside the ring.",
+    "pt": "O mesmo lugar, depois. Agora uma luz forte brilha dentro do anel."
    },
    "alt": {
     "en": "The same purple cloud of stars. A bright white dot, inside a thin ring, now shines just below the pink cloud.",
@@ -59,8 +59,8 @@
   }
  ],
  "question": {
-  "en": "Which of these lights was not there before?",
-  "pt": "Qual destas luzes não estava aqui antes?"
+  "en": "Which of these stars became a famous explosion?",
+  "pt": "Qual destas estrelas virou uma explosão famosa?"
  },
  "how": [
   {
@@ -76,8 +76,8 @@
    "pt": "Nas fotos antigas, os astrônomos foram procurar quem tinha explodido. No mesmo lugar havia uma estrela gigante e quente, que já estava num catálogo desde 1969."
   },
   {
-   "en": "The first two photos are the two halves of one image of the observatory. Its page only says before and after, with no day, and does not say if the first is one of those made by chance. We put the ring where the two halves differ. The four points are made by the telescope.",
-   "pt": "As duas primeiras fotos são as duas metades de uma imagem do observatório. A página só diz antes e depois, sem o dia, e não conta se a primeira é uma daquelas feitas por acaso. Pusemos o anel onde as duas metades são diferentes. As quatro pontas são feitas pelo telescópio."
+   "en": "The first two photos are the two halves of one image of the observatory. Its page only says before and after. The year here is the one of the explosion: the first photo may be older, and we do not know if it is one of those made by chance. We put the ring where the two halves differ. The four points are made by the telescope.",
+   "pt": "As duas primeiras fotos são as duas metades de uma imagem do observatório. A página só diz antes e depois. O ano aqui é o da explosão: a primeira foto pode ser mais antiga, e não sabemos se é uma daquelas feitas por acaso. Pusemos o anel onde as duas metades são diferentes. As quatro pontas são feitas pelo telescópio."
   }
  ]
 }

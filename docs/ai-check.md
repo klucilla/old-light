@@ -132,11 +132,18 @@ Entre os 6 que a regra de hoje marcaria, 5 verdadeiros e 1 falso: 4 verdadeiros 
 
 **O que esta rodada não prova.** São 20 casos, e só 4 da Testemunha. Os 10 falsos foram explicados por nós, e não por outra equipe.
 
-## Proposta para uma segunda rodada
+## O que fazer agora
 
-Ainda não aprovada, e nada disto está no programa.
+Proposta, ainda não aprovada. Nada disto está no programa.
+
+**Deixar a conferência desligada e mandar toda pista direto para uma sessão.** As buscas diárias dão poucas pistas, e até hoje nenhuma. Cada pista que uma sessão conferir vira um caso novo, com resposta conhecida, que nenhum modelo viu.
+
+**Por que não repetir já.** Com a definição consertada, os mesmos 16 casos de Planetas passariam mais fácil, e isso não provaria nada: já vimos as respostas. A sessão de Planetas contou o que sobra de novo, com a regra de hoje, no máximo 2 por motivo e uma estrela por caso: 2 a 4 verdadeiros e até 2 falsos. É pouco para uma barra de 10 e 10. Na Testemunha não sobra outra noite verdadeira.
+
+**Quando houver casos novos, antes de uma segunda rodada:**
 
 1. **Mudar a definição de Planetas.** A pista é a linha, e não só um número dela. Ela cai apenas se todos os números da linha estiverem certos e uma razão comum explicar a diferença. Se outro número da linha estiver errado, ou se o deslize estiver no artigo, ela fica de pé, e a resposta diz qual é o número.
 2. **Consertar as recusas.** Aceitar um número arredondado do que está no texto, e uma citação de PDF que só difere em uma letra quebrada.
-3. **Casos novos.** Os 16 de Planetas já foram vistos com as respostas, então repetir só com eles não prova nada. A rodada precisa de casos que nenhum modelo viu, sorteados antes, com a mesma barra. Os antigos rodam de novo ao lado, só para comparar. **Ainda não sabemos se há casos novos em número bastante:** a sessão de Planetas está contando, e a Testemunha não tem outra noite verdadeira sobrando.
-4. **Dinheiro.** Pelo custo desta, uns US$ 5 para cada 20 casos. O teto de US$ 20 do gabarito ainda tem US$ 15,20.
+3. **Escrever a barra outra vez antes de rodar,** com o número de casos que houver.
+
+O teto de US$ 20 do gabarito ainda tem US$ 15,20. Cada caso custa uns US$ 0,24.

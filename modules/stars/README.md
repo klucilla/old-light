@@ -20,6 +20,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/check.py`, `stars/look.py`, `stars/flash.py` | What is already known, the pictures of the plates, and the test for flashes on one plate |
 | `stars/early.py`, `stars/before.py`, `stars/early_run.py` | The second hunt: the count, the comparison of two plates, and the tables with the false alarm |
 | `stars/early_check.py`, `stars/published.py` | The checks on one image (place, brightness, asteroids, date), and what was already measured |
+| `stars/card.py` | The two pictures of a card of "What we have found": the same piece of two plates, on one scale of grey |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
 | `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |

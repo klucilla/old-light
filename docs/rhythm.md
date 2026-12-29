@@ -61,6 +61,23 @@ Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirma
 - Um rascunho de cada vez. Enquanto um espera, não nasce outro, e o aviso da semana lembra.
 - À mão, `draft.yml` só mostra o que escreveria. Ele nunca toca em uma versão que já saiu.
 
+## O que já funciona, e o que falta
+
+Em 29/12/2026. O ensaio está em [rhythm-example.md](rhythm-example.md).
+
+| Já visto no GitHub, com dado de verdade | Só nos testes do programa | Nunca rodou |
+| --- | --- | --- |
+| Os fatos da semana | A recusa de uma linha do revisor: nas rodadas de verdade ele não escreveu nenhuma que o código recusasse | O horário: o relógio acordando a semana, a espera até as 9h e a publicação do aviso |
+| Medir uma pista de novo no mesmo dia, em Planetas | O aviso quando a primeira máquina quebra | Uma pista de verdade, de qualquer projeto. As do ensaio eram de TESTE |
+| O Sonnet, e o Opus quando o Sonnet derruba | O aviso diário só com o que perde valor em dias | A segunda medida, no GitHub, de uma pista de Testemunha ou de Estrelas |
+| O revisor com os fatos reais | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
+| O aviso, com cada um dos cinco problemas | Um caso novo do gabarito, vindo de `decided.csv` | |
+| O livro do dinheiro, e o lote pago que uma rodada não conhecia | | |
+
+**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde.
+
+**Opinião sem gabarito.** Planetas e Testemunha passaram pelo gabarito, e o programa mudou depois dele. Estrelas nunca passou por um. Por isso a opinião aparece no aviso como opinião, e nada muda por causa dela.
+
 ## Como se liga
 
-Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.
+Ligado no meio de uma semana, o primeiro aviso ainda espera a segunda-feira. Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.

@@ -109,7 +109,7 @@ jobs:
           case "$BREAK" in
             'late batch') more='--minutes 0' ;;
             'cut answer') more='--room 300' ;;
-            'no money') more='--cap 4.81' ;; # December has already cost 4.80
+            'no money') more='--cap 0' ;;
             *) more='' ;;
           esac
           uv run --no-project --with anthropic==2.25.0 --with pypdf==7.4.2 python -X utf8 tools/week/ask.py run --facts "$RUNNER_TEMP/facts.json" --out "$RUNNER_TEMP/answers.json" $more

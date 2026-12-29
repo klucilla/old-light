@@ -43,7 +43,7 @@ O arquivo tem mais três campos, que a [opinião da IA](ai-check.md) lê:
 - `about`: os nomes do objeto, para achar o que o artigo diz sobre ele.
 - `passes`: se a pista passou de novo. É o que o código achou, e não vai para a IA.
 
-Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela vão direto para uma sessão, até ter o seu gabarito.
+Planetas, Testemunha e Estrelas já escrevem os três. Em Asteroides, `about` fica vazio de propósito, porque o nome diria que pedaço da fila é, e a IA não olha essas pistas.
 
 ## `search.json`
 

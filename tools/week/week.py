@@ -58,8 +58,11 @@ def weeks(state: Path) -> list[dict]:
 
 
 def due(state: Path, now: dt.datetime) -> bool:
-    """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine."""
+    """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine.
+    A Monday that failed is tried again on the next days, but the first notice of all is on a Monday, whatever the day on which the hour is turned on."""
     here = now.astimezone(BRASILIA)
+    if here.weekday() > 0 and not any((state / "week").glob("*.json")):
+        return False
     return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 4)
 
 
@@ -117,7 +120,7 @@ def of_github(hub: Path | None, now: dt.datetime) -> tuple[list[dict], list[str]
         ours = p["author"]["login"] in OURS
         held = ours and bool(re.search(r"\*\*hold|^\W*hold\b|on hold|do not merge|não junte", p.get("body") or "", re.I | re.M))
         words = [f"Proposta {p['number']}" + (f", \"{p['title']}\"," if ours else ", de alguém de fora do projeto (o título não aparece aqui),"), f"aberta {days(since(p['createdAt'], now))}, {checks(p)}"]
-        out.append({"kind": "pr", "text": " ".join(words) + (", ainda rascunho" if p.get("isDraft") else "") + (". O próprio texto dela pede para esperar" if held else "") + ".", "links": [p["url"]], "yours": not p.get("isDraft") and not held})
+        out.append({"kind": "pr", "text": " ".join(words) + (", ainda rascunho" if p.get("isDraft") else "") + (". O próprio texto dela pede para esperar" if held else "") + ".", "links": [p["url"]], "yours": not p.get("isDraft") and not held and (not ours or checks(p) == "com os testes verdes")})
     week = [r for r in runs or [] if r["status"] == "completed" and since(r["createdAt"], now) <= 7 and r["conclusion"] != "cancelled"]
     for name in dict.fromkeys(r["workflowName"] for r in week):
         mine = sorted((r for r in week if r["workflowName"] == name), key=lambda r: r["createdAt"])
@@ -315,7 +318,9 @@ def keep(state: Path, f: dict, answers: dict | None, address: str | None) -> lis
         out.append(path.relative_to(state).as_posix())
 
     for b in a.get("bill", []):
-        save(state / "spent" / b["at"][:7] / f"{re.sub(r'[^A-Za-z0-9_-]', '', b['batch'])}.json", b)
+        path = state / "spent" / b["at"][:7] / f"{re.sub(r'[^A-Za-z0-9_-]', '', b['batch'])}.json"
+        if load(path, {"worst": True})["worst"]:  # a line that is already closed stays as it is
+            save(path, b)
     if not f["trial"]:
         short = lambda x: {k: ({"verdict": v["verdict"], "why_not": v["why_not"], "said": v.get("said")} if k in ("sonnet", "opus") else v) for k, v in x.items()}  # noqa: E731
         save(state / "week" / f"{f['week']}.json", {"week": f["week"], "at": f["at"], "notice": address, "leads": [x["id"] for x in f["leads"]], "known": [x["id"] for x in f["known"]],

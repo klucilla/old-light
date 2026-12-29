@@ -228,5 +228,25 @@
   "before": {"url": "https://cdn.eso.org/images/large/sn2008bk2.jpg", "box": [0, 0, 866, 825], "ring": [434, 415, 26]},
   "after": {"url": "https://cdn.eso.org/images/large/sn2008bk2.jpg", "box": [870, 0, 1721, 825]},
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw1438a.jpg", "box": [400, 0, 4100, 3807]}
+ },
+ "strange-ones": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic2603b.jpg", "box": [0, 0, 623, 623]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic2603e.jpg", "box": [0, 0, 623, 623]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic2603g.jpg", "box": [0, 0, 623, 623]}
+ },
+ "star-of-1987": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso0708b.jpg", "box": [282, 267, 1122, 1107]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso0708b.jpg", "box": [2088, 266, 2928, 1106], "ring": [2508, 686, 30]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso0708a.jpg", "box": [380, 800, 1500, 2200]}
+ },
+ "hidden-heart": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso9401a.jpg", "box": [690, 60, 2290, 1900]},
+  "after": {"url": "https://cdn.eso.org/images/large/potw1709a.jpg", "box": [480, 350, 1520, 1650]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2404a.jpg", "box": [907, 64, 1387, 400]}
+ },
+ "sea-of-stars": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso2514a.jpg", "box": [830, 0, 1658, 1035]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2531c.jpg", "box": [0, 0, 1000, 1000]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2531b.jpg", "box": [1070, 26, 2036, 955]}
  }
 }

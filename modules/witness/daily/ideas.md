@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 46 stories ready and at least 8 more, out of the 22 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 50 stories ready and at least 4 more, out of the 19 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -59,12 +59,16 @@ The archive needs 60: 6 fixed examples, 46 stories ready and at least 8 more, ou
 | bent-by-a-giant | one-light-many-times | Por que esta galáxia parece uma cobra? |
 | dust-maker | years-after | De onde vem a poeira do espaço? |
 | earth-eater | star-before-the-blast | Qual destas luzes engoliria a Terra? |
+| strange-ones | photo-that-waited | Quem tirou esta foto e não reparou no que havia nela? |
+| star-of-1987 | star-before-the-blast | Qual destas luzes não estava aqui antes? |
+| hidden-heart | years-after | O que se esconde no meio desta explosão? |
+| sea-of-stars | caught-in-the-act | O que se escondia atrás deste mar de estrelas? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
 ## The next ones
 
-### photo-that-waited: 3 fixed, 4 ready and 1 to do, out of 4 ideas
+### photo-that-waited: 3 fixed and 5 ready, full. The 4 ideas below wait for a place
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -73,7 +77,7 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | neighbour-of-1885 | Que estrela nova é esta na galáxia vizinha? | S Andromedae, 1885, to look for |
 | planet-taken-for-a-star | Quem desenhou um planeta sem saber que era um planeta? | Neptune in the notes of Galileo, 1612. Ask luz-1 first |
 
-### caught-in-the-act: 2 fixed, 3 ready and 2 to do
+### caught-in-the-act: 2 fixed, 4 ready and 1 to do, out of 2 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
@@ -84,22 +88,19 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
-### star-before-the-blast: 7 ready and 1 to do, out of 3 ideas
+### star-before-the-blast: 8 ready, full. The 2 ideas below wait for a place
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | blue-giant | Qual destes pontos ia explodir? | SN 2017ein in NGC 3938, Hubble opo1847b, 2007 and 2017, seen |
-| star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
-### years-after: 3 ready and 3 to do
+### years-after: 4 ready and 2 to do, with 1 idea
 
 Light echoes, and the clouds that old explosions left, are in the list of Stars.
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| hidden-heart | O que ficou escondido no meio desta explosão? | SN 1987A, Webb weic2404a, seen. It may not show the same photo as `necklace-of-light` |
-| faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
 ### caught-by-chance: 8 ready, full. The 3 ideas below wait for a place

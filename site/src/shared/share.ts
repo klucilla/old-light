@@ -22,7 +22,7 @@ async function bring(box: HTMLElement): Promise<void> {
   }
 }
 
-const COPIED: Text = { en: 'Link copied', pt: 'Link copiado' };
+const COPY: Text = { en: 'Copy the link', pt: 'Copiar o link' }, COPIED: Text = { en: 'Link copied', pt: 'Link copiado' };
 async function send(box: HTMLElement): Promise<void> {
   const url = box.dataset.url!, text = box.dataset[getLang()]!;
   const picture = given.get(box) ?? ready.get(imageOf(box));
@@ -35,16 +35,30 @@ async function send(box: HTMLElement): Promise<void> {
       if ((error as Error).name === 'AbortError') return; // the person changed their mind
     }
   }
-  const word = box.querySelector<HTMLElement>('.what')!, before = word.innerHTML;
-  try {
-    await navigator.clipboard.writeText(`${text} ${url}`);
-    word.textContent = pick(COPIED);
-    word.role = 'status';
-    setTimeout(() => (word.innerHTML = before, word.removeAttribute('role')), 2500);
-  } catch {
-    // The last way that always works: the address on the screen, to copy by hand
-    prompt(text, url);
-  }
+  choose(box, `${text} ${url}`);
+}
+
+let menu: HTMLElement | undefined;
+/** Where the browser has no menu of its own, as on many computers: WhatsApp, or copy the link. */
+function choose(box: HTMLElement, whole: string): void {
+  menu ??= Object.assign(document.createElement('div'), { className: 'sending', popover: 'auto' });
+  document.body.append(menu);
+  menu.innerHTML = `<a class="pill" href="https://wa.me/?text=${encodeURIComponent(whole)}" target="_blank" rel="noopener">WhatsApp</a><button class="pill" type="button">${pick(COPY)}</button><p role="status"></p>`;
+  menu.querySelector('button')!.addEventListener('click', async (e) => {
+    const said = menu!.querySelector('p')!;
+    try {
+      await navigator.clipboard.writeText(whole);
+      (e.currentTarget as HTMLElement | null)?.remove();
+      said.textContent = pick(COPIED);
+    } catch {
+      said.textContent = whole; // to copy by hand
+    }
+  });
+  menu.showPopover();
+  const by = box.querySelector('[data-action="share"]')!.getBoundingClientRect(), own = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(12, Math.min(innerWidth - own.width - 12, by.left + by.width / 2 - own.width / 2))}px`;
+  menu.style.top = `${by.bottom + own.height + 16 < innerHeight ? by.bottom + 8 : Math.max(12, by.top - own.height - 8)}px`;
+  menu.querySelector('a')!.focus();
 }
 
 /** How long a story has to stay on the screen before its picture is worth bringing. */

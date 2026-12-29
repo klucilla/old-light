@@ -10,6 +10,7 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 FONTS = ROOT / "site/node_modules"
@@ -28,6 +29,7 @@ SEALS = {
     "lead": {"en": "automatic lead, not checked yet", "pt": "pista automática, ainda não conferida"},
     "candidate": {"en": "candidate", "pt": "candidato"},
     "possible-error": {"en": "possible error", "pt": "possível erro"},
+    "weak": {"en": "weak candidate", "pt": "candidata fraca"},
     "corrected": {"en": "corrected by the catalog after our notice", "pt": "corrigido pelo catálogo depois do nosso aviso"},
 }
 
@@ -73,13 +75,15 @@ def credit_of(sources: list[tuple[str, str]], lang: str) -> str:
     return whole if len(whole) <= WHOLE else f"{'; '.join(dict.fromkeys(name for name, _ in sources))}. {MORE[lang]}"
 
 
-def draw(photo: Path, question: str, credit: str, out: Path, *, plate=False, note="", seals=()) -> None:
-    """`note` is what the page says on the picture, when part of it is drawn."""
+def draw(photos: list[Path], question: str, credit: str, out: Path, *, plate=False, note="", seals=(), dates=()) -> None:
+    """One photo, or two side by side, each with its date. `note` is what the page says on the picture, when part of it is drawn."""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
     w, h = SIZE
     page = Image.new("RGB", SIZE, GLASS)
-    with Image.open(photo) as im:
-        picture = ImageOps.fit(im.convert("RGB"), (w - PANEL, h), Image.LANCZOS)
+    picture, wide = Image.new("RGB", (w - PANEL, h)), (w - PANEL) // len(photos)
+    for i, photo in enumerate(photos):
+        with Image.open(photo) as im:
+            picture.paste(ImageOps.fit(im.convert("RGB"), (wide, h), Image.LANCZOS), (i * wide, 0))
     if plate:
         picture = ImageChops.multiply(picture, Image.new("RGB", picture.size, PLATE))
     page.paste(picture, (PANEL, 0))
@@ -88,7 +92,12 @@ def draw(photo: Path, question: str, credit: str, out: Path, *, plate=False, not
     ImageDraw.Draw(glow).rectangle((PANEL - 7, 0, PANEL + 7, h), fill=210)
     page.paste(Image.new("RGB", SIZE, "#ffeec8"), (0, 0), glow.filter(ImageFilter.GaussianBlur(9)))
     pen = ImageDraw.Draw(page)
-    pen.rectangle((PANEL - 1, 0, PANEL + 2, h), fill="#fffdf4")
+    for i in range(len(photos)):
+        pen.rectangle((PANEL + i * wide - 1, 0, PANEL + i * wide + 2, h), fill="#fffdf4")
+    for i, date in enumerate(dates):
+        f = modern(24)
+        pen.rectangle((PANEL + i * wide + 3, h - 48, PANEL + i * wide + 31 + f.getlength(date), h), fill=NIGHT)
+        pen.text((PANEL + i * wide + 17, h - 24), date, font=f, fill=WHITE, anchor="lm")
 
     wide, foot = PANEL - 2 * EDGE, h - 30
     small, said, step = fit(lambda s: modern(s, 400, credit), credit, wide, 104, (15, 14, 13, 12), 1.25)
@@ -123,29 +132,37 @@ class Pictures:
     def __init__(self, out: Path):
         self.out, self.jobs = out, {}
 
-    def add(self, told: list, photo: dict[str, Path], question: dict, sources: dict[str, list], note: dict | None = None, seals=(), plate=False, name="") -> str | None:
+    def add(self, told: list, photo: dict[str, list[Path]], question: dict, sources: dict[str, list], note: dict | None = None, seals=(), plate=False, name="", dates: dict | None = None) -> str | None:
         """Gives the name of the picture. None when the photo is no longer kept."""
-        if not all(p.is_file() for p in photo.values()):
+        if not all(p.is_file() for all_of in photo.values() for p in all_of):
             return None
         seals = [s for s in seals if s in SEALS]
-        name = name or hashlib.sha256(json.dumps([VERSION, told, question, sources, note, seals, plate], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
+        name = name or hashlib.sha256(json.dumps([VERSION, told, question, sources, note, seals, plate, dates], ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:16]
         for lang in ("en", "pt"):
             self.jobs[self.out / f"{name}.{lang}.jpg"] = (
                 (photo[lang], question[lang], credit_of(sources[lang], lang), self.out / f"{name}.{lang}.jpg"),
-                {"plate": plate, "note": (note or {}).get(lang, ""), "seals": [SEALS[s][lang] for s in seals]})
+                {"plate": plate, "note": (note or {}).get(lang, ""), "seals": [SEALS[s][lang] for s in seals], "dates": (dates or {}).get(lang, ())})
         return name
 
     def story(self, story: dict, photos: Path, name="", question: dict | None = None) -> str | None:
         p = next(p for p in story["photos"] if p["when"] == story.get("cover", "after"))
         source = [(p["source"]["name"], p["source"]["credit"])]
-        return self.add([p["file"]], dict.fromkeys(("en", "pt"), photos / p["file"]), question or story["question"], {"en": source, "pt": source},
+        return self.add([p["file"]], dict.fromkeys(("en", "pt"), [photos / p["file"]]), question or story["question"], {"en": source, "pt": source},
                         DRAWN if p.get("drawn") else None, (*(["lead"] if story["label"] == "lead" else []), story.get("seal")), bool(p.get("plate")), name)
 
     def example(self, project: str, short: str, example: dict, name="", question: dict | None = None) -> str | None:
-        still = {lang: STILLS / project / f"{short}.{lang}.webp" for lang in ("en", "pt")}
-        told = [hashlib.sha256(p.read_bytes()).hexdigest() for p in still.values() if p.is_file()]
-        sources = {lang: [(s["label"][lang], s["credit"]) for s in example["sources"] if s.get("credit")] for lang in ("en", "pt")}
-        return self.add(told, still, question or example["phrase"], sources, example.get("note"), [example["seal"]], name=name)
+        still = {lang: [STILLS / project / f"{short}.{lang}.webp"] for lang in ("en", "pt")}
+        told = [hashlib.sha256(p.read_bytes()).hexdigest() for (p,) in still.values() if p.is_file()]
+        sources = {lang: [(s["label"][lang], s["credit"]) for s in example.get("sources", []) if s.get("credit")] for lang in ("en", "pt")}
+        return self.add(told, still, question or example["phrase"], sources, example.get("note"), [example.get("seal")], name=name)
+
+    def finding(self, card: dict, name: str, folder: Path, question: dict | None = None, weak=False) -> str | None:
+        """Before and after, side by side. `folder` has the two pictures."""
+        two = [folder / card[when]["file"] for when in ("before", "after")]
+        site = urlsplit(card["source"]).hostname.removeprefix("www.")
+        source = [("Zwicky Transient Facility (ZTF), Palomar Observatory" if "Zwicky" in card["credit"] else site, card["credit"])]
+        return self.add([], {"en": two, "pt": two}, question or card["question"], {"en": source, "pt": source}, DRAWN if card.get("drawn") else None,
+                        ["weak"] if weak else [], name=name, dates={lang: [day(card[when], lang) for when in ("before", "after")] for lang in ("en", "pt")})
 
     def draw(self) -> int:
         """How many were drawn. One that fails is left out, and its link then shows the picture of the site."""
@@ -163,6 +180,22 @@ def one(job) -> bool:
     except Exception as e:  # never stops the site
         print(f"::warning::the picture of a link, {job[0][3].name}: {type(e).__name__} {e}", file=sys.stderr)
         return False
+
+
+MONTHS = {"en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), "pt": "jan fev mar abr mai jun jul ago set out nov dez".split()}
+
+
+def day(shot: dict, lang: str) -> str:
+    """The date under a photo: "Oct 17, 2020" and "17 de out de 2020", as in the page."""
+    if "label" in shot:
+        return shot["label"][lang]
+    year, *rest = shot["date"].split("-")
+    if not rest:
+        return year
+    month = MONTHS[lang][int(rest[0]) - 1]
+    if lang == "en":
+        return f"{month} {int(rest[1])}, {year}" if rest[1:] else f"{month} {year}"
+    return f"{int(rest[1])} de {month} de {year}" if rest[1:] else f"{month} de {year}"
 
 
 def main() -> int:

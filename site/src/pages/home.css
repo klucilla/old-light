@@ -24,6 +24,7 @@
 .new .say::before{background:linear-gradient(transparent,rgba(19,14,22,.76) 34%)}
 /* and the glare of the light must not eat the letter it stands on */
 .new .say::after{content:"";position:absolute;z-index:-1;inset:0 0 -84px calc(var(--p)*1%);width:44px;background:linear-gradient(90deg,var(--night) 20%,transparent);mask:linear-gradient(transparent,#000 22px)}
+.hero>.share{position:absolute;z-index:2;top:14px;right:max(5vw,20px)}
 .drawn{position:absolute;left:max(5vw,20px);bottom:22px;font-size:14px;line-height:1.35;max-width:min(34vw,290px)}
 
 /* the news of the day: one story in full, the others small */
@@ -71,6 +72,9 @@
 .ways li a:hover b{text-decoration-thickness:3px}
 
 @media(max-width:759px){
+ .hero>.share{top:10px;right:12px}
+ .hero>.share .word{display:none}
+ .hero>.share .wa{width:44px;padding:0}
  .hero .grip{bottom:26px}
  .say .do{gap:10px}
  .drawn{left:20px;bottom:34px;max-width:calc(50% - 56px);font-size:13px}
@@ -86,10 +90,10 @@
  .ways{padding:0 max(5vw,20px) 0 5vw}
 }
 
-/* the foot */
-footer{background:var(--night);color:var(--white);padding:56px max(5vw,20px) 64px;display:grid;gap:28px 6vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-footer h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
-footer p{margin-top:12px;max-width:52ch}
-footer ul{list-style:none;padding:0;display:grid;gap:4px}
-footer li a{display:block;color:inherit;padding:10px 0;text-underline-offset:4px;text-decoration-color:#a08d92}
-footer :focus-visible{outline-color:#aebcff}
+/* what is real, before the foot */
+.real{background:var(--night);color:var(--white);padding:56px max(5vw,20px) 64px;display:grid;gap:28px 6vw;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.real h2{font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+.real p{margin-top:12px;max-width:52ch}
+.real ul{list-style:none;padding:0;display:grid;gap:4px}
+.real li a{display:block;color:inherit;padding:10px 0;text-underline-offset:4px;text-decoration-color:#a08d92}
+.real :focus-visible{outline-color:#aebcff}

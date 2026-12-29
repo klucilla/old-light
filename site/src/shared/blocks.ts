@@ -27,14 +27,17 @@ export function shareHtml({ path, say, image }: Link): string {
   return `<div class="share" data-url="${SITE}${esc(path)}" data-en="${esc(say.en)}" data-pt="${esc(say.pt)}"${image ? ` data-image="${esc(image)}"` : ''}><button class="pill" type="button" data-action="share">${ARROW}<span class="what">${both({ en: 'Share', pt: 'Compartilhar' })}</span></button>${whatsapp('en', 'Send on')}${whatsapp('pt', 'Mandar no')}</div>`;
 }
 
-/** The foot of every page. `stars` is what GitHub said when the site was built, or null when it did not answer. */
-export function footHtml(stars: number | null): string {
-  const n = (l: 'en-US' | 'pt-BR') => (stars ?? 0).toLocaleString(l);
-  const many: Text | null = stars === null ? null : { en: `${n('en-US')} ${stars === 1 ? 'star' : 'stars'} so far.`, pt: `${n('pt-BR')} ${stars === 1 ? 'estrela' : 'estrelas'} até agora.` };
-  return `<footer class="foot">
-  <p class="by">${both({ en: 'An open project by', pt: 'Projeto aberto de' })} <a href="https://github.com/klucilla">Klauber Lucilla</a></p>
-  <p class="code"><a href="${REPO}">${both({ en: 'See the code', pt: 'Ver o código' })}</a></p>
-  <div class="give"><a class="pill" href="${REPO}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 6 6.6.8-4.9 4.5 1.3 6.5-5.8-3.3-5.8 3.3 1.3-6.5L2.6 9.6l6.6-.8z"/></svg>${both({ en: 'Give it a star on GitHub', pt: 'Dar uma estrela no GitHub' })}</a>
-  <p>${many ? `${both(many)} ` : ''}${both({ en: 'It asks for a free GitHub account.', pt: 'Pede uma conta gratuita no GitHub.' })}</p></div>
+/** The way out of a page: one sentence and one button, so that no page is a dead end. */
+export const onwardHtml = (text: Text, label: Text, url: string): string =>
+  `<nav class="onward"><p>${both(text)}</p><a class="pill main" href="${esc(url)}">${both(label)}</a></nav>`;
+
+const icon = (path: string) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+/** The foot of every page: three icons, each with one word. `link` is what goes out from here. */
+export function footHtml({ path, say, image }: Link): string {
+  const words = (word: Text, more: Text) => `${both(word)}<span class="vh">${both(more)}</span>`;
+  return `<footer class="trio">
+  <div class="share" data-url="${SITE}${esc(path)}" data-en="${esc(say.en)}" data-pt="${esc(say.pt)}"${image ? ` data-image="${esc(image)}"` : ''}><button type="button" data-action="share">${ARROW}<span class="what">${both({ en: 'Share', pt: 'Compartilhar' })}</span></button></div>
+  <a href="${REPO}">${icon('M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.6 4.5l-3.2 15')}<span>${words({ en: 'Code', pt: 'Código' }, { en: ', on GitHub', pt: ', no GitHub' })}</span></a>
+  <a href="${REPO}">${icon('M12 3.2l2.7 5.7 6.2.8-4.6 4.3 1.2 6.2L12 17.1l-5.5 3.1 1.2-6.2L3.1 9.7l6.2-.8z')}<span>${words({ en: 'Star it', pt: 'Dar estrela' }, { en: ' on GitHub. It asks for a free account', pt: ' no GitHub. Pede uma conta gratuita' })}</span></a>
 </footer>`;
 }

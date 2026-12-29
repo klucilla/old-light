@@ -183,5 +183,30 @@
   "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0602a.jpg", "box": [6642, 8371, 10642, 12371], "ring": [8642, 11765, 130]},
   "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noao-m101sn2011fe.jpg", "box": [1156, 274, 1920, 1038], "turn": -93.5},
   "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2315a.jpg", "box": [0, 300, 1600, 1900]}
+ },
+ "cloud-watcher": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso0648a.jpg", "box": [70, 0, 665, 527]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2602a.jpg", "box": [1000, 0, 3074, 2592]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2614a.jpg", "box": [250, 0, 2097, 1847]}
+ },
+ "red-sky": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/gemini1803a.jpg", "box": [851, 0, 2545, 1694]},
+  "after": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2248a.jpg", "box": [1800, 0, 3874, 2592]},
+  "now": {"url": "https://noirlab.edu/public/media/archives/images/large/iotw2618a.jpg", "box": [1372, 193, 3072, 1893]}
+ },
+ "bent-by-a-giant": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/H0pe.jpg", "box": [0, 0, 4390, 4408]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/H0pe.jpg", "box": [4900, 60, 8350, 4372]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/H0pe.jpg", "box": [5930, 1650, 6930, 2650]}
+ },
+ "dust-maker": {
+  "before": {"url": "https://noirlab.edu/public/media/archives/images/large/gemini0501a.jpg"},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/dustysupernovae1.jpg", "box": [2, 2, 782, 1108]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/dustysupernovae1.jpg", "box": [786, 2, 1564, 1108]}
+ },
+ "earth-eater": {
+  "before": {"url": "https://cdn.eso.org/images/large/sn2008bk2.jpg", "box": [0, 0, 866, 825], "ring": [430, 413, 26]},
+  "after": {"url": "https://cdn.eso.org/images/large/sn2008bk2.jpg", "box": [870, 0, 1721, 825]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw1438a.jpg", "box": [400, 0, 4100, 3807]}
  }
 }

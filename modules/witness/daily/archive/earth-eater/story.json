@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-before-the-blast",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2005-10",
+   "phrase": {
+    "en": "The small red dot in the ring was a giant about to blow up.",
+    "pt": "O pontinho vermelho no anel era uma gigante prestes a explodir."
+   },
+   "alt": {
+    "en": "Blurry lights in blue, white, orange and red on a dark sky. A yellow ring marks a small red one.",
+    "pt": "Luzes borradas em azul, branco, laranja e vermelho num céu escuro. Um anel amarelo marca uma vermelha e pequena."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/sn2008bk2/",
+    "credit": "ESO/S. Mattila, S. Smartt, M. Crockett, J. Eldridge, J. Maund and J. Danziger (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2008-05-19",
+   "phrase": {
+    "en": "The same place, less than three years later.",
+    "pt": "O mesmo lugar, menos de três anos depois."
+   },
+   "alt": {
+    "en": "One very bright white star in the middle of a black sky, with small faint stars around it.",
+    "pt": "Uma estrela branca muito brilhante no meio de um céu preto, com estrelas pequenas e fracas em volta."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/sn2008bk2/",
+    "credit": "ESO/S. Mattila, S. Smartt, M. Crockett, J. Eldridge, J. Maund and J. Danziger (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2014-01-18",
+   "phrase": {
+    "en": "The galaxy where it lived. How many more giants are in there?",
+    "pt": "A galáxia onde ela morava. Quantas outras gigantes ainda há ali?"
+   },
+   "alt": {
+    "en": "The golden heart of a spiral galaxy, with dark dust and thousands of blue dots.",
+    "pt": "O coração dourado de uma galáxia espiral, com poeira escura e milhares de pontinhos azuis."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw1438a/",
+    "credit": "ESA/Hubble & NASA Acknowledgement: D. Calzetti (University of Massachusetts) and the LEGUS Team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Which of these lights could swallow the Earth?",
+  "pt": "Qual destas luzes engoliria a Terra?"
+ },
+ "how": [
+  {
+   "en": "The one in the ring. It looks small because it is very far away, but it was about 500 times wider than the Sun. If it were in the place of the Sun, it would swallow the planets up to Mars, and the Earth with them.",
+   "pt": "A que está no anel. Ela parece pequena porque está muito longe, mas era umas 500 vezes mais larga que o Sol. Se estivesse no lugar do Sol, engoliria os planetas até Marte, e a Terra junto."
+  },
+  {
+   "en": "At the end of March 2008, Berto Monard, an amateur astronomer in South Africa, saw a new light in this galaxy. The star had blown up. Astronomers went back to the photos that a big telescope in Chile had already made of the place, and there it was.",
+   "pt": "No fim de março de 2008, Berto Monard, que faz astronomia por gosto na África do Sul, viu uma luz nova nesta galáxia. A estrela tinha explodido. Os astrônomos voltaram às fotos que um telescópio grande no Chile já tinha feito do lugar, e lá estava ela."
+  },
+  {
+   "en": "It was only the fifth time that someone could point to the star that blew up in photos from before. The galaxy is NGC 7793, 13 million light-years away, and the explosion is called SN 2008bk.",
+   "pt": "Era só a quinta vez que alguém conseguia apontar, em fotos de antes, a estrela que explodiu. A galáxia é a NGC 7793, a 13 milhões de anos-luz, e a explosão se chama SN 2008bk."
+  },
+  {
+   "en": "The first photo joins images from 2001 and 2005, and the second was made with a sharper camera, in infrared. The days of both are in the study of the discovery. The third shows the middle of the galaxy: the place of the star is a little outside it. Its day is in the public archive of Hubble. We drew the yellow ring.",
+   "pt": "A primeira foto junta imagens de 2001 e de 2005, e a segunda foi feita com uma câmera mais nítida, em infravermelho. Os dias das duas estão no estudo da descoberta. A terceira mostra o meio da galáxia: o lugar da estrela fica um pouco para fora. O dia dela está no arquivo público do Hubble. Nós desenhamos o anel amarelo."
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "caught-by-chance",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2018-05",
+   "phrase": {
+    "en": "A glow behind the clouds. It is not the Sun.",
+    "pt": "Um clarão atrás das nuvens. Não é o Sol."
+   },
+   "alt": {
+    "en": "Starry blue sky above a sea of clouds. A strong white glow rises from behind the clouds.",
+    "pt": "Céu azul estrelado sobre um mar de nuvens. Um clarão branco e forte sobe de trás das nuvens."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/gemini1803a/",
+    "credit": "NOIRLab (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-11-29",
+   "phrase": {
+    "en": "It is two in the morning, and the whole sky is red.",
+    "pt": "São duas da manhã, e o céu inteiro está vermelho."
+   },
+   "alt": {
+    "en": "A red night sky over dark mountains. On the right, bright lines of lava and a faint column of light above them.",
+    "pt": "Um céu vermelho à noite, sobre montanhas escuras. À direita, linhas brilhantes de lava e uma coluna fraca de luz acima delas."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2248a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2026-05",
+   "phrase": {
+    "en": "Columns of light hang in the clouds. Tiny mirrors of ice make them.",
+    "pt": "Colunas de luz penduradas nas nuvens. Quem as faz são espelhinhos de gelo."
+   },
+   "alt": {
+    "en": "Cloudy sky with thin upright columns of golden light, above a hill and a telescope building.",
+    "pt": "Céu nublado com colunas finas e retas de luz dourada, sobre um morro e o prédio de um telescópio."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/iotw2618a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/J. Pollard (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who painted this sky red?",
+  "pt": "Quem pintou este céu de vermelho?"
+ },
+ "how": [
+  {
+   "en": "A volcano. The camera was on the top of another mountain, in Hawaii, only to tell the telescope if clouds were coming. On 27 November 2022, the largest active volcano in the world, Mauna Loa, woke up after almost 40 years. The camera kept looking.",
+   "pt": "Um vulcão. A câmera estava no alto de outra montanha, no Havaí, só para avisar o telescópio se vinha nuvem. Em 27 de novembro de 2022, o maior vulcão ativo do mundo, o Mauna Loa, acordou depois de quase 40 anos. A câmera continuou olhando."
+  },
+  {
+   "en": "Above the lava there is a faint column of light, and it is a very rare thing. High in the cold air float millions of tiny flat crystals of ice. Each one works as a small mirror, and together they send the glow of the lava to the camera.",
+   "pt": "Acima da lava há uma coluna fraca de luz, e ela é uma coisa muito rara. No alto, no ar gelado, flutuam milhões de cristais de gelo, pequenos e chatos. Cada um funciona como um espelhinho, e juntos eles mandam o brilho da lava para a câmera."
+  },
+  {
+   "en": "The columns of the third photo are born the same way, but a common light can be enough for them, like the lights of a city.",
+   "pt": "As colunas da terceira foto nascem do mesmo jeito, mas para elas pode bastar uma luz comum, como as luzes de uma cidade."
+  },
+  {
+   "en": "The first photo shows another volcano, Kilauea, on a night of May 2018. That camera also sees a kind of red that our eyes do not, and that is why the glow of the lava came out white and blue. The page of the third photo does not give the day when it was made: the date here is the one when it was published.",
+   "pt": "A primeira foto mostra outro vulcão, o Kilauea, numa noite de maio de 2018. Aquela câmera também enxerga um vermelho que os nossos olhos não veem, e por isso o brilho da lava saiu branco e azul. A página da terceira foto não diz o dia em que ela foi feita: a data aqui é a da publicação."
+  }
+ ]
+}

@@ -366,3 +366,26 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 15. INCORPORAR: este sim vale para os PRs desta montagem, um de cada vez, com os testes verdes. Não vale para ligar o horário semanal, enviar mensagem, mudar o servidor da Cloudflare ou apagar arquivo.
 >
 > PARADA, com: o aviso de exemplo, a resposta do revisor, o resultado dos cinco problemas, o custo real, as buscas ligadas e as que não, e quais sessões posso fechar.
+
+## O ensaio respondido, 29/12/2026, 16h30
+
+> RESPOSTA DO ENSAIO, 29/12, 16h30
+>
+> O ensaio ficou muito bom. O 186 espera: só ligo depois de ver o aviso novo e com as cinco buscas resolvidas.
+>
+> 1. REFAÇAM O AVISO, para eu responder em dois minutos no celular:
+>    a. No topo, só o que pede resposta. Cada item em até quatro linhas curtas: o que vimos, por que pode estar errado, o que a IA achou e o que acontece se eu disser sim.
+>    b. Se os dois modelos acham que cai, o aviso sugere "não" e diz por quê.
+>    c. A opinião do revisor vai junto do item, em uma linha. Sem seção separada no fim.
+>    d. Todo o resto fica fechado, atrás de "ver detalhes", com uma linha de resumo: mensagens à espera, propostas, problemas e gasto.
+>    e. Português simples. Sem código interno, como "eu-toi-677-mass", e sem inglês no meio, como "speed of the star, pulled by the planet".
+>    f. Proposta do GitHub só aparece no topo se precisar do meu sim.
+> 2. CORREÇÃO: (o estado da primeira mensagem ao Exoplanet.eu é "answered". Os detalhes da conversa ficam fora daqui.)
+> 3. BUSCAS: terminem Asteroides e Mundos. Se o arquivo de fotos continuar lento, digam o que falta e não fiquem presos nele. Mundos só liga se a segunda regra passar. Se não passar, fica desligada, com o motivo escrito.
+> 4. PROPOSTA 32, aberta há dois dias: terminem ou fechem, e digam qual.
+> 5. LUGAR 8-1 NA LUA: a mensagem à equipe da LROC está boa. Façam a medida independente e me mostrem as fotos. Depois disso, eu envio pelo formulário.
+> 6. SESSÕES: digam quais já posso fechar agora.
+>
+> Os consertos podem ser incorporados com os testes verdes. O 186, não.
+>
+> PARADA, com o aviso novo e o resultado das duas buscas.

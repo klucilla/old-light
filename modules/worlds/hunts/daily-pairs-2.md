@@ -1,6 +1,6 @@
 # The search of every day on the Moon: the second rule
 
-**State: it failed the test of the craters, so the search of every day stays off.** See [What came out](#what-came-out).
+**State: it failed both tests, so the search of every day stays off.** See [What came out](#what-came-out).
 
 **Written on 29 December 2026, with a commit before any of its strips was opened.** The [first rule](daily-pairs.md) failed one of its tests and stays as it is. Nothing here changes it or its result.
 

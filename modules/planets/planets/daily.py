@@ -326,8 +326,8 @@ def number(text) -> float | None:
     return x if math.isfinite(x) else None
 
 
-def sky(ra: float, dec: float, ask=fetch, wide: float = 0.15) -> Image.Image:
-    ask_for = {"hips": "CDS/P/DSS2/color", "ra": f"{ra:.5f}", "dec": f"{dec:.5f}", "fov": wide, "width": 960, "height": 600, "format": "jpg"}
+def sky(ra: float, dec: float, ask=fetch, wide: float = 0.15, size: tuple[int, int] = (960, 600)) -> Image.Image:
+    ask_for = {"hips": "CDS/P/DSS2/color", "ra": f"{ra:.5f}", "dec": f"{dec:.5f}", "fov": wide, "width": size[0], "height": size[1], "format": "jpg"}
     return Image.open(io.BytesIO(ask(SKY + urllib.parse.urlencode(ask_for)))).convert("RGB")
 
 

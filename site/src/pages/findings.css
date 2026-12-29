@@ -11,6 +11,8 @@
 .plates figure{position:relative;margin:0;overflow:hidden;background:var(--night)}
 .plates img{display:block;width:100%;height:auto;aspect-ratio:1}
 .plates figcaption{position:absolute;left:0;bottom:0;padding:5px 11px;background:var(--night);color:var(--white);font-weight:600;font-size:15px;line-height:1.35}
+/* a drawing says so, on the picture */
+.is-drawn{position:absolute;top:0;left:0;z-index:1;padding:4px 10px;background:var(--night);color:var(--white);font-weight:500;font-size:14px;line-height:1.35}
 /* four short lines that point at the place and leave it free */
 .cross{position:absolute;width:64px;height:64px;translate:-50% -50%;pointer-events:none;--c:#ffe9b8;
 background:linear-gradient(var(--c) 0 0) 50% 0/2px 18px,linear-gradient(var(--c) 0 0) 50% 100%/2px 18px,linear-gradient(var(--c) 0 0) 0 50%/18px 2px,linear-gradient(var(--c) 0 0) 100% 50%/18px 2px;background-repeat:no-repeat;filter:drop-shadow(0 0 2px var(--night))}

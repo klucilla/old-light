@@ -1,0 +1,97 @@
+{
+ "label": "story",
+ "idea": "who-goes-there",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2022-02",
+   "raw": "https://images-assets.nasa.gov/image/PIA25132/PIA25132~orig.jpg",
+   "box": [
+    0.12,
+    0,
+    0.92,
+    1
+   ],
+   "phrase": {
+    "en": "Folded, it fitted beside a spacecraft.",
+    "pt": "Dobrada, ela cabia ao lado de uma nave."
+   },
+   "alt": {
+    "en": "People in white looking up at a spacecraft with dark folded panels on its side",
+    "pt": "Pessoas de branco olhando para uma nave com painéis escuros dobrados ao lado"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA25132",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "after",
+   "date": "2022-02",
+   "raw": "https://images-assets.nasa.gov/image/PIA25134/PIA25134~orig.jpg",
+   "box": [
+    0.3,
+    0,
+    1,
+    1
+   ],
+   "phrase": {
+    "en": "Then it was opened, for a test, and it did not end.",
+    "pt": "Depois abriram, para testar, e ela não acabava mais."
+   },
+   "alt": {
+    "en": "A person in white looking at a huge dark wing made of panels, in a large white room",
+    "pt": "Uma pessoa de branco olhando para uma asa escura enorme, feita de painéis, numa sala grande e branca"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/PIA25134",
+    "credit": "NASA/JPL-Caltech"
+   }
+  },
+  {
+   "when": "now",
+   "date": "2023-07-20",
+   "raw": "https://images-assets.nasa.gov/image/KSC-20230720-PH-ILW01_0088/KSC-20230720-PH-ILW01_0088~orig.jpg",
+   "box": [
+    0.05,
+    0,
+    0.95,
+    1
+   ],
+   "phrase": {
+    "en": "The next year, it was open again, almost ready to travel.",
+    "pt": "No ano seguinte, estava aberta de novo, quase pronta para viajar."
+   },
+   "alt": {
+    "en": "A person at a computer in front of a spacecraft with a long dark wing",
+    "pt": "Uma pessoa no computador, na frente de uma nave com uma asa escura e comprida"
+   },
+   "source": {
+    "name": "NASA",
+    "url": "https://images.nasa.gov/details/KSC-20230720-PH-ILW01_0088",
+    "credit": "NASA/Isaac Watson"
+   }
+  }
+ ],
+ "question": {
+  "en": "Whose giant wing is this?",
+  "pt": "De quem é esta asa gigante?"
+ },
+ "how": [
+  {
+   "en": "Of a spacecraft. But it does not flap: it catches the light of the Sun and turns it into electricity. With that electricity, the spacecraft travels.",
+   "pt": "De uma nave. Mas ela não bate: ela pega a luz do Sol e transforma em eletricidade. É com essa eletricidade que a nave viaja."
+  },
+  {
+   "en": "The spacecraft is Psyche, of NASA, which left in October 2023 for an asteroid with a lot of metal. It has two wings like this one. Together, they measure about 75 square metres.",
+   "pt": "A nave é a Psyche, da NASA, que partiu em outubro de 2023 para um asteroide com muito metal. Ela tem duas asas como esta. Juntas, elas medem uns 75 metros quadrados."
+  },
+  {
+   "en": "The first two photos are from a laboratory in California, and the last is from Florida. We only cut the photos and changed their size.",
+   "pt": "As duas primeiras fotos são de um laboratório na Califórnia, e a última é da Flórida. Nós só recortamos as fotos e mudamos o tamanho."
+  }
+ ]
+}

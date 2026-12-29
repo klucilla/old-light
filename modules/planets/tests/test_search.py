@@ -254,6 +254,7 @@ def test_the_same_lead_measured_again(world):
     assert again["numbers"] == lead["numbers"] and again["passes"]
     assert again["data"][-1]["value"] == lead["numbers"]["expected"] and all(set(x) == {"name", "value", "unit", "source"} for x in again["data"])
     assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 0.0284
+    assert again["about"][0] == "Fresh b"
     world.rows["EU"]["Fresh b"]["k"] = 28.4  # the catalog fixed it
     again = search.again(lead["id"], world.state, world.get)
     assert set(again["numbers"]) == set(lead["numbers"]) and not again["passes"]

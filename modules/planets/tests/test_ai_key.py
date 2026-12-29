@@ -24,22 +24,35 @@ def table(name: str) -> list[dict]:
 
 
 def text(case: dict) -> str:
-    """All that the AI reads, but `passes`, which is the same in every case."""
-    return json.dumps([case["lead"], case["again"] | {"passes": ""}], ensure_ascii=False)
+    return json.dumps([case["lead"], case["again"]], ensure_ascii=False)
 
 
 def test_the_draw_comes_out_the_same():
     assert KEY["seed"] == SEED
     names = {REAL: {r.id for r in ROWS if r.truth == REAL}, NOT_REAL: {r.id for r in ROWS if r.truth == NOT_REAL}}
-    assert {t: set(v) for t, v in KEY["eligible"].items()} == names
-    assert draw(ROWS, random.Random(SEED)) == list(CASES)
+    assert all(set(v) <= names[t] for t, v in KEY["eligible"].items())
+    assert draw([n for v in KEY["eligible"].values() for n in v], random.Random(SEED)) == list(CASES)
 
 
-def test_six_of_each_and_no_place_twice():
+def test_the_first_draw_has_not_moved():
+    """With everybody in, 6 of each, it was these 12. So the order is the one of the first commit."""
+    first = "hip-60865-angle hd-97334-orbit hat-p-26-temperature toi-2379-mass 2mass-j2057-plus-1406-angle gu-psc-gravity k2-43-orbit rik-72-temperature k2-309-a-too-dense hd-22946-mass toi-402-a-temperature"
+    assert {f"eu-{x}" for x in first.split()} | {"nasa-kepler-210-orbit-in-stars"} <= set(draw([r.id for r in ROWS], random.Random(SEED)))
+
+
+def test_every_case_passes_the_rule_of_today():
+    """`far` as in hunts/daily-rows.md. The other shapes have no size, and say it in the words."""
+    for c in CASES.values():
+        assert c["lead"]["id"] in KEY["eligible"][c["truth"]]
+        n = c["lead"]["numbers"]
+        assert (n["times"] >= search.FAR and n["sigma"] >= search.STRONG) or "neighbour" in c["lead"]["what"]["en"]
+
+
+def test_no_place_twice_and_the_limits():
     rows = {r.id: r for r in ROWS}
     for truth in (REAL, NOT_REAL):
         some = [rows[n] for n, c in CASES.items() if c["truth"] == truth]
-        assert len(some) == EACH == len({r.star for r in some})
+        assert 0 < len(some) <= EACH and len(some) == len({r.star for r in some})
         groups = [r.group for r in some]
         assert all(groups.count(g) <= MOST.get(g, 1) for g in groups)
 
@@ -48,7 +61,7 @@ def test_every_case_has_the_same_shape():
     for c in CASES.values():
         assert list(c) == ["lead", "again", "rule", "truth", "who", "proof", "url"]
         assert list(c["lead"]) == ["id", "what", "numbers", "links"] and list(c["lead"]["what"]) == ["en", "pt"]
-        assert list(c["again"]) == ["passes", "numbers", "data"] and c["again"]["passes"] is True
+        assert list(c["again"]) == ["numbers", "data", "about"] and all(c["again"]["about"])
         assert c["again"]["numbers"] == c["lead"]["numbers"] and list(c["lead"]["numbers"]) == ["listed", "expected", "times", "sigma"]
         assert all(list(x) == ["name", "value", "unit", "source"] for x in c["again"]["data"])
         assert c["again"]["data"][-1]["value"] == c["lead"]["numbers"]["expected"]
@@ -59,6 +72,13 @@ def test_every_case_has_the_same_shape():
 def test_no_case_gives_its_answer_away(name):
     assert not re.findall(VERDICT, text(CASES[name]), re.I)
     assert len(CASES[name]["lead"]["links"]) == 1 and re.fullmatch(r"https://arxiv\.org/abs/\d{4}\.\d{4,5}", CASES[name]["lead"]["links"][0])
+
+
+def test_the_names_start_with_the_planet_and_have_its_star():
+    rows = {r.id: r for r in ROWS}
+    for n, c in CASES.items():
+        assert c["again"]["about"][0] == rows[n].planet and rows[n].star in c["again"]["about"]
+    assert "Gliese 229 Bb" in CASES["eu-gj-229-orbit"]["again"]["about"]  # as its paper writes it
 
 
 def test_the_list_of_words_works():

@@ -1,13 +1,13 @@
-"""Twelve cases with a known answer, to test the check that the AI makes: hunts/ai-key.json.
+"""Cases with a known answer, to test the check that the AI makes: hunts/ai-key.json.
 
-    uv run python -m planets.ai_key --list    # who can be drawn, without drawing
+    uv run python -m planets.ai_key --list    # who is in the list, and who passes the rule of today, without drawing
     uv run python -m planets.ai_key           # draws and writes the file
 
-Each case looks like a lead of the daily search, made by the same functions, from the tables of 27 December 2026 in raw/.
-The rule, written before the first draw:
+Each case is a lead of the daily search, made by the same functions, from the tables of 27 December 2026 in raw/.
+The rule was written before the first draw. What changed since then is in "Changes".
 
-- **Alarms, not leads.** Most of these places are smaller than the 9.7 times that the daily search asks. They are flags of hunts
-  1 and 2 with the words of a lead, because only those have an answer that is known.
+- **Only what the daily rule would mark today:** one of its four shapes, and nothing that the program itself explains. `eligible`
+  in the file has only these. That the row is already in our findings does not count here, as in the answer key of the search.
 - **Real:** rows of Exoplanet.eu that the catalog corrected or explained after our notice. At most 2 with the wobble of the star,
   and 1 with radii of the Sun. Left out: K2-168, too small to be a flag, and 11 of the 17 rows with the wobble of the star. The page
   of those 11 cites their paper with an address that opens another paper, so nobody could check them from the link. And the
@@ -18,10 +18,17 @@ The rule, written before the first draw:
   catalog is right and the number may still be wrong, so the case has no clean answer. Kepler-445 and Kepler-446 are like that. Also
   out: TOI-2374, two objects in one row, and three rows of the Open Exoplanet Catalogue that lost the mark of a limit, which is
   one of our own findings.
-- **One for each star and check,** the largest, as in the daily search. Nothing that the program itself explains.
-- **The draw:** the names in order, shuffled with the seed, and taken in that order while the limits allow, 6 of each kind. The 12 are
-  shuffled again. The draw is not repeated.
+- **One for each star and check,** the largest, as in the daily search.
+- **The draw:** the names in order, shuffled with the seed, and taken in that order while the limits allow, up to 8 of each kind.
+  The ones taken are shuffled again. When fewer pass, fewer come out: none is forced in.
 - **Links:** only the paper that the number came from. A real lead also has the page of the catalog and up to 3 papers.
+
+## Changes
+
+29 December 2026, before any call to the AI, asked by the session that runs the check. The first draw was of 6 and 6 among all the
+flags of hunts 1 and 2. Then it became 8 and 8, and only among what the daily rule marks, because a real lead always passes it. The
+list and its shuffled order are the same, so this is the same draw with fewer names that count. GJ 229 Ba lost its place when the
+paper was read again: the sum is explained, but the mass in the row is not the one of the paper.
 """
 
 import argparse
@@ -36,11 +43,12 @@ from planets import hunt, search, search_alarm
 from planets.search import Lead, Sky
 
 SEED = 20261229
-EACH = 6
+EACH = 8
 FILE = hunt.OUT / "ai-key.json"
 REAL, NOT_REAL = "real", "not real"
 PAGE = "https://exoplanet.eu/catalog/"
 NASA = "https://exoplanetarchive.ipac.caltech.edu/overview/"
+NO_ANSWER = {"eu-gj-229-mass"}  # the row has 33.4 Jupiter masses for both brown dwarfs, and the paper has 38.1 and 34.4
 MOST = {"wobble": 2, "solar radii": 1}  # of one group. Any other group: 1
 
 
@@ -105,7 +113,7 @@ ROWS = (
     explained("HD 22946 b", "HD 22946", "mass", "limit", "2306.04468", "The speed of the star is an upper limit in the paper, and the mass in the row is an estimate from the size. The two are not measures of one thing."),
     explained("HD 22946 d", "HD 22946", "mass", "limit", "2306.04468", "The speed of the star is an upper limit in the paper, and the mass in the row is an estimate from the size. The two are not measures of one thing."),
     explained("GJ 229 Ba", "GJ 229", "mass", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
-    explained("GJ 229 Bb", "GJ 229", "orbit", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
+    explained("GJ 229 Bb", "GJ 229", "orbit", "another body", "2410.11953", "The 0.0424 au are the number of the paper. It goes around the other brown dwarf of the pair, and the mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("HD 97334 C", "HD 97334", "orbit", "another body", "1406.1184", "The two brown dwarfs go around each other, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("E-592049", "E-592049", "gravity", "model", "2611.34388", "In the paper the gravity comes from the light, and the mass and the size from a model of how brown dwarfs cool. The two ways are apart in the paper itself."),
     explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The row has the gravity of the light beside the mass and the size of the model."),
@@ -115,32 +123,33 @@ ROWS = (
 )  # fmt: skip
 
 
-def eligible(sky: Sky, papers) -> dict[str, tuple[Row, Lead]]:
-    """One for each star and check, the largest, and only what is still a flag that the program does not explain."""
+def leads(sky: Sky, papers) -> dict[str, Lead]:
+    """What the daily rule would mark in these tables, by name. The largest of each name, as in the daily search."""
     out = {}
-    for row in ROWS:
-        p = sky.find(row.catalog, row.planet)
-        r = next(hunt.run(c, p, sky.typical[row.catalog]) for c in search.CHECKS if c.name == row.check and hunt.ready(c, p))
-        lead = Lead("far", row.check, ((row.catalog, row.planet),), p.star, r.listed, r.expected, search.strength(r.r, r.sigma), search.uses(r))
-        assert lead.id == row.id and r.flag and lead.times >= 1.5 - (row.truth == REAL), (row.planet, p.star, lead.times)
-        assert not search.explained(lead, sky, papers), row.planet
-        if row.id not in out or lead.times > out[row.id][1].times:
-            out[row.id] = row, lead
+    for _, lead in search.every(sky):
+        if lead and (lead.id not in out or lead.times > out[lead.id].times) and not search.explained(lead, sky, papers):
+            out[lead.id] = lead
     return out
 
 
-def draw(rows: Iterable[Row], rng: random.Random) -> list[str]:
-    """Names in order, shuffled, and taken while the limits allow. Real first, and then all together in a new order."""
+def eligible(sky: Sky, papers) -> dict[str, tuple[Row, Lead]]:
+    """The rows of the list that the daily rule marks. Nobody leaves the list, so the order of the draw stays."""
+    marked = leads(sky, papers)
+    return {r.id: (r, marked[r.id]) for r in ROWS if r.id in marked and r.id not in NO_ANSWER and marked[r.id].rows == ((r.catalog, r.planet),)}
+
+
+def draw(passes: Iterable[str], rng: random.Random) -> list[str]:
+    """All the names in order, shuffled, and taken while they pass and the limits allow. Real first, and then all in a new order."""
     kept = []
     for truth in (REAL, NOT_REAL):
-        some = {r.id: r for r in rows if r.truth == truth}
+        some = {r.id: r for r in ROWS if r.truth == truth}
         names = sorted(some)
         rng.shuffle(names)
         groups, stars = Counter(), Counter()
         taken = []
         for name in names:
             r = some[name]
-            if len(taken) < EACH and groups[r.group] < MOST.get(r.group, 1) and not stars[r.star]:
+            if name in passes and len(taken) < EACH and groups[r.group] < MOST.get(r.group, 1) and not stars[r.star]:
                 taken.append(name)
                 groups[r.group] += 1
                 stars[r.star] += 1
@@ -150,9 +159,10 @@ def draw(rows: Iterable[Row], rng: random.Random) -> list[str]:
 
 
 def case(row: Row, lead: Lead, sky: Sky) -> dict:
+    """In `again` there is nothing about passing or not, because that alone could tell the two kinds apart."""
     return {
         "lead": {"id": lead.id, "what": search.words(lead), "numbers": lead.numbers, "links": [f"https://arxiv.org/abs/{row.paper}"]},
-        "again": {"passes": True, "numbers": lead.numbers, "data": search.data(lead, sky)},
+        "again": {"numbers": lead.numbers, "data": search.data(lead, sky), "about": search.about(lead, sky)},
         "rule": search.RULE,
         "truth": row.truth, "who": row.who, "proof": row.proof, "url": row.url,
     }  # fmt: skip
@@ -160,17 +170,17 @@ def case(row: Row, lead: Lead, sky: Sky) -> dict:
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
-    a = argparse.ArgumentParser(description="Twelve cases with a known answer.")
+    a = argparse.ArgumentParser(description="Cases with a known answer.")
     a.add_argument("--list", action="store_true")
     a = a.parse_args()
     planets = {c: list({p.name: p for p in search.READ[c][1](search_alarm.disk(search_alarm.FILES[c]))}.values()) for c in search.ORDER}
     sky = Sky(planets)
     pool = eligible(sky, search_alarm.Papers())
     if a.list:
-        for name, (row, lead) in sorted(pool.items(), key=lambda x: (x[1][0].truth, x[0])):
-            print(f"{row.truth:8} {name:32} {row.group:16} {lead.times:7.2f} times {lead.sigma:6.1f} sigma")
+        for r in sorted({r.id: r for r in ROWS}.values(), key=lambda r: (r.truth, r.id)):
+            print(f"{r.truth:8} {r.id:32} {r.group:16} " + (f"{pool[r.id][1].shape}, {pool[r.id][1].times:.2f} times" if r.id in pool else "does not pass"))
         return
-    names = draw([row for row, _ in pool.values()], random.Random(SEED))
+    names = draw(pool, random.Random(SEED))
     out = {
         "seed": SEED,
         "eligible": {t: sorted(n for n, (row, _) in pool.items() if row.truth == t) for t in (REAL, NOT_REAL)},

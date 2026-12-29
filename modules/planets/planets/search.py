@@ -38,6 +38,7 @@ ORDER = tuple(CATALOGS)
 WHOLE = 0.95  # a shorter file is a broken download
 FLOOR = {"NASA": 6000, "EU": 7500, "OEC": 4500}  # planets, on the first day
 MOST = 5  # leads in one day
+NAMES = 12  # of one planet, for the check
 ASK = 20  # shapes in one day before NASA is asked for a paper. In 90 days of changed rows there were 2
 SIMPLE = r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}"  # the only addresses that the robot takes
 
@@ -437,6 +438,18 @@ def data(lead: Lead, sky: Sky) -> list[dict]:
     return [*out, item(f"{name}, expected", lead.expected, unit, how)]
 
 
+def about(lead: Lead, sky: Sky) -> list[str]:
+    """The names of the planet and then of its star, as a paper writes them, to find the right place in a long paper."""
+    planets = [sky.find(*r) for r in lead.rows]
+    exact = [n for p in planets for n in (p.name, *p.names)]
+    letters = r"(.+?) ?\(?[A-Z]*\)?[a-z]"  # TOI-402 Ab, WASP-83b, BEBOP-3 (AB)b
+    stars = [p.star for p in planets] + [m[1] for p in planets for m in (re.fullmatch(letters, n) for n in p.names) if m]
+    once = {}
+    for n in (x for n in (*exact, *stars) for x in dict.fromkeys((n, re.sub(r"^(GJ|Gl) ", "Gliese ", n, flags=re.I)))):
+        once.setdefault(re.sub(r"[\s_\-.]+", "", n).lower(), n)
+    return [n for n in once.values() if re.search(r"[A-Za-z].*\d|\d.*[A-Za-z]|[a-z]{3}", n)][:NAMES]
+
+
 def ask_eu(planet: str) -> str:
     """The page of a planet at Exoplanet.eu, by the same search that the page of the catalog makes. The file has no address."""
     browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -616,7 +629,7 @@ def again(name: str, state: Path, get: Fetch = fetch) -> dict:
     checks = [lead for _, lead in every(sky) if lead and lead.id == name]
     if checks:
         lead = pick(checks)[0][0]
-        return {"id": name, "passes": not explained(lead, sky, get), "numbers": lead.numbers, "data": data(lead, sky)}
+        return {"id": name, "passes": not explained(lead, sky, get), "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
     if len(both) == 2:
         q = next((q for q in hunt.compare([tuple(both)], sky.typical) if q.what == row["check"]), None)
         values = q and (*q.values, strength(q.r, q.sigma), frozenset((p.catalog, p.name, q.what) for p in both))
@@ -626,7 +639,7 @@ def again(name: str, state: Path, get: Fetch = fetch) -> dict:
     if not values:
         raise Down("the number is not in the catalog any more")
     lead = Lead("far", row["check"], tuple(rows), "", *values)
-    return {"id": name, "passes": False, "numbers": lead.numbers, "data": data(lead, sky)}
+    return {"id": name, "passes": False, "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
 
 
 def main() -> int:

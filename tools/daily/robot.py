@@ -387,7 +387,8 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
     try:
         run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project.removesuffix(SEARCH),
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=patience)
-        code, text = run.returncode, run.stdout + "\n" + run.stderr
+        # The last line is what is kept. When all went well it is of the program, and not of uv, which writes "Installed 13 packages" beside the errors
+        code, text = run.returncode, "\n".join((run.stderr, run.stdout) if run.returncode in (0, NOTHING_NEW) else (run.stdout, run.stderr))
     except subprocess.TimeoutExpired as e:
         code, text = 124, f"{e.stdout or ''}\nstopped after {patience // 60} minutes"
     except OSError as e:

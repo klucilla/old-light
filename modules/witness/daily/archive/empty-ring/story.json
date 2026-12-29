@@ -7,8 +7,8 @@
    "file": "before.webp",
    "date": "2003",
    "phrase": {
-    "en": "A star was about to blow up inside the ring. The photo does not show it.",
-    "pt": "Uma estrela ia explodir dentro do anel. A foto não mostra nenhuma ali."
+    "en": "A star was about to blow up inside the ring. Nothing gave it away.",
+    "pt": "Uma estrela ia explodir dentro do anel. Nada na foto a entregava."
    },
    "alt": {
     "en": "The edge of a galaxy, with blue and brown patches. A yellow ring marks a place with nothing special.",
@@ -63,8 +63,8 @@
  },
  "how": [
   {
-   "en": "It tells who was not there. When a star blew up here in 2011, astronomers went back to the old photos of the place. If a bright red giant had been in the ring, they would have seen it. They saw none.",
-   "pt": "Conta quem não estava lá. Quando uma estrela explodiu aqui em 2011, os astrônomos voltaram às fotos antigas do lugar. Se houvesse uma gigante vermelha brilhante dentro do anel, eles teriam visto. Não viram nenhuma."
+   "en": "It tells who was not there. When a star blew up here in 2011, astronomers went back to the old photos of the place. If a bright red giant had been in the ring, they would have seen it. The ring has many faint stars, but nothing stood out at the exact point.",
+   "pt": "Conta quem não estava lá. Quando uma estrela explodiu aqui em 2011, os astrônomos voltaram às fotos antigas do lugar. Se houvesse uma gigante vermelha brilhante dentro do anel, eles teriam visto. O anel tem muitas estrelas fracas, mas nada se destacava no ponto exato."
   },
   {
    "en": "The light of the explosion told the other half. The star that blew up was most likely a white dwarf, the small heart that is left when a star like the Sun dies. A neighbor fed it until it exploded. The empty photo says that this neighbor was not a bright red giant.",
@@ -75,8 +75,8 @@
    "pt": "A galáxia é a Messier 101, a do Cata-vento, a uns 20 milhões de anos-luz. A explosão de 2011 se chama SN 2011fe, e a de 2023, SN 2023ixf."
   },
   {
-   "en": "The first photo joins many, some of them made from the ground. In the public archive, the last ones that Hubble made for it near this place are from November 2002 and January 2003. We drew the yellow ring, at the place measured from the neighbor stars, which are in both photos. The third one shows another part of the galaxy.",
-   "pt": "A primeira foto junta muitas, algumas feitas do chão. No arquivo público, as últimas que o Hubble fez perto deste lugar antes dela são de novembro de 2002 e janeiro de 2003. Nós desenhamos o anel amarelo, no lugar medido pelas estrelas vizinhas, que estão nas duas fotos. A terceira mostra outra parte da galáxia."
+   "en": "The first photo joins many, some of them made from the ground. In the public archive, the last ones that Hubble made for it near this place are from November 2002 and January 2003. We drew the yellow ring, at the place measured from 54 neighbor stars that are in both photos. The third one shows another part of the galaxy.",
+   "pt": "A primeira foto junta muitas, algumas feitas do chão. No arquivo público, as últimas que o Hubble fez perto deste lugar antes dela são de novembro de 2002 e janeiro de 2003. Nós desenhamos o anel amarelo, no lugar medido por 54 estrelas vizinhas que estão nas duas fotos. A terceira mostra outra parte da galáxia."
   }
  ]
 }

@@ -180,7 +180,7 @@
   "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo0423a.jpg", "ring": [3571, 331, 130]}
  },
  "empty-ring": {
-  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0602a.jpg", "box": [6622, 8392, 10622, 12392], "ring": [8622, 11786, 130]},
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic0602a.jpg", "box": [6642, 8371, 10642, 12371], "ring": [8642, 11765, 130]},
   "after": {"url": "https://noirlab.edu/public/media/archives/images/large/noao-m101sn2011fe.jpg", "box": [1156, 274, 1920, 1038], "turn": -93.5},
   "now": {"url": "https://noirlab.edu/public/media/archives/images/large/noirlab2315a.jpg", "box": [0, 300, 1600, 1900]}
  }

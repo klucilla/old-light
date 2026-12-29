@@ -25,10 +25,13 @@ REVIEWER = """You look at one week of a small astronomy project, for its owner. 
 Choose at most 5 facts. For each one:
 - "fact": its id.
 - "say": "approve" (you would say yes), "do_not_approve" (you would say no, or not yet), or "ask" (the owner should ask something first, and you say what).
-- "why": one to three short sentences in Brazilian Portuguese, in plain words, for somebody who is not an astronomer. No links, no lists, no code.
+- "why": one sentence of at most 120 characters, in Brazilian Portuguese, for somebody who is not an astronomer and reads it on a phone. No links, no lists, no code, no word in English.
 - "link": one of the links of that fact, copied exactly.
 
 Rules:
+- First the facts with "yours": true. They are the only ones that ask for an answer. Speak of another fact only when something is wrong in it.
+- A lead may have "opinion": what one or two other models said when they tried to knock it down. Read it before you speak. They may be wrong too.
+- Do not repeat what the fact already says, and do not repeat the opinion. Say what decides it for you.
 - Every number in "why" must be in the fact you speak of. Do not work out new numbers and do not bring numbers from other facts.
 - Say only what the fact shows. If it is not enough to decide, use "ask" and say what is missing.
 - Nothing here is a discovery, and you do not confirm anything.
@@ -54,7 +57,7 @@ def refused(item: dict, facts: dict[str, dict], used: set[str]) -> str:
         return "o mesmo fato duas vezes"
     if item["link"] not in fact["links"]:
         return "um link que não é desse fato"
-    if not 10 <= len(why) <= 500:
+    if not 10 <= len(why) <= 220:
         return "um motivo curto ou longo demais"
     if re.search(r"https?:|www\.|[@<>\[\]`|]", why):
         return "um link ou um sinal que não pode ir para o aviso"
@@ -99,6 +102,8 @@ class Lots:
     def send(self, wanted: dict[str, tuple], what: str) -> dict:
         """`wanted`: a name, with (model, system, body, schema). Gives (message, why not) for each name."""
         out, requests, held = {}, [], 0.0
+        if self.bill and self.clock() >= self.until:
+            return dict.fromkeys(wanted, (None, "o lote anterior atrasou, e não sobrou tempo"))
         for name, (model, system, body, schema) in wanted.items():
             try:
                 worst = self.purse.ask(model, len(system) + len(body), self.room)
@@ -192,10 +197,7 @@ def run(client, facts: dict, out: Path, minutes: float, cap: float, room: int, g
     name = {i: f"lead-{n}" for n, i in enumerate(texts)}  # a name that the service accepts
     ask = lambda model, i: (model, check.SYSTEM, check.request(texts[i][2], *texts[i][:2]), check.SCHEMA)  # noqa: E731
     first = {name[i]: ask(check.SONNET, i) for i in texts}
-    first["review"] = (check.OPUS, REVIEWER, "The facts of the week:\n\n" + json.dumps(facts["facts"], ensure_ascii=False, indent=1), WORDS)
-    got = lots.send(first, "Sonnet e revisor" if texts else "revisor")
-    message, why = got.pop("review")
-    answers["review"] = {"items": [], "refused": [], "failed": why} if message is None else review(message, facts["facts"])
+    got = lots.send(first, "Sonnet")
     down = []
     for i in texts:
         message, why = got[name[i]]
@@ -203,16 +205,20 @@ def run(client, facts: dict, out: Path, minutes: float, cap: float, room: int, g
         answers["opinions"][i] = {"papers": [t for t in texts[i][0] if t.startswith("http")], "missing": texts[i][1], "sonnet": word}
         if word["verdict"] == "falls":
             down.append(i)
-    answers["bill"] = answers["bill"] + lots.bill
-    answers["problems"] = lots.problems
+    old = answers["bill"]
+    answers |= {"bill": [*old, *lots.bill], "problems": lots.problems}
     save()
     if down:
-        before = len(lots.bill)
         got = lots.send({name[i]: ask(check.OPUS, i) for i in down}, "Opus")
         for i in down:
             message, why = got[name[i]]
             answers["opinions"][i]["opus"] = {"verdict": "cannot_tell", "why_not": why} if message is None else check.read(message, texts[i][0])
-        answers["bill"] += lots.bill[before:]
+    # the reviewer goes last, alone, because it reads what the others said of each lead
+    said = lambda i: [f"{m['verdict']}: {m['said'].get('short') or ''}" for m in (answers["opinions"].get(i, {}).get(k) or {} for k in ("sonnet", "opus")) if m.get("said") and not m["why_not"]]  # noqa: E731
+    read = [{**x, "opinion": said(x["lead"])} if x["kind"] == "lead" else x for x in facts["facts"]]
+    message, why = lots.send({"review": (check.OPUS, REVIEWER, "The facts of the week:\n\n" + json.dumps(read, ensure_ascii=False, indent=1), WORDS)}, "revisor")["review"]
+    answers["review"] = {"items": [], "refused": [], "failed": why} if message is None else review(message, read)
+    answers["bill"] = [*old, *lots.bill]
     save()
     for i, x in answers["opinions"].items():
         print(f"{i}: {', '.join(f'{m} {x[m]['verdict']}' + (' (thrown out)' if x[m]['why_not'] else '') for m in ('sonnet', 'opus') if m in x) or x.get('why_not')}")

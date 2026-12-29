@@ -30,7 +30,18 @@ BRASILIA = dt.timezone(dt.timedelta(hours=-3))
 NAMES = {"planets": "Planetas", "witness": "Testemunha", "stars": "Estrelas", "asteroids": "Asteroides", "worlds": "Mundos"}
 SEARCHING = ("planets", "witness", "stars", "asteroids", "worlds")
 OPINION = {"planets", "witness", "stars"}  # the projects whose leads have a written meaning in tools/check/check.py: MEANS
-SAY = {"approve": "aprovar", "do_not_approve": "não aprovar", "ask": "perguntar"}
+SAY = {"approve": "sim", "do_not_approve": "não", "ask": "pergunte antes"}
+WHAT = {"planets": "na lista de planetas", "witness": "uma estrela que explodiu", "stars": "uma estrela nas chapas antigas", "asteroids": "um ponto que anda, no \"Adote\"", "worlds": "um lugar na Lua"}
+DOUBT = {  # why a lead may be wrong, while nobody has looked at it
+    "planets": "A nossa conta pode não valer neste caso, ou o artigo pode explicar a diferença.",
+    "witness": "A luz pode ser da galáxia, de uma vizinha ou de um defeito da foto.",
+    "stars": "Pode ser um defeito da chapa, ou uma vizinha grudada nela.",
+    "asteroids": "Pode ser só o ruído das fotos somadas.",
+    "worlds": "Pode ser só o Sol em outro ângulo, e não uma mudança.",
+}
+ROBOTS = {"site": "A publicação do site", "daily": "A coleta do dia", "catalog-diary": "O diário dos catálogos", "doubts": "O aviso das contestações", "clock": "O relógio dos robôs", "week": "O aviso da semana",
+          "draft": "O rascunho do Zenodo", "ai-key": "O exame da IA"}
+SESSIONS = {"luz-0": "a montagem", "luz-1": "Planetas", "luz-2": "Testemunha", "luz-3": "Estrelas", "luz-4": "Asteroides", "luz-5": "Mundos"}
 
 
 def load(path: Path | None, empty):
@@ -73,6 +84,26 @@ def decided(root: Path = ROOT) -> dict[str, dict]:
     return {r["id"]: r for f in sorted(root.glob("modules/*/hunts/decided.csv")) for r in csv.DictReader(f.open(encoding="utf8"))}
 
 
+def safe(text: str, most=400) -> str:
+    """Words that did not come from this code, for a public page: no link, no name that calls somebody, no number that GitHub turns into a link."""
+    text = re.sub(r"https?://\S+", "(link)", re.sub(r"\s+", " ", text))
+    text = re.sub(r"[<>\[\]`|*_\\]", "", text).replace("@", "(a)")
+    text = re.sub(r"#(\d)", r"nº \1", text)
+    return text if len(text) <= most else text[:most].rsplit(" ", 1)[0] + "…"
+
+
+def plain(words: str) -> str:
+    """The names of the sessions, for somebody who does not know them."""
+    words = words.replace("o sim do dono", "o seu sim")
+    return re.sub(r"\bdono\b", "você", re.sub(r"\bluz-[0-5]\b", lambda m: f"a sessão de {SESSIONS[m[0]]}", words))
+
+
+def names(root: Path, file: str) -> dict[str, str]:
+    """Each finding with its name in a README."""
+    path = root / file
+    return {m[2]: m[1] for m in re.finditer(r"^\| (.+?) \| .*\(claims/([\w-]+)\.yaml\)", path.read_text("utf8") if path.is_file() else "", re.M)}
+
+
 def second(lead: dict) -> str:
     a = lead.get("again")
     return "none" if not a else "failed" if "failed" in a else "still" if a["passes"] else "gone"
@@ -82,7 +113,7 @@ def queue(state: Path, now: dt.datetime, root: Path = ROOT) -> tuple[list[dict],
     """(the leads that wait for a session, the known asteroids that the owner has not seen yet). A lead leaves when a session decides, or, after it was shown once, when the second measure did not find it."""
     done, past = decided(root), weeks(state)
     shown = {i for w in past for i in (*w.get("leads", []), *w.get("known", []))}
-    asked = {i for w in past for i, x in w.get("opinions", {}).items() if any(not x.get(m, {}).get("why_not", True) for m in ("sonnet", "opus"))}
+    told = {i: x for w in past for i, x in w.get("opinions", {}).items() if any(not x.get(m, {}).get("why_not", True) for m in ("sonnet", "opus"))}
     leads, known = [], []
     for f in sorted(state.glob("searches/*/*.json")):
         s = load(f, {})
@@ -91,8 +122,8 @@ def queue(state: Path, now: dt.datetime, root: Path = ROOT) -> tuple[list[dict],
             word = second(x)
             if x["id"] in done or (word == "gone" and x["id"] in shown):
                 continue
-            leads.append({"id": x["id"], **about, "lead": {k: x[k] for k in ("id", "what", "numbers", "links")}, "again": x.get("again"), "second": word, "new": x["id"] not in shown,
-                          "ask": word == "still" and f.stem in OPINION and x["id"] not in asked})
+            leads.append({"id": x["id"], **about, "lead": {k: x[k] for k in ("id", "what", "numbers", "links")}, "again": x.get("again"), "second": word, "new": x["id"] not in shown, "told": told.get(x["id"]),
+                          "ask": word == "still" and f.stem in OPINION and x["id"] not in told})
         known += [{"id": x["id"], **about, "what": x["what"], "links": x["links"]} for x in s.get("known", []) if x["id"] not in shown]
     return leads, known
 
@@ -117,17 +148,22 @@ def of_github(hub: Path | None, now: dt.datetime) -> tuple[list[dict], list[str]
     if prs is None or runs is None:
         lost.append("O GitHub não respondeu: faltam as propostas ou os testes.")
     for p in sorted(prs or [], key=lambda p: p["number"]):
-        ours = p["author"]["login"] in OURS
-        held = ours and bool(re.search(r"\*\*hold|^\W*hold\b|on hold|do not merge|não junte", p.get("body") or "", re.I | re.M))
-        words = [f"Proposta {p['number']}" + (f", \"{p['title']}\"," if ours else ", de alguém de fora do projeto (o título não aparece aqui),"), f"aberta {days(since(p['createdAt'], now))}, {checks(p)}"]
-        out.append({"kind": "pr", "text": " ".join(words) + (", ainda rascunho" if p.get("isDraft") else "") + (". O próprio texto dela pede para esperar" if held else "") + ".", "links": [p["url"]], "yours": not p.get("isDraft") and not held and (not ours or checks(p) == "com os testes verdes")})
+        ours, body = p["author"]["login"] in OURS, p.get("body") or ""
+        held = ours and bool(re.search(r"\*\*hold|^\W*hold\b|on hold|do not merge|não junte", body, re.I | re.M))
+        whose = "de alguém de fora do projeto" if not ours else f"de {SESSIONS[m[0]]}" if (m := re.search(r"luz-[1-5]", p.get("headRefName") or "")) else "da montagem"
+        fact = {"kind": "pr", "text": f"Proposta {p['number']}, {whose}, aberta {days(since(p['createdAt'], now))}, {checks(p)}{', ainda rascunho' if p.get('isDraft') else ''}{'. Pede para esperar' if held else ''}.", "links": [p["url"]], "yours": False}
+        # only a proposal of the project may ask for the owner, with one line in Portuguese: "Precisa do dono: what | why it may go wrong | what happens with a yes"
+        if ours and (m := re.search(r"^\W*Precisa do dono:\W*([^|\n]+)\|([^|\n]+)\|([^|\n]+)$", body.replace("\r", ""), re.M)):
+            what, doubt, yes = (safe(x.strip(), 200) for x in m.groups())
+            fact |= {"yours": True, "ask": {"title": "Uma proposta do projeto", "saw": what, "doubt": doubt, "yes": yes}}
+        out.append(fact)
     week = [r for r in runs or [] if r["status"] == "completed" and since(r["createdAt"], now) <= 7 and r["conclusion"] != "cancelled"]
     for name in dict.fromkeys(r["workflowName"] for r in week):
         mine = sorted((r for r in week if r["workflowName"] == name), key=lambda r: r["createdAt"])
         bad = [r for r in mine if r["conclusion"] != "success"]
         if bad:
             now_ok = mine[-1]["conclusion"] == "success"
-            out.append({"kind": "problem", "text": f"O robô \"{name}\" falhou {len(bad)} de {len(mine)} vezes na semana. A última rodada {'funcionou' if now_ok else 'também falhou'}.", "links": [bad[-1]["url"]], "yours": not now_ok})
+            out.append({"kind": "problem", "text": f"{ROBOTS.get(name, 'Um robô')}: falhou {len(bad)} de {len(mine)} vezes na semana. A última {'funcionou' if now_ok else 'também falhou'}.", "links": [bad[-1]["url"]], "yours": False})
     if runs is not None and not any(r["workflowName"] == "site" for r in week):
         lost.append("Nenhum teste da main terminou nesta semana.")
     return out, lost
@@ -150,25 +186,28 @@ def of_robot(state: Path, now: dt.datetime) -> tuple[list[dict], list[dict]]:
             wrong.append({"kind": "problem", "text": f"{NAMES[p]}: em {sum(x['n'] for x in down)} casos um site de dados não respondeu nesta semana, e eles não contam como procurados.", "links": [f"{here}/searches"], "yours": False})
     for p, x in load(state / "index.json", {}).get("projects", {}).items():
         if x.get("problem"):
-            wrong.append({"kind": "problem", "text": f"{NAMES.get(p, 'A noite')}: a última coleta teve um problema: {x['problem'][:200]}", "links": [f"{here}/index.json"], "yours": False})
+            wrong.append({"kind": "problem", "text": f"{NAMES.get(p, 'A noite')}: a última coleta teve um problema. O motivo está no link.", "links": [f"{here}/index.json"], "yours": False})
         elif x.get("read") and since(x["read"], now) >= 2:
             wrong.append({"kind": "problem", "text": f"{NAMES.get(p, 'A noite')}: a última coleta foi {days(since(x['read'], now))}.", "links": [f"{here}/index.json"], "yours": False})
     return looked, wrong
 
 
 def of_the_outbox(now: dt.datetime, root: Path = ROOT) -> list[dict]:
-    out = []
+    out, called = [], names(root, "README.pt-BR.md")
     for m in outbox.messages(root):
-        links = [f"{REPO}/blob/main/{m['file']}"]
+        links, claims = [f"{REPO}/blob/main/{m['file']}"], m.get("claims") or []
+        about = m.get("about") or (f"\"{called[claims[0]]}\"" if len(claims) == 1 and claims[0] in called else f"{len(claims)} dos nossos achados" if claims else "um achado")
         if m["state"] == "ready":
-            out.append({"kind": "message", "text": f"Mensagem pronta para {m['to']}: \"{m['title']}\". Só sai com o sim do dono, e é ele quem envia.", "links": links, "yours": True})
+            out.append({"kind": "message", "text": f"Mensagem pronta para {m['to']}, sobre {about}.", "links": links, "yours": True,
+                        "ask": {"title": f"Mensagem para {m['to']}", "saw": f"Está pronta. É sobre {about}.", "doubt": m.get("doubt") or "O que pode estar errado está escrito na própria mensagem.",
+                                "yes": "uma sessão relê cada linha no dia, e você envia com a sua conta."}})
         elif m["state"] in outbox.GONE:
-            word = {"sent": "sem resposta ainda", "answered": "respondida, e ainda sem correção", "corrected": "o catálogo já corrigiu uma parte"}[m["state"]]
-            out.append({"kind": "outside", "text": f"{m['to']}: a mensagem \"{Path(m['file']).stem}\" saiu {days((now.astimezone(BRASILIA).date() - dt.date.fromisoformat(m['sent'])).days)}, {word}.", "links": links, "yours": False})
+            word = {"sent": "sem resposta ainda", "answered": "respondida, e ainda sem a correção", "corrected": "e o catálogo já corrigiu uma parte"}[m["state"]]
+            out.append({"kind": "outside", "text": f"{m['to']}, sobre {about}: enviada {days((now.astimezone(BRASILIA).date() - dt.date.fromisoformat(m['sent'])).days)}, {word}.", "links": links, "yours": False})
         else:
             who = m.get("depends", "")
-            who = f"você: {who.removeprefix('dono: ')}, quando der. Este aviso só lembra, e não pede" if who.startswith("dono: ") else who
-            out.append({"kind": "waiting", "text": f"Mensagem para {m['to']}, \"{Path(m['file']).stem}\", ainda não pronta. Falta: {m.get('missing')}. Depende de {who}.", "links": links, "yours": False})
+            who = f"você: {who.removeprefix('dono: ')}, quando der. Este aviso só lembra, e não pede" if who.startswith("dono: ") else plain(who)
+            out.append({"kind": "waiting", "text": f"Para {m['to']}, sobre {about}. Falta: {plain(m.get('missing') or '')}. Quem resolve: {who}.", "links": links, "yours": False})
     return out
 
 
@@ -178,7 +217,8 @@ KEY = {"batch": "answer-key", "what": "o gabarito de 29/12/2026, 20 casos", "at"
 def of_drafts(state: Path, hub: Path | None, now: dt.datetime) -> list[dict]:
     """The drafts of a version that the owner has not published yet. draft.py leaves the draft, and a line in the state."""
     out = {r["tagName"] for r in load(hub / "releases.json" if hub else None, []) if not r["isDraft"]}
-    return [{"kind": "message", "text": f"A versão {d['tag']} está em rascunho, {days(since(d['at'], now))}. Quem publica é o dono, e só então o Zenodo a guarda para sempre.", "links": [f"{REPO}/releases"], "yours": True}
+    return [{"kind": "message", "text": f"A versão {d['tag']} está em rascunho, {days(since(d['at'], now))}.", "links": [f"{REPO}/releases"], "yours": True,
+             "ask": {"title": f"A versão {d['tag']}, para o Zenodo", "saw": f"O rascunho está pronto, {days(since(d['at'], now))}.", "doubt": "Depois de publicada, ela não muda mais.", "yes": "abra o link, leia e clique em Publish. Só você publica."}}
             for d in (load(f, {}) for f in sorted(state.glob("drafts/*.json"))) if d["tag"] not in out]
 
 
@@ -190,9 +230,18 @@ def dollars(x: float) -> str:
     return f"US$ {x:.2f}".replace(".", ",")
 
 
-def of_lead(x: dict) -> str:
-    word = {"still": "medida de novo no mesmo dia, ela continua lá", "gone": "medida de novo, ela não apareceu mais", "failed": f"a segunda medida não deu certo: {(x['again'] or {}).get('failed', '').replace('did not answer:', 'sem resposta de')}", "none": "ainda sem segunda medida"}[x["second"]]
-    return f"Pista automática \"{x['id']}\", de {NAMES[x['project']]}, {days(x['days'])}: {x['lead']['what']['pt']} {word[0].upper()}{word[1:]}."
+def of_lead(x: dict) -> dict:
+    """The fact of one lead. It asks for the owner when it is still there, or when a week has passed and it could not be measured again."""
+    said, test = re.subn(r"^TESTE\. ", "", x["lead"]["what"]["pt"])
+    name = ((x["again"] or {}).get("about") or [""])[0]
+    title = f"{'TESTE: ' if test else ''}{name}{', ' if name else ''}{WHAT[x['project']]}"
+    failed = (x["again"] or {}).get("failed", "")
+    down = f": sem resposta de {m[1]}" if (m := re.search(r"did not answer: ([^;:]+)", failed)) else ""
+    word = {"still": "Medimos duas vezes, e continua lá.", "gone": "Na segunda medida, não apareceu mais.", "failed": f"A segunda medida não deu certo{down}.", "none": "Ainda sem segunda medida."}[x["second"]]
+    fact = {"kind": "lead", "text": f"{title}. {said} {word}", "links": x["lead"]["links"] or [f"{REPO}/blob/main/{x['rule']}"], "numbers": x["lead"]["numbers"], "yours": False, "lead": x["id"]}
+    if x["second"] == "still" or x["second"] != "gone" and not x["new"]:
+        fact |= {"yours": True, "ask": {"title": title, "saw": f"{said} {word}", "doubt": DOUBT[x["project"]], "yes": "uma sessão confere com quatro testes. Nada é enviado. **Se não:** ela sai da fila."}}
+    return fact
 
 
 def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Path = ROOT) -> dict:
@@ -202,104 +251,79 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
     looked, wrong = of_robot(state, now)
     month = f"{now:%Y-%m}"
     bill = spent(state, month)
-    of_leads = [{"kind": "lead", "text": of_lead(x), "links": x["lead"]["links"] or [f"{REPO}/blob/main/{x['rule']}"], "numbers": x["lead"]["numbers"], "yours": x["second"] == "still" or x["second"] != "gone" and not x["new"], "lead": x["id"]} for x in leads]
     money = {"kind": "money", "text": f"A API da Claude gastou {dollars(sum(b['dollars'] for b in bill))} neste mês, de {dollars(CAP)}.", "links": [f"{REPO}/blob/main/docs/rhythm.md"], "yours": False}
-    every = [{"id": f"F{n}", **f} for n, f in enumerate([*of_leads, *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
+    every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
     return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "lost": lost, "spent": bill, "new_cases": len(decided(root)), "facts": every}
 
 
 # ---------------------------------------------------------------- the notice
 
-def safe(text: str, most=400) -> str:
-    """Words of a model, for a public page: no link, no name that calls somebody, no number that GitHub turns into a link."""
-    text = re.sub(r"https?://\S+", "(link)", re.sub(r"\s+", " ", text))
-    text = re.sub(r"[<>\[\]`|*_\\]", "", text).replace("@", "(a)")
-    text = re.sub(r"#(\d)", r"nº \1", text)
-    return text if len(text) <= most else text[:most].rsplit(" ", 1)[0] + "…"
+def brief(a: dict) -> str:
+    """The one sentence of a model for the owner, or its first reason."""
+    said = a.get("said") or {}
+    return safe(said.get("short") or (said.get("reasons") or [{"pt": ""}])[0]["pt"], 220)
 
 
-VERDICT = {"falls": "acha que cai", "stands": "procurou e não derrubou", "cannot_tell": "não soube dizer"}
-
-
-def opinion(x: dict, said: dict | None) -> list[str]:
-    if not said:
-        if x["second"] != "still":
-            return []
-        return ["Opinião da IA: " + ("já dada em uma semana anterior." if x["project"] in OPINION and not x["ask"] else "não houve nesta semana." if x["project"] in OPINION else "este projeto ainda não tem.")]
-    if "sonnet" not in said:
-        return [f"Opinião da IA: não houve, {said.get('why_not')}."]
-    out = []
-    for model, name in (("sonnet", "Sonnet"), ("opus", "Opus, sem saber que o Sonnet olhou")):
-        if a := said.get(model):
-            if a["why_not"]:
-                out.append(f"{name}: sem opinião. O código não aceitou a resposta, ou ela não veio: {safe(a['why_not'], 160)}.")
-                continue
-            number = a["said"].get("number")
-            why = " ".join(safe(r["pt"], 300) for r in a["said"]["reasons"][:2])
-            out.append(f"{name}: **{VERDICT[a['verdict']]}**." + (f" Número que parece errado: {safe(number, 120)}." if number else "") + (f" {why}" if why else "") + (f" Faltou: {safe(a['said']['missing'], 200)}" if a["verdict"] == "cannot_tell" and a["said"].get("missing") else ""))
-    if said.get("missing"):
-        out.append(f"Artigos que não deu para ler: {len(said['missing'])}.")
-    return out
+def opinion(x: dict, said: dict | None) -> tuple[str, str]:
+    """(why the lead may be wrong, what the AI thought of it), one short line each."""
+    doubt, said = DOUBT[x["project"]], said or x["told"]
+    if x["project"] not in OPINION:
+        return doubt, "ainda não olha este projeto."
+    if not said or "sonnet" not in said:
+        return doubt, f"não opinou{': ' + said['why_not'] if said else ''}."
+    one, two = said["sonnet"], said.get("opus") or {}
+    if one["why_not"]:
+        # what the code says of an answer that it threw out is in English, and full of names of fields
+        return doubt, "a resposta dela não passou na conferência do código." if "said" in one or one["why_not"].startswith("the answer") else f"não opinou: {safe(one['why_not'], 120)}."
+    if one["verdict"] != "falls":
+        return doubt, f"{'procurou um erro nosso e não achou' if one['verdict'] == 'stands' else 'não soube dizer'}. {brief(one)}"
+    if not two or two["why_not"]:
+        return brief(one), "a primeira acha que cai, e a segunda não respondeu."
+    if two["verdict"] == "falls":
+        return brief(two), "as duas acham que cai, por isso. **Sugestão: não.**"
+    return brief(one), f"a primeira acha que cai, e a segunda não. {brief(two)}"
 
 
 def notice(f: dict, answers: dict | None) -> str:
-    """One text, with one count from the first line to the last, so that the owner can answer with numbers."""
-    count, place = 0, {}
+    """At the top, only what asks for an answer, with four short lines each. Everything else is closed, behind one line."""
     a = answers or {}
-    opinions, review, bill = a.get("opinions", {}), a.get("review"), a.get("bill", [])
-
-    def item(text: str, *more: str, links=(), fact=None) -> list[str]:
-        nonlocal count
-        count += 1
-        if fact:
-            place[fact] = count
-        refs = " ".join(f"[{n}]({u})" for n, u in enumerate(links, 1)) if len(links) > 1 else f"[ver]({links[0]})" if links else ""
-        return [f"{count}. {text} {refs}".rstrip(), *(f"   - {m}" for m in more)]
-
-    by = lambda *kinds: [x for x in f["facts"] if x["kind"] in kinds]  # noqa: E731
+    opinions, review, bill = a.get("opinions", {}), a.get("review") or {}, a.get("bill", [])
+    by = lambda *kinds: [x for x in f["facts"] if x["kind"] in kinds and not x["yours"]]  # noqa: E731
     leads = {x["id"]: x for x in f["leads"]}
-    parts = []
-    new = [x for x in by("lead") if leads[x["lead"]]["new"]]
-    old = [x for x in by("lead") if not leads[x["lead"]]["new"]]
-    show = lambda x: item(x["text"], *opinion(leads[x["lead"]], opinions.get(x["lead"])), *(["Para dar o passo seguinte, responda sim: uma sessão confere com os quatro testes."] if x["yours"] else ["Ela sai da fila."] if leads[x["lead"]]["second"] == "gone" else ["O robô mede de novo amanhã. Se ela continuar sem segunda medida, o próximo aviso pergunta."]), links=x["links"], fact=x["id"])  # noqa: E731
-    searched = [f"{NAMES[x['project']]}: {x['looked']} {x['of']}" for x in f["looked"] if x["days"]]
-    silent = [NAMES[x["project"]] for x in f["looked"] if not x["days"]]
-    parts.append(("Pistas", [line for x in new for line in show(x)] or ["Nenhuma pista nova nesta semana."]))
-    if old:
-        parts.append(("Pistas de outras semanas, ainda sem decisão", [line for x in old for line in show(x)]))
-    parts.append(("Procurado na semana", [f"{'; '.join(searched)}." if searched else "Nada foi procurado.", *([f"Sem busca nesta semana: {', '.join(silent)}."] if silent else [])]))
-    parts.append(("Asteroides conhecidos, vistos em foto mais antiga", [line for x in f["known"] for line in item(x["what"]["pt"], links=x["links"])] or ["Nenhum nesta semana."]))
-    ready = by("message")
-    parts.append(("Prontas, e só saem com o seu sim", [line for x in ready for line in item(x["text"], links=x["links"], fact=x["id"])] or ["Nenhuma."]))
-    parts.append(("Propostas abertas no GitHub", [line for x in by("pr") for line in item(x["text"], links=x["links"], fact=x["id"])] or ["Nenhuma."]))
-    parts.append(("À espera de resposta de fora", [line for x in by("outside") for line in item(x["text"], links=x["links"], fact=x["id"])] or ["Nada."]))
-    waiting = by("waiting")
-    if waiting:
-        parts.append(("Mensagens que ainda esperam outra coisa", [line for x in waiting for line in item(x["text"], links=x["links"], fact=x["id"])]))
-    wrong = [line for x in by("problem") for line in item(x["text"], links=x["links"], fact=x["id"])]
-    missing = [*f["lost"], *a.get("problems", [])]
+    says = {x["fact"]: f"**Revisor:** {SAY[x['say']]}. {safe(x['why'], 220)}" for x in review.get("items", [])}
+    see = lambda x: "".join(f" [ver]({u})" if len(x["links"]) == 1 else f" [{n}]({u})" for n, u in enumerate(x["links"], 1))  # noqa: E731
+    asks, top = [x for x in f["facts"] if x["yours"]], []
+    for n, x in enumerate(asks, 1):
+        q = x["ask"]
+        doubt, ai = opinion(leads[x["lead"]], opinions.get(x["lead"])) if x["kind"] == "lead" else (q["doubt"], "")
+        third = " ".join(filter(None, (f"**A IA:** {ai}" if ai else "", says.get(x["id"], "" if ai else "**Revisor:** nada a dizer."))))
+        top += [f"### {n}. {q['title']}", "", f"- **Vimos:** {q['saw']}{see(x)}", f"- **Pode estar errado:** {doubt}", f"- {third}", f"- **Se sim:** {q['yes']}", ""]
+    line = lambda x: f"- {x['text']}{see(x)}" + (f" {says[x['id']]}" if x["id"] in says else "")  # noqa: E731
+    searched = [f"- {NAMES[x['project']]}: {x['looked']} {x['of']}." if x["days"] else f"- {NAMES[x['project']]}: sem busca." for x in f["looked"]]
+    missing = [*f["lost"], *dict.fromkeys(a.get("problems", []))]
     if answers is None:
         missing.append("A parte da IA não terminou: a semana ficou sem a opinião e sem o revisor.")
-    elif review and review.get("failed"):
+    elif review.get("failed"):
         missing.append(f"O revisor não falou nesta semana: {safe(review['failed'], 160)}.")
     if n := sum(1 for x in opinions.values() if "sonnet" not in x or x["sonnet"]["why_not"]):
         missing.append(f"{n} {'pista ficou' if n == 1 else 'pistas ficaram'} sem opinião da IA. {'Ela entra' if n == 1 else 'Elas entram'} de novo na semana que vem.")
-    parts.append(("O que faltou ou deu errado", [*wrong, *(line for m in missing for line in item(m))] or ["Nada."]))
+    if no := review.get("refused"):
+        missing.append(f"O código recusou {len(no)} {'linha' if len(no) == 1 else 'linhas'} do revisor: {'; '.join(safe(x['refused'], 120) for x in no)}.")
     before, now = sum(b["dollars"] for b in f["spent"]), sum(b["dollars"] for b in bill)
-    guess = any(b["worst"] for b in bill)
-    parts.append(("Gasto", item(f"{dollars(now)} nesta semana{' (no pior caso: o lote não fechou)' if guess else ''}, e {dollars(before + now)} no mês, de {dollars(CAP)}.", fact=next(x["id"] for x in by("money")))))
-    if review and (review["items"] or review["refused"]):
-        # the reviewer is in the same batch as the opinion, so it has not read it
-        blind = {x["id"] for x in by("lead") if any((opinions.get(x["lead"], {}).get(m) or {}).get("verdict") in ("falls", "stands") for m in ("sonnet", "opus"))}
-        said = [line for x in review["items"] for line in item(f"Sobre o item {place[x['fact']]}: **{SAY[x['say']]}**. {safe(x['why'])}" + (f" Ele falou sem ver a opinião da IA que está no item {place[x['fact']]}." if x["fact"] in blind else ""), links=[x["link"]])]
-        no = [f"O código recusou {len(review['refused'])} {'linha' if len(review['refused']) == 1 else 'linhas'} do revisor: {'; '.join(safe(x['refused'], 120) for x in review['refused'])}."] if review["refused"] else []
-        parts.append(("O que o revisor diria (é uma IA, e não decide)", [*said, *no]))
-    elif review and not review.get("failed"):
-        parts.append(("O que o revisor diria (é uma IA, e não decide)", ["Nada a dizer nesta semana."]))
-    yours = [place[x["id"]] for x in f["facts"] if x["yours"] and x["id"] in place]
-    top = f"**Pedem a sua resposta: {', '.join(map(str, sorted(yours)))}.** Responda pelo número, por exemplo \"sim para {min(yours)}\". Sem resposta, nada sai e nada muda." if yours else "**Nada pede a sua resposta nesta semana.**"
-    head = ["# TESTE. Isto é um ensaio, e não um aviso de verdade", "", "As pistas marcadas TESTE foram postas aqui de propósito. Elas não são achados e não contam em lugar nenhum.", ""] if f["trial"] else []
-    return "\n".join([*head, f"## A semana do Old Light, de {day(f['week'])}", "", top, "", "Uma pista é automática: um programa achou, por uma regra escrita antes, e ninguém conferiu ainda.", *(line for title, lines in parts for line in ("", f"### {title}", "", *lines))]) + "\n"
+    guess = " (no pior caso: o lote não fechou)" if any(b["worst"] for b in bill) else ""
+    wrong = [*(line(x) for x in by("problem")), *(f"- {m}" for m in missing)]
+    quiet, mail, prs = [line(x) for x in by("lead")], [line(x) for x in by("outside", "waiting")], [line(x) for x in by("pr")]
+    known = [f"- {x['what']['pt']}{see(x)}" for x in f["known"]]
+    parts = [("Pistas que ainda não pedem resposta", quiet), ("Asteroides conhecidos, vistos em foto mais antiga", known), ("Procurado na semana", searched), ("Mensagens à espera", mail),
+             ("Propostas abertas", prs), ("Problemas", wrong), ("Gasto com a IA", [f"- {dollars(now)} nesta semana{guess}, e {dollars(before + now)} no mês, de {dollars(CAP)}."])]
+    many = lambda n, one, more: f"{n} {one if n == 1 else more}"  # noqa: E731
+    short = [many(len(quiet), "pista esperando", "pistas esperando")] * bool(quiet) + [many(len(known), "asteroide conhecido", "asteroides conhecidos")] * bool(known)
+    short += [many(len(mail), "mensagem à espera", "mensagens à espera"), many(len(prs), "proposta", "propostas"), many(len(wrong), "problema", "problemas")]
+    say = f"**{many(len(asks), 'item pede', 'itens pedem')} a sua resposta.** Responda pelo número, por exemplo: \"1 não\". Sem resposta, nada sai e nada muda." if asks else "**Nada pede a sua resposta nesta semana.**"
+    head = ["# TESTE. Isto é um ensaio, e não um aviso de verdade", ""] if f["trial"] else []
+    ids = [f"<!-- {n}: {x.get('lead') or x['links'][0]} -->" for n, x in enumerate(asks, 1)]  # for the session that reads the answer. It does not show
+    return "\n".join([*head, f"## A semana do Old Light, de {day(f['week'])}", "", say, "", *top, "<details>", f"<summary>Ver detalhes: {', '.join(short)} e {dollars(now)} nesta semana</summary>",
+                      *(x for name, lines in parts if lines for x in ("", f"**{name}**", "", *lines)), "", "</details>", *ids]) + "\n"
 
 
 def title(f: dict) -> str:
@@ -323,7 +347,7 @@ def keep(state: Path, f: dict, answers: dict | None, address: str | None) -> lis
             save(path, b)
     if not f["trial"]:
         short = lambda x: {k: ({"verdict": v["verdict"], "why_not": v["why_not"], "said": v.get("said")} if k in ("sonnet", "opus") else v) for k, v in x.items()}  # noqa: E731
-        save(state / "week" / f"{f['week']}.json", {"week": f["week"], "at": f["at"], "notice": address, "leads": [x["id"] for x in f["leads"]], "known": [x["id"] for x in f["known"]],
+        save(state / "week" / f"{f['week']}.json", {"week": f["week"], "at": f["at"], "notice": address, "leads": [x["id"] for x in f["leads"]], "asked": {str(n): x.get("lead") or x["links"][0] for n, x in enumerate([x for x in f["facts"] if x["yours"]], 1)}, "known": [x["id"] for x in f["known"]],
                                                     "opinions": {i: short(x) for i, x in a.get("opinions", {}).items()}, "review": a.get("review"), "problems": [*f["lost"], *a.get("problems", [])], "dollars": round(sum(b["dollars"] for b in a.get("bill", [])), 4)})
     return out
 

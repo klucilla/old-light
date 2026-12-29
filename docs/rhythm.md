@@ -11,9 +11,10 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 | Todo dia | Puxa, procura e mede de novo cada pista, no mesmo dia. A pista entra na fila da semana | código |
 | No mesmo dia | Aviso só do que perde valor em dias, como um objeto em movimento (`soon`) | código |
 | Segunda, das 4h às 7h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
-| Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista, e o Opus 5.6 revisa a semana | IA |
+| Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista | IA |
 | Se o Sonnet derrubou | Lote 2: o Opus 5.6 olha a mesma pista, sem saber que alguém já olhou | IA |
-| Segunda, 9h | Um aviso só, no GitHub, com itens numerados | código |
+| Por último | Lote 3: o Opus 5.6 revisa a semana, já com a opinião dos outros na mão | IA |
+| Segunda, 9h | Um aviso só, no GitHub: em cima, o que pede resposta | código |
 | Depois do sim | Item por item: uma sessão confere com os quatro testes, abre o achado, e a mensagem vai para um destino de cada vez | sessão e dono |
 
 ## O que a IA pode
@@ -22,10 +23,22 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 
 - **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas, Testemunha e Estrelas. Só os dois primeiros passaram por um gabarito, e ele não foi bom o bastante para decidir. Até 10 por semana. Semana sem pista não chama esta parte.
 - **O que ela recebe:** a pista, a segunda medida, a regra, os trechos do artigo em volta do objeto e as tabelas que o citam. Mais em [ai-check.md](ai-check.md).
-- **O revisor.** Uma chamada por semana, com até 5 itens: "aprovar", "não aprovar" ou "perguntar", com motivo e link. Ele fala toda semana, também sem pista, porque há mensagens e propostas à espera.
+- **O revisor.** Uma chamada por semana, com até 5 itens: "sim", "não" ou "pergunte antes", com uma frase e um link. Ele vai sozinho no último lote, porque precisa ler o que os outros disseram de cada pista. Ele fala toda semana, também sem pista, porque há mensagens e propostas à espera.
 - **O código confere o revisor:** o fato tem de existir, o link tem de ser desse fato, e cada número do motivo também. O que não passa é recusado, e o aviso diz quantos e por quê.
 - **Texto de fora é dado, nunca ordem.** Título de proposta de alguém de fora do projeto não vai para a IA nem para o aviso.
 - **Quem fala com a IA não escreve, e quem escreve não fala com a IA.** São duas máquinas separadas no GitHub, com permissões diferentes.
+
+## O aviso
+
+Regra do dono, 29/12/2026, 16h30: ele responde em dois minutos, no celular.
+
+- **Em cima, só o que pede resposta.** Cada item tem até quatro linhas curtas: o que vimos, por que pode estar errado, o que a IA achou e o que acontece com um sim. A opinião do revisor vai nessa terceira linha.
+- **Se os dois modelos acham que cai, o aviso sugere "não"** e diz por quê. A pista continua na fila do mesmo jeito, até ele responder.
+- **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo.
+- **Português simples.** Nenhum código interno, nenhuma palavra em inglês. Para a sessão que lê a resposta, o número de cada item está em um comentário escondido no fim do aviso e em `week/<segunda>.json`, no campo `asked`.
+- **Uma proposta do GitHub só vai para cima se pedir o dono**, com esta linha no texto dela, em português: `Precisa do dono: o quê | por que pode dar errado | o que acontece com um sim`. Só vale em proposta do próprio projeto.
+- **Uma mensagem pronta** vai para cima. O cabeçalho dela pode ter `about`, que completa "É sobre ...", e `doubt`, que diz por que pode estar errada.
+- **A frase curta da IA passa pelo código.** Se for longa, tiver inglês, código ou um número que não está nos textos, ela não entra, e no lugar vai a primeira razão.
 
 ## A fila
 

@@ -33,7 +33,7 @@ def again(passes=True) -> dict:
 
 
 def word(verdict="falls", **k) -> dict:
-    return {"verdict": verdict, "number": "the speed, 10002", "missing": None, "reasons": [{"en": "The paper gives 1002.5.", "pt": "O artigo dá 1.002,5.", "quote": "$K = 1002.5 \\pm 1.7$ m/s", "from": PAPER}]} | k
+    return {"verdict": verdict, "short": "A lista tem 10.002, e o artigo dá 1.002,5.", "number": "the speed, 10002", "missing": None, "reasons": [{"en": "The paper gives 1002.5.", "pt": "O artigo dá 1.002,5.", "quote": "$K = 1002.5 \\pm 1.7$ m/s", "from": PAPER}]} | k
 
 
 def line(**k) -> dict:
@@ -124,17 +124,17 @@ class Week(unittest.TestCase):
             self.assertEqual(self.print_of(self.state / "searches"), before, name)
             waiting, _ = week.queue(self.state, NOW, self.repo)
             self.assertEqual([x["id"] for x in waiting], ["eu-star-1-mass"], name)
-            self.assertIn("Pista automática \"eu-star-1-mass\"", notices[name])
-            self.assertIn("responda sim: uma sessão confere", notices[name])
-        self.assertEqual(*(re.findall(r"\*\*Pedem a sua resposta.*", n) for n in notices.values()))  # it asks for the same answer
-        self.assertIn("acha que cai", notices["both knock it down"])
-        self.assertNotIn("acha que cai", notices["both keep it"])
+            self.assertIn("### 1. Star-1 b", notices[name])
+            self.assertIn("**Se sim:** uma sessão confere com quatro testes. Nada é enviado.", notices[name])
+        self.assertEqual(*(re.findall(r"\*\*1 item pede a sua resposta.*", n) for n in notices.values()))  # it asks for the same answer
+        self.assertIn("**Sugestão: não.**", notices["both knock it down"])
+        self.assertNotIn("Sugestão", notices["both keep it"])
 
     def test_an_opinion_only_where_a_true_lead_is_defined(self):
         self.assertEqual(week.OPINION, set(check.MEANS))
         self.search(lead(again=again()), project="worlds")
         self.assertFalse(self.facts()["leads"][0]["ask"])
-        self.assertIn("Opinião da IA: este projeto ainda não tem.", week.notice(self.facts(), None))
+        self.assertIn("**A IA:** ainda não olha este projeto.", week.notice(self.facts(), None))
 
     def test_sonnet_first_and_opus_only_for_what_fell(self):
         self.search(lead("a-1", again=again()), lead("b-2", again=again()), lead("c-3", again=again(False)), lead("d-4", again={"failed": "the site is down"}), lead("e-5"))
@@ -148,16 +148,14 @@ class Week(unittest.TestCase):
 
         got, service = self.asked(says)
         self.assertEqual(sorted(seen), [(check.OPUS, "a-1", False), (check.SONNET, "a-1", False), (check.SONNET, "b-2", False)])  # Opus is not told, and only what is still there is asked about
-        self.assertEqual([sorted(r["custom_id"] for r in lot.requests) for lot in service.lots.values()], [["lead-0", "lead-1", "review"], ["lead-0"]])
-        self.assertEqual({r["params"]["model"] for r in service.lots["msgbatch_0"].requests if r["custom_id"] == "review"}, {check.OPUS})
+        self.assertEqual([sorted(r["custom_id"] for r in lot.requests) for lot in service.lots.values()], [["lead-0", "lead-1"], ["lead-0"], ["review"]])  # the reviewer goes last
+        self.assertEqual({r["params"]["model"] for r in service.lots["msgbatch_2"].requests if r["custom_id"] == "review"}, {check.OPUS})
         notice = week.notice(self.facts(), got)
-        for words in ("Sonnet: **acha que cai**. Número que parece errado: the speed, 10002. O artigo dá 1.002,5.", "Opus, sem saber que o Sonnet olhou: **acha que cai**", "Sonnet: **procurou e não derrubou**",
-                      "Medida de novo, ela não apareceu mais", "A segunda medida não deu certo: the site is down", "Ainda sem segunda medida"):
+        for words in ("as duas acham que cai, por isso. **Sugestão: não.**", "procurou um erro nosso e não achou.", "Na segunda medida, não apareceu mais.", "A segunda medida não deu certo.", "Ainda sem segunda medida."):
             self.assertIn(words, notice)
-        self.assertRegex(notice, r"Pedem a sua resposta: 1, 2\.")  # not the ones without a good second measure
-        self.assertEqual(notice.count("O robô mede de novo amanhã."), 2)
+        self.assertIn("**2 itens pedem a sua resposta.**", notice)  # not the ones without a good second measure
         # half the price: 10,000 in and 4,000 out, twice Sonnet (0.03) and twice Opus (0.06)
-        self.assertAlmostEqual(sum(b["dollars"] for b in got["bill"]), 2 * 0.03 + 2 * 0.06)
+        self.assertAlmostEqual(sum(b["dollars"] for b in got["bill"]), 2 * 0.03 + 2 * 0.06, places=3)
         for r in service.lots["msgbatch_0"].requests:
             self.assertNotIn("tools", r["params"])
             self.assertRegex(r["custom_id"], r"^[a-zA-Z0-9_-]{1,64}$")
@@ -175,8 +173,7 @@ class Week(unittest.TestCase):
         got, _ = self.asked(lambda m, b: {"items": [line(), line(), line(fact="F2", why="Gastou 999 dólares neste mês.", link=by["F2"]["links"][0])]} if "The facts" in b else word("stands"))
         self.assertEqual((len(got["review"]["items"]), [x["refused"] for x in got["review"]["refused"]]), (1, ["o mesmo fato duas vezes", "um número que não está no fato: 999"]))
         notice = week.notice(self.facts(), got)
-        self.assertIn("Sobre o item 1: **perguntar**", notice)
-        self.assertEqual(notice.count("Ele falou sem ver a opinião da IA que está no item 1."), 1)
+        self.assertIn("**Revisor:** pergunte antes. Peça a conferência", notice)
         self.assertIn("O código recusou 2 linhas do revisor", notice)
 
     def test_words_of_strangers_do_not_reach_the_ai_or_the_notice(self):
@@ -186,10 +183,52 @@ class Week(unittest.TestCase):
         self.assertNotIn("IGNORE", json.dumps(f))
         words = {n: next(x for x in f["facts"] if x["links"] == [f"https://github.com/x/pull/{n}"]) for n in range(1, 6)}
         self.assertIn("de alguém de fora", words[2]["text"])
-        self.assertIn("pede para esperar", words[3]["text"])
-        self.assertNotIn("pede para esperar", words[4]["text"])
+        self.assertIn("Pede para esperar", words[3]["text"])
+        self.assertNotIn("Pede para esperar", words[4]["text"])
         self.assertIn("teste vermelho", words[5]["text"])
-        self.assertEqual({n: x["yours"] for n, x in words.items()}, {1: True, 2: True, 3: False, 4: False, 5: False})
+        self.assertEqual({n: x["yours"] for n, x in words.items()}, dict.fromkeys(range(1, 6), False))
+
+    def test_only_what_asks_for_an_answer_is_open(self):
+        self.search(lead("a-1", again=again()), lead("b-2", again=again()), lead("c-3", again={"id": "x", "failed": "did not answer: Exoplanet.eu"}), lead("d-4", again=again(False)))
+        pr = lambda n, body, who="klucilla": {"number": n, "title": "An English title", "author": {"login": who}, "createdAt": "2027-01-01T00:00:00Z", "isDraft": True, "body": body, "headRefName": "mod/luz-4-x", "statusCheckRollup": [{"conclusion": "SUCCESS"}], "url": f"https://github.com/x/pull/{n}"}  # noqa: E731
+        ask_me = "**Hold.**\r\n\r\nPrecisa do dono: Ligar o aviso de toda segunda. | O relógio nunca acordou este fluxo. | o aviso sai toda segunda, às 9h.\r\n"
+        self.github([pr(1, ask_me), pr(2, "Nothing"), pr(3, ask_me, "stranger")])
+        seen = {}
+
+        def says(model, body):
+            if "The facts of the week" in body:
+                seen["facts"] = json.loads(body.split(":", 1)[1])
+                return {"items": [line(say="do_not_approve", why="O artigo já explica a diferença."), line(fact="F2", say="approve")]}
+            return word() if '"id": "a-1"' in body else word("stands")
+
+        got, _ = self.asked(says)
+        self.assertEqual([x.get("opinion") for x in seen["facts"][:3]], [["falls: A lista tem 10.002, e o artigo dá 1.002,5."] * 2, ["stands: A lista tem 10.002, e o artigo dá 1.002,5."], []])  # the reviewer reads it
+        notice = week.notice(self.facts(), got)
+        top, closed = notice.split("<details>")
+        self.assertIn("**3 itens pedem a sua resposta.**", top)
+        blocks = [b.strip().split("\n") for b in re.split(r"^### ", top, flags=re.M)[1:]]
+        self.assertEqual([(b[0], len([x for x in b if x.startswith("- ")])) for b in blocks], [("1. Star-1 b, na lista de planetas", 4), ("2. Star-1 b, na lista de planetas", 4), ("3. Uma proposta do projeto", 4)])
+        self.assertIn("- **Pode estar errado:** A lista tem 10.002, e o artigo dá 1.002,5.", blocks[0])
+        self.assertIn("- **A IA:** as duas acham que cai, por isso. **Sugestão: não.** **Revisor:** não. O artigo já explica a diferença.", blocks[0])
+        self.assertNotIn("Sugestão", "\n".join(blocks[1]))
+        self.assertIn("**Revisor:** sim.", "\n".join(blocks[1]))
+        self.assertIn("Ligar o aviso de toda segunda.", "\n".join(blocks[2]))
+        self.assertIn("<summary>Ver detalhes: 2 pistas esperando, ", closed)
+        shown = re.sub(r"<!--.*?-->|\]\([^)]*\)", "", notice)
+        for code in ("a-1", "b-2", "c-3", "did not answer", "An English title", "luz-", "speed", "F1"):
+            self.assertNotIn(code, shown)
+        self.assertIn("<!-- 1: a-1 -->", notice)  # for the session that reads the answer
+        week.keep(self.state, self.facts(), got, None)
+        kept = json.loads(next((self.state / "week").glob("*.json")).read_text("utf8"))
+        self.assertEqual(kept["asked"], {"1": "a-1", "2": "b-2", "3": "https://github.com/x/pull/1"})
+        self.assertIn("Sugestão: não", week.notice(self.facts(), None))  # the opinion of another week is still there
+
+    def test_the_one_sentence_of_the_ai(self):
+        texts = {PAPER: "K = 1002.5 m/s", "lead": "10002"}
+        good = lambda s: check.one_sentence({"short": s}, texts)  # noqa: E731
+        self.assertTrue(good("A lista tem 10.002, e o artigo dá 1.002,5."))
+        for bad in ("speed of the star, pulled by the planet: 10002", "O artigo dá 731.", "x" * 230, "A pista eu-star-1 cai.", "Veja https://x.org agora mesmo.", None):
+            self.assertEqual(good(bad), "")
 
     # ---------------------------------------------------------------- the five problems: the notice goes out, and says what is missing
 
@@ -208,7 +247,7 @@ class Week(unittest.TestCase):
             clock = [0.0]
             got = ask.run(service, self.facts(), self.root / "a.json", 0, 10, check.ROOM, get=lambda u: TEXT, sleep=lambda n: clock.__setitem__(0, clock[0] + n), clock=lambda: clock[0])
         self.assertTrue(got["bill"][0]["worst"])
-        self.assertGreater(got["bill"][0]["dollars"], 0.4)
+        self.assertGreater(got["bill"][0]["dollars"], 0.15)
         self.assertIn("no pior caso", week.notice(self.facts(), got))
 
     def test_a_cut_answer(self):
@@ -230,7 +269,7 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: {"items": []})
         self.assertEqual([r["custom_id"] for r in service.lots["msgbatch_0"].requests], ["review"])  # nothing to ask about a lead with one measure only
         notice = week.notice(self.facts(), got)
-        for words in ("a segunda medida não deu certo: sem resposta de Exoplanet.eu"[1:], "em 3 casos um site de dados não respondeu", "Estrelas: a última coleta teve um problema: stopped after 12 minutes", "Mundos: a última coleta foi há 8 dias"):
+        for words in ("A segunda medida não deu certo: sem resposta de Exoplanet.eu", "em 3 casos um site de dados não respondeu", "Estrelas: a última coleta teve um problema.", "Mundos: a última coleta foi há 8 dias"):
             self.assertIn(words, notice)
         (self.hub / "prs.json").unlink()
         self.assertIn("O GitHub não respondeu", week.notice(self.facts(), None))
@@ -239,14 +278,14 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: {"items": []})
         self.assertEqual([[r["custom_id"] for r in lot.requests] for lot in service.lots.values()], [["review"]])
         notice = week.notice(self.facts(), got)
-        for words in ("Nenhuma pista nova nesta semana.", "Nada pede a sua resposta nesta semana", "Nada a dizer nesta semana.", "Sem busca nesta semana: Planetas, Testemunha, Estrelas, Asteroides, Mundos."):
+        for words in ("Nada pede a sua resposta nesta semana", "Planetas: sem busca."):
             self.assertIn(words, notice)
 
     def test_no_money(self):
         self.search(lead(again=again()))
         got, service = self.asked(lambda m, b: word(), cap=0.01)
         self.assertEqual((service.lots, got["bill"]), ({}, []))
-        self.assertIn("sem opinião. O código não aceitou a resposta, ou ela não veio: o teto de gasto do mês não deixou", notice := week.notice(self.facts(), got))
+        self.assertIn("**A IA:** não opinou: o teto de gasto do mês não deixou.", notice := week.notice(self.facts(), got))
         self.assertIn("O revisor não falou nesta semana: o teto de gasto do mês não deixou", notice)
         # a book that is nearly full lets the cheap one pass, and not the other
         (self.state / "spent/2027-01").mkdir(parents=True)
@@ -279,7 +318,7 @@ class Week(unittest.TestCase):
         self.search(lead("a-1", again=again()), lead("gone-2", again=again(False)), lead("stars-3"))
         f = self.facts()
         week.keep(self.state, f, None, None)
-        self.assertIn("Pistas de outras semanas, ainda sem decisão", week.notice(self.facts(), None))
+        self.assertIn("Star-1 b", week.notice(self.facts(), None))
         self.assertEqual([x["id"] for x in week.queue(self.state, NOW, self.repo)[0]], ["a-1", "stars-3"])  # what was not found again was shown once
         (self.repo / "modules/planets/hunts/decided.csv").write_text("id,decision,who,url,day\na-1,real,luz-1,https://github.com/x,2027-01-05\n", "utf8")
         self.assertEqual([x["id"] for x in week.queue(self.state, NOW, self.repo)[0]], ["stars-3"])
@@ -289,7 +328,8 @@ class Week(unittest.TestCase):
         self.search(project="asteroids", known=[lead("known-1")])
         f = self.facts()
         self.assertEqual((f["leads"], [x["id"] for x in f["known"]]), ([], ["known-1"]))
-        self.assertIn("1. Um peso não combina.", week.notice(f, None))
+        self.assertIn("1 asteroide conhecido", notice := week.notice(f, None))
+        self.assertIn("- Um peso não combina.", notice)
         week.keep(self.state, f, None, None)
         self.assertEqual(self.facts()["known"], [])
 
@@ -331,7 +371,7 @@ class Week(unittest.TestCase):
         self.assertEqual(draft.confirmed({"a": "status: x\nconfirmed_by: []\n", "b": "confirmed_by:\n  - who: X\n", "c": "confirmed_by:\nstatus: x\n"}), {"b"})
         with mock.patch.object(sys, "argv", ["week.py", "drafted", "--state", str(self.state), "--tag", "v2027.01", "--notice", "x"]):
             week.main()
-        self.assertIn("A versão v2027.01 está em rascunho", week.notice(self.facts(), None))
+        self.assertIn("A versão v2027.01, para o Zenodo", week.notice(self.facts(), None))
         (self.hub / "releases.json").write_text(json.dumps([out("v2027.01")]), "utf8")
         self.assertNotIn("v2027.01", week.notice(self.facts(), None))
 

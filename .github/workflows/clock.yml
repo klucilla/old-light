@@ -35,3 +35,9 @@ jobs:
       - name: Wake the diary of the catalogs
         if: always()
         run: gh workflow run catalog-diary.yml --ref main -f by=clock
+      - name: Wake the week, which goes on only from Monday at four, in Brasilia, until its notice is out
+        if: always()
+        run: gh workflow run week.yml --ref main -f kind=real -f by=clock
+      - name: Wake the draft for Zenodo, which goes on only when one is due
+        if: always()
+        run: gh workflow run draft.yml --ref main -f by=clock

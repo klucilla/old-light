@@ -2,7 +2,7 @@
 
 Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.md](many-people.md). O programa é `tools/week/`, e o fluxo no GitHub é `week.yml`.
 
-**O horário semanal está desligado.** Ele só liga com o sim do dono, depois do ensaio. Até lá, tudo roda à mão, e cada pista nova ainda é avisada no dia.
+**O horário semanal está ligado.** O relógio acorda o fluxo a cada três horas, e ele só segue da segunda, 4h de Brasília, até o aviso sair. Por isso o aviso pode atrasar algumas horas, e nunca some: se a segunda falhar, ele sai na próxima acordada.
 
 ## O caminho
 

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/outbox"))
 import outbox  # noqa: E402
 
-ON = False  # the weekly hour. Only with the owner's yes: docs/rhythm.md says what else changes with it
+ON = True  # the owner said yes. The clock (.github/workflows/clock.yml) wakes week.yml and draft.yml
 CAP = 10.0  # dollars in one month
 REPO = "https://github.com/klucilla/old-light"
 OURS = {"klucilla", "app/dependabot", "dependabot[bot]", "github-actions[bot]", "app/github-actions"}  # whose words may go to the reviewer and to the notice

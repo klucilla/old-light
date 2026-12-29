@@ -50,6 +50,8 @@ Não há troca automática de modelo (`fallbacks`): o dono escolheu os dois pelo
 - **Testemunha:** do lado verdadeiro, só 2 noites passam na regra, então não houve sorteio. Do lado falso, só há 2 estrelas diferentes, e nenhuma passa no segundo passo da regra.
 - **Nem todos seriam pista hoje.** A regra de todo dia é mais exigente que a das caçadas. Cada caso vai para a IA com a regra que o marcou, e a tabela mostra também a nota só dos que a regra de hoje marcaria.
 - **O que mudou, sempre antes de qualquer chamada (29/12/2026):** a divisão era 6 e 6, 4 e 4. No meio do caminho pedimos só casos que a regra de hoje marcaria: sobraram 8, e a condição saiu.
+- **Um erro do programa, achado e consertado antes de qualquer chamada (29/12/2026):** muitos artigos dão um nome curto a cada número antes de o texto começar, e o programa cortava essa parte. Um deles também punha a tabela com um comando que o programa não lia. Em TOI-2379 b e HIP 41378 b, dois verdadeiros, o número que prova o erro não chegava à IA. Agora o programa põe os números de volta no lugar. Os 20 casos foram abertos antes, sem chamar a IA: nenhum artigo ficou sem leitura.
+- **Os casos mais discutíveis, escritos antes da rodada:** em K2-43 c e K2-198 b, o número da lista sai mesmo do artigo, e o deslize está no artigo. A IA pode derrubar os dois com uma razão justa. Do outro lado, em HD 22946 b, a lista traz um limite como se fosse medida. Os três continuam no gabarito e contam como os outros.
 
 Estrelas e Mundos ficam de fora deste gabarito. Até terem o seu, as pistas deles vão direto para uma sessão.
 
@@ -81,4 +83,6 @@ O código do GitHub e o que a Anthropic devolve só existem na memória do progr
 
 ## O que saiu
 
-Ainda nada. A primeira rodada entra aqui.
+**O caso que roda antes dos outros (29/12/2026, 16h31 UTC).** SN 2020uxz, um verdadeiro. Os dois modelos disseram "fica de pé", por US$ 0,11. O caminho sem chave funcionou. Um erro do workflow: o GitHub não guardou o arquivo com as razões, porque o endereço dele tinha `..`. Consertado, sem mudar nada do que a IA recebe. O conserto dos números curtos, acima, é de antes: o commit `1e3e604` é das 16h31m05s, e a primeira chamada foi depois.
+
+Os 20 casos entram aqui.

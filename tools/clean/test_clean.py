@@ -4,6 +4,8 @@
 """
 
 import contextlib
+import ctypes
+import hashlib
 import io
 import json
 import os
@@ -34,6 +36,17 @@ def put(file: Path, body: bytes = b"x", when: float = OLD) -> Path:
     file.write_bytes(body)
     os.utime(file, (when, when))
     return file
+
+
+def made(file: Path, when: float) -> None:
+    """Sets the day when a file was made here, which `os.utime` does not touch."""
+    k = ctypes.WinDLL("kernel32", use_last_error=True)
+    k.CreateFileW.restype, k.CreateFileW.argtypes = ctypes.c_void_p, [ctypes.c_wchar_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+    k.SetFileTime.argtypes, k.CloseHandle.argtypes = [ctypes.c_void_p] * 4, [ctypes.c_void_p]
+    handle = k.CreateFileW(str(file), 0x100, 7, None, 3, 0, None)
+    stamp = ctypes.c_int64(int((when + 11644473600) * 10**7))
+    assert k.SetFileTime(handle, ctypes.byref(stamp), None, None), ctypes.get_last_error()
+    k.CloseHandle(handle)
 
 
 def junction(link: Path, to: Path) -> None:
@@ -101,7 +114,7 @@ class Planted(unittest.TestCase):
 
     def look(self, proofs: list = (), now: float | None = None, keep: dict = KEEP):
         heads = dict(reversed(line.replace("refs/heads/", "").split("\t")) for line in git(self.root, "ls-remote", "--heads", "origin").splitlines())
-        items, branches = c.look(self.root, c.Hub(heads, set()), keep, list(proofs), now)
+        items, branches, self.said = c.look(self.root, c.Hub(heads, set()), keep, list(proofs), now)
         return {i.path: i for i in items}, branches
 
     # --- what is refused
@@ -215,7 +228,7 @@ class Planted(unittest.TestCase):
         self.assertIn("not on GitHub", self.look()[0][name].why)
         git(path, "push", "-q", "origin", "side")
         self.assertIn("not in main", self.look()[0][name].why)
-        items, _ = c.look(self.root, c.Hub(None, None), KEEP, [])
+        items, *_ = c.look(self.root, c.Hub(None, None), KEEP, [])
         self.assertNotIn(c.OUT, {i.verdict for i in items if "side" in i.path})
 
     def test_nothing_is_seen_twice(self):
@@ -259,7 +272,7 @@ class Planted(unittest.TestCase):
         self.assertEqual(self.look([proof])[0]["modules/m/cache/many/a"].verdict, c.UNPROVEN)
         put(folder / "a", b"a")
         stays = KEEP | {"files": [{"match": "modules/m/cache/many/deep/*", "why": "open"}]}
-        items, _ = c.look(self.root, c.Hub({}, set()), stays, [proof])
+        items, *_ = c.look(self.root, c.Hub({}, set()), stays, [proof])
         self.assertNotIn(c.OUT, {i.verdict for i in items if "many" in i.path})
 
     def test_the_fingerprint_comes_from_the_disk(self):
@@ -268,6 +281,177 @@ class Planted(unittest.TestCase):
         for wrong in ("site", "../outside", "modules/m/hunts"):
             with self.subTest(wrong), self.assertRaises(c.Refused):
                 c.prove(self.root, str(self.root / wrong))
+
+    # --- what a session does not use any more
+
+    def data(self, name: str, body: bytes = b"photo", when: float = OLD) -> dict:
+        """A file made ten days ago in the main folder, which is in use, and its proof."""
+        put(self.root / "new.txt")
+        made(put(self.root / name, body, when), when)
+        return {"file": name, "bytes": str(len(body)), "sha256": hashlib.sha256(body).hexdigest(), "url": "https://example.org/", "start": "", "tested": "2026-12-29: the same"}
+
+    def says(self, *lines: str, session: str = "luz-5", head: str = "folder,date,why") -> None:
+        """Puts a file of done/ in main, on the GitHub of the test."""
+        put(self.root / f"tools/clean/done/{session}.csv", "\n".join([head, *lines, ""]).encode(), time.time())  # with an old date, git would not see a line of the same length
+        git(self.root, "add", "tools"), git(self.root, "commit", "-qm", "done", "--allow-empty"), git(self.root, "push", "-q")
+
+    def day(self, ago: float) -> str:
+        return time.strftime("%Y-%m-%dT%H:%M", time.localtime(time.time() - ago * 86400))
+
+    def test_data_leave_a_worktree_in_use_only_with_a_line(self):
+        a, b = "modules/worlds/raw/a.bin", "modules/worlds/cache/b.bin"
+        proofs = [self.data(a), self.data(b)]
+        self.assertEqual({self.look(proofs)[0][n].verdict for n in (a, b)}, {c.LATER})
+        self.says(f"modules/worlds/raw/,{self.day(1)},the hunt is over")
+        items, _ = self.look(proofs)
+        self.assertEqual((items[a].verdict, items[b].verdict), (c.OUT, c.LATER))
+        self.assertIn(f"luz-5 does not use it since {self.day(1)}", items[a].why)
+        said = "\n".join(self.said)
+        self.assertIn(f"| modules/worlds/raw/ | luz-5 | {self.day(1)} |", said)
+        self.assertIn("main folder: holds", said)
+        bin_ = FakeBin(self.top / "aside")
+        self.assertIn("in the Recycle Bin", self.clean(self.approve(proofs), bin_, proofs=proofs)[0])
+        self.assertTrue((self.root / b).exists() and not (self.root / a).exists())
+
+    def test_one_file_may_be_named(self):
+        a, b = "modules/worlds/raw/a.bin", "modules/worlds/raw/ab.bin"
+        proofs = [self.data(a), self.data(b)]
+        self.says(f"{a},{self.day(1)},over")
+        items, _ = self.look(proofs)
+        self.assertEqual((items[a].verdict, items[b].verdict), (c.OUT, c.LATER))
+
+    def test_a_line_is_not_enough(self):
+        bare, kept, name = "modules/worlds/raw/bare.bin", "modules/worlds/raw/kept.bin", "modules/worlds/raw/a.bin"
+        self.data(bare)
+        proofs = [self.data(kept), self.data(name) | {"tested": ""}]
+        self.says(f"modules/worlds/raw/,{self.day(1)},over")
+        items, _ = self.look(proofs, keep=KEEP | {"files": [{"match": kept, "why": "open"}]})
+        self.assertEqual([items[n].verdict for n in (bare, kept, name)], [c.UNPROVEN, c.STAYS, c.UNPROVEN])
+
+    def test_a_folder_used_again_stays(self):
+        name, other = "modules/worlds/raw/a.bin", "modules/worlds/raw/deep/b.txt"
+        proofs = [self.data(name)]
+        self.says(f"modules/worlds/raw/,{self.day(5)},over")
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.OUT)
+        for ago, new, words in ((4, True, "used again"), (4, False, "used again"), (1, True, "used again")):  # changed, or only made, in any file of the folder
+            with self.subTest(ago=ago, changed=new):
+                put(self.root / other, b"x", time.time() - ago * 86400 if new else OLD)
+                made(self.root / other, OLD if new else time.time() - ago * 86400)
+                self.assertEqual(self.look(proofs)[0][name].verdict, c.LATER)
+                self.assertIn(words, "\n".join(self.said))
+
+    def test_forty_eight_hours_of_the_folder(self):
+        name = "modules/worlds/raw/a.bin"
+        proofs = [self.data(name, when=time.time() - 47 * 3600)]
+        self.says(f"modules/worlds/raw/,{self.day(0.5)},over")
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.LATER)
+        self.assertIn("less than 48", "\n".join(self.said))
+        self.assertEqual(self.look(proofs, now=time.time() + 2 * 3600)[0][name].verdict, c.OUT)
+
+    def test_a_day_without_an_hour_is_its_first_minute(self):
+        name = "modules/worlds/raw/a.bin"
+        noon = time.mktime((*time.localtime(OLD)[:3], 12, 0, 0, 0, 0, -1))
+        proofs = [self.data(name, when=noon)]
+        for date, verdict in ((time.strftime("%Y-%m-%d", time.localtime(noon)), c.LATER), (time.strftime("%Y-%m-%dT13:00", time.localtime(noon)), c.OUT)):
+            with self.subTest(date):
+                self.says(f"modules/worlds/raw/,{date},over")
+                self.assertEqual(self.look(proofs)[0][name].verdict, verdict)
+
+    def test_lines_that_are_refused(self):
+        name, ok = "modules/worlds/raw/a.bin", self.day(1)
+        proofs = [self.data(name), self.data("modules/stars/raw/s.bin")]
+        lines = {
+            f"modules/stars/raw/,{ok},over": "speaks only for worlds", f"modules/worlds/hunts/,{ok},over": "only what is in raw/", f"modules/worlds/,{ok},over": "only what is in raw/",
+            f"claims/,{ok},over": "only what is in raw/", f"modules/worlds/raw/../../stars/raw/,{ok},over": "not a plain name", f"../modules/worlds/raw/,{ok},over": "not a plain name",
+            f"modules\\worlds\\raw\\,{ok},over": "not a plain name", f"modules/worlds/raw/*,{ok},over": "not a plain name", f"C:/modules/worlds/raw/,{ok},over": "not a plain name",
+            f"modules/worlds//raw/,{ok},over": "not a plain name", f"modules/worlds/raw,{ok},over": "only what is in raw/", f"/modules/worlds/raw/,{ok},over": "not a plain name",
+            "modules/worlds/raw/,yesterday,over": "the date is not like", "modules/worlds/raw/,2026-13-40,over": "no such day", f"modules/worlds/raw/,{self.day(-1)},over": "in the future",
+            f"modules/worlds/raw/,{ok},": "does not say why", f"modules/worlds/raw/,{ok}": "not three columns", ",,": "not a plain name",
+        }  # fmt: skip
+        self.says(*lines)
+        items, _ = self.look(proofs)
+        self.assertNotIn(c.OUT, {i.verdict for i in items.values() if i.kind == "data"})
+        self.assertEqual(len(self.said), len(lines) + 2)
+        for (line, why), row in zip(lines.items(), self.said[2:], strict=True):
+            with self.subTest(line):
+                self.assertIn(why, row)
+        good = f"modules/worlds/raw/,{ok},over"
+        self.says(good, session="luz-9"), self.says(good, session="luz-3"), self.says(good, head="folder,why,date")
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.LATER)
+        for why in ("not the one of a session", "speaks only for stars", "the first line is not"):
+            self.assertIn(why, "\n".join(self.said))
+
+    def test_done_is_read_from_main_only(self):
+        name = "modules/worlds/raw/a.bin"
+        proofs, line = [self.data(name)], f"folder,date,why\nmodules/worlds/raw/,{self.day(1)},over\n"
+        put(self.root / "tools/clean/done/luz-5.csv", line.encode())  # on the disk, not in main
+        put(self.tree("side") / "tools/clean/done/luz-5.csv", line.encode())
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.LATER)
+        items = {i.path: i for i in c.look(self.root, c.Hub({"main": git(self.root, "rev-parse", "main")}, set()), KEEP, proofs, draft=[("luz-5.csv", line)])[0]}
+        self.assertEqual(items[name].verdict, c.OUT)
+        with mock.patch.object(sys, "argv", ["clean.py", "--draft", "--out", "captures/clean-list.json"]), self.assertRaises(c.Refused):
+            c.main()
+        self.says(f"modules/worlds/raw/,{self.day(1)},over")
+        for heads in (None, {"main": "0" * 40}):  # GitHub did not answer, or has something that is not here yet
+            items, _, said = c.look(self.root, c.Hub(heads, set()), KEEP, proofs)
+            self.assertNotEqual({i.path: i for i in items}[name].verdict, c.OUT)
+            self.assertIn("do not count now", said[0])
+
+    def test_the_mark_changes_with_the_line(self):
+        name = "modules/worlds/raw/a.bin"
+        proofs = [self.data(name)]
+        self.says(f"modules/worlds/raw/,{self.day(1)},over")
+        good = self.approve(proofs)
+        self.assertEqual([i["path"] for i in good["items"]], [name])
+        self.assertIn("luz-5|modules/worlds/raw/", good["items"][0]["said"])
+        for lines in ([f"modules/worlds/raw/,{self.day(2)},over"], [f"modules/worlds/raw/,{self.day(1)},other words"], []):
+            with self.subTest(lines):
+                self.says(*lines)
+                self.assertNotIn(good["items"][0]["mark"], [i["mark"] for i in self.approve(proofs)["items"]])
+                self.assertIn("stays", self.clean(good, FakeBin(self.top / "aside"), proofs=proofs)[0])
+        self.assertTrue((self.root / name).exists())
+
+    def test_what_changes_while_the_person_types_stops_everything(self):
+        name = "modules/worlds/raw/a.bin"
+        proofs = [self.data(name)]
+        self.says(f"modules/worlds/raw/,{self.day(1)},over")
+        good = self.approve(proofs)
+        items, branches = self.look(proofs)
+        typed = lambda word: bool(put(self.root / name, b"other", OLD + 5))  # noqa: E731
+        said = c.clean(self.root, good, list(items.values()), branches, FakeBin(self.top / "aside"), time.time(), typed)
+        self.assertTrue(len(said) == 1 and said[0].startswith("STOPPED") and "changed after the look" in said[0])
+        self.assertTrue((self.root / name).exists())
+
+    def test_a_proof_larger_than_the_line_stays(self):
+        self.data("modules/worlds/cache/many/a"), self.data("modules/worlds/cache/many/deep/b")
+        line = c.prove(self.root, str(self.root / "modules/worlds/cache/many")).split(",")
+        proof = dict(zip(("file", "bytes", "sha256"), line, strict=True)) | {"url": "https://example.org/", "start": "", "tested": "2026-12-29: the same"}
+        for folder, verdict in (("many/deep/", c.LATER), ("many/", c.OUT)):
+            with self.subTest(folder):
+                self.says(f"modules/worlds/cache/{folder},{self.day(1)},over")
+                self.assertEqual(self.look([proof])[0]["modules/worlds/cache/many"].verdict, verdict)
+
+    def test_data_that_a_link_reaches_stay(self):
+        name = "modules/worlds/raw/a.bin"
+        proofs = [self.data(name)]
+        self.says(f"modules/worlds/raw/,{self.day(1)},over")
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.OUT)
+        self.link(self.tree("user") / "modules/worlds/raw", self.root / "modules/worlds/raw")
+        self.assertEqual(self.look(proofs)[0][name].verdict, c.STAYS)
+
+    def test_a_line_frees_only_data(self):
+        self.data("modules/worlds/raw/a.bin")
+        put(self.root / "site/dist/a.js")
+        self.says(f"modules/worlds/raw/,{self.day(1)},over", f"site/dist/,{self.day(1)},over")
+        self.assertEqual(self.look()[0]["site/dist"].verdict, c.LATER)
+
+    def test_a_named_capture_leaves_the_main_folder_in_use(self):
+        put(self.root / "new.txt")
+        keep = KEEP | {"files": [], "leave": [{"match": "captures/named/*", "why": "said so"}]}
+        for ago, verdict in ((10, c.OUT), (1, c.LATER)):
+            with self.subTest(ago):
+                made(put(self.root / "captures/named/a.png", when=time.time() - ago * 86400), OLD)
+                self.assertEqual(self.look(keep=keep)[0]["captures/named/a.png"].verdict, verdict)
 
     def test_captures(self):
         for name in ("used.png", "again.png", "new.png", "pagina-achados/used.png"):
@@ -312,12 +496,12 @@ class Planted(unittest.TestCase):
 
     # --- what is cleaned, with a false Recycle Bin
 
-    def approve(self):
-        items, branches = self.look()
+    def approve(self, proofs: list = ()):
+        items, branches = self.look(proofs)
         return c.seal(list(items.values()), branches, time.time())
 
-    def clean(self, approved: dict, bin_: FakeBin, asked=lambda word: True, now: float | None = None):
-        items, branches = self.look()
+    def clean(self, approved: dict, bin_: FakeBin, asked=lambda word: True, now: float | None = None, proofs: list = ()):
+        items, branches = self.look(proofs)
         return c.clean(self.root, approved, list(items.values()), branches, bin_, now or time.time(), asked)
 
     def test_clean_needs_the_list_the_hash_and_the_word(self):

@@ -9,6 +9,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 | Mode | What it does |
 | --- | --- |
 | show, the default | Reads sizes, dates and git, and prints a table. It touches nothing. `--long` gives one line for each folder. `--out captures/clean-list.json` also writes the list, which is the only file it ever writes |
+| show with `--draft` | Uses the lines of `done/` that are beside the program and not in main yet, to check them. It cannot write a list |
 | `prove <file or folder>` | Reads it twice straight from the disk and prints the first columns of its line in `proofs.csv`. It writes nothing |
 | `clean <list>` | Sends an approved list to the Recycle Bin. A person types a word that has part of the hash of that list. Only after the owner says yes |
 
@@ -27,14 +28,37 @@ powershell -NoProfile -ExecutionPolicy Bypass -File tools/cores.ps1 luz-5 python
 ## What stays
 
 - What is in [`keep.json`](keep.json), with the reason. It begins with what supports the open findings.
-- Everything in a worktree that a session uses: changes not saved, a commit that is not on GitHub, a branch that is not in main, a lock, or any file changed in the last 48 hours. If GitHub does not answer, it stays.
+- Everything in a worktree that a session uses, except data under [the rule below](#data-in-a-worktree-that-is-in-use): changes not saved, a commit that is not on GitHub, a branch that is not in main, a lock, or any file changed in the last 48 hours. If GitHub does not answer, it stays.
 - Data without a proof, and data whose download was not tested.
 - Anything the program does not know, such as `.env`.
+
+## Data in a worktree that is in use
+
+Reading a file does not change its date, so a date alone cannot say that nobody needs it. A file of `raw/` or `cache/` leaves a worktree in use only when all of this is true:
+
+1. It has a complete proof in `proofs.csv`, and no rule of `keep.json` holds it.
+2. The session that owns the module wrote in `done/<session>.csv` that it does not use the folder any more. luz-1 speaks for planets, luz-2 for witness, luz-3 for stars, luz-4 for asteroids and luz-5 for worlds.
+3. The newest file of that folder, changed or made, is older than 48 hours **and** older than the line. If it is newer than the line, somebody came back, and the line does not count any more.
+4. No link of another worktree reaches it.
+5. It is in the list that the owner approved.
+
+```csv
+folder,date,why
+modules/worlds/raw/,2026-12-29T15:30,the hunt is over and its table is in the repository
+```
+
+- A folder ends with `/`. One file may be named too. A comma in `why` asks for quotation marks.
+- `date` is a day, or a day and an hour, in the time of this computer. A day alone counts from its first minute, so for files made on that same day write the hour.
+- The program reads these files as they are in main on GitHub, never from a worktree. Without GitHub, or if main there is newer than here, no line counts.
+- A line about another module, outside `raw/` and `cache/`, with `..` or in the future is refused, and the table says why. The others go on.
+- To use the data again, take the line away. A thing whose line changed after the list was made stays.
+
+A picture that the owner named under `leave` counts its own 48 hours, because the main folder is always in use.
 
 ## Locks of the clean mode
 
 1. The program and its rules have to be the same as on main, and the list needs its own hash and less than 7 days.
-2. It looks at everything again. What changed since the list, or is in use now, stays.
+2. It looks at everything again. What changed since the list, or is in use now, stays. Sizes and dates are read once more just before each thing leaves, because a person takes time to type.
 3. Only plain names inside the project. It refuses `..`, a disk, a network place, a wildcard, the root, `.git`, `claims/` and `hunts/`, and it refuses to work if the project is, or holds, a folder of Windows or of a person.
 4. It never goes through a junction or a link. A folder that has one inside is not sent.
 5. Always the Recycle Bin. It reads the limit of the bin, leaves 10% free, sends at most 1 GB at a time, and does not send what does not fit, because Windows would delete it, or older things, for good. It does not silence that warning of Windows.

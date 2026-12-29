@@ -324,8 +324,6 @@ ${footHtml(pageLink('/adopt/', 'adopt', { en: 'Do you see a dot in the circle? H
 
 /* What we have found: the list, and one page for each finding */
 const FOUND: Link = pageLink('/findings/', 'findings', { en: 'What we have found in old photos of space:', pt: 'O que já achamos em fotos antigas do espaço:' });
-/** Does the server hear the reasons? Only with a new version of it, which the owner has to approve. */
-const SAYS = process.env.VITE_SAY === 'on';
 const foundPage = () => {
   const claims = readClaims();
   return `${topBar()}\n${listHtml(readFindings(claims), count(claims), claims, linkImage, lastSearch())}\n${footHtml(FOUND)}`;
@@ -340,7 +338,7 @@ const aboutFindings = (): About => {
 const aboutFinding = (f: Finding): About => ({ title: { en: `${f.question.en} | Old Light`, pt: `${f.question.pt} | Old Light` }, question: f.question, description: { en: `${f.sentence.en} ${f.stands.at(-1)!.en}`, pt: `${f.sentence.pt} ${f.stands.at(-1)!.pt}` }, path: pathOf(f), image: linkImage(`finding-${f.name}`) });
 function findingPage(f: Finding): string {
   const all = readFindings().filter((x) => !x.fallen), next = all[(all.indexOf(all.find((x) => x.name === f.name)!) + 1) % all.length]!;
-  return `${topBar()}\n${findingHtml(f, next, linkImage, SAYS)}\n${footHtml(linkOfFinding(f, linkImage(`finding-${f.name}`)))}`;
+  return `${topBar()}\n${findingHtml(f, next, linkImage)}\n${footHtml(linkOfFinding(f, linkImage(`finding-${f.name}`)))}`;
 }
 
 /** Every story of a project that has an address of its own: the ones of the deck, the examples and the news of every day that is still kept. */

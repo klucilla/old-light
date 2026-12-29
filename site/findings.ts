@@ -33,6 +33,8 @@ export interface Message {
   state: 'checking' | 'ready' | 'sent' | 'answered' | 'corrected';
   sent?: string | Date;
   claims: string[];
+  /** Why it has not gone out, for the page: the end of the sentence "We have not told the list yet: ...". */
+  waits?: Text;
 }
 export function readOutbox(): Message[] {
   return MODULES.flatMap((id) => {
@@ -108,7 +110,12 @@ export function standing(module: Finding['module'], claims: Claim[], outbox: Mes
 
   const letters = [...new Map(claims.flatMap(about).map((m) => [m.file, m])).values()].sort((a, b) => day(a.sent!).localeCompare(day(b.sent!)));
   if (!letters.length && claims.every(isWeak)) stands.push({ en: 'We have told nobody, because the proof is still weak.', pt: 'Não avisamos ninguém, porque a prova ainda é fraca.' });
-  else if (!letters.length) stands.push({ en: `We have not told ${WHO[module].en} yet.`, pt: `Falta avisar ${WHO[module].pt}.` });
+  else if (!letters.length) {
+    // The reason is the one of the outbox, so that the page never asks for a notice that has to wait
+    const why = [...new Map(outbox.filter((m) => m.state === 'checking' && m.waits && claims.some((c) => m.claims.includes(c.id))).map((m) => [m.waits!.en, m.waits!])).values()];
+    const end = (lang: 'en' | 'pt') => (why.length ? `: ${list(why.map((w) => w[lang]), lang === 'en' ? 'and' : 'e')}.` : '.');
+    stands.push({ en: `We have not told ${WHO[module].en} yet${end('en')}`, pt: `Ainda não avisamos ${WHO[module].pt}${end('pt')}` });
+  }
   else {
     const to = [...new Set(letters.map((m) => m.to))], on = dayFull(day(letters[0]!.sent!)), some = part(steps.told);
     stands.push({ en: `We told ${list(to.map((x) => called(x).en), 'and')} on ${on.en}${some.en && `, about${some.en}`}.`, pt: `Avisamos ${list(to.map((x) => called(x).pt), 'e')} em ${on.pt}${some.pt && `, sobre${some.pt}`}.` });
@@ -256,14 +263,13 @@ export const DOUBTS: Record<string, Text> = {
 };
 /** Where the finding is a number in a list, there is no photo with a flaw and no place in the sky. */
 const OF_NUMBERS: Record<string, Text> = { other: { en: 'The number in the list is right', pt: 'O número da lista está certo' }, published: DOUBTS.published! };
-/** `says` is false while the server cannot hear it: then the page does not ask. */
-const doubtHtml = (f: Finding, says: boolean) => !says ? '' : `<section class="doubt" data-about="findings/${f.name}"><h2>${both({ en: 'Do you think it is wrong?', pt: 'Acha que está errado?' })}</h2>
+const doubtHtml = (f: Finding) => `<section class="doubt" data-about="findings/${f.name}"><h2>${both({ en: 'Do you think it is wrong?', pt: 'Acha que está errado?' })}</h2>
 <p>${both({ en: 'Tap the reason. No account needed.', pt: 'Toque no motivo. Não precisa de cadastro.' })}</p>
 <div class="reasons">${Object.entries(f.drawn ? OF_NUMBERS : DOUBTS).map(([say, words]) => `<button class="pill" type="button" data-say="${say}">${both(words)}</button>`).join('')}</div>
 <form class="where" hidden><label for="where">${both({ en: 'Where was it published? Paste the link, if you have it.', pt: 'Onde foi publicado? Cole o link, se tiver.' })}</label><input id="where" type="url" inputmode="url" maxlength="300" placeholder="https://" autocomplete="off"><button class="pill main" type="submit">${both({ en: 'Send', pt: 'Enviar' })}</button></form>
 <p class="thanks" role="status" hidden></p></section>`;
 
-export function findingHtml(f: Finding, next: Finding, image: (name: string) => string | null, says: boolean): string {
+export function findingHtml(f: Finding, next: Finding, image: (name: string) => string | null): string {
   const items = (all: Text[]) => `<ul>${all.map((x) => `<li>${both(x)}</li>`).join('')}</ul>`;
   const claim = (id: string) => `${REPO}/blob/main/claims/${id}.yaml`;
   const FOR: Text = { en: 'For astronomers: measurements, method and data', pt: 'Para astrônomos: medidas, método e dados' };
@@ -276,7 +282,7 @@ export function findingHtml(f: Finding, next: Finding, image: (name: string) => 
 <h2>${both({ en: 'Why it could be wrong', pt: 'Por que pode estar errado' })}</h2>${items(f.wrong)}
 <h2>${both({ en: 'Where it stands', pt: 'Em que pé está' })}</h2>${stepsHtml(f)}<p>${f.stands.map(both).join(' ')}</p>
 <div class="do">${shareHtml(linkOf(f, image(`finding-${f.name}`)))}<a class="pill" href="${pathOf(next)}">${both({ en: 'Next finding', pt: 'Próximo achado' })}</a></div>
-${doubtHtml(f, says)}
+${doubtHtml(f)}
 ${f.claims.length === 1 ? `<p class="small"><a href="${claim(f.claims[0]!)}">${both(FOR)}</a></p>` : `<details class="small"><summary>${both(FOR)}</summary><ul>${f.claims.map((id) => `<li><a href="${claim(id)}">${esc(id)}</a></li>`).join('')}</ul></details>`}
 <details class="small"><summary>${both(f.drawn ? { en: 'Where the numbers come from', pt: 'De onde vêm os números' } : { en: 'Who took the photos', pt: 'Quem tirou as fotos' })}</summary><p lang="en"><a href="${esc(f.source)}">${esc(f.credit)}</a></p></details></div>
 </main>`;

@@ -51,3 +51,5 @@
  .adopt .ex .go{margin-right:0}
  .adopt .note{top:8px}
 }
+/* while the photos add up, nothing else asks for attention */
+.adopt:is([data-step="watch"],[data-step="wait"])+.trio{display:none}

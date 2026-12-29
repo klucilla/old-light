@@ -35,6 +35,33 @@ button{font:inherit;cursor:pointer}
 .help-stop{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pill[aria-disabled="true"]{cursor:progress}
 .bar{position:fixed;z-index:3;top:calc(var(--top) + 14px);right:max(18px,env(safe-area-inset-right));display:flex;gap:10px}
+/* sharing: the menu of the phone, and WhatsApp beside it */
+.share{display:inline-flex;gap:8px;align-items:center}
+.share svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.share .pill{display:inline-flex;gap:8px;align-items:center}
+.share .wa{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:9px 18px 9px 14px;border-radius:22px;background:#08715a;color:#fff;font:600 16px/1.4 var(--modern);text-decoration:none}
+.share .wa:hover{background:#0a8268}
+.share .wa svg{fill:currentColor;stroke:none}
+html[lang="en"] .wa[data-l="pt"],html[lang="pt-BR"] .wa[data-l="en"]{display:none}
+.sending{margin:0;inset:auto;border:0;padding:12px;border-radius:28px;background:var(--night);box-shadow:0 0 0 2px var(--white),0 8px 30px rgba(19,14,22,.45);color:var(--white)}
+.sending:popover-open{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sending p:empty{display:none}
+.sending p{padding:0 10px;max-width:60vw;overflow-wrap:anywhere}
+/* the foot of every page: three icons, one word each */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;margin-inline:auto;padding:18px 12px max(18px,env(safe-area-inset-bottom))}
+body:has(>.trio){background:var(--glass)}
+.trio .share{display:contents}
+.trio :is(a,button){display:grid;justify-items:center;gap:6px;min-height:72px;align-content:center;padding:4px;border:0;background:none;color:var(--silver);font:600 16px/1.3 var(--modern);text-decoration:none}
+.trio svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trio :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+/* the way out of a page */
+.onward{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:center;padding:clamp(28px,4vw,48px) max(5vw,20px);background:var(--ink);color:var(--white)}
+.onward p{font:700 clamp(24px,2.4vw,34px)/1.15 var(--antique)}
+.onward .pill.main{background:var(--white);color:var(--silver);padding:11px 26px;border-radius:26px;font-size:18px}
+.onward :focus-visible{outline-color:#aebcff}
+.lost{display:grid;place-content:center;min-height:52vh;padding:40px max(5vw,20px);text-align:center}
+.lost h1{font:700 clamp(32px,4.4vw,60px)/1.08 var(--antique);text-wrap:balance}
+
 /* the bar of every page */
 .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(12px,2.2vw,34px);height:var(--top);padding:0 max(5vw,20px);background:var(--night);color:var(--white)}
 .top a,.top button{color:inherit;text-decoration:none;font:600 17px/44px var(--modern);background:none;border:0;padding:0;white-space:nowrap}
@@ -47,6 +74,7 @@ button{font:inherit;cursor:pointer}
 @media(max-width:759px){
  :root{--top:54px}
  .top{gap:15px}
+ .top .wide{display:none} /* on the phone, the projects are on the home page */
  .top a,.top button{font-size:16px}
  .top .brand{font-size:20px}
  .top .join{padding:0 13px;line-height:36px}
@@ -88,11 +116,16 @@ button{font:inherit;cursor:pointer}
 /* a page: one example per screen */
 .wait{visibility:hidden;animation:late 0s 3s forwards} /* until the stories are in order, or if they never come */
 @keyframes late{to{visibility:visible}}
-.of-day{position:absolute;z-index:2;font:600 16px/1.3 var(--modern);pointer-events:none}
-.of-day>span:last-child{display:block;font-weight:400}
+.of-day{margin-bottom:8px;font:600 16px/1.3 var(--modern);letter-spacing:0}
+.of-day>span:last-child{font-weight:400}
+.ex>.share{z-index:2}
+.watching .ex>.share{visibility:hidden}
 body:has(.parade){overflow:hidden}
 .parade{height:calc(100vh - var(--top));height:calc(100dvh - var(--top));overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
 .ex,.end{height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.end{height:calc(100% - 58px)} /* the foot shows its icons, so that nobody thinks the page is over */
+.parade>.trio{scroll-snap-align:end}
+.watching .parade>.trio{display:none}
 .ex h1,.ex h2{font-size:29px}
 .go{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .seal{display:inline-block;white-space:nowrap}
@@ -111,7 +144,10 @@ body:has(.parade){overflow:hidden}
  .bar{top:calc(var(--top) + 3px);right:12px}
  .dots{display:none}
  .ex{display:grid;grid-template-rows:50px minmax(0,1fr) auto}
- .of-day{left:20px;right:140px;top:6px;line-height:1.2}
+ .ex>.share{grid-area:1/1;align-self:center;justify-self:start;margin-left:12px}
+ .ex>.share .word{display:none}
+ .ex>.share .wa{width:44px;padding:0}
+ .ex>.share .pill{padding:9px 15px}
  .ex .old{position:relative;inset:auto;clip-path:none;grid-area:1/1/4/2;display:grid;grid-template-rows:subgrid}
  .ex .new{display:none}
  .ex .stage{grid-area:2/1}
@@ -133,13 +169,16 @@ body:has(.parade){overflow:hidden}
  .ex h1,.ex h2{font-size:24px}
 }
 @media(max-width:379px){
+ .ex>.share{gap:6px}
+ .ex>.share .pill svg{display:none}
  .ex .go{gap:8px;margin-right:-60px}
  .old .seal{padding:5px 10px 3px;font-size:20px}
  .ex .go .pill{padding:9px 14px}
 }
 @media(min-width:760px){
  .ex .stage{position:absolute;inset:0}
- .of-day{left:max(5vw,28px);top:22px;font-size:18px}
+ .ex>.share{position:absolute;left:max(5vw,28px);top:14px}
+ .of-day{font-size:18px;margin-bottom:14px}
  .txt .next{display:none}
  .ex .txt{position:absolute;left:max(5vw,28px);top:50%;transform:translateY(-54%);width:37%;max-width:560px}
  .ex h1,.ex h2{font-size:clamp(38px,4.6vw,68px)}

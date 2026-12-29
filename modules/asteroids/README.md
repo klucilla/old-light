@@ -141,6 +141,7 @@ When five people have looked at an asteroid of "Adopt", a program measures it tw
 ```powershell
 uv run --locked python -X utf8 -m asteroids.search --day 2026-12-30 --state <folder> --out <empty folder>
 uv run --locked python -X utf8 -m asteroids.search --again <name> --state <folder> --out <empty folder>   # measures one of them again, from the archive
+uv run --locked python -X utf8 -m asteroids.proof measure                                                  # the known example again, with the photos that `asteroids.proof ask` downloaded in 2026
 uv run --locked python -X utf8 -m asteroids.alarm                                                          # the false alarms, with the photos of the ten in cache/
 ```
 

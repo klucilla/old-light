@@ -197,7 +197,11 @@ network is fine, it does not look like a block, the archive ignores a request fo
 | Measured twice, in separate runs, from the disk | Every number the same |
 | The slow nights | 15 August: 102 and 92 seconds. 29 August: 141 and 106. 1 September: 33, 113, 47 and 13. All the others: from 2 to 7 |
 
-The 35 photos are also equal, byte for byte, to the ones of 27 December. So the proof is whole with one day of requests: the other days were not needed. The 0.01 between the two signals is the rounding of the list, as said above.
+The 35 photos are also equal, byte for byte, to the ones of 27 December. So the proof is whole with one day of requests: the other days were not needed. The same bytes and the same steps give the same number, so what this run shows is that the archive still sends these photos and that the program gets there from the start, and not a new fact about the asteroid.
+
+For the last four photos, from 21:41 UTC, the daily robot was also asking this archive for the whole night, from GitHub: two connections in all, which is the most that we allow.
+
+The 0.01 between the two signals is the rounding of the list, as said above.
 
 **2. How the archive is asked,** here and in the search of the day. This takes the place of the four tries of 3 minutes.
 
@@ -211,3 +215,4 @@ anything else.
 - **No photo is kept from one day to the next on GitHub,** and a piece that does not end is done again from the start. In a public repository other people can open what a job keeps.
 - **Nothing of the queue goes to a public place, not a photo and not a name.** The squares are made in a folder that GitHub does not publish. The memory in the branch `daily`, which had the names of the pieces already measured, now has a mark in place of each name.
 - **What a mark can and cannot do.** The name is not there to be read. But the list of the pieces is public, because the page needs it, so with some work anybody can make the 131 marks and compare. Only a secret key would stop that, and this project keeps none.
+- **The strength of the dot** goes with each known asteroid, rounded, because the contract of the robot asks for a number. The squares of the queue are on the site, because the page draws them. So the same work, a measure of the 131 pieces, tells which ones have that number.

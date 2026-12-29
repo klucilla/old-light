@@ -67,6 +67,8 @@ If the third does not get there, the search is not turned on.
 
 The same two steps on stars that **are** in VSX and changed on the same nights: kinds M, UG, RCB, ZAND and N, with 3 magnitudes or more between their extremes and a maximum of 13 or brighter. The first 30, in the order of the name in ZTF, that pass the same cuts of the list "Which stars", but for VSX. **At least 10 of the 30 have to come back.** Hunt 1 showed that the curve finds only 23% to 62% of the changes planted in it, so all 30 are not expected.
 
+**Changed on 29 December 2026, before any plate.** The nights of 21 and 28 December have only 11 such stars, not 30. The nights of 22 to 27 December come in, one after the other, until there are 30, and each one adds its stars in the order of the name. The cut stays: at least 10 of 30, or one in three if the whole week has fewer. The 1,186 ordinary stars to measure are in `daily-changed/lists.json`, also written before any plate. The first 650 are measured, and the others wait for a tighter cut.
+
 ## What this search cannot see
 
 - Stars fainter than about B 15, and what happened between 1989 and 2018.

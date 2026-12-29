@@ -19,6 +19,35 @@ OUT = Path(__file__).resolve().parent.parent / "hunts" / "daily-changed"
 KEYS = ("ref_text", "ref_number", "gsc_bin_index", "ra_deg", "dec_deg", "stdmag", "num_matches")
 
 
+def known(stars: dict, vsx: dict, key: list) -> list:
+    """The answer key: up to 30 stars of VSX that change a lot and that pass the same cuts, in the order of the name."""
+    have, key = {k["oid"] for k in key}, list(key)
+    for oid in sorted(set(vsx) - have):
+        r = vsx[oid]
+        if len(key) < 30 and re.match(r"(M|UG\w*|RCB|ZAND|N\w*)([:/+|]|$)", r["type"]) and r["min"] and r["max"] and float(r["max"]) <= 13 and float(r["min"]) - float(r["max"]) >= 3:
+            s = stars[oid]
+            entry, _ = search.place(s, api.catalog(s["ra"], s["dec"], 120))
+            if entry and search.sure(s, search.history(oid)):
+                key.append({"oid": oid, "name": r["name"], "type": r["type"], "entry": {k: entry[k] for k in KEYS}})
+    return key
+
+
+def more(days: list[str]) -> None:
+    """Other nights of the week, one after the other, until the key has 30."""
+    file = OUT / "lists.json"
+    for day in days:
+        a = json.loads(file.read_text(encoding="utf8"))
+        if len(a["key"]) >= 30:
+            break
+        if day in a["days"]:
+            continue
+        stars = {s["oid"]: s for s in search.moved(search.night(dt.date.fromisoformat(day)))}
+        a["key"] = known(stars, search.listed(list(stars.values())), a["key"])
+        a["days"].append(day)
+        file.write_text(json.dumps(a, separators=(",", ":")), encoding="utf8")
+        print(day, len(stars), "stars, key", len(a["key"]), flush=True)
+
+
 def lists(days: list[str]) -> None:
     OUT.mkdir(exist_ok=True)
     stars, vsx = {}, {}
@@ -27,14 +56,7 @@ def lists(days: list[str]) -> None:
         stars |= {s["oid"]: s for s in new}
         vsx |= search.listed(new)
         print(day, len(new), "stars,", len(vsx), "in VSX", flush=True)
-    key = []
-    for oid in sorted(vsx):
-        r = vsx[oid]
-        if len(key) < 30 and re.match(r"(M|UG\w*|RCB|ZAND|N\w*)([:/+|]|$)", r["type"]) and r["min"] and r["max"] and float(r["max"]) <= 13 and float(r["min"]) - float(r["max"]) >= 3:
-            s = stars[oid]
-            entry, _ = search.place(s, api.catalog(s["ra"], s["dec"], 120))
-            if entry and search.sure(s, search.history(oid)):
-                key.append({"oid": oid, "name": r["name"], "type": r["type"], "entry": {k: entry[k] for k in KEYS}})
+    key = known(stars, vsx, [])
     print("key", len(key), flush=True)
     # ordinary stars: up to eight around each star of the night, unlisted ones first, then the listed in the order of the name
     centres = sorted(stars, key=lambda o: (o in vsx, o))
@@ -92,6 +114,8 @@ if __name__ == "__main__":
     api.AGENT, api.TRIES, api.WAIT, api.PAUSE = daily.AGENT, 5, 90, 0.2
     if sys.argv[1] == "lists":
         lists(sys.argv[2:])
+    elif sys.argv[1] == "more":
+        more(sys.argv[2:])
     else:
         a = [int(v) for v in sys.argv[3:5]]
         c = search.Cut(int(sys.argv[5]), float(sys.argv[6]), int(sys.argv[7])) if len(sys.argv) > 5 else search.Cut()

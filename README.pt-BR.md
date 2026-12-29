@@ -158,7 +158,9 @@ O crédito que cada fonte pede está na página dela no site, em **Como sabemos?
 
 ## Como citar
 
-No computador, use **Cite this repository**, no lado direito da página do projeto. Um endereço permanente (DOI) virá com a primeira versão publicada.
+O endereço permanente (DOI) é [10.5281/zenodo.25760119](https://doi.org/10.5281/zenodo.25760119). Ele vale para todas as versões e leva à mais nova. Lá, cada versão também tem o próprio endereço.
+
+No computador, **Cite this repository**, no lado direito da página do projeto, dá o texto pronto para copiar.
 
 ## Licença
 

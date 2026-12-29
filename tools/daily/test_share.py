@@ -25,6 +25,7 @@ class Findings(unittest.TestCase):
         self.assertEqual([share.day({"date": d}, "pt") for d in ("1986", "2026-12", "2019-11-02")], ["1986", "dez de 2026", "2 de nov de 2019"])
         self.assertEqual([share.day({"date": d}, "en") for d in ("1986", "2026-12", "2019-11-02")], ["1986", "Dec 2026", "Nov 2, 2019"])
 
+    @unittest.skipUnless(share.FONTS.is_dir(), "the fonts come with `npm ci`")
     def test_before_and_after_side_by_side(self):
         pictures = share.Pictures(self.root / "out")
         self.assertEqual(pictures.finding(self.card, "finding-x", self.root, weak=True), "finding-x")

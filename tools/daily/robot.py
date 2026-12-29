@@ -733,9 +733,9 @@ def main() -> int:
     elif a.step == "told":
         leads(a.state, told=True)
     elif a.step == "known":
-        print(known(a.state, now))
+        print(known(a.state, a.now))
     elif a.step == "known-told":
-        known(a.state, now, told=True)
+        known(a.state, a.now, told=True)
     elif a.step == "photos":
         print(rewrite_photos(a.state, a.photos, a.repo, a.old))
     elif a.step == "site":

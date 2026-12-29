@@ -37,6 +37,14 @@ Quando a busca já acontece dentro do coletor de histórias, como na Testemunha,
 
 **Medir de novo, do zero.** Com `--again <id da pista>`, o mesmo programa baixa tudo outra vez, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. É o primeiro passo da conferência.
 
+O arquivo tem mais três campos, que a [conferência pela IA](ai-check.md) lê:
+
+- `data`: cada número usado na conta, com `name`, `value`, `unit` e `source`, em palavras que qualquer pessoa entende.
+- `about`: os nomes do objeto, para achar o que o artigo diz sobre ele.
+- `passes`: se a pista passou de novo. É o que o código achou, e não vai para a IA.
+
+Testemunha e Planetas já escrevem os três. Estrelas ainda não: as pistas dela vão direto para uma sessão, até ter o seu gabarito.
+
 ## `search.json`
 
 ```json

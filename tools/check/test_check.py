@@ -109,6 +109,11 @@ class Answers(unittest.TestCase):
                          (said("falls", *[reason()] * 5), "more than 4")):
             self.assertIn(why, check.thrown_out(bad, TEXTS))
 
+    def test_the_model_does_not_know_what_the_code_thought(self):
+        texts = check.texts_of(LEAD | {"seal": "x"}, {"passes": True, "answer": "yes", "why": "because", "numbers": {"listed": 5}}, "r", {})
+        self.assertEqual(json.loads(texts["second measure"]), {"numbers": {"listed": 5}})
+        self.assertNotIn("seal", texts["lead"])
+
     def test_the_road(self):
         a = lambda v: {"verdict": v}  # noqa: E731
         self.assertEqual(check.road([a("falls"), a("falls")]), "falls")

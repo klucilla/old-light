@@ -14,7 +14,7 @@ from pathlib import Path
 import check
 
 FILES = ("modules/planets/hunts/ai-key.json", "modules/witness/hunts/ai-key.json")
-HOW_MANY = {"planets": {"real": 6, "not real": 6}, "witness": {"real": 4, "not real": 4}}
+HOW_MANY = {"planets": {"real": 6, "not real": 8}, "witness": {"real": 4, "not real": 2}}
 TELLS = re.compile(r"claims/|/hunts/|verdict|not real|explained|possible error|candidate|false alarm|corrected|mistake|\bwrong\b", re.I)  # words that would give the answer
 
 

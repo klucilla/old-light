@@ -32,7 +32,7 @@ def twenty() -> list[dict]:
 
 
 def answer(verdict: str) -> tuple:
-    reasons = [{"en": "The list explains it.", "pt": "A lista explica.", "quote": '"passes": true', "from": "second measure"}] if verdict == "falls" else []
+    reasons = [{"en": "The list explains it.", "pt": "A lista explica.", "quote": '"unit": "d"', "from": "second measure"}] if verdict == "falls" else []
     return "end_turn", json.dumps({"verdict": verdict, "reasons": reasons, "missing": None}), None
 
 

@@ -79,3 +79,15 @@ alarms in the three controls, and 1.64 times gives 22, 26 and 25, about 2%. With
 rule can only stop more, never let more through. The cut stays at 7 and 3.
 
 **What we measure now, with the new rule:** the same controls, on the ten as they are and on the ten made 1.25 and 1.64 times louder. The limit is the same, one false lead a week, and it has to hold in the three.
+
+**What came out, with the new rule.** Again in two separate runs, with the same table. This is the table in `hunts/daily-adopted.csv` now.
+
+| The ten | Fakes found | Empty places | Negative | Slid at random |
+| --- | --- | --- | --- | --- |
+| as they are | 280 of 280 | 0 of 1,120 | 0 of 1,120 | 1 of 1,000 |
+| 1.25 times louder | 280 of 280 | 0 of 1,120 | 0 of 1,120 | 1 of 1,000 |
+| 1.64 times louder | 279 of 280 | 0 of 1,120 | 0 of 1,120 | 1 of 1,000 |
+
+- The ten still come back, all of them. Only 2019 CE5 changes, from 10.1 to 9.4. In the louder rows this proves nothing, because there the asteroid was made brighter together with the noise. The fakes were not, so they are the test.
+- The false leads stay at about one in 7 months, also in a noisy piece.
+- Louder photos made here are not the same as a piece with something left of the stars, which can leave spots. The three controls cannot say how often that happens in the queue. That is one more reason to check every lead.

@@ -80,6 +80,8 @@ def test_five_pieces_a_day_at_most_and_the_others_wait(site):
     everybody = answers(EXAMPLE, *(f"empty-{k}" for k in range(7)))
     search.run(DAY, site / "state", site / "a", everybody)
     assert found(site / "a")["looked"] == 5 and found(site / "a")["left_out"][0]["n"] == 3
+    search.run(DAY, site / "state", site / "again", everybody)
+    assert found(site / "again") == found(site / "a")
     search.run(DAY + dt.timedelta(1), site / "state", site / "b", everybody)
     assert found(site / "b")["looked"] == 3
 
@@ -101,6 +103,16 @@ def flat(n=20, height=0.0, seed=1, only=None):
 def test_one_bad_photo_is_not_a_lead():
     got = search.measure(flat(height=60, only=3))[0]
     assert got["signal"] > 7 and not got["passes"]
+
+
+def test_a_noisy_piece_needs_more_and_a_quiet_one_does_not_need_less():
+    p = flat(height=2.0)  # about 9 in the sum of 20
+    assert search.measure(p)[0]["passes"]
+    loud = Photos(p.signal * 1.0, p.weight / 2, p.hours, p.dx, p.dy)  # the same light, and photos that say they are quieter than they are
+    assert search.noise(loud) == pytest.approx(2**0.5, rel=0.05)
+    assert search.measure(loud)[0]["signal"] == pytest.approx(search.measure(p)[0]["signal"], rel=0.05)
+    quiet = Photos(p.signal * 0.5, p.weight, p.hours, p.dx, p.dy)
+    assert not search.measure(quiet)[0]["passes"]
 
 
 def test_a_slow_drift_is_followed_and_a_dot_farther_away_is_not_ours():

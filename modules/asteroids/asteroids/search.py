@@ -34,6 +34,7 @@ AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 # --- the rule. The cut itself is THRESHOLD and HALF, of stack.py ---
 A_DAY = 5  # pieces
 NEAR = 3.5  # arcseconds from the middle, from the first photo to the last
+CIRCLE = 10  # arcseconds: the noise is measured outside of it
 STEP = 0.7  # of the drift, in arcseconds from the middle of the time to its end
 TRIES, PAUSE = 4, 30  # for each photo of --again, and seconds, longer each time
 
@@ -60,10 +61,19 @@ def halves(n: int) -> tuple[slice, slice]:
     return slice(0, n // 2), slice(n // 2, n)
 
 
+def noise(p: Photos) -> float:
+    """Of the sum, outside the circle. It should be 1. It is more when the archive leaves something of the stars."""
+    r = p.signal.shape[-1] // 2
+    y, x = np.mgrid[-r : r + 1, -r : r + 1]
+    v = stack(p, 0, 0)[(np.hypot(x, y) > CIRCLE) & (p.weight.sum(0) > 0)]
+    return 1.4826 * float(np.median(np.abs(v - np.median(v))))
+
+
 def measure(p: Photos, at=((0, 0),)) -> list[dict]:
     """For each place, in pixels west and south of the middle, the strongest track near it. One that passes comes before a stronger one that does not."""
     side = p.signal.shape[-1]
     a, b = (p.part(h) for h in halves(len(p)))
+    loud = max(1.0, noise(p))
     r = int(NEAR)
     dy, dx = np.mgrid[-r : r + 1, -r : r + 1]
     at = np.asarray(at)
@@ -74,7 +84,7 @@ def measure(p: Photos, at=((0, 0),)) -> list[dict]:
             near = (np.hypot(dx - vx, dy - vy) <= NEAR) & (np.hypot(dx + vx, dy + vy) <= NEAR)
             if not near.any():
                 continue
-            whole, one, two = (stack(q, vx, vy)[Y, X] for q in (p, a, b))
+            whole, one, two = (stack(q, vx, vy)[Y, X] / loud for q in (p, a, b))
             ok = (whole > THRESHOLD) & (one > HALF) & (two > HALF) & near
             for k in range(len(at)):
                 for good in (True, False):
@@ -119,8 +129,8 @@ def five(ask=ask, wait=time.sleep) -> set[str]:
 # --- the day ---
 
 
-def remembered(state: Path) -> dict[str, list[str]]:
-    """Day: the pieces measured on it."""
+def remembered(state: Path) -> dict[str, dict]:
+    """Day: the pieces measured on it, and how many had to wait."""
     file = state / "measured.json"
     return json.loads(file.read_text("utf8")) if file.exists() else {}
 
@@ -139,15 +149,14 @@ def numbers(m: dict) -> dict:
 
 def run(day: dt.date, state: Path, out: Path, ask=ask, wait=time.sleep) -> int:
     q, memory, today = queue(), remembered(state), day.isoformat()
-    waiting = 0
     if today not in memory:
-        done, before = five(ask, wait), {i for ids in memory.values() for i in ids}
+        done, before = five(ask, wait), {i for old in memory.values() for i in old["pieces"]}
         new = [i for i in lines(q) if i in done and i not in before]
         if not new:
             print("no new piece with five answers")
             return 3
-        memory[today], waiting = new[:A_DAY], len(new[A_DAY:])
-    ids = memory[today]
+        memory[today] = {"pieces": new[:A_DAY], "wait": len(new[A_DAY:])}
+    ids, waiting = memory[today]["pieces"], memory[today]["wait"]
     leads = leads_of(today, ids, q)
     found = {
         "looked": len(ids),
@@ -212,7 +221,7 @@ def from_the_start(i: str, folder: Path, get=download) -> Photos:
 def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
     q, memory = queue(), remembered(state)
     day = name[:10]
-    found = {lead: (i, m) for lead, i, m in leads_of(day, memory.get(day, []), q)}
+    found = {lead: (i, m) for lead, i, m in leads_of(day, memory.get(day, {"pieces": []})["pieces"], q)}
     if name not in found:
         raise Trouble("this lead is not in the memory")
     i, before = found[name]

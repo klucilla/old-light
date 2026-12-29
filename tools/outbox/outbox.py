@@ -30,7 +30,7 @@ def messages(root: Path = ROOT) -> list[dict]:
         head = fields(f.read_text("utf8"))
         if head:
             title = re.search(r"^# (.+)$", f.read_text("utf8"), re.M)
-            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem})
+            out.append({**head, "claims": re.findall(r"[\w-]+", head.get("claims", "")), "part": re.findall(r"[\w-]+", head.get("part", "")), "file": f.relative_to(root).as_posix(), "title": title[1].strip() if title else f.stem})
     return out
 
 
@@ -56,14 +56,15 @@ def day(d: str) -> str:
 def lines(finding: dict, post: list[dict]) -> list[tuple[str, str, str, str]]:
     """Destination, state, what is missing and who it depends on: one of each for every place that should hear about the finding."""
     out = []
-    mine = [m for m in post if finding["id"] in m["claims"]]
+    mine = [m for m in post if finding["id"] in m["claims"] + m.get("part", [])]
     for to in dict.fromkeys(m["to"] for m in mine):
         here = [m for m in mine if m["to"] == to]
         gone, waiting = [m for m in here if m["state"] in GONE], [m for m in here if m["state"] not in GONE]
         by = [b for b in finding["by"] if b.get("who") == to]
         state, missing, depends = [], [], []
         if gone:
-            state.append(f"enviado em {day(min(m['sent'] for m in gone))}")
+            whole = [m for m in gone if finding["id"] in m["claims"]]  # `part`: the message speaks of a piece of the finding, and the page does not say "told"
+            state.append(f"{'enviado' if whole else 'só uma parte, enviada'} em {day(min(m['sent'] for m in whole or gone))}")
         if by and "rows" in by[0]:
             state.append(f"ele já corrigiu {by[0]['rows']} das {by[0]['of']} linhas do achado")
         elif by:
@@ -91,7 +92,7 @@ def problems(all_findings: list[dict], post: list[dict]) -> list[str]:
             out.append(f"{m['file']}: it has a day of sending, and did not go out")
         if m.get("state") == "checking" and not (m.get("missing") and m.get("depends") and m.get("waits")):
             out.append(f"{m['file']}: say what is missing, who it depends on, and why it waits, for the page")
-        out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] if c not in known]
+        out += [f"{m['file']}: there is no claims/{c}.yaml" for c in m["claims"] + m.get("part", []) if c not in known]
     for to in {m["to"] for m in post}:
         if len([m for m in post if m["to"] == to and m["state"] == "ready"]) > 1:
             out.append(f"{to}: two messages are ready, and only one goes out at a time")

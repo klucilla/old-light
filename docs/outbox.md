@@ -52,7 +52,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 |  |  | Open Exoplanet Catalogue | em conferência | A resposta à primeira mensagem | Open Exoplanet Catalogue |
 | 17 | [Cinco artigos com um número que não combina com o resto da própria tabela, repetido por um catálogo](../claims/planets-paper-tables.yaml) | Exoplanet.eu | em conferência | O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens | Exoplanet.eu |
 |  |  | NASA Exoplanet Archive | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |
-|  |  | Open Exoplanet Catalogue | enviado em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
+|  |  | Open Exoplanet Catalogue | só uma parte, enviada em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
 | 18 | [Sete números soltos, em dois catálogos, que não são os do artigo](../claims/planets-single-cells.yaml) | Exoplanet.eu | enviado em 27/12/2026, ele já corrigiu 4 das 7 linhas do achado | a correção do resto | Exoplanet.eu |
 |  |  | Open Exoplanet Catalogue | enviado em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
 | 19 | [Nove planetas com a órbita, na tabela da NASA, em raios do Sol, em uma coluna que conta raios da própria estrela. Em sete deles o escorregão já está no artigo](../claims/planets-solar-radii.yaml) | Exoplanet.eu | enviado em 27/12/2026, explicado por ele em uma nota | os números da tabela, que ainda são os antigos | Exoplanet.eu |

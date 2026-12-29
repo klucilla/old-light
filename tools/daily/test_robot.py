@@ -457,6 +457,71 @@ class TheSearch(unittest.TestCase):
         robot.keep(self.state, self.result(self.found(looked=3, leads=(), data="2026-10-31")), NOON)
         self.assertEqual(robot.load(robot.search_file(self.state, DAY, "planets"), {})["looked"], 203)
 
+    def again(self, answer: dict, run=None, **result) -> dict[str, dict]:
+        """`robot.py again` with a program that leaves these second measures, by the name of the lead. A text is what it says when it fails."""
+        def program(command, **k):
+            lead, out = command[command.index("--again") + 1], Path(command[command.index("--out") + 1])
+            self.ran.append((command[command.index("-m") + 1], lead, (Path(command[command.index("--state") + 1]) / "seen.csv").is_file()))
+            said = answer.get(lead)
+            if isinstance(said, dict):
+                (out / "again.json").write_text(json.dumps({"id": lead, **said}), encoding="utf-8")
+                return subprocess.CompletedProcess(command, 0, "fine", "")
+            if said is None:
+                raise subprocess.TimeoutExpired(command, k["timeout"])
+            return subprocess.CompletedProcess(command, 1, said, "")
+
+        self.ran = []
+        with mock.patch.object(robot.subprocess, "run", program):
+            return robot.second(result.pop("name", "planets-search"), self.state, result.pop("folder"), NOON)
+
+    def test_each_lead_is_measured_again_on_the_same_day(self):
+        (self.root / "modules/planets/planets").mkdir()
+        (self.root / "modules/planets/planets/search.py").write_text("", encoding="utf-8")
+        results = self.result(self.found(leads=("good-1", "gone-2", "down-3", "slow-4")))
+        fine = {"numbers": {"listed": 1.5}, "data": [{"name": "mass", "value": 1.5, "unit": "", "source": "x"}], "about": ["Star 1 b"]}
+        done = self.again({"good-1": {"passes": True, **fine}, "gone-2": {"passes": False, **fine}, "down-3": "did not answer: Exoplanet.eu"}, folder=results / "one")
+        self.assertEqual(self.ran, [("planets.search", n, True) for n in ("good-1", "gone-2", "down-3", "slow-4")])  # with the tables that the search has just left
+        self.assertEqual(done["down-3"]["failed"], "did not answer: Exoplanet.eu")
+        self.assertIn("stopped after 8 minutes", done["slow-4"]["failed"])
+        said = robot.keep(self.state, results, NOON)["planets-search"]
+        for words in ("4 leads", "good-1: still there", "gone-2: gone", "down-3: not measured again"):
+            self.assertIn(words, said)
+        kept = lambda: {x["id"]: x["again"] for x in robot.load(robot.search_file(self.state, DAY, "planets"), {})["leads"]}  # noqa: E731
+        self.assertEqual({k: v.get("passes") for k, v in kept().items()}, {"good-1": True, "gone-2": False, "down-3": None, "slow-4": None})
+        # the next day only the two that failed are tried again, also when the search has nothing new
+        tomorrow = self.result(None, code=3, said="nothing new")
+        self.again({"down-3": {"passes": True, **fine}, "slow-4": "again nothing"}, folder=tomorrow / "one")
+        self.assertEqual([r[1] for r in self.ran], ["down-3", "slow-4"])
+        self.assertIn("down-3: still there", robot.keep(self.state, tomorrow, NOON)["planets-search"])
+        self.assertTrue(kept()["down-3"]["passes"])
+
+    def test_a_second_measure_that_breaks_the_form_is_not_a_measure(self):
+        results = self.result(self.found(leads=("a-1", "b-2", "c-3")))
+        for name, body in {"a-1": {"id": "a-1", "passes": "yes", "numbers": {"x": 1}}, "b-2": {"id": "b-2", "passes": True, "numbers": {"x": float("nan")}}}.items():
+            robot.save(results / "one" / "again" / f"{name}.json", body)
+        (results / "one" / "again" / "c-3.json").write_text("{", encoding="utf-8")
+        robot.keep(self.state, results, NOON)
+        self.assertEqual(["failed" in x["again"] for x in robot.load(robot.search_file(self.state, DAY, "planets"), {})["leads"]], [True] * 3)
+
+    def test_the_collector_of_witness_measures_again_and_the_one_of_planets_does_not(self):
+        for p, program in (("planets", "search"), ("witness", "daily")):
+            (self.root / "modules" / p / p).mkdir(parents=True)
+            (self.root / "modules" / p / p / f"{program}.py").write_text("", encoding="utf-8")
+        for name, ran in (("witness", [("witness.daily", "a-1", True)]), ("planets", []), ("stars", []), ("night", [])):
+            self.again({"a-1": "no"}, name=name, folder=self.result(self.found()) / "one")
+            self.assertEqual(self.ran, ran if name != "stars" else [("stars.daily", "a-1", True)], name)
+
+    def test_what_loses_its_worth_in_days_may_be_told_alone(self):
+        found = self.found(leads=("a-1", "moving-2"))
+        found["leads"][1]["soon"] = True
+        robot.keep(self.state, self.result(found), NOON)
+        self.assertIn("moving-2", notice := robot.leads(self.state, told=True, soon=True))
+        self.assertNotIn("a-1", notice)
+        self.assertEqual(robot.leads(self.state, soon=True), "")
+        self.assertIn("a-1", robot.leads(self.state))
+        found["leads"][1]["soon"] = "yes"
+        self.refused("soon", found)
+
     def test_what_is_known_is_counted_apart_and_told_once_a_week(self):
         (self.root / "modules/asteroids/hunts").mkdir(parents=True)
         (self.root / "modules/asteroids/hunts/daily-x.md").write_text("The rule", encoding="utf-8")

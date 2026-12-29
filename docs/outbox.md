@@ -4,10 +4,11 @@ Feita por `python tools/outbox/outbox.py`, a partir de `claims/` e das primeiras
 
 Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depois do sim. Uma mensagem por destino de cada vez, e cada linha é relida no dia do envio.
 
-**29 achados. Nenhuma mensagem pronta para sair.**
+**29 achados. 1 mensagem pronta para sair.**
 
 ## Depende do dono
 
+- Dar o sim: [Message to the LROC team: a change at 15.924 S, 73.067 E](../modules/worlds/drafts/lroc-change-8-1.md)
 - Rodar o comando do ZTF
 
 ## As mensagens
@@ -18,7 +19,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 | Exoplanet.eu | [exoplanet-eu-2](../modules/planets/drafts/exoplanet-eu-2.md) | enviada em 27/12/2026, e o catálogo já corrigiu uma parte | a correção do resto | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada em 27/12/2026, e respondida | a correção do resto | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu-3](../modules/planets/drafts/exoplanet-eu-3.md) | em conferência | O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens | Exoplanet.eu |
-| LROC team | [lroc-change-8-1](../modules/worlds/drafts/lroc-change-8-1.md) | em conferência | A medida do tamanho por quem não viu a primeira, e o sim do dono | luz-5 e dono |
+| LROC team | [lroc-change-8-1](../modules/worlds/drafts/lroc-change-8-1.md) | pronta | o sim | dono |
 | Minor Planet Center | [2020-01-14](../modules/asteroids/drafts/2020-01-14.md) | em conferência | Outra noite que confirme. Procuramos em três, e nenhuma confirma | luz-4, se houver outra noite com fotos |
 | NASA Exoplanet Archive | [nasa-email](../modules/planets/drafts/nasa-email.md) | enviada em 27/12/2026 | a resposta | NASA Exoplanet Archive |
 | NASA Exoplanet Archive | [nasa-second-email](../modules/planets/drafts/nasa-second-email.md) | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |

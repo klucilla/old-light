@@ -95,7 +95,7 @@ We looked at this in the leads above, so it is **not a test result**.
 - A third photo is only useful to a program when its light is close to the light of the pair, at most about 10 degrees away. **Only 8 of the 18 leads have one that shows the place.**
 - To ask for it would drop the four leads above that are false for lack of a photo, and with them 6 of the 12 real changes. The other two false ones have a third photo, so it would have to tell them apart.
 - **Something cheaper separates them better:** how much the middle stands out from the ground around it, which needs no other photo. The false ones have 0.8 to 16.1 times the usual change. The new crater has 64.5, and 9 of the 11 marks have 20 or more. The other two marks, with 5.7 and 13.6, would be lost.
-- That cut was seen in these leads, so it proves nothing yet. It would need a second rule, in its own file, with a commit before opening strips that nobody has opened.
+- That cut was seen in these leads, so it proves nothing yet. It would need a second rule, in its own file, with a commit before opening strips that nobody has opened. **That rule was written and tested on the same day, and it failed too:** [daily-pairs-2.md](daily-pairs-2.md).
 
 ## What it cannot see
 

@@ -43,3 +43,52 @@ blind2 M1178757239R 0.82 m per pixel, Sun 37, published 6.9 m, measured None
 2023-11-27 M1455743028L camera L column 602 line 35806 px 1.86
 2026-01-21 M1523660034R camera R column 2344 line 1895 px 1.00
 2026-04-26 M1531825002L camera L column 2955 line 47245 px 0.85
+
+== the other eyes: python -m worlds.rim compare
+ 1 M1240825400R the place circle 6.0 m, 5.4 m from the point given | the program 7.4 m, centres 0.4 m apart
+ 2 M1178529953R published 13.1 m cannot tell
+ 3 M1223190979L the place circle 5.6 m, 3.8 m from the point given | the program 6.4 m, centres 0.8 m apart
+ 4 M1161108950R published 7.3 m circle 4.7 m, 20.3 m from the point given | the program: none
+ 5 M1272789396L published 5.3 m circle 4.2 m, 2.0 m from the point given | the program 5.0 m, centres 0.2 m apart
+ 6 M1166160879R published 5.2 m circle 7.1 m, 2.7 m from the point given | the program 6.5 m, centres 1.8 m apart
+ 7 M1113630818R published 11.0 m circle 5.8 m, 8.9 m from the point given | the program: none
+ 8 M1181252382R published 6.7 m circle 6.1 m, 4.8 m from the point given | the program: none
+ 9 M1150556847R published 5.1 m circle 5.0 m, 12.6 m from the point given | the program: none
+10 M1226622977L published 7.0 m circle 4.5 m, 1.5 m from the point given | the program 5.0 m, centres 0.4 m apart
+11 M1531825002L the place circle 5.4 m, 4.8 m from the point given | the program 6.9 m, centres 0.9 m apart
+12 M1488399139R published 6.0 m circle 4.9 m, 2.1 m from the point given | the program 6.2 m, centres 0.7 m apart
+13 M1211729764R published 5.5 m circle 6.4 m, 15.6 m from the point given | the program: none
+14 M1113481369R published 5.1 m circle 7.5 m, 9.6 m from the point given | the program 8.2 m, centres 13.6 m apart
+15 M1386527935L the place circle 5.4 m, 3.8 m from the point given | the program 6.6 m, centres 0.6 m apart
+16 M1176391783R published 5.9 m circle 6.1 m, 2.8 m from the point given | the program 5.6 m, centres 0.8 m apart
+17 M1148470057R published 6.2 m cannot tell
+18 M1163372530R published 5.6 m cannot tell
+19 M1194961593R published 5.4 m circle 4.5 m, 15.5 m from the point given | the program: none
+20 M1181167558R published 5.2 m circle 7.4 m, 8.8 m from the point given | the program: none
+21 M1150505607L published 5.0 m circle 5.7 m, 14.7 m from the point given | the program: none
+22 M1164105062R published 5.6 m circle 4.3 m, 2.5 m from the point given | the program: none
+23 M1207882665R the place circle 5.3 m, 4.1 m from the point given | the program 7.0 m, centres 0.6 m apart
+24 M1181621669L published 7.5 m circle 5.9 m, 6.1 m from the point given | the program: none
+25 M1178757239R published 6.9 m circle 5.3 m, 12.9 m from the point given | the program: none
+26 M1193176118R published 5.3 m circle 3.8 m, 12.8 m from the point given | the program: none
+
+the place: 0 of 5 cannot tell, circles 5.3 to 6.0 m
+the rule, every circle: 18 published, circle over published: median 0.82, from 0.53 to 1.48, spread 0.27
+  the place, corrected: 6.5 m, the program 7.0 m, -6 per cent
+only circles within 8 m of the point given: 8 published, circle over published: median 0.80, from 0.64 to 1.36, spread 0.21
+  the place, corrected: 6.7 m, the program 7.0 m, -3 per cent
+
+== the position each photo gives, by its corners in the archive's table
+M177156531R by its outline: -32 m east, 292 m north of 15.93 S 73.07 E
+M185404625R by its outline: -171 m east, 246 m north of 15.93 S 73.07 E
+M1107803953L by its outline: -162 m east, 207 m north of 15.93 S 73.07 E
+M1113687364L by its outline: -61 m east, 153 m north of 15.93 S 73.07 E
+M1207882665R by its outline: -124 m east, 158 m north of 15.93 S 73.07 E
+M1223190979L by its outline: -87 m east, 142 m north of 15.93 S 73.07 E
+M1240825400R by its outline: -103 m east, 80 m north of 15.93 S 73.07 E
+M1289046522L by its outline: -62 m east, 132 m north of 15.93 S 73.07 E
+M1386527935L by its outline: -219 m east, 256 m north of 15.93 S 73.07 E
+M1455743028L by its outline: 43 m east, 263 m north of 15.93 S 73.07 E
+M1523660034R by its outline: -10 m east, 176 m north of 15.93 S 73.07 E
+M1531825002L by its outline: -71 m east, 320 m north of 15.93 S 73.07 E
+median [-79. 191.] = -15.9237 73.0673 largest from median 154 largest from the text 337

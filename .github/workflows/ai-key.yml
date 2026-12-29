@@ -8,6 +8,9 @@ on:
       first:
         description: 'How many cases, from the first one. 0 is all of them'
         default: '1'
+      skip:
+        description: 'How many cases to leave out at the start, to go on from where a run stopped'
+        default: '0'
       limit:
         description: 'The most to spend in this run, in dollars'
         default: '2'
@@ -32,6 +35,7 @@ jobs:
       ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
       FIRST: ${{ inputs.first }}
+      SKIP: ${{ inputs.skip }}
       LIMIT: ${{ inputs.limit }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,7 +45,7 @@ jobs:
       - name: The tests, without the internet
         run: python3 -m unittest discover -b tools/check
       - name: Ask the two models
-        run: uv run --no-project --with anthropic==2.25.0 --with pypdf==7.4.2 python -X utf8 tools/check/key.py run --first "$FIRST" --limit "$LIMIT" --out ../key
+        run: uv run --no-project --with anthropic==2.25.0 --with pypdf==7.4.2 python -X utf8 tools/check/key.py run --first "$FIRST" --skip "$SKIP" --limit "$LIMIT" --out ../key
       - name: The table
         if: always()
         run: cat ../key/table.md >> "$GITHUB_STEP_SUMMARY"

@@ -10,7 +10,7 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 | --- | --- | --- |
 | Todo dia | Puxa, procura e mede de novo cada pista, no mesmo dia. A pista entra na fila da semana | código |
 | No mesmo dia | Aviso só do que perde valor em dias, como um objeto em movimento (`soon`) | código |
-| Segunda, 3h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
+| Segunda, das 4h às 7h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
 | Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista, e o Opus 5.6 revisa a semana | IA |
 | Se o Sonnet derrubou | Lote 2: o Opus 5.6 olha a mesma pista, sem saber que alguém já olhou | IA |
 | Segunda, 9h | Um aviso só, no GitHub, com itens numerados | código |
@@ -20,7 +20,7 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 
 **Ela só opina.** Nenhuma pista some, muda de estado ou muda de lugar na fila por causa dela, nem quando os dois modelos derrubam. Um teste prova isso, comparando os arquivos antes e depois.
 
-- **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas e Testemunha. Até 10 por semana. Semana sem pista não chama esta parte.
+- **A opinião.** Só para pista que continuou lá na segunda medida, e só em projeto com a definição escrita em `MEANS`, no `tools/check/check.py`: hoje, Planetas, Testemunha e Estrelas. Só os dois primeiros passaram por um gabarito, e ele não foi bom o bastante para decidir. Até 10 por semana. Semana sem pista não chama esta parte.
 - **O que ela recebe:** a pista, a segunda medida, a regra, os trechos do artigo em volta do objeto e as tabelas que o citam. Mais em [ai-check.md](ai-check.md).
 - **O revisor.** Uma chamada por semana, com até 5 itens: "aprovar", "não aprovar" ou "perguntar", com motivo e link. Ele fala toda semana, também sem pista, porque há mensagens e propostas à espera.
 - **O código confere o revisor:** o fato tem de existir, o link tem de ser desse fato, e cada número do motivo também. O que não passa é recusado, e o aviso diz quantos e por quê.
@@ -55,8 +55,29 @@ O aviso sai sempre. Ele é de outra máquina, e não espera a IA dar certo.
 
 ## O Zenodo
 
-Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirmado. **O dono publica.**
+Rascunho no primeiro dia útil do mês, e um extra quando um achado for confirmado por alguém de fora. O programa é `tools/week/draft.py`, e o fluxo é `draft.yml`. Os números saem dos arquivos, e o texto diz o que mudou desde a versão anterior.
+
+- **O dono publica.** Um rascunho não vai a lugar nenhum: o Zenodo só fica sabendo quando ele clica em Publish.
+- Um rascunho de cada vez. Enquanto um espera, não nasce outro, e o aviso da semana lembra.
+- À mão, `draft.yml` só mostra o que escreveria. Ele nunca toca em uma versão que já saiu.
+
+## O que já funciona, e o que falta
+
+Em 29/12/2026. O ensaio está em [rhythm-example.md](rhythm-example.md).
+
+| Já visto no GitHub, com dado de verdade | Só nos testes do programa | Nunca rodou |
+| --- | --- | --- |
+| Os fatos da semana | A recusa de uma linha do revisor: nas rodadas de verdade ele não escreveu nenhuma que o código recusasse | O horário: o relógio acordando a semana, a espera até as 9h e a publicação do aviso |
+| Medir uma pista de novo no mesmo dia, em Planetas | O aviso quando a primeira máquina quebra | Uma pista de verdade, de qualquer projeto. As do ensaio eram de TESTE |
+| O Sonnet, e o Opus quando o Sonnet derruba | O aviso diário só com o que perde valor em dias | A segunda medida, no GitHub, de uma pista de Testemunha ou de Estrelas |
+| O revisor com os fatos reais | A pergunta ao dono na segunda semana de uma pista sem boa medida | O rascunho no Zenodo: à mão, ele só mostra o que escreveria |
+| O aviso, com cada um dos cinco problemas | Um caso novo do gabarito, vindo de `decided.csv` | |
+| O livro do dinheiro, e o lote pago que uma rodada não conhecia | | |
+
+**O que pode atrasar.** O relógio bate a cada três horas, e o lote pode levar horas. O aviso sai às 9h ou depois, e às vezes só à tarde.
+
+**Opinião sem gabarito.** Planetas e Testemunha passaram pelo gabarito, e o programa mudou depois dele. Estrelas nunca passou por um. Por isso a opinião aparece no aviso como opinião, e nada muda por causa dela.
 
 ## Como se liga
 
-Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e a linha do `week.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que as duas mudem juntas. O horário do próprio GitHub não serve: neste repositório ele não disparou.
+Ligado no meio de uma semana, o primeiro aviso ainda espera a segunda-feira. Uma proposta só, com o sim do dono: `ON = True` em `tools/week/week.py`, e as linhas do `week.yml` e do `draft.yml` no relógio (`clock.yml`), que já acorda os outros robôs. Um teste exige que tudo mude junto. O horário do próprio GitHub não serve: neste repositório ele não disparou.

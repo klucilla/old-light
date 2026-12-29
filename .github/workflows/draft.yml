@@ -1,0 +1,55 @@
+# The draft of a version for Zenodo: on the first working day of the month, and when a finding is confirmed. The rule is in docs/rhythm.md.
+# It is started by hand only, and by hand it only shows what it would write. The hour waits for the owner's yes, like week.yml.
+# It never publishes. A draft goes nowhere: Zenodo only hears of a version when the owner clicks on Publish.
+name: draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 'Only to try it: pretend that today is this day, like 2027-01-04. Nothing is made'
+      by:
+        description: Who asks. The clock says "clock", and a person leaves it empty
+
+permissions: {}
+
+concurrency:
+  group: draft
+
+jobs:
+  draft:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # to leave the draft, and to write in the branch `daily` that it is waiting
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      DAY: ${{ inputs.day }}
+      BY: ${{ inputs.by }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to compare with the last version
+      - name: What is due
+        run: |
+          gh release list --limit 100 --json tagName,isDraft,publishedAt > "$RUNNER_TEMP/releases.json"
+          python3 tools/week/draft.py plan --releases "$RUNNER_TEMP/releases.json" ${DAY:+--now "$DAY"} | tee "$RUNNER_TEMP/plan.txt" >> "$GITHUB_STEP_SUMMARY"
+          [ -s "$RUNNER_TEMP/plan.txt" ] || echo 'Nothing is due.' | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The text, and what the file would hold
+        run: |
+          python3 tools/release.py
+          python3 tools/week/draft.py body --releases "$RUNNER_TEMP/releases.json" --out "$RUNNER_TEMP/notes.md"
+          cat "$RUNNER_TEMP/notes.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Leave the draft
+        if: inputs.by == 'clock'
+        run: |
+          [ "$(python3 tools/week/week.py on)" = yes ] && [ -s "$RUNNER_TEMP/plan.txt" ] || exit 0
+          tag=$(sed -n 's/^tag=//p' "$RUNNER_TEMP/plan.txt") title=$(sed -n 's/^title=//p' "$RUNNER_TEMP/plan.txt")
+          address=$(gh release create "$tag" --draft --target main --title "$title" --notes-file "$RUNNER_TEMP/notes.md")
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          bash tools/daily/state.sh ../state
+          python3 tools/week/week.py drafted --state ../state --tag "$tag" --notice "$address"
+          cd ../state && git add -A && git commit -q -m "A draft of $tag waits for the owner" && bash "$GITHUB_WORKSPACE/tools/daily/push.sh" .

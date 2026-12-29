@@ -1,5 +1,7 @@
 """The robot against planted collectors: a good one, a dead source, a forbidden word, a heavy photo, a flat photo."""
+import contextlib
 import datetime as dt
+import io
 import json
 import random
 import re
@@ -474,6 +476,24 @@ class TheSearch(unittest.TestCase):
         self.assertEqual(robot.known(self.state, monday + dt.timedelta(days=8)), "")
         self.assertEqual(robot.known(self.state, monday + dt.timedelta(days=15)).count("### "), 1)
         self.refused("only Asteroids", self.found(known=self.found()["leads"]))
+
+    def test_the_commands_of_the_two_notices_work(self):
+        """say-leads.sh runs them in this order. A command that breaks would leave the owner without the notice."""
+        monday = dt.datetime(2026, 11, 2, 8, tzinfo=dt.UTC)
+        (self.root / "modules/asteroids/hunts").mkdir(parents=True)
+        (self.root / "modules/asteroids/hunts/daily-x.md").write_text("The rule", encoding="utf-8")
+        results = self.result(self.found("asteroids", looked=3, leads=("a",), known=self.found("asteroids", leads=("b",))["leads"]), "asteroids")
+        robot.save(results / "one/result.json", {**robot.load(results / "one/result.json", {}), "day": f"{monday:%Y-%m-%d}"})
+        self.assertRegex(robot.keep(self.state, results, monday)["asteroids-search"], "1 leads?, 1 known$")
+
+        def say(step: str, days: int) -> str:
+            with mock.patch("sys.argv", ["robot.py", step, "--state", str(self.state), "--now", (monday + dt.timedelta(days=days)).isoformat()]), contextlib.redirect_stdout(io.StringIO()) as out:
+                self.assertEqual(robot.main(), 0)
+            return out.getvalue()
+        for step, done in (("leads", "told"), ("known", "known-told")):
+            self.assertIn("### ", say(step, 8))
+            say(done, 8)
+            self.assertNotIn("### ", say(step, 9))
 
     def test_nothing_to_search_is_not_a_problem_and_a_broken_one_leaves_no_trace(self):
         self.assertEqual(robot.keep(self.state, self.result(None, code=3, said="no new rows"), NOON), {"planets-search": "no new rows"})

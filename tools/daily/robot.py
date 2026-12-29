@@ -1,6 +1,6 @@
 """The daily robot: runs the collector of each project, checks its story, and keeps what passed. The contract is docs/daily.md.
 
-    robot.py plan    --state <branch daily>                        which projects still owe today's story
+    robot.py plan    --state <branch daily> [--slow <runs.json>]    which projects still owe today's story. --slow: the runs of slow-search.yml, from GitHub
     robot.py collect --state <branch daily> --project worlds --result <folder>
     robot.py again   --state <branch daily> --project planets-search --result <folder>      right after a search: every lead is measured again
     robot.py publish --state <branch daily> --results <folder> --photos <folder for new photos>
@@ -40,6 +40,9 @@ SEARCH = "-search"  # "planets-search" is the search of Planets: another program
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
 AGAIN = dt.timedelta(hours=5)  # a project that told its story is asked again after this
 PATIENCE, LONG = 12 * 60, 20 * 60  # seconds for one collector, and for one search
+ALONE = {"asteroids": 125 * 60}  # a search that may wait minutes for each photo, and its seconds. It has a workflow of its own, slow-search.yml, so nobody waits for it
+SKY = ("witness", NIGHT)  # they ask the archive that the slow search asks, so they wait while it works
+STUCK = dt.timedelta(hours=3)  # a run of GitHub older than this does not count as working: one was left waiting for good on 29 December 2026
 SECOND, SECONDS = 8 * 60, 20 * 60  # seconds to measure one lead again, and all the leads of one search
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
 LEADS = 5  # of one search in one day
@@ -340,19 +343,28 @@ def stale(read: str | None, now: dt.datetime) -> bool:
     return not read or now - dt.datetime.fromisoformat(read) >= AGAIN
 
 
-def plan(state: Path, now: dt.datetime) -> dict:
-    day = f"{now:%Y-%m-%d}"
+def working(runs: list[dict], now: dt.datetime) -> bool:
+    """Is a slow search asking the archive right now?"""
+    return any(r["status"] != "completed" and now - dt.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")) < STUCK for r in runs)
+
+
+def plan(state: Path, now: dt.datetime, slow: list[dict] | None = None) -> dict:
+    """`searches` go after the stories, one at a time. The ones `alone` go in their own workflow, and only when no other is there."""
+    day, busy = f"{now:%Y-%m-%d}", working(slow or [], now)
     turned = calendar(state, now) != load(state / "opens.json", {})
     if now.hour < WAKES:
-        return {"projects": [], "searches": [], "publish": turned}
+        return {"projects": [], "searches": [], "alone": [], "publish": turned}
     read = load(state / "index.json", {"projects": {}})["projects"]
     owe = [p for p in PROJECTS if not kept(state, day, p).is_file() or stale(read.get(p, {}).get("read"), now)]
     collect = [p for p in owe if (ROOT / "modules" / p / p / "daily.py").is_file()]
     if not night_file(state, night.newest(now)).is_file():
         collect.append(NIGHT)
+    if busy:
+        collect = [p for p in collect if p not in SKY]
     old = [p for p in PROJECTS if now.hour >= LAST_CALL and shelf(p).is_dir() and not kept(state, day, p).is_file()]
     searches = [p + SEARCH for p in PROJECTS if (ROOT / "modules" / p / p / "search.py").is_file() and not search_file(state, day, p).is_file()]
-    return {"projects": collect, "searches": searches, "publish": bool(collect or old or turned)}
+    alone = [s for s in searches if s.removesuffix(SEARCH) in ALONE]
+    return {"projects": collect, "searches": [s for s in searches if s not in alone], "alone": [] if busy else alone, "publish": bool(collect or old or turned)}
 
 
 # ---------------------------------------------------------------- collecting: one project, on its own machine
@@ -371,7 +383,7 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
         shutil.copytree(state / "state" / project, mine)  # a copy: a broken run leaves no trace
     mine.mkdir(exist_ok=True)
     out.mkdir()
-    patience = LONG if project.endswith(SEARCH) else PATIENCE
+    patience = ALONE.get(project.removesuffix(SEARCH), LONG) if project.endswith(SEARCH) else PATIENCE
     try:
         run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project.removesuffix(SEARCH),
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=patience)
@@ -801,7 +813,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("step", choices=("plan", "collect", "again", "publish", "keep", "leads", "told", "known", "known-told", "photos", "site", "check", "shelf"))
     parser.add_argument("folder", type=Path, nargs="?")
-    for name in ("state", "result", "results", "photos", "repo", "out"):
+    for name in ("state", "result", "results", "photos", "repo", "out", "slow"):
         parser.add_argument(f"--{name}", type=Path)
     parser.add_argument("--project", choices=(*PROJECTS, NIGHT, *(p + SEARCH for p in PROJECTS)))
     parser.add_argument("--old", default=None)
@@ -809,8 +821,8 @@ def main() -> int:
     parser.add_argument("--now", type=dt.datetime.fromisoformat, default=dt.datetime.now(dt.UTC))
     a = parser.parse_args()
     if a.step == "plan":
-        p = plan(a.state, a.now)
-        print(f"projects={json.dumps(p['projects'])}\nsearches={json.dumps(p['searches'])}\npublish={'yes' if p['publish'] else 'no'}")
+        p = plan(a.state, a.now, load(a.slow, []) if a.slow else None)
+        print(f"projects={json.dumps(p['projects'])}\nsearches={json.dumps(p['searches'])}\nalone={json.dumps(p['alone'])}\npublish={'yes' if p['publish'] else 'no'}")
     elif a.step == "collect":
         r = collect(a.project, a.state, a.result, a.now)
         if r["code"] not in (0, NOTHING_NEW):

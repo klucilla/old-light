@@ -77,7 +77,7 @@ uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder
 | `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
 | `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
 | `witness/record.py` | Records the small files that the tests use |
-| `partnership-astrobin.md` | Request to AstroBin. Sent on 27 December 2026, no answer yet |
+| `partnership-astrobin.md` | Request to AstroBin, and the answer of 29 December 2026: they do not run searches for other projects. We do not search there |
 
 ## The daily story
 

@@ -68,7 +68,7 @@ Use the daily public file of the Transient Name Server (TNS), the official list.
 ## AstroBin
 
 - Searching by date needs a Lite or Premium plan, and by coordinates the Ultimate plan ([its features page](https://welcome.astrobin.com/features/advanced-search)). We don't know whether its API allows either.
-- Don't scrape it. Prepare a partnership request, which the project owner sends.
+- Don't scrape it. The owner asked for a partnership, and on 29 December 2026 they answered that they don't run searches for other projects and that each photo needs the permission of its author ([the request](../../modules/witness/partnership-astrobin.md)). So: no automatic search there, and no plan.
 - Two pages came up as early photos of this supernova: [first](https://app.astrobin.com/i/oddwjt), [second](https://app.astrobin.com/i/tmug9r). They did not open on our second visit, so check them before you use them.
 
 ## What already exists

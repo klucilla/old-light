@@ -46,7 +46,9 @@ jobs:
         run: python3 -m unittest discover tools/outbox
       - name: What the next release would hold
         working-directory: .
-        run: python3 tools/release.py
+        run: |
+          python3 -m unittest discover -b -s tools -p "test_zenodo.py"
+          python3 tools/release.py
       - name: The robot of the daily stories
         working-directory: .
         run: uv run --no-project --with pillow==13.0.0 python -m unittest discover -b -s tools/daily -p "test_*.py"

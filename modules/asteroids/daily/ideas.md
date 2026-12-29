@@ -1,6 +1,6 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 63, so 24 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 65, so 26 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
@@ -8,7 +8,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 - Changed on 28 December 2026: lines 20 to 22 tell other stories than before. The asteroid with six tails left, because all its photos come from one picture.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
-- Ready on 28 December 2026: 57 of the 60. The ones that came from the list have their name at the end of the line.
+- Ready on 28 December 2026: 60 of the 60. The ones that came from the list have their name at the end of the line.
 - Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
 
 | Idea | Ready before | New in the list | Total |
@@ -27,9 +27,10 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `scar-on-earth` | 0 | 7 | 7 |
 | `brought-home` | 0 | 6 | 6 |
 | `falling-stone` | 0 | 7 | 7 |
-| `who-goes-there` | 0 | 5 | 5 |
+| `who-goes-there` | 0 | 6 | 6 |
 | `listening` | 0 | 1 | 1 |
-| All | 21 | 63 | 84 |
+| `space-dust` | 0 | 1 | 1 |
+| All | 21 | 65 | 86 |
 
 ## Ready before
 
@@ -94,7 +95,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 31. The ring lake of Manicouagan, in Canada: "Que anel é este no chão da Terra?" **Ready: `ring-lake`**
 32. Meteor Crater, in Arizona: "Quem abriu este buraco no deserto?" **Ready: `hole-in-the-desert`**
 33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
-34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?" *Two good photos, May 1996 and May 2003. A third one with a sure date is missing: nobody says when Landsat took the one of 2002.*
+34. Gosses Bluff, a circle of hills in Australia: "Quem pôs estes morros em roda?" **Ready: `mark-on-the-plain`** *The caption of the second photo says 14 August 2002. The Landsat catalogue of the USGS has a clear pass of Landsat 7 over this place on that day (path 103, row 76), so it is the day it was taken.*
 51. Aorounga, a crater with rings in the Sahara: "Quem desenhou um alvo na areia?" **Ready: `target-in-the-sand`**
 54. The round lake of Pingualuit, in Canada: "Quem cavou este lago redondo?" **Ready: `round-lake`**
 57. The lake of Lonar, in India, that went from green to pink in June 2020: "Por que este lago ficou cor-de-rosa?" *In the photos of the Earth Observatory the lake is only 70 pixels wide: it needs a closer one.*
@@ -145,7 +146,12 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 58. The round mirror of the telescope that will look for dark asteroids, 2024: "O que este espelho foi feito para procurar?" **Ready: `face-in-the-mirror`**
 59. The solar wing of the Psyche spacecraft, folded and open, 2022: "De quem é esta asa gigante?" **Ready: `giant-wing`**
 62. The Lucy spacecraft closed in the tip of its rocket, 2021, and the asteroid it saw, 2025: "O que está escondido nesta casca?" **Ready: `inside-the-shell`**
+64. The suit of the people who put fuel in the spacecraft that hit a comet, 2004: "Esta pessoa vai para o espaço?" **Ready: `dressed-for-space`**
 
 ## listening
 
 56. The giant antenna that hears the echo of asteroids: "Para que serve esta tigela gigante?" **Ready: `giant-bowl`**
+
+## space-dust
+
+65. The zodiacal light, dust that shines between the planets: "Que pirâmide é esta no céu?" **Ready: `pyramid-of-light`**

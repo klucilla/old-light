@@ -26,8 +26,8 @@
    "file": "after.webp",
    "date": "2001",
    "phrase": {
-    "en": "The arrow shows a visitor. It was a star blowing up.",
-    "pt": "A seta mostra uma visita. Era uma estrela explodindo."
+    "en": "The arrow shows a star blowing up.",
+    "pt": "A seta mostra uma estrela explodindo."
    },
    "alt": {
     "en": "The same galaxy, darker. An arrow points to a white star beside its bright middle.",
@@ -59,13 +59,13 @@
   }
  ],
  "question": {
-  "en": "Who visited this galaxy twice?",
-  "pt": "Quem visitou esta galáxia duas vezes?"
+  "en": "Can you find the two stars that blew up here?",
+  "pt": "Você acha as duas estrelas que explodiram aqui?"
  },
  "how": [
   {
-   "en": "Stars that blew up. In the ring near the middle there is a tiny blue dot: it is what was left of the light of the star that exploded in 2001. In the other ring there is a red dot: another star, which exploded in 2003.",
-   "pt": "Estrelas que explodiram. No anel perto do meio há um pontinho azul: é o que restava da luz da estrela que explodiu em 2001. No outro anel há um ponto vermelho: outra estrela, que explodiu em 2003."
+   "en": "They are inside the two rings. In the ring near the middle there is a tiny blue dot: it is what was left of the light of the star that exploded in 2001. In the other ring there is a red dot: another star, which exploded in 2003.",
+   "pt": "Elas estão dentro dos dois anéis. No anel perto do meio há um pontinho azul: é o que restava da luz da estrela que explodiu em 2001. No outro anel há um ponto vermelho: outra estrela, que explodiu em 2003."
   },
   {
    "en": "They fit in the same image because it joins photos made on several nights, from July 2002 to November 2003. The first explosion was already going out when the second one appeared.",

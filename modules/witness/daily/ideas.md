@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 42 stories ready and at least 12 more, out of the 24 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 41 stories ready and at least 13 more, out of the 25 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -53,8 +53,7 @@ The archive needs 60: 6 fixed examples, 42 stories ready and at least 12 more, o
 | blinking-cloud | star-that-vanished | Quem acende e apaga esta nuvem? |
 | two-messages | new-light-in-a-galaxy | Quem mandou um clarão que nenhum olho vê? |
 | lucky-check | caught-by-chance | Quem tropeçou numa estrela nova nesta galáxia? |
-| two-in-one | new-light-in-a-galaxy | Quem visitou esta galáxia duas vezes? |
-| nameless-light | caught-by-chance | Que luz é esta que ninguém reconhecia? |
+| two-in-one | new-light-in-a-galaxy | Você acha as duas estrelas que explodiram aqui? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -103,10 +102,11 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 7 ready and 1 to do, out of 3 ideas
+### caught-by-chance: 6 ready and 2 to do, out of 4 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
+| nameless-light | Que luz é esta que ninguém reconhecia? | SCP 06F6, Hubble opo0904a, b and c, 2005 and 2006. The story is good, but the photos are a white dot on gray grain, and nobody asks "what is this?" in 3 seconds. It waits for a better photo |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |

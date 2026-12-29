@@ -203,10 +203,5 @@
   "before": {"url": "https://cdn.eso.org/images/large/eso0325a.jpg", "box": [0, 0, 588, 588]},
   "after": {"url": "https://cdn.eso.org/images/large/eso0325a.jpg", "box": [630, 0, 1217, 588]},
   "now": {"url": "https://cdn.eso.org/images/large/ngc1448-potw.jpg", "rings": [[972, 1061, 45], [1143, 765, 45]]}
- },
- "nameless-light": {
-  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo0904b.jpg", "box": [0, 105, 600, 855], "ring": [301, 477, 45]},
-  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo0904c.jpg", "box": [0, 105, 600, 855]},
-  "now": {"url": "https://cdn.esahubble.org/archives/images/large/opo0904a.jpg", "box": [340, 130, 2660, 1960]}
  }
 }

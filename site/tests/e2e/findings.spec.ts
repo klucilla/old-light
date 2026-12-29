@@ -62,7 +62,13 @@ test('one finding stays still when motion is reduced', async ({ page }) => {
 });
 
 test('three reasons, one tap, and only the link of a publication is asked', async ({ page }) => {
-  await page.route('**/say', (route) => route.fulfill({ status: 503 })); // it waits on the device
+  const heard: unknown[] = [];
+  let on = false; // never the real server. While it is off, the word waits on the device
+  await page.route('https://*.workers.dev/**', async (route) => {
+    if (!on) return route.fulfill({ status: 503 });
+    if (route.request().method() === 'POST') heard.push(route.request().postDataJSON());
+    await route.fulfill({ json: { heard: true }, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type' } });
+  });
   const card = all.find((f) => !f.drawn)!;
   await page.goto(`${pathOf(card)}?lang=pt`);
   const doubt = page.locator('.doubt');
@@ -76,8 +82,11 @@ test('three reasons, one tap, and only the link of a publication is asked', asyn
   await expect(doubt.locator('.where')).toBeHidden();
   const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('old-light-say-waiting')!));
   expect(kept).toEqual([{ about: `findings/${card.name}`, say: 'other' }, { about: `findings/${card.name}`, say: 'published', link: 'https://doi.org/10.1000/1' }]);
+  on = true; // what waited goes on the next visit, once
   await page.reload();
   await expect(doubt.locator('[data-say="published"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(() => page.evaluate(() => localStorage.getItem('old-light-say-waiting'))).toBe('[]');
+  expect(heard).toEqual(kept);
 });
 
 test('where the browser has no menu of its own, share offers WhatsApp and the link', async ({ page }) => {

@@ -1,6 +1,6 @@
 /** The findings: the filters of the list, and the two photos of one finding that take turns. */
 import { getLang, initLang, onLang, pick } from '../shared/i18n';
-import { say, said } from '../shared/say';
+import { flushWords, say, said } from '../shared/say';
 import { initShare } from '../shared/share';
 import { reduced } from '../shared/stage';
 
@@ -56,6 +56,7 @@ if (turn) {
 
 /* "Do you think it is wrong?" */
 const doubt = document.querySelector<HTMLElement>('.doubt');
+void flushWords(); // what waited on this device since the last visit
 if (doubt) {
   const about = doubt.dataset.about!, form = doubt.querySelector<HTMLFormElement>('.where')!, thanks = doubt.querySelector<HTMLElement>('.thanks')!;
   const reasons = [...doubt.querySelectorAll<HTMLButtonElement>('[data-say]')];

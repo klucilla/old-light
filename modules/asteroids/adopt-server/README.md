@@ -6,7 +6,7 @@ A Cloudflare Worker and a D1 database. It has two jobs: to know how many people 
 
 **The second version is on air since 28 December 2026, 14:04 UTC**, also with the owner's yes. It says how many people have looked (`looks` and `look`). If it breaks, the first one is version `1750535e-8ca9-48a1-a15b-066b45bf2cdc`, and `npx wrangler rollback` brings it back. A login needs only `account:read`, `user:read` and `workers_scripts:write`, unless the database changes.
 
-**The third version, with `/say` and `/said`, is not on air yet.** It waits for the owner's yes. It adds two tables, so the login also needs `d1:write`.
+**The third version, with `/say` and `/said`, is on air since 29 December 2026, 14:39 UTC**, also with the owner's yes. It added two tables, so that login also asked for `d1:write`. The second version is `2cc2dd1e-eb4c-4dc3-af45-b0b6eee344f5`: it works with the two tables there, and ignores them.
 
 ## What it keeps
 

@@ -263,6 +263,7 @@ class Week(unittest.TestCase):
         self.assertEqual([(b["batch"], b["dollars"]) for b in got["bill"]], [("msgbatch_lost", 0.06), ("msgbatch_0", 0.06)])
         wrote = week.keep(self.state, self.facts(trial=True), got, None)
         self.assertEqual(wrote, ["spent/2027-01/msgbatch_lost.json", f"spent/{got['bill'][1]['at'][:7]}/msgbatch_0.json"])  # a trial writes the money, and nothing else
+        self.assertEqual(week.keep(self.state, self.facts(trial=True), {"bill": [{**got["bill"][1], "what": "found again"}]}, None), [])  # a run beside it does not change a closed line
         self.assertEqual(sum(b["dollars"] for b in week.spent(self.state, "2026-12")) - sum(b["dollars"] for b in got["bill"] if b["at"][:7] == "2026-12"), 4.80)
 
     def test_the_service_that_does_not_answer(self):

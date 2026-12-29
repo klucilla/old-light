@@ -315,7 +315,9 @@ def keep(state: Path, f: dict, answers: dict | None, address: str | None) -> lis
         out.append(path.relative_to(state).as_posix())
 
     for b in a.get("bill", []):
-        save(state / "spent" / b["at"][:7] / f"{re.sub(r'[^A-Za-z0-9_-]', '', b['batch'])}.json", b)
+        path = state / "spent" / b["at"][:7] / f"{re.sub(r'[^A-Za-z0-9_-]', '', b['batch'])}.json"
+        if load(path, {"worst": True})["worst"]:  # a line that is already closed stays as it is
+            save(path, b)
     if not f["trial"]:
         short = lambda x: {k: ({"verdict": v["verdict"], "why_not": v["why_not"], "said": v.get("said")} if k in ("sonnet", "opus") else v) for k, v in x.items()}  # noqa: E731
         save(state / "week" / f"{f['week']}.json", {"week": f["week"], "at": f["at"], "notice": address, "leads": [x["id"] for x in f["leads"]], "known": [x["id"] for x in f["known"]],

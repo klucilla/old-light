@@ -58,9 +58,9 @@ def weeks(state: Path) -> list[dict]:
 
 
 def due(state: Path, now: dt.datetime) -> bool:
-    """From three in the morning of Monday, in Brasilia, until the notice goes out."""
+    """From four in the morning of Monday, in Brasilia, until the notice goes out. The clock ticks every three hours, and the notice waits for nine."""
     here = now.astimezone(BRASILIA)
-    return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 3)
+    return ON and not (state / "week" / f"{monday(now)}.json").is_file() and (here.weekday() > 0 or here.hour >= 4)
 
 
 # ---------------------------------------------------------------- the leads

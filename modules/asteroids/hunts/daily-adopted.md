@@ -140,3 +140,5 @@ Hawaii. Our photos of it are from June and July 2022, so the sentence is not tru
 
 - **29 December 2026, 15:18 to 15:25 UTC: no answer.** The known example, 2018 RM2, with the archive itself. The first of its 36 photos was asked for four times, with the pauses of the rule, and none came. The program stopped for the day after 7 minutes, wrote that the piece waits, and said nothing about the asteroid. So
   the way out for a silent archive was tried for real. The second measure was not, and the search stays off until it is.
+- **29 December 2026, 15:51 to 17:13 UTC: no answer again.** One photo only, the first of 2018 RM2, asked for five times, at 15:51, 15:57, 16:08, 16:29 and 17:12, with longer pauses each time. The archive took the connection every time, and in 60 seconds the photo did not come. So there is still no second measure with the archive
+  itself, and nothing here says anything about the asteroid.

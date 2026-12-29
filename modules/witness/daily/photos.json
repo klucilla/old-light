@@ -243,5 +243,30 @@
   "before": {"url": "https://cdn.eso.org/images/large/eso9401a.jpg", "box": [690, 60, 2290, 1900]},
   "after": {"url": "https://cdn.eso.org/images/large/potw1709a.jpg", "box": [480, 350, 1520, 1650]},
   "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2404a.jpg", "box": [907, 64, 1387, 400]}
+ },
+ "green-thing": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1102b.jpg", "box": [560, 260, 1160, 920], "ring": [922, 704, 95]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1102a.jpg", "box": [90, 190, 1130, 1530]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1102a.jpg", "box": [260, 790, 800, 1440]}
+ },
+ "green-ribbons": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1507e.jpg", "box": [0, 60, 1201, 1118]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1507b.jpg", "box": [190, 210, 810, 830]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1507c.jpg", "box": [500, 600, 1540, 1500]}
+ },
+ "angel-wings": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/potw2207a.jpg", "box": [950, 350, 2050, 1350]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/potw2216a.jpg", "box": [500, 880, 1280, 1680]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw2227a.jpg", "box": [250, 300, 1850, 1550]}
+ },
+ "only-look-close": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1208a.jpg", "box": [450, 250, 2700, 2500]},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/potw2236a.jpg", "box": [1430, 745, 2010, 1425]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw2236a.jpg", "box": [0, 0, 3493, 1965]}
+ },
+ "yellow-balls": {
+  "before": {"url": "https://images-assets.nasa.gov/image/PIA18908/PIA18908~orig.jpg", "box": [600, 100, 2500, 1688]},
+  "after": {"url": "https://images-assets.nasa.gov/image/PIA18908/PIA18908~orig.jpg", "box": [1230, 560, 1750, 1210]},
+  "now": {"url": "https://images-assets.nasa.gov/image/PIA18909/PIA18909~orig.jpg"}
  }
 }

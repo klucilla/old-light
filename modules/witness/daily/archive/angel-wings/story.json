@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "noticed-by-volunteers",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2022-02-14",
+   "phrase": {
+    "en": "It looks like three galaxies in the same crash.",
+    "pt": "Parecem três galáxias na mesma batida."
+   },
+   "alt": {
+    "en": "Two bright and crooked galaxies glued to each other, with orange dust between them, and a third one, smaller, with a long tail.",
+    "pt": "Duas galáxias brilhantes e tortas, grudadas uma na outra, com poeira laranja no meio, e uma terceira, menor, com uma cauda comprida."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2207a/",
+    "credit": "ESA/Hubble & NASA, W. Keel, Dark Energy Survey, DOE, FNAL, DECam, CTIO, NOIRLab/NSF/AURA, SDSS Acknowledgement: J. Schmidt (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2022-04-18",
+   "phrase": {
+    "en": "Angel wings? They are two galaxies in the middle of a crash.",
+    "pt": "Asas de anjo? São duas galáxias no meio de uma batida."
+   },
+   "alt": {
+    "en": "Two joined galaxies, almost equal on both sides, with two rounded wings above and two faint tails opening below.",
+    "pt": "Duas galáxias unidas, quase iguais dos dois lados, com duas asas arredondadas em cima e duas caudas fracas abertas embaixo."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2216a/",
+    "credit": "ESA/Hubble & NASA, W. Keel. Acknowledgement: J. Schmidt (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2022-07-04",
+   "phrase": {
+    "en": "This crash left one galaxy with arms on every side.",
+    "pt": "Esta batida deixou uma galáxia com braços para todo lado."
+   },
+   "alt": {
+    "en": "A pinkish galaxy with several long and curved bluish arms, as if it were an octopus, beside a bright star with points.",
+    "pt": "Uma galáxia rosada com vários braços azulados, compridos e curvos, como se fosse um polvo, ao lado de uma estrela brilhante com pontas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/potw2227a/",
+    "credit": "ESA/Hubble & NASA, W. Keel, SDSS (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who gave wings to this galaxy?",
+  "pt": "Quem deu asas a esta galáxia?"
+ },
+ "how": [
+  {
+   "en": "Another galaxy. When two of them meet, each one pulls the stars of the other, and what was round becomes wings, tails and arms. Here the two sides came out almost equal.",
+   "pt": "Outra galáxia. Quando duas se encontram, cada uma puxa as estrelas da outra, e o que era redondo vira asas, caudas e braços. Aqui, os dois lados ficaram quase iguais."
+  },
+  {
+   "en": "These galaxies come from a project on the internet. A telescope had photographed the sky by itself, like a robot, and there were 900,000 galaxies to sort by eye. The project asked for help, and more than 100,000 people came. They did the work in 175 days, and on the way they noticed galaxies stranger than anyone expected.",
+   "pt": "Estas galáxias vêm de um projeto na internet. Um telescópio tinha fotografado o céu sozinho, como um robô, e havia 900 mil galáxias para separar no olho. O projeto pediu ajuda, e mais de 100 mil pessoas apareceram. Elas fizeram o trabalho em 175 dias, e no caminho repararam em galáxias mais estranhas do que se esperava."
+  },
+  {
+   "en": "Later the public voted, about 18,000 votes, to choose which ones deserved a better photo. Hubble took it.",
+   "pt": "Depois o público votou, uns 18 mil votos, para escolher quais mereciam uma foto melhor. O Hubble tirou."
+  },
+  {
+   "en": "The date of each photo is the one when it was published. The pages do not say on which day Hubble took it.",
+   "pt": "A data de cada foto é a da publicação. As páginas não dizem em que dia o Hubble tirou a foto."
+  }
+ ]
+}

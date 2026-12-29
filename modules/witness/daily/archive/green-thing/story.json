@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "noticed-by-volunteers",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2010-04-04",
+   "phrase": {
+    "en": "In infrared, the green thing almost disappears. It is inside our ring.",
+    "pt": "Em infravermelho, a coisa verde quase some. Ela está dentro do nosso anel."
+   },
+   "alt": {
+    "en": "Gray picture of a tilted spiral galaxy. Below it, a thin ring marks some very faint smudges.",
+    "pt": "Imagem em cinza de uma galáxia espiral inclinada. Embaixo dela, um anel fino marca umas manchinhas muito fracas."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1102b/",
+    "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller, and with a ring added)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2010-04-12",
+   "phrase": {
+    "en": "A schoolteacher noticed this green thing and told the astronomers.",
+    "pt": "Uma professora reparou nesta coisa verde e avisou os astrônomos."
+   },
+   "alt": {
+    "en": "A pink and white spiral galaxy. Below it floats a green cloud, torn and full of holes, like a ghost.",
+    "pt": "Uma galáxia espiral rosa e branca. Embaixo dela flutua uma nuvem verde, rasgada e cheia de buracos, como um fantasma."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1102a/",
+    "credit": "NASA, ESA, William Keel (University of Alabama, Tuscaloosa), and the Galaxy Zoo team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2010-04-12",
+   "phrase": {
+    "en": "From closer: a cloud of gas as large as our whole galaxy.",
+    "pt": "De mais perto: uma nuvem de gás do tamanho da nossa galáxia inteira."
+   },
+   "alt": {
+    "en": "Green threads of gas around a dark hole, with a small orange patch at the top.",
+    "pt": "Fios verdes de gás em volta de um buraco escuro, com uma manchinha laranja no alto."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble Space Telescope",
+    "url": "https://esahubble.org/images/heic1102a/",
+    "credit": "NASA, ESA, William Keel (University of Alabama, Tuscaloosa), and the Galaxy Zoo team (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut)"
+   }
+  }
+ ],
+ "question": {
+  "en": "What is this green thing below the galaxy?",
+  "pt": "O que é esta coisa verde embaixo da galáxia?"
+ },
+ "how": [
+  {
+   "en": "It is a cloud of gas, lit from afar. In 2007 a Dutch schoolteacher, Hanny van Arkel, was helping a project on the internet that asks anyone to look at photos of galaxies and say what shape they have. In one of the photos there was this thing. It was named Hanny's Voorwerp: Hanny's object, in Dutch.",
+   "pt": "É uma nuvem de gás, iluminada de longe. Em 2007, uma professora holandesa, Hanny van Arkel, ajudava um projeto na internet que pede a qualquer pessoa para olhar fotos de galáxias e dizer que forma elas têm. Numa das fotos estava esta coisa. Ela ganhou o nome de Hanny's Voorwerp: o objeto de Hanny, em holandês."
+  },
+  {
+   "en": "The photo was already stored, among those of more than a million galaxies. She was the one who noticed it and told the astronomers.",
+   "pt": "A foto já estava guardada, no meio das de mais de um milhão de galáxias. Foi ela quem reparou e avisou os astrônomos."
+  },
+  {
+   "en": "The light came from the center of the galaxy, where a giant black hole was swallowing gas and shining like a searchlight. That searchlight seems to have gone out less than 200,000 years ago, and the cloud is still lit. The green is oxygen. The galaxy is about 650 million light-years away.",
+   "pt": "A luz veio do centro da galáxia, onde um buraco negro gigante engolia gás e brilhava como um holofote. Esse holofote parece ter se apagado há menos de 200 mil anos, e a nuvem continua acesa. O verde é oxigênio. A galáxia fica a uns 650 milhões de anos-luz."
+  },
+  {
+   "en": "The three pictures are by Hubble. The color one joins photos from 4 and 12 April 2010 with others from a telescope on the ground, and the last one is a piece of it, seen from closer. The gray one shows infrared light. The ring is ours.",
+   "pt": "As três imagens são do Hubble. A colorida junta fotos de 4 e 12 de abril de 2010 com outras, de um telescópio no chão, e a última é um pedaço dela, visto de mais perto. A cinza mostra luz infravermelha. O anel é nosso."
+  }
+ ]
+}

@@ -32,7 +32,7 @@ This adds five values to my message of 27 December 2026. They are in your files 
 
 We may be missing a source that you used. If so, please tell us and we will correct our notes.
 
-The project is at [https://github.com/klucilla/old-light](https://github.com/klucilla/old-light). An AI assistant (Claude) made these checks. No specialist has checked them yet.
+The project is at [https://github.com/klucilla/old-light](https://github.com/klucilla/old-light). An AI assistant (Claude) made these checks. No person has checked them yet.
 
 Best regards,  
 Klauber Johanes Lucilla  

@@ -29,7 +29,7 @@ Not sent. The owner decides, and sends it with their own account, as an AstroNot
 | SN 2020xqj | 2020-10-17 12:42 | 59139.5294 | r | 16.89 | 0.01 | 20201017529444 |
 | SN 2022acfz | 2022-11-30 09:25 | 59913.3929 | i | 18.11 | 0.07 | 20221130392917 |
 
-An AI assistant (Claude) found these detections and made the measurements. No specialist has checked them yet.
+An AI assistant (Claude) found these detections and made the measurements. No person has checked them yet.
 
 Klauber Johanes Lucilla  
 ORCID https://orcid.org/0009-0002-4519-5457  

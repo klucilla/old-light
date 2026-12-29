@@ -410,3 +410,7 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 2. TODA MENSAGEM NOVA termina com o nome dele, o ORCID, o site e o DOI do projeto, https://doi.org/10.5281/zenodo.25760119. Se o achado ainda não estiver na versão publicada, a mensagem diz isso.
 > 3. TODA MENSAGEM diz o que a IA fez e o que eu conferi. Só escrevam que eu conferi depois que eu disser o quê. Nunca "revisado por especialista" sem um especialista.
 > 4. Isto vale para os rascunhos que ainda esperam. Os que já saíram não mudam.
+
+### A mensagem à LROC saiu, 29/12/2026
+
+> ENVIEI, 29/12. A mensagem à equipe da LROC saiu pelo formulário, que só aceita texto puro e no máximo 1000 caracteres. Anotem esse limite no rascunho. Mudem o estado de lroc-change-8-1 para "sent", com a data de hoje, e guardem o texto que saiu. Nenhuma outra mensagem à LROC antes da resposta.

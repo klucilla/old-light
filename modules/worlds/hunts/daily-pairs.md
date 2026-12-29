@@ -60,6 +60,14 @@ We chose the new cut while looking at everything we had already opened. **So the
 - If no test finds a false alarm, the true rate can still be up to about 0.1 for each 100 km2 (95 per cent), or 0.4 a week.
 - The leads of the practice strips count as any other lead: one that shows a hole goes through the four tests of the project.
 
+### An accident, written before looking at any lead
+
+The practice test ran on the wrong 20 strips. An earlier draw, with seed 5, was too slow and we stopped it, but it went on by itself and wrote its lists over the ones of this rule, 16 minutes after they were committed. The quiet ground and the craters were not touched by this.
+
+- The wrong strips were chosen by the same rule, by lot, and nobody had opened them. They are in [daily-extra.csv](daily-extra.csv): 1,090 km2, **8 leads**. We keep them as an extra test.
+- The practice test now runs on its own 20 strips.
+- **To be turned on, the search needs 1 `false` or fewer in each of the two.** We wrote this knowing the number of leads of the extra strips, and before opening a picture of any of them.
+
 ## What it cannot see
 
 The same as the hunts: holes without a splash, changes under about 5 m, steep slopes, shadows, and ground outside 50 S to 50 N. It also does not tell which photo came first.

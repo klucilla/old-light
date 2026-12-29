@@ -15,13 +15,13 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 | Destino | Mensagem | Estado | O que falta | De quem depende |
 | --- | --- | --- | --- | --- |
 | Central Bureau for Astronomical Telegrams | [sn-1986g](../modules/stars/drafts/sn-1986g.md) | em conferência | Uma segunda foto. Procuramos em dez arquivos e não achamos | luz-3, se aparecer outro arquivo de fotos |
-| Exoplanet.eu | [exoplanet-eu-2](../modules/planets/drafts/exoplanet-eu-2.md) | o catálogo já corrigiu uma parte, em 27/12/2026 | a correção do resto | Exoplanet.eu |
-| Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada, em 27/12/2026 | a resposta | Exoplanet.eu |
+| Exoplanet.eu | [exoplanet-eu-2](../modules/planets/drafts/exoplanet-eu-2.md) | enviada em 27/12/2026, e o catálogo já corrigiu uma parte | a correção do resto | Exoplanet.eu |
+| Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada em 27/12/2026 | a resposta | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu-3](../modules/planets/drafts/exoplanet-eu-3.md) | em conferência | O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens | Exoplanet.eu |
 | Minor Planet Center | [2020-01-14](../modules/asteroids/drafts/2020-01-14.md) | em conferência | Outra noite que confirme. Procuramos em três, e nenhuma confirma | luz-4, se houver outra noite com fotos |
-| NASA Exoplanet Archive | [nasa-email](../modules/planets/drafts/nasa-email.md) | enviada, em 27/12/2026 | a resposta | NASA Exoplanet Archive |
+| NASA Exoplanet Archive | [nasa-email](../modules/planets/drafts/nasa-email.md) | enviada em 27/12/2026 | a resposta | NASA Exoplanet Archive |
 | NASA Exoplanet Archive | [nasa-second-email](../modules/planets/drafts/nasa-second-email.md) | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |
-| Open Exoplanet Catalogue | [open-exoplanet-catalogue](../modules/planets/drafts/open-exoplanet-catalogue.md) | enviada, em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
+| Open Exoplanet Catalogue | [open-exoplanet-catalogue](../modules/planets/drafts/open-exoplanet-catalogue.md) | enviada em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
 | Open Exoplanet Catalogue | [open-exoplanet-catalogue-2](../modules/planets/drafts/open-exoplanet-catalogue-2.md) | em conferência | A resposta à primeira mensagem | Open Exoplanet Catalogue |
 | Transient Name Server | [early-photos-2](../modules/witness/drafts/early-photos-2.md) | em conferência | Medir de novo no serviço do ZTF, nas mesmas fotos. Sai depois da outra mensagem ao mesmo registro | dono: rodar o comando do ZTF |
 | Transient Name Server | [early-photos](../modules/witness/drafts/early-photos.md) | em conferência | Medir de novo no serviço do ZTF, nas mesmas fotos | dono: rodar o comando do ZTF |
@@ -54,7 +54,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 |  |  | NASA Exoplanet Archive | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |
 | 18 | [Sete números soltos, em dois catálogos, que não são os do artigo](../claims/planets-single-cells.yaml) | Exoplanet.eu | enviado em 27/12/2026, corrigido em 4 de 7 | a correção do resto | Exoplanet.eu |
 |  |  | Open Exoplanet Catalogue | enviado em 27/12/2026 | a resposta | Open Exoplanet Catalogue |
-| 19 | [Nove planetas com a órbita, na tabela da NASA, em raios do Sol, em uma coluna que conta raios da própria estrela. Em sete deles o escorregão já está no artigo](../claims/planets-solar-radii.yaml) | Exoplanet.eu | enviado em 27/12/2026, explicado por ele em uma nota | nada | ninguém |
+| 19 | [Nove planetas com a órbita, na tabela da NASA, em raios do Sol, em uma coluna que conta raios da própria estrela. Em sete deles o escorregão já está no artigo](../claims/planets-solar-radii.yaml) | Exoplanet.eu | enviado em 27/12/2026, explicado por ele em uma nota | os números da tabela, que ainda são os antigos | Exoplanet.eu |
 |  |  | NASA Exoplanet Archive | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |
 | 20 | [Um deles, o TOI-6478 b, aparece com cerca de mil vezes menos luz do que a estrela dele dá](../claims/planets-toi-6478-b.yaml) | NASA Exoplanet Archive | enviado em 27/12/2026 | a resposta | NASA Exoplanet Archive |
 | 21 | [Uma mancha leve no lugar onde surgiu a supernova 1986G, em uma chapa de vidro da véspera da descoberta](../claims/stars-1986g.yaml) | Central Bureau for Astronomical Telegrams | em conferência | Uma segunda foto. Procuramos em dez arquivos e não achamos | luz-3, se aparecer outro arquivo de fotos |

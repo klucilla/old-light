@@ -246,12 +246,15 @@ def search_file(state: Path, day: str, project: str) -> Path:
 
 
 def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> str:
-    """Adds one search to its day. A lead that was already told, on any day, does not come back."""
+    """Adds one search to its day. A lead that was already told, on any day, does not come back, and the same data do not count twice."""
     known = {x["id"] for f in state.glob(f"searches/*/{project}.json") for x in load(f, {}).get("leads", [])}
     fresh = [x for x in found["leads"] if x["id"] not in known]
     file = search_file(state, day, project)
-    before = load(file, {"looked": 0, "leads": [], "left_out": []})
-    save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"],
+    before = load(file, {"looked": 0, "leads": [], "left_out": [], "read": []})
+    read = [found["data"]] if found.get("data") else []
+    if read and any(read[0] in load(f, {}).get("read", []) for f in state.glob(f"searches/*/{project}.json")):
+        return f"it had already searched {read[0]}"
+    save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"], "read": before["read"] + read,
                 "leads": before["leads"] + fresh, "left_out": before["left_out"] + found.get("left_out", [])})
     return f"looked at {found['looked']} {found['of']['en']}, {len(fresh)} leads"
 
@@ -512,10 +515,9 @@ def publish(state: Path, results: Path, photos: Path, now: dt.datetime) -> dict:
         if project != NIGHT and (folder / "out" / "search.json").is_file():  # a collector that also searches, like the one of Witness
             try:
                 report[project] += "; " + keep_search(state, project, day, check_search(folder / "out" / "search.json", project), r["at"])
-            except Refused as e:  # the story is good all the same. The tables stay as they were, so the search is made again
+            except Refused as e:  # the story and its tables are good all the same: without them it would be told again
                 line["problem"] = str(e)
                 report[project] += f"; {e}"
-                continue
         keep_tables(state, project, folder)
     if now.hour >= LAST_CALL:
         for project in PROJECTS:

@@ -41,6 +41,7 @@ class Outbox(unittest.TestCase):
         rows = {"who": "Exoplanet.eu", "rows": "4", "of": "7"}
         self.assertEqual(outbox.lines(find(by=[rows]), [letter("corrected")]), [("Exoplanet.eu", "enviado em 27/12/2026, corrigido em 4 de 7", "a correção do resto", "Exoplanet.eu")])
         self.assertEqual(outbox.lines(find(by=[{**rows, "rows": "7"}]), [letter("corrected")])[0][2:], ("nada", "ninguém"))
+        self.assertIn("ainda são os antigos", outbox.lines(find(by=[{"who": "Exoplanet.eu"}]), [letter("corrected")])[0][2])
         self.assertEqual(outbox.lines(find(), [letter("sent"), letter()]), [("Exoplanet.eu", "enviado em 27/12/2026, o resto em conferência", "outra foto", "luz-3")])
         self.assertEqual(outbox.lines(find(by=[rows]), [letter("sent", to="NASA")])[0][1], "enviado em 27/12/2026")
 

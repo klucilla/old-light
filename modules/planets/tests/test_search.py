@@ -1,9 +1,12 @@
 """The daily search, on small invented catalogs. Nothing here uses the internet."""
 
 import csv
+import http.server
 import importlib.util
 import json
 import sys
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -271,6 +274,81 @@ def test_the_same_lead_measured_again(world):
     assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 28.4
     with pytest.raises(Down):
         search.again("nothing", world.state, world.get)
+
+
+class Site(http.server.BaseHTTPRequestHandler):
+    """A site on this computer. /mute takes the call and never says a word, /slow gives a letter at a time, /half stops in the middle."""
+
+    asked: list[str] = []
+
+    def do_GET(self):
+        self.asked.append(self.path)
+        if self.path == "/mute":
+            self.server.over.wait(30)
+            return
+        self.send_response(200)
+        self.send_header("Content-Length", "5" if self.path == "/good" else "5000")
+        self.end_headers()
+        self.wfile.write(b"hello")
+        while self.path == "/slow" and not self.server.over.wait(0.05):
+            self.wfile.write(b".")
+
+    def log_message(self, *a):
+        pass
+
+
+@pytest.fixture
+def site(monkeypatch):
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Site)
+    server.daemon_threads, server.handle_error, server.over = True, lambda *a: None, threading.Event()
+    monkeypatch.setattr(Site, "asked", [])
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{server.server_port}"
+    server.over.set()
+    server.shutdown()
+    server.server_close()
+
+
+@pytest.mark.parametrize("path", ("/mute", "/slow", "/half"))
+def test_a_site_that_does_not_finish_is_left_in_time(site, path):
+    start = time.monotonic()
+    assert search.in_time(1, 0.4)(f"{site}/good") == b"hello"
+    with pytest.raises(Down):
+        search.in_time(1, 0.4)(f"{site}{path}")
+    assert time.monotonic() - start < 3
+
+
+def test_a_lead_does_not_wait_for_a_catalog_of_another(world, site, monkeypatch):
+    """NASA takes the call and never answers. The lead of Exoplanet.eu does not ask it, and the one of two others waits a little."""
+    world.day("2026-12-30")
+    world.put("Fresh b", "EU", k=0.0284)
+    world.put("Pair b", "EU", "OEC", period=547.0)
+    world.rows["EU"]["Pair b"]["period"] = 347.0
+    found = {x["id"]: x for x in world.day("2026-12-31")[1]["leads"]}
+    monkeypatch.setattr(search, "READ", {c: (f"{site}/{'mute' if c == 'NASA' else 'good'}", p) for c, (_, p) in search.READ.items()})
+    monkeypatch.setattr(search, "AGAIN", (5, 5))
+    monkeypatch.setattr(search, "OTHER", (1, 0.4))
+    alone = next(i for i in found if i.startswith("eu-fresh-"))
+    start = time.monotonic()
+    again = search.again(alone, world.state)
+    assert again["passes"] and again["numbers"] == found[alone]["numbers"] and Site.asked == ["/good"]
+    again = search.again("eu-oec-pair-period", world.state)
+    assert again["passes"] and again["numbers"] == found["eu-oec-pair-period"]["numbers"] and "/mute" in Site.asked
+    assert time.monotonic() - start < 4
+
+
+def test_the_catalog_of_the_lead_is_always_asked(world, site, monkeypatch):
+    world.day("2026-12-30")
+    world.put("Fresh b", "EU", k=0.0284)
+    lead = world.day("2026-12-31")[1]["leads"][0]["id"]
+    monkeypatch.setattr(search, "READ", search.READ | {"EU": (f"{site}/mute", search.READ["EU"][1])})
+    monkeypatch.setattr(search, "AGAIN", (1, 0.4))
+    with pytest.raises(Down, match="did not answer: Exoplanet.eu"):  # never from the copy of the day before
+        search.again(lead, world.state)
+
+
+def test_the_time_fits_in_what_the_robot_gives():
+    assert search.AGAIN[0] + search.AGAIN[1] < 8 * 60 and search.OTHER[0] + search.OTHER[1] < search.AGAIN[0]
 
 
 def test_the_robot_takes_what_we_leave(world, tmp_path, monkeypatch):

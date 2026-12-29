@@ -10,6 +10,7 @@ has to be kept then too), and 1 when it could not, with the reason in the last l
 import argparse
 import csv
 import gzip
+import http.client
 import http.cookiejar
 import io
 import json
@@ -39,6 +40,8 @@ WHOLE = 0.95  # a shorter file is a broken download
 FLOOR = {"NASA": 6000, "EU": 7500, "OEC": 4500}  # planets, on the first day
 MOST = 5  # leads in one day
 NAMES = 12  # of one planet, for the check
+AGAIN = (300, 150)  # seconds for all the downloads of one lead measured again, and without a word from a site. The robot gives it 480
+OTHER = (120, 60)  # of these, for a catalog that the lead does not come from
 ASK = 20  # shapes in one day before NASA is asked for a paper. In 90 days of changed rows there were 2
 SIMPLE = r"https://[\w.-]+/[^\s<>()|\"'`\[\]]{0,400}"  # the only addresses that the robot takes
 
@@ -57,17 +60,30 @@ class Down(Exception):
     """A site that did not answer, or that answered with half a file."""
 
 
-def fetch(url: str) -> bytes:
+def fetch(url: str, each: float = 240, end: float = math.inf) -> bytes:
+    """Up to three tries, of `each` seconds without a word from the site, and nothing after `end`, on the clock of time.monotonic."""
     for wait in (5, 30, 0):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=240) as reply:
-                body = reply.read()
+            body = b""
+            with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=max(0.1, min(each, end - time.monotonic()))) as reply:
+                while piece := reply.read1(1 << 20):  # a site that gives one letter at a time would never reach `each`
+                    body += piece
+                    if time.monotonic() > end:
+                        raise TimeoutError("too slow")
+                if reply.length:
+                    raise EOFError("half a file")
             return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body
-        except (OSError, EOFError) as error:
-            if not wait:
+        except (OSError, EOFError, http.client.HTTPException) as error:
+            if not wait or time.monotonic() + wait >= end:
                 raise Down(f"{type(error).__name__}: {str(error)[:100]}") from error
             time.sleep(wait)
     raise AssertionError
+
+
+def in_time(seconds: float, each: float, end: float = math.inf) -> Fetch:
+    """`fetch` with one clock for all that is asked through it, which starts now."""
+    end = min(end, time.monotonic() + seconds)
+    return lambda url: fetch(url, each, end)
 
 
 def politely(get: Fetch, pause: float = 1) -> Fetch:
@@ -500,10 +516,11 @@ def links(lead: Lead, sky: Sky, raw: dict[str, dict[str, dict]], get: Fetch, eu:
 # one day
 
 
-def download(get: Fetch, before: dict[str, dict | None]) -> tuple[dict[str, list[Planet]], dict[str, dict], dict[str, str]]:
-    """(the planets of each catalog that answered, its lines as they came, why the others did not)."""
+def download(get: Fetch, before: dict[str, dict | None], which: tuple[str, ...] = ORDER) -> tuple[dict[str, list[Planet]], dict[str, dict], dict[str, str]]:
+    """Of the catalogs in `which`: (the planets of each one that answered, its lines as they came, why the others did not)."""
     planets, raw, down = {}, {}, {}
-    for c, (url, parse) in READ.items():
+    for c in which:
+        url, parse = READ[c]
         try:
             body = get(url)
             rows = parse(body)
@@ -617,15 +634,24 @@ def line(x: Lead, day: str, how: str) -> dict[str, str]:
     return dict(zip(KNOWN, (x.id, day, how, x.shape, x.check, *rows[0], *rows[1])))
 
 
-def again(name: str, state: Path, get: Fetch = fetch) -> dict:
-    """The same lead, from new downloads: the same names in `numbers`. `passes` says if it would still be one."""
+def again(name: str, state: Path, get: Fetch | None = None) -> dict:
+    """The same lead, from new downloads: the same names in `numbers`. `passes` says if it would still be one.
+
+    Only what the sum uses is asked for, so a site that is down does not hold a lead of another one. The checks inside a catalog look
+    at nothing else. A lead between Exoplanet.eu and the Open Exoplanet Catalogue also asks NASA, whose papers may explain it, and
+    goes on without it as the search of the day does."""
+    end = time.monotonic() + AGAIN[0]
+    own = get or in_time(*AGAIN)
     row = next((r for r in csv.DictReader((state / "known.csv").open(encoding="utf-8")) if r["id"] == name), None)
     if row is None:
         raise Down(f"{name} is not in the state")
     rows = [(row[c], row[p]) for c, p in (("catalog", "planet"), ("catalog_2", "planet_2")) if row[c]]
-    planets, _, down = download(get, {c: load(state / f"{c.lower()}.csv") for c in ORDER})
-    if lost := [CATALOGS[c] for c, _ in rows if c in down]:
-        raise Down(f"did not answer: {', '.join(lost)}")
+    before, needed = {c: load(state / f"{c.lower()}.csv") for c in ORDER}, tuple(dict.fromkeys(c for c, _ in rows))
+    planets, _, down = download(own, before, needed)
+    if down:
+        raise Down(f"did not answer: {', '.join(CATALOGS[c] for c in down)}")
+    if len(needed) == 2 and "NASA" not in needed:
+        planets |= download(get or in_time(*OTHER, end), before, ("NASA",))[0]
     sky = Sky(planets)
     both = [sky.find(*r) for r in rows]
     if None in both:
@@ -633,7 +659,7 @@ def again(name: str, state: Path, get: Fetch = fetch) -> dict:
     checks = [lead for _, lead in every(sky) if lead and lead.id == name]
     if checks:
         lead = pick(checks)[0][0]
-        return {"id": name, "passes": not explained(lead, sky, get), "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
+        return {"id": name, "passes": not explained(lead, sky, own), "numbers": lead.numbers, "data": data(lead, sky), "about": about(lead, sky)}
     if len(both) == 2:
         q = next((q for q in hunt.compare([tuple(both)], sky.typical) if q.what == row["check"]), None)
         values = q and (*q.values, strength(q.r, q.sigma), frozenset((p.catalog, p.name, q.what) for p in both))

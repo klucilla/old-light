@@ -128,6 +128,12 @@ So a quiet day does not say that the new rows are right. It says that they have 
 1. The answer key counts cells again, and only when the lead stands on that number and no paper explains it. Before, any lead of the same planet was enough. It is still 45, now of 118.
 2. If more than 20 places ring in one day, the program stops before it asks NASA for any paper. In 90 days of changed rows there were 2. Each paper is asked for once, with a pause, and after one question without an answer it asks no more on that day.
 
+**29 December 2026, the second measure when a site is down.** The cut is the same. NASA took the calls and did not answer, and a lead of Exoplanet.eu alone took more than 280 seconds to measure again, because the program asked for the three catalogs.
+
+1. The second measure now asks only for the catalogs that the lead comes from, always anew. The checks inside a catalog use nothing else. In the tables of 27 December, the 79 places that ring came out the same.
+2. A lead between Exoplanet.eu and the Open Exoplanet Catalogue also asks NASA, whose papers may explain it, for 2 minutes at most. Without an answer it goes on, as the search of the day does.
+3. If the catalog of the lead itself does not answer, there is no second measure, and the reason is written. It never uses the copy of the day before.
+
 ## For whoever runs it
 
 - After a day with too many leads the copy stays as it was, so the same error comes back every day until a person looks.

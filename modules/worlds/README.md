@@ -59,9 +59,14 @@ uv run python -m worlds.showcase            # the pictures of the other four exa
 
 A robot could compare one pair of old photos a day, about 60 km2 of the Moon, with a tighter cut. We wrote the rule first and tested it. **It failed one of its tests**, with three false alarms in 1,193 km2 where the rule allowed one, so the robot does not run it. The rule, the numbers and the word of each lead are in [hunts/daily-pairs.md](hunts/daily-pairs.md).
 
+We then wrote a second rule, with one more cut, and tested it on 40 strips that nobody had opened. **It failed too:** it found 9 of 22 published craters, and it needed 11. So the search stays off. The numbers are in [hunts/daily-pairs-2.md](hunts/daily-pairs-2.md).
+
+> Em português: a busca diária da Lua fica desligada porque, no teste, ela achou só 9 de 22 crateras já conhecidas, e precisava achar 11.
+
 ```powershell
 uv run python -m worlds.trial practice      # the test that failed, about 12 GB. Erases each pair when it is done
 uv run python -m worlds.close practice      # its leads close up, and how much each one changed
+uv run python -m worlds.second craters      # the test that the second rule failed
 ```
 
 ## The story of the day

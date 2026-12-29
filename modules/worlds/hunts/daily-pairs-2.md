@@ -1,5 +1,7 @@
 # The search of every day on the Moon: the second rule
 
+**State: it failed the test of the craters, so the search of every day stays off.** See [What came out](#what-came-out).
+
 **Written on 29 December 2026, with a commit before any of its strips was opened.** The [first rule](daily-pairs.md) failed one of its tests and stays as it is. Nothing here changes it or its result.
 
 ## What is new
@@ -39,3 +41,26 @@ One more cut, and nothing else. A **lead** is a lead of the first rule whose mid
 Only on ground already seen: the 19 old leads, to see that the numbers are the ones already written, and the 3 craters used to build the program, to see that the test of the craters runs.
 
 Both were done on 29 December 2026, before this file was committed. The 19 numbers are the same, digit by digit. Of the 3 craters, the first rule finds 3 and the new cut keeps 2 (16.9, 107.2 and 42.3 times). So we already expect to lose craters that the first rule finds.
+
+---
+
+## What came out
+
+*Written on 29 December 2026, after both tests ran once. The tables were [committed](checked-daily-second.csv) before we opened a picture of any lead. Nothing above this line changed after the test, except the state at the top.*
+
+| Test | What it needed | What it got |
+| --- | --- | --- |
+| Craters | 11 or more of 22 | **9 of 22: fails** |
+| Practice | 1 `false` or fewer | 6 leads in 2,427 km2. We started to look at them, but **their words are not written yet**: the other photos of each place are still to be seen. They cannot change the result |
+
+**Both had to pass, so the search stays off.** Em português simples: a busca diária da Lua fica desligada porque, no teste, ela deixou passar 13 de 22 crateras que já conhecíamos, e só podia deixar passar 11.
+
+- **The new cut throws away real craters.** The first rule finds 17 of the 22. The new cut loses 8 of those 17, and their middle stands out 11.4 to 19.7 times. Three of them are between 18 and 20, just under the cut.
+- **It does remove leads:** 6 in 2,427 km2, where the first rule alone gives 12.
+- **We do not move the cut.** A lower one would pass this test only because we have seen it.
+- **One lead, 13-1, is a bright spot still to check.** It is missing on 13 October 2010 and present on 29 July 2017. It has no other name until we look at the other photos of the place.
+- **Numbers that could not be measured:** none in the 12 leads of the strips. No piece of ground was refused.
+- **Time:** about one hour for the 40 strips, and 25 minutes for the 22 craters, with 4 processes and 2 connections.
+- **To turn it on, somebody has to write a third rule**, with its own file and its own commit, and test it on strips and craters that did not help to choose it. The other 234 pairs of the list have not been opened by this search.
+
+Tables: [the 40 strips](checked-daily-second.csv), [the 12 leads](daily-second-leads.csv) and [the 22 craters](checked-daily-second-craters.csv).

@@ -4,15 +4,15 @@ state: ready
 claims: []
 ---
 
-# Message to the LROC team: a change at 15.93 S, 73.07 E
+# Message to the LROC team: a change at 15.924 S, 73.067 E
 
-**Not sent.** Only the owner of the project sends it, with their own account, by the form at https://lroc.im-ldi.com/about/contact ("I have a general inquiry"). It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
+**Not sent.** Only the owner of the project sends it, with their own account, by the form at https://lroc.im-ldi.com/contact ("I have a general inquiry"). It speaks of a change and not of a crater: our own rule for a hole does not accept this place. It is in no file of `claims/` and on no page of the site.
 
 **Text:**
 
 Hello,
 
-Comparing NAC images of the same ground, we noticed a change at about 15.93 S, 73.07 E (planetocentric, good to about 200 m). Do you already have it in your list of surface changes?
+Comparing NAC images of the same ground, we noticed a change at about 15.924 S, 73.067 E (planetocentric). That is the median of what the corners of the 12 images below give, and they differ from it by up to about 150 m. Do you already have it in your list of surface changes?
 
 - Last image without it: M1113687364L, 24 January 2013. First image with it: M1207882665R, 19 January 2016. We found no NAC image of the place between the two.
 - Best pair, with nearly the same light: M185404625R (3 March 2012, incidence 24 degrees) and M1207882665R (incidence 25 degrees).
@@ -42,4 +42,4 @@ An AI made this comparison, and no person has checked it yet. The method, the me
 
 Thank you for keeping these images open to everyone.
 
-**Checked on 29 December 2026:** the days, the incidence angles and the list of images against the archive's table; the columns, the lines, the ring and the circles against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.
+**Checked on 29 December 2026, the second time after 16:30:** the days, the incidence angles and the list of images against the archive's table, asked again; the position, which the first version gave as 15.93 S, 73.07 E, rounded so much that one image was 340 m away; the address of the form; the columns, the lines, the ring and the circles against `hunts/change-8-1.txt`; the public list downloaded again, 222 entries, file of 3 August 2026. Each line has to be read again on the day it goes out.

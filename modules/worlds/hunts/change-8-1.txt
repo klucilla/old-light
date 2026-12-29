@@ -77,3 +77,18 @@ the rule, every circle: 18 published, circle over published: median 0.82, from 0
   the place, corrected: 6.5 m, the program 7.0 m, -6 per cent
 only circles within 8 m of the point given: 8 published, circle over published: median 0.80, from 0.64 to 1.36, spread 0.21
   the place, corrected: 6.7 m, the program 7.0 m, -3 per cent
+
+== the position each photo gives, by its corners in the archive's table
+M177156531R by its outline: -32 m east, 292 m north of 15.93 S 73.07 E
+M185404625R by its outline: -171 m east, 246 m north of 15.93 S 73.07 E
+M1107803953L by its outline: -162 m east, 207 m north of 15.93 S 73.07 E
+M1113687364L by its outline: -61 m east, 153 m north of 15.93 S 73.07 E
+M1207882665R by its outline: -124 m east, 158 m north of 15.93 S 73.07 E
+M1223190979L by its outline: -87 m east, 142 m north of 15.93 S 73.07 E
+M1240825400R by its outline: -103 m east, 80 m north of 15.93 S 73.07 E
+M1289046522L by its outline: -62 m east, 132 m north of 15.93 S 73.07 E
+M1386527935L by its outline: -219 m east, 256 m north of 15.93 S 73.07 E
+M1455743028L by its outline: 43 m east, 263 m north of 15.93 S 73.07 E
+M1523660034R by its outline: -10 m east, 176 m north of 15.93 S 73.07 E
+M1531825002L by its outline: -71 m east, 320 m north of 15.93 S 73.07 E
+median [-79. 191.] = -15.9237 73.0673 largest from median 154 largest from the text 337

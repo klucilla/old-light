@@ -8,7 +8,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 
 ## Depende do dono
 
-- Dar o sim: [Message to the LROC team: a change at 15.93 S, 73.07 E](../modules/worlds/drafts/lroc-change-8-1.md)
+- Dar o sim: [Message to the LROC team: a change at 15.924 S, 73.067 E](../modules/worlds/drafts/lroc-change-8-1.md)
 - Rodar o comando do ZTF
 
 ## As mensagens

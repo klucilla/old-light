@@ -51,6 +51,8 @@ For each list: what ground and what dates it covers. **Not being in a list only 
 | The same in one more later photo, at least 3 pixels wide | Holds, in August 2018 |
 | Flat ground in the earlier photos | **Fails.** An old small crater was already there |
 
+**The position, more exactly, is 15.924 S, 73.067 E.** It is the median of what the corners of the 12 photos give, and the farthest one is 154 m from it. The 15.93 and 73.07 of the title come from one photo, rounded. We corrected the message, and kept the title.
+
 There is no file in `claims/` and no page on the site. An AI did all of this, and no person has checked it. Every number is in [change-8-1.txt](change-8-1.txt). The photos side by side come from `python -m worlds.show_spot`.
 
 ## The size

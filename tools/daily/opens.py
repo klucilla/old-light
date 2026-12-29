@@ -44,15 +44,19 @@ def mixed(name: str) -> str:
 
 def choose(opened: dict[str, str], names: list[str], day: str, about: dict[str, str] | None = None) -> str | None:
     """First what never opened, then what rested the most. None when nothing has rested enough.
-    Among the ones that never opened, the idea with more stories left goes first, unless it opened a moment ago."""
+    Among the ones that never opened, the idea that is the most late goes first: with eight stories left it comes more often than with
+    two, and both last until the end. The same idea waits more than APART days, while there is another one."""
     idea = lambda n: (about or {}).get(n, n)  # noqa: E731
-    lately = {idea(n) for d, n in opened.items() if d < day and (dt.date.fromisoformat(day) - dt.date.fromisoformat(d)).days <= APART}
+    ago = lambda d: (dt.date.fromisoformat(day) - dt.date.fromisoformat(d)).days  # noqa: E731
     last = {name: d for d, name in sorted(opened.items()) if d < day}
+    waits = {idea(name): ago(d) for name, d in sorted(last.items(), key=lambda x: x[1])}
+    lately = {i for i, days in waits.items() if days <= APART}
     new = [n for n in names if n not in last]
     if new:
         left = collections.Counter(map(idea, new))
-        return min(new, key=lambda n: (idea(n) in lately, -left[idea(n)], mixed(n)))
-    rested = [n for n in names if n in last and (dt.date.fromisoformat(day) - dt.date.fromisoformat(last[n])).days >= REST]
+        never = max(map(ago, last.values()), default=0) + APART  # an idea that never opened waits since a little before the first day
+        return min(new, key=lambda n: (idea(n) in lately, -waits.get(idea(n), never) * left[idea(n)], mixed(n)))
+    rested = [n for n in names if n in last and ago(last[n]) >= REST]
     return min(rested, key=lambda n: (idea(n) in lately, last[n], mixed(n)), default=None)
 
 

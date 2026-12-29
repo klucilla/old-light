@@ -74,6 +74,16 @@ class Opens(unittest.TestCase):
         for i, idea in enumerate(told):
             self.assertNotIn(idea, told[i + 1 : i + 1 + opens.APART], i)
 
+    def test_stories_that_look_alike_open_far_from_each_other(self):
+        """Eight of the same idea in 60 days is one a week. Before, they came every four days, and the small ideas waited for the end."""
+        sizes = {"rings": 8, "storms": 8, "dots": 8, "faces": 8, "nursery": 8, "far": 7, "wrong": 5, "crossing": 4, "sky": 3, "crash": 1}
+        about = {f"archive/{idea}-{n}": idea for idea, many in sizes.items() for n in range(many)}
+        told = [about[n] for n in opens.ahead({}, list(about), day(0), 59, about).values()]
+        self.assertEqual(len(told), 60)
+        for i, idea in enumerate(told):
+            self.assertNotIn(idea, told[i + 1 : i + 5], i)
+        self.assertGreaterEqual(len(set(told[:14])), 8)
+
     def test_today_never_changes(self):
         first = opens.ahead({}, [f"archive/{n}" for n in range(30)], day(0))
         later = opens.ahead(first, [f"archive/{n}" for n in range(90)], day(0))

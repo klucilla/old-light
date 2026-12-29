@@ -26,7 +26,7 @@ They belong to the stories in `daily/archive/`, which are done, and not to a hun
 | --- | --- | --- |
 | `cache/gallery/`, the photos of the stories | 81 files, 114.4 MB: all of them | 0 |
 | `cache/shelf/`, photos that we looked at while choosing | 95 files, 21.0 MB | 10 photos, 5.8 MB |
-| `cache/shelf/`, made by us: contact sheets, captures of the page, small programs and notes | | 58 files, 11.5 MB |
+| `cache/shelf/`, made by us: contact sheets, captures of the page, small programs and notes | | 57 files, 11.5 MB |
 
 - **All 176 addresses were tested, and not only a sample,** because the line of each file says that its own address was tested. For each one, two pieces of up to 16 KB, one from the middle and one from the end, and the size of the whole file. One request at a time, with a pause.
 - **The 10 photos without a proof** are small versions that Wikimedia draws when asked. Its server gives them whole and not in pieces, so they were not compared. The large originals are there, but they are not the same file.

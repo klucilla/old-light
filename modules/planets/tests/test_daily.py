@@ -259,7 +259,9 @@ def test_the_archive_is_ready_to_be_shown():
     stories = [robot.check(p) for p in shelf]
     assert len({s["question"]["en"] for s in stories}) == len(stories)
     assert all(json.loads((p / "story.json").read_text(encoding="utf-8")).get("idea") for p in shelf) and not moving.LEFT & {p.name for p in shelf}
-    assert not any(p.get("drawn") for s in stories for p in s["photos"]) and not any(s.get("claim") for s in stories)
+    # Only the story of a row that a catalog corrected can have drawings and a claim.
+    others = [s for s in stories if s.get("seal") != "corrected"]
+    assert not any(p.get("drawn") for s in others for p in s["photos"]) and not any(s.get("claim") for s in others)
 
 
 def test_the_worlds_are_drawn_to_scale():

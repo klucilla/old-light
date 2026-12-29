@@ -9,10 +9,11 @@ import numpy as np
 from PIL import Image
 
 from . import fetch, shipped
-from .build import H, W
+from .build import H, W, X, Y
 
 OUT = shipped.FOLDER.parent / "findings" / "moving-dot"
 WEST, NORTH = 28.0, 1.0  # arcseconds an hour, from claims/asteroids-20200114.yaml
+SCALE = 1.01  # arcseconds in a pixel of the camera
 SIDE, SIZE = 60, 640  # pixels of the photo, about one arcsecond each, and pixels of the picture
 BLACK, WHITE = -3.0, 11.0  # in units of the noise of each picture, the same for both
 
@@ -53,6 +54,10 @@ def main() -> None:
     snr, x, y, vx, vy = best
     one = followed(p, vx, vy, 1)
     print(f"signal {snr:.1f} in the sum of {len(p.hours)} at x {x}, y {y}, {vx} west and {-vy} north a hour. In one photo: {one[y - 1 : y + 2, x - 1 : x + 2].max():.1f}")
+    # The patch is 872 pixels wide around the place in `fetch`, west to the right and south down
+    east, north = (872 // 2 - X - x) * SCALE / 3600, (872 // 2 - Y - y) * SCALE / 3600
+    dec = fetch.DEC + north
+    print(f"that is near RA {fetch.RA + east / np.cos(np.radians(dec)):.3f}, Dec {dec:.3f}")
     OUT.mkdir(parents=True, exist_ok=True)
     for name, a in (("before", one), ("after", followed(p, vx, vy, len(p.hours)))):
         picture(a, x, y).save(OUT / f"{name}.webp", quality=88, method=6)

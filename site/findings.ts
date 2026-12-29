@@ -20,6 +20,8 @@ export interface Claim {
   confirmed_by?: { who: string; url: string; date?: string | Date; rows?: number; of?: number; which?: string }[];
   /** When it fell, and why, in words that anybody understands. */
   withdrawn?: { date: string | Date; why: Text };
+  /** Something speaks against it, and it is not settled: another measurement did not confirm it, or an older record turned up. The home page shows the next one. */
+  not_on_home?: { date: string | Date; why: string };
 }
 export const readClaims = (): Claim[] =>
   readdirSync(resolve(repo, 'claims'))
@@ -72,6 +74,8 @@ export interface Finding extends Card {
   steps: Record<Step, number>;
   weak: boolean;
   fallen: boolean;
+  /** Something speaks against it: see `not_on_home`. */
+  held: boolean;
   /** "Where it stands", one sentence for each step. */
   stands: Text[];
 }
@@ -143,7 +147,7 @@ export function readFindings(claims = readClaims(), outbox = readOutbox()): Find
     return readdirSync(folder).filter((f) => f.endsWith('.json')).map((f): Finding => {
       const card = JSON.parse(readFileSync(resolve(folder, f), 'utf8')) as Card;
       const own = card.claims.map((id) => known.get(id) ?? (() => { throw new Error(`${f}: there is no claims/${id}.yaml`); })());
-      return { ...card, name: f.slice(0, -5), module, weak: own.some(isWeak), fallen: own.every((c) => c.status === 'withdrawn'), ...standing(module, own, outbox) };
+      return { ...card, name: f.slice(0, -5), module, weak: own.some(isWeak), fallen: own.every((c) => c.status === 'withdrawn'), held: own.some((c) => !!c.not_on_home), ...standing(module, own, outbox) };
     });
   }).sort((a, b) => Number(a.fallen) - Number(b.fallen) || Number(a.weak) - Number(b.weak) || a.order - b.order || Number(!!a.drawn) - Number(!!b.drawn) || a.name.localeCompare(b.name));
 }
@@ -288,9 +292,13 @@ ${f.claims.length === 1 ? `<p class="small"><a href="${claim(f.claims[0]!)}">${b
 </main>`;
 }
 
-/** On the home page: the first of the list, and one button. */
+/** The owner's rule for the home page: the first of the list, but never a weak candidate, one that fell, or one with something against it. */
+export const bestOf = (all: Finding[]): Finding | undefined => all.find((f) => !f.weak && !f.fallen && !f.held);
+const NOT_YET: Text = { en: 'Nobody outside the project has confirmed it yet.', pt: 'Ainda falta alguém de fora confirmar.' };
+
+/** On the home page: one finding, whether somebody else confirmed it, and one button. */
 export const bestHtml = (f: Finding, n: Count): string => `<section class="best" id="found">
   <a href="${pathOf(f)}">${pairHtml(f)}<span class="vh">${both({ en: 'See the proof', pt: 'Ver a prova' })}</span></a>
-  <div><p>${both({ en: `We have ${n.all} findings so far. This is one of them:`, pt: `Já temos ${n.all} achados. Este é um deles:` })}</p><h2>${both(f.question)}</h2><a class="pill main" href="/findings/">${both({ en: 'See what we have found', pt: 'Ver o que já achamos' })}</a></div>
+  <div><p>${both({ en: `We have ${n.all} findings so far. This is one of them:`, pt: `Já temos ${n.all} achados. Este é um deles:` })}</p><h2>${both(f.question)}</h2>${f.steps.confirmed ? '' : `<p class="yet">${both(NOT_YET)}</p>`}<a class="pill main" href="/findings/">${both({ en: 'See what we have found', pt: 'Ver o que já achamos' })}</a></div>
 </section>
 `;

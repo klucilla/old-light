@@ -237,6 +237,18 @@ def test_what_is_ours_is_known_by_cell():
 
 def test_every_check_has_words():
     assert {c.name for c in search.CHECKS} | set(hunt.COMPARED) <= set(search.NOUNS)
+    assert {c.name for c in search.CHECKS} == set(search.SUMS)
+    assert {n for c in search.CHECKS for n in c.needs} | set(hunt.COMPARED) | {"e"} <= set(search.SAID)
+
+
+def test_the_names_of_the_star_come_from_the_names_of_the_planet():
+    p = planet("EU", "TOI-402 Ab", WORLD)
+    p.star, p.names = "TOI-402", ["TOI-402 Ab", "WASP-83b", "BEBOP-3 (AB)b", "51 Peg b", "GU Psc b"]
+    sky = search.Sky({"EU": [p]})
+    lead = search.Lead("far", "orbit", (("EU", p.name),), p.star, 1, 1, 0)
+    assert search.about(lead, sky) == [*p.names, "TOI-402", "WASP-83", "BEBOP-3", "51 Peg", "GU Psc"]
+    p.star, p.names = "51 Peg", ["Dimidium", "Gl 417 C"]
+    assert search.about(lead, sky) == ["TOI-402 Ab", "Dimidium", "Gl 417 C", "Gliese 417 C", "51 Peg", "Gl 417", "Gliese 417"]
 
 
 def test_links_are_only_simple_addresses():
@@ -249,10 +261,14 @@ def test_the_same_lead_measured_again(world):
     world.put("Fresh b", "EU", k=0.0284)
     lead = world.day("2026-12-31")[1]["leads"][0]
     again = search.again(lead["id"], world.state, world.get)
-    assert again["numbers"] == lead["numbers"] and again["rings"]
+    assert again["numbers"] == lead["numbers"] and again["passes"]
+    assert again["data"][-1]["value"] == lead["numbers"]["expected"] and all(set(x) == {"name", "value", "unit", "source"} for x in again["data"])
+    assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 0.0284
+    assert again["about"][0] == "Fresh b"
     world.rows["EU"]["Fresh b"]["k"] = 28.4  # the catalog fixed it
     again = search.again(lead["id"], world.state, world.get)
-    assert set(again["numbers"]) == set(lead["numbers"]) and not again["rings"]
+    assert set(again["numbers"]) == set(lead["numbers"]) and not again["passes"]
+    assert [x for x in again["data"] if x["unit"] == "m/s"][0]["value"] == 28.4
     with pytest.raises(Down):
         search.again("nothing", world.state, world.get)
 

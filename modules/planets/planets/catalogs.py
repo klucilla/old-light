@@ -80,6 +80,7 @@ class Planet:
     label: str = ""  # what kind of mass NASA lists
     half: str = field(default="")
     rounding: dict[str, float] = field(default_factory=dict)  # half a unit in the last digit
+    names: list[str] = field(default_factory=list)  # all its names, as the catalog writes them
 
 
 def key(name: str) -> str:
@@ -140,13 +141,13 @@ def from_nasa(rows: list[dict]) -> list[Planet]:
         elif label == "Msini" and "anymass" in values:
             values["msini"] = values["anymass"]
         letter = r["pl_name"].rsplit(" ", 1)[-1]
-        names = {r["pl_name"], *(f"{r[k]} {letter}" for k in ("hostname", "hd_name", "hip_name") if r[k])}
+        names = [r["pl_name"], *(f"{r[k]} {letter}" for k in ("hostname", "hd_name", "hip_name") if r[k])]
         out.append(
             Planet(
                 "NASA", r["pl_name"], r["hostname"], set(map(key, names)), (float(r["ra"]), float(r["dec"])), values,
                 transits=r["tran_flag"] == "1", imaged=r["ima_flag"] == "1" or r["discoverymethod"] == "Imaging",
                 two_stars=r["cb_flag"] == "1", paper=plain(r.get("pl_refname")), label=label,
-                rounding={n: rounding(r[NASA[n]]) for n in ("radius", "radius_earth", "anymass", "mass_earth") if n in values},
+                rounding={n: rounding(r[NASA[n]]) for n in ("radius", "radius_earth", "anymass", "mass_earth") if n in values}, names=names,
             )
         )  # fmt: skip
     return out
@@ -160,15 +161,15 @@ def from_eu(rows: list[dict]) -> list[Planet]:
         values = {name: v for name, c in EXO_EU.items() if (v := value(name, r[c], r.get(f"{c}_error_max"), r.get(f"{c}_error_min")))}
         put(values, "angle", value("angle", r["angular_distance"], None, None))
         letter = r["name"].rsplit(" ", 1)[-1]
-        names = {r["name"], *r["alternate_names"].split(",")}
+        names = [r["name"], *r["alternate_names"].split(",")]
         if re.fullmatch("[a-z]", letter):
-            names |= {f"{s} {letter}" for s in [r["star_name"], *r["star_alternate_names"].split(",")] if s.strip()}
+            names += [f"{s} {letter}" for s in [r["star_name"], *r["star_alternate_names"].split(",")] if s.strip()]
         kind = r["detection_type"].lower()
         out.append(
             Planet(
                 "EU", r["name"], r["star_name"] or r["name"], {key(n) for n in names if n.strip()},
                 (float(r["ra"]), float(r["dec"])) if r["ra"] and r["dec"] else None, values,
-                transits="primary transit" in kind, imaged="imaging" in kind, paper=r["publication"],
+                transits="primary transit" in kind, imaged="imaging" in kind, paper=r["publication"], names=[n.strip() for n in names if n.strip()],
             )
         )  # fmt: skip
     return out
@@ -214,7 +215,7 @@ def from_oec(root: ET.Element) -> list[Planet]:
                 out.append(
                     Planet(
                         "OEC", names[0], host.findtext("name") or names[0], set(map(key, names)), position, values,
-                        transits=transits, imaged=p.findtext("discoverymethod") == "imaging", two_stars=host.tag == "binary",
+                        transits=transits, imaged=p.findtext("discoverymethod") == "imaging", two_stars=host.tag == "binary", names=names,
                     )
                 )  # fmt: skip
     return out

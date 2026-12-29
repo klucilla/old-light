@@ -281,3 +281,28 @@ Palavra por palavra, menos os códigos da conexão, que estão nas variáveis do
 8. **Buscas diárias:** Planetas e Testemunha podem ligar quando os testes passarem. Mundos continua. Estrelas ainda não tem branch de busca: comecem, ou digam por que não dá.
 
 Subagentes só depois de perguntar quantos e dizer o custo. PARADA quando 1, 2 e 3 estiverem no ar e o rascunho do release estiver pronto.
+
+## Respostas de 29/12, 13h10
+
+As respostas 4 e 6 não são para o repositório público e ficaram de fora.
+
+> 1. INCORPORAR: sim. Um de cada vez, só com os testes verdes, nesta ordem: 164, 168, 161, 163, 167, 165, 166. Este sim vale também para mais dois, quando estiverem verdes: o PR da luz-1 com os casos de Planetas do gabarito, e o 149 (busca do "Adote" com as minhas três mudanças). Para qualquer outro, perguntem.
+>
+> 2. GABARITO DA IA: depois disso, rodem primeiro 1 caso e depois os 20, com teto total de US$ 20. Mostrem acertos, erros e custo. Não liguem a conferência sem o meu sim.
+>
+> 3. LIMPEZA: podem contar as 48 horas por pasta de dados, com três condições juntas:
+>    a. o arquivo tem prova em proofs.csv e não está em keep.json;
+>    b. a sessão dona da pasta escreve que não usa mais aqueles dados. Ler não muda a data do arquivo, então a data sozinha não basta;
+>    c. nada sai sem a lista nova e o meu sim.
+>    Os 15 nomes de branch entram nessa mesma lista.
+>
+> 5. BRANCHES APAGADAS PELO GIT: sem problema desta vez. Daqui em diante, só pelo programa.
+>
+> 7. SN 2020xqj NA PÁGINA PRINCIPAL: sim, com três condições.
+>    a. Embaixo da pergunta: "Ainda falta alguém de fora confirmar." Em inglês: "Nobody outside the project has confirmed it yet." Sai de claims/ e some quando houver confirmed_by.
+>    b. Se o ZTF não confirmar, ou se aparecer registro mais antigo, ela sai do destaque e entra a próxima da lista.
+>    c. Candidata fraca nunca vira destaque.
+>
+> 8. ZTF: parado até eu avisar.
+>
+> PARADA quando o gabarito tiver resultado ou a lista nova da limpeza estiver pronta, o que vier primeiro.

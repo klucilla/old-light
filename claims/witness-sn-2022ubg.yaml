@@ -1,0 +1,42 @@
+id: witness-sn-2022ubg
+module: witness
+status: candidate
+date: 2026-12-29
+claim: >-
+  Five public ZTF photos show SN 2022ubg from 12.1 days before the first detection on its page in the Transient Name Server, and 9.1 days before the earliest record we found.
+data:
+  - source: Zwicky Transient Facility (ZTF), public difference images at IRSA
+    url: https://irsa.ipac.caltech.edu/Missions/ztf.html
+    retrieved: 2026-12-29
+    detail: >-
+      ztf_20220901420602_000699_zg_c12_o_q4, 2022-09-01 10:05 UTC, magnitude 20.93 in g, 6.8 times the noise. ztf_20220901474792 in r, 20.10, 15.3 times. ztf_20220903468600 in g, 20.40, 11.9 times. ztf_20220905436644 in g, 20.29, 12.0 times. ztf_20220905467407 in r, 19.39, 28.8 times
+  - source: Transient Name Server, page of SN 2022ubg
+    url: https://www.wis-tns.org/object/2022ubg
+    retrieved: 2026-12-28
+    detail: First detection on 2022-09-13 12:55:05 UTC, by ATLAS
+  - source: TNS AstroNote 2022-190, by ATLAS
+    url: https://www.wis-tns.org/astronotes/astronote/2022-190
+    retrieved: 2026-12-29
+    detail: >-
+      Gives the discovery at MJD 59832.54, 2022-09-10, three days before the one on the page
+  - source: ATLAS, public measurements copied in the GitHub project MSF-91bg
+    url: https://github.com/mekhi-woods/MSF-91bg
+    retrieved: 2026-12-29
+    detail: >-
+      old_data/combined_norm/2022ubg.txt. Averages by night, made by us, in microjansky, with c for cyan and o for orange: -2.3 ± 8.9 (o) on 2022-08-26, -15.7 ± 5.6 (c) on 08-28, 13.3 ± 5.6 (c) and 16.9 ± 9.0 (o) on 08-30, 10.2 ± 6.0 (c) on 09-01, 37.0 ± 7.6 (o) on 09-03, 41.9 ± 14.8 (o) on 09-07 and 126.2 ± 15.0 (o) on 09-10. Ours are 15 (g) and 33 (r) on 09-01. The ZTF points there start on 2022-09-17
+reproduce: uv run python -X utf8 -m witness.hunt3 judge
+checks:
+  - date: 2026-12-29
+    what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
+    limits: Same program, same project and same photos, so it does not count as confirmed by other people.
+could_be_wrong:
+  - >-
+    The alert robot of ZTF lists all five photos as ones without a detection, and the TNS page copies that for the last one, with a limit of 20.7. In four of the five the star is brighter than the limit. We see the star in the photos and don't know why the robot made no alert
+  - >-
+    The photos in the i filter can't be used here. The difference is negative at the spot, also a year before
+  - >-
+    The public ATLAS measurements suggest the rise and do not prove it. The 4.9 times the noise of 2022-09-03 is worth less than it looks, because a night with no star, 2022-08-28, reaches -2.8
+  - >-
+    ATLAS lists no detection on 2022-09-07, five days after our first photo, and in one photo of 2022-09-11, with a limit of 18.9. The star was close to what ATLAS can see
+  - >-
+    Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

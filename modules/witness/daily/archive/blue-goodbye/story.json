@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "caught-in-the-act",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2025-01",
+   "phrase": {
+    "en": "A blue light, one week after a flash.",
+    "pt": "Uma luz azul, uma semana depois de um clarão."
+   },
+   "alt": {
+    "en": "Two dots on a black sky: a strong blue one and a white one below it.",
+    "pt": "Dois pontos no céu preto: um azul e forte, e um branco embaixo dele."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2520a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgment: PI: J. Rastinejad (Northwestern University). Image processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2025-01",
+   "phrase": {
+    "en": "Two weeks later, it was still there.",
+    "pt": "Duas semanas depois, ela continuava ali."
+   },
+   "alt": {
+    "en": "The same two dots, and the blue one is still strong.",
+    "pt": "Os mesmos dois pontos, e o azul continua forte."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2520a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgment: PI: J. Rastinejad (Northwestern University). Image processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2025-03",
+   "phrase": {
+    "en": "In March it was almost gone. The white dot stayed.",
+    "pt": "Em março, quase sumiu. O ponto branco ficou."
+   },
+   "alt": {
+    "en": "The white dot is the same. In the place of the blue one there is only a faint stain.",
+    "pt": "O ponto branco é o mesmo. No lugar do azul só existe uma mancha fraca."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noirlab2520a/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA. Acknowledgment: PI: J. Rastinejad (Northwestern University). Image processing: J. Miller & M. Rodriguez (International Gemini Observatory/NSF NOIRLab), M. Zamani (NSF NOIRLab) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turned off this blue light?",
+  "pt": "Quem apagou esta luz azul?"
+ },
+ "how": [
+  {
+   "en": "Nobody: it was the light of a star that blew up, and it fades by itself. In January 2025, a space telescope called Einstein Probe caught a quick flash of X-rays there, and gave the alert. The telescopes on the ground turned to that place and followed it for weeks.",
+   "pt": "Ninguém: era a luz de uma estrela que explodiu, e ela se apaga sozinha. Em janeiro de 2025, um telescópio espacial chamado Einstein Probe pegou ali um clarão rápido de raios X, e deu o aviso. Os telescópios no chão se viraram para aquele lugar e o seguiram por semanas."
+  },
+  {
+   "en": "For a long time nobody knew where flashes like this come from. The team thinks that this one was a jet that got stuck. When some giant stars die, they shoot jets of matter to the outside. Here the jet did not manage to get out, and gave its energy to the star around it.",
+   "pt": "Por muito tempo ninguém soube de onde vêm clarões assim. A equipe acha que este foi um jato que ficou preso. Quando algumas estrelas gigantes morrem, elas atiram jatos de matéria para fora. Aqui o jato não conseguiu sair, e entregou a energia para a estrela em volta."
+  },
+  {
+   "en": "The flash is EP 250108a, and the explosion is SN 2025kg, about 2.8 billion light-years away. It was the nearest flash of this kind known at that time.",
+   "pt": "O clarão é o EP 250108a, e a explosão é a SN 2025kg, a uns 2,8 bilhões de anos-luz. Era o clarão desse tipo mais perto de nós conhecido até então."
+  },
+  {
+   "en": "The three photos come from the Gemini telescopes, made on purpose to follow it. The picture says about 7, 21 and 67 days after the flash, and we counted the months from that. We cut the pieces and made them smaller.",
+   "pt": "As três fotos são dos telescópios Gemini, feitas de propósito para segui-la. A imagem diz cerca de 7, 21 e 67 dias depois do clarão, e contamos os meses a partir disso. Nós cortamos e diminuímos os pedaços."
+  }
+ ]
+}

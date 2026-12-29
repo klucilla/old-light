@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 17 stories ready and 37 of the 38 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 23 stories ready and the 33 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -30,6 +30,12 @@ The archive needs 60: 6 fixed examples, 17 stories ready and 37 of the 38 below.
 | farthest-star | one-light-many-times | Dá para ver uma estrela sozinha do outro lado do universo? |
 | fifth-in-a-century | new-light-in-a-galaxy | Quantas estrelas já explodiram nesta galáxia? |
 | jellyfish-of-light | caught-by-chance | O que é esta água-viva de luz no céu? |
+| one-star-too-many | new-light-in-a-galaxy | Qual destas estrelas não estava aqui antes? |
+| one-of-these-dots | star-before-the-blast | Qual destes pontinhos ia explodir? |
+| blue-goodbye | caught-in-the-act | Quem apagou esta luz azul? |
+| three-weeks-of-glow | crash-of-stars | O que era este brilho que durou tão pouco? |
+| flash-that-came-back | caught-in-the-act | O que é que explode mais de uma vez no mesmo dia? |
+| brightest-flash | caught-in-the-act | Quanto tempo o clarão mais brilhante de todos leva para se apagar? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -45,12 +51,10 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | hidden-dozens | Quantas explosões estavam escondidas nesta foto? | Webb, JADES, 2022 and 2023, pages JADES7 and JADES8. One to look for |
 | planet-taken-for-a-star | Quem desenhou um planeta sem saber que era um planeta? | Neptune in the notes of Galileo, 1612. Ask luz-1 first |
 
-### caught-in-the-act: 2 fixed and 5 to do
+### caught-in-the-act: 2 fixed, 3 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| brightest-flash | Quem apagou a luz mais forte de todas? | GRB 221009A, ESO potw2313a, 10, 20 and 27 October 2022, seen. The photos are small and grey: it needs a better first photo |
-| flash-that-came-back | Por que este clarão voltou três vezes no mesmo dia? | GRB 250702B, ESO eso2514a and eso2514c, July 2025, seen. All but one of the photos are grey |
 | year-of-fading | Quanto tempo leva para uma explosão se apagar? | SN 2018gv in NGC 2525, Hubble 2018 and 2019. The film of ESA is an animation without dates: it needs the photos themselves |
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
@@ -65,12 +69,11 @@ Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays 
 | bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
 | five-stars | Destas cinco luzes, quantas são de verdade? | A quasar in five copies, Hubble heic0606, seen in the search |
 
-### star-before-the-blast: 4 ready and 4 to do
+### star-before-the-blast: 5 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | blue-giant | Qual destes pontos ia explodir? | SN 2017ein in NGC 3938, Hubble opo1847b, 2007 and 2017, seen |
-| months-before | Quem achou esta estrela depois que ela sumiu? | SN 2008bk in NGC 7793, ESO sn2008bk2, seen |
 | star-of-1987 | Qual destas estrelas virou uma explosão famosa? | Before SN 1987A, ESO eso8705a and eso0708b, seen. Their dates are to look for |
 | spiral-of-1993 | Quem sumiu desta galáxia? | SN 1993J in M81, to look for |
 
@@ -95,23 +98,21 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
 | lucky-telescope | O que passou na frente do telescópio? | A meteor in the middle of a measurement, ESO eso0424, seen in the search |
 
-### crash-of-stars: 1 ready and 4 to do
+### crash-of-stars: 2 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
 | long-flash | De onde veio este clarão, tão longe de tudo? | GRB 230307A, Webb weic2325, seen in the search |
-| first-suspect | Quem foi a primeira suspeita de fazer ouro? | GRB 130603B, Hubble opo1329a, 2013, seen in the search |
 | two-into-one | Duas estrelas podem virar uma só? | V1309 Scorpii, to look for |
 
-### new-light-in-a-galaxy: 3 ready and 5 to do
+### new-light-in-a-galaxy: 4 ready and 4 to do
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | lamp-in-the-corner | Uma estrela só pode brilhar tanto quanto uma galáxia? | SN 1994D in NGC 4526, Hubble opo9919i, seen. Two to look for |
-| pinwheel | Quem acendeu uma luz neste cata-vento? | SN 2011fe in M101, to look for |
 | arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |

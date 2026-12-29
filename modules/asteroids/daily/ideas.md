@@ -1,6 +1,6 @@
 # The 60 stories of Asteroids
 
-The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 53, so 14 can fail.
+The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed examples + 16 stories that were ready + 39 new ones. The list below has 57, so 18 can fail.
 
 - The questions are drafts, in the language of the owner. A line is not a story yet: it enters only with three real photos, the license read at the source, every fact checked, and a cover that passes the test of the child and the grandmother.
 - A name is fixed only when its story enters. After that it never changes, and nobody uses it again.
@@ -8,7 +8,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 - Changed on 28 December 2026: lines 20 to 22 tell other stories than before. The asteroid with six tails left, because all its photos come from one picture.
 - **To confirm** marks a line that touches the ground of another session.
 - No idea has more than 8, with the fixed examples in the count.
-- Ready on 28 December 2026: 47 of the 60. The ones that came from the list have their name at the end of the line.
+- Ready on 28 December 2026: 52 of the 60. The ones that came from the list have their name at the end of the line.
 - Every new story has its plan in [album/](album/), and `python -m asteroids.album <name>` builds it again.
 
 | Idea | Ready before | New in the list | Total |
@@ -24,11 +24,12 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 | `strange-ground` | 0 | 7 | 7 |
 | `comet-up-close` | 0 | 8 | 8 |
 | `falling-apart` | 0 | 4 | 4 |
-| `scar-on-earth` | 0 | 5 | 5 |
+| `scar-on-earth` | 0 | 7 | 7 |
 | `brought-home` | 0 | 5 | 5 |
 | `falling-stone` | 0 | 5 | 5 |
-| `who-goes-there` | 0 | 1 | 1 |
-| All | 21 | 53 | 74 |
+| `who-goes-there` | 0 | 2 | 2 |
+| `listening` | 0 | 1 | 1 |
+| All | 21 | 57 | 78 |
 
 ## Ready before
 
@@ -48,7 +49,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 1. The bright salt of Ceres: "Quem deixou a luz acesa aqui?" **Ready: `light-left-on`**
 2. Bennu throwing pebbles into space, 2019: "Por que esta pedra cospe pedrinhas?" **Ready: `spitting-stone`**
 3. The mountain at the south pole of Vesta, more than twice as high as Everest: "Que montanha é esta?"
-4. The lonely mountain of Ceres, Ahuna Mons: "Quem fez este monte sozinho?"
+4. The lonely mountain of Ceres, Ahuna Mons: "Quem fez este monte sozinho?" **Ready: `lonely-mountain`**
 5. The long grooves around Vesta: "Quem passou o arado nesta pedra?" **Ready: `plowed-rock`**
 6. The boulders of Bennu: "Quantas pedras cabem em cima de uma pedra?"
 7. The flat ponds of Eros, made of dust: "Tem um lago nesta pedra?"
@@ -95,6 +96,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 33. The two round lakes of Clearwater, in Canada: "Por que dois lagos redondos, lado a lado?"
 34. Gosses Bluff, in Australia: "Que flor é esta no meio do deserto?" *Two good photos, May 1996 and May 2003. A third one with a sure date is missing: nobody says when Landsat took the one of 2002.*
 51. Aorounga, a crater with rings in the Sahara: "Quem desenhou um alvo na areia?" **Ready: `target-in-the-sand`**
+54. The round lake of Pingualuit, in Canada: "Quem cavou este lago redondo?" **Ready: `round-lake`**
+57. The lake of Lonar, in India, that went from green to pink in June 2020: "Por que este lago ficou cor-de-rosa?" *In the photos of the Earth Observatory the lake is only 70 pixels wide: it needs a closer one.*
 
 ## brought-home
 
@@ -103,6 +106,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 37. The black pebbles of Ryugu, 2020: "Isto é carvão?" *Read the terms of JAXA.*
 50. The heart made with gloves, in the laboratory of Bennu, 2023: "Por que esta pessoa está fazendo um coração?" **Ready: `dust-heart`**
 52. The dust of a comet caught in a clear block, 2006: "Quem furou esta gelatina?" **Ready: `hole-in-the-jelly`**
+*Tried on 28 December 2026: the jar with the dust of Bennu and the arm that touched it. Both are already in `what-fell-here`.*
 
 ## falling-stone
 
@@ -120,7 +124,7 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 ## from-afar
 
 45. The second visitor, comet Borisov, 2019: "De que estrela veio este cometa?"
-46. The third visitor, 3I/ATLAS, 2025: "Para onde ele vai agora?"
+46. The third visitor, 3I/ATLAS, 2025: "Para onde este cometa vai?" **Ready: `just-passing-by`**
 
 ## moon-of-a-rock
 
@@ -134,3 +138,8 @@ The rule is in [docs/many-people.md](../../../docs/many-people.md). 60 = 5 fixed
 ## who-goes-there
 
 53. The rocket of Psyche, on its way to a world that may have a lot of metal, 2023: "Aonde este foguete vai?" **Ready: `rocket-to-metal`**
+55. The blue engine of the Psyche spacecraft, 2020: "Que anel azul é este?" **Ready: `blue-ring`**
+
+## listening
+
+56. The giant antenna that hears the echo of asteroids: "Para que serve esta tigela gigante?" **Ready: `giant-bowl`**

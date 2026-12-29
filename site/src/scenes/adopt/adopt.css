@@ -1,6 +1,9 @@
 /* Adopt an asteroid. It uses the glass, the ink and the buttons of the rest of the site */
 .adopt{position:relative;min-height:calc(100vh - var(--top));min-height:calc(100dvh - var(--top));background:var(--glass)}
 .adopt .ex{height:calc(100vh - var(--top));height:calc(100dvh - var(--top))}
+.adopt .grip{top:8px;bottom:auto} /* the dates are at the bottom */
+.unseen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap} /* the word on the picture, for who listens */
+.adopt .sample .grip{visibility:hidden} /* the word is there. The light moves by itself, and a finger still drags it */
 .adopt h1{font-family:var(--antique);font-weight:700;letter-spacing:-.01em;line-height:1.08;text-wrap:balance}
 .adopt h1:focus-visible{outline:0}
 .adopt .big{min-width:112px;min-height:56px;border-radius:28px;font-size:20px}
@@ -23,6 +26,13 @@
 .foot p{margin:0;font-size:15px;line-height:1.4;max-width:60ch}
 .foot div{display:flex;flex-wrap:wrap;gap:10px}
 
+/* The map before the photos: always the night side */
+.adopt[data-step="map"]{display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100vh - var(--top));height:calc(100dvh - var(--top));min-height:420px;background:var(--night,#130e16);color:var(--white)}
+.adopt[data-step="map"]>canvas{display:block;width:100%;height:100%;min-height:0;cursor:pointer}
+.say{padding:14px 20px 22px}
+.adopt .say h1{font-family:var(--modern);font-weight:800;letter-spacing:-.03em;font-size:26px;line-height:1.14}
+.say p{margin:8px 0 0;font-size:18px;line-height:1.35}
+
 .adopt[data-step="wait"]{display:grid;align-content:center;padding:40px max(5vw,20px)}
 .adopt[data-step="wait"] h1{font-size:clamp(34px,5vw,72px)}
 .adopt[data-step="wait"] p{margin-top:20px}
@@ -30,14 +40,22 @@
 .adopt[data-step="paper"]{display:grid;gap:22px;padding:24px max(5vw,20px) 32px;align-content:start}
 .sheetlike canvas{display:block;width:100%;height:auto;max-width:420px;margin-inline:auto;box-shadow:0 10px 34px rgba(19,14,22,.28)}
 .side h1{font-size:clamp(28px,3.6vw,54px)}
-.side label{display:block;margin-top:22px;max-width:34ch}
+.places{margin:16px 0 0;max-width:420px}
+.places canvas{display:block;width:100%;aspect-ratio:2/1}
+.places figcaption{margin-top:8px;font:700 22px/1.15 var(--antique);text-wrap:balance}
+.side label{display:block;margin-top:20px;max-width:38ch}
 .side input{margin-top:8px;width:100%;max-width:420px;min-height:52px;padding:8px 14px;border:1.5px solid var(--ink);border-radius:3px;background:var(--white);color:var(--ink);font:28px/1.2 var(--hand)}
 .side>p{margin-top:22px;max-width:46ch;font-size:15px}
 .side>p+p{margin-top:10px}
 @media(min-width:760px){
  .rocks{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
  .rock{padding:0 20px 18px}
- .adopt .ex .note{top:auto;right:18px;bottom:12px}
+ .adopt[data-step="map"]{grid-template:minmax(0,1fr)/minmax(320px,38%) minmax(0,1fr)}
+ .adopt[data-step="map"]>canvas{grid-area:1/2}
+ .say{grid-area:1/1;align-self:center;padding:0 24px 4vh max(5vw,28px)}
+ .adopt .say h1{font-size:clamp(33px,3.7vw,56px)}
+ .say p{font-size:21px;margin-top:16px}
+ .adopt .ex .note{top:14px;right:18px}
  .adopt[data-step="choose"]{padding-block:32px 28px}
  .adopt[data-step="paper"]{grid-template-columns:auto minmax(0,1fr);gap:5vw;align-content:center;padding-block:32px}
  .sheetlike canvas{height:min(calc(100dvh - var(--top) - 64px),820px);width:auto;max-width:44vw;object-fit:contain}

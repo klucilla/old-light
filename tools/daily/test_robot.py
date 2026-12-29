@@ -360,7 +360,7 @@ def ready():
         self.assertEqual(report["worlds"], "new; looked at 4 pairs, 0 leads")
         self.assertIn("there is no rule", report["stars"])
         self.assertTrue((self.state / "state/worlds/n.txt").is_file())
-        self.assertFalse((self.state / "state/stars").exists())  # so the next try searches again
+        self.assertTrue((self.state / "state/stars/n.txt").is_file())  # or its story would be told again
 
     def test_a_result_that_comes_alone_has_no_folder(self):
         story(self.root / "ready", photos__2__date=DAY)
@@ -444,6 +444,12 @@ class TheSearch(unittest.TestCase):
         robot.keep(self.state, self.result(self.found(looked=7)), NOON)
         day = robot.load(robot.search_file(self.state, DAY, "planets"), {})
         self.assertEqual((day["looked"], len(day["leads"])), (12, 1))
+
+    def test_the_same_data_do_not_count_twice(self):
+        robot.keep(self.state, self.result(self.found(data="2026-10-30")), NOON)
+        self.assertIn("already searched", robot.keep(self.state, self.result(self.found(data="2026-10-30")), NOON)["planets-search"])
+        robot.keep(self.state, self.result(self.found(looked=3, leads=(), data="2026-10-31")), NOON)
+        self.assertEqual(robot.load(robot.search_file(self.state, DAY, "planets"), {})["looked"], 203)
 
     def test_nothing_to_search_is_not_a_problem_and_a_broken_one_leaves_no_trace(self):
         self.assertEqual(robot.keep(self.state, self.result(None, code=3, said="no new rows"), NOON), {"planets-search": "no new rows"})

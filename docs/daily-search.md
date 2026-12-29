@@ -62,7 +62,7 @@ Quando a busca já acontece dentro do coletor de histórias, como na Testemunha,
 | `looked` | Quantos foram procurados de verdade, com resposta. Zero vale |
 | `of` | De quê, no plural, até 40 letras, para caber em "Ontem o robô olhou 214 lugares do céu" |
 | `rule` | O arquivo da regra, que precisa existir |
-| `data` | De que dia ou versão é o dado, se fizer sentido |
+| `data` | De que dia ou versão é o dado, como `2026-10-30`. O robô não conta duas vezes a mesma. Deixe de fora se um dia puder ter duas levas iguais |
 | `left_out` | O que ficou de fora e por quê, em inglês |
 | `leads` | As pistas, no máximo 5 por dia. Se passarem de 5, algo quebrou: a busca termina com erro |
 | `id` | Letras minúsculas, números e hífen. A mesma pista nunca volta com outro nome, e a que já foi contada não volta |

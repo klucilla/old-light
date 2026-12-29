@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 23 stories ready and the 33 below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 27 stories ready and the 29 below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -36,6 +36,10 @@ The archive needs 60: 6 fixed examples, 23 stories ready and the 33 below. No id
 | three-weeks-of-glow | crash-of-stars | O que era este brilho que durou tão pouco? |
 | flash-that-came-back | caught-in-the-act | O que é que explode mais de uma vez no mesmo dia? |
 | brightest-flash | caught-in-the-act | Quanto tempo o clarão mais brilhante de todos leva para se apagar? |
+| lamp-in-the-corner | new-light-in-a-galaxy | Uma estrela só pode brilhar quase tanto quanto uma galáxia? |
+| far-from-home | crash-of-stars | Quem jogou esta luz para tão longe de casa? |
+| four-corners | one-light-many-times | Quem fez quatro cópias da mesma luz? |
+| lucky-telescope | caught-by-chance | O que passou na frente do telescópio? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -59,13 +63,12 @@ The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that
 | seen-with-bare-eyes | Dá para ver a olho nu uma luz de 7 bilhões de anos? | GRB 080319B, to look for |
 | film-of-a-blast | Quem filmou uma estrela explodindo desde o começo? | Kepler, SN 2018oh, to look for. Its place was compared with the list of hunt 3: the nearest is another supernova, 1 degree away |
 
-### one-light-many-times: 1 fixed, 3 ready and 3 to do
+### one-light-many-times: 1 fixed, 4 ready and 2 to do
 
 Supernova Refsdal is in the list of Stars (`same-star-four-times`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| four-corners | Quem fez quatro cópias da mesma luz? | iPTF16geu, Hubble heic1710, seen. Two of the photos of that page belong to others |
 | bent-by-a-giant | Por que esta galáxia parece uma cobra? | SN H0pe, Webb, seen in the search. Two to look for |
 | five-stars | Destas cinco luzes, quantas são de verdade? | A quasar in five copies, Hubble heic0606, seen in the search |
 
@@ -89,30 +92,27 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 4 ready and 4 to do
+### caught-by-chance: 5 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
-| lucky-telescope | O que passou na frente do telescópio? | A meteor in the middle of a measurement, ESO eso0424, seen in the search |
 
-### crash-of-stars: 2 ready and 3 to do
+### crash-of-stars: 3 ready and 2 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
-| long-flash | De onde veio este clarão, tão longe de tudo? | GRB 230307A, Webb weic2325, seen in the search |
 | two-into-one | Duas estrelas podem virar uma só? | V1309 Scorpii, to look for |
 
-### new-light-in-a-galaxy: 4 ready and 4 to do
+### new-light-in-a-galaxy: 5 ready and 3 to do
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
-| lamp-in-the-corner | Uma estrela só pode brilhar tanto quanto uma galáxia? | SN 1994D in NGC 4526, Hubble opo9919i, seen. Two to look for |
 | arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |

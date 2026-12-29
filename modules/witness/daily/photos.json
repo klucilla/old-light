@@ -113,5 +113,25 @@
   "before": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [69, 40, 479, 450]},
   "after": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [588, 40, 998, 450]},
   "now": {"url": "https://cdn.eso.org/images/large/potw2313a.jpg", "box": [1106, 40, 1516, 450]}
+ },
+ "lamp-in-the-corner": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/opo9919h.jpg"},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/opo9919i.jpg"},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/potw1442a.jpg", "box": [1261, 1063, 1865, 1667], "turn": -148.9}
+ },
+ "far-from-home": {
+  "before": {"url": "https://cdn.esawebb.org/archives/images/large/weic2325a.jpg", "box": [1650, 600, 2450, 1400]},
+  "after": {"url": "https://cdn.esawebb.org/archives/images/large/weic2325a.jpg", "box": [110, 60, 760, 710]},
+  "now": {"url": "https://cdn.esawebb.org/archives/images/large/weic2325a.jpg"}
+ },
+ "four-corners": {
+  "before": {"url": "https://cdn.esahubble.org/archives/images/large/heic1710b.jpg"},
+  "after": {"url": "https://cdn.esahubble.org/archives/images/large/heic1710a.jpg", "box": [1318, 245, 2000, 920]},
+  "now": {"url": "https://cdn.esahubble.org/archives/images/large/heic1710a.jpg", "box": [2178, 245, 2850, 917]}
+ },
+ "lucky-telescope": {
+  "before": {"url": "https://cdn.eso.org/images/large/eso0424b.jpg", "box": [0, 1390, 2349, 2070]},
+  "after": {"url": "https://cdn.eso.org/images/large/eso0424a.jpg", "box": [200, 30, 2000, 1890]},
+  "now": {"url": "https://cdn.eso.org/images/large/eso0424a.jpg", "box": [540, 180, 1140, 780]}
  }
 }

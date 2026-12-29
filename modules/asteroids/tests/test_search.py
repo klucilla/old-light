@@ -230,7 +230,8 @@ def test_a_photo_is_asked_for_again_with_longer_pauses_and_never_after_the_time(
 
     asked, pauses = [], []
 
-    def closed(url):
+    def closed(url, longest):
+        assert longest == 180
         asked.append(url)
         raise TimeoutError
 
@@ -241,7 +242,7 @@ def test_a_photo_is_asked_for_again_with_longer_pauses_and_never_after_the_time(
     with pytest.raises(search.Late):
         search.download("x", pauses.append, lambda: True)
     assert len(asked) == 4
-    monkeypatch.setattr(adopt, "opened", lambda url: b"photo")
+    monkeypatch.setattr(adopt, "opened", lambda url, longest: b"photo")
     assert search.download("x", pauses.append) == b"photo" and pauses[-1] == 1
 
 
@@ -286,6 +287,9 @@ def test_again_measures_from_the_archive_and_leaves_no_photo(one, height, passes
     got = json.loads((site / "again" / "again.json").read_text("utf8"))
     assert got["passes"] is passes and got["numbers"].keys() == {"signal", "signal again"} and got["different"]
     assert [f.name for f in (site / "again").iterdir()] == ["again.json"]
+    assert got["about"] == []  # the name would say which piece it is
+    assert [x["value"] for x in got["data"]] == [got["numbers"]["signal"], got["numbers"]["signal again"], 7, 0.5] and all(x.keys() == {"name", "value", "unit", "source"} for x in got["data"])
+    assert not any(w in json.dumps(got).lower() for w in ("rm2", "photos\"", QUEUE["example"]["days"][0]))
     said = capsys.readouterr().out.lower()
     assert "rm2" not in said and "arcsec" not in said
     search.again("2026-12-30-adopt-1", site / "state", site / "again", tell=True, get=lambda url: photo(rows[0], next(seeds), height))

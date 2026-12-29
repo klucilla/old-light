@@ -234,9 +234,9 @@ def choose() -> None:
 # --- looking ---
 
 
-def opened(url: str) -> bytes:
+def opened(url: str, longest: float = 60) -> bytes:
     """What the archive sends. A page that says it is closed is not a photo, and neither is half of one."""
-    with urllib.request.urlopen(url, timeout=60) as answer:
+    with urllib.request.urlopen(url, timeout=longest) as answer:
         data = answer.read()
     if ".fits" in url and (data[:6] != b"SIMPLE" or len(data) % 2880):
         raise ConnectionError("what came is not a whole photo")

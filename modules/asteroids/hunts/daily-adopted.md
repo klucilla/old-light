@@ -151,3 +151,6 @@ Hawaii. Our photos of it are from June and July 2022, so the sentence is not tru
 it waits for another day.
 
 **The answer key runs without the 14 minutes**, only on this computer and only for 2018 RM2, because it is about the numbers and not about the time. What counts: two separate runs, each with its 36 photos downloaded again, and in each one the two measures match by point 2.
+
+**`again.json` has two more fields**, by the new contract. `data` has every number of the answer in plain words: the two signals, the cut, and how much the two may differ. `about`, the names of the object, stays **empty**, because the name would say which piece it is. Nothing here is ever `soon`: an old photo does not lose its value
+in days.

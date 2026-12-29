@@ -43,6 +43,7 @@ CIRCLE = 10  # arcseconds: the noise is measured outside of it
 STEP = 0.7  # of the drift, in arcseconds from the middle of the time to its end
 SAME, CLOSE = 0.5, 1.0  # the two measures agree: difference of the signal, and arcseconds between the two dots
 TRIES, PAUSE, GAP = 4, 30, 1  # for each photo, seconds when there is no answer, longer each time, and seconds between two photos
+LONGEST = 180  # seconds for the archive to begin its answer. On a slow day a photo came after 159
 BUDGET, PACE = 14 * 60, 4  # seconds: after the first no other photo is asked for. A photo takes about the second, with its pause
 
 
@@ -187,7 +188,7 @@ def download(url: str, wait=time.sleep, over: Callable[[], bool] = lambda: False
         if over():
             raise Late("the time of the day is over")
         try:
-            data = opened(url)
+            data = opened(url, LONGEST)
             wait(GAP)
             return data
         except urllib.error.HTTPError as e:
@@ -321,6 +322,16 @@ def run(day: dt.date, state: Path, out: Path, ask=ask, get=download, wait=time.s
 # --- one of them again ---
 
 
+def data(before: dict, now: dict | None) -> list[dict]:
+    """Every number of the answer, in plain words. How many photos there are would say which piece it is, so it is not here."""
+    said = [("strength of the dot in the files of the site", numbers(before, None)["signal"], "times the noise", "the page Adopt an asteroid")]
+    if now:
+        said.append(("strength of the dot in the photos downloaded again", numbers(before, now)["signal again"], "times the noise", "ZTF, from the archive IRSA"))
+    said.append(("the least strength that counts", THRESHOLD, "times the noise", RULE))
+    said.append(("the most that the two may differ, before they are rounded", SAME, "times the noise", RULE))
+    return [dict(zip(("name", "value", "unit", "source"), x, strict=True)) for x in said]
+
+
 def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
     q, day = queue(), remembered(state)["days"].get(name[:10], {"pieces": []})
     names = ranked(name[:10], day["pieces"], q)
@@ -333,7 +344,8 @@ def again(name: str, state: Path, out: Path, tell=False, get=download) -> int:
     now = measure(p)[0] if p else None
     different = compared(line, before, days, now)
     passes = bool(now and now["passes"])
-    (out / "again.json").write_text(json.dumps({"id": name, "passes": passes, "different": different, "numbers": numbers(before, now)}, indent=2) + "\n", "utf8")
+    # `about` stays empty: the name would say in public which piece it is
+    (out / "again.json").write_text(json.dumps({"id": name, "passes": passes, "different": different, "numbers": numbers(before, now), "data": data(before, now), "about": []}, indent=2) + "\n", "utf8")
     print(f"{name}: {'passes again' if passes else 'does not pass again'}{f', and {different}' if different else ''}")
     if tell:
         for when, m in (("the files of the site", before), ("the archive, now", now)):

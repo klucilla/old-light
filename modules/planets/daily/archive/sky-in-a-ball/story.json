@@ -6,19 +6,19 @@
   {
    "when": "before",
    "file": "before.webp",
-   "date": "2022-01-03",
+   "date": "2012-04",
    "phrase": {
-    "en": "The big light is two planets very close: Jupiter and Saturn.",
-    "pt": "A luz grande são dois planetas bem juntinhos: Júpiter e Saturno."
+    "en": "One night, Venus and Jupiter passed close to each other in the sky.",
+    "pt": "Uma noite, Vênus e Júpiter passaram pertinho um do outro no céu."
    },
    "alt": {
-    "en": "A bright double dot in a purple sky, above a dark hill.",
-    "pt": "Um ponto duplo brilhante em um céu roxo, em cima de um morro escuro."
+    "en": "A few bright lights in a dark blue sky, above black hills.",
+    "pt": "Algumas luzes brilhantes em um céu azul escuro, em cima de morros pretos."
    },
    "source": {
     "name": "ESO",
-    "url": "https://www.eso.org/public/images/potw2201a/",
-    "credit": "F. Char/ESO"
+    "url": "https://www.eso.org/public/images/vlt_conjunction/",
+    "credit": "ESO/F. Char"
    }
   },
   {
@@ -64,16 +64,16 @@
  },
  "how": [
   {
-   "en": "A round lens, called a fisheye! It sees the whole sky at once, from one side to the other. That is why the telescopes are all around the edge. The strongest light is the Moon.",
-   "pt": "Uma lente redonda, chamada olho de peixe! Ela vê o céu inteiro de uma vez, de um lado ao outro. Por isso os telescópios ficam em volta, na beirada. A luz mais forte é a Lua."
+   "en": "The astronomers! It is a real photo of the whole sky, made round. This way of showing the sky is called fisheye. Everything around you, from one side to the other, fits in one circle. That is why the telescopes are on the edge. The strongest light is the Moon.",
+   "pt": "Os astrônomos! É uma foto de verdade do céu inteiro, só que redonda. Esse jeito de mostrar o céu se chama olho de peixe. Tudo o que está em volta, de um lado ao outro, cabe em um círculo. Por isso os telescópios ficam na beirada. A luz mais forte é a Lua."
   },
   {
-   "en": "And the planets walk in line! They go around the Sun almost on the same flat floor, like cars on a round track. We are on the track too. So, seen from here, they always pass along the same path in the sky, and sometimes two of them look glued.",
-   "pt": "E os planetas andam em fila! Eles dão a volta no Sol quase no mesmo chão plano, como carros em uma pista redonda. Nós também estamos na pista. Por isso, vistos daqui, eles passam sempre pelo mesmo caminho no céu, e às vezes dois parecem grudados."
+   "en": "And the planets walk in line! They go around the Sun almost on the same flat floor, like cars on a round track. We are on the track too. So, seen from here, they always pass along the same path in the sky, and sometimes two of them seem to meet.",
+   "pt": "E os planetas andam em fila! Eles dão a volta no Sol quase no mesmo chão plano, como carros em uma pista redonda. Nós também estamos na pista. Por isso, vistos daqui, eles passam sempre pelo mesmo caminho no céu, e às vezes dois parecem se encontrar."
   },
   {
-   "en": "The photos are real, taken in Chile, where ESO has its telescopes. The last two are the same photo: the astronomers drew the lines and wrote the names. The other line is the Milky Way. The date of the first one is the day it was shown. We only cut them. License: CC BY 4.0.",
-   "pt": "As fotos são reais, feitas no Chile, onde ficam os telescópios do ESO. As duas últimas são a mesma foto: os astrônomos desenharam as linhas e escreveram os nomes, em inglês. A outra linha é a Via Láctea. A data da primeira é o dia em que ela foi mostrada. Nós só cortamos. Licença: CC BY 4.0."
+   "en": "The photos are real, taken in Chile, where ESO has its telescopes. The last two are the same photo: the astronomers drew the lines and wrote the names. The other line is the Milky Way. We only cut them. License: CC BY 4.0.",
+   "pt": "As fotos são reais, feitas no Chile, onde ficam os telescópios do ESO. As duas últimas são a mesma foto: os astrônomos desenharam as linhas e escreveram os nomes, em inglês. A outra linha é a Via Láctea. Nós só cortamos. Licença: CC BY 4.0."
   }
  ]
 }

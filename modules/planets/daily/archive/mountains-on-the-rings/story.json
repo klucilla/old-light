@@ -42,14 +42,14 @@
   {
    "when": "now",
    "file": "now.webp",
-   "date": "2009-08-16",
+   "date": "2009-08-19",
    "phrase": {
-    "en": "From farther away: the mountains are on the bright edge, next to the black.",
-    "pt": "De mais longe: as montanhas ficam na beirada clara, junto do preto."
+    "en": "Two photos, three days apart. The mountains are on the bright edge.",
+    "pt": "Duas fotos, com três dias entre elas. As montanhas ficam na beirada clara."
    },
    "alt": {
-    "en": "Curved gray rings with a bright rough edge.",
-    "pt": "Anéis cinza em curva com uma beirada clara e áspera."
+    "en": "Two photos side by side: curved gray rings with a bright rough edge.",
+    "pt": "Duas fotos lado a lado: anéis cinza em curva com uma beirada clara e áspera."
    },
    "source": {
     "name": "NASA Cassini",

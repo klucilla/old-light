@@ -26,17 +26,17 @@
    "file": "after.webp",
    "date": "2013-06-03",
    "phrase": {
-    "en": "In color, it is the blue one in the middle.",
-    "pt": "Em cores, ela é a azul do meio."
+    "en": "Very close. The star was here, in the middle of the circle.",
+    "pt": "Bem de perto. A estrela estava aqui, no meio do círculo."
    },
    "alt": {
-    "en": "Thousands of stars, with a bright blue one in the middle.",
-    "pt": "Milhares de estrelas, com uma azul brilhante no meio."
+    "en": "A white star symbol inside a blue circle, among blue stains.",
+    "pt": "O desenho de uma estrela dentro de um círculo azul, entre manchas azuis."
    },
    "source": {
     "name": "ESO",
-    "url": "https://www.eso.org/public/images/eso1324c/",
-    "credit": "ESO/Digitized Sky Survey 2. Acknowledgement: Davide De Martin"
+    "url": "https://www.eso.org/public/images/eso1324a/",
+    "credit": "ESO/J. Rameau"
    }
   },
   {
@@ -44,8 +44,8 @@
    "file": "now.webp",
    "date": "2013-06-03",
    "phrase": {
-    "en": "Very close, without the star. A blue dot was left!",
-    "pt": "Bem de perto, sem a estrela. Sobrou um pontinho azul!"
+    "en": "Even closer. A blue dot was left!",
+    "pt": "Mais de perto ainda. Sobrou um pontinho azul!"
    },
    "alt": {
     "en": "A white star symbol inside a blue circle, and a bright blue dot below.",
@@ -72,8 +72,8 @@
    "pt": "Ele se chama HD 95086 b e pesa de quatro a cinco vezes mais que Júpiter. A equipe olhou de novo mais tarde: o pontinho andava junto com a estrela. Eles estão a uns 300 anos-luz daqui."
   },
   {
-   "en": "The photos are real. The last one was taken in infrared, a light that our eyes do not see. The astronomers drew the small star, and the circle, which is as big as the path of Neptune. The date of the last two is the day they were shown. We drew the red ring and cut the photos. License of the last two: CC BY 4.0.",
-   "pt": "As fotos são reais. A última é em infravermelho, uma luz que os nossos olhos não veem. Os astrônomos desenharam a estrelinha e o círculo, que é do tamanho do caminho de Netuno. A data das duas últimas é o dia em que elas foram mostradas. Nós desenhamos o anel vermelho e cortamos as fotos. Licença das duas últimas: CC BY 4.0."
+   "en": "The photos are real. The last two are the same photo, taken in infrared, a light that our eyes do not see. The astronomers drew the small star, and the circle, which is as big as the path of Neptune. The date is the day the photo was shown. We drew the red ring and cut the photos. License of the last two: CC BY 4.0.",
+   "pt": "As fotos são reais. As duas últimas são a mesma foto, em infravermelho, uma luz que os nossos olhos não veem. Os astrônomos desenharam a estrelinha e o círculo, que é do tamanho do caminho de Netuno. A data é o dia em que a foto foi mostrada. Nós desenhamos o anel vermelho e cortamos as fotos. Licença das duas últimas: CC BY 4.0."
   }
  ]
 }

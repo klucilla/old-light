@@ -121,7 +121,7 @@ class Lots:
             self.sleep(min(20, max(1, self.until - self.clock())))
             lot = self.again(lambda: self.client.messages.batches.retrieve(lot.id)) or lot  # noqa: B023
         if lot.processing_status != "ended":
-            self.problems.append("O lote da IA atrasou. Ele foi cancelado, e as pistas sem opinião entram de novo na semana que vem.")
+            self.problems.append("O lote da IA atrasou e foi cancelado.")
             self.again(lambda: self.client.messages.batches.cancel(lot.id))
             stop = self.clock() + SLACK
             while lot.processing_status != "ended" and self.clock() < stop:

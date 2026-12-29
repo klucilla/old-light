@@ -154,6 +154,8 @@ class Week(unittest.TestCase):
         for words in ("Sonnet: **acha que cai**. Número que parece errado: the speed, 10002. O artigo dá 1.002,5.", "Opus, sem saber que o Sonnet olhou: **acha que cai**", "Sonnet: **procurou e não derrubou**",
                       "Medida de novo, ela não apareceu mais", "A segunda medida não deu certo: the site is down", "Ainda sem segunda medida"):
             self.assertIn(words, notice)
+        self.assertRegex(notice, r"Pedem a sua resposta: 1, 2\.")  # not the ones without a good second measure
+        self.assertEqual(notice.count("O robô mede de novo amanhã."), 2)
         # half the price: 10,000 in and 4,000 out, twice Sonnet (0.03) and twice Opus (0.06)
         self.assertAlmostEqual(sum(b["dollars"] for b in got["bill"]), 2 * 0.03 + 2 * 0.06)
         for r in service.lots["msgbatch_0"].requests:
@@ -195,7 +197,7 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: word(), minutes=0, never=True)
         self.assertEqual(service.cancelled, ["msgbatch_0"])
         notice = week.notice(self.facts(), got)
-        for words in ("O lote da IA atrasou. Ele foi cancelado", "o lote atrasou e foi cancelado", "O revisor não falou nesta semana", "1 pista ficou sem opinião da IA. Ela entra de novo", "US$ 0,00 nesta semana"):
+        for words in ("O lote da IA atrasou e foi cancelado", "o lote atrasou e foi cancelado", "O revisor não falou nesta semana", "1 pista ficou sem opinião da IA. Ela entra de novo", "US$ 0,00 nesta semana"):
             self.assertIn(words, notice)
         week.keep(self.state, self.facts(), got, None)
         self.assertTrue(week.queue(self.state, NOW, self.repo)[0][0]["ask"])  # it really is asked again
@@ -227,7 +229,7 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: {"items": []})
         self.assertEqual([r["custom_id"] for r in service.lots["msgbatch_0"].requests], ["review"])  # nothing to ask about a lead with one measure only
         notice = week.notice(self.facts(), got)
-        for words in ("a segunda medida não deu certo: did not answer: Exoplanet.eu"[1:], "em 3 casos um site de dados não respondeu", "Estrelas: a última coleta teve um problema: stopped after 12 minutes", "Mundos: a última coleta foi há 8 dias"):
+        for words in ("a segunda medida não deu certo: sem resposta de Exoplanet.eu"[1:], "em 3 casos um site de dados não respondeu", "Estrelas: a última coleta teve um problema: stopped after 12 minutes", "Mundos: a última coleta foi há 8 dias"):
             self.assertIn(words, notice)
         (self.hub / "prs.json").unlink()
         self.assertIn("O GitHub não respondeu", week.notice(self.facts(), None))

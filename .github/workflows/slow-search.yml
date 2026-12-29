@@ -1,0 +1,89 @@
+# The search that may wait minutes for each photo: Asteroids, on the days when the archive of ZTF is slow. docs/daily-search.md.
+# daily.yml wakes it as the last thing it does, when it is due. It has up to two hours and one connection. While it works, daily.yml asks that archive for nothing.
+# Everything here is public: the logs, and what a job keeps for the next one. So no photo is kept, and the program never says which piece of "Adopt" it measured.
+name: slow-search
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: slow-search
+
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      alone: ${{ steps.plan.outputs.alone }}
+      began: ${{ steps.plan.outputs.began }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/daily/state.sh ../state
+      - id: plan # `began`: the search may end after midnight, and it is of the day in which it began
+        run: |
+          set -o pipefail
+          began=$(date -u +%FT%H:%M:%S+00:00)
+          { echo "began=$began"; python3 tools/daily/robot.py plan --state ../state --now "$began" | grep '^alone='; } | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
+  search:
+    needs: plan
+    if: needs.plan.outputs.alone != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1 # one connection
+      matrix:
+        project: ${{ fromJSON(needs.plan.outputs.alone) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/daily/state.sh ../state
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Search
+        env:
+          PROJECT: ${{ matrix.project }}
+          BEGAN: ${{ needs.plan.outputs.began }}
+        run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result" --now "$BEGAN"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: search-${{ matrix.project }}
+          path: ${{ runner.temp }}/result
+          include-hidden-files: true
+          retention-days: 3
+
+  keep:
+    needs: [plan, search]
+    if: ${{ !cancelled() && needs.search.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Identity of the robot
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - run: bash tools/daily/state.sh ../state
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: search-*
+          path: ../results
+      - name: Check the search and keep what passed
+        env:
+          BEGAN: ${{ needs.plan.outputs.began }}
+        run: bash tools/daily/keep-searches.sh ../state ../results "$BEGAN"

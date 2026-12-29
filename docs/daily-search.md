@@ -7,7 +7,7 @@ Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se ch
 | Testemunha | A noite do ZTF que se abriu. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
 | Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
 | Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
-| Asteroides | **Ainda desligada:** falta uma segunda prova inteira com um asteroide conhecido, porque o arquivo das fotos não respondeu em 29/12/2026. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
+| Asteroides | **Ainda desligada:** falta a segunda prova com um asteroide conhecido. Desde 29/12/2026 ela pode levar vários dias, até 11/01/2027, porque o arquivo das fotos demora muito em algumas noites. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |
 | Mundos | **Desligada desde o começo:** duas regras foram testadas, e nenhuma passou ([o motivo](../modules/worlds/README.md)). A ideia era olhar as fotos novas do LRO e, nos outros dias, um par de fotos antigas que ninguém comparou |
 
 ## Antes de ligar
@@ -28,7 +28,8 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 - `--state`: a única memória dele, até 5 MB. É dele, separada da memória do coletor de histórias.
 - `--out`: ele deixa `search.json`.
 - Termina com **0** se procurou, **3** se hoje não havia nada novo para procurar, e outro número se não deu, com o motivo na última linha.
-- Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez, então a Testemunha e os Asteroides nunca pedem ao IRSA juntas. No máximo 2 conexões por site, com pausa.
+- Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez. No máximo 2 conexões por site, com pausa.
+- **Asteroides tem um trabalho separado,** `slow-search.yml`, de até 2 horas e com uma conexão, porque uma foto pode levar minutos. O robô o acorda por último e não espera por ele. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
 - Falta de resposta de um site não conta como lugar procurado.
 - Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado.
 - Os testes não usam a internet.
@@ -82,7 +83,7 @@ Planetas, Testemunha e Estrelas já escrevem os três. Em Asteroides, `about` fi
 
 **Asteroide conhecido, visto em foto mais antiga** (ordem do dono, 29/12/2026): contado à parte e sem conferência da IA. O aviso é um só por semana, na segunda-feira, com todos juntos.
 
-Fila do "Adote": o `id` e a frase não dizem que pedaço é, e nenhuma foto sai.
+Fila do "Adote": o `id` e a frase não dizem que pedaço é, nenhuma foto sai, e a memória na branch `daily` tem uma marca no lugar de cada nome.
 
 ## O que acontece com uma pista
 

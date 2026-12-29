@@ -414,3 +414,16 @@ O fluxo está em [rhythm.md](rhythm.md).
 ### A mensagem à LROC saiu, 29/12/2026
 
 > ENVIEI, 29/12. A mensagem à equipe da LROC saiu pelo formulário, que só aceita texto puro e no máximo 1000 caracteres. Anotem esse limite no rascunho. Mudem o estado de lroc-change-8-1 para "sent", com a data de hoje, e guardem o texto que saiu. Nenhuma outra mensagem à LROC antes da resposta.
+
+## Asteroides e AstroBin, 29/12/2026, 18h30
+
+> ASTEROIDES E ASTROBIN, 29/12, 18h30 (substitui o item 2 das 18h)
+>
+> 1. CAUSA: medido agora no PC do dono. A rede está boa e não parece bloqueio. As fotos lentas são sempre as das mesmas noites (15/08/2018 e de 29/08/2018 em diante). Baixar em partes não ajuda: o servidor ignora o pedido de parte, e a foto lenta não manda nem o primeiro byte.
+> 2. SEGUNDA PROVA, EM VÁRIOS DIAS: guardem cada foto recebida em cache, com hora e sha256, e no dia seguinte peçam só as que faltam. Vale se as 36 forem baixadas de novo, nenhuma vinda da primeira prova, e se as duas medidas baterem pela regra atual. Escrevam isso em commit antes de começar. As 27 de hoje não contam. Nenhum limite de aprovação muda.
+> 3. PEDIDOS: um de cada vez, com espera de até 10 minutos, no lugar de quatro pedidos de 3 minutos. Primeiro as noites rápidas, depois as lentas.
+> 4. ROBÔ: com 14 minutos por dia, um pedaço com noites lentas nunca termina. Antes de juntar a 149, ponham a segunda medida em um trabalho separado, de até 2 horas, com uma conexão. Nada da fila do Adote pode aparecer em lugar público, nem foto nem nome.
+> 5. PRAZO: 11/01 continua. Se em 04/01 essas noites ainda estiverem lentas, preparem uma mensagem curta ao suporte do IRSA, com as noites e os tempos medidos. Eu aprovo e envio.
+> 6. ASTROBIN: responderam em 29/12 que não fazem buscas para outros projetos e que cada foto precisa da permissão do autor. Atualizem partnership-astrobin.md e o README de Testemunha. Nenhuma busca automática lá, e nenhuma assinatura.
+>
+> Podem juntar com os testes verdes, menos a 149, que espera a prova.

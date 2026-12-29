@@ -1,6 +1,12 @@
 # Request to AstroBin
 
-**Sent on 27 December 2026** by the owner of the project, with the contact form of the AstroBin site (business inquiry, partnership and collaboration). Ticket #14180. No answer yet.
+**Sent on 27 December 2026** by the owner of the project, with the contact form of the AstroBin site (business inquiry, partnership and collaboration). Ticket #14180.
+
+**Answered on 29 December 2026.** They do not run searches for other projects, and each photo needs the permission of its author. So:
+
+- **We do no automatic search there,** and we do not subscribe to it to search by hand.
+- No photo from there is copied or shown without the permission of the person who took it.
+- The request below stays only as a record of what we asked.
 
 Meanwhile the search goes on in archives that need no permission: the TESS satellite and the glass plates of Harvard.
 

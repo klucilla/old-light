@@ -237,7 +237,7 @@ def ready():
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=14))["projects"], ["planets", "witness", "stars", "night"])  # one more night has opened
         self.slot(NOON.replace(hour=15))
         self.assertEqual((self.state / "state" / "worlds" / "n.txt").read_text(), "1")
-        self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "searches": [], "publish": False})
+        self.assertEqual(robot.plan(self.state, NOON.replace(hour=3)), {"projects": [], "searches": [], "alone": [], "publish": False})
 
     def test_a_project_that_told_is_asked_again_after_some_hours(self):
         self.slot(NOON)
@@ -333,11 +333,11 @@ def ready():
         story(self.root / "modules" / "stars" / "daily" / "archive" / "a", day=None, seed=3)
         self.slot(NOON)
         early = (NOON + dt.timedelta(days=1)).replace(hour=2)  # still the same day in Brasília
-        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": False})
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "alone": [], "publish": False})
         story(self.root / "modules" / "stars" / "daily" / "archive" / "b", day=None, seed=4)
-        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": True})
+        self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "alone": [], "publish": True})
         with mock.patch.object(opens, "calendar", side_effect=ValueError):
-            self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "publish": False})
+            self.assertEqual(robot.plan(self.state, early), {"projects": [], "searches": [], "alone": [], "publish": False})
 
     def test_the_night(self):
         self.assertEqual(self.slot(NIGHT - dt.timedelta(days=1))["night"], "new")
@@ -586,8 +586,31 @@ class TheSearch(unittest.TestCase):
         self.assertEqual(robot.plan(self.state, NOON.replace(hour=3))["searches"], [])
         robot.keep(self.state, self.result(self.found(leads=())), NOON)
         self.assertEqual(robot.plan(self.state, NOON)["searches"], [])
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], [])
         self.assertEqual(robot.command("planets-search", DAY, Path("s"), Path("o"))[6:8], ["-m", "planets.search"])
         self.assertEqual(robot.command("planets", DAY, Path("s"), Path("o"))[6:8], ["-m", "planets.daily"])
+
+    def test_the_slow_search_goes_alone_and_nobody_asks_the_same_archive_meanwhile(self):
+        for p, program in (("asteroids", "search"), ("witness", "daily"), ("planets", "daily")):
+            (self.root / "modules" / p / p).mkdir(parents=True)
+            (self.root / "modules" / p / p / f"{program}.py").write_text("", encoding="utf-8")
+        run = lambda status, hours: {"status": status, "createdAt": f"{NOON - dt.timedelta(hours=hours):%Y-%m-%dT%H:%M:%SZ}"}  # noqa: E731
+        free = robot.plan(self.state, NOON, [run("completed", 1)])
+        self.assertEqual((free["searches"], free["alone"]), ([], ["asteroids-search"]))
+        self.assertEqual(set(free["projects"]), {"witness", "planets", robot.NIGHT})
+        for status in ("queued", "in_progress"):
+            busy = robot.plan(self.state, NOON, [run(status, 1), run("completed", 5)])
+            self.assertEqual((busy["projects"], busy["searches"], busy["alone"]), (["planets"], [], []))
+        self.assertEqual(robot.plan(self.state, NOON, [run("in_progress", 4)]), free)  # GitHub left it there for good
+        robot.save(robot.search_file(self.state, DAY, "asteroids"), {})
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], [])  # once a day
+
+    def test_the_slow_search_has_its_two_hours_and_the_others_their_minutes(self):
+        waited = []
+        with mock.patch.object(robot.subprocess, "run", side_effect=lambda *a, timeout, **k: waited.append(timeout) or subprocess.CompletedProcess(a, 3, "nothing new", "")):
+            for name in ("asteroids-search", "planets-search", "planets"):
+                robot.collect(name, self.state, Path(tempfile.mkdtemp(dir=self.root)) / "r", NOON)
+        self.assertEqual(waited, [125 * 60, 20 * 60, 12 * 60])
 
     def test_the_site_gets_the_numbers_and_the_zero(self):
         robot.keep(self.state, self.result(self.found(leads=())), NOON)
@@ -599,11 +622,19 @@ class TheSearch(unittest.TestCase):
 class TheWorkflow(unittest.TestCase):
     def test_the_upload_has_a_path_it_accepts(self):
         """The first real run collected everything and lost it here: upload-artifact refuses a path with '..'."""
-        text = (Path(__file__).parents[2] / ".github/workflows/daily.yml").read_text(encoding="utf-8")
-        steps = [s for s in text.split("\n      - ") if s.startswith("uses: actions/upload-artifact")]
+        folder = Path(__file__).parents[2] / ".github/workflows"
+        steps = [s for name in ("daily.yml", "slow-search.yml") for s in (folder / name).read_text(encoding="utf-8").split("\n      - ") if s.startswith("uses: actions/upload-artifact")]
         paths = [line.split("path:")[1].split("#")[0] for s in steps for line in s.splitlines() if "path:" in line]
-        self.assertTrue(paths)
+        self.assertEqual(len(paths), 3)
         self.assertFalse([p for p in paths if ".." in p])
+
+    def test_the_slow_search_is_woken_by_the_daily_robot_and_keeps_no_photo(self):
+        folder = Path(__file__).parents[2] / ".github/workflows"
+        daily, slow = ((folder / name).read_text(encoding="utf-8") for name in ("daily.yml", "slow-search.yml"))
+        self.assertIn("gh workflow run slow-search.yml --ref main", daily)
+        self.assertNotIn("actions/cache", slow)  # in a public repository anybody can read a cache
+        self.assertGreater(int(re.search(r"timeout-minutes: (1\d\d)", slow)[1]) * 60, max(robot.ALONE.values()))
+        self.assertGreater(robot.STUCK.total_seconds(), max(robot.ALONE.values()))
 
     def test_the_clock_leaves_the_next_one_before_it_wakes_the_robots(self):
         folder = Path(__file__).parents[2] / ".github/workflows"

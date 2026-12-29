@@ -276,8 +276,12 @@ def test_the_same_lead_measured_again(world):
         search.again("nothing", world.state, world.get)
 
 
+CRUMBS = 1_500_000
+
+
 class Site(http.server.BaseHTTPRequestHandler):
-    """A site on this computer. /mute takes the call and never says a word, /slow gives a letter at a time, /half stops in the middle."""
+    """A site on this computer. /mute takes the call and never says a word, /slow gives a letter at a time, /half stops in the middle,
+    and /crumbs gives everything at once but in pieces of one letter, as Exoplanet.eu does."""
 
     asked: list[str] = []
 
@@ -287,6 +291,11 @@ class Site(http.server.BaseHTTPRequestHandler):
             self.server.over.wait(30)
             return
         self.send_response(200)
+        if self.path == "/crumbs":
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            self.wfile.write(b"1\r\nx\r\n" * CRUMBS + b"0\r\n\r\n")
+            return
         self.send_header("Content-Length", "5" if self.path == "/good" else "5000")
         self.end_headers()
         self.wfile.write(b"hello")
@@ -318,6 +327,11 @@ def test_a_site_that_does_not_finish_is_left_in_time(site, path):
     assert time.monotonic() - start < 3
 
 
+def test_a_table_in_crumbs_is_read_in_time(site):
+    """Exoplanet.eu sends its 3.8 MB in 3 million pieces. Copying what came before at each one took more than 300 seconds."""
+    assert search.in_time(10, 5)(f"{site}/crumbs") == b"x" * CRUMBS
+
+
 def test_a_lead_does_not_wait_for_a_catalog_of_another(world, site, monkeypatch):
     """NASA takes the call and never answers. The lead of Exoplanet.eu does not ask it, and the one of two others waits a little."""
     world.day("2026-12-30")
@@ -345,6 +359,18 @@ def test_the_catalog_of_the_lead_is_always_asked(world, site, monkeypatch):
     monkeypatch.setattr(search, "AGAIN", (1, 0.4))
     with pytest.raises(Down, match="did not answer: Exoplanet.eu"):  # never from the copy of the day before
         search.again(lead, world.state)
+
+
+def test_only_the_catalog_that_is_down_is_named(world, site, monkeypatch):
+    world.day("2026-12-30")
+    world.put("Pair b", "EU", "OEC", period=547.0)
+    world.rows["EU"]["Pair b"]["period"] = 347.0
+    world.day("2026-12-31")
+    monkeypatch.setattr(search, "READ", {c: (f"{site}/{'mute' if c == 'EU' else 'good'}", p) for c, (_, p) in search.READ.items()})
+    monkeypatch.setattr(search, "AGAIN", (1, 0.4))
+    with pytest.raises(Down) as error:
+        search.again("eu-oec-pair-period", world.state)
+    assert str(error.value) == "did not answer: Exoplanet.eu" and set(Site.asked) == {"/mute"}
 
 
 def test_the_time_fits_in_what_the_robot_gives():

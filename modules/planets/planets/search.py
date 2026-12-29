@@ -64,7 +64,7 @@ def fetch(url: str, each: float = 240, end: float = math.inf) -> bytes:
     """Up to three tries, of `each` seconds without a word from the site, and nothing after `end`, on the clock of time.monotonic."""
     for wait in (5, 30, 0):
         try:
-            body = b""
+            body = bytearray()  # Exoplanet.eu comes in 3 million pieces, and adding to bytes copies everything at each one
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=max(0.1, min(each, end - time.monotonic()))) as reply:
                 while piece := reply.read1(1 << 20):  # a site that gives one letter at a time would never reach `each`
                     body += piece
@@ -72,7 +72,7 @@ def fetch(url: str, each: float = 240, end: float = math.inf) -> bytes:
                         raise TimeoutError("too slow")
                 if reply.length:
                     raise EOFError("half a file")
-            return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else body
+            return gzip.decompress(body) if body[:2] == b"\x1f\x8b" else bytes(body)
         except (OSError, EOFError, http.client.HTTPException) as error:
             if not wait or time.monotonic() + wait >= end:
                 raise Down(f"{type(error).__name__}: {str(error)[:100]}") from error
@@ -647,9 +647,12 @@ def again(name: str, state: Path, get: Fetch | None = None) -> dict:
         raise Down(f"{name} is not in the state")
     rows = [(row[c], row[p]) for c, p in (("catalog", "planet"), ("catalog_2", "planet_2")) if row[c]]
     before, needed = {c: load(state / f"{c.lower()}.csv") for c in ORDER}, tuple(dict.fromkeys(c for c, _ in rows))
-    planets, _, down = download(own, before, needed)
-    if down:
-        raise Down(f"did not answer: {', '.join(CATALOGS[c] for c in down)}")
+    planets = {}
+    for c in needed:  # one at a time: the first that is down ends it, and the next one is not blamed for the time that it did not have
+        got, _, down = download(own, before, (c,))
+        if down:
+            raise Down(f"did not answer: {CATALOGS[c]}")
+        planets |= got
     if len(needed) == 2 and "NASA" not in needed:
         planets |= download(get or in_time(*OTHER, end), before, ("NASA",))[0]
     sky = Sky(planets)

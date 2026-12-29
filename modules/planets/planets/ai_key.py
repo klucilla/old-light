@@ -105,9 +105,9 @@ ROWS = (
     explained("GJ 229 Bb", "GJ 229", "orbit", "another body", "2410.11953", "It goes around the other brown dwarf of the pair, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("HD 97334 C", "HD 97334", "orbit", "another body", "1406.1184", "The two brown dwarfs go around each other, as the paper says. The mass of the star in the row belongs to the star that both go around, so the sum does not hold."),
     explained("E-592049", "E-592049", "gravity", "model", "2611.34388", "In the paper the gravity comes from the light, and the mass and the size from a model of how brown dwarfs cool. The two ways are apart in the paper itself, and the catalog copied both well."),
-    explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the gravity comes from the light, and the mass and the size from a model of how planets cool. The catalog copied both well."),
-    explained("Kepler-210 b", "Kepler-210", "orbit-in-stars", "spots", "1403.3238", "The paper has this number from the shape of the shadow, says that it does not agree with the law of Kepler, and gives the spots of the star as the cause.", "NASA"),
-    explained("Kepler-210 c", "Kepler-210", "orbit-in-stars", "spots", "1403.3238", "The paper has this number from the shape of the shadow, says that it does not agree with the law of Kepler, and gives the spots of the star as the cause.", "NASA"),
+    explained("GU Psc b", "GU Psc", "gravity", "model", "1405.2932", "In the paper the light gives a gravity of 4.5 to 5, and a model of how planets cool gives 4.2 to 4.4. The mass and the size come from the model, and the catalog copied both ways well."),
+    explained("Kepler-210 b", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The paper took this number from the shape of the shadow, says itself that it does not fit the star, and gives very oval orbits as the most likely cause. The sum takes a round orbit.", "NASA"),
+    explained("Kepler-210 c", "Kepler-210", "orbit-in-stars", "oval orbits", "1403.3238", "The paper took this number from the shape of the shadow, says itself that it does not fit the star, and gives very oval orbits as the most likely cause. The sum takes a round orbit.", "NASA"),
     explained("HAT-P-26 b", "HAT-P-26", "temperature", "heat of the air", "2303.03610", "The paper reads 590 K in the light that crosses the air of the planet. It is not the average heat that comes from the star."),
 )  # fmt: skip
 

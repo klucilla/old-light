@@ -424,7 +424,7 @@ def data(lead: Lead, sky: Sky) -> list[dict]:
     for c, planet in lead.rows:
         values = sky.find(c, planet).values
         used = [n for n in SAID if (c, planet, n) in lead.uses]
-        out += [item(SAID[n][0], values[n][0], SAID[n][1], ", ".join(filter(None, (CATALOGS[c], values[n][2])))) for n in used]
+        out += [item(SAID[n][0], values[n][0], SAID[n][1], ", ".join(filter(None, (f"{CATALOGS[c]}, row of {planet}", values[n][2])))) for n in used]
     if len(lead.rows) == 2:
         return out
     if lead.check == "mass":  # what `hunt.getter` takes when the row does not say

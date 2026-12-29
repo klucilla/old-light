@@ -24,12 +24,19 @@ data:
     retrieved: 2026-12-29
     detail: >-
       old_data/ATLAS-norm/ATLAS2024jz.txt. Averages by night, made by us, in microjansky: 1 ± 11 on 2024-01-01, 88 ± 13 on 2024-01-03 and 281 ± 10 on 2024-01-05. Ours is 54 on 2024-01-02. This suggests the rise and does not prove it
+  - source: ZTF public alert of 2024-01-05, read in ALeRCE
+    url: https://api.alerce.online/v2/lightcurve/forced-photometry/ZTF24aaarwvd?survey_id=ztf
+    retrieved: 2026-12-29
+    detail: >-
+      It carries a measurement by the ZTF team of one of our two photos, 20240102564572: magnitude 19.42 with an error of 0.42, or 171 ± 66 on our scale. That is 2.6 times their noise. We have 152 ± 27, 5.4 times ours
 reproduce: uv run python -X utf8 -m witness.hunt3 judge
 checks:
   - date: 2026-12-29
     what: The photos were measured twice, in separate runs, from files read from the disk. The two gave the same.
     limits: Same program, same project and same photos, so it does not count as confirmed by other people.
 could_be_wrong:
+  - >-
+    The ZTF team measured one of our two photos and got nearly the same brightness, but an error 2.4 times larger than ours. With their error the star is not detected, only 2.6 times the noise. Their number was already public, in the alert of 2024-01-05. We don't know which error is right, and theirs is the safer one
   - >-
     No star is clear in one photo alone. It shows only when the five are added together, 7.5 times the noise, and we added them after opening the photos. That step was not in the rule. The same sum a year before gives 0.3
   - >-

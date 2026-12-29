@@ -1,0 +1,83 @@
+{
+ "label": "story",
+ "idea": "star-that-vanished",
+ "cover": "before",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2004-02-14",
+   "phrase": {
+    "en": "A cloud lit up where almost no old photo showed anything.",
+    "pt": "Uma nuvem se acendeu onde quase nenhuma foto antiga mostrava nada."
+   },
+   "alt": {
+    "en": "A lilac cloud shaped like a flame, on a black sky, with an orange star at its base.",
+    "pt": "Uma nuvem lilás em forma de chama, num céu preto, com uma estrela alaranjada na base."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/geminiann08002e/",
+    "credit": "International Gemini Observatory/NOIRLab/NSF/AURA This image was obtained by Gemini Observatory/Colin Aspin and processed into a color composite by Kirk Pu'uohau-Pummill (Gemini Observatory) and Travis Rector (University of Alaska, Anchorage) (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, made smaller)"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2006",
+   "phrase": {
+    "en": "Two years later, the ring is almost empty. The cloud had gone dark.",
+    "pt": "Dois anos depois, o anel está quase vazio. A nuvem se apagou."
+   },
+   "alt": {
+    "en": "A dark red sky with few stars. A yellow ring marks a place with only a faint red spot.",
+    "pt": "Um céu vermelho-escuro com poucas estrelas. Um anel amarelo marca um lugar só com uma manchinha vermelha fraca."
+   },
+   "source": {
+    "name": "NOIRLab",
+    "url": "https://noirlab.edu/public/images/noao-m78/",
+    "credit": "T. A. Rector/University of Alaska Anchorage, H. Schweiker/WIYN and NOIRLab/NSF/AURA (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut, with a ring drawn by us)"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2008-12-09",
+   "phrase": {
+    "en": "And then it lit up again, at the same place.",
+    "pt": "E depois ela se acendeu de novo, no mesmo lugar."
+   },
+   "alt": {
+    "en": "The same piece of sky, now with a white cloud shaped like a flame in the middle.",
+    "pt": "O mesmo pedaço de céu, agora com uma nuvem branca em forma de chama no meio."
+   },
+   "source": {
+    "name": "European Southern Observatory (ESO)",
+    "url": "https://www.eso.org/public/images/eso1105a/",
+    "credit": "ESO/Igor Chekalin (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, cut and made smaller)"
+   }
+  }
+ ],
+ "question": {
+  "en": "Who turns this cloud on and off?",
+  "pt": "Quem acende e apaga esta nuvem?"
+ },
+ "how": [
+  {
+   "en": "A baby star, at the base of the flame. It is still growing, and it swallows gas in gulps. At each big gulp it shines much more, and its light reaches the cloud around it, like a lighthouse in the fog.",
+   "pt": "Uma estrela bebê, na base da chama. Ela ainda está crescendo, e engole gás aos goles. A cada gole grande ela brilha muito mais, e a luz alcança a nuvem em volta, como um farol na neblina."
+  },
+  {
+   "en": "The person who noticed it was Jay McNeil, an amateur, with a small telescope in the backyard, at the beginning of 2004. The photo was of the whole region. The cloud was there, and almost no old photo had it. Today it is called McNeil's Nebula.",
+   "pt": "Quem reparou foi Jay McNeil, que faz astronomia por gosto, com um telescópio pequeno no quintal, no começo de 2004. A foto era da região inteira. A nuvem estava lá, e quase nenhuma foto antiga tinha aquilo. Hoje ela se chama Nebulosa de McNeil."
+  },
+  {
+   "en": "It stayed bright for about a year and a half and faded in about six months. At the beginning of 2006, the star was almost as before. In December 2008, a telescope in Chile photographed the region, and the cloud was shining again.",
+   "pt": "Ela ficou acesa por mais ou menos um ano e meio e se apagou em uns seis meses. No começo de 2006, a estrela estava quase como antes. Em dezembro de 2008, um telescópio no Chile fotografou a região, e a nuvem brilhava de novo."
+  },
+  {
+   "en": "It is in Orion, beside the cloud Messier 78. The first photo shows it from much closer than the other two, which show the same piece of sky. The colors were mixed in a different way in each one. The page of the third does not give the day: it is in the public archive of the observatory. We drew the yellow ring.",
+   "pt": "Ela fica em Órion, ao lado da nuvem Messier 78. A primeira foto mostra a nuvem bem mais de perto que as outras duas, que mostram o mesmo pedaço de céu. As cores foram misturadas de um jeito diferente em cada uma. A página da terceira não diz o dia: ele está no arquivo público do observatório. Nós desenhamos o anel amarelo."
+  }
+ ]
+}

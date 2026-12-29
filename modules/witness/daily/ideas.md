@@ -2,7 +2,7 @@
 
 The rule is in [docs/many-people.md](../../../docs/many-people.md). The question of this project is always the same: who saw it first, without knowing?
 
-The archive needs 60: 6 fixed examples, 37 stories ready and at least 17 more, out of the 25 ideas below. No idea may have more than 8, counting the fixed examples.
+The archive needs 60: 6 fixed examples, 41 stories ready and at least 13 more, out of the 25 ideas below. No idea may have more than 8, counting the fixed examples.
 
 - The names below are proposals: a name is fixed only when its story enters.
 - "Seen" means that we opened the page of the photo. Its date, credit and licence are still read again before the story is built, and a story that fails there leaves the list. "Seen in the search" means only that a search showed it, and its page is still to be read. "To look for" means that we have the idea and not the photos.
@@ -50,6 +50,10 @@ The archive needs 60: 6 fixed examples, 37 stories ready and at least 17 more, o
 | blue-lamp | new-light-in-a-galaxy | O que é esta lâmpada azul na ponta da galáxia? |
 | crowded-dot | star-before-the-blast | Quem estava escondida neste pontinho? |
 | empty-ring | photo-that-waited | O que uma foto antiga conta quando não mostra nada? |
+| blinking-cloud | star-that-vanished | Quem acende e apaga esta nuvem? |
+| two-messages | new-light-in-a-galaxy | Quem mandou um clarão que nenhum olho vê? |
+| lucky-check | caught-by-chance | Quem tropeçou numa estrela nova nesta galáxia? |
+| two-in-one | new-light-in-a-galaxy | Você acha as duas estrelas que explodiram aqui? |
 
 The fixed examples count too: sn-1895b, sn-1996cr and sn-2023ixf are `photo-that-waited`, sn-2008d and sn-2020cxd are `caught-in-the-act`, abell-370 is `one-light-many-times`.
 
@@ -98,10 +102,11 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | faint-loops | O que são estes laços fracos no céu? | SN 1987A from the ground, ESO eso9401a, December 1993, seen. Two to look for |
 | still-shining | Quanto tempo uma explosão continua acesa? | SN 1979C in M100, to look for |
 
-### caught-by-chance: 5 ready and 3 to do
+### caught-by-chance: 6 ready and 2 to do, out of 4 ideas
 
 | Name | Question | Photos |
 | --- | --- | --- |
+| nameless-light | Que luz é esta que ninguém reconhecia? | SCP 06F6, Hubble opo0904a, b and c, 2005 and 2006. The story is good, but the photos are a white dot on gray grain, and nobody asks "what is this?" in 3 seconds. It waits for a better photo |
 | falling-from-above | Como é uma estrela cadente vista de cima? | From the Space Station, NASA, 13 August 2011, seen in the search |
 | scratched-photo | Quem passou na frente desta galáxia? | Asteroids that crossed photos of Hubble, to look for. Ask luz-4 first |
 | cloud-watcher | Quem vigia o céu enquanto todos dormem? | The camera that watches the clouds of Paranal, ESO uhd_meteor_yuri_cc and eso0648b, seen in the search |
@@ -112,18 +117,17 @@ Light echoes, and the clouds that old explosions left, are in the list of Stars.
 | --- | --- | --- |
 | shaking-space | O próprio espaço pode tremer? | NGC 4993 from the ground, ESO eso1733, August 2017, seen. The dates of each photo are to look for |
 
-### new-light-in-a-galaxy: 6 ready and 2 to do, out of 4 ideas
+### new-light-in-a-galaxy: 8 ready, full. The 3 ideas below wait for a place
 
 The supernova of 2014 in M82 is in the list of Stars (`new-dot-in-the-galaxy`), so it stays there.
 
 | Name | Question | Photos |
 | --- | --- | --- |
 | lamp-in-the-corner | Uma estrela só pode brilhar tanto quanto uma galáxia? | SN 1994D in NGC 4526, Hubble opo9919h and opo9919i, seen. A photo from after the explosion is still to look for. Not potw1442a: its page names two filters that the archive has only from 9 May 1994, the day of the photo with the explosion |
-| arrow | O que mudou entre estas duas fotos? | SN 2001el in NGC 1448, ESO eso0325a, seen. One to look for |
 | pale-dot | Você acha a estrela que explodiu? | Hubble potw2453a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 | spotted | Onde está a luz que não estava aqui antes? | Hubble potw2505a, seen in the search. Its place was compared with the list of hunt 3: nothing within 3 degrees |
 
-### star-that-vanished: 1 ready and 3 to do
+### star-that-vanished: 2 ready and 3 to do
 
 | Name | Question | Photos |
 | --- | --- | --- |

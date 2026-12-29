@@ -117,7 +117,7 @@ def of_github(hub: Path | None, now: dt.datetime) -> tuple[list[dict], list[str]
         ours = p["author"]["login"] in OURS
         held = ours and bool(re.search(r"\*\*hold|^\W*hold\b|on hold|do not merge|não junte", p.get("body") or "", re.I | re.M))
         words = [f"Proposta {p['number']}" + (f", \"{p['title']}\"," if ours else ", de alguém de fora do projeto (o título não aparece aqui),"), f"aberta {days(since(p['createdAt'], now))}, {checks(p)}"]
-        out.append({"kind": "pr", "text": " ".join(words) + (", ainda rascunho" if p.get("isDraft") else "") + (". O próprio texto dela pede para esperar" if held else "") + ".", "links": [p["url"]], "yours": not p.get("isDraft") and not held})
+        out.append({"kind": "pr", "text": " ".join(words) + (", ainda rascunho" if p.get("isDraft") else "") + (". O próprio texto dela pede para esperar" if held else "") + ".", "links": [p["url"]], "yours": not p.get("isDraft") and not held and (not ours or checks(p) == "com os testes verdes")})
     week = [r for r in runs or [] if r["status"] == "completed" and since(r["createdAt"], now) <= 7 and r["conclusion"] != "cancelled"]
     for name in dict.fromkeys(r["workflowName"] for r in week):
         mine = sorted((r for r in week if r["workflowName"] == name), key=lambda r: r["createdAt"])

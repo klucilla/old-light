@@ -189,7 +189,7 @@ class Week(unittest.TestCase):
         self.assertIn("pede para esperar", words[3]["text"])
         self.assertNotIn("pede para esperar", words[4]["text"])
         self.assertIn("teste vermelho", words[5]["text"])
-        self.assertEqual({n: x["yours"] for n, x in words.items()}, {1: True, 2: True, 3: False, 4: False, 5: True})
+        self.assertEqual({n: x["yours"] for n, x in words.items()}, {1: True, 2: True, 3: False, 4: False, 5: False})
 
     # ---------------------------------------------------------------- the five problems: the notice goes out, and says what is missing
 

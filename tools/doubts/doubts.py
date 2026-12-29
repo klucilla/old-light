@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SITE, REPO = "https://oldlight.refute.science", "https://github.com/klucilla/old-light"
 REASONS = {"flaw": "It's a flaw in the photo", "other": "It's something else in that place", "published": "Somebody had already published it"}
+OF_NUMBERS = {**REASONS, "other": "The number in the list is right"}  # a drawn card is about a number: the page asks this there
 MARK = re.compile(r"<!-- doubts ([a-z0-9-]+) flaw=(\d+) other=(\d+) published=(\d+) links=(\d+) -->")
 
 
@@ -25,7 +26,7 @@ def numbers(words: dict) -> tuple:
 
 def body(name: str, card: dict, words: dict, before: tuple) -> str:
     now = numbers(words)
-    rows = [f"| {text} | {now[i]} | {now[i] - before[i] or ''} |" for i, text in enumerate(REASONS.values()) if now[i]]
+    rows = [f"| {text} | {now[i]} | {now[i] - before[i] or ''} |" for i, text in enumerate((OF_NUMBERS if card.get("drawn") else REASONS).values()) if now[i]]
     lines = [f"Visitors of the page think that this finding is wrong: [{card['question']['en']}]({SITE}/findings/{name}/)", "",
              "| The reason | People | New |", "| --- | --- | --- |", *rows, ""]
     # Only what looks like an address, and never as a link that somebody could dress up

@@ -24,6 +24,11 @@ class Doubts(unittest.TestCase):
         self.assertIn("| It's a flaw in the photo | 3 | 1 |", more["body"])
         self.assertIn("| Somebody had already published it | 1 |  |", more["body"])
 
+    def test_a_number_in_a_list_has_its_own_reason(self):
+        [one] = doubts.plan({"findings/a": {"other": 1}}, [], {"a": {**CARD, "drawn": True}})
+        self.assertIn("| The number in the list is right | 1 | 1 |", one["body"])
+        self.assertNotIn("in that place", one["body"])
+
     def test_a_link_cannot_write_in_the_issue(self):
         said = {"findings/a": {"published": 3, "links": ["https://doi.org/`x", "https://doi.org/a b", "https://doi.org/<!--"], "other links": 2}}
         [one] = doubts.plan(said, [], KNOWN)

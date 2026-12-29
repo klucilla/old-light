@@ -154,3 +154,15 @@ it waits for another day.
 
 **`again.json` has two more fields**, by the new contract. `data` has every number of the answer in plain words: the two signals, the cut, and how much the two may differ. `about`, the names of the object, stays **empty**, because the name would say which piece it is. Nothing here is ever `soon`: an old photo does not lose its value
 in days.
+
+**What came out of the answer key on 29 December 2026: one run of two. The search stays off.**
+
+| Run | Hours (UTC) | Photos from the archive | What it says |
+| --- | --- | --- | --- |
+| First | 17:52 to 18:25 | 36 of 36, equal byte for byte to the ones of 27 December | **The two measures match:** signal 26.43 in the files of the site and 26.43 in the photos downloaded again, with the dot in the same place. 35 photos count in both |
+| Second | 18:26 to 18:41 | none | The first photo did not come in four tries. No measure |
+| Second, from the start | 19:12 to 20:11 | 27 of 36, all equal | The 28th photo did not come in four tries. No measure |
+
+- **What is missing:** one more separate run, with the 36 photos downloaded again and the two measures matching. The photos of the runs that stopped do not count for it. Nothing was asked for after 20:11 on this day.
+- **What the archive was like:** most photos came in 2 or 3 seconds, and some took from 2 to 14 minutes, with our pauses. The slow ones were the same in both runs: the first two, and from the 24th on.
+- With the 14 minutes of the robot, neither run would have finished the piece. On a day like this one the search would only say that the piece waits.

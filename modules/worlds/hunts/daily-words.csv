@@ -1,7 +1,7 @@
 set,event,pair,before,after,lat,lon,score,halo,light,middle,middle_noise,word,why
 quiet,6-1,M1271903063R-M1287207571L,2018-01-29,2018-07-26,-21.5199,355.1054,23.6,5.1,0.052,+0.053,+12.5,mark,New very bright point with two streaks. Not in 2015 nor in January 2018. No hole can be shown. The rule of this test counts it as a false alarm
 extra,2-1,M1102610686R-M1299113202L,2012-09-18,2018-12-10,-44.8785,147.0507,10.1,9.9,-0.095,-0.094,-16.1,false,"In doubt, so it counts as false. A dark patch on the rough edge of a crater, a little darker in the three later photos"
-extra,8-1,M185404625R-M1223190979L,2012-03-03,2016-07-15,-15.9252,73.0669,20.7,7.9,0.253,+0.252,+64.5,crater,"A dark hole with bright rays. Not in 2012, there in January 2016, July 2016 and 2021"
+extra,8-1,M185404625R-M1223190979L,2012-03-03,2016-07-15,-15.9252,73.0669,20.7,7.9,0.253,+0.252,+64.5,mark,"A dark hole with bright rays. Not in 2012, there in January 2016, July 2016 and 2021. First written crater, and corrected on 29 December 2026: with the high Sun of the later photo the hole has no dark and bright sides, as the rule asks. See change-8-1-first.md"
 extra,9-1,M1119334331L-M1405080150R,2013-03-31,2022-04-20,-17.1559,290.2227,29.7,10.3,-0.061,-0.059,-27.5,mark,New dark spot
 extra,11-1,M127402630L-M1535121052R,2010-05-02,2026-06-03,0.2752,287.9119,23.2,11.6,0.088,+0.103,+20.4,mark,Part of the wall of an old crater turned brighter
 extra,11-2,M127402630L-M1535121052R,2010-05-02,2026-06-03,0.0103,287.9109,14.4,10.5,-0.031,-0.029,-4.4,false,"In doubt, so it counts as false. A faint dark patch in a photo with camera stripes"

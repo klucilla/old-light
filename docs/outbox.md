@@ -18,6 +18,7 @@ Nada sai sozinho. Quem envia é o dono do projeto, com a conta dele, e só depoi
 | Exoplanet.eu | [exoplanet-eu-2](../modules/planets/drafts/exoplanet-eu-2.md) | enviada em 27/12/2026, e o catálogo já corrigiu uma parte | a correção do resto | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu](../modules/planets/drafts/exoplanet-eu.md) | enviada em 27/12/2026 | a resposta | Exoplanet.eu |
 | Exoplanet.eu | [exoplanet-eu-3](../modules/planets/drafts/exoplanet-eu-3.md) | em conferência | O catálogo terminar esta rodada: ele ainda está mexendo nas linhas das duas primeiras mensagens | Exoplanet.eu |
+| LROC team | [lroc-change-8-1](../modules/worlds/drafts/lroc-change-8-1.md) | em conferência | A medida do tamanho por quem não viu a primeira, e o sim do dono | luz-5 e dono |
 | Minor Planet Center | [2020-01-14](../modules/asteroids/drafts/2020-01-14.md) | em conferência | Outra noite que confirme. Procuramos em três, e nenhuma confirma | luz-4, se houver outra noite com fotos |
 | NASA Exoplanet Archive | [nasa-email](../modules/planets/drafts/nasa-email.md) | enviada em 27/12/2026 | a resposta | NASA Exoplanet Archive |
 | NASA Exoplanet Archive | [nasa-second-email](../modules/planets/drafts/nasa-second-email.md) | em conferência | A resposta à primeira mensagem | NASA Exoplanet Archive |

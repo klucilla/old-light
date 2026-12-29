@@ -34,6 +34,7 @@ SAME, PLATES, WRONG = 3, 40, 1.0  # arcseconds in Harvard's catalogue, plates wi
 GOOD, A_DAY, MOST_LEADS = 20, 25, 5
 TIME = 1000  # seconds. The robot stops everything at 1200
 SPOIL = 1 << 8 | 1 << 9 | 1 << 10  # AFLAGS: more than one exposure on the glass, or a date that is not sure
+MISSING = 99.0  # the star is on one plate and not on the other, which goes that deep
 RULE = "modules/stars/hunts/daily-changed.md"
 
 
@@ -193,7 +194,7 @@ def beside(bright: np.ndarray, faint: np.ndarray) -> dict:
         like = rest & (bright[:, 2] > 0.4 * bright[me, 2]) & (bright[:, 2] < 1.2 * bright[me, 2])
         if like.sum() < 3 or twin[like].mean() < 0.8:
             return {"answer": "the plate does not go that deep"}
-        mine = 99.0
+        mine = MISSING
     top = float(np.max(grew[others & clear], initial=0) / usual)
     return {"answer": "", "grew": round(mine, 1), "next": round(top, 1)}
 
@@ -266,8 +267,9 @@ def lead(star: dict, seen: dict) -> dict:
 
 
 def numbers(star: dict, seen: dict) -> dict:
-    return {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
-            "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "times_the_field": seen["grew"], "ra": star["ra"], "dec": star["dec"]}
+    out = {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
+           "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "ra": star["ra"], "dec": star["dec"]}
+    return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
 
 
 def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter]:

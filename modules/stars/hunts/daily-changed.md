@@ -69,8 +69,29 @@ The same two steps on stars that **are** in VSX and changed on the same nights: 
 
 **Changed on 29 December 2026, before any plate.** The nights of 21 and 28 December have only 11 such stars, not 30. The nights of 22 to 27 December come in, one after the other, until there are 30, and each one adds its stars in the order of the name. The cut stays: at least 10 of 30, or one in three if the whole week has fewer. The 1,186 ordinary stars to measure are in `daily-changed/lists.json`, also written before any plate. The first 650 are measured, and the others wait for a tighter cut.
 
+## What came out, on 29 December 2026
+
+The cuts are the ones above. None was changed after the first plate.
+
+| Measure | Result | The rule asked for |
+| --- | --- | --- |
+| **False alarm** | **0 leads in 667 ordinary stars** with good plates (820 tried). The curve alone called 5 of them, and the glass refused the five | At most 1 in 175 |
+| **Answer key** | **14 of 17** known stars of the week came back | At least one in three |
+
+- **How many false leads a month:** none was seen. With zero in 667, the true number is below 1 in 222, with 95% confidence. At 25 stars every day, the most that the program can look at, that is less than 4 a month and less than one a week. At the real pace, below, it is about one a month or less.
+- **Only 667 of 820 count:** the others have fewer than 20 good measurements. The first 650 gave 527, so 170 more were measured to pass the 600 of the rule.
+- **The key has 17 stars, not 30.** The telescope took no photo on the nights of 22, 23, 25 and 26 December, and the other four nights have only these. The three that did not come back: V1159 Ori and KT Eri have no event on the curve, and ASAS J060617-0705.9 has only 5 good measurements.
+- **All 14 are fades.** Mira stars disappear at their faintest, and the key has no star with a flash that Harvard saw. So we also tried six famous explosions, after the measure and outside the rule. U Gem and SS Cyg came back as flashes. T CrB (1946) and RS Oph (1933) are on the curve, but the photos are of small wide cameras, and a piece of 20 arcminutes has too few stars to compare. WZ Sge is seen only when it explodes, so its usual brightness comes out wrong. V2487 Oph has 9 good measurements.
+- Both measures were made twice, in separate runs, with the files read from the disk, and gave the same tables.
+
+**The first real day.** The whole program ran for the night of 28 December, in 10 minutes and with 2 connections at most. It **looked at 7 stars and found no lead.** Left out: 75 that touch another star, 48 with too few plates, 20 that are not in Harvard's catalogue with a brightness, 3 with a brighter star at the place, 3 without a second alert, and 1 with too few good plates. The same day again gives the same file. The day after a night without photos ends with "nothing new". `--again` was tested on BX Tau, a star of the key, because there was no lead: from an empty folder, it gave the same numbers.
+
+The tables are in `daily-changed/`: `key.csv`, `ordinary.csv`, and `lists.json`, with who was measured. `grew` 99 means that the star is on one plate and missing on the other. In that case the program also asks that the other plate shows 80% of the stars about as bright as this one, to know that it goes that deep.
+
 ## What this search cannot see
 
+- **Bright explosions that only the small wide cameras saw**, such as T CrB in 1946. The second step does not have enough stars to compare there.
+- A night without photos in California. There is nothing to search the day after, and the robot says so.
 - Stars fainter than about B 15, and what happened between 1989 and 2018.
 - Stars in crowded places, where images touch on a plate. That is half of them, and most of the Milky Way.
 - The far south, below declination -30: ZTF is in California.

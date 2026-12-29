@@ -68,6 +68,16 @@ The drawings are in `site/src/scenes/planets/`, one file for each example.
 | `qatar-3-b` | `twins.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 | `kmt-2023-blg-1431l-b` | `scales.ts` | [hunts/01-slips.csv](hunts/01-slips.csv) |
 
+## The daily search
+
+Every day a robot takes the rows that are new or changed in the three catalogs, and puts them through the checks of hunts 1 and 2 with a much harder cut. What comes out is a lead for a person to read, and never a finding. The rule, the false alarm and what it cannot see are in [hunts/daily-rows.md](hunts/daily-rows.md). The contract is [docs/daily-search.md](../../docs/daily-search.md).
+
+```
+uv run --locked python -X utf8 -m planets.search --day 2026-12-30 --state <folder> --out <empty folder>
+uv run --locked python -X utf8 -m planets.search --day 2026-12-30 --state <folder> --out <empty folder> --again <id>   # one lead, measured again
+uv run --locked python -X utf8 -m planets.search_alarm   # the false alarm. First: python -m planets.catalogs
+```
+
 ## The daily story
 
 A robot asks every project for one story a day, with three pictures: before, after and now. The contract is [docs/daily.md](../../docs/daily.md).

@@ -2,13 +2,15 @@
 
     uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder> --out <empty folder>
 
-    uv run --locked python -X utf8 -m witness.daily --again 2026-10-30-sn2026abc --out <empty folder>
+    uv run --locked python -X utf8 -m witness.daily --again 2026-10-30-sn2026abc --day 2026-12-29 --state <folder> --out <empty folder>
 
 The contract with the robot is docs/daily.md. Was the star already there, before the first ZTF alert? That question is a search,
 and its rule is hunts/daily-night.md: what passes is an automatic lead, not checked, and never more than that.
 What was searched goes to search.json, also in --out, by the contract of docs/daily-search.md.
 Ends with 0 (a story in --out), 3 (no story, and the last line says why) or 1 (it did not work, and the last line says why).
-With --again, one lead is measured from zero, with every file asked again, and the numbers go to again.json.
+With --again, one lead is measured from zero, with every file asked again, and the numbers go to again.json. Then it ends with 0, also when
+the lead falls (`passes` says it), or 1 when a site did not answer: that says nothing of the lead. --day and --state may be left out: they are
+never read, because the night is in the name of the lead.
 """
 import argparse
 import csv
@@ -432,7 +434,7 @@ def once_more(lead: str, out: Path) -> str:
     if not re.fullmatch(r"\d{4}-\d\d-\d\d-sn\d{4}[a-z]+", lead):
         raise ValueError(f"{lead} is not the name of a lead")
     night, name = dt.date.fromisoformat(lead[:10]), lead[11:]
-    places = [s for s in later(supernovas(night), pieces(night)) if s["name"].lower() == name]
+    places = later([s for s in supernovas(night) if s["name"].lower() == name], pieces(night))  # only this star is asked for
     if not places:
         raise ValueError(f"{name} is no longer among the supernovas that ZTF noticed after the night of {night}")
     seen: dict = {}

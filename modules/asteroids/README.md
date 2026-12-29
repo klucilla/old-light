@@ -127,6 +127,16 @@ On 28 December 2026 there were 862 in the group of the stories. How many become 
 
 `daily/archive/` has 55 stories for days without news. Sixteen are made by `asteroids/shelf.py`: worlds that a spacecraft or a radar has seen from close by, all of them known before September 2018. The others are made by `asteroids/album.py` from a plan in `daily/album/`, which says where each whole photo is and which piece of it we show: comets, stones that were hit or visited, asteroids that crossed a photo of something else, the dust that came home, and the marks of the ones that fell here. The ideas for the 60 stories are in [daily/ideas.md](daily/ideas.md). On a wide screen the page cuts the sides of the pictures, so the subject stays in the middle 500 of the 960 pixels.
 
+## The search of the day
+
+When five people have looked at an asteroid of "Adopt", a program measures it. It uses the photos that are already on the site, says how many it measured and how many show up, and never says which one or where. On the ten public asteroids the same cut finds 10 of 10, with 1 false alarm in 3,240 tries. The rule, written before, is in [`hunts/daily-adopted.md`](hunts/daily-adopted.md).
+
+```powershell
+uv run --locked python -X utf8 -m asteroids.search --day 2026-12-30 --state <folder> --out <empty folder>
+uv run --locked python -X utf8 -m asteroids.search --again <lead> --state <folder> --out <empty folder>   # downloads the photos of that one again
+uv run --locked python -X utf8 -m asteroids.alarm                                                         # the false alarms, with the photos of the ten in cache/
+```
+
 ## Sources
 
 The sentences are the official ones, copied unchanged on 27 December 2026 from the page linked before each one.

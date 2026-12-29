@@ -47,3 +47,25 @@ All on the ten asteroids of `adopt-10.md`, with the same cut:
 
 `--again <lead>` downloads all the photos of the piece again from the archive, makes the squares again and measures with the same cut. The list of photos is `hunts/adopt-queue-photos.csv`: names, times and predicted places, from lists. The lead stands only if it passes again.
 The whole number may change by one, because the files of the site are rounded.
+
+## What came out
+
+29 December 2026, with the cut of the rule. Nothing above changed. `uv run --locked python -X utf8 -m asteroids.alarm` makes the table, `hunts/daily-adopted.csv`. It ran twice, in separate runs, with the photos read from the disk, and the two tables are the same.
+
+| Control, on the ten public asteroids | Passed | Tried |
+| --- | --- | --- |
+| **Answer key:** the ten come back | 10 | 10 |
+| **Fakes** as bright as predicted | 280 | 280 |
+| **Empty places** | 0 | 1,120 |
+| **Photos in negative** | 0 | 1,120 |
+| **Photos slid at random** | 1 | 1,000 |
+
+- **False leads:** the worst control is 1 in 1,000. With 5 pieces a day that is about one false lead in 7 months. The limit was one a week. With 95% confidence it is below one in 5 weeks, if each try counts on its own. They do not quite, because they all come
+  from the same ten squares of the sky.
+- **The whole queue has 131 pieces**, so at 1 in 1,000 we expect 0.1 false leads in all of it.
+- **The weakest of the ten is close to the cut:** 2022 MA1 has 7.3. A fainter one stays out, and that is not a mistake of the search.
+- **The halves do the work.** Empty places reach a signal of 9.7 and the photos in negative 8.7, always from one part of the photos. Without the cut in each half there would be false leads.
+- **Time:** 0.1 seconds for a piece of 60 photos, on one processor of this computer. Five pieces take less than a second, so a day of GitHub's 20 minutes is far away. Only `--again` needs the archive, for the 5 to 60 photos of one piece.
+- **`--again` was tried without the internet:** the photos of 2018 RM2, read from the disk in place of the archive, give the same 26.43 as the file of the site. It has not been tried with the archive itself, because on this day the archive was failing and another
+  search was using it.
+- **What we saw of the queue:** nothing. On this day no piece had five answers.

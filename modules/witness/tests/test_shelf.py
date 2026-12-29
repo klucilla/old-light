@@ -40,6 +40,12 @@ def test_a_small_piece_grows_and_the_ring_goes_around_its_point():
     assert out.getpixel((240 + 79, 240)) != (0, 0, 0)  # 40 pixels of the original are 80 of ours
 
 
+def test_a_photo_may_have_more_than_one_ring():
+    out = shelf.cut(Image.new("RGB", (600, 600)), {"rings": [[150, 150, 40], [400, 450, 40]]})
+    assert out.getpixel((150 + 39, 150)) == out.getpixel((400 + 39, 450)) == (255, 196, 92)
+    assert out.getpixel((150, 150)) == out.getpixel((400, 450)) == (0, 0, 0)
+
+
 def test_a_photo_full_of_detail_gets_smaller_until_it_fits():
     body = shelf.webp(Image.effect_noise((1000, 1000), 90).convert("RGB"))
     with Image.open(io.BytesIO(body)) as photo:

@@ -41,7 +41,8 @@ def original(url: str) -> Path:
 
 
 def cut(photo: Image.Image, recipe: dict) -> Image.Image:
-    """`box` is the piece, in pixels of the original. `ring` is the middle and the radius of a ring of ours, in the same pixels.
+    """`box` is the piece, in pixels of the original. `ring` is the middle and the radius of a ring of ours, in the same pixels,
+    and `rings` is a list of them.
     `turn` turns the piece around its middle, in degrees against the clock, so that two photos of one place stand the same way."""
     x0, y0, x1, y1 = recipe.get("box", (0, 0, *photo.size))
     if not (0 <= x0 < x1 <= photo.width and 0 <= y0 < y1 <= photo.height):
@@ -59,8 +60,7 @@ def cut(photo: Image.Image, recipe: dict) -> Image.Image:
     if a:
         photo = photo.rotate(math.degrees(a), Image.BICUBIC, center=(mx, my))
     out = photo.crop((x0, y0, x1, y1)).convert("RGB").resize((wide, round((y1 - y0) * k)), Image.LANCZOS)
-    if "ring" in recipe:
-        x, y, r = recipe["ring"]
+    for x, y, r in recipe.get("rings", [recipe["ring"]] if "ring" in recipe else []):
         x, y = turned(x, y, a)
         x, y, r = (x - x0) * k, (y - y0) * k, r * k
         ImageDraw.Draw(out).ellipse((x - r, y - r, x + r, y + r), outline=(255, 196, 92), width=max(3, wide // 200))

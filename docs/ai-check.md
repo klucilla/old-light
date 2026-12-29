@@ -85,4 +85,65 @@ O código do GitHub e o que a Anthropic devolve só existem na memória do progr
 
 **O caso que roda antes dos outros (29/12/2026, 16h31 UTC).** SN 2020uxz, um verdadeiro. Os dois modelos disseram "fica de pé", por US$ 0,11. O caminho sem chave funcionou. Um erro do workflow: o GitHub não guardou o arquivo com as razões, porque o endereço dele tinha `..`. Consertado, sem mudar nada do que a IA recebe. O conserto dos números curtos, acima, é de antes: o commit `1e3e604` é das 16h31m05s, e a primeira chamada foi depois.
 
-Os 20 casos entram aqui.
+**A primeira rodada (29/12/2026).** Os 20 casos, em três execuções que não repetiram nenhum: o caso 1, os casos 2 a 5 e os casos 6 a 20. O caso 1 rodou antes do conserto dos números curtos entrar na `main`. Ele não tem artigo, e o texto dele é igual, letra por letra, antes e depois. Nenhum artigo faltou. **Custou US$ 4,80**, ou US$ 0,24 por caso. As respostas inteiras, sem as citações, estão em [ai-check-2026-12-29.json](ai-check-2026-12-29.json).
+
+| | Opus | Sonnet | Os dois juntos |
+| --- | ---: | ---: | ---: |
+| Verdadeiros que ficaram de pé | 7 de 10 | 7 de 10 | **3 dos 10 sumiriam** (o limite era 0) |
+| Falsos derrubados | 7 de 10 | 8 de 10 | 9 de 10 caíram com pelo menos um (o mínimo era 5) |
+| Respostas recusadas pelo código | 3 | 1 | todas em casos falsos |
+| Custo, sem o caso 1 | US$ 2,93 | US$ 1,76 | US$ 4,69 |
+
+**O ponto 1 falhou. Pela regra escrita antes, a conferência não liga.**
+
+| Caso | O que é | A regra de hoje marcaria? | Opus | Sonnet | Vai para |
+| --- | --- | --- | --- | --- | --- |
+| SN 2020uxz | verdadeiro | sim | de pé | de pé | sessão |
+| SN 2021ass | verdadeiro | sim | de pé | de pé | sessão |
+| SN 2024muv | falso | não | cai | cai | some |
+| SN 2025fpz | falso | não | cai | não dá para dizer | dono |
+| 2MASS J2057+1406 b, ângulo | verdadeiro | sim | de pé | de pé | sessão |
+| GJ 229 Bb, órbita | falso | sim | cai | cai | some |
+| GU Psc b, gravidade | falso | não | cai | cai | some |
+| HAT-P-26 b, temperatura | falso | não | cai, recusada pelo código | cai | dono |
+| HD 22946 b, massa | falso | não | cai | cai | some |
+| HD 97334 C, órbita | falso | não | cai, recusada pelo código | cai | dono |
+| HIP 41378 b, densidade | verdadeiro | não | de pé | de pé | sessão |
+| HIP 60865 b, ângulo | verdadeiro | sim | de pé | de pé | sessão |
+| K2-198 b, órbita | verdadeiro | não | cai | cai | **some** |
+| K2-309 Ac, densidade | verdadeiro | não | de pé | de pé | sessão |
+| K2-43 c, órbita | verdadeiro | não | cai | cai | **some** |
+| Kepler-54 Ac, densidade | falso | não | cai | cai | some |
+| RIK 72 b, temperatura | falso | não | cai, recusada pelo código | cai, recusada pelo código | sessão |
+| TOI-2379 b, massa | verdadeiro | sim | cai | cai | **some** |
+| TOI-402 Ab, temperatura | verdadeiro | não | de pé | de pé | sessão |
+| Kepler-210 b, órbita | falso | não | cai | cai | some |
+
+Entre os 6 que a regra de hoje marcaria, 5 verdadeiros e 1 falso: 4 verdadeiros ficaram, 1 sumiria, e o falso caiu.
+
+**O mais grave é a TOI-2379 b.** A regra de hoje marca essa linha, e o catálogo corrigiu o número depois do nosso aviso. Com a conferência ligada, um achado de verdade teria sumido sem ninguém olhar.
+
+**Por que três verdadeiros caíram.** Esta é a nossa leitura, feita depois de ver as respostas, e não muda a nota. Os dois modelos leram certo e apontaram o erro nos três. O que falhou foi a nossa definição de pista verdadeira, em `MEANS`:
+
+- **TOI-2379 b.** A massa da lista está certa, e o erro está na velocidade: 10002 m/s, quando o artigo diz 1002,5. Os dois modelos escreveram isso, e o Sonnet pediu que a velocidade fosse conferida. Mas a definição manda derrubar quando "é o outro número que está errado".
+- **K2-43 c e K2-198 b.** O número da lista vem mesmo do artigo, e o deslize está no artigo. A definição só chama de verdadeiro o número que é diferente do da fonte. A sessão de Planetas avisou disso antes da rodada e sugeriu mudar a definição. A luz-0-maestro manteve o texto e só anotou os dois como discutíveis. A TOI-2379 b ninguém previu.
+
+**As quatro respostas recusadas** diziam "cai", e estavam certas. Uma escreveu 993,7 no lugar de 993,700896; outra, 6,4 no lugar do número completo; as duas da RIK 72 b citaram uma linha de PDF que tem uma letra quebrada. O código errou para o lado seguro: na dúvida, a pista fica.
+
+**O que esta rodada não prova.** São 20 casos, e só 4 da Testemunha. Os 10 falsos foram explicados por nós, e não por outra equipe.
+
+## O que fazer agora
+
+Proposta, ainda não aprovada. Nada disto está no programa.
+
+**Deixar a conferência desligada e mandar toda pista direto para uma sessão.** As buscas diárias dão poucas pistas, e até hoje nenhuma. Cada pista que uma sessão conferir vira um caso novo, com resposta conhecida, que nenhum modelo viu.
+
+**Por que não repetir já.** Com a definição consertada, os mesmos 16 casos de Planetas passariam mais fácil, e isso não provaria nada: já vimos as respostas. A sessão de Planetas contou o que sobra de novo, com a regra de hoje, no máximo 2 por motivo e uma estrela por caso: 2 a 4 verdadeiros e até 2 falsos. É pouco para uma barra de 10 e 10. Na Testemunha não sobra outra noite verdadeira.
+
+**Quando houver casos novos, antes de uma segunda rodada:**
+
+1. **Mudar a definição de Planetas.** A pista é a linha, e não só um número dela. Ela cai apenas se todos os números da linha estiverem certos e uma razão comum explicar a diferença. Se outro número da linha estiver errado, ou se o deslize estiver no artigo, ela fica de pé, e a resposta diz qual é o número.
+2. **Consertar as recusas.** Aceitar um número arredondado do que está no texto, e uma citação de PDF que só difere em uma letra quebrada.
+3. **Escrever a barra outra vez antes de rodar,** com o número de casos que houver.
+
+O teto de US$ 20 do gabarito ainda tem US$ 15,20. Cada caso custa uns US$ 0,24.

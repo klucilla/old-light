@@ -1,0 +1,82 @@
+{
+ "label": "story",
+ "idea": "the-sun",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "2024-05-07",
+   "phrase": {
+    "en": "On 7 May, the Sun had these spots.",
+    "pt": "Em 7 de maio, o Sol tinha estas manchas."
+   },
+   "alt": {
+    "en": "The orange surface of the Sun, very close, with a row of dark spots in the middle.",
+    "pt": "A superfície laranja do Sol, bem de perto, com uma fila de manchas escuras no meio."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/05/07/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "2024-05-09",
+   "phrase": {
+    "en": "Two days later, they had grown and joined.",
+    "pt": "Dois dias depois, elas tinham crescido e se juntado."
+   },
+   "alt": {
+    "en": "The same spots, now bigger, darker and closer together.",
+    "pt": "As mesmas manchas, agora maiores, mais escuras e mais juntas."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/05/09/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "2024-05-11",
+   "phrase": {
+    "en": "Then the Sun turned and took them to the edge.",
+    "pt": "Depois o Sol girou e levou as manchas para a beirada."
+   },
+   "alt": {
+    "en": "The spots near the round edge of the Sun, with the black sky beyond it.",
+    "pt": "As manchas perto da borda redonda do Sol, com o céu preto do outro lado."
+   },
+   "source": {
+    "name": "NASA, Solar Dynamics Observatory",
+    "url": "https://sdo.gsfc.nasa.gov/assets/img/browse/2024/05/11/",
+    "credit": "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams."
+   }
+  }
+ ],
+ "question": {
+  "en": "How many Earths fit along this spot?",
+  "pt": "Quantas Terras cabem nesta mancha?"
+ },
+ "how": [
+  {
+   "en": "More than fifteen, in a row! We measured it on the photo of 9 May. It looks small only because the Sun is huge: 109 Earths fit from one side of it to the other.",
+   "pt": "Mais de quinze, em fila! Nós medimos na foto do dia 9 de maio. Só parece pequena porque o Sol é enorme: cabem 109 Terras de um lado ao outro dele."
+  },
+  {
+   "en": "A spot is a place where the Sun is less hot, and so it looks dark. It is still very hot! In that week, this group threw out many flashes and clouds of gas. When they reached the Earth, they lit up the sky with colours, the auroras, in places where that almost never happens.",
+   "pt": "A mancha é um lugar onde o Sol está menos quente, e por isso parece escura. Mas ainda é muito quente! Naquela semana, este grupo soltou muitos clarões e nuvens de gás. Quando chegaram à Terra, eles acenderam o céu com cores, as auroras, em lugares onde isso quase nunca acontece."
+  },
+  {
+   "en": "The three photos are from the SDO telescope, at noon in London without summer time, on 7, 9 and 11 May 2024. The orange was chosen by the team. We cut a piece of the same size from each one. Never look at the Sun without protection.",
+   "pt": "As três fotos são do telescópio SDO, ao meio-dia de Londres sem horário de verão, nos dias 7, 9 e 11 de maio de 2024. O laranja foi escolhido pela equipe. Cortamos um pedaço do mesmo tamanho de cada uma. Nunca olhe para o Sol sem proteção."
+  },
+  {
+   "en": "Read more: https://science.nasa.gov/sun/sunspots/ and https://science.nasa.gov/science-research/heliophysics/how-nasa-tracked-the-most-intense-solar-storm-in-decades/",
+   "pt": "Para ler mais: https://science.nasa.gov/sun/sunspots/ e https://science.nasa.gov/science-research/heliophysics/how-nasa-tracked-the-most-intense-solar-storm-in-decades/"
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "label": "story",
+ "idea": "changing-faces",
+ "cover": "after",
+ "photos": [
+  {
+   "when": "before",
+   "file": "before.webp",
+   "date": "1996-10",
+   "phrase": {
+    "en": "The top of Mars at the end of the cold: a huge white hat.",
+    "pt": "O alto de Marte no fim do frio: um chapéu branco enorme."
+   },
+   "alt": {
+    "en": "Mars seen from above, almost all covered by white.",
+    "pt": "Marte visto de cima, quase todo coberto de branco."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9715b/",
+    "credit": "Phil James (Univ. Toledo), Todd Clancy (Space Science Inst., Boulder, CO), Steve Lee (Univ. Colorado), and NASA / ESA"
+   }
+  },
+  {
+   "when": "after",
+   "file": "after.webp",
+   "date": "1997-01",
+   "phrase": {
+    "en": "Three months later, the hat was smaller.",
+    "pt": "Três meses depois, o chapéu estava menor."
+   },
+   "alt": {
+    "en": "Mars seen from above, orange, with a white patch in the middle.",
+    "pt": "Marte visto de cima, alaranjado, com uma mancha branca no meio."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9715b/",
+    "credit": "Phil James (Univ. Toledo), Todd Clancy (Space Science Inst., Boulder, CO), Steve Lee (Univ. Colorado), and NASA / ESA"
+   }
+  },
+  {
+   "when": "now",
+   "file": "now.webp",
+   "date": "1997-03",
+   "phrase": {
+    "en": "When the summer came, only a little piece was left.",
+    "pt": "Quando o verão chegou, só sobrou um pedacinho."
+   },
+   "alt": {
+    "en": "Mars seen from above, with a small white patch and dark spots around it.",
+    "pt": "Marte visto de cima, com uma mancha branca pequena e marcas escuras em volta."
+   },
+   "source": {
+    "name": "NASA/ESA Hubble",
+    "url": "https://esahubble.org/images/opo9715b/",
+    "credit": "Phil James (Univ. Toledo), Todd Clancy (Space Science Inst., Boulder, CO), Steve Lee (Univ. Colorado), and NASA / ESA"
+   }
+  }
+ ],
+ "question": {
+  "en": "What white hat is this on Mars?",
+  "pt": "Que chapéu branco é este em Marte?"
+ },
+ "how": [
+  {
+   "en": "It is ice! Mars has winter and summer, like the Earth. In the winter the top of the planet gets covered with ice, and when the heat comes a big part of it goes away. In the next winter the hat grows again.",
+   "pt": "É gelo! Marte tem inverno e verão, como a Terra. No inverno, o alto do planeta fica coberto de gelo, e quando o calor chega uma boa parte some. No outro inverno, o chapéu cresce de novo."
+  },
+  {
+   "en": "There are two kinds of ice. The one that goes away is dry ice: frozen carbon dioxide, the gas that we breathe out. It does not become water. It goes straight into the air. The piece that stays in the summer is water ice, like the one in your freezer.",
+   "pt": "São dois tipos de gelo. O que some é gelo seco: gás carbônico congelado, o gás que a gente solta quando respira. Ele não vira água, vai direto para o ar. O pedaço que fica no verão é gelo de água, como o do seu congelador."
+  },
+  {
+   "en": "The photos are real, but nobody was above Mars. The team of the Hubble telescope joined many photos and turned them on the computer, to show the top of the planet as if we were above it. The brown wedges are places without photos. We only cut them and made the background black. License: CC BY 4.0.",
+   "pt": "As fotos são reais, mas ninguém estava em cima de Marte. A equipe do telescópio Hubble juntou muitas fotos e virou tudo no computador, para mostrar o alto do planeta como se a gente estivesse em cima dele. As fatias marrons são lugares sem foto. Nós só cortamos e deixamos o fundo preto. Licença: CC BY 4.0."
+  }
+ ]
+}

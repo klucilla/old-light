@@ -1,0 +1,106 @@
+# Daily search: a star that changed this week, is in no list, and did something on the old plates
+
+Written and committed on 29 December 2026, before the curve or the picture of any plate of these stars was opened. The contract with the robot is [docs/daily-search.md](../../../docs/daily-search.md). The program is `stars/search.py`.
+
+A lead of this search is a **clue found by a robot, not checked by anybody**. It touches neither `claims/` nor the scoreboard.
+
+## Can it be done? What we saw before writing the rule
+
+Tried on 29 December 2026, with open services, no key, and only catalogues and alerts. No plate was opened.
+
+| Question | Answer |
+| --- | --- |
+| Where the list comes from | [Fink](https://api.ztf.fink-portal.org), which gives the alerts of ZTF with the brightness of the star under each one. The whole night of 28 December, 100,352 alerts, came in 96 seconds, 20,000 at a time. One question for 300,000 fails. ALeRCE answers too, but its list has no brightness, so it would take one question for each star |
+| Does Fink say who is in VSX? | It has a field for it, but it said "Fail" in every alert that we read, of 20, 21 and 28 December. So we ask VSX ourselves |
+| How to ask VSX without weight | The copy at VizieR of the CfA takes 300 places in one question, in about 27 seconds. The stars already found in the list are kept, and are not asked again |
+| How many stars | On 28 December, 2,806 stars within reach of a plate were 0.3 magnitude or more away from their usual brightness. VSX has 2,659 of them, 147 are not there |
+| How many have a history on the plates | Of these 147, 11 have at least 40 plates at Harvard and no close neighbour. 75 touch another star, 48 have too few plates, 7 are not in Harvard's catalogue and 6 are a wrong pair |
+| Time | About 7 minutes for the night and VSX, the first time. Then a few seconds for each star |
+
+**So it can be done, with about 10 stars on a good night at first, and fewer later:** a plate does not change, so each star is looked at once.
+
+## Which stars
+
+1. The alerts of the night before the day of the robot, in UTC, from Fink, of the classes "Unknown" and "Star".
+2. On a star of the reference photo of ZTF, within 1.5 arcseconds. Score of a real change (`drb`) of 0.8 or more. The star, or its usual self, is brighter than 15.5.
+3. Its light in the alert is 0.3 magnitude or more away from the reference. It has at least 5 alerts in its life.
+4. **It changed this week, and it is not an accident of one photo.** In the last 8 days there is a second alert, on another night or in another colour, 0.2 magnitude or more away from the reference on the same side.
+5. It is not in VSX: nothing within 5 arcseconds in the copy at VizieR.
+6. Harvard's catalogue has it within 3 arcseconds, with 40 plates or more where it was seen, a B magnitude that is not more than 1 brighter than ZTF sees (that would be another star), and nobody within 90 arcseconds unless 2 magnitudes fainter.
+7. It was not looked at before. Those that change most go first, 25 a day at most. The others wait.
+
+`looked` counts only the stars whose plates came and that have at least 20 good measurements. Every other one goes to `left_out`, with the reason.
+
+## What counts as a lead
+
+**Two steps, and both have to pass.**
+
+**First, the curve.** The rule of [hunt 1](2026-12-500-stars.md), in `stars/hunt.py`, with the same limits: a run of odd plates, at least 1 magnitude and three times the usual scatter away from the usual brightness, with no normal plate in between.
+
+- **A flash:** brighter on at least two nights.
+- **A fade:** fainter, or missing on plates that go deep enough, on at least 4 nights and with two cameras.
+- Out if at least half of up to four ordinary stars nearby did the same on the same plates.
+
+**Then, the glass.** Up to four odd plates of the event, of different nights, the deepest first. Each is put beside a normal plate of the same camera, 20 arcminutes wide. A plate passes when:
+
+- the two fields fit: at least 5 stars on both, and 60% of the clear images of one are on the other;
+- the image is on the star, within 5 arcseconds or a quarter of its width, on the plate where the star is brighter;
+- the star changed at least 2 times more than the typical star of the field, and more than any other clear star.
+
+**A lead needs two plates, of two different nights, that pass.** One smudge on one plate is never enough: in our hunts about 1 in 100 old plates shows one by accident. A plate with more than one exposure does not count.
+
+The rule was written with hunt 1 in hand. There, the curve alone called 7 of 416 ordinary stars a flash and 23 a fade, so the curve alone proves nothing. The second step exists for this.
+
+## False alarm, and its limit
+
+The same two steps on ordinary stars: neighbours of the stars of 21 and 28 December, in Harvard's catalogue, with 40 plates or more, nobody close, B within 1 magnitude, and not in VSX. At least 600 of them.
+
+**The limit is one false lead a week.** With 25 stars a day, the most it can look at, that is 175 a week, so at most 1 in 175. If the number is above the limit, the cut gets tighter in this order, each time on neighbours that nobody has seen:
+
+1. the flash also needs two cameras;
+2. the star has to change 3 times more than the field, and not 2;
+3. three plates instead of two.
+
+If the third does not get there, the search is not turned on.
+
+## The answer key
+
+The same two steps on stars that **are** in VSX and changed on the same nights: kinds M, UG, RCB, ZAND and N, with 3 magnitudes or more between their extremes and a maximum of 13 or brighter. The first 30, in the order of the name in ZTF, that pass the same cuts of the list "Which stars", but for VSX. **At least 10 of the 30 have to come back.** Hunt 1 showed that the curve finds only 23% to 62% of the changes planted in it, so all 30 are not expected.
+
+**Changed on 29 December 2026, before any plate.** The nights of 21 and 28 December have only 11 such stars, not 30. The nights of 22 to 27 December come in, one after the other, until there are 30, and each one adds its stars in the order of the name. The cut stays: at least 10 of 30, or one in three if the whole week has fewer. The 1,186 ordinary stars to measure are in `daily-changed/lists.json`, also written before any plate. The first 650 are measured, and the others wait for a tighter cut.
+
+## What came out, on 29 December 2026
+
+The cuts are the ones above. None was changed after the first plate.
+
+| Measure | Result | The rule asked for |
+| --- | --- | --- |
+| **False alarm** | **0 leads in 667 ordinary stars** with good plates (820 tried). The curve alone called 5 of them, and the glass refused the five | At most 1 in 175 |
+| **Answer key** | **14 of 17** known stars of the week came back | At least one in three |
+
+- **How many false leads a month:** none was seen. With zero in 667, the true number is below 1 in 222, with 95% confidence. At 25 stars every day, the most that the program can look at, that is less than 4 a month and less than one a week. At the real pace, below, it is about one a month or less.
+- **Only 667 of 820 count:** the others have fewer than 20 good measurements. The first 650 gave 527 with zero leads. After seeing that, 170 more were measured, to reach the 600 of the rule and not to tighten a cut. The other 366 of the list were never looked at.
+- **The key has 17 stars, not 30.** The telescope took no photo on the nights of 22, 23, 25 and 26 December, and the other four nights have only these. The three that did not come back: V1159 Ori and KT Eri have no event on the curve, and ASAS J060617-0705.9 has only 5 good measurements.
+- **All 14 are fades.** Mira stars disappear at their faintest, and the key has no star with a flash that Harvard saw. So we also tried six famous explosions, after the measure and outside the rule. U Gem and SS Cyg came back as flashes. T CrB (1946) and RS Oph (1933) are on the curve, but the photos are of small wide cameras, and a piece of 20 arcminutes has too few stars to compare. WZ Sge is seen only when it explodes, so its usual brightness comes out wrong. V2487 Oph has 9 good measurements.
+- **What the zero says.** Only 5 of the ordinary stars had an event on the curve and went to the glass, so the number is mostly about the curve. The stars of the robot do change, and they will reach the glass more often. A lead can also be a real change that another list already has.
+- Both measures were made twice, in separate runs, with the files read from the disk, and gave the same tables.
+
+**The first real day.** The whole program ran for the night of 28 December, from an empty folder as on GitHub, in 10 minutes and 19 seconds, with 2 connections at most. A star with a lead takes about 1 minute more, and after 15 minutes no new star is opened: the others wait for the next day. It **looked at 7 stars and found no lead.** Left out: 75 that touch another star, 48 with too few plates, 20 that are not in Harvard's catalogue with a brightness, 3 with a brighter star at the place, 3 without a second alert, and 1 with too few good plates. The same day again gives the same file. The day after a night without photos ends with "nothing new". `--again` was tested on BX Tau, a star of the key, because there was no lead: from an empty folder, it gave the same numbers.
+
+The tables are in `daily-changed/`: `key.csv`, `ordinary.csv`, and `lists.json`, with who was measured. `grew` 99 means that the star is on one plate and missing on the other. In that case the program also asks that the other plate shows 80% of the stars about as bright as this one, to know that it goes that deep.
+
+## What this search cannot see
+
+- **Bright explosions that only the small wide cameras saw**, such as T CrB in 1946. The second step does not have enough stars to compare there.
+- A night without photos in California. There is nothing to search the day after, and the robot says so.
+- Stars fainter than about B 15, and what happened between 1989 and 2018.
+- Stars in crowded places, where images touch on a plate. That is half of them, and most of the Milky Way.
+- The far south, below declination -30: ZTF is in California.
+- A star of a class of Fink other than the two above. When its question to SIMBAD works, a star with another label there does not come.
+- A star that VSX does not have but another list does, such as those of Gaia, ATLAS, ASAS-SN or ZTF itself. The robot does not look at them. The person who checks a lead has to.
+
+## Sources
+
+- Fink, [Möller et al. 2021](https://doi.org/10.1093/mnras/staa3602), and the alerts of ZTF
+- VSX, the AAVSO's list of variable stars, in the copy B/vsx of VizieR
+- DASCH Data Release 7, Harvard

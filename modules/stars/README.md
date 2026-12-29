@@ -23,6 +23,7 @@ uv run --locked python -X utf8 -m stars.daily --day 2026-12-29 --state <folder> 
 | `stars/card.py` | The two pictures of a card of "What we have found": the same piece of two plates, on one scale of grey |
 | `stars/build.py` | The curve, the plates and the modern photo of T Coronae Borealis |
 | `stars/showcase.py` | The films of plates of SN 1987A, SU Tauri, FU Orionis and Chi Cygni, lined up star by star, and the colour photo of each |
+| `stars/search.py`, `stars/search_measure.py` | The daily search: stars that changed this week and are not in VSX, looked for on the plates. The second file measures its false alarm and its answer key. Rule and numbers: [hunts/daily-changed.md](hunts/daily-changed.md) |
 | `stars/daily.py`, `daily/archive/` | The daily story, and the ones ready for a day without news |
 | `stars/shelf.py`, `daily/next.md` | The photos of the archive that come from the big telescopes, and the ideas to spare |
 
@@ -177,6 +178,7 @@ BT Monocerotis is in the archive by hand. DASCH filed the bright dot of its expl
 - APASS, AAVSO, through DASCH. SkyBoT, IMCCE, <https://ssp.imcce.fr/webservices/skybot/>
 - Lists of plates asked for a second photo of SN 1986G: UK Schmidt Telescope, <https://www.roe.ac.uk/ifa/wfau/ukstu/pltcat.html>. Wide-Field Plate Database, Tsvetkov et al. 1997, VizieR VI/90. APPLAUSE DR4, <https://www.plate-archive.org/>. Münster Flare Survey through GAVO, <https://dc.g-vo.org/flare_survey/q/web/info>. StarGlass, Harvard, <https://starglass.cfa.harvard.edu/>. We found no fixed credit sentence on the pages of these lists that we opened
 - VSX, AAVSO, <https://vsx.aavso.org/>, Watson, Henden and Price 2006, and its copy in VizieR, [B/vsx](https://cdsarc.cds.unistra.fr/viz-bin/cat/B/vsx). The daily story asks for it on the day and keeps no copy. On 27 and 28 December 2026 the site and the [data usage guidelines](https://www.aavso.org/data-usage-guidelines) did not open, so the credit sentence is still to be copied. Landolt 1992, <https://doi.org/10.1086/116242>
+- The list of the daily search: alerts of ZTF through [Fink](https://fink-portal.org/) (Möller et al. 2021, <https://doi.org/10.1093/mnras/staa3602>). We keep the names of the stars already looked at, and not the alerts.
 - ZTF alerts, the last photo of each daily story, through [ALeRCE](https://alerce.science/) (Förster et al. 2021, <https://doi.org/10.3847/1538-3881/abe9bc>). ZTF is credited as it asks in the [release notes](https://irsa.ipac.caltech.edu/data/ZTF/docs/releases/ztf_release_notes_latest), section 1.a. The sentence goes with each photo, in `stars/daily.py`. We found no fixed sentence for ALeRCE
 
 ## Terms of the pictures

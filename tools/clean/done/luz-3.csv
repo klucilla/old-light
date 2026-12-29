@@ -1,0 +1,2 @@
+folder,date,why
+modules/stars/raw/shelf/,2026-12-29,"The cuts of the archive are made and in the repository. Only stars/shelf.py reads these photos, to cut a story again, and it downloads the one that is missing. The tests and the daily search do not read them"

@@ -1,0 +1,57 @@
+# The answer key of the check by the AI: 20 cases that we already know, 10 true and 10 false. By hand, and only on main. The rule is in docs/ai-check.md.
+# There is no key: GitHub says who we are, and Anthropic lends an entry for a few minutes. Neither is ever printed or written to a file.
+name: ai-key
+
+on:
+  workflow_dispatch:
+    inputs:
+      first:
+        description: 'How many cases, from the first one. 0 is all of them'
+        default: '1'
+      skip:
+        description: 'How many cases to leave out at the start, to go on from where a run stopped'
+        default: '0'
+      limit:
+        description: 'The most to spend in this run, in dollars'
+        default: '2'
+
+permissions: {}
+
+concurrency:
+  group: ai-check
+
+jobs:
+  key:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: ai-check
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      ANTHROPIC_FEDERATION_RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+      ANTHROPIC_WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
+      FIRST: ${{ inputs.first }}
+      SKIP: ${{ inputs.skip }}
+      LIMIT: ${{ inputs.limit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: The tests, without the internet
+        run: python3 -m unittest discover -b tools/check
+      - name: Ask the two models
+        run: uv run --no-project --with anthropic==2.25.0 --with pypdf==7.4.2 python -X utf8 tools/check/key.py run --first "$FIRST" --skip "$SKIP" --limit "$LIMIT" --out "$RUNNER_TEMP/key"
+      - name: The table
+        if: always()
+        run: cat "$RUNNER_TEMP/key/table.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: ai-key
+          path: ${{ runner.temp }}/key
+          retention-days: 30

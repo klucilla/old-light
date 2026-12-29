@@ -26,3 +26,6 @@ modules/witness/daily/**/*.webp export-ignore
 modules/stars/daily/**/*.webp export-ignore
 modules/asteroids/daily/**/*.webp export-ignore
 modules/worlds/daily/**/*.webp export-ignore
+
+# Each session only adds lines at the end, so two sessions never collide there
+tools/clean/proofs.csv merge=union

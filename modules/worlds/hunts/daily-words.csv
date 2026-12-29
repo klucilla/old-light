@@ -1,0 +1,20 @@
+set,event,pair,before,after,lat,lon,score,halo,light,middle,middle_noise,word,why
+quiet,6-1,M1271903063R-M1287207571L,2018-01-29,2018-07-26,-21.5199,355.1054,23.6,5.1,0.052,+0.053,+12.5,mark,New very bright point with two streaks. Not in 2015 nor in January 2018. No hole can be shown. The rule of this test counts it as a false alarm
+extra,2-1,M1102610686R-M1299113202L,2012-09-18,2018-12-10,-44.8785,147.0507,10.1,9.9,-0.095,-0.094,-16.1,false,"In doubt, so it counts as false. A dark patch on the rough edge of a crater, a little darker in the three later photos"
+extra,8-1,M185404625R-M1223190979L,2012-03-03,2016-07-15,-15.9252,73.0669,20.7,7.9,0.253,+0.252,+64.5,crater,"A dark hole with bright rays. Not in 2012, there in January 2016, July 2016 and 2021"
+extra,9-1,M1119334331L-M1405080150R,2013-03-31,2022-04-20,-17.1559,290.2227,29.7,10.3,-0.061,-0.059,-27.5,mark,New dark spot
+extra,11-1,M127402630L-M1535121052R,2010-05-02,2026-06-03,0.2752,287.9119,23.2,11.6,0.088,+0.103,+20.4,mark,Part of the wall of an old crater turned brighter
+extra,11-2,M127402630L-M1535121052R,2010-05-02,2026-06-03,0.0103,287.9109,14.4,10.5,-0.031,-0.029,-4.4,false,"In doubt, so it counts as false. A faint dark patch in a photo with camera stripes"
+extra,13-1,M112638875L-M1377502461L,2009-11-12,2021-06-05,-23.4216,200.0432,11.3,12.9,-0.069,-0.022,-0.8,false,"Rough ground, nothing above the noise at the middle"
+extra,17-1,M173592602L-M1520090003L,2011-10-18,2025-12-11,31.4459,256.4842,34.1,16.5,-0.092,-0.089,-22.6,mark,"New dark spot, in two later photos"
+extra,19-1,M188421166L-M1404799463L,2012-04-07,2022-04-17,-15.2511,332.7485,23.3,11.4,-0.052,-0.049,-25.4,mark,New dark halo with a bright dot in it
+practice,4-1,M1341449917R-M1458781651L,2020-04-13,2024-01-01,-2.438,324.9592,10.4,9.0,0.143,+0.156,+37.1,mark,"New bright splash of about 10 m, seen again four weeks later. No hole can be shown"
+practice,5-1,M1313078295L-M1430466536L,2019-05-21,2023-02-08,41.2745,348.7816,15.1,10.4,-0.046,-0.039,-5.7,mark,"New dark spot, still there in 2023"
+practice,6-1,M1150284788R-M1492164229L,2014-03-24,2025-01-22,-34.585,239.2565,22.4,12.2,-0.076,-0.070,-13.6,mark,New dark spot. No other photo to compare
+practice,14-1,M107301033R-M1430853699L,2009-09-11,2023-02-12,-19.9939,295.5222,32.8,11.6,-0.073,-0.074,-27.9,mark,"New dark spot, in two later photos"
+practice,14-2,M107301033R-M1430853699L,2009-09-11,2023-02-12,-19.5654,295.4848,23.4,15.1,-0.06,-0.055,-21.3,mark,"An old dark spot grew, with a new bright streak"
+practice,15-1,M1205125889L-M1399048731R,2015-12-19,2022-02-09,-12.9325,135.0981,11.0,7.5,0.172,+0.141,+6.7,false,Wall of a crater: the edge of a shadow moved
+practice,15-2,M1205125889L-M1399048731R,2015-12-19,2022-02-09,-12.9616,135.1215,11.0,9.7,0.195,+0.138,+16.0,false,"Rough slope inside a crater, nothing new at the middle"
+practice,19-1,M171061195R-M1402757309L,2011-09-19,2022-03-24,11.6842,283.7742,29.2,5.8,0.156,+0.165,+103.9,mark,"New bright point with faint streaks, in two later photos"
+practice,19-2,M171061195R-M1402757309L,2011-09-19,2022-03-24,11.2633,283.75,24.6,6.7,0.051,+0.046,+20.6,mark,"New bright dot of about 5 m, in three later photos"
+practice,19-3,M171061195R-M1402757309L,2011-09-19,2022-03-24,11.399,283.7643,11.1,10.4,-0.096,-0.110,-5.9,false,Rough slope under a high Sun: old small craters shifted a little

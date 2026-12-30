@@ -203,7 +203,7 @@ def read(text: str) -> list[dict]:
     names = lines[0].lstrip("#").split()
     if not lines[0].startswith("###") or NEEDED - set(names) or lines[-1]:
         raise Stop("an answer of ATLAS came in another form")
-    rows = [line.split() for line in lines[1:-1]]
+    rows = [line.split() for line in lines[1:-1] if line.strip()]
     if any(len(r) != len(names) for r in rows):
         raise Stop("an answer of ATLAS came in another form")
     return [{k: v for k, v in zip(names, r) if k in COLUMNS} for r in rows]

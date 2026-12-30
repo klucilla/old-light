@@ -444,6 +444,19 @@ def test_a_night_is_asked_from_one_second_after_midnight(monkeypatch):
     assert search.night(dt.date(2026, 12, 29)) == [] and set(asked) == {("2026-12-29 00:00:01", "2026-12-30 00:00:00")}
 
 
+def test_two_slices_share_a_minute(monkeypatch):
+    """The service here does as the real one: it cuts a photo in the middle, and a question that ends a second after that photo comes without it."""
+    rows = [{"i:objectId": f"ZTF{n:03}", "i:jd": 2461403.6 + (n // 4) * 45 / 86400} for n in range(40)]
+    monkeypatch.setattr(search, "SLICE", 10)
+
+    def get(url, params, timeout, tries):
+        end = (dt.datetime.fromisoformat(params["stopdate"]) - dt.datetime(1858, 11, 17)) / dt.timedelta(1) + 2400000.5
+        return json.dumps(sorted((r for r in rows if r["i:jd"] < end - 5 / 86400), key=lambda r: -r["i:jd"])[:params["n"]] if params["class"] == "Unknown" else []).encode()
+
+    monkeypatch.setattr(daily, "get", get)
+    assert len(search.night(dt.date(2026, 12, 29))) == 40
+
+
 @pytest.mark.parametrize("had,want", [
     ({"alerts": 0, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no alert of that night has come to us yet. The next run of the day asks again"),
     ({"alerts": 9, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no star that the plates can show changed")])

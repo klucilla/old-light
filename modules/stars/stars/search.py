@@ -27,7 +27,7 @@ import numpy as np
 from . import api, daily, flash, hunt
 
 FINK = "https://api.ztf.fink-portal.org/api/v1/"
-CLASSES, SLICE = ("Unknown", "Star"), 20000  # alerts in one question. The service gives up when it is asked for many more
+CLASSES, SLICE, LAP = ("Unknown", "Star"), 20000, 60 / 86400  # alerts in one question, and days that two of them share. The service gives up when it is asked for many more
 COLUMNS = "i:objectId,i:ra,i:dec,i:jd,i:fid,i:magpsf,i:isdiffpos,i:magnr,i:distnr,i:ndethist,i:drb"
 ON_STAR, REAL, REACH, CHANGE, ALERTS = 1.5, 0.8, 15.5, 0.3, 5  # arcseconds, score, magnitude, magnitudes from the usual, alerts in its life
 AGAIN, WEEK = 0.2, 8  # magnitudes and days: the second alert that says it was no accident
@@ -64,7 +64,8 @@ def iso(jd: float) -> str:
 
 def night(day: dt.date) -> list[dict]:
     """Every alert of one day, in UTC, from the last to the first, a slice at a time. It starts one second after midnight: asked from 00:00:00,
-    the service leaves out everything until 02:24, one tenth of a day, and that was the whole night of 29 December 2026."""
+    the service leaves out everything until 02:24, one tenth of a day, and that was the whole night of 29 December 2026.
+    Each slice starts a minute inside the one before: with one second, the rest of the photo where it was cut did not come."""
     out = {}
     for kind in CLASSES:
         stop = f"{day + dt.timedelta(1)} 00:00:00"
@@ -74,7 +75,7 @@ def night(day: dt.date) -> list[dict]:
             out |= {(r["i:objectId"], r["i:jd"]): r for r in rows}
             if len(rows) < SLICE or len(out) == before:
                 break
-            stop = iso(min(r["i:jd"] for r in rows) + 1 / 86400)
+            stop = iso(min(r["i:jd"] for r in rows) + LAP)
     return list(out.values())
 
 

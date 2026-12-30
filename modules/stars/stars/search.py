@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import re
 import sys
 import tempfile
 import time
@@ -113,20 +114,24 @@ def history(oid: str) -> list[dict]:
 # ---------------------------------------------------------------- the lists
 
 def listed(stars: list[dict]) -> dict[str, dict]:
-    """Those that VSX has, with the kind and the two extremes."""
+    """Those that VSX has, with the kind and the two extremes. A star asked to the third copy keeps the edition of VSX that it had."""
     out = {}
     for i in range(0, len(stars), LIST_SIZE):
         part = stars[i:i + LIST_SIZE]
         ask = f"-source=B/vsx/vsx\n-out.max=unlimited\n-out=_q,OID,Name,Type,max,f_min,min\n-c.rs={LISTED}\n-c=<<====end\n" + "\n".join(f"{s['ra']:.5f} {s['dec']:+.5f}" for s in part) + "\n====end\n"
-        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0]]
+        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0], daily.SPARE]
         for k, base in enumerate(copies):
             try:
-                found = vsx(post(base, ask.encode()), len(part))
+                text = post(base, ask.encode())
+                found = vsx(daily.edition(text) if base == daily.SPARE else text, len(part))
                 break
             except (OSError, LookupError):
                 if k == len(copies) - 1:
                     raise
                 time.sleep(10)
+        if base == daily.SPARE:
+            for s in part:
+                s["third_copy"] = int(daily.edition_of(text).replace("-", ""))
         out |= {part[n - 1]["oid"]: r for n, r in found}
     if len(stars) >= 100 and len(out) < len(stars) / 3:  # it has 95 in 100 of them on a normal night
         raise LookupError("VSX has too few of the stars, so the copy that answered is not whole")
@@ -142,7 +147,8 @@ def post(url: str, body: bytes) -> str:
 
 def vsx(text: str, asked: int) -> list[tuple[int, dict]]:
     """The answer of VizieR, which has one block for each place. One that is cut short must not make a known star look new."""
-    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not text.endswith(("#Title:\n", "\n\n")):
+    alone = asked == 1 and re.search(r"\n#Column\tmin\t[^\n]*\n\Z", text)  # one place, with nothing there: the answer ends with the names of the columns
+    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not (alone or text.endswith(("#Title:\n", "\n\n"))):
         raise LookupError("VizieR did not answer about VSX, or not to the end")
     rows = [line.split("\t") for line in text.splitlines() if line and line[0] != "#"]
     return [(int(r[0]), {"name": r[2].strip(), "type": r[3].strip(), "max": r[4].strip(), "min": "" if r[5].strip() else r[6].strip()}) for r in rows if len(r) > 6 and r[0].strip().isdigit()]
@@ -271,6 +277,8 @@ def lead(star: dict, seen: dict) -> dict:
 def numbers(star: dict, seen: dict) -> dict:
     out = {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
            "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "ra": star["ra"], "dec": star["dec"]}
+    if star.get("third_copy"):  # year, month and day. A star that entered VSX after it would look new here
+        out["vsx_only_third_copy_edition"] = star["third_copy"]
     return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
 
 
@@ -366,6 +374,7 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
     if other := second(star, alerts):
         say(f"second alert of the week, in {color(other['i:fid'])} light: change, where below zero is brighter", away(other), "magnitudes", ztf)
         say("second alert of the week: time from the first", other["i:jd"] - star["jd"], "days", ztf)
+    say("VSX was asked only to its third copy, which may be old, so the VSX of today still has to be looked at: the edition it had", star.get("third_copy"), "year, month and day", daily.SPARE)
     if entry:
         say("from the star of ZTF to the star of Harvard's catalogue", daily.apart(star["ra"], star["dec"], float(entry["ra_deg"]), float(entry["dec_deg"])), "arcseconds", "the two catalogues")
         say("brightness of the star in the catalogue used for the plates, in blue light", float(entry["stdmag"]), "magnitude", f"Harvard's catalogue, {entry['ref_text']}")

@@ -235,6 +235,16 @@ def ctx():
     return ', '.join(said)
 
 
+def page(url, word):
+    """A small page of a service, with the word that it has when it works."""
+    def ask():
+        text = get(url, timeout=60, limit=200_000).decode('utf-8', 'replace')
+        if word not in text:
+            raise ValueError(f'without {word!r}: {text[:80]}')
+        return f'{word}, {len(text) / 1000:.1f} kB'
+    return ask
+
+
 SITES = [
     [('TEPCat', 'TEPCat', tepcat)],
     [('Planets', 'NASA Exoplanet Archive', nasa)],
@@ -247,6 +257,7 @@ SITES = [
     [('Stars', 'Harvard plates (StarGlass)', starglass)],
     [('Stars', 'VSX, in the copy of VizieR at Harvard', vsx('vizier.cfa.harvard.edu'))],
     [('Stars', 'VSX, in the copy of VizieR at the CDS', vsx('vizier.cds.unistra.fr'))],
+    [('Stars', 'VSX, in the copy of VizieR in South Africa', vsx('vizier.idia.ac.za'))],
     [('Asteroids', 'JPL small-body database', sbdb)],
     [('Asteroids', 'JPL Horizons', horizons)],
     [('Asteroids', 'SkyBoT', skybot)],
@@ -254,6 +265,9 @@ SITES = [
     [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
     [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
     [('Worlds', 'LROC releases', lroc)],
+    [('Next', 'ASAS-SN Sky Patrol V3', page('https://asassn-v3.ifa.hawaii.edu/v3/status', 'status'))],
+    [('Next', 'ALeRCE: Rubin by TAP', page('https://tap.alerce.online/tap/availability', 'true'))],
+    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true'))],  # its database is asked only by check-keys, once every 30 minutes at most
     [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
@@ -282,7 +296,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars'))] for site in SITES) if s]  # TEPCat and the CTX camera are not sources of ours yet, so their silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

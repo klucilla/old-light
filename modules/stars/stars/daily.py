@@ -39,6 +39,7 @@ LENS, INSIDE = 172, 63.0  # pixels of radius, and arcseconds across the circle: 
 FAMILIES = [("mira", r"M$"), ("dwarf", r"UG"), ("nova", r"N[ABCR]?([:/+|]|$)"), ("pair", r"ZAND"), ("soot", r"RCB")]
 
 VIZIER = ["https://vizier.cfa.harvard.edu/viz-bin/asu-tsv", "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"]
+SPARE, SPARE_FROM = "https://vizier.idia.ac.za/viz-bin/asu-tsv", "2026-10-18"  # South Africa: asked only when the two above fail, and only good with this edition of VSX or a newer one
 FIELD = ("CDS/P/DSS2/color", 1975, 1998)  # the colour photo around the circle of "now", and the years of its plates. The one of ZTF has seams and holes
 
 HARVARD = "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women\u2019s History Initiative Pool."
@@ -115,12 +116,25 @@ def image(body: bytes) -> np.ndarray:
 def variables() -> list[dict]:
     """The known variables that get bright enough for a plate and then nearly vanish: VSX, asked on the day and not copied here."""
     ask = {"-source": "B/vsx/vsx", "-out.max": 90000, "-out": "OID,Name,RAJ2000,DEJ2000,Type,max,n_max,f_min,min,n_min,Period", "max": "<13.5", "min": ">14", "V": "==0"}
-    for i, base in enumerate(VIZIER):
+    for base in (*VIZIER, SPARE):
         try:
-            return known(get(base, ask, timeout=75, tries=1).decode("utf-8", "replace"))
+            text = get(base, ask, timeout=75, tries=1).decode("utf-8", "replace")
+            return known(edition(text) if base == SPARE else text)
         except (OSError, LookupError):
-            if i == len(VIZIER) - 1:
+            if base == SPARE:
                 raise
+
+
+def edition_of(text: str) -> str:
+    found = re.search(r"^#Title: Variable Star indeX, Version (\d{4}-\d\d-\d\d)", text, re.M)
+    return found[1] if found else ""
+
+
+def edition(text: str) -> str:
+    """The same answer, if its VSX is not older than the one we checked. An old list would make a known star look new."""
+    if edition_of(text) < SPARE_FROM:
+        raise LookupError("the third copy of VizieR has an old VSX, or does not say which one it has")
+    return text
 
 
 def known(text: str) -> list[dict]:

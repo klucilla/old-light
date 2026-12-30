@@ -1,6 +1,7 @@
 """Once a week: did the sources behind our findings change? Order of the owner, 30 December 2026. Only code, and nothing here changes a finding.
 
     python tools/reread/reread.py pc                      reads the pages of the TNS and writes tns.json. About two minutes
+    python tools/reread/reread.py marker                  one page of the TNS, with the marker of the account that is in TNS_MARKER. It says only yes or no
     python tools/reread/reread.py week --out reread.json  the other sources, and what tns.json says. The robot of the week runs it
 
 For each finding that stands, except the ones of Planets, which the diary of the catalogs reads every day (tools/diary):
@@ -20,6 +21,7 @@ import datetime as dt
 import gzip
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -55,9 +57,9 @@ def failed(e: Exception) -> NoAnswer:
     return NoAnswer(f"HTTP {code}") if code and code < 500 else NetworkFailed(f"HTTP {code}" if code else f"{type(e).__name__}: {str(getattr(e, 'reason', e))[:80]}")
 
 
-def get(url: str, timeout=60) -> bytes:
+def get(url: str, timeout=60, agent=AGENT) -> bytes:
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=timeout) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": agent}), timeout=timeout) as r:
             return r.read()
     except OSError as e:  # an HTTPError is one too
         raise failed(e) from None
@@ -234,11 +236,26 @@ def ask(today: dt.date, root: Path = ROOT, file: Path = PAGES, sleep=time.sleep)
         return list(pool.map(lambda j: j(), jobs))
 
 
+def marker() -> str:
+    """Does the TNS open one page to the marker of the account? The marker itself is never printed."""
+    agent = os.environ.get("TNS_MARKER", "").strip()
+    if not re.fullmatch(r"tns_marker\{.*\}", agent):
+        return "TNS_MARKER is empty or does not look like tns_marker{...}, so nothing was asked"
+    try:
+        of_page(get(f"{tns.SITE}/object/2020xqj", agent=agent).decode("utf8", "replace"))
+    except NoAnswer as e:
+        return f"no: {e}"
+    return "yes, the page opened"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("step", choices=("pc", "week"))
+    parser.add_argument("step", choices=("pc", "week", "marker"))
     parser.add_argument("--out", type=Path)
     a = parser.parse_args()
+    if a.step == "marker":
+        print(said := marker())
+        return int(not said.startswith("yes"))
     today = dt.datetime.now(dt.UTC).date()
     if a.step == "pc":
         got = pages()

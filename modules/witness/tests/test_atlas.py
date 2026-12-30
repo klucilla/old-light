@@ -1,0 +1,332 @@
+"""The questions to ATLAS and the rule of hunts/atlas-eight.md. The server, the key and every number here are invented."""
+import csv
+import email.message
+import io
+import json
+import random
+import re
+import urllib.error
+
+import pytest
+
+from witness import atlas, zfps
+
+KEY, ACCOUNT = "k3y" * 13 + "x", "somebody-private"
+HEAD = "###MJD m dm uJy duJy F err chi/N RA Dec x y maj min phi apfit mag5sig PA_DEG Sky Obs\n"
+
+
+def line(mjd, flux, error=10.0, band="o", telescope="01a", **more):
+    v = {"err": 0, "x": 5000, "y": 5000, "maj": 2.5, "min": 2.3, "apfit": -0.4, "mag5sig": 19.5, "Sky": 20.5} | more
+    return (f"{mjd:.6f} 19.0 0.1 {flux} {error} {band} {v['err']} 1.0 10.0 20.0 {v['x']} {v['y']} {v['maj']} {v['min']} 10.0 {v['apfit']} {v['mag5sig']} 0.1 {v['Sky']} "
+            f"{telescope}{int(mjd)}o{round(mjd % 1 * 1e5):05d}{band}\n")
+
+
+def visit(mjd, flux, error=10.0, band="o", n=4, **more):
+    return "".join(line(mjd + 0.012 * i, flux + (i % 2 - 0.5), error, band, **more) for i in range(n))
+
+
+# ---- the requests
+
+class Server:
+    """ATLAS, as its guide describes it."""
+
+    def __init__(self):
+        self.tasks, self.next, self.asked, self.headers, self.script, self.errors = {}, 100, [], [], [], {}
+        self.gives = lambda task: task  # what comes back of a request
+        self.foreign = {"id": 7, "comment": "of the owner", "ra": 1.0, "dec": 1.0, "mjd_min": 1.0, "mjd_max": 2.0, "username": ACCOUNT}
+
+    def open(self, request, timeout):
+        url, method = request.full_url, request.get_method()
+        self.headers.append((url, request.get_header("Authorization")))
+        if self.script and self.script[0][0] == method:
+            _, code, headers = self.script.pop(0)
+            if code == "lost":  # it got in, and the answer did not come back
+                self.add(json.loads(request.data))
+                raise TimeoutError
+            m = email.message.Message()
+            for k, v in headers.items():
+                m[k] = v
+            raise urllib.error.HTTPError(url, code, f"secret {KEY}", m, io.BytesIO(f"{KEY} {ACCOUNT}".encode()))
+        if method == "POST":
+            self.add(json.loads(request.data))
+            return self.reply(201, self.gives(self.tasks[self.next]))
+        if method == "DELETE":
+            del self.tasks[int(re.search(r"queue/(\d+)/$", url)[1])]
+            return self.reply(204, None)
+        if "/results/" in url:
+            return self.reply(200, None, self.text(self.tasks[int(re.search(r"job(\d+)", url)[1])]))
+        done = [dict(self.gives(t), finishtimestamp="2026-12-30T12:00:00Z", error_msg=self.errors.get(t["comment"]), result_url=f"http://fallingstar-data.com/results/job{i}.txt") for i, t in self.tasks.items()]
+        first = "cursor" not in url
+        return self.reply(200, {"next": "http://fallingstar-data.com/forcedphot/queue/?cursor=a" if first else None, "results": [self.foreign, *done[:9]] if first else done[9:]})
+
+    def add(self, body):
+        self.asked.append(body)
+        self.next += 1
+        self.tasks[self.next] = body | {"id": self.next, "timestamp": "2026-12-30T11:00:00Z", "username": ACCOUNT, "user_id": 42}
+
+    def text(self, task):
+        return HEAD + line(task["mjd_min"] + 1, 5.0)
+
+    def reply(self, status, body, text=None):
+        r = io.BytesIO((text if text is not None else json.dumps(body) if body is not None else "").encode())
+        r.status = status
+        return r
+
+
+@pytest.fixture
+def server(monkeypatch):
+    s, slept = Server(), []
+    s.slept = slept
+    monkeypatch.setattr(atlas, "OPENER", s)
+    monkeypatch.setattr(atlas.time, "sleep", slept.append)
+    return s
+
+
+def test_the_periods_are_the_ones_of_the_rule():
+    wants = atlas.wanted()
+    assert len(wants) == 16 and wants["SN 2024ahv", "main"]["mjd_min"] == pytest.approx(60293.52515) and wants["SN 2024ahv", "control"]["mjd_max"] == pytest.approx(59988.52515)
+    for name in zfps.PLACES:
+        w = wants[name, "main"]
+        assert (w["ra"], w["dec"]) == zfps.PLACES[name] and w["mjd_max"] - w["mjd_min"] == pytest.approx(60) and not w["use_reduced"] and not w["send_email"]
+        assert atlas.FIRST[name] < atlas.RECORD[name] <= zfps.FIRST[name] == atlas.PAGE.get(name, atlas.RECORD[name])
+
+
+def test_it_asks_once_saves_everything_and_then_deletes(server, tmp_path, capsys):
+    atlas.ask(tmp_path / "out", KEY)
+    assert len(server.asked) == 16 and not server.tasks
+    assert len(list((tmp_path / "out").glob("*.txt"))) == 16
+    ids = [r["request"] for r in csv.DictReader((tmp_path / "out" / "requests.csv").open())]
+    assert len(set(ids)) == 16
+    everything = capsys.readouterr().out + "".join(f.read_text() for f in (tmp_path / "out").iterdir())
+    assert KEY not in everything and ACCOUNT not in everything and "result" not in everything
+    assert all(u.startswith("https://fallingstar-data.com/") and h == f"Token {KEY}" for u, h in server.headers)
+
+
+def test_it_goes_on_from_the_line(server, tmp_path):
+    for want in list(atlas.wanted().values())[:10]:
+        server.add(want)
+    server.asked.clear()
+    atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 6
+
+
+def test_an_answer_that_was_lost_is_not_asked_again(server, tmp_path):
+    server.script = [("POST", "lost", {})]
+    atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 16
+
+
+@pytest.mark.parametrize("gives", [lambda t: t | {"mjd_min": round(t["mjd_min"], 2)}, lambda t: t | {"comment": None}, lambda t: {k: v for k, v in t.items() if k != "id"}, lambda t: {}])
+def test_a_request_that_comes_back_different_is_the_last_one(server, tmp_path, gives):
+    """ATLAS rounds a number, leaves the comment or the id out, or gives nothing back: the line would never show it as ours."""
+    server.gives = gives
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 1 and not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("what", ["lost", "broken"])
+def test_no_place_is_asked_more_than_three_times(server, tmp_path, monkeypatch, what):
+    first = "old-light atlas-eight SN 2024ahv main"
+    if what == "lost":  # it gets in, no answer comes, and the line never shows it
+        real = server.add
+        monkeypatch.setattr(server, "add", lambda body: (real(body), server.tasks.pop(server.next)))
+        server.script = [("POST", "lost", {})] * 99
+    else:
+        server.errors = {first: "it broke"}
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
+    counts = [sum(a["comment"] == c for a in server.asked) for c in {a["comment"] for a in server.asked}]
+    assert sum(a["comment"] == first for a in server.asked) == 3 and max(counts) <= 3
+
+
+def test_a_request_that_the_line_does_not_show_is_not_asked_again(server, tmp_path, monkeypatch):
+    monkeypatch.setattr(atlas.Atlas, "mine", lambda self: {})
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 16
+
+
+def test_it_waits_what_atlas_says(server, tmp_path):
+    server.script = [("GET", 429, {"Retry-After": "77"}), ("POST", 429, {"Retry-After": "88"}), ("GET", 503, {})]
+    atlas.ask(tmp_path, KEY)
+    assert {77.0, 88.0, 30.0} <= set(server.slept) and len(server.asked) == 16
+
+
+@pytest.mark.parametrize("script", [[("GET", 401, {})], [("GET", 302, {})], [("POST", 400, {})], [("GET", 500, {})] * 30])
+def test_an_error_becomes_a_word_of_ours(server, tmp_path, monkeypatch, capsys, script):
+    server.script = script
+    monkeypatch.setenv("ATLAS", KEY)
+    monkeypatch.setattr("sys.argv", ["atlas", "ask", "--out", str(tmp_path)])
+    with pytest.raises(SystemExit) as e:
+        atlas.main()
+    said = str(e.value) + "".join(capsys.readouterr())
+    assert "ATLAS" in said and KEY not in said and ACCOUNT not in said
+
+
+@pytest.mark.parametrize("key", ["", "short", "has a space in the middle of it"])
+def test_without_a_key_it_asks_nothing(server, tmp_path, monkeypatch, key):
+    monkeypatch.setenv("ATLAS", key)
+    monkeypatch.setattr("sys.argv", ["atlas", "ask", "--out", str(tmp_path)])
+    with pytest.raises(SystemExit) as e:
+        atlas.main()
+    assert not server.headers and (not key or key not in str(e.value))
+
+
+def test_the_key_goes_nowhere_else():
+    with pytest.raises(atlas.Stop):
+        atlas.Atlas(KEY).call("https://example.org/")
+    assert atlas.Still().redirect_request(None, None, 302, "", {}, "https://example.org/") is None
+
+
+def test_no_photos_is_an_answer_and_a_failure_is_not(server, tmp_path):
+    server.errors = {"old-light atlas-eight SN 2020xqj main": "No data returned"}
+    atlas.ask(tmp_path, KEY)
+    assert (tmp_path / "2020xqj-main.txt").read_text() == ""
+    server.errors = {"old-light atlas-eight SN 2020xqj main": f"broken {ACCOUNT}"}
+    with pytest.raises(atlas.Stop) as e:
+        atlas.ask(tmp_path, KEY)
+    assert ACCOUNT not in str(e.value)
+
+
+def test_a_table_cut_short_is_not_an_answer():
+    assert len(atlas.read(HEAD + line(60000, 1))) == 1 and atlas.read("") == []
+    for text in (HEAD + line(60000, 1)[:-1], HEAD + "60000 1 2\n", "<html></html>\n", HEAD.replace("duJy", "other") + line(60000, 1)):
+        with pytest.raises(atlas.Stop) as e:
+            atlas.read(text)
+        assert "19.0" not in str(e.value) and "html" not in str(e.value)
+
+
+def test_the_table_with_and_without_the_angle_of_the_photo():
+    """The page of the service lists PA_DEG, and the tests of its own program do not have it."""
+    old = " ".join(v for i, v in enumerate(line(60000, 7).split()) if i != 17) + "\n"
+    r = atlas.read(HEAD.replace("PA_DEG ", "") + old)[0]
+    assert (r["uJy"], r["Sky"], r["Obs"][:3]) == ("7", "20.5", "01a") and "PA_DEG" not in r and atlas.good(r)
+    assert atlas.read(HEAD + line(60000, 7))[0] == r | {"PA_DEG": "0.1"}
+
+
+# ---- the two rounds
+
+def test_two_rounds_have_to_be_two_and_the_same(server, tmp_path):
+    atlas.ask(tmp_path / "1", KEY)
+    with pytest.raises(atlas.Stop):
+        atlas.table(tmp_path / "1", tmp_path / "1", tmp_path / "t.csv")
+    atlas.ask(tmp_path / "2", KEY)
+    assert atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv") == []
+    f = tmp_path / "2" / "2021qvv-main.txt"
+    f.write_text(f.read_text().replace(" 5.0 ", " 5.1 "), newline="\n")
+    assert atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv") == [("SN 2021qvv", "main")]
+    for text in (f.read_text(), ""):  # another number, or no photo at all in one of the rounds
+        for a, b in (("1", "2"), ("2", "1")):
+            f.write_text(text, newline="\n")
+            assert atlas.table(tmp_path / a, tmp_path / b, tmp_path / "t.csv") == [("SN 2021qvv", "main")]
+            rows = [r for r in csv.DictReader((tmp_path / "t.csv").open()) if r["name"] == "SN 2021qvv"]
+            assert atlas.decide("SN 2021qvv", rows)["answer"] == "no answer"
+
+
+# ---- the rule
+
+def sky(name, between="", before="", after=True, control="", quiet=0.0, nights=14, noise=0.0, dark=False):
+    """A place with nothing in it, but for what the test puts there."""
+    first, dice, out = atlas.FIRST[name], random.Random(3), {}
+    main = "".join(visit(first - 29 + 1.3 * i, quiet + dice.gauss(0, noise)) for i in range(0 if dark else nights))
+    if after:
+        main += visit(atlas.RECORD[name] + 1, 900 + quiet) + visit(atlas.RECORD[name] + 3, 1200 + quiet)
+    other = "".join(visit(first - 365 - 29 + 1.9 * i, quiet + dice.gauss(0, noise)) for i in range(nights)) + control
+    for window, text in (("main", main + before + between), ("control", other)):
+        out[window] = [{"name": name, "window": window, "same": "yes"} | r for r in atlas.read(HEAD + text)]
+    return out["main"] + out["control"]
+
+
+def test_the_three_answers():
+    name, t = "SN 2024ahv", atlas.FIRST["SN 2024ahv"]
+    assert atlas.decide(name, sky(name, visit(t + 1, 300)))["answer"] == "saw it"
+    assert atlas.decide(name, sky(name, visit(t + 1, 0)))["answer"] == "should have seen it, and did not"
+    d = atlas.decide(name, sky(name, visit(t + 1, 0, error=200)))
+    assert (d["answer"], d["why"]) == ("can't tell", "not deep enough")
+    assert atlas.decide(name, sky(name))["why"] == "no visit between our photo and the first record"
+    assert "another one misses it" in atlas.decide(name, sky(name, visit(t + 1, 300) + visit(t + 2, 0)))["why"]
+
+
+def test_a_place_that_invents_stars_answers_nothing():
+    name, t = "SN 2024ahv", atlas.FIRST["SN 2024ahv"]
+    for flux in (200, -200):
+        assert "control" in atlas.decide(name, sky(name, visit(t + 1, 300), control=visit(t - 340, flux)))["why"]
+    assert "too few" in atlas.decide(name, sky(name, visit(t + 1, 300), nights=5))["why"]
+    assert "later" in atlas.decide(name, sky(name, visit(t + 1, 300), after=False))["why"]
+
+
+def test_the_visit_of_the_record_and_the_one_going_on_at_our_photo():
+    name = "SN 2024ahv"
+    t, r = atlas.FIRST[name], atlas.RECORD[name]
+    assert "no visit" in atlas.decide(name, sky(name, visit(r - 0.06, 300)))["why"]  # it ends 0.024 days before the record
+    assert atlas.decide(name, sky(name, visit(t - 0.02, 300)))["answer"] == "saw it"
+    d = atlas.decide(name, sky(name, before=visit(t - 0.1, 300)))
+    assert len(d["before"]) == 1 and "no visit" in d["why"]
+    assert not atlas.decide(name, sky(name, before=visit(t - 2, 0)))["before"]
+
+
+def test_the_zero_goes_away_and_the_real_noise_comes_in():
+    name, t = "SN 2024ahv", atlas.FIRST["SN 2024ahv"]
+    d = atlas.decide(name, sky(name, visit(t + 1, 340), quiet=40))
+    assert d["answer"] == "saw it" and d["between"][0]["flux"] == pytest.approx(300, abs=1) and d["noise"] == 1
+    loud = atlas.decide(name, sky(name, visit(t + 1, 300), noise=20))  # each visit says 5 and they spread 20
+    assert 2.5 < loud["noise"] < 6 and loud["false"] == 0
+    dark = atlas.decide(name, sky(name, visit(t + 1, 340), quiet=40, dark=True))  # no visit in the days before
+    assert dark["between"][0]["flux"] == pytest.approx(340) and dark["between"][0]["error"] > 40
+
+
+def test_one_spoiled_photo_is_not_a_star():
+    name, t = "SN 2024ahv", atlas.FIRST["SN 2024ahv"]
+    spoiled = visit(t + 1, 0, n=3) + line(t + 1.04, 5000, error=10)
+    assert atlas.decide(name, sky(name, spoiled))["answer"] != "saw it"
+    assert "no visit" in atlas.decide(name, sky(name, visit(t + 1, 300, n=2)))["why"]
+    for bad in ({"err": 1}, {"x": 50}, {"maj": 6}, {"apfit": 0}, {"mag5sig": 16}, {"Sky": 16}, {"error": 20000}, {"band": "H"}):
+        assert "no visit" in atlas.decide(name, sky(name, visit(t + 1, 300, **bad)))["why"]
+
+
+def test_what_we_expect():
+    v = {"band": "o", "end": atlas.FIRST["SN 2022ubg"] + 6}
+    r = (175.457 - 6.092) * 10 ** -0.44
+    assert atlas.expected("SN 2022ubg", v) == pytest.approx(r * 10 ** -0.2)
+    assert atlas.expected("SN 2022ubg", v | {"band": "c"}) == pytest.approx((76.391 - 6.348) * 10 ** -0.64)
+    assert atlas.expected("SN 2024ahv", {"band": "c", "end": 60324.5}) == pytest.approx((825.659 - 63.569) * 10 ** -0.84)
+
+
+def test_the_night_of_january_that_we_knew():
+    """SN 2021bhd, 24 January, cyan, limit 19.85: the rule expects 20.15 there, so it is not a miss."""
+    hope = atlas.expected("SN 2021bhd", {"band": "c", "end": 59238.65})
+    assert -2.5 * atlas.math.log10(hope) + 23.9 == pytest.approx(20.15, abs=0.01)
+    limit = 10 ** (0.4 * (23.9 - 19.85))
+    assert not atlas.misses("SN 2021bhd", {"band": "c", "end": 59238.65, "signal": 0.0, "flux": 0.0, "error": limit / 5})
+
+
+def test_the_new_reference_photos_leave_the_control():
+    name = "SN 2021bhd"
+    d = atlas.decide(name, sky(name, control=visit(59890 - 1000, 500)))
+    assert d["false"] == 0 and max(v["end"] for v in d["control"]) < 58882
+
+
+def test_two_bad_controls_end_every_yes(tmp_path):
+    rows = []
+    for name in zfps.PLACES:
+        t = atlas.FIRST[name]
+        rows += sky(name, visit(t + 0.01, 900, n=3) if name == "SN 2024ahv" else "", control=visit(t - 340, 200) if name in ("SN 2021smj", "SN 2020xqj") else "")
+    with (tmp_path / "t.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, ["name", "window", "same", *atlas.COLUMNS])
+        w.writeheader()
+        w.writerows(rows)
+    out = atlas.judge(tmp_path / "t.csv")
+    assert "more than one place" in out["SN 2024ahv"]["why"] and set(out) == set(zfps.PLACES) and "page" in out["SN 2022ubg"]
+
+
+def test_a_download_cut_in_the_middle_is_tried_again(server, monkeypatch):
+    real, broken = server.open, [atlas.http.client.IncompleteRead(b"half")]
+
+    def open_(request, timeout):
+        if broken:
+            raise broken.pop()
+        return real(request, timeout)
+
+    monkeypatch.setattr(server, "open", open_)
+    assert atlas.Atlas(KEY).mine() == {} and server.slept == [30.0]

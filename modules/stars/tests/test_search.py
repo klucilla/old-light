@@ -68,6 +68,67 @@ def test_a_list_with_almost_nobody_is_not_believed(monkeypatch):
     assert list(search.listed(stars[:5])) == ["1"]
 
 
+def dated(text, day="2026-10-18"):
+    """Only the first place says which edition it is, as in the real answers."""
+    return text.replace("#Title:\n", f"#Title: Variable Star indeX, Version {day}\n", 1)
+
+
+def test_one_place_with_nothing_there_is_an_answer():
+    columns = "#Column\tmax\t(F7.3)\tbrightest\n#Column\tmin\t(F7.3)\tfaintest\n"
+    assert search.vsx(dated(answer(1)) + columns, 1) == []
+    for text, asked in ((dated(answer(1)) + columns[:-3], 1), (dated(answer(1)) + columns, 2), (dated(answer(1)), 1)):
+        with pytest.raises(LookupError):
+            search.vsx(text, asked)
+
+
+def test_the_third_copy_answers_when_the_two_are_down(monkeypatch):
+    stars, asked = [{"oid": str(i), "ra": 1.0, "dec": 1.0} for i in range(5)], []
+
+    def post(url, body):
+        asked.append(url)
+        if url in daily.VIZIER:
+            raise OSError("down")
+        return dated(answer(5))
+
+    monkeypatch.setattr(search, "post", post)
+    monkeypatch.setattr(search.time, "sleep", lambda s: None)
+    assert list(search.listed(stars)) == ["1"]
+    assert {s["third_copy"] for s in stars} == {20261018}
+    assert asked[-1] == daily.SPARE and asked.count(daily.SPARE) == 1 and set(asked[:-1]) == set(daily.VIZIER)
+    asked.clear()
+    monkeypatch.setattr(search, "post", lambda url, body: asked.append(url) or answer(5))
+    fresh = [{"oid": "0", "ra": 1.0, "dec": 1.0}, {"oid": "1", "ra": 1.0, "dec": 1.0}, *({"oid": str(i), "ra": 1.0, "dec": 1.0} for i in (2, 3, 4))]
+    assert list(search.listed(fresh)) == ["1"] and daily.SPARE not in asked  # nobody asks it while another one answers
+    assert not any("third_copy" in s for s in fresh)
+
+
+def test_a_lead_says_that_only_the_third_copy_was_asked():
+    star = {"oid": "ZTF18aaa", "step": -1.0, "ra": 1.0, "dec": 1.0, "usual": 14.0, "band": 1, "jd": alert()["i:jd"]}
+    seen = {"usual": 14.0, "kind": "fade", "size": 2.0, "nights": 2, "start": 2430000.0, "plates": ["a", "b"], "opened": 6, "grew": 4.0}
+    mark = "vsx_only_third_copy_edition"
+    assert mark not in search.numbers(star, seen) and search.numbers(star | {"third_copy": 20261018}, seen)[mark] == 20261018
+    assert robot.good_numbers(search.numbers(star | {"third_copy": 20261018}, seen))
+    said = lambda s: [d for d in search.facts(s, [alert()], None, [], None) if "third copy" in d["name"]]  # noqa: E731
+    assert not said(star) and [d["value"] for d in said(star | {"third_copy": 20261018})] == [20261018]
+
+
+@pytest.mark.parametrize("third", [None, dated(answer(5), "2025-12-14"), answer(5), "<html>try later</html>"])
+def test_with_the_three_down_or_old_the_search_stops(monkeypatch, tmp_path, third):
+    def post(url, body):
+        if url in daily.VIZIER or third is None:
+            raise OSError("down")
+        return third
+
+    changed = [alert(), alert(jd=2461402.8)]
+    monkeypatch.setattr(search, "post", post)
+    monkeypatch.setattr(search.time, "sleep", lambda s: None)
+    monkeypatch.setattr(search, "night", lambda day: changed)
+    monkeypatch.setattr(search, "place", lambda *a: pytest.fail("a star that nobody checked went on"))
+    with pytest.raises((OSError, LookupError)):
+        search.run(DAY, tmp_path / "state", tmp_path / "out")
+    assert not list(tmp_path.rglob("*.json"))  # no lead, and nothing marked as looked at
+
+
 def entry(ra=100.0, dec=20.0, mag=14.8, seen=300, ref=1):
     return {"ref_text": "x", "ref_number": str(ref), "gsc_bin_index": "9", "ra_deg": str(ra), "dec_deg": str(dec), "stdmag": str(mag), "num_matches": str(seen)}
 

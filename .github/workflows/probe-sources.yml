@@ -7,7 +7,7 @@ on:
       only:
         description: One project, so the other sources are left in peace. Findings reads the sources of our findings again, as the week does
         type: choice
-        options: ['', Findings, TEPCat, Mars, Planets, Witness, Stars, Asteroids, Worlds]
+        options: ['', Findings, TNS, TEPCat, Mars, Next, Planets, Witness, Stars, Asteroids, Worlds]
 
 permissions:
   contents: read
@@ -18,7 +18,14 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: |
+      - name: One page of the TNS, with the marker of the account
+        if: inputs.only == 'TNS' && github.ref == 'refs/heads/main'
+        run: python3 tools/reread/reread.py marker | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # with pipefail
+        env:
+          TNS_MARKER: ${{ secrets.TNS_MARKER }}
+      - if: inputs.only != 'TNS'
+        run: |
           if [ "$ONLY" = Findings ]; then python3 tools/reread/reread.py week | tee -a "$GITHUB_STEP_SUMMARY"; else python3 tools/daily/probe.py "$ONLY"; fi
         env:
           ONLY: ${{ inputs.only }}

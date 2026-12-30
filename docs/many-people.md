@@ -492,3 +492,67 @@ O fluxo está em [rhythm.md](rhythm.md).
 > ORDEM GERAL: fila e caçada de Testemunha, depois 2, depois 3. Uma sessão por vez, para poupar o plano. Enquanto o código roda, a sessão descansa.
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 4 inteiro cumprido.
 > PARADA só se: algo pedir conta, dinheiro, envio de mensagem ou apagar arquivo. Ou quando as cinco tiverem resposta.
+
+### Adiantar, 30/12/2026, 11h40
+
+> ADIANTAR, 30/12, 11h40. Não parem nada do que está rodando.
+>
+> Enquanto a caçada lê o TNS e Marte baixa as fotos, a luz-3 pode começar:
+> 1. APPLAUSE, item 3b do bloco das 10h30.
+> 2. DEPOIS DO ZTF, item 3 do bloco COBERTURA, com prazo até 05/01.
+>
+> Sem usar o IRSA nem os processadores 14 e 15, que são da caçada.
+
+### Usar as contas que já temos, 30/12/2026, 12h
+
+> USAR AS CONTAS QUE JÁ TEMOS, 30/12, 12h. Não parem a caçada nem Marte.
+>
+> O dono criou conta no ATLAS, no StarGlass e no TNS em 27/12. As chaves ATLAS e STARGLASS estão nos segredos do repositório e nenhum programa usa as duas. No item 4 do bloco das 10h30, troquem "aberta sem conta e sem custo" por "aberta e sem custo, com conta gratuita se precisar".
+>
+> 1. ATLAS NAS OITO SUPERNOVAS (luz-3, já).
+>    - Regra, corte e controle em commit antes do primeiro pedido.
+>    - Posições de zfps-eight.md, de 30 dias antes a 30 dias depois da nossa primeira foto. Controle: o mesmo lugar um ano antes.
+>    - Resposta para cada uma: viu, devia ter visto e não viu, ou não dá para dizer.
+>    - SN 2022ubg e SN 2024jz não são teste às cegas: já vimos números do ATLAS delas (MSF-91bg). SN 2024jz continua fraca.
+>    - Se o ATLAS viu antes da nossa foto, avisem na hora. Nenhum achado nem mensagem muda sem o sim do dono.
+>
+> 2. APPLAUSE E "DEPOIS DO ZTF" (luz-3, em seguida, até 05/01).
+>    - Testem também o ATLAS, inclusive no céu do sul. Ele mede um lugar por vez, então digam de onde viria a lista de estrelas.
+>
+> 3. STARGLASS (luz-3, depois).
+>    - Digam se a chapa inteira permite olhar os lugares cheios de estrelas, que hoje ficam de fora. Um teste pequeno, com exemplo conhecido.
+>
+> 4. TNS PELO GITHUB (luz-0, quando existir o segredo TNS_MARKER).
+>    - O TNS pede que programas se identifiquem com o tns_marker da conta. Façam um teste só.
+>    - Se passar, a releitura de segunda vai para o robô. Se der 403 de novo, fica como está, sem outra tentativa.
+>    - Não criem bot no TNS: a chave dele também envia.
+>
+> 5. CUIDADOS.
+>    - Chave só nos segredos, com o programa no GitHub Actions. Nunca em arquivo, log, PR ou chat.
+>    - No ATLAS: períodos curtos, respeitar o Retry-After, apagar o pedido depois de baixar e dar o crédito que o site pede.
+>    - Não usem o IRSA nem os processadores 14 e 15, que são da caçada.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### VizieR e APPLAUSE, 30/12/2026, 13h05
+
+> VIZIER E APPLAUSE, 30/12, 13h05. Não parem nada do que está rodando.
+>
+> 1. VIZIER. Testado às 12h58 do PC: África do Sul e China respondem certo. França, Harvard, Japão, Índia e Rússia não.
+>    - Lista de variáveis (VSX): fica como a luz-3 fez. A China não entra, porque a edição dela é de 14/12/2025.
+>    - Catálogos que não mudam, como o de Landolt: podem usar África do Sul e depois China, com o mesmo teste de linha conhecida.
+>    - França e Harvard continuam em primeiro lugar quando voltarem.
+>    - Não troquem para o astroquery. A escolha automática de espelho (find_mirror) só vê se o site abre, e o limite padrão é de 50 linhas.
+>
+> 2. APPLAUSE. O erro é "remaining connection slots are reserved": o banco deles está sem conexão livre. Não é recusa.
+>    - O dono já guardou o token no segredo APPLAUSE. Incluam no check-keys, com resposta separada para "chave recusada" e "banco sem conexão".
+>    - Uso só no GitHub Actions, no cabeçalho "Authorization: Token ...". Nunca em arquivo, log, PR ou chat.
+>    - Uma tentativa a cada 30 minutos, uma conexão por vez, consultas pequenas. Nada de insistir em sequência.
+>    - Quando voltar: regra em commit antes, exemplo conhecido e alarme falso medido, como no item 4 das 10h30.
+>    - Se não voltar até 05/01, fica como "tentada" na página de cobertura, e a fila segue.
+>
+> 3. ENQUANTO ISSO, a luz-3 segue no ATLAS das oito e no StarGlass.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.

@@ -51,7 +51,8 @@ FILM_LIGHT, FILM_LIMIT = ("2021-08-18 13:45", "2021-08-20 01:45"), 20.1  # SN 20
 CONTROL, FIRST_CUT, DOUBT = ["A", "B", "C"], 5.0, 4.0  # a signal of DOUBT or more is measured again
 BTS, BTS_SUM = tns.HOME / "cache" / "tess" / "bts.csv", "df2891059cd2"
 HOW_MANY, PEAKS = 250, ("2019-06-15", "2025-06-30")
-POWER_CUT = "20261228T115627-51492"  # the run that was measuring when the power went out on 28 December 2026: all of it is measured again
+POWER_CUTS = {"20261228T115627-51492"}  # the run that was measuring when the power went out on 28 December 2026: all of it is measured again
+PROGRAM = "witness.hunt3"  # what a new run starts. Hunt 4 puts its own name here
 LONG_BEFORE = 100  # days from the first record to the discovery. Change 1 of the rule
 OUT = {"2023ixf", "2021ok", "2023bry"}
 
@@ -163,7 +164,7 @@ def doubts(rows: list[dict]) -> set[tuple]:
 
 def owed(first: list[dict], good: list[dict], again: list[dict]) -> set[tuple]:
     """Photos that still need their second measurement: the doubts, and every photo of the run that the power cut ended."""
-    return (doubts(good) | {key_of(r) for r in first if r.get("run") == POWER_CUT}) - {key_of(r) for r in again}
+    return (doubts(good) | {key_of(r) for r in first if r.get("run") in POWER_CUTS}) - {key_of(r) for r in again}
 
 
 def from_the_disk(url: str) -> bytes | None:
@@ -216,7 +217,7 @@ def second_look(targets: list[dict]) -> bool:
 
 def another_run(*args: str) -> int:
     """A new run of this program, on the same processors."""
-    return subprocess.run([sys.executable, "-X", "utf8", "-m", "witness.hunt3", *args], cwd=tns.HOME).returncode
+    return subprocess.run([sys.executable, "-X", "utf8", "-m", PROGRAM, *args], cwd=tns.HOME).returncode
 
 
 def wait_for_the_archive() -> None:
@@ -254,6 +255,12 @@ def measure(step: str, windows: list[str]) -> None:
         idle = idle + 1 if left and lines() == before else 0
         if idle == 5:  # the archive is up and these photos still give no answer
             raise SystemExit("Some photos give no answer. Run this step again")
+    repeat(step)
+
+
+def repeat(step: str) -> None:
+    """The second, third and fourth measurements, each turn in a run of its own."""
+    idle = 0
     while True:  # a zero level that changes can bring a new doubt
         wait_for_the_archive()
         before = lines()

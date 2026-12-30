@@ -236,7 +236,7 @@ def test_a_file_that_is_there_after_all_leaves_the_table(tmp_path, monkeypatch):
 
 
 def test_every_photo_of_the_power_cut_is_measured_again():
-    rows = [photo("x", "C", "1", 0, run=hunt3.POWER_CUT), photo("x", "C", "2", 0, run="other"), photo("x", "C", "3", 0, run=hunt3.POWER_CUT, status="no difference image")]
+    rows = [photo("x", "C", "1", 0, run=min(hunt3.POWER_CUTS)), photo("x", "C", "2", 0, run="other"), photo("x", "C", "3", 0, run=min(hunt3.POWER_CUTS), status="no difference image")]
     assert hunt3.owed(rows, rows, []) == {("x", "C", "1"), ("x", "C", "3")}
-    same = [r | {"turn": "2", "run": "later"} for r in rows if r["run"] == hunt3.POWER_CUT]
+    same = [r | {"turn": "2", "run": "later"} for r in rows if r["run"] in hunt3.POWER_CUTS]
     assert hunt3.owed(rows, rows, same) == set() and hunt3.settle(rows, same) == (rows, {})

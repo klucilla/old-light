@@ -356,10 +356,11 @@ def asteroids(ra: float, dec: float, mjd: float, radius: float = 10) -> list[str
     return [line.split("|")[1].strip() for line in text.splitlines() if "|" in line and not line.startswith("#")]
 
 
-def answer_key(cut: float = 5.0) -> None:
+def answer_key(cut: float = 5.0, path: Path | None = None) -> None:
     """The search has to find the ZTF photo that saw SN 2023ixf first, and nothing a year before."""
-    path = CACHE / "key.csv"
-    run(["A", "B", "hunt"], [{"name": "2023ixf", "ra": key.RA, "dec": key.DEC, "mjd0": key.ANNOUNCED}], path)
+    path = path or CACHE / "key.csv"
+    if run(["A", "B", "hunt"], [{"name": "2023ixf", "ra": key.RA, "dec": key.DEC, "mjd0": key.ANNOUNCED}], path):
+        raise NoAnswer("the answer key is not complete")
     rows = signals(read(path))
     found, early = hits(rows, "hunt", cut), hits(rows, "B", cut)
     print("before the announcement:", [(r["exposure"], r["band"], round(r["snr"], 1)) for r in found], "a year before:", len(early), "restless:", round(rows[0]["restless"], 1))

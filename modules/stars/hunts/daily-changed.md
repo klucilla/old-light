@@ -104,6 +104,13 @@ The cuts are the ones above. None was changed after the first plate.
 - **28 December:** of the 95 stars that were missing, 91 are in VSX. The other 4 were not looked at. They come back only if they change again
 - **The false alarm and the key** were measured star by star, with stars of nights that had the same holes. The rate for each star does not depend on which minute it was photographed, and the limit of 25 stars a day is the same
 
+**The four stars of 28 December that nobody looked at.** Written on 30 December 2026, before their catalogue entry, curve or plates were opened. They are the stars that changed that night, are not in VSX, and did not come to the older program.
+
+- **How:** the program of today, with no cut changed, on this PC, from the folder that the robot keeps (`state/stars-search` of the branch `daily`, commit `99f44a1`). In a copy of it, every star that the older program did see that night counts as already met, so only the missing ones are new
+- **Twice,** in separate runs, each from nothing: the alerts, VSX, Harvard's catalogue and the plates are downloaded again. If the two differ, neither counts
+- **They do not enter the sum of the site,** whatever comes out: the robot counted that night on 29 December, and it does not count a night twice
+- **A lead** goes first to luz-0-maestro, and is not written here or anywhere else before that
+
 When there is nothing to search, the last line now says why, with the photos that ZTF took. A night with no alert stays open, and the next run of the day asks again.
 
 The tables are in `daily-changed/`: `key.csv`, `ordinary.csv`, and `lists.json`, with who was measured. `grew` 99 means that the star is on one plate and missing on the other. In that case the program also asks that the other plate shows 80% of the stars about as bright as this one, to know that it goes that deep.

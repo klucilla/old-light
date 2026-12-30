@@ -1,0 +1,130 @@
+# The search of every day on Mars: new dark spots
+
+**State: the rule is written, and nothing was searched yet.** The search is off.
+
+**Written on 30 December 2026, before any photo of its two tests was opened.** This is the last try of Worlds at a search of every day. If it fails, the search stays off for good, with the reason written here. The two rules for the Moon, [the first](daily-pairs.md) and [the second](daily-pairs-2.md), failed and stay as they are.
+
+Em português simples: todo dia o robô olha 12 pedaços de Marte, cada um fotografado em dois dias diferentes, e avisa se apareceu uma mancha escura que não estava lá.
+
+## What we look for
+
+When a small rock hits Mars, it blows the bright dust away and leaves a dark spot, often much larger than the crater. The spot can be seen by the CTX camera of the Mars Reconnaissance Orbiter, at about 6 metres per pixel, even when the crater cannot.
+
+A **lead** is a dark spot that is in the later photo, is not in the earlier one, and agrees with a third photo. It is a lead, never a crater: CTX cannot show that there is a hole.
+
+## Does it fit?
+
+Measured on 30 December 2026, on the owner's PC, with one pair that is in neither test: P12_005636_1757_XI_04S060W and W13_094184_1767_XN_03S060W.
+
+| Step | Measured |
+| --- | --- |
+| A whole photo | 35 to 264 MB, not compressed. **The archive sends only the lines we ask for** |
+| One piece: 4,096 lines of the later photo, and the same ground with a margin in the earlier one | about 47 MB, not kept |
+| Download, 10 photos picked by lot | 6 to 25 seconds for 21 MB, half of them in 11 or less. One pair took over two minutes |
+| Lining up and laying on the ground, 4,640 by 4,905 pixels | 12 seconds. The error is 0.7 pixel, 4 metres |
+| Ground shared by the two photos in that piece | 394 km2 |
+| Index of all the photos, 167,479 lines | 93 MB, 22 seconds. It changes a few times a year, so a small copy is enough |
+| New programs to install | none |
+
+So 12 pieces a day take about 15 minutes, and up to one hour on a slow day. **It fits** in the separate job of up to 2 hours, with one connection.
+
+**From a computer of GitHub**, the archive answers too, and sends only the lines we ask for. Three blocks of 4,096 lines, 21 MB each, one at a time: 4, 7 and 3 seconds, [in this run](https://github.com/klucilla/old-light/actions/runs/52766656226). At the same hour, the owner's PC needed 84, 57 and 50 seconds. The lining up was only timed on the PC.
+
+**Photos already laid on a map:** the USGS gives [some CTX photos in this form](https://stac.astrogeology.usgs.gov/docs/data/mars/ctxdtms), open and free. They are pairs made to measure heights, and only a part of the archive. The [mosaic of the whole planet](https://astrogeology.usgs.gov/search/map/mars-mro-ctx-global-mosaic-murray-lab-v1) has one layer, so it has no before and after. We use the original photos.
+
+## Who did this before
+
+- [Daubar and others, 2022](https://doi.org/10.1029/2021JE007145): 1,203 new impacts with dates, most of them noticed by eye in CTX photos. [The table](https://doi.org/10.5281/zenodo.6604912) is CC BY 4.0. It is our answer key.
+- [Wagstaff and others, 2022](https://arxiv.org/abs/2207.05679): a neural network looked at the 112,207 CTX photos taken until 1 December 2019, one at a time, in a week of a supercomputer. People then looked at its best 1,000 places: 169 were impacts that could be dated, 70 of them new. HiRISE looked at those 70, and one was not an impact: a dark spot that came and went in less than two years.
+- [Bickel and others, 2025](https://doi.org/10.1029/2024GL109133): one more network, and a list of new impacts linked to the quakes that InSight felt.
+
+We do not use a network. We compare the two photos of a place with each other, which the network of Wagstaff did not do. The third photo is there because of the spot that came and went.
+
+## Where it looks
+
+The same code, `choose` in `worlds/mars_lots.py`, picks the photos for both tests and for every day. Nobody picks a photo by hand.
+
+- Within **40 degrees** of the equator. Farther away, frost comes and goes every winter.
+- Photos with good quality in the index, full width and full resolution, the Sun at least 15 degrees high, and the camera less than 30 degrees from straight down.
+- No photo from the two dust storms that covered the planet: 20 June to 20 October 2007, and 29 May to 27 September 2018.
+- **The pair:** at least 300 days apart. The height of the Sun differs by 10 degrees at most, and its side by 20. If there are many, the pair with the most similar light.
+- **The third photo:** any date, with up to 20 and 40 degrees of difference from the later one.
+- **Every day: 12 pieces**, drawn by lot among places whose later photo is from 1 December 2019 or after, because the network of Wagstaff never saw those. Of the places tried in the draw, about one in four has everything.
+
+## How a lead is called
+
+These parts do not change:
+
+1. The two photos are lined up. Where they do not line up, the ground was not searched.
+2. The later photo is divided by the earlier one. A spot is a lead only if it is **darker**, **compact**, and stands out from the noise of ground as rough as its own.
+3. **The third photo has to agree.** If it is newer than the pair, the spot is there. If it is older, the spot is not there. If it is from between the two, it has to look like one of them. No third photo of the spot, no lead: it goes to `left_out`.
+4. A lead within 2 km of an impact in the table of Daubar, in the table of Wagstaff, or in a HiRISE photo whose title speaks of an impact, is **known**. It is neither a lead nor a false one.
+
+These numbers are chosen in the tuning part: how dark, how much above the noise, the smallest and largest size, how round, how rough the ground can be, and how close the third photo has to be. They can be joined in one simple score made from the tuning part. **They go into this file with a commit before the closed part is opened.**
+
+## The words
+
+Whoever looks gets three small pictures, before, after and third, without the name, the place, or which test they come from. The leads of both tests are mixed by lot. The words are written and committed before the key is opened. The one who looks is an AI, the same that wrote the program.
+
+| Word | When | Counts as |
+| --- | --- | --- |
+| `new spot` | The ground is seen in the earlier photo without the spot. The later one has a dark patch with a clear middle, at most 3 times longer than wide without counting thin rays, and the third photo agrees | a good lead |
+| `other change` | The ground did change, but it is a streak down a slope, the track of a dust devil, a dune, frost, a border that moved, or a wide area that got darker | **false** |
+| `no change` | The spot is in both photos, or the difference comes from the Sun, haze, the camera or the lining up | **false** |
+| `cannot tell` | Anything else. **Any doubt goes here**, also when the reason for another word has a doubt in it | **false** |
+
+So a doubt counts against the search. In the tables, the words stay separate, and we say how many of the false ones are doubts. **Every lead of the random places goes in the pull request as a picture**, with its word, so that anyone can disagree. Before the search is turned on, luz-0-maestro looks at all of them without seeing our word. If it disagrees with any, that one becomes `cannot tell`, and counts as false. It is another session of the same kind of AI, not a person.
+
+## The two tests
+
+The places were drawn by `worlds/mars_lots.py`, with the seed 20261230. It read tables only and opened no photo. The lists are [mars-known.csv](mars-known.csv) and [mars-random.csv](mars-random.csv).
+
+| | Tuning part, to choose the numbers | Closed part, opened once |
+| --- | --- | --- |
+| Known impacts, from Daubar | 120 | **120** |
+| Random places, with no known impact within 40 km | 168 pieces, two weeks of search | **336 pieces, four weeks of search** |
+
+**To turn the search on, the closed part needs both:**
+
+| Test | It passes with |
+| --- | --- |
+| Known impacts | **60 or more of 120** are leads within 1 km of the place in the table, with the word `new spot`. It is the same half that we asked for on the Moon |
+| False alarm | **2 or fewer** false leads in the 336 random pieces |
+
+- **Why 2 in four weeks, and not 4:** the order allows one false lead a week, adding what Worlds already has, which is none. With exactly one a week, luck alone would give 2 or fewer only once in four tries. With two a week, once in seventy.
+- The index rounds the corners of a photo to 0.01 degree, almost 600 metres. That is why a lead may be 1 km from the place in the table.
+- A known impact whose photos do not line up counts as **not found**. A random piece that does not line up, or shares less than 100 km2, is not counted as searched, and the next one of the list takes its place, in order. For that, the list has half as many places again.
+- A new spot in a random place that is in no list is a real lead, and not a false one. It gets the same care as any other.
+- **Before the closed part:** the tuning part has to pass too, with 60 of 120, and 1 false or fewer in 168 pieces. We have **three rounds** of changes for that. If it does not pass, the closed part stays closed and the search stays off.
+- **Without all the 336 random pieces and an answer for all the 120 known places, the test is not valid.** If the archive goes down, we wait and go on from where we stopped. If the spare places run out, the search stays off. It is never turned on with fewer.
+- **The result is for 12 pieces a day.** To look at more in a day, the false alarm has to be measured again, with a new test.
+- After the closed part is opened, nothing changes: no number, no place, and no word of ours, except by the look of luz-0-maestro described above.
+
+## What this choice favours
+
+- **The answer key was found in CTX, by people who noticed dark spots.** It has the spots that are easy to see, on bright and dusty ground. Our result with it will be better than with all the impacts that really happen. On dark or rocky ground, we may find none.
+- **Only 331 of the 1,203 can be used.** Of the others, 527 have no photo before that shows the place and follows our limits, 132 have no pair with the same light, 118 are too far from the equator, 44 have no third photo, 43 have no dark soil around them, and 8 have no photo after. Of the 331, 91 were left over by the draw.
+- **They are not as fresh as a new one.** Half of the pairs are more than nine years apart, and these spots fade. This works against us.
+- The false alarm is measured on random places of every kind, also the ones with streaks, dunes and dust devils. This is the honest number, and it is harder than on calm ground.
+- Known impacts closer than 60 km went to the same part. No two pieces of different parts share ground, but some long photos are in both, at different places.
+- The daily places have a later photo from December 2019 or after. The known impacts can be older: we need them all to have enough.
+
+## What to expect if it is turned on
+
+A year of search covers about 1.7 million km2. The ground that has everything the search needs is about 26 million km2, so a year is 7 per cent of it. On ground like this there is one known impact in about 94,000 km2, so the robot would pass over one or two known ones a month, and see half of them if it just passes the test. People and networks have already searched most of these photos. **So a lead that nobody knows would be rare. We cannot say how rare: a year with none is possible.**
+
+## What we had seen before writing this
+
+The pair of the table above, which is in neither test. We read the text of the paper of Wagstaff, not its figures. The columns of the table of Daubar and the index of CTX were read to count and to draw. No other CTX photo was opened for this.
+
+## What was not read
+
+- **The list of Bickel and others:** [the site that keeps it](https://doi.org/10.48620/417) stops robots, and we do not go around that. Until a person downloads it, a lead has to be checked in it by hand.
+- The lists that the teams of CTX and HiRISE keep and do not publish.
+
+## Sources and terms
+
+- **CTX photos:** Malin, M. C. (2007), MRO Context Camera Experiment Data Record Level 0 V1.0, NASA Planetary Data System, [10.17189/1520266](https://doi.org/10.17189/1520266), from [planetarydata.jpl.nasa.gov](https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/). No account and no cost. [The terms](https://pds-geosciences.wustl.edu/jplcopyright.html): data given by JPL to this archive "may be used by any person for any purpose without prior permission". They ask for a credit line. Ours is **NASA/JPL-Caltech/MSSS**.
+- **Known impacts:** Daubar, I. J. and others (2022), [10.5281/zenodo.6604912](https://doi.org/10.5281/zenodo.6604912), CC BY 4.0. We copied the name, place, tone and size of each one, and added the photos and the part.
+- **HiRISE titles:** the [Orbital Data Explorer](https://ode.rsl.wustl.edu/mars/) of the NASA archive, one question for each lead.
+- One connection to each site, with a pause of one second.

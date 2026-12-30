@@ -1,6 +1,6 @@
 # The search of every day on Mars: new dark spots
 
-**State: tuning, one of three rounds used.** The search is off, and the closed part is closed.
+**State: tuning, two of three rounds used.** The search is off, and the closed part is closed.
 
 **Written on 30 December 2026, before any photo of its two tests was opened.** This is the last try of Worlds at a search of every day. If it fails, the search stays off for good, with the reason written here. The two rules for the Moon, [the first](daily-pairs.md) and [the second](daily-pairs-2.md), failed and stay as they are.
 
@@ -143,6 +143,29 @@ Only the tuning part. The closed part was not downloaded.
 - We looked at the 120 known places to learn which spot is the right one. The program had the right spot in its list in **77** of them. In about 12 more the spot can be seen, but the list was already full, with 60 stronger things in the same piece. In the others we see no new spot.
 - The six ways we tried to join the measures in one score, with at most one false lead in the random pieces, reach from 26 to **38 of 120**. We needed 60. With so few, the blind words were not needed.
 - What fools it: corners where the two photos are up to 200 metres apart, so an old crater looks new; a later photo full of dust; a dust devil with its shadow; and slopes. For round two, each spot is lined up again on its own ground, and the list is longer.
+
+### Round two: failed
+
+- The same 120 known places, and 168 random pieces: number 156 did not line up, so number 169 took its place, as the rule says.
+- The right spot is now in the list in **84** of the 120 known places. One of them has no third photo that lines up.
+- Counted with one recipe, written before this count (`worlds/mars_score.py`, with limits that each drop 3 per cent of the known impacts), and with every spot of a random place called false: **42 of 120** with at most one false lead. The strongest spot in the random places looks like a real new spot. If it is one, the number is **58**. Both are below 60, and the words can only lower it. So the words were not needed.
+- **How many ways we tried:** about 75, to learn what works. With at most one false lead they go from 23 to 60. Two of them touch 60. We do not count them: they are the best of many, and their limits were set by hand on the same places. That is why the recipe is now fixed.
+- What fools it now: dark streaks that slid down a slope, dark patches of dust, a dust devil, and photos more than 300 metres apart on the ground.
+- Six known impacts can be seen in the photo and were not in the list. The list kept the 150 strongest spots, and in rough ground that is not enough.
+
+### Round three: written before the measurement
+
+It is the last one. One measurement, one count.
+
+1. **The list.** The program measures up to 800 small and 200 large spots in each piece, and keeps the 150 that stand out most from their own ground. Each spot may be lined up again by up to 80 pixels, and not 45.
+2. **The right spots** in the known places are marked by eye before any score is computed.
+3. **The score** is `worlds/mars_score.py`, as it is in the commit of this text. Four limits drop the spots weaker than 99 per cent of the known impacts, one limit at a time. A straight line through 21 measures scores the others. The limits and the line are learned again in each of the ten groups, from the other nine. The score is the mean of five ways to split.
+4. **The words.** Every marked spot in a known place, and the 20 strongest spots in the random places, go in one shuffled sheet, with no name, place, part or score. The words are committed before the key is opened.
+5. **The count.** The cut is the lowest score with at most one spot in the random places that did not get the word `new spot`. A known place is found when its marked spot is above the cut and got the word `new spot`. It needs 60 of 120.
+6. **A limit of this step:** we saw about 25 of the random spots with their number on them, in rounds one and two. A spot in a random place that gets the word `new spot` only counts as one if luz-0-maestro says the same, without knowing where it comes from. If not, it is false.
+7. If it fails, the search stays off and the closed part stays closed.
+
+The recipe changed once after the count of round two: each limit now drops 1 per cent, and not 3. We tried six settings on the measurements of round two and kept this one. With it, round two gives 57 with at most one false lead, and 60 with at most two, before any word. We do not count that as a pass: the setting was chosen after the count, and one lost word would undo it.
 
 ## What was not read
 

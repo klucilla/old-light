@@ -34,3 +34,21 @@ The limit of 90 arcseconds is 1.9 times the width of a star on the dnb plates. K
 - Ten stars are few
 
 The result is written here, whatever it is.
+
+## Result, 30 December 2026: no
+
+**The whole plate does not help, and the idea is not worth a rule.** Crowded places stay out of the daily search, and nothing was turned on.
+
+| Question | What came out |
+| --- | --- |
+| 1. How many would come back | 21 of the 75 stars. 14 of them have the neighbour at 45 arcseconds or more, 6 at 30 to 45, and only 1 closer |
+| 2. The known example | **2 of 10 Miras found, and the cut was 5** |
+| 3. The whole plate | On mc35408 a star is 14.5 arcseconds wide, and on the cutout 14.6. The ratio of 12 stars is 0.99, and the cut was 0.8 |
+
+- **The two that were found are the least crowded of the ten.** MW Her and AU Her have the neighbour at 88.5 and 89.3 arcseconds, just inside today's limit of 90. With the neighbour at 49 to 62 arcseconds, none of eight was found
+- **Why the others fail.** Six of the eight show no event at all. The large telescopes have fewer plates, and the rule asks for a run of odd ones. The plates that would complete it are those of the small telescopes, which are the ones left out here. For comparison, with today's rule and no neighbour the search finds 14 of its 17 known stars
+- **Why the whole plate does not help.** It has finer pixels, 1.07 against 1.44 arcseconds, but the image of the star on the glass is 14 times wider than that. The size comes from the telescope and the emulsion
+- **Which plate.** None of the plates that showed MW Her is of a large telescope, so we took the lightest one of a large telescope where Harvard measured that star, with 401 MB. We read only the part around the star, from the public copy and without the key. The measurement was made twice, with the same numbers
+- 67 Miras were tried to reach ten. They are in [crowded-known.csv](crowded-known.csv), and the widths in [crowded-widths.csv](crowded-widths.csv)
+
+If somebody comes back to this, the way is not a finer picture. It is to subtract the neighbour from the image, plate by plate, and that needs its own false alarm.

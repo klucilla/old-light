@@ -126,13 +126,13 @@ def width(a: np.ndarray, x: float, y: float, scale: float) -> float | None:
     for _ in range(3):  # to the middle of the image
         r = np.hypot(xx, yy)
         light = np.clip(box - np.median(box[(r > 32) & (r < 45)]), 0, None) * (r < 12)
-        if light.sum() <= 0:
+        if not light.sum() > 0:
             return None
         xx, yy = xx - (light * xx).sum() / light.sum(), yy - (light * yy).sum() / light.sum()
     r, step = np.hypot(xx, yy), max(scale, 0.75)
     sky, noise = np.median(box[(r > 32) & (r < 45)]), np.std(box[(r > 32) & (r < 45)])
     ring = [np.median(box[(r >= k * step) & (r < (k + 1) * step)]) - sky for k in range(int(30 / step))]
-    if ring[0] < 5 * noise:
+    if not ring[0] >= 5 * noise:
         return None
     k = next((k for k, v in enumerate(ring) if v < ring[0] / 2), 0)
     return 2 * step * (k - 0.5 + (ring[k - 1] - ring[0] / 2) / (ring[k - 1] - ring[k])) if k else None

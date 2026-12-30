@@ -1,7 +1,7 @@
 {
  "runs": [
   {
-   "at": "2026-12-30T16:40Z",
+   "at": "2026-12-30T16:51Z",
    "edition": "2026-10-18",
    "1 numbers": {
     "asked": 9,
@@ -34,11 +34,11 @@
    },
    "6 whole list": {
     "stars": 6695,
-    "seconds": 7.4
+    "seconds": 14.4
    }
   },
   {
-   "at": "2026-12-30T16:42Z",
+   "at": "2026-12-30T16:54Z",
    "edition": "2026-10-18",
    "1 numbers": {
     "asked": 9,
@@ -71,7 +71,7 @@
    },
    "6 whole list": {
     "stars": 6695,
-    "seconds": 11.0
+    "seconds": 6.7
    }
   }
  ]

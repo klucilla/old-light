@@ -56,5 +56,7 @@ The file `vsx_csv.dat.gz` of the AAVSO is not used. On 30 December it has 20 byt
 
 - **The one with another name** is Gaia DR3 6042418862581174016. VSX has two entries there, and the other one, ASASSN-V J161614.24-264315.5, is closer: 0.07 against 2.5 arcseconds. Our program takes the closest
 - **The night has 2,819 stars, and not 2,806.** 2,806 was the count of the trial, before the rule of the daily search. When the robot looked at that night, 7 stars went to the plates and 150 were left out for other reasons, so VSX had 2,662 of the 2,819. NASA has the same 2,662. That is the same count, and not yet the same stars one by one
+- **By number we compared only 9 stars.** The 366 and the 17 were compared by place and name
+- **A doubt between two kinds** is written `N|ZAND` in VSX and `N!ZAND` in NASA. The program puts the bar back. We saw this after the first two runs, so the proof was run twice again with the final program, and those are the runs in the file
 - **The mark of amplitude is `Y`,** and not `(` as the documentation says. The program takes any mark as an amplitude
 - **What was not proved:** the numbers of the whole night, star by star. That waits for Harvard or France

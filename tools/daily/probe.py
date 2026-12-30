@@ -10,6 +10,7 @@ import datetime as dt
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -235,6 +236,27 @@ def ctx():
     return ', '.join(said)
 
 
+def page(url, word):
+    """A small page of a service, with the word that it has when it works."""
+    def ask():
+        text = get(url, timeout=60, limit=200_000).decode('utf-8', 'replace')
+        if word not in text:
+            raise ValueError(f'without {word!r}: {text[:80]}')
+        return f'{word}, {len(text) / 1000:.1f} kB'
+    return ask
+
+
+def applause():
+    """One line of the plates of the fourth release. On 30 December 2026 the page of the service answered and the database did not."""
+    try:
+        text = get('https://www.plate-archive.org/tap/sync', {'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv', 'QUERY': 'SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate'}, timeout=120).decode('utf-8', 'replace')
+    except urllib.error.HTTPError as e:  # the reason is in the middle of a table
+        raise ValueError(f"HTTP {e.code}: {' '.join(re.sub(r'<[^>]+>', ' ', e.read(5000).decode('utf-8', 'replace')).split())[:150]}") from None
+    if not text.lstrip().startswith('plate_id'):
+        raise ValueError(' '.join(text.split())[:150])
+    return ' '.join(text.split())[:60]
+
+
 SITES = [
     [('TEPCat', 'TEPCat', tepcat)],
     [('Planets', 'NASA Exoplanet Archive', nasa)],
@@ -254,6 +276,9 @@ SITES = [
     [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
     [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
     [('Worlds', 'LROC releases', lroc)],
+    [('Next', 'ASAS-SN Sky Patrol V3', page('https://asassn-v3.ifa.hawaii.edu/v3/status', 'status'))],
+    [('Next', 'ALeRCE: Rubin by TAP', page('https://tap.alerce.online/tap/availability', 'true'))],
+    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true')), ('Next', 'APPLAUSE: the plates', applause)],
     [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
@@ -282,7 +307,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars'))] for site in SITES) if s]  # TEPCat and the CTX camera are not sources of ours yet, so their silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

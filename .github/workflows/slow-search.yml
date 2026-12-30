@@ -1,5 +1,5 @@
-# The search that may wait minutes for each photo: Asteroids, on the days when the archive of ZTF is slow. docs/daily-search.md.
-# daily.yml wakes it as the last thing it does, when it is due. It has up to two hours and one connection. While it works, daily.yml asks that archive for nothing.
+# The searches that may wait minutes for each photo: what stayed behind in Witness, and Asteroids. docs/daily-search.md.
+# daily.yml wakes it as the last thing it does, when one is due. Each has up to two hours, one goes after the other, and there is one connection. While it works, daily.yml asks that archive for nothing.
 # Everything here is public: the logs, and what a job keeps for the next one. So no photo is kept, and the program never says which piece of "Adopt" it measured.
 name: slow-search
 
@@ -36,7 +36,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.alone != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 140
+    timeout-minutes: 160 # two hours to search, and 20 minutes to measure the leads again
     permissions:
       contents: read
     strategy:
@@ -55,6 +55,12 @@ jobs:
           PROJECT: ${{ matrix.project }}
           BEGAN: ${{ needs.plan.outputs.began }}
         run: uv run --no-project python tools/daily/robot.py collect --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result" --now "$BEGAN"
+      - name: Measure each lead again, from new downloads
+        if: matrix.project != 'asteroids-search' # it measures twice by itself, with the patience that its photos ask for
+        env:
+          PROJECT: ${{ matrix.project }}
+          BEGAN: ${{ needs.plan.outputs.began }}
+        run: uv run --no-project python tools/daily/robot.py again --project "$PROJECT" --state ../state --result "$RUNNER_TEMP/result" --now "$BEGAN"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: search-${{ matrix.project }}

@@ -29,12 +29,21 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 - `--out`: ele deixa `search.json`.
 - Termina com **0** se procurou, **3** se hoje não havia nada novo para procurar, e outro número se não deu, com o motivo na última linha.
 - Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez. No máximo 2 conexões por site, com pausa.
-- **Asteroides tem um trabalho separado,** `slow-search.yml`, de até 2 horas e com uma conexão, porque uma foto pode levar minutos. O robô o acorda por último e não espera por ele. Em um dia em que ele mede alguma coisa, roda uma vez só. Enquanto nenhum pedaço tem cinco respostas, ele acorda junto com cada coleta, vê isso em segundos, sem pedir foto, e para. Se ele quebrar no meio, a próxima coleta o acorda de novo, e ele começa do zero. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
+- **O trabalho separado,** `slow-search.yml`, tem até 2 horas para cada busca, uma depois da outra e com uma conexão, porque uma foto pode levar minutos. Ele é de Asteroides e, desde 30/12/2026, também da fila da Testemunha. O robô o acorda por último e não espera por ele. Em um dia em que Asteroides mede alguma coisa, roda uma vez só. Enquanto nenhum pedaço tem cinco respostas, ele acorda junto com cada coleta, vê isso em segundos, sem pedir foto, e para. Se ele quebrar no meio, a próxima coleta o acorda de novo, e ele começa do zero. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
 - Falta de resposta de um site não conta como lugar procurado.
 - Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado.
 - Os testes não usam a internet.
 
 Quando a busca já acontece dentro do coletor de histórias, como na Testemunha, ele deixa o mesmo `search.json` em `--out`, e não precisa de `search.py`.
+
+**A Testemunha tem as duas** (ordem do dono, 30/12/2026). O coletor olha a noite que se abriu, em minutos. O que ficou para trás vai para uma fila, e a fila é do `search.py`, no trabalho separado. Para ela, o contrato tem quatro diferenças:
+
+- O robô também passa `--beside <pasta>`: as tabelas do coletor, só para ler. É dali que sai o que ficou para trás.
+- As duas somam no mesmo `searches/<dia>/witness.json`, com a mesma regra. A fila não escreve `data`: a noite já foi contada uma vez, e o robô recusaria o resto. Quem garante que nada conta duas vezes é a memória da própria fila.
+- Ela roda uma vez por dia, quando procurou alguma coisa. Com a fila vazia, termina com 3.
+- Cada uma mede de novo as suas pistas, no mesmo dia, com o próprio `--again`.
+
+**No máximo 2 conexões no IRSA, somando tudo:** o robô usa uma só. A Testemunha e a noite inteira são coletadas uma depois da outra, e nenhuma das duas enquanto o trabalho separado está no ar. A outra conexão é do PC do dono, quando há uma caçada rodando lá.
 
 **Medir de novo, do zero, no mesmo dia.** Logo depois da busca, o robô chama o mesmo programa outra vez para cada pista, com `--again <id da pista>` e os mesmos `--day`, `--state` e `--out`. Ele baixa tudo de novo, mede e deixa `again.json` em `--out`, com os mesmos nomes em `numbers`. Quem busca dentro do coletor, como a Testemunha, atende ao `--again` em `daily.py`. São até 8 minutos por pista e 20 no total. Se um site não responde, a pista fica com o motivo e o robô tenta de novo no dia seguinte. A segunda medida entra na pista, no campo `again`.
 

@@ -757,7 +757,7 @@ def order(some: list[dict]) -> list[dict]:
     return sorted(first.values(), key=lambda r: -float(r["signal"])) + [r for r in some if r not in first.values()]
 
 
-FIELDS = ["asteroid", "camera", "filter", "date", "file", "chip", "program", "when", "on_purpose", "reported", "answer", "why", "in_filter", "magnitude", "signal", "narrow", "away_as", "limit",
+FIELDS = ["role", "asteroid", "camera", "filter", "date", "file", "chip", "program", "when", "on_purpose", "reported", "answer", "why", "in_filter", "magnitude", "signal", "narrow", "away_as", "limit",
           "empty", "false", "highest_empty", "fakes", "fakes_back", "fake_signal", "lost", "same_back", "same_signal", "stars_15", "stars_6", "map_as", "map_stars", "fwhm_as", "fwhm_archive", "scale", "zero", "zero_archive", "catalogue_to", "needs",
           "other_photo", "signal_there", "silent", "megabytes"]  # fmt: skip
 
@@ -786,10 +786,17 @@ def answer() -> None:
     if one != two:
         raise SystemExit(f"the two runs are not equal: {[k for k in one if one[k] != two.get(k)]}")
     rows = sorted(one.values(), key=lambda r: (r["asteroid"], r["date"], r["filter"]))
-    ssois.write(HUNTS / "2026-12-ssois-answers.csv", FIELDS, [{f: r.get(f, "") for f in FIELDS} for r in rows])
+    for r in rows:
+        r["role"] = "check" if r["on_purpose"] or r["reported"] else "answer"
+    with open(HUNTS / "2026-12-ssois-trial.csv", encoding="utf8") as f:
+        trial = [r | {"role": "trial", "answer": "not asked"} for r in csv.DictReader(f)]
+    both = {(r["file"], r["chip"]) for r in rows} & {(r["file"], r["chip"]) for r in trial}
+    if both:
+        raise SystemExit(f"a photo of the trial is among the answers: {both}")
+    ssois.write(HUNTS / "2026-12-ssois-answers.csv", FIELDS, [{f: r.get(f, "") for f in FIELDS} for r in rows + trial])
     groups: dict = {}
     for r in rows:
-        groups.setdefault((r["asteroid"], r["camera"], "check" if r["on_purpose"] or r["reported"] else "answer"), []).append(r)
+        groups.setdefault((r["asteroid"], r["camera"], r["role"]), []).append(r)
     for (a, c, k), x in groups.items():
         print(a, "|", c, "|", k, "|", together(x), "|", {v: sum(r["answer"] == v for r in x) for v in ("saw it", "should have seen it and did not", "cannot tell")})
     e, f = sum(int(r.get("empty") or 0) for r in rows), sum(int(r.get("false") or 0) for r in rows)

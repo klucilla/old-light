@@ -268,7 +268,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0]] for site in SITES) if s]
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] != 'TEPCat')] for site in SITES) if s]  # TEPCat is not a source of ours yet, so its silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

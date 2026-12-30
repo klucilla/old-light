@@ -6,6 +6,7 @@ It has no code. The program is in [tools/diary](https://github.com/klucilla/old-
 - `changes/<year>-<month>.csv`: what changed, one line per cell. `since` is the day of the copy before.
 - `nasa.csv`, `exoplanet-eu.csv` and `open-exoplanet-catalogue.csv`: the last good copy, only with the columns that we compare, and without the date of each row.
 - `last-read.json`: the day each catalog was read for the last time.
+- `tepcat.md`: one line a day until 5 January 2027. Does the server of TEPCat, a list that we would like to read, answer from inside GitHub?
 
 A change here is a change in a catalog, not an error and not a finding.
 

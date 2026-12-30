@@ -219,6 +219,7 @@ def test_the_other_test_asks_its_own_and_keeps_no_measurement_from_before(server
     monkeypatch.setattr(server, "text", text)
     atlas.south(tmp_path / "out", KEY)
     assert len(server.asked) == 12 and not server.tasks and [f.name for f in (tmp_path / "out").iterdir()] == ["south.csv"]
+    assert max(a["mjd_max"] for a in server.asked) == atlas.LAST and all(atlas.LAST - t >= 9 and dec < -30 for _, dec, t in atlas.SOUTH.values())
     assert {a["use_reduced"] for a in server.asked if "ZTF" in a["comment"]} == {True}
     body = (tmp_path / "out" / "south.csv").read_text()
     rows = {r["name"]: r for r in csv.DictReader(io.StringIO(body))}

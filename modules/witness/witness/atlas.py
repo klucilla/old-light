@@ -52,9 +52,12 @@ PHOTOS, GAP, ZEROS, CONTROLS, AFTER = 3, 0.15, 4, 10, 2
 EARLY, BEFORE_RECORD = 10.0, 0.05
 
 # The test for docs/after-ztf.md, chosen on 30 December 2026 before any request. The supernovas are the six southernmost, below -30 degrees, that the
-# public list of the ASAS-SN Sky Patrol V3 had with a kind, magnitude 19 or brighter at the discovery, and a discoverer that is not ATLAS: place, MJD of the discovery.
+# public list of the ASAS-SN Sky Patrol V3 had with a kind, magnitude 19 or brighter at the discovery, a discoverer that is not ATLAS, and 9 days or more between the discovery and LAST: place, MJD of the discovery.
+# Changed still before any request: AT 2026aqny left, because only 4 days had passed since its discovery, and the next one of the list, AT 2026alxu, came in.
+LAST = 61404.5  # no request ends later than this, 30 December 2026 at 12:00 UTC, so it is the same request on any day
 SOUTH = {"AT 2026amms": (178.85198, -50.3021, 61381.0600), "AT 2026apjr": (199.16841, -45.89874, 61395.0700), "AT 2026amyp": (338.55993, -41.23468, 61385.4488),
-         "AT 2026aqny": (183.37476, -36.14236, 61400.7362), "SN 2026alzj": (183.89546, -35.62976, 61379.0600), "SN 2026albk": (48.11613, -35.59054, 61373.4739)}
+         "SN 2026alzj": (183.89546, -35.62976, 61379.0600), "SN 2026albk": (48.11613, -35.59054, 61373.4739),
+         "AT 2026alxu": (45.22804, -32.59123, 61379.4822)}
 # The six stars of 28 December that ZTF saw changing and ASAS-SN measured in the same hours: place, MJD of the alert, change in magnitudes, below zero is brighter.
 CHANGED = {"ZTF18acmrfpz": (108.22270, -4.15901, 61402.37863, -0.91), "ZTF18achctoi": (91.14692, 21.75444, 61402.35134, 0.51), "ZTF18adaihgh": (115.97013, -17.78472, 61402.37720, -0.47),
            "ZTF18adawpem": (115.40832, -24.70973, 61402.37672, 0.43), "ZTF19aadledt": (120.67524, -9.42887, 61402.44183, 0.32), "ZTF19aakqkjr": (120.38129, -22.04411, 61402.37672, -0.32)}
@@ -81,9 +84,9 @@ def wanted_south() -> dict[Request, dict]:
     """The supernovas on the difference photos. The stars on the photos themselves, because ATLAS changed its reference photos on 17 December 2026."""
     out = {}
     for name, (ra, dec, when) in SOUTH.items():
-        out[name, "south"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 30, 5), "mjd_max": round(when + 10, 5), "use_reduced": False}
+        out[name, "south"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 30, 5), "mjd_max": round(min(when + 10, LAST), 5), "use_reduced": False}
     for name, (ra, dec, when, _) in CHANGED.items():
-        out[name, "star"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 60, 5), "mjd_max": round(when + 5, 5), "use_reduced": True}
+        out[name, "star"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 60, 5), "mjd_max": round(min(when + 5, LAST), 5), "use_reduced": True}
     return {r: w | {"send_email": False, "comment": f"old-light after-ztf {r[0]} {r[1]}"} for r, w in out.items()}
 
 

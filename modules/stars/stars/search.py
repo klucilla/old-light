@@ -8,6 +8,7 @@ Ends with 0 (it searched), 3 (nothing new to search) or 1 (the last line says wh
 """
 import argparse
 import datetime as dt
+import http.client
 import json
 import math
 import re
@@ -131,7 +132,7 @@ def listed(stars: list[dict]) -> dict[str, dict]:
                     found = vsx(daily.edition(text) if base == daily.SPARE else text, len(part))
                     day = daily.edition_of(text)
                 break
-            except (OSError, LookupError):  # one that failed is not asked again in this run
+            except (OSError, LookupError, http.client.HTTPException):  # one that failed is not asked again in this run
                 copies.pop(0)
                 if not copies:
                     raise

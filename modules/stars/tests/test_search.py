@@ -1,5 +1,6 @@
 """The daily search, without the internet: every answer here is small and made up in the form the real ones have."""
 import datetime as dt
+import http.client
 import io
 import json
 import re
@@ -96,6 +97,7 @@ def nasa_text(*rows, said=None):
 
 TCRB = ("        10602", "T CrB", "239.87567", "25.92017", "NR+ELL", "    2.0", "V", "null", "   10.8", "V", "227.6")
 MIRA = ("            7", "X Mir", "359.99990", "1.00000", "M", "    8.0", "V", "null", "   15.0", "V", "300")
+DOUBT = ("            9", "Z Dou", "3.00000", "1.00000", "N!ZAND", "    8.0", "V", "null", "   15.0", "V", "null")
 SMALL = ("            8", "Y Sma", "2.00000", "1.00000", "EA", "   12.0", "V", "(", "    0.5", "V", "null")
 PAGE = b"<p>The AAVSOVSX database table was last updated on <b>18 October\n 2026</b>."
 
@@ -147,6 +149,30 @@ def test_an_old_table_of_nasa_or_one_without_a_day_is_refused(from_nasa, page):
     with pytest.raises((OSError, LookupError)):
         search.listed([{"oid": "a", "ra": 0.0, "dec": 1.0}])
     assert daily.NASA not in from_nasa["asked"]
+
+
+def test_a_connection_cut_in_the_middle_goes_to_the_next_copy(from_nasa, monkeypatch):
+    def cut(url, body):
+        if url == daily.SPARE:
+            return dated(answer(5))
+        raise http.client.IncompleteRead(b"x")
+
+    monkeypatch.setattr(search, "post", cut)
+    stars = [{"oid": str(i), "ra": 2.0, "dec": 1.0} for i in range(5)]
+    assert len(search.listed(stars)) == 5 and {s["copy"] for s in stars} == {daily.NASA}
+
+    class Cut(io.BytesIO):
+        def read(self, *_):
+            raise http.client.IncompleteRead(b"x")
+
+    monkeypatch.setattr(daily.urllib.request, "urlopen", lambda request, timeout: Cut() if request.data else io.BytesIO(PAGE))
+    assert list(search.listed(stars)) == ["1"] and {s["copy"] for s in stars} == {daily.SPARE}
+
+
+def test_a_doubt_between_two_kinds_reads_as_in_vsx(from_nasa):
+    from_nasa["text"] = nasa_text(TCRB, DOUBT)
+    assert search.listed([{"oid": "a", "ra": 3.0, "dec": 1.0}])["a"]["type"] == "N|ZAND"
+    assert ("Z Dou", "nova") in [(s["name"], s["family"]) for s in daily.variables()]
 
 
 def test_the_known_variables_can_come_from_nasa(from_nasa):

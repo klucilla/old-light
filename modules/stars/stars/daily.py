@@ -8,6 +8,7 @@ not search for anything new. Ends with 0 (a story in --out), 3 (nothing good tod
 import argparse
 import datetime as dt
 import gzip
+import http.client
 import io
 import json
 import re
@@ -124,7 +125,7 @@ def variables() -> list[dict]:
                 return chosen(nasa("max_mag < 13.5 AND min_mag > 14 AND variability_flag = 0", timeout=75))
             text = get(base, ask, timeout=75, tries=1).decode("utf-8", "replace")
             return known(edition(text) if base == SPARE else text)
-        except (OSError, LookupError):
+        except (OSError, LookupError, http.client.HTTPException):
             if base == SPARE:
                 raise
 
@@ -158,8 +159,11 @@ COLUMNS = {"OID": "source_number", "Name": "name", "RAJ2000": "ra", "DEJ2000": "
 def nasa(where: str, timeout: float = 150) -> list[dict]:
     """Lines of VSX in the copy of NASA, with the names that VizieR gives to the columns. An answer that is short, cut or empty is an error."""
     body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "text/plain", "QUERY": f"SELECT {', '.join(COLUMNS.values())} FROM aavsovsx WHERE {where}"}).encode()
-    with urllib.request.urlopen(urllib.request.Request(NASA, body, {"User-Agent": AGENT}), timeout=timeout) as r:
-        text = r.read().decode("utf-8", "replace")
+    try:
+        with urllib.request.urlopen(urllib.request.Request(NASA, body, {"User-Agent": AGENT}), timeout=timeout) as r:
+            text = r.read().decode("utf-8", "replace")
+    except http.client.HTTPException as e:
+        raise OSError("the answer of the copy of NASA was cut") from e
     time.sleep(1)
     lines = text.splitlines()
     said = re.search(r"^Number of rows:\s*(\d+)\s*$", text, re.M)
@@ -168,7 +172,8 @@ def nasa(where: str, timeout: float = 150) -> list[dict]:
     rows = [[c.strip() for c in line.split("|")] for line in text.split("\n\n")[0].splitlines()[1:]]
     if not rows or len(rows) != int(said[1]) or any(len(r) != len(COLUMNS) or not r[0].isdigit() for r in rows):
         raise LookupError("the copy of NASA sent fewer stars than it says")
-    return [{k: "" if v == "null" else v for k, v in zip(COLUMNS, r)} for r in rows]
+    rows = [{k: "" if v == "null" else v for k, v in zip(COLUMNS, r)} for r in rows]
+    return [r | {"Type": r["Type"].replace("!", "|")} for r in rows]  # VSX writes a doubt between two kinds with a bar, and NASA changes it
 
 
 def known(text: str) -> list[dict]:

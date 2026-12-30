@@ -1,0 +1,90 @@
+"""The short account of APPLAUSE, with an invented server. Without the internet."""
+import csv
+import io
+import re
+import urllib.error
+import urllib.parse
+from collections import Counter
+
+import pytest
+
+from stars import applause
+
+KEY = "a1" * 20
+STARS = [{"id": "1", "ra": 239.87567, "dec": 25.92017}, {"id": "2", "ra": 10.0, "dec": -75.0}]
+
+
+def test_the_pixels_are_those_of_healpix():  # the numbers come from astropy-healpix, which agreed on 42,000 places
+    for ra, dec, want in ((239.87567, 25.92017, 2219368), (10.0, -75.0, 8522778), (200.0, 80.0, 3125691), (359.9999, 0.0, 4805973)):
+        assert applause.pixel(ra, dec) == want and want in applause.pixels({"ra": ra, "dec": dec})
+
+
+@pytest.fixture
+def server(monkeypatch):
+    asked = []
+    where = {applause.pixel(s["ra"], s["dec"]): s for s in STARS}
+    plates = {7: ("1", "", 1.1), 8: ("2", "", 1.1), 9: ("1", "", 1.15), 10: ("1", "UBK 7", 1.1)}
+
+    def answer(request, timeout):
+        assert KEY not in request.full_url and request.get_header("Authorization") == f"Token {KEY}"
+        sql = urllib.parse.parse_qs(request.data.decode())["QUERY"][0]
+        asked.append(sql)
+        ids = [int(p) for p in re.findall(r"\d+", sql.split("plate_id IN")[-1])]
+        if "source_calib" in sql:
+            s = STARS[0]
+            text = "plate_id,ra_icrs,dec_icrs\n" + "".join(f"{p},{s['ra']},{s['dec']}\n" for p in (7, 8, 10)) + f"9,{s['ra'] + 0.01},{s['dec']}\n"
+        elif "solution_healpix" in sql:
+            text = "plate_id,healpix1024\n" + "".join(f"{p},{h}\n" for h in where if str(h) in sql for p in plates)
+        elif ".plate " in sql:
+            text = "plate_id,archive_id,numexp,method_code,prism,grating,observatory,telescope\n" + "".join(f"{p},1,{plates[p][0]},1,{plates[p][1]},,Bamberg,T\n" for p in ids)
+        elif ".exposure " in sql:
+            text = "plate_id,year_mid\n" + "".join(f"{p},19{p + 30}.5\n" for p in ids)
+        else:
+            text = "plate_id,color_term,faint_limit\n" + "".join(f"{p},{plates[p][2]},14.5\n" for p in ids)
+        return io.BytesIO(text.encode())
+
+    monkeypatch.setattr(applause, "PAUSE", 0)
+    monkeypatch.setattr(applause.urllib.request, "urlopen", answer)
+    return asked
+
+
+def test_the_account_counts_plates_and_asks_for_no_brightness(server, tmp_path):
+    said = applause.account(tmp_path, KEY, STARS)
+    assert not any(re.search(r"mag\b|_mag|natmag|bpmag|rpmag|\*", q) for q in server)
+    rows = {r["gaia_dr4"]: r for r in csv.DictReader((tmp_path / "stars.csv").open())}
+    assert (rows["1"]["over"], rows["1"]["seen"], rows["1"]["usable"]) == ("4", "3", "1")  # one is 32 arcseconds away, one has two exposures, one has a prism
+    assert (rows["2"]["over"], rows["2"]["seen"], rows["2"]["first"]) == ("4", "0", "") and "1 of 2 stars were measured" in said
+    before = len(server)
+    assert applause.account(tmp_path, KEY, STARS) == said and len(server) == before  # what came is not asked again
+    assert not any(KEY in f.read_text() for f in tmp_path.iterdir())
+
+
+def test_a_database_with_no_free_connection_stops_it_at_once(server, tmp_path, monkeypatch):
+    calls = []
+
+    def full(request, timeout):
+        calls.append(1)
+        raise urllib.error.HTTPError(request.full_url, 400, "x", {}, io.BytesIO(f"remaining connection slots are reserved {KEY}".encode()))
+
+    monkeypatch.setattr(applause.urllib.request, "urlopen", full)
+    with pytest.raises(applause.Stop, match="no free connection") as e:
+        applause.account(tmp_path, KEY, STARS)
+    assert len(calls) == 1 and KEY not in str(e.value) and not list(tmp_path.iterdir())
+
+
+def test_an_answer_that_looks_cut_is_not_kept(tmp_path, monkeypatch):
+    monkeypatch.setattr(applause, "PAUSE", 0)
+    for text in ("plate_id,ra_icrs,dec_icrs\n" + "1,2,3\n" * 2000, "plate_id,ra_icrs,dec_icrs\n1,2", "<html>"):
+        monkeypatch.setattr(applause.urllib.request, "urlopen", lambda *_, text=text, **__: io.BytesIO(text.encode()))
+        with pytest.raises(applause.Stop):
+            applause.account(tmp_path, KEY, STARS)
+    assert not list(tmp_path.iterdir())
+
+
+def test_the_range_of_the_colour_term():
+    assert applause.span(Counter({1.1: 100, 1.15: 40, 1.2: 9, 1.25: 50, 1.05: 10, 0.6: 80})) == (1.025, 1.175)
+    assert applause.span(Counter()) is None
+
+
+def test_the_list_is_that_of_hunt_1():
+    assert len(applause.listed()) == 477

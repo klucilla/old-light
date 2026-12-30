@@ -1,6 +1,8 @@
 # The same stars on the plates of other observatories: APPLAUSE
 
-DRAFT of 30 December 2026. **Not the rule yet:** the first table is empty because the database of APPLAUSE was full all day. No brightness of any star was asked for. The rule is what is committed with the table filled in, before any curve is opened.
+Written on 30 December 2026. **No brightness of any star was asked for yet.** The database of APPLAUSE had no free connection all day, so three lines of the first table are still open. `stars/applause.py account` fills them, on GitHub, and it only counts plates. The limits below do not wait for it, and the one number that does has its recipe written here. No curve is opened before those lines are filled and committed.
+
+If the database does not come back until the end of 5 January 2027, the source stays as "tried", and the work goes on without it.
 
 [APPLAUSE](https://www.plate-archive.org/) keeps the plates of Hamburg, Bamberg, Potsdam, Tautenburg, Tartu and the Vatican, with every star on them already measured. Hunt 1 looked at 477 stars on the plates of Harvard. **Did one of them flare up or vanish on a plate that Harvard does not have?**
 
@@ -11,10 +13,10 @@ A lead is a **clue found by a robot, not checked by anybody**. It touches neithe
 | Question | Answer |
 | --- | --- |
 | What the service gives | Ready measurements, one line for each star on each plate, 4.0 billion in all. Also which plates cover a place, and how faint each plate goes, so a missing star can be told from a plate that never looked. No photo is needed for the curve |
-| Account, cost | None. The data are released under [CC0](https://www.plate-archive.org/cms/project/disclaimer/) |
-| How many of the 477 have measurements | TO FILL |
-| Which years, which observatories | TO FILL |
-| Weight and time for each star | TO FILL |
+| Account, cost | The questions work with no account. The project uses a free one, whose key is a secret of the repository. No cost. The data are released under [CC0](https://www.plate-archive.org/cms/project/disclaimer/) |
+| How many of the 477 have measurements | Open |
+| Which years, which observatories | Open |
+| Weight and time for each star | Open |
 
 ## What the known answer favours
 
@@ -32,8 +34,8 @@ An explosion or a disappearance, on **more than one plate**, that the plates of 
 
 1. **One exposure only.** Plates with more than one, with a prism or a grating, or without a solved position and brightness are out.
 2. **One plate, one point.** Several scans or several runs of the same plate count once, with the median.
-3. The measurement is matched to this star, by the number of Gaia or within 3 arcseconds. `model_prediction` is 0.8 or more, it is not in the outer ring of the plate (`annular_bin` 9), and SExtractor does not say that it is blended, cut or damaged.
-4. **Colour.** Each plate sees colours its own way. We use the difference between the measured brightness and the one that Gaia predicts for that plate (`natmag` less `cat_natmag`). [A paper of 2026](https://arxiv.org/abs/2601.06859) says that some colour terms of this release are wrong, so a plate whose term is outside the range of blue and photographic plates is out. The range is written here before any curve: TO FILL
+3. The measurement is matched to this star, by the number of Gaia or within 3 arcseconds. `model_prediction` is 0.8 or more, it is not in the outer ring of the plate (`annular_bin` 9), and SExtractor does not say that it is blended, cut or damaged. A measurement below the limit of its own plate (`phot_range_flags` 2) does not count.
+4. **Colour.** Each plate sees colours its own way. We use the difference between the measured brightness and the one that Gaia predicts for that plate (`natmag` less `cat_natmag`). [A paper of 2026](https://arxiv.org/abs/2601.06859) says that some colour terms of this release are wrong, so a plate whose term is unusual is out. **How the range is made, from the plates and with no star:** count the usable plates in steps of 0.05 of the term, take the step with most plates, and go to each side while a step still has a tenth of them. The range goes here before any curve: open
 5. **Different observatories.** Each telescope is moved to agree with the others on what is usual for this star, as hunt 1 does with each camera. A telescope with fewer than 5 good points of the star is not used.
 6. **A close neighbour.** Hunt 1 already left out stars with another one within 90 arcseconds, unless 2 magnitudes fainter. The same here.
 7. **A missing star** only counts when the plate covers the place, is not in its outer ring there, nothing at all was measured within 10 arcseconds, and the plate goes 1 magnitude deeper than the fade that is claimed. Hunt 1 asked for half a magnitude. Here the limit is one number for the whole plate, so it asks for more.
@@ -73,7 +75,7 @@ The same cuts are also tested with events planted in the ordinary stars, to say 
 
 All of these: the answer key passes, the false alarm is inside the limit, two separate runs with the files read again from the disk give the same leads, and the service answers to GitHub. If one fails, the source stays off, with the reason in `sources.csv`.
 
-At most 2 connections, with a pause between questions.
+The questions go out from GitHub only, with the key of the project, which is in no file and no log. One connection, small questions, and a pause between them. When the database has no free connection the program stops, and the next try is 30 minutes later or more.
 
 ## Sources
 

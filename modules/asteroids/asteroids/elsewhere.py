@@ -98,7 +98,8 @@ def fetch(line: dict) -> list[Path]:
     """The photo, and its mask when that is another file."""
     if here_already(line):
         return names(line)
-    folder, row = CUTS / slug(line["asteroid"]), listed(line)
+    folder = CUTS / slug(line["asteroid"])
+    row = {"Image": f"{line['file']} {line['md5']}"} if "md5" in line else listed(line)
     if line["camera"] == "DECam":
         md5 = row["Image"].split()[1]
         chips = json.loads((WORK / f"noirlab/{md5}.json").read_text(encoding="utf8"))[1:]
@@ -149,7 +150,7 @@ def number(text) -> float:
         return math.nan
 
 
-def sources(ra: float, dec: float, radius: float, when: float) -> dict:
+def sources(ra: float, dec: float, radius: float, when: float, deeper=False) -> dict:
     """Fixed sources in a circle (degrees): Gaia moved to the date, Pan-STARRS and the NOIRLab catalogue."""
     key = f"{ra:.3f}{dec:+.3f}-{radius:.2f}"
     gaia = table(kept(f"stars/gaia-{key}.csv", lambda: good(ask("https://gea.esac.esa.int/tap-server/tap/sync", {
@@ -165,7 +166,7 @@ def sources(ra: float, dec: float, radius: float, when: float) -> dict:
             "columns": "[raMean,decMean,nDetections,gMeanPSFMag,rMeanPSFMag,iMeanPSFMag,zMeanPSFMag]"})))  # fmt: skip
         fixed["Pan-STARRS"] = np.array([[float(r["raMean"]), float(r["decMean"]), *(number(r[f"{b}MeanPSFMag"]) for b in "griz")] for r in table(text)]).reshape(-1, 6)
     nsc = WORK / f"stars/nsc-{key}.csv"
-    if dec <= -30 and ASK_NSC and not nsc.exists():
+    if (dec <= -30 or deeper) and ASK_NSC and not nsc.exists():
         try:
             kept(f"stars/nsc-{key}.csv", lambda: good(once("https://datalab.noirlab.edu/tap/sync", {
                 "REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv",
@@ -400,9 +401,21 @@ class Photo:
         return float(h["L1ZP"]) if h.get("L1ZP") else math.nan
 
 
-def stars_of(ph: Photo) -> dict:
+def stars_of(ph: Photo, deeper=False) -> dict:
     middle = ph.wcs.all_pix2world([[ph.shape[1] / 2, ph.shape[0] / 2]], 0)[0]
-    return sources(float(middle[0]), float(middle[1]), round(math.hypot(*ph.shape) / 2 * ph.pixel / 3600 + 0.01, 2), ph.t)
+    return sources(float(middle[0]), float(middle[1]), round(math.hypot(*ph.shape) / 2 * ph.pixel / 3600 + 0.01, 2), ph.t, deeper)
+
+
+def depth(stars: dict, band: str) -> float:
+    """How deep the catalogues go for a photo of this band. A redder band serves too: a star is hardly ever fainter there, so one that the photo shows is in it."""
+    return max([reach(c, b) for c in stars["fixed"].values() for b in "griz"["griz".index(band) :]], default=-math.inf)
+
+
+def lacks(line: dict, stars: dict) -> bool:
+    """The catalogues do not go deep enough for this asteroid. Known from the prediction and the catalogues, before any measure."""
+    band = BAND[line["filter"]]
+    there = path(line["asteroid"], line["site"], [mjd(line["date"]) + 2400000.5])[0]
+    return depth(stars, band) < there["V"] + COLOUR[band] + DEEPER
 
 
 def sky(a: np.ndarray, box=64) -> np.ndarray:
@@ -625,7 +638,7 @@ def measure(line: dict, target=True) -> dict:
     for name, signal in (("stars_15", 15), ("stars_6", 6)):
         out[name] = like_stars(still, places[:FAKES], dots, signal)["back"] if len(dots) >= FEWEST else ""
     band = BAND[line["filter"]]
-    deep = max([reach(c, band) for c in stars["fixed"].values()], default=-math.inf)
+    deep = depth(stars, band)
     needs = there["V"] + COLOUR[band] + DEEPER
     out |= {"empty": len(places), "false": false, "highest_empty": f"{max([s['signal'] for s in seen], default=math.nan):.2f}", "fakes": len(back), "fakes_back": came,
             "fake_signal": f"{np.median([s.get('signal', math.nan) for s in back]):.2f}" if back else "",
@@ -652,7 +665,7 @@ def limit(look: Look, p) -> float:
 def another(line: dict, look: Look, there: dict, here: float) -> tuple[str, float]:
     """Another photo of the same field, without the asteroid: its file, and the signal it has at the same place. The rule says when we need it."""
     best = ("", math.nan)
-    others = [x for x in lines() if (x["asteroid"], x["camera"], x["filter"]) == (line["asteroid"], line["camera"], line["filter"]) and x["file"] and x["file"] != line["file"]]
+    others = [x for x in lines() if x["file"] and alike(x, line)]
     for x in sorted(others + extra(line), key=lambda x: -abs(mjd(x["date"]) - mjd(line["date"]))):
         if not here_already(x):
             continue
@@ -671,7 +684,7 @@ def another(line: dict, look: Look, there: dict, here: float) -> tuple[str, floa
                 continue
             again = Look(ph, stars, there, line)
             q = ph.at(there["ra"], there["dec"], True)[0]
-            if not ph.whole(q, ph.fwhm) or limit(again, q) < here - 0.3:
+            if not ph.whole(q, ph.fwhm) or limit(again, q) < here - (0.3 if x["filter"] == line["filter"] else 0):
                 continue
         except (RuntimeError, StopIteration, LookupError):
             continue
@@ -689,7 +702,83 @@ def extra(line: dict) -> list[dict]:
     if not file.exists():
         return []
     with open(file, encoding="utf8") as f:
-        return [x for x in csv.DictReader(f) if (x["asteroid"], x["camera"], x["filter"]) == (line["asteroid"], line["camera"], line["filter"])]
+        return [x for x in csv.DictReader(f) if alike(x, line)]
+
+
+SERVES = {"GRI": ("GRI", "r")}  # nobody repeated these fields in GRI, and r is in the middle of it
+
+
+def alike(x: dict, line: dict) -> bool:
+    """The same asteroid and camera, another photo, and a filter that serves."""
+    return (x["asteroid"], x["camera"]) == (line["asteroid"], line["camera"]) and x["file"] != line["file"] and x["filter"] in SERVES.get(line["filter"], (line["filter"],))
+
+
+SECOND = ["asteroid", "camera", "filter", "date", "exposure_s", "site", "file", "chip", "limit", "program", "md5", "serves"]
+
+
+def serves(line: dict, x: dict) -> bool:
+    """Before any measure: this other photo has the place of the asteroid in it, away from the side, and the asteroid is 10 arcseconds or more from there."""
+    then, there = (path(line["asteroid"], line["site"], [mjd(y["date"]) + 2400000.5])[0] for y in (x, line))
+    if math.hypot((then["ra"] - there["ra"]) * math.cos(math.radians(there["dec"])), then["dec"] - there["dec"]) * 3600 < FAR:
+        return False
+    p = Photo(x).raw(there["ra"], there["dec"])[0]
+    return bool(np.isfinite(p).all()) and Photo(x).edge(p) >= ssois.EDGE
+
+
+def second_photos() -> None:
+    """For each photo whose catalogue is too shallow and that has no other in hand: the first two of the archive, the nearest pointing first, that cover the place and go as deep (up to 0.3 magnitude) by their headers."""
+    done = []
+    every = [x for x in lines() if x["file"] and here_already(x)]
+    for line in [r for r in lines() if r["enters"]]:
+        if not lacks(line, stars_of(Photo(line))):
+            continue
+        there = path(line["asteroid"], line["site"], [mjd(line["date"]) + 2400000.5])[0]
+        ours = float(line["limit"])
+        if any(alike(x, line) and float(x["limit"] or 0) >= ours - 0.3 and serves(line, x) for x in every + done):
+            continue
+        got = []
+        for x in candidates(line, there):
+            if x["limit"] and float(x["limit"]) >= ours - 0.3:
+                got.append({"filter": line["filter"]} | x | {k: line[k] for k in ("asteroid", "camera", "site")} | {"serves": line["file"]})
+            if len(got) == 2:
+                break
+        done += got
+        print(line["asteroid"], line["camera"], line["filter"], line["date"], "limit", line["limit"], "->", [(x["file"], x["chip"], x["limit"]) for x in got], flush=True)
+        ssois.write(HUNTS / "2026-12-ssois-fields.csv", SECOND, done)
+
+
+def candidates(line: dict, there: dict):
+    where = {"ra": there["ra"], "dec": there["dec"]}
+    night = mjd(line["date"])
+    if line["camera"] == "DECam":
+        ra, dec, wide = where["ra"], where["dec"], 1.1 / math.cos(math.radians(where["dec"]))
+        text = kept(f"fields/{slug(line['file'])}.json", lambda: ask(f"{NOIRLAB}/adv_search/find/?limit=1000", send={
+            "outfields": ["md5sum", "archive_filename", "ifilter", "exposure", "ra_center", "dec_center", "release_date", "dateobs_min"],
+            "search": [["instrument", "decam"], ["proc_type", "instcal"], ["prod_type", "image"], ["ifilter", line["filter"] + " DECam", "contains"],
+                       ["ra_center", ra - wide, ra + wide], ["dec_center", dec - 1.1, dec + 1.1], ["exposure", 60, 500]]}))  # fmt: skip
+        found = [x for x in json.loads(text)[1:] if re.search(r"_ooi_\w+_v\d\.fits", x["archive_filename"]) and x["release_date"][:10] <= ssois.TODAY and not x["archive_filename"].endswith(line["file"])]
+        found = [x for x in found if float(x["exposure"]) >= 0.6 * float(line["exposure_s"])]
+        found.sort(key=lambda x: (math.hypot((x["ra_center"] - ra) * math.cos(math.radians(dec)), x["dec_center"] - dec), x["archive_filename"]))
+        for x in found[:12]:
+            head = ssois.decam({"Image": f"{Path(x['archive_filename']).name} {x['md5sum']}", "Telescope/Instrument": "CTIO-4m/DECam"}, where)
+            if head.get("edge", -1) >= ssois.EDGE + 5 and "depth" in head:
+                middle = np.datetime64(head["start"][:19]) + np.timedelta64(int(head["exposure"] / 2), "s")
+                yield {"date": str(middle), "exposure_s": head["exposure"], "file": head["file"], "chip": head["chip"], "limit": f"{head['depth']:.1f}", "program": head["program"], "md5": x["md5sum"]}
+        return
+    seconds, names = float(line["exposure_s"]), SERVES.get(line["filter"], (line["filter"],))
+    wanted = " or ".join(f"(p.energy_bandpassName like '{n if n != 'GRI' else 'gri'}.%' and p.time_exposure >= {seconds * (0.6 if n == line['filter'] else 1):.0f})" for n in names)
+    query = ("select o.observationID, p.time_bounds_lower, p.time_exposure, p.dataRelease, o.proposal_id, p.energy_bandpassName from caom2.Observation o join caom2.Plane p on o.obsID=p.obsID "
+             f"where o.collection='CFHT' and p.calibrationLevel=2 and ({wanted}) and INTERSECTS(CIRCLE('ICRS',{where['ra']:.5f},{where['dec']:.5f},0.01), p.position_bounds)=1")  # fmt: skip
+    text = kept(f"fields/{slug(line['file'])}.tsv", lambda: ask(ssois.CADC, {"LANG": "ADQL", "FORMAT": "tsv", "QUERY": query}))
+    rows = [x.split("\t") for x in text.splitlines()[1:] if x.strip()]
+    for n, low, _, public, program, band in sorted(rows, key=lambda x: (-round(float(x[2]), -1), abs(float(x[1]) - night), x[0])):  # the longest first
+        if public[:10] > ssois.TODAY or abs(float(low) - night) < 0.01:
+            continue
+        head = ssois.megacam({"Image": f"{n}p", "Image_target": ""}, where)
+        if head.get("edge", -1) >= ssois.EDGE + 5:
+            middle = np.datetime64("1858-11-17T00:00:00") + np.timedelta64(int(round((head["low"] + head["exposure"] / 2 / 86400) * 86400)), "s")
+            yield {"date": str(middle), "exposure_s": head["exposure"], "file": head["file"], "chip": head["chip"], "limit": line["limit"], "program": program, "md5": "",
+                   "filter": next((f for f in names if band.upper().startswith(f.upper() + ".")), line["filter"])}  # the header does not say how deep: the measure does
 
 
 def names(line: dict) -> list[Path]:
@@ -830,10 +919,19 @@ def main() -> None:
         for line in order([r for r in lines() if r["enters"]]):
             try:
                 fetch(line)
-                stars_of(Photo(line))
+                photo = Photo(line)
+                if lacks(line, stars_of(photo)):
+                    print("needs another photo" if lacks(line, stars_of(photo, True)) else "the NOIRLab catalogue is enough", end=": ")
             except (RuntimeError, StopIteration) as e:
                 print("NOT DOWNLOADED", line["file"], repr(e)[:200], flush=True)
             print(line["asteroid"], line["file"], line["chip"], f"{spent() / 1e6:.0f} MB", flush=True)
+    elif what == "second":
+        second_photos()
+        with open(HUNTS / "2026-12-ssois-fields.csv", encoding="utf8") as f:
+            for x in csv.DictReader(f):
+                fetch(x)
+                stars_of(Photo(x))
+                print(x["file"], x["chip"], f"{spent() / 1e6:.0f} MB", flush=True)
     elif what == "measure":
         run(only[0])
     elif what == "answer":

@@ -205,6 +205,36 @@ def test_the_table_with_and_without_the_angle_of_the_photo():
     assert atlas.read(HEAD + line(60000, 7))[0] == r | {"PA_DEG": "0.1"}
 
 
+# ---- could it serve when the alerts of ZTF stop?
+
+def test_the_other_test_asks_its_own_and_keeps_no_measurement_from_before(server, tmp_path, monkeypatch):
+    def text(task):
+        name = next(n for n in atlas.SOUTH | atlas.CHANGED if n in task["comment"])
+        if name in atlas.SOUTH:
+            t = atlas.SOUTH[name][2]
+            return HEAD + "".join(visit(t - 29 + i, 5) for i in range(18)) + visit(t - 3, 777) + visit(t + 2, 900, telescope="04a")
+        t, step = atlas.CHANGED[name][2:]
+        return HEAD + "".join(visit(t - 40 + 2 * i, 1000) for i in range(15)) + visit(t - 0.05, 1000 * 10 ** (-0.4 * step))
+
+    monkeypatch.setattr(server, "text", text)
+    atlas.south(tmp_path / "out", KEY)
+    assert len(server.asked) == 12 and not server.tasks and [f.name for f in (tmp_path / "out").iterdir()] == ["south.csv"]
+    assert max(a["mjd_max"] for a in server.asked) == atlas.LAST and all(atlas.LAST - t >= 9 and dec < -30 for _, dec, t in atlas.SOUTH.values())
+    assert {a["use_reduced"] for a in server.asked if "ZTF" in a["comment"]} == {True}
+    body = (tmp_path / "out" / "south.csv").read_text()
+    rows = {r["name"]: r for r in csv.DictReader(io.StringIO(body))}
+    assert set(rows) == set(atlas.SOUTH) | set(atlas.CHANGED) and {r["agrees"] for r in rows.values()} == {"yes"}
+    assert rows["AT 2026amms"]["atlas"] == "seen in 1 of 1 with the old reference" and rows["AT 2026amms"]["telescopes"] == "01a 04a" and rows["ZTF18acmrfpz"]["atlas"] == "o -0.91"
+    assert "777" not in body and "776" not in body and KEY not in body and ACCOUNT not in body
+
+
+def test_a_star_that_did_not_change_there():
+    t = atlas.CHANGED["ZTF18adawpem"][2]
+    row = lambda text: atlas.south_line(("ZTF18adawpem", "star"), atlas.read(HEAD + text), {})  # noqa: E731
+    flat = "".join(visit(t - 40 + 2 * i, 1000) for i in range(15))
+    assert row(flat + visit(t, 1000))["agrees"] == "no" and row(flat)["agrees"] == "" and row("")["agrees"] == ""
+
+
 # ---- the two rounds
 
 def test_two_rounds_have_to_be_two_and_the_same(server, tmp_path):

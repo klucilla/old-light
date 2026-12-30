@@ -132,9 +132,9 @@ Para ver os próximos dias no PC, sem publicar nada: `python -X utf8 tools/daily
 
 ## Depois do ZTF
 
-Conferido em 28/12/2026, nas páginas oficiais:
+Conferido em 28/12/2026, nas páginas oficiais, e de novo em 30/12/2026. O plano, com o que foi testado, está em [after-ztf.md](after-ztf.md).
 
-- **ZTF:** a fase atual vai [até 31/12/2026](https://www.ztf.caltech.edu/ztf-public-releases.html), com verba para [2025 e 2026](https://www.ztf.caltech.edu/new/nsf-funds-ztf-to-work-with-vera-rubin.html). Um [parceiro novo](https://www.ztf.caltech.edu/new/dza-joins-ztf.html) entrou em abril de 2026. Não achamos nenhum texto oficial sobre 2027. Mesmo que o telescópio pare, as noites já fotografadas continuam se abrindo até 1º de março de 2027.
+- **ZTF:** a fase atual vai [até 31/12/2026](https://www.ztf.caltech.edu/ztf-public-releases.html), com verba para [2025 e 2026](https://www.ztf.caltech.edu/new/nsf-funds-ztf-to-work-with-vera-rubin.html). Um [parceiro novo](https://www.ztf.caltech.edu/new/dza-joins-ztf.html) entrou em abril de 2026. O Caltech, que opera o telescópio, escreveu que [ele segue até o fim de 2027](https://sites.astro.caltech.edu/research/coo/solicit/2027A/Call2027A.html). Nada diz que os avisos continuam públicos. Se eles pararem, as noites já fotografadas continuam se abrindo até 1º de março de 2027.
 - **Rubin:** os alertas são públicos, com o recorte em volta de cada um. [As fotos inteiras ficam fechadas por dois anos](https://rubinobservatory.org/for-scientists/data-policy), e o Rubin não dá acesso a quem não tem direito aos dados, nem depois disso.
 
 | O que usa o ZTF hoje | O Rubin pode entrar no lugar? |

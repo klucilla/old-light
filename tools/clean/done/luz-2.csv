@@ -7,3 +7,9 @@ modules/witness/raw/examples/hst_7273_01_wfpc2_pc_f502n_u4im01_drz.fits,2026-12-
 modules/witness/raw/examples/sw00031081001xpcw2po_cl.evt.gz,2026-12-29,The film of SN 2008D is made and in the repository. No test reads this file
 modules/witness/raw/examples/sw00031081002xpcw2po_cl.evt.gz,2026-12-29,The film of SN 2008D is made and in the repository. No test reads this file
 modules/witness/raw/shelf/,2026-12-29,"The 22 large photos behind the stories of the shelf. The cuts are made and in the repository, and the tests use invented photos"
+modules/witness/raw/examples/ngc-2770-06.jpg,2026-12-30T19:10,The pictures of SN 2008D are made and in the repository. No test reads this photo
+modules/witness/raw/examples/ngc-2770.jpg,2026-12-30T19:10,No code and no test uses this photo any more
+modules/witness/raw/examples/ngc-5253.jpg,2026-12-30T19:10,The picture of SN 1895B is made and in the repository. No test reads this photo
+modules/witness/raw/examples/ngc-6395-06.jpg,2026-12-30T19:10,The picture of SN 2020cxd is made and in the repository. No test reads this photo
+modules/witness/raw/examples/plate-mc27797.json,2026-12-30T19:10,The picture of SN 2020cxd is made and in the repository. No test reads this plate
+modules/witness/raw/examples/tess-s21-sn-2020cxd.zip,2026-12-30T19:10,The film of SN 2020cxd is made and in the repository. No test reads this file

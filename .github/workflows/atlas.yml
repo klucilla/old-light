@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: 'eight: the eight supernovas of modules/witness/hunts/atlas-eight.md'
+        description: 'eight: the eight supernovas of modules/witness/hunts/atlas-eight.md. south: could ATLAS serve when the alerts of ZTF stop? For docs/after-ztf.md'
         type: choice
-        options: [eight]
+        options: [eight, south]
         default: eight
 
 permissions: {}
@@ -36,9 +36,10 @@ jobs:
         working-directory: modules/witness
         env:
           ATLAS: ${{ secrets.ATLAS }}
+          DOES: ${{ inputs.what == 'south' && 'south' || 'ask' }}
         run: |
           mkdir -p "$RUNNER_TEMP/atlas"
-          uv run --locked python -X utf8 -m witness.atlas ask --out "$RUNNER_TEMP/atlas"
+          uv run --locked python -X utf8 -m witness.atlas "$DOES" --out "$RUNNER_TEMP/atlas"
       - name: The key is in none of the files
         if: always()
         env:

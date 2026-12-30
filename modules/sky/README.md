@@ -70,23 +70,25 @@ Read on 30 December 2026. Nothing here was downloaded to the repository yet.
 
 | List | Source | Terms | Goes with Apache 2.0 |
 | --- | --- | --- | --- |
-| Stars | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), stars that have a number in the Bright Star Catalogue | CC0 | Yes, with the limit below |
+| Stars | **Not decided.** We suggest [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues), by ESA, as the page of Witness already does | CC BY-NC 3.0 IGO, "Credit: ESA" | No: not for commercial use. It would be a file of its own, with its own terms |
 | Names of the stars | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | The names are "free to use" and in the public domain. The texts about them are CC BY, and we do not use them | Yes |
 | Figures of the constellations | [d3-celestial](https://github.com/ofrohn/d3-celestial), already in `site/public/data/adopt/sky.json` | BSD 3-Clause | Yes, with its notice |
 | Clusters and nebulae | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), the Messier objects | CC0 | Yes |
 | Novae | [Koji's List of Recent Galactic Novae](https://asd.gsfc.nasa.gov/Koji.Mukai/novae/novae.html), NASA/GSFC, since 2008 | [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/): generally not subject to copyright in the United States, with NASA acknowledged | Yes, with the credit |
 | Supernovae | [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae), stopped in March 2023 | MIT for the repository | Yes, with its notice |
 
-**The limit of the stars.** Wikidata declares CC0, but most of its numbers do not say where they came from: of the stars with a V brightness, 7,764 have at least one with no source, and 970 have one from SIMBAD. Part may come from the Hipparcos catalogue in the first place. We did not find a list of bright stars free of this doubt.
+**Why the stars are not decided.** Wikidata looked like the way out, because it declares CC0 and has a place and a V brightness for 8,728 of the stars in the Bright Star Catalogue. But its own references say where the numbers come from: the places are from Gaia for about 7,850 of them and from Hipparcos for about 1,090, and the brightness is from Tycho-2 for about 5,200. Those are data of ESA, under CC BY-NC. A label of CC0 put on them by somebody else does not settle it. We did not find a list of bright stars free of this.
+
+The references of the Messier objects were not traced yet.
 
 **Not used, and why**
 
-- **Hipparcos and Tycho** ([ESA](https://www.cosmos.esa.int/web/hipparcos/catalogues)) and **Gaia** ([ESA](https://www.cosmos.esa.int/web/gaia-users/license)): CC BY-NC 3.0 IGO, not for commercial use.
-- **HYG** ([Codeberg](https://codeberg.org/astronexus/hyg)): CC BY-SA 4.0, and its numbers come mostly from Hipparcos.
+- **Gaia** ([ESA](https://www.cosmos.esa.int/web/gaia-users/license)) and **Tycho-2**, which came from the same ESA mission as Hipparcos: Gaia is CC BY-NC 3.0 IGO. The terms of Tycho-2 itself were not read.
+- **HYG** ([Codeberg](https://codeberg.org/astronexus/hyg)): CC BY-SA 4.0, and it is built on Hipparcos.
 - **Yale Bright Star Catalogue** ([HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/all/bsc5p.html)): offered only for scientific research, by someone who does not own the rights.
 - **OpenNGC** ([GitHub](https://github.com/mattiaverga/OpenNGC)): CC BY-SA 4.0. It would have to stay in a file of its own under that licence.
 
-**The brightness on that night.** The NASA list gives the date of discovery and one brightness. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night.
+**The brightness on that night.** The NASA list gives the date of discovery and the brightness at the peak. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night.
 
 ## The method
 

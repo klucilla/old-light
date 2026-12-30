@@ -26,8 +26,8 @@ Depois de 1º de março sobra para a Testemunha o que o ZTF já abriu: a fila, e
 
 | Fonte | Conta? | O teste | Serve? |
 | --- | --- | --- | --- |
-| **Rubin, pelo [ALeRCE](https://tap.alerce.online/)** | Não | Sete noites, até 29/12: 159 objetos chegam ao brilho que as placas alcançam (15,5), 68 deles com medida confiável. Desses, 14 mudaram 0,3 magnitude ou mais. Nove já estão no VSX, e nenhum dos outros cinco pode ser procurado nas placas | **Não.** O Rubin enxerga estrelas fracas demais para nós |
-| **[ASAS-SN Sky Patrol V3](https://asassn-v3.ifa.hawaii.edu/)** | Não, até 500 pedidos por dia | Seis das nossas 477 estrelas, sorteadas: as seis estão lá, pelo número do Gaia DR4, com milhares de medidas desde 2012 ou depois. Também 12 estrelas que o ZTF avisou que mudaram: veja abaixo | **Talvez.** Não é uma lista do que mudou: nós é que perguntamos, estrela por estrela |
+| **Rubin, pelo [ALeRCE](https://tap.alerce.online/)** | Não | De 23 a 30/12: 159 objetos chegam ao brilho que as placas alcançam (15,5), 68 deles com medida confiável. Desses, 14 mudaram 0,3 magnitude ou mais. Nove já estão no VSX, e nenhum dos outros cinco pode ser procurado nas placas | **Não.** O Rubin enxerga estrelas fracas demais para nós |
+| **[ASAS-SN Sky Patrol V3](https://asassn-v3.ifa.hawaii.edu/)** | Não, até 500 pedidos por dia | Seis das nossas 477 estrelas, sorteadas: as seis estão lá, pelo número do Gaia DR4, com milhares de medidas desde 2012 ou depois, e a mais nova é de hoje. Também 12 estrelas que o ZTF avisou que mudaram: veja abaixo | **Talvez.** Não é uma lista do que mudou: nós é que perguntamos, estrela por estrela |
 | ASAS-SN Sky Patrol V2 | | O próprio programa responde que foi aposentado em 01/12/2026 | Não existe mais |
 | [LS4](https://arxiv.org/abs/2503.14579), no Chile | | Promete avisos públicos. Não achamos prova de que já começaram | Não testado |
 
@@ -42,7 +42,7 @@ Depois de 1º de março sobra para a Testemunha o que o ZTF já abriu: a fila, e
 
 | Fonte | Conta? | O teste | Serve? |
 | --- | --- | --- | --- |
-| **[Transientes do Sky Patrol V3](https://asassn-v3.ifa.hawaii.edu/transients)** | Não | 229 supernovas com tipo, descobertas de 15/11 até 27/12. 225 têm distância. A lista foi refeita hoje. Em 132 delas o nome do descobridor não é o ZTF: são ATLAS, GOTO e outros | **Sim.** Continua viva sem o ZTF. Os dados vêm do TNS |
+| **[Transientes do Sky Patrol V3](https://asassn-v3.ifa.hawaii.edu/transients)** | Não | 229 supernovas com tipo, descobertas de 15/11 até 27/12. 225 têm distância. A lista foi refeita hoje. Só 97 têm o ZTF como descobridor. As outras são do ATLAS, do GOTO e de outros, e 10 não dizem de quem | **Sim.** Continua viva sem o ZTF. Os dados vêm do TNS |
 | Rubin, pelo [Fink](https://api.lsst.fink-portal.org/) | Não | Dos 1.000 avisos mais novos com registro no TNS, saíram 17 supernovas com tipo | Pouca coisa. Serve de complemento |
 | [Lista de Rochester](https://www.rochesterastronomy.org/supernova.html) | Não | Responde e tem estrelas de 29/12. É uma página de texto, sem tabela para programas | Reserva |
 

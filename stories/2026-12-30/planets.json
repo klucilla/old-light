@@ -1,0 +1,98 @@
+{
+ "day": "2026-12-30",
+ "project": "planets",
+ "kind": "new",
+ "label": "story",
+ "claim": "planets-eu-earth-masses",
+ "seal": "possible-error",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2023-11",
+   "file": "2721c932338aa709.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 40148,
+   "phrase": {
+    "en": "The paper: as heavy as 14 Earths.",
+    "pt": "O artigo: pesa como 14 Terras."
+   },
+   "alt": {
+    "en": "A heap of small Earths over a real photo of the sky. The paper: as heavy as 14 Earths.",
+    "pt": "Um monte de Terras pequenas sobre uma foto real do céu. O artigo: pesa como 14 Terras."
+   },
+   "source": {
+    "name": "Bell et al. 2024",
+    "url": "https://arxiv.org/abs/2311.13097",
+    "credit": "NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "after",
+   "date": "2023-11-23",
+   "file": "8287a2fc95699e76.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 108326,
+   "phrase": {
+    "en": "A list of planets: as heavy as 4,290 Earths.",
+    "pt": "Uma lista de planetas: pesa como 4.290 Terras."
+   },
+   "alt": {
+    "en": "A heap of small Earths over a real photo of the sky. A list of planets: as heavy as 4,290 Earths.",
+    "pt": "Um monte de Terras pequenas sobre uma foto real do céu. Uma lista de planetas: pesa como 4.290 Terras."
+   },
+   "source": {
+    "name": "Exoplanet.eu",
+    "url": "https://exoplanet.eu/",
+    "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "date": "2026-12-29",
+   "file": "2c8efa047720071a.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 108380,
+   "phrase": {
+    "en": "Today the list still says so. The golden part is the paper's.",
+    "pt": "Hoje a lista ainda diz isso. A parte dourada é a do artigo."
+   },
+   "alt": {
+    "en": "A heap of small Earths over a real photo of the sky. Today the list still says so. The golden part is the paper's.",
+    "pt": "Um monte de Terras pequenas sobre uma foto real do céu. Hoje a lista ainda diz isso. A parte dourada é a do artigo."
+   },
+   "source": {
+    "name": "Exoplanet.eu",
+    "url": "https://exoplanet.eu/",
+    "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "Can one swapped word change the weight of a whole world?",
+  "pt": "Uma palavra trocada pode mudar o peso de um mundo inteiro?"
+ },
+ "how": [
+  {
+   "en": "KMT-2023-BLG-1431L b, in the column \"mass\" of Exoplanet.eu: 13.5 Jupiter masses when we looked, and 13.5 Jupiter masses in the copy of 2026-12-29. In the paper, Bell et al. 2024: 13.5 Earth masses.",
+   "pt": "KMT-2023-BLG-1431L b, na coluna \"mass\" do catálogo Exoplanet.eu: 13,5 massas de Júpiter quando olhamos, e 13,5 massas de Júpiter na cópia de 2026-12-29. No artigo, Bell et al. 2024: 13,5 massas da Terra."
+  },
+  {
+   "en": "It looks like a swapped unit: the weight counted in Earths and the weight counted in Jupiters. One Jupiter weighs 318 Earths.",
+   "pt": "Parece uma unidade trocada: o peso contado em Terras e o peso contado em Júpiteres. Um Júpiter pesa 318 Terras."
+  },
+  {
+   "en": "The planet, its star and the lines are drawings, to scale in the numbers of the story. The sky behind is real: the star of this planet is in the middle of the photo, made from plates taken between 1975 and 1999.",
+   "pt": "O planeta, a estrela dele e as linhas são desenhos, com a escala certa nos números da história. O céu atrás é real: a estrela deste planeta está no meio da foto, feita com chapas tiradas entre 1975 e 1999."
+  },
+  {
+   "en": "This is a possible error, and not a confirmed one. A catalog brings together thousands of numbers from many papers, and a few slips are to be expected.",
+   "pt": "Isto é um possível erro, e não um erro confirmado. Um catálogo junta milhares de números de muitos artigos, e alguns enganos são de esperar."
+  }
+ ]
+}

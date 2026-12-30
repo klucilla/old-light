@@ -1,0 +1,89 @@
+{
+ "day": "2026-12-30",
+ "project": "witness",
+ "kind": "new",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2026-10-29",
+   "file": "4adbfb75f834f4f5.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 7630,
+   "phrase": {
+    "en": "This photo opened to everyone a few days ago. No new star in the middle yet.",
+    "pt": "Esta foto se abriu para todos há poucos dias. No meio, nenhuma estrela nova ainda."
+   },
+   "alt": {
+    "en": "A piece of the night sky, in one colour, with four short marks around the middle, where there is no new star.",
+    "pt": "Um pedaço do céu à noite, em uma cor só, com quatro marcas curtas em volta do meio, onde não há estrela nova."
+   },
+   "source": {
+    "name": "ZTF, public photos at IRSA",
+    "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  },
+  {
+   "when": "after",
+   "date": "2026-11-27",
+   "file": "7472239b0c690adc.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 6468,
+   "phrase": {
+    "en": "29 days later, a star that exploded shines there.",
+    "pt": "29 dias depois, uma estrela que explodiu brilha ali."
+   },
+   "alt": {
+    "en": "The same piece of sky, with a bright dot between the four marks.",
+    "pt": "O mesmo pedaço do céu, com um ponto brilhante entre as quatro marcas."
+   },
+   "source": {
+    "name": "ZTF public alerts, through ALeRCE",
+    "url": "https://alerce.online/object/ZTF26achzwkm",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-12-28",
+   "file": "a945000bc2acdec1.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 6102,
+   "phrase": {
+    "en": "Now it is going out.",
+    "pt": "Agora ela está se apagando."
+   },
+   "alt": {
+    "en": "The same piece of sky in the newest photo, with the dot between the marks.",
+    "pt": "O mesmo pedaço do céu na foto mais nova, com o ponto entre as marcas."
+   },
+   "source": {
+    "name": "ZTF public alerts, through ALeRCE",
+    "url": "https://alerce.online/object/ZTF26achzwkm",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  }
+ ],
+ "question": {
+  "en": "What was here before this light?",
+  "pt": "O que havia aqui antes desta luz?"
+ },
+ "how": [
+  {
+   "en": "A star, but so faint from here that the photo of before does not show it. The star is the supernova SN 2026ajsb, type II, already known. Its galaxy is about 330 million light-years away. In magnitude, where a smaller number is brighter, it had 16.0 in the filter r on 27 November 2026, then 16.9 in the filter r on 28 December 2026.",
+   "pt": "Uma estrela, mas tão fraca vista daqui que a foto de antes não mostra. A estrela é a supernova SN 2026ajsb, tipo II, já conhecida. A galáxia dela está a cerca de 330 milhões de anos-luz. Em magnitude, em que número menor é mais forte, ela tinha 16,0 no filtro r em 27 de novembro de 2026, e depois 16,9 no filtro r em 28 de dezembro de 2026."
+  },
+  {
+   "en": "The first photo opened to the public 60 days after it was taken. A program measured the middle of 2 photos of that night, and the star does not show: the strongest signal is -0.5 times the noise, and it takes 5 to count. The first ZTF alert about it came 20 days later. We did not check other telescopes.",
+   "pt": "A primeira foto se abriu ao público 60 dias depois de tirada. Um programa mediu o meio de 2 fotos daquela noite, e a estrela não aparece: o sinal mais forte é -0,5 vezes o ruído, e só conta a partir de 5. O primeiro alerta do ZTF sobre ela veio 20 dias depois. Não conferimos outros telescópios."
+  },
+  {
+   "en": "The three photos show the same piece of sky, about 1 arcminute wide, with the same scale of brightness. What already shines in the first one was there before: a galaxy or other stars. The marks are ours.",
+   "pt": "As três fotos mostram o mesmo pedaço do céu, com cerca de 1 minuto de arco de largura, na mesma escala de brilho. O que já brilha na primeira estava lá antes: uma galáxia ou outras estrelas. As marcas são nossas."
+  }
+ ]
+}

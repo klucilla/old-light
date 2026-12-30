@@ -103,5 +103,58 @@
 "pool": 111,
 "none": 0,
 "ask": "Do stars steal?"
+},
+{
+"day": "2026-12-30",
+"star": {
+"vsx": 15999,
+"name": "VV Hya",
+"ra": 137.81044,
+"dec": -9.36814,
+"type": "M",
+"family": "mira",
+"max": 9.7,
+"min": 15.0,
+"period": 212.7,
+"oid": "ZTF18acrxonu"
+},
+"change": {
+"last": {
+"mjd": 61402.418252300005,
+"band": "g",
+"mag": 13.315184,
+"err": 0.015570448,
+"photo": "3648418254215015000"
+},
+"old": {
+"mjd": 61398.37796299998,
+"band": "g",
+"mag": 12.9548435,
+"err": 0.021182392,
+"photo": "3644377964215015002"
+},
+"step": 0.3603404999999995
+},
+"lit": {
+"plate": "mf20184",
+"solution": 0,
+"jd": 2427847.528413,
+"limit": 16.05865,
+"mag": 11.827375,
+"series": "mf",
+"size": 33.8112
+},
+"dim": {
+"plate": "mf21436",
+"solution": 0,
+"jd": 2428199.5746180555,
+"limit": 16.695726,
+"mag": null,
+"series": "mf",
+"size": 0.0
+},
+"pool": 111,
+"none": 0,
+"ask": "How big can a star get?"
 }
 ]

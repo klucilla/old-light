@@ -93,10 +93,23 @@ def test_the_third_copy_answers_when_the_two_are_down(monkeypatch):
     monkeypatch.setattr(search, "post", post)
     monkeypatch.setattr(search.time, "sleep", lambda s: None)
     assert list(search.listed(stars)) == ["1"]
+    assert {s["third_copy"] for s in stars} == {20261018}
     assert asked[-1] == daily.SPARE and asked.count(daily.SPARE) == 1 and set(asked[:-1]) == set(daily.VIZIER)
     asked.clear()
     monkeypatch.setattr(search, "post", lambda url, body: asked.append(url) or answer(5))
-    assert list(search.listed(stars)) == ["1"] and daily.SPARE not in asked  # nobody asks it while another one answers
+    fresh = [{"oid": "0", "ra": 1.0, "dec": 1.0}, {"oid": "1", "ra": 1.0, "dec": 1.0}, *({"oid": str(i), "ra": 1.0, "dec": 1.0} for i in (2, 3, 4))]
+    assert list(search.listed(fresh)) == ["1"] and daily.SPARE not in asked  # nobody asks it while another one answers
+    assert not any("third_copy" in s for s in fresh)
+
+
+def test_a_lead_says_that_only_the_third_copy_was_asked():
+    star = {"oid": "ZTF18aaa", "step": -1.0, "ra": 1.0, "dec": 1.0, "usual": 14.0, "band": 1, "jd": alert()["i:jd"]}
+    seen = {"usual": 14.0, "kind": "fade", "size": 2.0, "nights": 2, "start": 2430000.0, "plates": ["a", "b"], "opened": 6, "grew": 4.0}
+    mark = "vsx_only_third_copy_edition"
+    assert mark not in search.numbers(star, seen) and search.numbers(star | {"third_copy": 20261018}, seen)[mark] == 20261018
+    assert robot.good_numbers(search.numbers(star | {"third_copy": 20261018}, seen))
+    said = lambda s: [d for d in search.facts(s, [alert()], None, [], None) if "third copy" in d["name"]]  # noqa: E731
+    assert not said(star) and [d["value"] for d in said(star | {"third_copy": 20261018})] == [20261018]
 
 
 @pytest.mark.parametrize("third", [None, dated(answer(5), "2025-12-14"), answer(5), "<html>try later</html>"])

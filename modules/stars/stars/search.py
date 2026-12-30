@@ -114,7 +114,7 @@ def history(oid: str) -> list[dict]:
 # ---------------------------------------------------------------- the lists
 
 def listed(stars: list[dict]) -> dict[str, dict]:
-    """Those that VSX has, with the kind and the two extremes."""
+    """Those that VSX has, with the kind and the two extremes. A star asked to the third copy keeps the edition of VSX that it had."""
     out = {}
     for i in range(0, len(stars), LIST_SIZE):
         part = stars[i:i + LIST_SIZE]
@@ -129,6 +129,9 @@ def listed(stars: list[dict]) -> dict[str, dict]:
                 if k == len(copies) - 1:
                     raise
                 time.sleep(10)
+        if base == daily.SPARE:
+            for s in part:
+                s["third_copy"] = int(daily.edition_of(text).replace("-", ""))
         out |= {part[n - 1]["oid"]: r for n, r in found}
     if len(stars) >= 100 and len(out) < len(stars) / 3:  # it has 95 in 100 of them on a normal night
         raise LookupError("VSX has too few of the stars, so the copy that answered is not whole")
@@ -274,6 +277,8 @@ def lead(star: dict, seen: dict) -> dict:
 def numbers(star: dict, seen: dict) -> dict:
     out = {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
            "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "ra": star["ra"], "dec": star["dec"]}
+    if star.get("third_copy"):  # year, month and day. A star that entered VSX after it would look new here
+        out["vsx_only_third_copy_edition"] = star["third_copy"]
     return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
 
 
@@ -369,6 +374,7 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
     if other := second(star, alerts):
         say(f"second alert of the week, in {color(other['i:fid'])} light: change, where below zero is brighter", away(other), "magnitudes", ztf)
         say("second alert of the week: time from the first", other["i:jd"] - star["jd"], "days", ztf)
+    say("VSX was asked only to its third copy, which may be old, so the VSX of today still has to be looked at: the edition it had", star.get("third_copy"), "year, month and day", daily.SPARE)
     if entry:
         say("from the star of ZTF to the star of Harvard's catalogue", daily.apart(star["ra"], star["dec"], float(entry["ra_deg"]), float(entry["dec_deg"])), "arcseconds", "the two catalogues")
         say("brightness of the star in the catalogue used for the plates, in blue light", float(entry["stdmag"]), "magnitude", f"Harvard's catalogue, {entry['ref_text']}")

@@ -125,10 +125,14 @@ def variables() -> list[dict]:
                 raise
 
 
+def edition_of(text: str) -> str:
+    found = re.search(r"^#Title: Variable Star indeX, Version (\d{4}-\d\d-\d\d)", text, re.M)
+    return found[1] if found else ""
+
+
 def edition(text: str) -> str:
     """The same answer, if its VSX is not older than the one we checked. An old list would make a known star look new."""
-    found = re.search(r"^#Title: Variable Star indeX, Version (\d{4}-\d\d-\d\d)", text, re.M)
-    if not found or found[1] < SPARE_FROM:
+    if edition_of(text) < SPARE_FROM:
         raise LookupError("the third copy of VizieR has an old VSX, or does not say which one it has")
     return text
 

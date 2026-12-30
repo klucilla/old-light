@@ -19,7 +19,7 @@ from .disk import disk
 
 HUNTS = Path(__file__).resolve().parents[1] / "hunts"
 WIDTHS, KNOWN = HUNTS / "crowded-widths.csv", HUNTS / "crowded-known.csv"
-DAY, SEED, TEN = dt.date(2026, 12, 28), 1230, 10
+DAY, SEED, TEN, MOST = dt.date(2026, 12, 28), 1230, 10, 400
 TIMES, LEAST = 1.9, 100  # widths between two stars, and measurements for a width
 
 
@@ -83,7 +83,7 @@ def known() -> None:
     random.Random(SEED).shuffle(miras)
     whole, rows, tried = api.lightcurve, [], 0
     for s in miras:
-        if len(rows) == TEN:
+        if len(rows) == TEN or tried == MOST:
             break
         tried += 1
         if not (found := crowded(s | {"usual": 0.0})):
@@ -101,6 +101,9 @@ def known() -> None:
         rows.append({"name": s["name"], "vsx": s["vsx"], "ra": s["ra"], "dec": s["dec"], "neighbour": round(away, 1), "series": " ".join(sorted(ok)), "good": seen["good"], "events": seen["events"],
                      "opened": seen["opened"], "found": "yes" if lead else "no", "kind": lead.get("kind", ""), "plates": " ".join(lead.get("plates", []))})
         print(rows[-1], flush=True)
+    if not rows:
+        print(f"no Mira served, {tried} of {len(miras)} tried")
+        return
     with KNOWN.open("w", encoding="utf8", newline="") as f:
         w = csv.DictWriter(f, rows[0], lineterminator="\n")
         w.writeheader()

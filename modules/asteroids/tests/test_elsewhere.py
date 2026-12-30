@@ -10,7 +10,7 @@ from asteroids import elsewhere as e
 
 SIGMA, NOISE, ZERO, PIXEL, SIDE = 1.9, 10.0, 30.0, 0.27, 1000
 SHIFT = np.array([3.0, -2.0])  # the map of the photo is wrong by this many pixels
-LINE = {"asteroid": "x", "camera": "DECam", "filter": "r", "date": "2019-01-01T00:00:00", "exposure_s": "90", "file": "f", "chip": "S1"}
+LINE = {"asteroid": "x", "camera": "DECam", "filter": "r", "date": "2019-01-01T00:00:00", "exposure_s": "90", "site": "W84", "file": "f", "chip": "S1"}
 THERE = {"ra": 150.0, "dec": 2.0, "east": 60.0, "north": 40.0, "V": 21.7, "error": 0.3}  # r 21.5
 
 
@@ -76,6 +76,38 @@ def test_the_asteroid_is_seen_and_nothing_else_is():
     assert sum(not b["why"] for b in back) >= 90
     # the fake is as bright as it says
     assert abs(np.median([b["magnitude"] for b in back]) - 22.5) < 0.15
+
+
+def test_the_limit_is_the_magnitude_of_a_signal_of_five():
+    p, look, _ = photo()
+    q = p.at(150.0, 2.0, True)[0]
+    found = look.look(q)
+    assert abs(e.limit(look, q) - (found["magnitude"] + 2.5 * np.log10(found["signal"] / 5))) < 0.01
+
+
+def test_real_stars_made_faint_come_back_too():
+    p, look, stars = photo()
+    dots = e.real_stars(look, stars["gaia"])
+    places = e.empties(look, p.at(150.0, 2.0, True)[0], np.random.default_rng(3), 50)
+    assert len(dots) >= 5 and e.like_stars(look, places, dots, 15)["back"] >= 45
+
+
+def test_another_photo_of_the_same_field(monkeypatch):
+    """The asteroid is somewhere else there, and the place is empty, or it is not."""
+    first, look, stars = photo()
+    here = e.limit(look, first.at(150.0, 2.0, True)[0])
+    other = LINE | {"file": "g", "date": "2019-01-01T01:00:00"}
+    for full, second in [(x, photo(asteroid=x)[0]) for x in (False, True)]:
+        monkeypatch.setattr(e, "lines", lambda: [LINE, other])
+        monkeypatch.setattr(e, "here_already", lambda x: True)
+        monkeypatch.setattr(e, "Photo", lambda x, s=second: s)
+        monkeypatch.setattr(e, "stars_of", lambda ph: stars)
+        monkeypatch.setattr(e, "path", lambda *a: [THERE | {"ra": 150.0 + 60 / 3600}])
+        name, signal = e.another(LINE | {"site": "W84"}, look, THERE, here)
+        assert name == "g" and (signal > 15 if full else signal < 4)
+    assert e.another(LINE | {"site": "W84"}, look, THERE, here + 1)[0] == ""  # not deep enough
+    monkeypatch.setattr(e, "path", lambda *a: [THERE | {"ra": 150.0 + 5 / 3600}])
+    assert e.another(LINE | {"site": "W84"}, look, THERE, here)[0] == ""  # the asteroid is still too near
 
 
 def test_nothing_there_and_a_cosmic_ray():

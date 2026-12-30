@@ -215,7 +215,10 @@ class Photo:
                 m = next(x for x in h if x.data is not None)
                 if m.header["EXTNAME"] != line["chip"]:
                     raise RuntimeError("the mask is of another chip")
-                bad = (np.asarray(m.data) != 0) & (np.asarray(m.data) != 7)  # 7: in this photo and not in the others, which is what an asteroid is
+                bad = np.asarray(m.data) != 0
+                version = re.match(r"V(\d+)\.(\d+)", str(top.get("PLVER", "")))
+                if version and tuple(map(int, version.groups())) >= (3, 5):  # before that the codes were added up, and 7 meant something else
+                    bad &= np.asarray(m.data) != 7  # 7: in this photo and not in the others, which is what an asteroid is
         elif line["camera"] == "MegaCam":
             bad = a == 0
         self.good = ~bad & np.isfinite(a)
@@ -542,6 +545,39 @@ class Look:
         return self.look(p, self.big[cut] + convolve(stamp, self.whole), self.small[cut] + convolve(stamp, self.half), (x0, y0))
 
 
+def real_stars(look: Look, gaia) -> list[np.ndarray]:
+    """Cuts of single, clean stars of the photo, without their sky, with 1 count in our filter: what a real dot looks like here."""
+    ph, out = look.photo, []
+    n = look.whole.shape[0] + int(look.radius / ph.pixel) + 3
+    y, x = np.mgrid[-n : n + 1, -n : n + 1]
+    far = np.hypot(x, y) * ph.pixel
+    every = ph.at(gaia[:, 0], gaia[:, 1])
+    dots = ph.added(ph.sigma)
+    for q in every[(gaia[:, 2] > 16.5) & (gaia[:, 2] < 18.5)]:
+        if (np.hypot(*(every - q).T) * ph.pixel < 8).sum() > 1 or not ph.whole(q, 4) or ph.edge(q) < (n + 2) * ph.pixel:
+            continue
+        i, j = q.round().astype(int)
+        cut = ph.data[j - n : j + n + 1, i - n : i + n + 1]
+        ring = (far > 4) & (far < 6)
+        cut = np.where(far < 4, cut - np.median(cut[ring]), 0.0)
+        out.append(cut * look.weight / dots[j, i])
+    return out[:40]
+
+
+def like_stars(look: Look, places, stars, signal: float) -> dict:
+    """The same as the fakes, but with the real stars of the photo made fainter, to see whether our round shape is good enough."""
+    ph, seen = look.photo, []
+    for k, p in enumerate(places):
+        star = stars[k % len(stars)]
+        n = star.shape[0] // 2
+        i, j = np.asarray(p).round().astype(int)
+        cut = np.s_[j - n : j + n + 1, i - n : i + n + 1]
+        light = signal * ph.scatter(look.big, p) / look.weight
+        look.expected = ph.zero - 2.5 * math.log10(light)
+        seen.append(look.look(p, look.big[cut] + convolve(star * light, look.whole), look.small[cut] + convolve(star * light, look.half), (i - n, j - n)))
+    return Counter(s["why"] or "back" for s in seen)
+
+
 def empties(look: Look, target, rng, wanted=EMPTY) -> list[np.ndarray]:
     ph, out = look.photo, []
     side = max(ssois.EDGE / ph.pixel, look.whole.shape[0] + 4) + look.radius / ph.pixel  # room for a fake
@@ -584,6 +620,10 @@ def measure(line: dict, target=True) -> dict:
     back = [look.with_fake(q, MARGIN, rng) for q in places[:FAKES]]
     came = sum(not s["why"] for s in back)
     same = [look.with_fake(q, 0.0, rng) for q in places[:FAKES]]
+    still = Look(ph, stars, there | {"east": 0.0, "north": 0.0}, line)
+    dots = real_stars(still, stars["gaia"])
+    for name, signal in (("stars_15", 15), ("stars_6", 6)):
+        out[name] = like_stars(still, places[:FAKES], dots, signal)["back"] if len(dots) >= FEWEST else ""
     band = BAND[line["filter"]]
     deep = max([reach(c, band) for c in stars["fixed"].values()], default=-math.inf)
     needs = there["V"] + COLOUR[band] + DEEPER
@@ -606,7 +646,7 @@ def measure(line: dict, target=True) -> dict:
 
 def limit(look: Look, p) -> float:
     """The magnitude of a signal of 5 at this place."""
-    return look.photo.zero - 2.5 * math.log10(5 * look.photo.scatter(look.big, p) * look.weight)
+    return look.photo.zero - 2.5 * math.log10(5 * look.photo.scatter(look.big, p) / look.weight)
 
 
 def another(line: dict, look: Look, there: dict, here: float) -> tuple[str, float]:
@@ -636,6 +676,8 @@ def another(line: dict, look: Look, there: dict, here: float) -> tuple[str, floa
         except (RuntimeError, StopIteration, LookupError):
             continue
         top = ph.peak(again.big, q, again.radius / ph.pixel)
+        if top is None:
+            continue
         best = (x["file"], top[2] / ph.scatter(again.big, q))
         break
     return best
@@ -716,7 +758,7 @@ def order(some: list[dict]) -> list[dict]:
 
 
 FIELDS = ["asteroid", "camera", "filter", "date", "file", "chip", "program", "when", "on_purpose", "reported", "answer", "why", "in_filter", "magnitude", "signal", "narrow", "away_as", "limit",
-          "empty", "false", "highest_empty", "fakes", "fakes_back", "fake_signal", "lost", "same_back", "same_signal", "map_as", "map_stars", "fwhm_as", "fwhm_archive", "scale", "zero", "zero_archive", "catalogue_to", "needs",
+          "empty", "false", "highest_empty", "fakes", "fakes_back", "fake_signal", "lost", "same_back", "same_signal", "stars_15", "stars_6", "map_as", "map_stars", "fwhm_as", "fwhm_archive", "scale", "zero", "zero_archive", "catalogue_to", "needs",
           "other_photo", "signal_there", "silent", "megabytes"]  # fmt: skip
 
 

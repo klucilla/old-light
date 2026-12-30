@@ -10,7 +10,6 @@ import datetime as dt
 import io
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -246,17 +245,6 @@ def page(url, word):
     return ask
 
 
-def applause():
-    """One line of the plates of the fourth release. On 30 December 2026 the page of the service answered and the database did not."""
-    try:
-        text = get('https://www.plate-archive.org/tap/sync', {'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv', 'QUERY': 'SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate'}, timeout=120).decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:  # the reason is in the middle of a table
-        raise ValueError(f"HTTP {e.code}: {' '.join(re.sub(r'<[^>]+>', ' ', e.read(5000).decode('utf-8', 'replace')).split())[:150]}") from None
-    if not text.lstrip().startswith('plate_id'):
-        raise ValueError(' '.join(text.split())[:150])
-    return ' '.join(text.split())[:60]
-
-
 SITES = [
     [('TEPCat', 'TEPCat', tepcat)],
     [('Planets', 'NASA Exoplanet Archive', nasa)],
@@ -269,6 +257,7 @@ SITES = [
     [('Stars', 'Harvard plates (StarGlass)', starglass)],
     [('Stars', 'VSX, in the copy of VizieR at Harvard', vsx('vizier.cfa.harvard.edu'))],
     [('Stars', 'VSX, in the copy of VizieR at the CDS', vsx('vizier.cds.unistra.fr'))],
+    [('Stars', 'VSX, in the copy of VizieR in South Africa', vsx('vizier.idia.ac.za'))],
     [('Asteroids', 'JPL small-body database', sbdb)],
     [('Asteroids', 'JPL Horizons', horizons)],
     [('Asteroids', 'SkyBoT', skybot)],
@@ -278,7 +267,7 @@ SITES = [
     [('Worlds', 'LROC releases', lroc)],
     [('Next', 'ASAS-SN Sky Patrol V3', page('https://asassn-v3.ifa.hawaii.edu/v3/status', 'status'))],
     [('Next', 'ALeRCE: Rubin by TAP', page('https://tap.alerce.online/tap/availability', 'true'))],
-    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true')), ('Next', 'APPLAUSE: the plates', applause)],
+    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true'))],  # its database is asked only by check-keys, once every 30 minutes at most
     [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],

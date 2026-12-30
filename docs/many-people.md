@@ -611,7 +611,7 @@ O fluxo está em [rhythm.md](rhythm.md).
 
 ### "Que céu é este?", 30/12/2026, 18h50
 
-O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são particulares.
+O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são particulares, ou corrigido depois. Na mesma noite, o dono autorizou a soma das fotos como exemplo da página, sem o nome dele: veja a ordem seguinte.
 
 > "QUE CÉU É ESTE?", 30/12, 18h50. Não parem Marte, a caçada nem o SSOIS. Troca o item D ("Mande sua foto do céu") de 29/12.
 >
@@ -624,7 +624,7 @@ O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são p
 >    - Botão para guardar e compartilhar a imagem nova, sem localização nem outros dados escondidos.
 >
 > 3. COMO
->    - Achar os pontos, casar com um catálogo pequeno e medir a lente. Em Python, as 8 fotos do dono levaram 7 segundos.
+>    - Achar os pontos, casar com um catálogo pequeno e medir a lente. Em Python, as 8 fotos do dono levaram 7 segundos. [corrigido pelo dono na mesma noite: cerca de 17 segundos no total. Os 7 eram só o encaixe no catálogo]
 >    - Confiram a licença do catálogo antes. Usei o HYG para testar.
 >    - Foto sem estrelas ou sem encaixe: explicação gentil, nunca um palpite.
 >
@@ -636,3 +636,35 @@ O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são p
 > 5. LINGUAGEM: não prometer descoberta. Ponto sem explicação é "não sabemos ainda", com os motivos comuns: avião, satélite, defeito da foto.
 >
 > PARADA: quando eu puder testar no celular, antes de ir ao ar. Mostrem as telas em imagem.
+
+### Respostas do dono e ajustes, 30/12/2026, noite
+
+> RESPOSTAS DO DONO E AJUSTES (30/12, noite)
+>
+> 1. FINK: SIM, VAMOS AVISAR. O texto já está pronto na tela do dono, como issue em astrolabsoftware/fink-object-api. A luz-3 NÃO precisa escrever outro. Quem publica é o dono. Quando ele disser "criado", registrem o link em docs/status.md e acompanhem a resposta.
+>    Para registrar: a falha acontece também às 02:24:00 (0 avisos, contra 12.992 às 02:24:01, noite de 28/12), não só à meia-noite. Causa provável, não testada: o dia juliano entra como texto na chave da busca. Mantenham o começo em 00:00:01.
+>
+> 2. PÁGINA "QUE CÉU É ESTE?": o dono autorizou usar a SOMA das fotos dele como exemplo da página, SEM o nome dele. As imagens estão em captures/que-ceu-e-este/ (via-lactea-soma-de-7-fotos.jpg e via-lactea-com-nomes.png), sem localização. Atualizem o pedido registrado no PR #238. As fotos ORIGINAIS continuam fora do repositório, porque têm localização.
+>    Correção de tempo: as 8 fotos levaram cerca de 17 segundos no total (uns 2 por foto) num computador de 2 núcleos, e não 7. Os 7 eram só o encaixe no catálogo. Meçam de novo no celular antes de escrever qualquer tempo na página.
+>
+> 3. LIMPEZA, ADIANTEM A PREPARAÇÃO: hoje tools/clean/clean.py mostra 4,1 GB prontos para sair e 26,5 GB "sem prova", dos quais 24,7 GB em modules/worlds/raw da luz-5.
+>    - Quando a rodada de Marte terminar, a luz-5 grava a impressão digital e o endereço desses arquivos e testa baixar uma parte de novo. Não atrapalhem a rodada.
+>    - As outras sessões fazem o mesmo com o que é delas e está "sem prova".
+>    - O que não tiver prova fica.
+>    - Lista única em 31/12, depois das 19h. NADA sai antes do sim do dono a essa lista.
+>
+> 4. SEGUEM SEM ESPERAR: caça 4, Marte, SSOIS e a página. Se a caça 4 ou Marte terminarem antes, já escrevam o resultado em docs/status.md, com o que deu certo e o que não deu.
+>
+> PARADA quando: a página estiver pronta para o dono testar no celular (antes de ir ao ar), OU a lista de limpeza estiver pronta, OU aparecer um achado para confirmar.
+
+### Fink avisado, 30/12/2026, 19h
+
+> FINK: CRIADO (30/12, 19h00)
+>
+> O dono publicou o aviso: https://github.com/astrolabsoftware/fink-object-api/issues/226
+>
+> 1. Registrem o link em docs/status.md, como "avisado, sem resposta ainda".
+> 2. Olhem a issue uma vez por dia. Se a equipe do Fink responder ou perguntar algo, preparem a resposta em inglês e mostrem ao dono. Quem responde é ele.
+> 3. Mantenham o começo em 00:00:01 mesmo se eles corrigirem. Só mudem depois de repetir o teste: noite de 29/12/2026, classe Unknown, começando às 00:00:00 e às 00:00:01. Os dois números têm que ser iguais.
+>
+> Não é PARADA. Sigam com o resto.

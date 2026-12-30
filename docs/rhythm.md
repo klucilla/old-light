@@ -11,6 +11,7 @@ Regra do dono, 29/12/2026, 14h50. A ordem inteira está no fim de [many-people.m
 | Todo dia | Puxa, procura e mede de novo cada pista, no mesmo dia. A pista entra na fila da semana | código |
 | No mesmo dia | Aviso só do que perde valor em dias, como um objeto em movimento (`soon`) | código |
 | Segunda, das 4h às 7h | Junta os fatos: pistas, segundas medidas, propostas, testes, caixa de saída, dias de espera, gasto e problemas do robô | código |
+| Na mesma hora | Relê, na fonte, cada achado que está em pé | código |
 | Em seguida | Lote 1: o Sonnet 5.6 tenta derrubar cada pista | IA |
 | Se o Sonnet derrubou | Lote 2: o Opus 5.6 olha a mesma pista, sem saber que alguém já olhou | IA |
 | Por último | Lote 3: o Opus 5.6 revisa a semana, já com a opinião dos outros na mão | IA |
@@ -34,12 +35,28 @@ Regra do dono, 29/12/2026, 16h30: ele responde em dois minutos, no celular.
 
 - **Em cima, só o que pede resposta.** Cada item tem até quatro linhas curtas: o que vimos, por que pode estar errado, o que a IA achou e o que acontece com um sim. A opinião do revisor vai nessa terceira linha.
 - **Se os dois modelos acham que cai, o aviso sugere "não"** e diz por quê. A pista continua na fila do mesmo jeito, até ele responder.
-- **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo. Lá há uma linha por projeto, com o que foi procurado na semana e o que falta (ordem do dono, 30/12/2026). A página inteira é [coverage.md](coverage.md).
+- **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo. Lá há uma linha por projeto, com o que foi procurado na semana e o que falta (ordem do dono, 30/12/2026). A página inteira é [coverage.md](coverage.md). Uma linha diz quais fontes ligaram na semana.
 - **Onde ele responde** (regra do dono, 29/12/2026, 18h): ele copia o aviso, responde pelos números e cola na sessão luz-0-maestro. Nenhum programa lê comentário no GitHub, e o aviso diz isso. A luz-0-maestro confere os números com o campo `asked` da semana do título.
 - **Português simples.** Nenhum código interno, nenhuma palavra em inglês. Para a sessão que lê a resposta, o número de cada item está em um comentário escondido no fim do aviso e em `week/<segunda>.json`, no campo `asked`.
 - **Uma proposta do GitHub só vai para cima se pedir o dono**, com esta linha no texto dela, em português: `Precisa do dono: o quê | por que pode dar errado | o que acontece com um sim`. Só vale em proposta do próprio projeto.
 - **Uma mensagem pronta** vai para cima. O cabeçalho dela pode ter `about`, que completa "É sobre ...", e `doubt`, que diz por que pode estar errada.
 - **A frase curta da IA passa pelo código.** Se for longa, tiver inglês, código ou um número que não está nos textos, ela não entra, e no lugar vai a primeira razão.
+
+## Reler os nossos achados
+
+Ordem do dono, 30/12/2026. Uma vez por semana, `tools/reread/reread.py` pergunta às fontes se algo mudou. É só código, e a IA não olha.
+
+| Achados | Fonte | O que ele procura |
+| --- | --- | --- |
+| As supernovas | A página de cada uma no TNS, como visitante, com 12 segundos entre páginas | Primeira detecção diferente da que está no achado, tipo que deixou de ser supernova, ou nota nova |
+| A estrela de 1986 | VSX | Linha diferente da que lemos |
+| O ponto de 2020 | JPL e MPC | Um asteroide conhecido, ou um relato solto daquela noite, no mesmo lugar |
+
+Os achados de Planetas ficam de fora, porque o diário dos catálogos já os relê todo dia.
+
+- **Se algo mudou**, vira item do aviso de segunda. Nenhum achado muda de estado sozinho.
+- **O item volta toda segunda** até uma sessão corrigir o achado, anotar a leitura em `tools/reread/read.csv`, ou escrever a decisão em `decided.csv`.
+- **Fonte sem resposta é "sem resposta"**, nunca "nada mudou". O aviso diz quais ficaram sem reler.
 
 ## A fila
 
@@ -64,6 +81,7 @@ O aviso sai sempre. Ele é de outra máquina, e não espera a IA dar certo.
 | O lote atrasa | É cancelado. O aviso diz, e as pistas sem opinião entram na semana seguinte |
 | A resposta vem cortada, ou fora do formato | Não vale. O aviso diz, e o gasto conta |
 | Um site de dados não responde | A pista fica sem segunda medida, a IA não é chamada, e o robô tenta no dia seguinte |
+| Uma fonte dos nossos achados não responde | O aviso diz quais não foram relidos. O programa não insiste |
 | Semana sem pista | Não há opinião. O aviso sai com o resto |
 | O teto acaba | Nada é pedido. O aviso sai com os fatos |
 

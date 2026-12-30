@@ -492,3 +492,13 @@ O fluxo está em [rhythm.md](rhythm.md).
 > ORDEM GERAL: fila e caçada de Testemunha, depois 2, depois 3. Uma sessão por vez, para poupar o plano. Enquanto o código roda, a sessão descansa.
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 4 inteiro cumprido.
 > PARADA só se: algo pedir conta, dinheiro, envio de mensagem ou apagar arquivo. Ou quando as cinco tiverem resposta.
+
+### Adiantar, 30/12/2026, 11h40
+
+> ADIANTAR, 30/12, 11h40. Não parem nada do que está rodando.
+>
+> Enquanto a caçada lê o TNS e Marte baixa as fotos, a luz-3 pode começar:
+> 1. APPLAUSE, item 3b do bloco das 10h30.
+> 2. DEPOIS DO ZTF, item 3 do bloco COBERTURA, com prazo até 05/01.
+>
+> Sem usar o IRSA nem os processadores 14 e 15, que são da caçada.

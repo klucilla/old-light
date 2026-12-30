@@ -83,11 +83,11 @@ A place that was already looked at never comes back, whatever the answer was: `n
 
 **It does not touch** the story of the day, `claims/` or the scoreboard.
 
-### The proof, on 30 December 2026
+## What came out of the proof of the queue, on 30 December 2026
 
 After the commit of this rule, the program ran on the 37 places of 28 October, on the computer of the project, with one connection. It took 4 minutes and 41 seconds. All 37 got an answer, also the 3 that had none the day before: 32 `not there`, 3 `unclear`, 2 with no usable photo, and no lead. Nothing in the rule changed after it. This run only shows that the queue works. The robot has a memory of its own, starts from zero, and its numbers are the ones that count.
 
-### The false alarm with more places
+## The false alarm with more places
 
 The cut does not change, so the measured number is the same: 0 in 2,937 nights of one place, or less than 1 in 980 at 95%. What changes is how many places are looked at in a day. The estimate of 0.6 a month was for 20.
 

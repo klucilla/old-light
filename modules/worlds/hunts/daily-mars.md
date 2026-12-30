@@ -1,6 +1,6 @@
 # The search of every day on Mars: new dark spots
 
-**State: the rule is written, and nothing was searched yet.** The search is off.
+**State: tuning, one of three rounds used.** The search is off, and the closed part is closed.
 
 **Written on 30 December 2026, before any photo of its two tests was opened.** This is the last try of Worlds at a search of every day. If it fails, the search stays off for good, with the reason written here. The two rules for the Moon, [the first](daily-pairs.md) and [the second](daily-pairs-2.md), failed and stay as they are.
 
@@ -130,6 +130,19 @@ On 30 December 2026, after the first draw and before the first round of tuning.
 - **What had been seen or downloaded:** the ten known impacts above, six random pieces that the program measured, and other blocks that were only downloaded. All of this ground is in [mars-opened.csv](mars-opened.csv), and it can only be in the tuning part. No piece of the closed part is less than 65 km from it. The ten blocks of the speed test at the top are not in the list: they were not kept, and nobody looked at them.
 - **A sentence that was too strong:** 40 km between two places did not promise that their pieces share no ground. Now the distance is between the middles of the pieces.
 - **What did not change:** the numbers to pass, the words, the 12 pieces a day, the way to pick the photos, and the three rounds. None of the three was used.
+
+## The tuning rounds
+
+Only the tuning part. The closed part was not downloaded.
+
+**How a round is counted**, decided after round one and before round two: the score of each place is computed by a fit that did not see it. The places are split in ten groups, and each group is scored by the other nine. This is stricter than the rule asked for: a score that already saw the places always looks better than it is.
+
+### Round one: failed
+
+- 120 known places and 168 random pieces were measured. Two known places and one random piece did not line up.
+- We looked at the 120 known places to learn which spot is the right one. The program had the right spot in its list in **77** of them. In about 12 more the spot can be seen, but the list was already full, with 60 stronger things in the same piece. In the others we see no new spot.
+- The six ways we tried to join the measures in one score, with at most one false lead in the random pieces, reach from 26 to **38 of 120**. We needed 60. With so few, the blind words were not needed.
+- What fools it: corners where the two photos are up to 200 metres apart, so an old crater looks new; a later photo full of dust; a dust devil with its shadow; and slopes. For round two, each spot is lined up again on its own ground, and the list is longer.
 
 ## What was not read
 

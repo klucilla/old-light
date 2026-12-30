@@ -300,13 +300,19 @@ def one_day(day: str, new: list[str], q: dict, late: dict[str, int], ask, get, w
     return {"pieces": sorted(map(mark, second)), "older": sorted(map(mark, older)), "known": said, "apart": apart, "left_out": [{"n": n, "why": w} for n, w in out_of_it if n]}
 
 
+def nothing(searched: int) -> str:
+    """Why there is no search today. The robot keeps this line in public, so it says how many, and never which ones."""
+    why = "Nothing to search today: a piece of sky enters the search after five answers from visitors of Adopt an asteroid, and "
+    return why + (f"no new one got there. Already searched: {searched}." if searched else "none got there yet.")
+
+
 def run(day: dt.date, state: Path, out: Path, ask=ask, get=download, wait=time.sleep, clock=time.monotonic) -> int:
     q, memory, today = queue(), remembered(state), day.isoformat()
     if today not in memory["days"]:
         done, before = five(ask, wait), {i for old in memory["days"].values() for i in old["pieces"] + old["older"]}
         new = sorted((i for i in lines(q) if i in done and mark(i) not in before), key=lambda i: memory["late"].get(mark(i), 0))
         if not new:
-            print("no new piece with five answers")
+            print(nothing(sum(mark(i) in before for i in lines(q) if i in done)))
             return 3
         memory["days"][today] = one_day(today, new, q, memory["late"], ask, get, wait, clock)
     d = memory["days"][today]

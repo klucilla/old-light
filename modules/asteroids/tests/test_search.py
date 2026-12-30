@@ -98,21 +98,26 @@ def test_the_known_example_comes_back_and_the_empty_ones_do_not(site, archive, c
     assert not any(word in said.lower() for word in (EXAMPLE, "2018 rm2", "empty", "candidat", "discover", "descobert", "lead ", "pista"))
 
 
-def test_a_day_with_no_new_piece_ends_with_3_and_leaves_nothing(site):
+def test_a_day_with_no_new_piece_ends_with_3_and_leaves_nothing(site, capsys):
     state, out = site / "state", site / "out"
     assert go(DAY, state, out, answers()) == 3
     assert go(DAY, state, out, answers("somebody-else")) == 3
     assert not out.exists() and not state.exists()
+    assert [line.endswith("none got there yet.") for line in capsys.readouterr().out.splitlines()] == [True, True]
 
 
-def test_the_same_day_again_says_the_same_and_a_measured_piece_does_not_come_back(site, archive):
+def test_the_same_day_again_says_the_same_and_a_measured_piece_does_not_come_back(site, archive, capsys):
     state = site / "state"
     go(DAY, state, site / "a", answers(EXAMPLE))
     go(DAY, state, site / "b", answers(EXAMPLE, "empty-1"))  # one more came in the meantime
     assert found(site / "a") == found(site / "b") and archive[0] == [EXAMPLE]
     assert go(DAY + dt.timedelta(1), state, site / "c", answers(EXAMPLE, "empty-1")) == 0
     assert found(site / "c")["looked"] == 1 and found(site / "c")["known"] == []
+    capsys.readouterr()
     assert go(DAY + dt.timedelta(2), state, site / "d", answers(EXAMPLE, "empty-1")) == 3
+    said = capsys.readouterr().out.strip()  # the robot keeps this line in public: one line, up to 300 letters, only a number
+    assert "\n" not in said and len(said) <= 300 and said.endswith("Already searched: 2.")
+    assert not any(word in said.lower() for word in (EXAMPLE, "2018 rm2", "empty"))
 
 
 def test_five_pieces_a_day_at_most_and_the_others_wait(site):

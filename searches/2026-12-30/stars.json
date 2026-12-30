@@ -1,0 +1,31 @@
+{
+ "looked": 0,
+ "of": {
+  "en": "stars that changed this week",
+  "pt": "estrelas que mudaram nesta semana"
+ },
+ "rule": "modules/stars/hunts/daily-changed.md",
+ "data": "2026-12-29",
+ "left_out": [
+  {
+   "n": 2,
+   "why": "no second alert this week"
+  },
+  {
+   "n": 2,
+   "why": "not in the catalogue of the plates"
+  },
+  {
+   "n": 1,
+   "why": "touches another star on the plates"
+  }
+ ],
+ "leads": [],
+ "day": "2026-12-30",
+ "project": "stars",
+ "at": "2026-12-30T21:48Z",
+ "read": [
+  "2026-12-29"
+ ],
+ "known": []
+}

@@ -1,0 +1,70 @@
+# Asks the database of APPLAUSE, the plates of other observatories, by hand: Actions, applause, Run workflow.
+# The rule is in modules/stars/hunts/2026-12-applause.md. The key goes only to the step that asks, and never to the log or to a file.
+# What already came is brought back in the next run, so a run that stopped in the middle goes on. A session downloads the artifact and commits the table: nothing here writes in the repository.
+name: applause
+
+on:
+  workflow_dispatch:
+    inputs:
+      stars:
+        description: How many stars, from the first of the list. 1 shows how heavy the question is, and 0 asks about all
+        type: choice
+        options: ['1', '0']
+        default: '1'
+
+permissions: {}
+
+concurrency: # the same line as check-keys, so there is one connection at a time
+  group: check-keys
+
+jobs:
+  account:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: The tests, without the internet and without the key
+        working-directory: modules/stars
+        run: uv run --locked --group dev python -X utf8 -m pytest -q tests/test_applause.py
+      - name: What came before
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: applause
+          key: applause-${{ github.run_id }}
+          restore-keys: applause-
+      - name: Ask
+        working-directory: modules/stars
+        env:
+          APPLAUSE: ${{ secrets.APPLAUSE }}
+          STARS: ${{ inputs.stars }}
+        run: uv run --locked python -X utf8 -m stars.applause account --stars "$STARS" --out "$GITHUB_WORKSPACE/applause" | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # with pipefail
+      - name: The key is in none of the files
+        if: always()
+        env:
+          APPLAUSE: ${{ secrets.APPLAUSE }}
+        run: |
+          mkdir -p applause
+          if printf '%s\n' "$APPLAUSE" | grep -rqFf - applause; then
+            rm -r applause
+            echo 'the key was in a file, so nothing is kept'
+            exit 1
+          fi
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: always() && hashFiles('applause/**') != ''
+        with:
+          path: applause
+          key: applause-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: applause-${{ github.run_id }}
+          path: applause
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,0 +1,203 @@
+"""APPLAUSE, the plates of other observatories. The rule is in hunts/2026-12-applause.md.
+
+    python -X utf8 -m stars.applause account --out <folder> --stars 1    # only on GitHub: one star first, to see how heavy it is
+    python -X utf8 -m stars.applause account --out <folder>              # then the short account, before the rule is closed
+
+The account counts plates. It asks for no brightness of any star. One question at a time, small ones. What already came stays in the folder,
+so a second run with the same folder goes on from there. On GitHub that only holds if the workflow brings the folder back.
+"""
+import argparse
+import csv
+import io
+import json
+import math
+import os
+import re
+import statistics
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+from . import daily
+
+SITE = "https://www.plate-archive.org/tap/sync"
+STARS = Path(__file__).resolve().parents[1] / "hunts" / "2026-12-500-stars" / "table.csv"
+SIDE, NEAR, WIDE = 1024, 3.0, 10.0  # the pixels of the sky that APPLAUSE uses, and arcseconds from the star
+BATCH, PLATES, PAUSE, WAIT = 10, 300, 3.0, 180
+LONGEST = 100 * 60  # seconds for one run
+
+
+class Stop(Exception):
+    """In words of ours. The answer of the server is never shown."""
+
+
+class Still(urllib.request.HTTPRedirectHandler):
+    """The key goes to the address we wrote and nowhere else."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+OPENER = urllib.request.build_opener(Still)
+
+
+def pixel(ra: float, dec: float, side: int = SIDE) -> int:
+    """The HEALPix pixel of a place, in the nested order (Gorski and others, 2005)."""
+    z, t = math.sin(math.radians(dec)), (ra % 360) / 90
+    if abs(z) <= 2 / 3:
+        a, b = side * (0.5 + t), side * z * 0.75
+        up, down = math.floor(a - b), math.floor(a + b)
+        i, j = up // side, down // side
+        face = (i & 3) + 4 if i == j else i & 3 if i < j else (j & 3) + 8
+        x, y = down % side, side - up % side - 1
+    else:
+        q = min(3, int(t))
+        far = side * math.sqrt(3) * math.cos(math.radians(dec)) / math.sqrt(1 + abs(z))  # keeps its digits near the poles
+        a, b = min(side - 1, int((t - q) * far)), min(side - 1, int((1 - t + q) * far))
+        face, x, y = (q, side - b - 1, side - a - 1) if z > 0 else (q + 8, a, b)
+    out = 0
+    for k in range(side.bit_length() - 1):
+        out |= (x >> k & 1) << 2 * k | (y >> k & 1) << 2 * k + 1
+    return face * side * side + out
+
+
+def ask(sql: str, key: str) -> list[dict]:
+    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "PostgreSQL", "FORMAT": "csv", "QUERY": sql}).encode()
+    head = {"User-Agent": daily.AGENT, "Authorization": f"Token {key}"}
+    first = re.search(r"SELECT (?:DISTINCT )?(?:\w\.)?(\w+)", sql)[1]
+    try:
+        with OPENER.open(urllib.request.Request(SITE, body, head), timeout=WAIT) as r:
+            text = r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        if 300 <= e.code < 400:
+            raise Stop("APPLAUSE sent us to another address, and the key does not go there") from None
+        full = b"connection slots" in e.read(20000)
+        raise Stop("the database has no free connection" if full else f"APPLAUSE refused the question, HTTP {e.code}") from None
+    except (OSError, ValueError):
+        raise Stop("APPLAUSE did not answer") from None
+    finally:
+        time.sleep(PAUSE)
+    if "connection slots" in text[:20000]:
+        raise Stop("the database has no free connection")
+    if not text.startswith(first):
+        raise Stop("the answer is not the table that we asked for")
+    rows = list(csv.DictReader(io.StringIO(text.replace("\0", ""))))
+    if not text.endswith("\n") or rows and None in rows[-1].values():  # the limit of the service is 5 million lines
+        raise Stop("the answer looks cut")
+    return rows
+
+
+def places(stars: list[dict]) -> str:
+    """In the words of the service itself, whose search around a place uses the index of `pos`. Any other way would read four billion lines."""
+    return " OR ".join(f"pos <@ scircle(spoint(RADIANS({s['ra']:.6f}), RADIANS({s['dec']:.6f})), RADIANS({WIDE / 3600:.6f}))" for s in stars)
+
+
+def listed() -> list[dict]:
+    """The 477 stars that hunt 1 looked at. Only the number and the place: what it found is not read here."""
+    with STARS.open(encoding="utf8") as f:
+        return [{"id": r["gaia_dr4"], "ra": float(r["ra"]), "dec": float(r["dec"])} for r in csv.DictReader(f) if r["searched"] == "1"]
+
+
+def account(out: Path, key: str, stars: list[dict] | None = None) -> str:
+    stars, end, slow = stars or listed(), time.monotonic() + LONGEST, [0.0]
+    out.mkdir(parents=True, exist_ok=True)
+
+    def kept(name: str, sql: str) -> list[dict]:
+        file = out / f"{name}.json"
+        if not file.exists():
+            if time.monotonic() > end:
+                raise Stop("no time left: run it again and it goes on")
+            start = time.monotonic()
+            file.write_text(json.dumps(ask(sql, key)), encoding="utf8")
+            slow[0] = max(slow[0], time.monotonic() - start - PAUSE)
+        return json.loads(file.read_text(encoding="utf8"))
+
+    seen, wide, over = ({s["id"]: set() for s in stars} for _ in range(3))
+    for k in range(0, len(stars), BATCH):
+        part = stars[k:k + BATCH]
+        for r in kept(f"seen-{k:03d}-{len(part)}", "SELECT plate_id, ra_icrs, dec_icrs FROM applause_dr4.source_calib WHERE model_prediction >= 0.8 AND annular_bin < 9"
+                      f" AND sextractor_flags < 2 AND ({places(part)})"):
+            for s in part:
+                off = daily.apart(s["ra"], s["dec"], float(r["ra_icrs"]), float(r["dec_icrs"]))
+                if off <= WIDE:
+                    wide[s["id"]].add(int(r["plate_id"]))
+                if off <= NEAR:
+                    seen[s["id"]].add(int(r["plate_id"]))
+        mine = {s["id"]: pixel(s["ra"], s["dec"]) for s in part}
+        for r in kept(f"over-{k:03d}-{len(part)}", f"SELECT DISTINCT plate_id, healpix1024 FROM applause_dr4.solution_healpix WHERE healpix1024 IN ({', '.join(map(str, sorted(set(mine.values()))))})"):
+            for i, p in mine.items():
+                if p == int(r["healpix1024"]):
+                    over[i].add(int(r["plate_id"]))
+    all_, plates = sorted(set().union(*wide.values(), *over.values())), {}
+    for k in range(0, len(all_), PLATES):
+        some = f"plate_id IN ({', '.join(map(str, all_[k:k + PLATES]))})"
+        for r in kept(f"plate-{k:05d}-{len(all_)}", f"SELECT plate_id, archive_id, numexp, method_code, prism, grating, observatory, telescope FROM applause_dr4.plate WHERE {some}"):
+            plates[int(r["plate_id"])] = r | {"year": "", "color_term": "", "faint_limit": ""}
+        for r in kept(f"year-{k:05d}-{len(all_)}", f"SELECT plate_id, year_mid FROM applause_dr4.exposure WHERE {some}"):
+            if r["year_mid"] and int(r["plate_id"]) in plates:
+                plates[int(r["plate_id"])]["year"] = f"{float(r['year_mid']):.2f}"
+        terms: dict[int, list] = {}
+        for r in kept(f"process-{k:05d}-{len(all_)}", f"SELECT plate_id, color_term, faint_limit FROM applause_dr4.process WHERE calibrated = 1 AND {some}"):
+            if r["color_term"] and r["faint_limit"]:
+                terms.setdefault(int(r["plate_id"]), []).append((float(r["color_term"]), float(r["faint_limit"])))
+        for p, v in terms.items():
+            if p in plates:
+                plates[p] |= {n: round(statistics.median(x[i] for x in v), 2) for i, n in enumerate(("color_term", "faint_limit"))}
+    good = {p for p, r in plates.items() if r["numexp"] == "1" and not r["prism"].strip() and not r["grating"].strip() and r["color_term"] != "" and r["year"]}  # one exposure, no prism, a date and a solved brightness
+    year = lambda some: [float(plates[p]["year"]) for p in some]
+    lines = [{"gaia_dr4": s["id"], "over": len(over[s["id"]]), "within_10": len(wide[s["id"]]), "seen": len(seen[s["id"]]), "usable": len(u := seen[s["id"]] & good), "first": min(year(u), default=""), "last": max(year(u), default=""),
+              "observatories": len({plates[p]["observatory"] for p in u})} for s in stars]
+    for name, rows in (("stars", lines), ("plates", [plates[p] for p in sorted(plates)])):
+        with (out / f"{name}.csv").open("w", encoding="utf8", newline="") as f:
+            if rows:
+                w = csv.DictWriter(f, rows[0], lineterminator="\n")
+                w.writeheader()
+                w.writerows(rows)
+    enough = [r for r in lines if r["usable"] >= 20]
+    used = Counter(plates[p]["observatory"] for p in good)
+    terms = Counter(round(plates[p]["color_term"] * 20) / 20 for p in good)
+    said = [f"{sum(r['seen'] > 0 for r in lines)} of {len(lines)} stars were measured at least once, {len(enough)} have 20 usable plates or more",
+            f"{len(plates)} plates cover them, {len(good)} are usable", "observatories: " + ", ".join(f"{k or 'no name'} {n}" for k, n in used.most_common()),
+            "years: " + ", ".join(f"{k}s {n}" for k, n in sorted(Counter(int(float(plates[p]["year"])) // 10 * 10 for p in good).items())),
+            "colour terms: " + ", ".join(f"{k:.2f} {n}" for k, n in sorted(terms.items())), f"range by the rule: {span(terms)}", f"slowest question now: {slow[0]:.0f} s"]
+    return "\n".join(said)
+
+
+def span(terms: Counter) -> tuple[float, float] | None:
+    """Around the most common colour term, the steps of 0.05 that still have a tenth of its plates."""
+    if not terms:
+        return None
+    steps = {round(k * 20): n for k, n in terms.items()}
+    top = max(steps, key=lambda k: (steps[k], -k))
+    lo = hi = top
+    while steps.get(lo - 1, 0) >= steps[top] / 10:
+        lo -= 1
+    while steps.get(hi + 1, 0) >= steps[top] / 10:
+        hi += 1
+    return round(lo / 20 - 0.025, 3), round(hi / 20 + 0.025, 3)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("does", choices=["account"])
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--stars", type=int, default=0, help="only the first ones")
+    a = parser.parse_args()
+    key = os.environ.get("APPLAUSE", "")
+    if not re.fullmatch(r"[0-9A-Za-z]{20,80}", key):
+        print("APPLAUSE: the key is not here, or it does not look like one")
+        return 1
+    try:
+        print(account(a.out, key, listed()[:a.stars] if a.stars else None))
+    except Stop as e:
+        print(f"APPLAUSE stopped: {e}")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

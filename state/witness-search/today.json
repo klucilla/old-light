@@ -1,0 +1,19 @@
+{
+ "day": "2026-12-30",
+ "said": "the queue: looked at 35, 0 leads, 0 still in it",
+ "search": {
+  "looked": 35,
+  "of": {
+   "en": "places where a star exploded",
+   "pt": "lugares onde uma estrela explodiu"
+  },
+  "rule": "modules/witness/hunts/daily-night.md",
+  "left_out": [
+   {
+    "n": 2,
+    "why": "the photos of that night can't be used"
+   }
+  ],
+  "leads": []
+ }
+}

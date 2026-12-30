@@ -53,6 +53,7 @@ uv run python -X utf8 -m witness.tess_hunt  # hunt 2: prints its steps
 uv run python -X utf8 -m witness.hunt3      # hunt 3: prints its steps. Any of them can be stopped and started again
 uv run python -X utf8 -m witness.shelf      # the photos of the stories in daily/archive/
 uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder> --out <empty folder>   # the story of the day
+uv run --locked python -X utf8 -m witness.search --day 2026-12-31 --state <folder> --out <empty folder> --beside <tables of witness.daily>   # the places that stayed behind
 ```
 
 `raw/` and `cache/` hold downloads and git ignores both. `witness.build` downloads about 190 MB, and `witness.examples` about 2 GB.
@@ -73,6 +74,7 @@ uv run --locked python -X utf8 -m witness.daily --day 2026-12-29 --state <folder
 | `witness/hunt3.py` | Hunt 3: makes the list, runs the measurement of hunt 1, and measures twice every number that decides |
 | `witness/disk.py` | Reads a file from the disk itself, for the second measurement of hunt 3 |
 | `witness/daily.py` | The daily story and the daily search, below |
+| `witness/search.py` | The queue: what the daily search left behind, below |
 | `witness/findings.py` | The photos of before and after on the page of findings, one pair for each file in `claims/` |
 | `witness/shelf.py`, `daily/photos.json` | The stories of the archive: which piece of which photo we show |
 | `daily/ideas.md` | The stories that are ready, and one line for each of the next ones |
@@ -89,9 +91,24 @@ Every day the robot of [docs/daily.md](../../docs/daily.md) asks `witness/daily.
 
 Each day it also leaves `search.json`, by the contract of docs/daily-search.md: how many places answered, what was left out and why, and the leads. `--again <lead> --out <empty folder>` asks for every file once more and measures one lead from zero.
 
-When the newest night has no photo, or IRSA does not give its photos that day, the program takes the newest of the last 7 nights that is still to be searched. A night that IRSA did not give may still be searched in those 7 nights, on a day without a newer one, or never.
+When the newest night has no photo, or IRSA does not give its photos that day, the program takes the newest of the last 7 nights that is still to be searched. What stays behind goes to the queue.
 
 **Its limits:** at most 60 photos of the night, 8 minutes, one connection for each site, and only the supernovas that the ZTF Bright Transient Survey classified. "Now" is the last alert of ZTF, or of Rubin when ZTF stopped. A question comes back only after the others that fit that kind of star, and never one of the archive.
+
+## The queue
+
+Some places get no room on their day, and some get no answer from IRSA. `witness/search.py` brings each one back every day, until it is looked at or a reason is written. It also takes the whole nights that left the 7 nights of the collector without being searched. The measurement and the cut are the same, and [the rule](hunts/daily-night.md#the-queue-what-stayed-behind-comes-back) was written before any of these photos was asked for.
+
+It runs in the separate job of [docs/daily-search.md](../../docs/daily-search.md), with one connection: at most 80 places and 105 minutes a day. It only reads the tables of the collector. Its own memory says what happened to each place:
+
+| File | What it keeps |
+| --- | --- |
+| `places.json` | One line for each place: the days without an answer, and the answer or the reason that closed it |
+| `nights.json` | The whole nights that came, and how each one ended |
+| `leads.json` | The leads of the queue |
+| `today.json` | The last day, so that the same day again gives the same answer |
+
+**Its limits:** it doesn't make the list of supernovas again, so a star that got its class more than two months after the night is not searched. A day ends at the fifth lead, and the rest waits for the next day. It never touches the story of the day.
 
 ## Sources
 

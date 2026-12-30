@@ -4,7 +4,7 @@ Todo dia o robô procura um pouco, só com código, sem IA. O que ele acha se ch
 
 | Módulo | Onde procura |
 | --- | --- |
-| Testemunha | A noite do ZTF que se abriu. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
+| Testemunha | A noite do ZTF que se abriu e, desde 30/12/2026, a fila do que ficou para trás: os lugares sem vaga ou sem resposta e as noites que passaram sem ser olhadas. Até 80 lugares por dia na fila. Regra: [daily-night.md](../modules/witness/hunts/daily-night.md) |
 | Planetas | As linhas novas ou alteradas da NASA, do Exoplanet.eu e do Open Exoplanet Catalogue, com as regras das caçadas 1 e 2 |
 | Estrelas | Estrela que mudou nesta semana e não está no VSX, procurada nas placas de Harvard |
 | Asteroides | **Ligada em 29/12/2026.** A prova com um asteroide conhecido deu o mesmo resultado em duas execuções separadas. Ela mede pedaços do "Adote" que já têm cinco respostas, e só depois das cinco |

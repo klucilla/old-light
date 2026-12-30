@@ -39,7 +39,8 @@ LENS, INSIDE = 172, 63.0  # pixels of radius, and arcseconds across the circle: 
 FAMILIES = [("mira", r"M$"), ("dwarf", r"UG"), ("nova", r"N[ABCR]?([:/+|]|$)"), ("pair", r"ZAND"), ("soot", r"RCB")]
 
 VIZIER = ["https://vizier.cfa.harvard.edu/viz-bin/asu-tsv", "https://vizier.cds.unistra.fr/viz-bin/asu-tsv"]
-SPARE, SPARE_FROM = "https://vizier.idia.ac.za/viz-bin/asu-tsv", "2026-10-18"  # South Africa: asked only when the two above fail, and only good with this edition of VSX or a newer one
+SPARE, SPARE_FROM = "https://vizier.idia.ac.za/viz-bin/asu-tsv", "2026-10-18"  # South Africa: asked only when all the others fail, and only good with this edition of VSX or a newer one
+NASA, NASA_PAGE = "https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync", "https://heasarc.gsfc.nasa.gov/W3Browse/all/aavsovsx.html"  # the same list, kept by NASA. The proof is in hunts/2026-12-vsx-nasa.md
 FIELD = ("CDS/P/DSS2/color", 1975, 1998)  # the colour photo around the circle of "now", and the years of its plates. The one of ZTF has seams and holes
 
 HARVARD = "This work has made use of data provided by Digital Access to a Sky Century @ Harvard (DASCH), which has been partially supported by NSF grants AST-0407380, AST-0909073, and AST-1313370. Work on DASCH Data Release 7 received support from the Smithsonian American Women\u2019s History Initiative Pool."
@@ -116,8 +117,11 @@ def image(body: bytes) -> np.ndarray:
 def variables() -> list[dict]:
     """The known variables that get bright enough for a plate and then nearly vanish: VSX, asked on the day and not copied here."""
     ask = {"-source": "B/vsx/vsx", "-out.max": 90000, "-out": "OID,Name,RAJ2000,DEJ2000,Type,max,n_max,f_min,min,n_min,Period", "max": "<13.5", "min": ">14", "V": "==0"}
-    for base in (*VIZIER, SPARE):
+    for base in (*VIZIER, NASA, SPARE):
         try:
+            if base == NASA:
+                nasa_edition()
+                return chosen(nasa("max_mag < 13.5 AND min_mag > 14 AND variability_flag = 0", timeout=75))
             text = get(base, ask, timeout=75, tries=1).decode("utf-8", "replace")
             return known(edition(text) if base == SPARE else text)
         except (OSError, LookupError):
@@ -137,13 +141,46 @@ def edition(text: str) -> str:
     return text
 
 
+def nasa_edition() -> str:
+    """The day of the table of NASA, which only its page says."""
+    found = re.search(r"last\s+updated\s+on\s+(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})", re.sub(r"<[^>]*>", " ", get(NASA_PAGE, timeout=60).decode("utf-8", "replace")))
+    months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+    day = f"{found[3]}-{months.index(found[2]) + 1:02d}-{int(found[1]):02d}" if found and found[2] in months else ""
+    if day < SPARE_FROM:
+        raise LookupError("the copy of NASA has an old VSX, or does not say which one it has")
+    return day
+
+
+COLUMNS = {"OID": "source_number", "Name": "name", "RAJ2000": "ra", "DEJ2000": "dec", "Type": "variability_type", "max": "max_mag", "n_max": "max_mag_system",
+           "f_min": "min_mag_type", "min": "min_mag", "n_min": "min_mag_system", "Period": "period"}
+
+
+def nasa(where: str, timeout: float = 150) -> list[dict]:
+    """Lines of VSX in the copy of NASA, with the names that VizieR gives to the columns. An answer that is short, cut or empty is an error."""
+    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "text/plain", "QUERY": f"SELECT {', '.join(COLUMNS.values())} FROM aavsovsx WHERE {where}"}).encode()
+    with urllib.request.urlopen(urllib.request.Request(NASA, body, {"User-Agent": AGENT}), timeout=timeout) as r:
+        text = r.read().decode("utf-8", "replace")
+    time.sleep(1)
+    lines = text.splitlines()
+    said = re.search(r"^Number of rows:\s*(\d+)\s*$", text, re.M)
+    if not said or [c.strip() for c in lines[0].split("|")] != list(COLUMNS.values()):
+        raise LookupError("the copy of NASA did not answer about VSX, or not to the end")
+    rows = [[c.strip() for c in line.split("|")] for line in text.split("\n\n")[0].splitlines()[1:]]
+    if not rows or len(rows) != int(said[1]) or any(len(r) != len(COLUMNS) or not r[0].isdigit() for r in rows):
+        raise LookupError("the copy of NASA sent fewer stars than it says")
+    return [{k: "" if v == "null" else v for k, v in zip(COLUMNS, r)} for r in rows]
+
+
 def known(text: str) -> list[dict]:
     lines = [line.split("\t") for line in text.splitlines() if line.strip() and not line.startswith("#")]
     if len(lines) < 4:
         raise LookupError("VizieR sent no variable stars")
+    return chosen([{k: v.strip() for k, v in zip(lines[0], cells)} for cells in lines[3:]])
+
+
+def chosen(rows: list[dict]) -> list[dict]:
     out = []
-    for cells in lines[3:]:
-        r = {k: v.strip() for k, v in zip(lines[0], cells)}
+    for r in rows:
         family = next((name for name, form in FAMILIES if re.match(form, r["Type"])), None)
         if family and not r["f_min"] and float(r["min"]) - float(r["max"]) >= AMPLITUDE:
             out.append({"vsx": int(r["OID"]), "name": r["Name"], "ra": float(r["RAJ2000"]), "dec": float(r["DEJ2000"]), "type": r["Type"], "family": family,
@@ -155,7 +192,7 @@ def known(text: str) -> list[dict]:
 
 def apart(ra1, dec1, ra2, dec2) -> float:
     """Arcseconds between two near places."""
-    return float(np.hypot((ra1 - ra2) * np.cos(np.radians(dec1)), dec1 - dec2) * 3600)
+    return float(np.hypot(((ra1 - ra2 + 180) % 360 - 180) * np.cos(np.radians(dec1)), dec1 - dec2) * 3600)
 
 
 def matched(seen: list[dict], stars: list[dict]) -> list[dict]:

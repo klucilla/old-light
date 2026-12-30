@@ -31,6 +31,7 @@ COLUMNS = "i:objectId,i:ra,i:dec,i:jd,i:fid,i:magpsf,i:isdiffpos,i:magnr,i:distn
 ON_STAR, REAL, REACH, CHANGE, ALERTS = 1.5, 0.8, 15.5, 0.3, 5  # arcseconds, score, magnitude, magnitudes from the usual, alerts in its life
 AGAIN, WEEK = 0.2, 8  # magnitudes and days: the second alert that says it was no accident
 LISTED, LIST_SIZE = 5, 300  # arcseconds around a place in VSX, and places in one question
+KNOWN_STAR = (10602, 239.87567, 25.92017)  # T Coronae Borealis: number in VSX, and place
 SAME, PLATES, WRONG = 3, 40, 1.0  # arcseconds in Harvard's catalogue, plates with the star, and magnitudes brighter that mean another star
 GOOD, A_DAY, MOST_LEADS = 20, 25, 5
 TIME = 1000  # seconds. The robot stops everything at 1200
@@ -114,27 +115,48 @@ def history(oid: str) -> list[dict]:
 # ---------------------------------------------------------------- the lists
 
 def listed(stars: list[dict]) -> dict[str, dict]:
-    """Those that VSX has, with the kind and the two extremes. A star asked to the third copy keeps the edition of VSX that it had."""
-    out = {}
+    """Those that VSX has, with the kind and the two extremes. A star asked only to a spare copy keeps the edition of VSX that it had."""
+    out, copies, day = {}, [*daily.VIZIER, daily.NASA, daily.SPARE], ""
     for i in range(0, len(stars), LIST_SIZE):
         part = stars[i:i + LIST_SIZE]
         ask = f"-source=B/vsx/vsx\n-out.max=unlimited\n-out=_q,OID,Name,Type,max,f_min,min\n-c.rs={LISTED}\n-c=<<====end\n" + "\n".join(f"{s['ra']:.5f} {s['dec']:+.5f}" for s in part) + "\n====end\n"
-        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0], daily.SPARE]
-        for k, base in enumerate(copies):
+        while True:
+            base = copies[0]
             try:
-                text = post(base, ask.encode())
-                found = vsx(daily.edition(text) if base == daily.SPARE else text, len(part))
+                if base == daily.NASA:
+                    day = day or daily.nasa_edition()
+                    found = nasa(part)
+                else:
+                    text = post(base, ask.encode())
+                    found = vsx(daily.edition(text) if base == daily.SPARE else text, len(part))
+                    day = daily.edition_of(text)
                 break
-            except (OSError, LookupError):
-                if k == len(copies) - 1:
+            except (OSError, LookupError):  # one that failed is not asked again in this run
+                copies.pop(0)
+                if not copies:
                     raise
-                time.sleep(10)
-        if base == daily.SPARE:
+                day = ""
+        if base not in daily.VIZIER:
             for s in part:
-                s["third_copy"] = int(daily.edition_of(text).replace("-", ""))
+                s |= {"third_copy": int(day.replace("-", "")), "copy": base}
         out |= {part[n - 1]["oid"]: r for n, r in found}
     if len(stars) >= 100 and len(out) < len(stars) / 3:  # it has 95 in 100 of them on a normal night
         raise LookupError("VSX has too few of the stars, so the copy that answered is not whole")
+    return out
+
+
+def nasa(part: list[dict]) -> list[tuple[int, dict]]:
+    """The same question to the copy of NASA, which gives one list for all the places. T Coronae Borealis goes along: without it, the answer does not count."""
+    places = [(s["ra"], s["dec"]) for s in part] + [KNOWN_STAR[1:]]
+    rows = daily.nasa(" OR ".join(f"CONTAINS(POINT('ICRS', ra, dec), CIRCLE('ICRS', {a:.5f}, {d:.5f}, {(LISTED + 1) / 3600:.6f})) = 1" for a, d in places))
+    if KNOWN_STAR[0] not in {int(r["OID"]) for r in rows}:
+        raise LookupError("the copy of NASA did not find a star that everybody knows")
+    out = []
+    for n, (a, d) in enumerate(places[:-1], 1):
+        near = min(((daily.apart(a, d, float(r["RAJ2000"]), float(r["DEJ2000"])), i) for i, r in enumerate(rows)), default=(LISTED + 1, 0))
+        if near[0] <= LISTED:
+            r = rows[near[1]]
+            out.append((n, {"name": r["Name"], "type": r["Type"], "max": r["max"], "min": "" if r["f_min"] else r["min"]}))
     return out
 
 
@@ -277,7 +299,7 @@ def lead(star: dict, seen: dict) -> dict:
 def numbers(star: dict, seen: dict) -> dict:
     out = {"change_this_week": star["step"], "usual_on_plates": seen["usual"], "change_on_plates": seen["size"] if seen["kind"] == "fade" else -seen["size"], "nights": seen["nights"],
            "first_year": year(seen["start"]), "plates_passed": len(seen["plates"]), "plates_opened": seen["opened"], "ra": star["ra"], "dec": star["dec"]}
-    if star.get("third_copy"):  # year, month and day. A star that entered VSX after it would look new here
+    if star.get("third_copy"):  # NASA or South Africa. Year, month and day. A star that entered VSX after it would look new here
         out["vsx_only_third_copy_edition"] = star["third_copy"]
     return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
 
@@ -374,7 +396,7 @@ def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], 
     if other := second(star, alerts):
         say(f"second alert of the week, in {color(other['i:fid'])} light: change, where below zero is brighter", away(other), "magnitudes", ztf)
         say("second alert of the week: time from the first", other["i:jd"] - star["jd"], "days", ztf)
-    say("VSX was asked only to its third copy, which may be old, so the VSX of today still has to be looked at: the edition it had", star.get("third_copy"), "year, month and day", daily.SPARE)
+    say("VSX was asked only to a spare copy, which may be old, so the VSX of today still has to be looked at: the edition it had", star.get("third_copy"), "year, month and day", star.get("copy", daily.SPARE))
     if entry:
         say("from the star of ZTF to the star of Harvard's catalogue", daily.apart(star["ra"], star["dec"], float(entry["ra_deg"]), float(entry["dec_deg"])), "arcseconds", "the two catalogues")
         say("brightness of the star in the catalogue used for the plates, in blue light", float(entry["stdmag"]), "magnitude", f"Harvard's catalogue, {entry['ref_text']}")

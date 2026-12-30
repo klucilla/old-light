@@ -38,7 +38,9 @@ Other counts were made before this one, from the same copy of the list. They com
 | --- | --- |
 | 8,473 and 687 | It also lets in the types that begin with "SLSN" (superluminous) and the names that do not begin with "SN", almost all "AT". It counts each name once, and takes out hunt 1, the 250 of hunt 3, the 29 supernovas searched in the TESS films, and the 3 names of item 6 of hunt 3 |
 | 8,499 and 690 | The same types and names, but it counts rows and not names, one row without a name included, and leaves the 29 of the TESS films in |
-| 8,325 and 683 | The types and names of hunt 3, with no limit in declination, and with the 2 supernovas that hunt 3 left out for their dates |
+| 8,325 and 683 | The types and names of hunt 3, with no limit in declination. It takes out hunt 1 and the 250 of hunt 3, but not the 2 of them that were outside the dates, nor the 3 supernovas whose photos were opened for another reason |
+
+**The supernovas of the [TESS films](tess-films.md) stay in.** Of the 29 searched there, 3 are among the 681: SN 2020aatc, SN 2024bhp and SN 2024jii. We never opened a ZTF photo of them. On the scoreboard they will count once.
 
 The list of hunt 3 took types that begin with "SN" and names that begin with "SN". We keep that, because only the order was to change.
 

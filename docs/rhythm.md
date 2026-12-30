@@ -48,7 +48,7 @@ Ordem do dono, 30/12/2026. Uma vez por semana, `tools/reread/reread.py` pergunta
 
 | Achados | Fonte | O que ele procura |
 | --- | --- | --- |
-| As supernovas | A página de cada uma no TNS, como visitante, com 12 segundos entre páginas | Primeira detecção diferente da que está no achado, tipo que deixou de ser supernova, ou nota nova |
+| As supernovas | A página de cada uma no TNS, como visitante, com 12 segundos entre páginas. Lida do PC do projeto | Primeira detecção diferente da que está no achado, tipo que deixou de ser supernova, ou nota nova |
 | A estrela de 1986 | VSX | Linha diferente da que lemos |
 | O ponto de 2020 | JPL e MPC | Um asteroide conhecido, ou um relato solto daquela noite, no mesmo lugar |
 
@@ -56,6 +56,7 @@ Os achados de Planetas ficam de fora, porque o diário dos catálogos já os rel
 
 - **Se algo mudou**, vira item do aviso de segunda. Nenhum achado muda de estado sozinho.
 - **O item volta toda segunda** até uma sessão corrigir o achado, anotar a leitura em `tools/reread/read.csv`, ou escrever a decisão em `decided.csv`.
+- **O TNS recusa as máquinas do GitHub** (erro 403, testado em 30/12/2026), e ninguém contorna isso. As páginas são lidas do PC, com `python tools/reread/reread.py pc`, que leva dois minutos e escreve `tools/reread/tns.json`. O robô confere esse arquivo com os achados. Com mais de 8 dias, ele não vale, e o aviso diz.
 - **Fonte sem resposta é "sem resposta"**, nunca "nada mudou". O aviso diz quais ficaram sem reler.
 
 ## A fila

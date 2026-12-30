@@ -1,14 +1,16 @@
 """Once a week: did the sources behind our findings change? Order of the owner, 30 December 2026. Only code, and nothing here changes a finding.
 
-    python tools/reread/reread.py --out reread.json [--only witness-sn-2020xqj ...]
+    python tools/reread/reread.py pc                      reads the pages of the TNS and writes tns.json. About two minutes
+    python tools/reread/reread.py week --out reread.json  the other sources, and what tns.json says. The robot of the week runs it
 
 For each finding that stands, except the ones of Planets, which the diary of the catalogs reads every day (tools/diary):
-- a supernova: its page in the Transient Name Server (TNS), as a guest, 12 seconds between two pages. The first detection has to be the one written in the claim,
+- a supernova: its page in the Transient Name Server (TNS), as a guest, 12 seconds between two pages. The TNS refuses the machines of GitHub (HTTP 403, tried on
+  30 December 2026), and nobody goes around that: `pc` runs on the computer of the project, and tns.json has the day. The first detection has to be the one of the claim,
   the type has to be a supernova, and a note linked there has to be one that somebody of the project read: read.csv;
 - the star of 1986: its row in VSX has to be the one of read.csv;
 - the dot of 2020: is there now an asteroid at that place and speed at JPL, or a loose report of that night in the file of the Minor Planet Center?
 
-A source that does not answer is "no answer". It is never "nothing changed", and it is never asked in another way.
+A source that does not answer is "no answer". It is never "nothing changed", and it is never asked in another way. When the network failed, it is asked once more, a minute later.
 A difference stays in the notice of every Monday until a session corrects the claim, writes the note in read.csv, or decides it in modules/<name>/hunts/decided.csv.
 """
 import argparse
@@ -21,7 +23,6 @@ import math
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -32,6 +33,7 @@ from witness import tns  # noqa: E402  only what reads a page. It needs nothing 
 
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 PAUSE = 12  # seconds between two pages of the TNS
+PAGES, FRESH = ROOT / "tools/reread/tns.json", 8  # what the pages said, and for how many days it counts as read this week
 VSX = "https://vsx.aavso.org/index.php?view=api.object&format=json&ident="
 JPL = "https://ssd-api.jpl.nasa.gov/sb_ident.api?"
 LOOSE = "https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz"
@@ -44,14 +46,21 @@ class NoAnswer(Exception):
     pass
 
 
+class NetworkFailed(NoAnswer):
+    """Nobody said no: on 30 December 2026 three sites failed at the same moment on the computer of the project, and answered minutes later."""
+
+
+def failed(e: Exception) -> NoAnswer:
+    code = getattr(e, "code", None)
+    return NoAnswer(f"HTTP {code}") if code and code < 500 else NetworkFailed(f"HTTP {code}" if code else f"{type(e).__name__}: {str(getattr(e, 'reason', e))[:80]}")
+
+
 def get(url: str, timeout=60) -> bytes:
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": AGENT}), timeout=timeout) as r:
             return r.read()
-    except urllib.error.HTTPError as e:
-        raise NoAnswer(f"HTTP {e.code}") from None
-    except OSError as e:
-        raise NoAnswer(type(e).__name__) from None
+    except OSError as e:  # an HTTPError is one too
+        raise failed(e) from None
 
 
 def read(root: Path = ROOT) -> dict[tuple[str, str], set[str]]:
@@ -67,20 +76,25 @@ def when(t: str) -> str:
 
 # ---------------------------------------------------------------- one function for each kind of source. Each gives the differences, as (a short key, a sentence in Portuguese)
 
-def supernova(text: str, page: str, notes: set[str]) -> list[tuple[str, str]]:
-    """The claim and the page of the TNS today."""
-    said = re.search(r"First detection on (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", text)[1]
-    ours = "{} {}:00".format(*re.search(r"ztf_\d+\S*, (\d{4}-\d\d-\d\d) (\d\d:\d\d) UTC", text).groups())
+def of_page(page: str) -> dict:
+    """What a page of the TNS says that matters to a finding."""
     seen = tns.detections(page)
     if not seen:
         raise NoAnswer("a page without the table")  # a page that asks if we are a person, for example
-    out, first = [], seen[0][0]
+    kind = re.search(r"field-type.{0,120}?<b>(.*?)</b>", page, re.S)
+    return {"first": seen[0][0], "type": kind[1] if kind else "", "notes": sorted(set(re.findall(r"astronotes/astronote/(\d{4}-\d+)", page)))}
+
+
+def supernova(text: str, page: dict, notes: set[str]) -> list[tuple[str, str]]:
+    """The claim, and what its page of the TNS says."""
+    said = re.search(r"First detection on (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)", text)[1]
+    ours = "{} {}:00".format(*re.search(r"ztf_\d+\S*, (\d{4}-\d\d-\d\d) (\d\d:\d\d) UTC", text).groups())
+    out, first = [], page["first"]
     if first != said:
         out.append((f"first-{first}", f"A primeira detecção no TNS agora é de {when(first)} UTC. No nosso achado é de {when(said)}." + (" É mais antiga que a nossa foto." if first <= ours else "")))
-    kind = re.search(r"field-type.{0,120}?<b>(.*?)</b>", page, re.S)
-    if kind and not kind[1].startswith("SN"):
-        out.append((f"type-{kind[1]}", "O TNS não chama mais de supernova."))
-    out += [(f"note-{n}", f"O TNS liga a ela a nota {n}, que ninguém do projeto leu ainda.") for n in sorted(set(re.findall(r"astronotes/astronote/(\d{4}-\d+)", page)) - notes)]
+    if not page["type"].startswith("SN"):
+        out.append((f"type-{page['type']}", "O TNS não chama mais de supernova."))
+    out += [(f"note-{n}", f"O TNS liga a ela a nota {n}, que ninguém do projeto leu ainda.") for n in sorted(set(page["notes"]) - notes)]
     return out
 
 
@@ -148,12 +162,12 @@ def of_mpc() -> list[tuple[str, str]]:
     try:
         return loose(stream(LOOSE))
     except (OSError, EOFError) as e:
-        raise NoAnswer(type(e).__name__) from None
+        raise failed(e) from None
 
 
 def of_jpl() -> list[tuple[str, str]]:
     ask = {"sb-kind": "a", "mpc-code": "I41", "obs-time": f"{DOT['jd']}", "mag-required": "false", "fov-ra-center": "06-20-42.96", "fov-dec-center": "22-19-15.6", "fov-ra-hwidth": "0.1", "fov-dec-hwidth": "0.1", "two-pass": "true", "suppress-first-pass": "true"}
-    return known(json.loads(get(JPL + urllib.parse.urlencode(ask), 540)))
+    return known(json.loads(get(JPL + urllib.parse.urlencode(ask), 300)))
 
 
 def standing(root: Path = ROOT) -> dict[str, str]:
@@ -162,48 +176,77 @@ def standing(root: Path = ROOT) -> dict[str, str]:
     return {k: t for k, t in texts.items() if not k.startswith("planets-") and not re.search(r"^status: withdrawn", t, re.M)}
 
 
-def ask(root: Path = ROOT, only=(), sleep=time.sleep) -> list[dict]:
+def address(text: str) -> str:
+    return f"{tns.SITE}/object/{re.search(r'wis-tns.org/object/(\w+)', text)[1]}"
+
+
+def pages(root: Path = ROOT, sleep=time.sleep) -> dict:
+    """The page of each supernova, one at a time. After two in a row without an answer it leaves the site in peace."""
+    out, silent = {}, 0
+    for claim, text in standing(root).items():
+        if not claim.startswith("witness-") or silent == 2:
+            continue
+        sleep(PAUSE)
+        try:
+            out[claim] = of_page(get(address(text)).decode("utf8", "replace"))
+            silent = 0
+        except NoAnswer as e:
+            print(f"{claim}: no answer, {e}", file=sys.stderr)
+            silent += 1
+    return out
+
+
+def ask(today: dt.date, root: Path = ROOT, file: Path = PAGES, sleep=time.sleep) -> list[dict]:
     """One line for each question: the finding, the source, and what it said."""
     texts, notes = standing(root), read(root)
+    book = json.loads(file.read_text("utf8")) if file.is_file() else {"day": "2026-01-01", "pages": {}}
 
     def one(claim: str, source: str, url: str, question) -> dict:
         line = {"claim": claim, "source": source, "url": url}
+
+        def twice():
+            try:
+                return question()
+            except NetworkFailed:
+                sleep(60)
+                return question()
+
         try:
-            return line | {"answer": "yes", "changes": [{"id": f"again-{claim}-{re.sub(r'[^A-Za-z0-9]+', '-', key)}", "text": text} for key, text in question()]}
+            return line | {"answer": "yes", "changes": [{"id": f"again-{claim}-{re.sub(r'[^A-Za-z0-9]+', '-', key)}", "text": text} for key, text in twice()]}
         except NoAnswer as e:
             return line | {"answer": "no", "why": str(e)}
         except (ValueError, KeyError, TypeError, IndexError, StopIteration) as e:  # the source changed its shape
             return line | {"answer": "no", "why": f"we could not read it ({type(e).__name__})"}
 
-    def supernovas() -> list[dict]:
-        out = []
-        for claim in (c for c in texts if c.startswith("witness-")):
-            if len(out) > 1 and all(x["answer"] == "no" for x in out[-2:]):
-                out.append({"claim": claim, "source": "TNS", "url": out[-1]["url"], "answer": "no", "why": "not asked: two pages before it did not answer"})
-                continue
-            sleep(PAUSE)
-            url = f"{tns.SITE}/object/{re.search(r'wis-tns.org/object/(\w+)', texts[claim])[1]}"
-            out.append(one(claim, "TNS", url, lambda u=url, c=claim: supernova(texts[c], get(u).decode("utf8", "replace"), notes.get((c, "note"), set()))))
-        return out
+    def of_tns(claim: str) -> list[tuple[str, str]]:
+        if claim not in book["pages"] or (today - dt.date.fromisoformat(book["day"])).days > FRESH:
+            raise NoAnswer(f"not read since {book['day']}")
+        return supernova(texts[claim], book["pages"][claim], notes.get((claim, "note"), set()))
 
-    texts = {k: t for k, t in texts.items() if not only or k in only}
-    jobs = [supernovas]
+    jobs = [lambda c=c: one(c, "TNS", address(t), lambda: of_tns(c)) for c, t in texts.items() if c.startswith("witness-")]
     if "stars-1986g" in texts:
         url = VSX + urllib.parse.quote("SN 1986G")
-        jobs.append(lambda: [one("stars-1986g", "VSX", url, lambda: variable(json.loads(get(url)), notes[("stars-1986g", "vsx")]))])
+        jobs.append(lambda: one("stars-1986g", "VSX", url, lambda: variable(json.loads(get(url)), notes["stars-1986g", "vsx"])))
     if "asteroids-20200114" in texts:
-        jobs.append(lambda: [one("asteroids-20200114", "JPL", "https://ssd.jpl.nasa.gov/tools/sb_ident.html", of_jpl)])
-        jobs.append(lambda: [one("asteroids-20200114", "MPC", "https://www.minorplanetcenter.net/iau/ECS/MPCAT-OBS/MPCAT-OBS.html", of_mpc)])
-    with cf.ThreadPoolExecutor(len(jobs)) as pool:  # one worker for each site, so none sees more than one connection
-        return [x for part in pool.map(lambda j: j(), jobs) for x in part]
+        jobs.append(lambda: one("asteroids-20200114", "JPL", "https://ssd.jpl.nasa.gov/tools/sb_ident.html", of_jpl))
+        jobs.append(lambda: one("asteroids-20200114", "MPC", "https://www.minorplanetcenter.net/iau/ECS/MPCAT-OBS/MPCAT-OBS.html", of_mpc))
+    with cf.ThreadPoolExecutor(len(jobs)) as pool:  # one question for each site
+        return list(pool.map(lambda j: j(), jobs))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("step", choices=("pc", "week"))
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--only", nargs="*", default=())
     a = parser.parse_args()
-    lines = ask(only=a.only)
+    today = dt.datetime.now(dt.UTC).date()
+    if a.step == "pc":
+        got = pages()
+        if not got:
+            print("the TNS gave no page, so tns.json stays as it was")
+            return 1
+        PAGES.write_text(json.dumps({"day": f"{today}", "pages": got}, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
+    lines = ask(today)
     if a.out:
         a.out.write_text(json.dumps(lines, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
     for x in lines:

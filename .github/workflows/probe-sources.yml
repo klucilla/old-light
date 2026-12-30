@@ -19,6 +19,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          if [ "$ONLY" = Findings ]; then python3 tools/reread/reread.py | tee -a "$GITHUB_STEP_SUMMARY"; else python3 tools/daily/probe.py "$ONLY"; fi
+          if [ "$ONLY" = Findings ]; then python3 tools/reread/reread.py week | tee -a "$GITHUB_STEP_SUMMARY"; else python3 tools/daily/probe.py "$ONLY"; fi
         env:
           ONLY: ${{ inputs.only }}

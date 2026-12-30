@@ -33,7 +33,7 @@ If any fails, the page says that it could not recognize the sky, and gives no pl
 
 Written after the free photos of the sky were opened, and before any photo of "What must never fit" was. The four conditions and all their limits are the same.
 
-The first program knew 4 of the first 8 free photos that it tried. In the others, the brightest spots were windows, snow, leaves and lamps, and the stars came after them. So what counts as a point changed:
+The first program knew 3 of the first 7 free photos that it tried, with 8 seconds for each. In the others, the brightest spots were windows, snow, leaves and lamps, and the stars came after them. So what counts as a point changed:
 
 - **It has to look like a star:** small, round, and with an even background around it. Its light is summed over its own size.
 - **It cannot be on the ground:** a piece of the photo where most of the strong spots do not look like stars is left out.

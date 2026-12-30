@@ -9,6 +9,7 @@ is never shown either: only a word of ours. The name of the account, which comes
 """
 import argparse
 import csv
+import http.client
 import io
 import json
 import math
@@ -36,7 +37,7 @@ FIRST = {name: photos[0][1] for name, photos in OURS.items()} | {"SN 2024jz": 60
 RECORD = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59402.28600, "SN 2022ubg": 59832.54,
           "SN 2021bhd": 59242.58800, "SN 2020xqj": 59140.69100, "SN 2022acfz": 59913.47551, "SN 2024jz": 60312.65}
 PAGE = {"SN 2022ubg": 59835.53825, "SN 2024jz": 60314.64131}  # the later time of the TNS page, when a note has an older one
-NOT_BLIND = {"SN 2022ubg", "SN 2024jz"}
+NOT_BLIND = {"SN 2022ubg": "not blind", "SN 2024jz": "not blind", "SN 2021bhd": "not blind for 24 January 2021"}
 NEW_REFERENCE = 58882.0  # ATLAS changed its reference photos
 
 COLUMNS = ["MJD", "m", "dm", "uJy", "duJy", "F", "err", "chi/N", "RA", "Dec", "x", "y", "maj", "min", "phi", "apfit", "mag5sig", "PA_DEG", "Sky", "Obs"]
@@ -111,7 +112,7 @@ class Atlas:
                 told = (e.headers.get("Retry-After") or "").strip()
                 pause = float(told) if told.isdigit() else 30.0
                 again = e.code == 429 or body is None
-            except (OSError, ValueError):  # no connection, or a broken answer
+            except (OSError, ValueError, http.client.HTTPException):  # no connection, or a broken answer
                 pause, again = 30.0, body is None
             self.failures += 1
             if self.failures >= PATIENCE:
@@ -201,11 +202,11 @@ def read(text: str) -> list[dict]:
         return []
     lines = text.split("\n")
     names = lines[0].lstrip("#").split()
-    if not lines[0].startswith("###") or NEEDED - set(names) or lines[-1]:
-        raise Stop("an answer of ATLAS came in another form")
+    if not lines[0].startswith("###") or NEEDED - set(names) or lines[-1]:  # only the shape is said, never what is in it
+        raise Stop(f"an answer of ATLAS came in another form: {len(lines)} lines, {len(names)} names, {len(NEEDED - set(names))} missing, {'no ' if lines[-1] else ''}end of line")
     rows = [line.split() for line in lines[1:-1] if line.strip()]
-    if any(len(r) != len(names) for r in rows):
-        raise Stop("an answer of ATLAS came in another form")
+    if bad := next((r for r in rows if len(r) != len(names)), None):
+        raise Stop(f"an answer of ATLAS came in another form: {len(bad)} values for {len(names)} names")
     return [{k: v for k, v in zip(names, r) if k in COLUMNS} for r in rows]
 
 
@@ -220,7 +221,7 @@ def table(one: Path, two: Path, to: Path = TABLE) -> list[Request]:
         order = [sorted(rows, key=lambda r: (float(r["MJD"]), r["Obs"])) for rows in (first, second)]
         if order[0] != order[1]:
             differ.append(request)
-        for r in order[0]:
+        for r in order[0] or order[1]:  # when only one round has photos, they stay in the table, marked
             out.append({"name": request[0], "window": request[1], "same": "no" if request in differ else "yes"} | r)
     with to.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, ["name", "window", "same", *COLUMNS], lineterminator="\n", restval="")
@@ -365,7 +366,7 @@ def main() -> None:
             print("the two rounds differ in:" if differ else "the two rounds are the same", *(f"{n} {w}" for n, w in differ))
         else:
             for name, d in judge().items():
-                print(f"{name}: {d['answer']}{' (' + d['why'] + ')' if d['why'] else ''}{', not blind' if name in NOT_BLIND else ''}{', up to the time of the page: ' + d['page'] if 'page' in d else ''}"
+                print(f"{name}: {d['answer']}{' (' + d['why'] + ')' if d['why'] else ''}{', ' + NOT_BLIND[name] if name in NOT_BLIND else ''}{', up to the time of the page: ' + d['page'] if 'page' in d else ''}"
                       f". Control: {d['controls']} visits, {d['false']} false. Noise x{d['noise']:.2f}")
                 print(*(show(v, name) for v in d["between"]), sep="\n")
                 for v in d["before"]:

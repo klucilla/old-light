@@ -103,7 +103,7 @@ For SN 2021smj and SN 2022acfz, with two hours between our photo and the record,
 
 ## False alarms
 
-The control is the false alarm of this rule, measured with the same cut: some 200 visits, we expect, in eight places where there was no star. We write how many see something. More than one in the eight places means that the cut is too weak. Then no answer "saw it" counts, for any of the eight.
+The control is the false alarm of this rule, measured with the same cut: some 200 visits, we expect, in eight places where there was no star. We write how many visits see something, and in how many places. If it happens in two or more of the eight places, however many visits it was in each, the cut is too weak. Then no answer "saw it" counts, for any of the eight.
 
 ## How it is done
 

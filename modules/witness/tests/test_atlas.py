@@ -160,8 +160,17 @@ def test_no_photos_is_an_answer_and_a_failure_is_not(server, tmp_path):
 def test_a_table_cut_short_is_not_an_answer():
     assert len(atlas.read(HEAD + line(60000, 1))) == 1 and atlas.read("") == []
     for text in (HEAD + line(60000, 1)[:-1], HEAD + "60000 1 2\n", "<html></html>\n", HEAD.replace("duJy", "other") + line(60000, 1)):
-        with pytest.raises(atlas.Stop):
+        with pytest.raises(atlas.Stop) as e:
             atlas.read(text)
+        assert "19.0" not in str(e.value) and "html" not in str(e.value)
+
+
+def test_the_table_with_and_without_the_angle_of_the_photo():
+    """The page of the service lists PA_DEG, and the tests of its own program do not have it."""
+    old = " ".join(v for i, v in enumerate(line(60000, 7).split()) if i != 17) + "\n"
+    r = atlas.read(HEAD.replace("PA_DEG ", "") + old)[0]
+    assert (r["uJy"], r["Sky"], r["Obs"][:3]) == ("7", "20.5", "01a") and "PA_DEG" not in r and atlas.good(r)
+    assert atlas.read(HEAD + line(60000, 7))[0] == r | {"PA_DEG": "0.1"}
 
 
 # ---- the two rounds
@@ -175,8 +184,12 @@ def test_two_rounds_have_to_be_two_and_the_same(server, tmp_path):
     f = tmp_path / "2" / "2021qvv-main.txt"
     f.write_text(f.read_text().replace(" 5.0 ", " 5.1 "), newline="\n")
     assert atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv") == [("SN 2021qvv", "main")]
-    rows = [r for r in csv.DictReader((tmp_path / "t.csv").open()) if r["name"] == "SN 2021qvv"]
-    assert atlas.decide("SN 2021qvv", rows)["answer"] == "no answer"
+    for text in (f.read_text(), ""):  # another number, or no photo at all in one of the rounds
+        for a, b in (("1", "2"), ("2", "1")):
+            f.write_text(text, newline="\n")
+            assert atlas.table(tmp_path / a, tmp_path / b, tmp_path / "t.csv") == [("SN 2021qvv", "main")]
+            rows = [r for r in csv.DictReader((tmp_path / "t.csv").open()) if r["name"] == "SN 2021qvv"]
+            assert atlas.decide("SN 2021qvv", rows)["answer"] == "no answer"
 
 
 # ---- the rule
@@ -273,3 +286,15 @@ def test_two_bad_controls_end_every_yes(tmp_path):
         w.writerows(rows)
     out = atlas.judge(tmp_path / "t.csv")
     assert "more than one place" in out["SN 2024ahv"]["why"] and set(out) == set(zfps.PLACES) and "page" in out["SN 2022ubg"]
+
+
+def test_a_download_cut_in_the_middle_is_tried_again(server, monkeypatch):
+    real, broken = server.open, [atlas.http.client.IncompleteRead(b"half")]
+
+    def open_(request, timeout):
+        if broken:
+            raise broken.pop()
+        return real(request, timeout)
+
+    monkeypatch.setattr(server, "open", open_)
+    assert atlas.Atlas(KEY).mine() == {} and server.slept == [30.0]

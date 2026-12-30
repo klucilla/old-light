@@ -62,7 +62,7 @@ A place that was already looked at never comes back, whatever the answer was: `n
 
 - **At most 80 places a day**, and no new place after 105 minutes. At 115 the program stops where it is and keeps what it has: a place in the middle was not looked at, and stays in the queue. The false alarm below is the reason of the 80
 - **More patience:** up to 90 seconds for each file, three times. The collector waits 30, twice, and that is how the 3 got no answer
-- When three places in a row of one night get no answer, the night is left for another day, and every place of it that was still waiting counts one day without an answer. When that happens with three nights, IRSA is down, and the day ends there
+- When three places in a row of one night get no answer, the night is left for another day, and every place of it that was still waiting counts one day without an answer. The same goes for a night whose lists do not answer. When that happens with three nights, something is down, and the day ends there
 
 **What closes a place for good:**
 

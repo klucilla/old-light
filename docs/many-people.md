@@ -151,7 +151,7 @@ A resposta do dono à PARADA 5. A letra B saiu: foi trocada pela ordem seguinte.
 > - O exemplo aparece só uma vez por aparelho e com aparência bem diferente das fotos reais.
 > - Ninguém abre as fotos da fila para testar.
 >
-> D. "MANDE SUA FOTO DO CÉU", na própria página, sem cadastro e sem GitHub
+> D. [trocado em 30/12/2026 por "Que céu é este?", no fim deste arquivo] "MANDE SUA FOTO DO CÉU", na própria página, sem cadastro e sem GitHub
 > - Passos: escolher a foto; o aparelho confere se há estrelas; confirmar a data; cidade em uma lista, opcional; marcar "A foto é minha e vocês podem usar"; enviar.
 > - O aparelho reduz a foto para menos de 1,5 MB e apaga a localização e os outros dados escondidos antes de enviar. Não pedir nome nem e-mail.
 > - Foto sem estrelas não é enviada, com uma explicação gentil.
@@ -608,3 +608,31 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 4. PARA NÃO PARAR À TOA. Se todas as sessões estiverem esperando, adiantem o próximo item já aprovado da fila que não dispute servidor nem processador. Não precisam perguntar.
 >
 > PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### "Que céu é este?", 30/12/2026, 18h50
+
+O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são particulares.
+
+> "QUE CÉU É ESTE?", 30/12, 18h50. Não parem Marte, a caçada nem o SSOIS. Troca o item D ("Mande sua foto do céu") de 29/12.
+>
+> 1. IDEIA (luz-1). A pessoa escolhe uma foto do céu, e o próprio aparelho reconhece as estrelas. A foto NÃO é enviada: sem servidor, sem cadastro, sem custo.
+>
+> 2. O QUE ELA RECEBE
+>    - A foto com os nomes: estrelas, constelações, aglomerados, nebulosas e planetas.
+>    - Quantas estrelas apareceram e até que brilho.
+>    - "O que acontecia ali naquela noite": novas e supernovas conhecidas, e se estavam claras o bastante para a foto.
+>    - Botão para guardar e compartilhar a imagem nova, sem localização nem outros dados escondidos.
+>
+> 3. COMO
+>    - Achar os pontos, casar com um catálogo pequeno e medir a lente. Em Python, as 8 fotos do dono levaram 7 segundos.
+>    - Confiram a licença do catálogo antes. Usei o HYG para testar.
+>    - Foto sem estrelas ou sem encaixe: explicação gentil, nunca um palpite.
+>
+> 4. GABARITO: [fotos particulares do dono. O endereço delas e as respostas ficam fora do repositório]
+>    - NÃO copiem para o repositório: as fotos têm localização. Só para teste, nada publicado.
+>    - [...]
+>    - Testem também com fotos de outras câmeras, de licença livre, e com fotos que não são do céu. Nenhuma destas pode ganhar um lugar.
+>
+> 5. LINGUAGEM: não prometer descoberta. Ponto sem explicação é "não sabemos ainda", com os motivos comuns: avião, satélite, defeito da foto.
+>
+> PARADA: quando eu puder testar no celular, antes de ir ao ar. Mostrem as telas em imagem.

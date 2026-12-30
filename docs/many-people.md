@@ -461,3 +461,34 @@ O fluxo está em [rhythm.md](rhythm.md).
 >
 > CONSUMO: uma sessão por vez. Durante a caçada, a sessão descansa enquanto o código roda.
 > INCORPORAR: sim para 1, 3 e 6, com testes verdes. Resultado de 2 e ligar 4: PARADA.
+
+### Ligar todas as fontes, 30/12/2026, 10h30
+
+> LIGAR TODAS AS FONTES, 30/12, 10h30 (acrescenta ao bloco COBERTURA; não parem o que está em curso)
+>
+> O dono quer as cinco fontes ligadas. Uma de cada vez, com teste. Quem passar liga sem nova pergunta.
+>
+> 1. CORREÇÃO DOS NÚMEROS: as supernovas que passam nas colunas e nunca foram olhadas são 8.473, e 687 têm pico abaixo de 17. A etapa do TNS deve deixar perto da metade. As noites lentas do IRSA foram só 15/08, 29/08 e 01/09/2018.
+>
+> 2. RELER OS NOSSOS ACHADOS, UMA VEZ POR SEMANA, só código: para cada achado em pé, perguntar à fonte se algo mudou. Supernovas: a página do TNS, como visitante, com 12 segundos entre páginas. Estrela e asteroide: VSX, JPL e MPC. Se alguém publicou antes ou corrigiu a data, vira item do aviso de segunda. Nada muda de estado sozinho.
+>
+> 3. AS CINCO FONTES, nesta ordem:
+>    a. MARTE, câmera CTX (luz-5). Substitui o item 4 de COBERTURA e é a última tentativa de Mundos. Procurar mancha escura nova entre duas fotos do mesmo lugar. Gabarito: Daubar e colegas, 10.5281/zenodo.6604912, CC BY 4.0. Fotos: planetarydata.jpl.nasa.gov, que abriu hoje.
+>    b. APPLAUSE (luz-3). Consulta pública em plate-archive.org/tap, tabela applause_dr4.plate, 94.090 placas. Procurar as mesmas estrelas que já procuramos em Harvard. Serve de plano para quando o ZTF parar.
+>    c. TEPCat (luz-1), quarta lista de planetas. Hoje o servidor não aceitou conexão do PC do dono. Tentem uma vez por dia, também de uma máquina do GitHub. Se não abrir até 05/01, escrevam o motivo e sigam.
+>    d. NOIRLab (luz-2), só depois da caçada. Fotos públicas da câmera DECam para supernovas sem foto do ZTF. Aqui não há foto de diferença pronta, então a medida, o corte e o alarme falso são próprios.
+>    e. SSOIS (luz-4), só nos dez asteroides públicos, para achar o mesmo asteroide em outro telescópio. Testem a consulta por programa. Nada da fila do Adote.
+>
+> 4. PARA UMA FONTE LIGAR, tudo isto:
+>    - aberta sem conta e sem custo, termos lidos e crédito certo;
+>    - regra, corte e limites em commit antes de olhar;
+>    - exemplo conhecido reencontrado;
+>    - alarme falso de no máximo um por semana, somando com o que o projeto já tem;
+>    - até 2 conexões por site, com pausa.
+>    Se falhar, fica desligada, com o motivo escrito. Não afrouxem o limite depois de ver o resultado.
+>
+> 5. docs/coverage.md ganha a coluna "fontes que usamos, fontes que faltam e por quê". O aviso de segunda diz, em uma linha, quais fontes ligaram na semana.
+>
+> ORDEM GERAL: fila e caçada de Testemunha, depois 2, depois 3. Uma sessão por vez, para poupar o plano. Enquanto o código roda, a sessão descansa.
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 4 inteiro cumprido.
+> PARADA só se: algo pedir conta, dinheiro, envio de mensagem ou apagar arquivo. Ou quando as cinco tiverem resposta.

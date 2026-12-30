@@ -214,7 +214,16 @@ def lroc():
     return f'page of the releases, {len(text) / 1000:.0f} kB'
 
 
+def tepcat():
+    """A fourth list of planets that the owner wants. On 30 December 2026 its server refused every connection from his computer."""
+    rows = list(csv.reader(io.StringIO(get('https://www.astro.keele.ac.uk/jkt/tepcat/allplanets-csv.csv', timeout=60).decode('utf-8', 'replace'))))
+    if len(rows) < 1000 or 'System' not in rows[0][0]:
+        raise ValueError(f'{len(rows)} lines, and the first one is {rows[:1]}'[:120])
+    return f'{len(rows) - 1} planets, {len(rows[0])} columns'
+
+
 SITES = [
+    [('TEPCat', 'TEPCat', tepcat)],
     [('Planets', 'NASA Exoplanet Archive', nasa)],
     [('Planets', 'Exoplanet.eu', exoplanet_eu)],
     [('Planets', 'Open Exoplanet Catalogue', oec)],
@@ -259,7 +268,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0]] for site in SITES) if s]
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] != 'TEPCat')] for site in SITES) if s]  # TEPCat is not a source of ours yet, so its silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

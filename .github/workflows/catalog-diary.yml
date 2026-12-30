@@ -79,6 +79,14 @@ jobs:
           python3 tools/diary/diary.py --state ../state --summary "$GITHUB_STEP_SUMMARY" --pull-request ../pull-request.md || code=$?
           [ $code = 0 ] || [ $code = 3 ] || exit $code # 3: a catalog has not been read for a week. Said at the end
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Is TEPCat open today?
+        # A fourth list that the owner wants. Its server refuses every connection since 30 December 2026. One try a day until 5 January 2027
+        if: steps.today.outputs.left == 'yes'
+        run: |
+          [ "$(date -u +%F)" '<' 2027-01-06 ] || exit 0
+          said=$(python3 tools/daily/probe.py TEPCat | grep 'TEPCat | TEPCat' || true)
+          [ -f ../state/tepcat.md ] || printf '| Day | | For | Source | Seconds | Tries | Answer |\n| --- | --- | --- | --- | ---: | ---: | --- |\n' > ../state/tepcat.md
+          echo "| $(date -u +%F) ${said:-| | | | | | no answer |}" >> ../state/tepcat.md
       - name: Keep what changed
         if: steps.today.outputs.left == 'yes'
         run: |

@@ -534,3 +534,25 @@ O fluxo está em [rhythm.md](rhythm.md).
 >
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
 > PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### VizieR e APPLAUSE, 30/12/2026, 13h05
+
+> VIZIER E APPLAUSE, 30/12, 13h05. Não parem nada do que está rodando.
+>
+> 1. VIZIER. Testado às 12h58 do PC: África do Sul e China respondem certo. França, Harvard, Japão, Índia e Rússia não.
+>    - Lista de variáveis (VSX): fica como a luz-3 fez. A China não entra, porque a edição dela é de 14/12/2025.
+>    - Catálogos que não mudam, como o de Landolt: podem usar África do Sul e depois China, com o mesmo teste de linha conhecida.
+>    - França e Harvard continuam em primeiro lugar quando voltarem.
+>    - Não troquem para o astroquery. A escolha automática de espelho (find_mirror) só vê se o site abre, e o limite padrão é de 50 linhas.
+>
+> 2. APPLAUSE. O erro é "remaining connection slots are reserved": o banco deles está sem conexão livre. Não é recusa.
+>    - O dono já guardou o token no segredo APPLAUSE. Incluam no check-keys, com resposta separada para "chave recusada" e "banco sem conexão".
+>    - Uso só no GitHub Actions, no cabeçalho "Authorization: Token ...". Nunca em arquivo, log, PR ou chat.
+>    - Uma tentativa a cada 30 minutos, uma conexão por vez, consultas pequenas. Nada de insistir em sequência.
+>    - Quando voltar: regra em commit antes, exemplo conhecido e alarme falso medido, como no item 4 das 10h30.
+>    - Se não voltar até 05/01, fica como "tentada" na página de cobertura, e a fila segue.
+>
+> 3. ENQUANTO ISSO, a luz-3 segue no ATLAS das oito e no StarGlass.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.

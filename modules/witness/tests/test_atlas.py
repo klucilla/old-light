@@ -224,7 +224,7 @@ def test_the_other_test_asks_its_own_and_keeps_no_measurement_from_before(server
     body = (tmp_path / "out" / "south.csv").read_text()
     rows = {r["name"]: r for r in csv.DictReader(io.StringIO(body))}
     assert set(rows) == set(atlas.SOUTH) | set(atlas.CHANGED) and {r["agrees"] for r in rows.values()} == {"yes"}
-    assert rows["AT 2026amms"]["atlas"] == "seen in 1 of 1" and rows["AT 2026amms"]["telescopes"] == "01a 04a" and rows["ZTF18acmrfpz"]["atlas"] == "o -0.91"
+    assert rows["AT 2026amms"]["atlas"] == "seen in 1 of 1 with the old reference" and rows["AT 2026amms"]["telescopes"] == "01a 04a" and rows["ZTF18acmrfpz"]["atlas"] == "o -0.91"
     assert "777" not in body and "776" not in body and KEY not in body and ACCOUNT not in body
 
 

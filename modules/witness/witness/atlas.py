@@ -61,6 +61,7 @@ SOUTH = {"AT 2026amms": (178.85198, -50.3021, 61381.0600), "AT 2026apjr": (199.1
 # The six stars of 28 December that ZTF saw changing and ASAS-SN measured in the same hours: place, MJD of the alert, change in magnitudes, below zero is brighter.
 CHANGED = {"ZTF18acmrfpz": (108.22270, -4.15901, 61402.37863, -0.91), "ZTF18achctoi": (91.14692, 21.75444, 61402.35134, 0.51), "ZTF18adaihgh": (115.97013, -17.78472, 61402.37720, -0.47),
            "ZTF18adawpem": (115.40832, -24.70973, 61402.37672, 0.43), "ZTF19aadledt": (120.67524, -9.42887, 61402.44183, 0.32), "ZTF19aakqkjr": (120.38129, -22.04411, 61402.37672, -0.32)}
+CHANGED_AGAIN = 61391.823  # 17 December 2026, 19:45 UTC: new reference photos, in the middle of the days of most of the six in the south
 SAME_HOURS, CHANGE = 0.125, 0.3  # days to each side of the alert, and the change that Stars asks for
 
 Request = tuple[str, str]  # the supernova, and "main" or "control". In the other test, "south" or "star"
@@ -428,7 +429,9 @@ def south_line(request: Request, rows: list[dict], task: dict) -> dict:
         when = SOUTH[name][2]
         main, _, _ = settle(some, [], when)
         later = [v for v in main if v["start"] > when]
-        return out | {"known": "in the sky", "atlas": f"seen in {sum(sees(v) for v in later)} of {len(later)}", "agrees": "yes" if any(sees(v) for v in later) else "no" if later else ""}
+        old, new = ([v for v in later if (v["start"] < CHANGED_AGAIN) == o] for o in (True, False))
+        said = ", ".join(f"seen in {sum(sees(v) for v in some)} of {len(some)} with the {w} reference" for some, w in ((old, "old"), (new, "new")) if some)
+        return out | {"known": "in the sky", "atlas": said, "agrees": "yes" if any(sees(v) for v in later) else "no" if later else ""}
     when, step = CHANGED[name][2:]
     steps = {}
     for band in CLOSE:

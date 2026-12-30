@@ -80,6 +80,8 @@ jobs:
       fail-fast: false # a source that is down never stops the others
       matrix:
         project: ${{ fromJSON(needs.plan.outputs.projects) }}
+    concurrency: # Witness and the night ask the same archive, IRSA: one after the other, so the robot never has two connections there. The number of the run is there because GitHub can leave a run waiting for good
+      group: ${{ contains(fromJSON('["witness", "night"]'), matrix.project) && format('irsa-{0}', github.run_id) || format('{1}-{0}', github.run_id, matrix.project) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

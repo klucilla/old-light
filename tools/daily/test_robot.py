@@ -202,7 +202,7 @@ def ready():
         file.parent.mkdir(parents=True, exist_ok=True)
         file.write_text(code, encoding="utf-8")
 
-    def command(self, project, day, state, out):
+    def command(self, project, day, state, out, beside=None):
         return [sys.executable, str(self.root / "modules" / project / project / "daily.py"), "--day", day, "--state", str(state), "--out", str(out)]
 
     def slot(self, now: dt.datetime, seed=1) -> dict:
@@ -601,9 +601,42 @@ class TheSearch(unittest.TestCase):
         for status in ("queued", "in_progress"):
             busy = robot.plan(self.state, NOON, [run(status, 1), run("completed", 5)])
             self.assertEqual((busy["projects"], busy["searches"], busy["alone"]), (["planets"], [], []))
-        self.assertEqual(robot.plan(self.state, NOON, [run("in_progress", 4)]), free)  # GitHub left it there for good
+        self.assertEqual(robot.plan(self.state, NOON, [run("in_progress", 4)])["projects"], ["planets"])  # two of them, one after the other, take more than four hours
+        self.assertEqual(robot.plan(self.state, NOON, [run("in_progress", 6)]), free)  # GitHub left it there for good
         robot.save(robot.search_file(self.state, DAY, "asteroids"), {})
         self.assertEqual(robot.plan(self.state, NOON)["alone"], [])  # once a day
+
+    def test_the_other_search_of_witness_goes_after_the_one_of_its_collector(self):
+        """Both write in searches/<day>/witness.json. The second one takes what stayed behind, so the file of the first may not send it home."""
+        folder = self.root / "modules/witness"
+        (folder / "witness").mkdir(parents=True)
+        (folder / "hunts").mkdir()
+        (folder / "hunts/daily-x.md").write_text("The rule", encoding="utf-8")
+        for program in ("daily", "search"):
+            (folder / "witness" / f"{program}.py").write_text("", encoding="utf-8")
+        robot.keep_search(self.state, "witness", DAY, self.found("witness", looked=9, leads=("a-1",), data="2026-10-28", left_out=[{"n": 34, "why": "no room"}]), "now")
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], ["witness-search"])
+        robot.keep(self.state, self.result(None, "witness", code=3, said="the queue is empty"), NOON)
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], ["witness-search"])  # the night of today may still leave something behind
+        robot.keep(self.state, self.result(self.found("witness", looked=5, leads=("b-2", "c-3", "d-4", "e-5", "f-6", "g-7")), "witness"), NOON)
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], ["witness-search"])  # it was refused
+        said = robot.keep(self.state, self.result(self.found("witness", looked=30, leads=("a-1", "b-2")), "witness"), NOON)["witness-search"]
+        self.assertIn("looked at 30 rows, 1 leads", said)
+        day = robot.load(robot.search_file(self.state, DAY, "witness"), {})
+        self.assertEqual((day["looked"], [x["id"] for x in day["leads"]], day["read"], day["left_out"]), (39, ["a-1", "b-2"], ["2026-10-28"], [{"n": 34, "why": "no room"}]))
+        self.assertEqual(robot.plan(self.state, NOON)["alone"], [])
+        self.assertEqual(robot.plan(self.state, NOON + dt.timedelta(days=1))["alone"], ["witness-search"])
+        self.assertTrue((self.state / "state/witness-search/seen.csv").is_file())
+        for name in ("witness", "witness-search"):  # each one measures its leads again, with its own program
+            self.again({"b-2": "no"}, name=name, folder=self.result(self.found("witness", leads=("b-2",)), "witness") / "one")
+            self.assertIn(("witness.search" if name.endswith("search") else "witness.daily", "b-2", True), self.ran)
+
+    def test_the_other_search_of_witness_reads_the_tables_of_its_collector(self):
+        ran = []
+        with mock.patch.object(robot.subprocess, "run", side_effect=lambda a, **k: ran.append(a) or subprocess.CompletedProcess(a, 3, "nothing new", "")):
+            for name in ("witness-search", "witness", "planets-search"):
+                robot.collect(name, self.state, Path(tempfile.mkdtemp(dir=self.root)) / "r", NOON)
+        self.assertEqual([a[a.index("--beside") + 1] if "--beside" in a else None for a in ran], [str((self.state / "state/witness").resolve()), None, None])
 
     def test_what_is_kept_is_the_sentence_of_the_program_and_an_error_when_there_was_one(self):
         for code, kept in ((3, "no new piece"), (0, "no new piece"), (1, "Error: broken")):
@@ -640,7 +673,13 @@ class TheWorkflow(unittest.TestCase):
         self.assertIn("gh workflow run slow-search.yml --ref main", daily)
         self.assertNotIn("actions/cache", slow)  # in a public repository anybody can read a cache
         self.assertGreater(int(re.search(r"timeout-minutes: (1\d\d)", slow)[1]) * 60, max(robot.ALONE.values()))
-        self.assertGreater(robot.STUCK.total_seconds(), max(robot.ALONE.values()))
+        self.assertGreater(robot.STUCK.total_seconds(), sum(robot.ALONE.values()) + robot.SECONDS)
+        self.assertIn("max-parallel: 1", slow)
+
+    def test_the_robot_never_asks_irsa_for_two_things_at_a_time(self):
+        """The owner, on 30 December 2026: at most two connections there, and one of them is of the hunt on his computer."""
+        daily = (Path(__file__).parents[2] / ".github/workflows/daily.yml").read_text(encoding="utf-8")
+        self.assertIn(f"contains(fromJSON('{json.dumps(list(robot.SKY))}'), matrix.project) && format('irsa-", daily)
 
     def test_the_clock_leaves_the_next_one_before_it_wakes_the_robots(self):
         folder = Path(__file__).parents[2] / ".github/workflows"

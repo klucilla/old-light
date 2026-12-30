@@ -40,9 +40,10 @@ SEARCH = "-search"  # "planets-search" is the search of Planets: another program
 WAKES, LAST_CALL = 9, 20  # hours, UTC. Before the first nothing is asked. After the second an old story may fill the day
 AGAIN = dt.timedelta(hours=5)  # a project that told its story is asked again after this
 PATIENCE, LONG = 12 * 60, 20 * 60  # seconds for one collector, and for one search
-ALONE = {"asteroids": 125 * 60}  # a search that may wait minutes for each photo, and its seconds. It has a workflow of its own, slow-search.yml, so nobody waits for it
+ALONE = {"witness": 120 * 60, "asteroids": 125 * 60}  # a search that may wait minutes for each photo, and its seconds. They have a workflow of their own, slow-search.yml, one after the other
+COLLECTS = {"witness"}  # its collector of stories searches the night that opened, and its other search takes what stayed behind. Both count in the same file of the day
 SKY = ("witness", NIGHT)  # they ask the archive that the slow search asks, so they wait while it works
-STUCK = dt.timedelta(hours=3)  # a run of GitHub older than this does not count as working: one was left waiting for good on 29 December 2026
+STUCK = dt.timedelta(hours=5)  # more than all of ALONE together. A run of GitHub older than this does not count as working: one was left waiting for good on 29 December 2026
 SECOND, SECONDS = 8 * 60, 20 * 60  # seconds to measure one lead again, and all the leads of one search
 PHOTO, STATE, SHELF = 120_000, 5_000_000, 200_000_000  # bytes: one photo, the tables of one project, all the photos kept
 LEADS = 5  # of one search in one day
@@ -275,6 +276,11 @@ def kept(state: Path, day: str, project: str) -> Path:
     return state / "stories" / day / f"{project}.json"
 
 
+def second_turn(state: Path) -> Path:
+    """The last day on which the other search of a project of COLLECTS had something to search: its collector has already written the file of that day."""
+    return state / "second-turn.json"
+
+
 def night_file(state: Path, date) -> Path:
     return state / "nights" / f"{date}.json"
 
@@ -362,30 +368,35 @@ def plan(state: Path, now: dt.datetime, slow: list[dict] | None = None) -> dict:
     if busy:
         collect = [p for p in collect if p not in SKY]
     old = [p for p in PROJECTS if now.hour >= LAST_CALL and shelf(p).is_dir() and not kept(state, day, p).is_file()]
-    searches = [p + SEARCH for p in PROJECTS if (ROOT / "modules" / p / p / "search.py").is_file() and not search_file(state, day, p).is_file()]
+    turns = load(second_turn(state), {})
+    searched = lambda p: turns.get(p) == day if p in COLLECTS else search_file(state, day, p).is_file()  # noqa: E731
+    searches = [p + SEARCH for p in PROJECTS if (ROOT / "modules" / p / p / "search.py").is_file() and not searched(p)]
     alone = [s for s in searches if s.removesuffix(SEARCH) in ALONE]
     return {"projects": collect, "searches": [s for s in searches if s not in alone], "alone": [] if busy else alone, "publish": bool(collect or old or turned)}
 
 
 # ---------------------------------------------------------------- collecting: one project, on its own machine
 
-def command(project: str, day: str, state: Path, out: Path) -> list[str]:
+def command(project: str, day: str, state: Path, out: Path, beside: Path | None = None) -> list[str]:
     code = [str(Path(night.__file__).resolve())] if project == NIGHT else ["-m", f"{project.removesuffix(SEARCH)}.{'search' if project.endswith(SEARCH) else 'daily'}"]
-    return ["uv", "run", "--no-project" if project == NIGHT else "--locked", "python", "-X", "utf8", *code, "--day", day, "--state", str(state), "--out", str(out)]
+    return ["uv", "run", "--no-project" if project == NIGHT else "--locked", "python", "-X", "utf8", *code, "--day", day, "--state", str(state), "--out", str(out),
+            *(["--beside", str(beside)] if beside else [])]
 
 
 def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
     """Never raises: what went wrong is written down, for the page and for the log."""
     day = f"{now:%Y-%m-%d}"
     result.mkdir(parents=True, exist_ok=True)
-    mine, out = result / "state", result / "out"
+    mine, out, beside = result / "state", result / "out", None
     if (state / "state" / project).is_dir():
         shutil.copytree(state / "state" / project, mine)  # a copy: a broken run leaves no trace
+    if project.endswith(SEARCH) and project.removesuffix(SEARCH) in COLLECTS:  # the tables of its collector, only to read: they say what stayed behind
+        beside = (state / "state" / project.removesuffix(SEARCH)).resolve()
     mine.mkdir(exist_ok=True)
     out.mkdir()
     patience = ALONE.get(project.removesuffix(SEARCH), LONG) if project.endswith(SEARCH) else PATIENCE
     try:
-        run = subprocess.run(command(project, day, mine.resolve(), out.resolve()), cwd=ROOT if project == NIGHT else ROOT / "modules" / project.removesuffix(SEARCH),
+        run = subprocess.run(command(project, day, mine.resolve(), out.resolve(), beside), cwd=ROOT if project == NIGHT else ROOT / "modules" / project.removesuffix(SEARCH),
                              capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=patience)
         # The last line is what is kept. When all went well it is of the program, and not of uv, which writes "Installed 13 packages" beside the errors
         code, text = run.returncode, "\n".join((run.stderr, run.stdout) if run.returncode in (0, NOTHING_NEW) else (run.stdout, run.stderr))
@@ -403,9 +414,9 @@ def collect(project: str, state: Path, result: Path, now: dt.datetime) -> dict:
 def second(name: str, state: Path, result: Path, now: dt.datetime) -> dict[str, dict]:
     """Every lead of a search is measured again, on the same day, from new downloads: another run of the same program. So are the older ones that still
     have no second measure. Never raises: a source that is down leaves the reason, and the next day tries again."""
-    project = name.removesuffix(SEARCH)
-    program = "search" if (ROOT / "modules" / project / project / "search.py").is_file() else "daily"
-    if project not in PROJECTS or program != ("search" if name.endswith(SEARCH) else "daily"):
+    project, program = name.removesuffix(SEARCH), "search" if name.endswith(SEARCH) else "daily"
+    there = (ROOT / "modules" / project / project / "search.py").is_file()
+    if project not in PROJECTS or (program == "search") != there and not (project in COLLECTS and program == "daily"):
         return {}
     fresh, tables = load(result / "out" / "search.json", {}).get("leads", []), result / "state"
     older = [x for f in sorted(state.glob(f"searches/*/{project}.json"), reverse=True) for x in load(f, {}).get("leads", []) if waits(x)]
@@ -568,6 +579,8 @@ def keep(state: Path, results: Path, now: dt.datetime) -> dict:
             sound(r, folder)
             need(r["code"] or file.is_file(), "it says that it searched, and left no search.json")
             report[name] = keep_search(state, project, r["day"], check_search(file, project), r["at"]) if file.is_file() else r["said"] or "nothing to search today"
+            if file.is_file() and project in COLLECTS:
+                save(second_turn(state), load(second_turn(state), {}) | {project: r["day"]})
         except Refused as e:
             report[name] = str(e)
             continue

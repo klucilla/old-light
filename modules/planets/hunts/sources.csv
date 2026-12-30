@@ -1,0 +1,6 @@
+source,state,since,why
+NASA Exoplanet Archive,used,,"A lista oficial, e os artigos que ela cita"
+Exoplanet.eu,used,,Lista do Observatório de Paris
+Open Exoplanet Catalogue,used,,"Lista aberta, no GitHub"
+Crossref,used,,Diz quais artigos têm errata
+TEPCat,missing,,"O servidor recusa a conexão desde 30/12/2026, do PC do projeto e do GitHub. Uma tentativa por dia até 05/01/2027"

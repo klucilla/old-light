@@ -1,0 +1,59 @@
+{
+ "day": "2026-12-30",
+ "pages": {
+  "witness-sn-2020xqj": {
+   "first": "2020-10-18 16:35:02",
+   "type": "SN II",
+   "notes": []
+  },
+  "witness-sn-2021bhd": {
+   "first": "2021-01-28 14:06:43",
+   "type": "SN Ib/c",
+   "notes": [
+    "2021-31",
+    "2021-39",
+    "2021-56"
+   ]
+  },
+  "witness-sn-2021qvv": {
+   "first": "2021-06-23 06:10:04",
+   "type": "SN Ia-91bg-like",
+   "notes": [
+    "2021-178"
+   ]
+  },
+  "witness-sn-2021smj": {
+   "first": "2021-07-07 06:51:50",
+   "type": "SN Ia",
+   "notes": [
+    "2021-190"
+   ]
+  },
+  "witness-sn-2022acfz": {
+   "first": "2022-11-30 11:24:44",
+   "type": "SN II",
+   "notes": [
+    "2022-256"
+   ]
+  },
+  "witness-sn-2022ubg": {
+   "first": "2022-09-13 12:55:05",
+   "type": "SN Ia",
+   "notes": [
+    "2022-190"
+   ]
+  },
+  "witness-sn-2024ahv": {
+   "first": "2024-01-16 20:26:13",
+   "type": "SN Ib",
+   "notes": []
+  },
+  "witness-sn-2024jz": {
+   "first": "2024-01-05 15:23:29",
+   "type": "SN Ia",
+   "notes": [
+    "2024-7"
+   ]
+  }
+ }
+}

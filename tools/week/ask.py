@@ -217,7 +217,7 @@ def run(client, facts: dict, out: Path, minutes: float, cap: float, room: int, g
             answers["opinions"][i]["opus"] = {"verdict": "cannot_tell", "why_not": why} if message is None else check.read(message, texts[i][0])
     # the reviewer goes last, alone, because it reads what the others said of each lead
     said = lambda i: [f"{m['verdict']}: {m['said'].get('short') or ''}" for m in (answers["opinions"].get(i, {}).get(k) or {} for k in ("sonnet", "opus")) if m.get("said") and not m["why_not"]]  # noqa: E731
-    read = [{**{k: v for k, v in x.items() if k != "lead"}, "opinion": said(x["lead"])} if x["kind"] == "lead" else x for x in facts["facts"]]
+    read = [{**{k: v for k, v in x.items() if k != "lead"}, "opinion": said(x["lead"])} if x["kind"] == "lead" else x for x in facts["facts"] if x["kind"] != "source"]  # what changed in a source is only code, by the order of the owner
     message, why = lots.send({"review": (check.OPUS, REVIEWER, "The facts of the week:\n\n" + json.dumps(read, ensure_ascii=False, indent=1), WORDS)}, "revisor")["review"]
     answers["review"] = {"items": [], "refused": [], "failed": why} if message is None else review(message, read)
     answers["bill"] = [*old, *lots.bill]

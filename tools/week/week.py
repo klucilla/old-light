@@ -22,7 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/outbox"))
 sys.path.insert(0, str(ROOT / "tools/check"))
+sys.path.insert(0, str(ROOT / "tools/coverage"))
 import check  # noqa: E402
+import coverage  # noqa: E402
 import outbox  # noqa: E402
 
 FIRST = dt.date(2027, 1, 4)  # the Monday of the first notice of all: the owner said yes in the middle of a week, on 29 December 2026
@@ -47,7 +49,7 @@ DOUBT = {  # why a lead may be wrong, while nobody has looked at it
 }
 SAID = {"LROC team": "a equipe da câmera LROC, da Lua"}  # who gets a message, when its name is not the name of a catalog
 ROBOTS = {"site": "A publicação do site", "daily": "A coleta do dia", "catalog-diary": "O diário dos catálogos", "doubts": "O aviso das contestações", "clock": "O relógio dos robôs", "week": "O aviso da semana",
-          "draft": "O rascunho do Zenodo", "ai-key": "O exame da IA"}
+          "slow-search": "A busca demorada", "draft": "O rascunho do Zenodo", "ai-key": "O exame da IA"}
 SESSIONS = {"luz-0": "a montagem", "luz-1": "Planetas", "luz-2": "Testemunha", "luz-3": "Estrelas", "luz-4": "Asteroides", "luz-5": "Mundos"}
 
 
@@ -185,8 +187,8 @@ def of_github(hub: Path | None, now: dt.datetime) -> tuple[list[dict], list[str]
     return out, lost
 
 
-def of_robot(state: Path, now: dt.datetime) -> tuple[list[dict], list[dict]]:
-    """(what was searched in the week, what went wrong)."""
+def of_robot(state: Path, now: dt.datetime, root: Path = ROOT) -> tuple[list[dict], list[dict]]:
+    """(what was searched in the week, with what is left to look at, and what went wrong)."""
     here = f"{REPO}/tree/daily"
     first = f"{now.astimezone(BRASILIA).date() - dt.timedelta(days=7)}"
     looked, wrong = [], []
@@ -194,9 +196,9 @@ def of_robot(state: Path, now: dt.datetime) -> tuple[list[dict], list[dict]]:
         mine = [load(f, {}) for f in sorted(state.glob(f"searches/*/{p}.json")) if f.parent.name >= first]
         n = sum(s.get("looked", 0) for s in mine)
         if not mine:
-            looked.append({"project": p, "days": 0})
+            looked.append({"project": p, "days": 0, "left": coverage.line(p, state, root)})
             continue
-        looked.append({"project": p, "days": len(mine), "looked": n, "of": mine[-1]["of"]["pt"], "leads": sum(len(s.get("leads", [])) for s in mine)})
+        looked.append({"project": p, "days": len(mine), "looked": n, "of": mine[-1]["of"]["pt"], "leads": sum(len(s.get("leads", [])) for s in mine), "left": coverage.line(p, state, root)})
         down = [x for s in mine for x in s.get("left_out", []) if re.search(r"did not answer|not answer|is down", x["why"])]
         if down:
             wrong.append({"kind": "problem", "text": f"{NAMES[p]}: em {sum(x['n'] for x in down)} casos um site de dados não respondeu nesta semana, e eles não contam como procurados.", "links": [f"{here}/searches"], "yours": False})
@@ -226,6 +228,22 @@ def of_the_outbox(now: dt.datetime, root: Path = ROOT) -> list[dict]:
             who = f"você, quando der: {who.removeprefix('dono: ')}. Este aviso só lembra, e não pede" if who.startswith("dono: ") else plain(who)
             out.append({"kind": "waiting", "text": f"Para {to}, sobre {about}. Falta: {plain(m.get('missing') or '')}. Agora depende de {who}.", "links": links, "yours": False})
     return out
+
+
+def of_sources(lines: list[dict] | None, root: Path = ROOT) -> tuple[list[dict], str, list[str]]:
+    """(what changed in the sources behind our findings, one line about the rest, what is missing), from tools/reread/reread.py. Only a session changes a finding."""
+    if lines is None:
+        return [], "", ["Os nossos achados não foram relidos nesta semana: o programa parou."]
+    called, done, out = names(root, "README.pt-BR.md"), decided(root), []
+    for x in lines:
+        for c in x.get("changes", []):
+            if c["id"] not in done:
+                name = called.get(x["claim"], x["claim"])
+                out.append({"kind": "source", "text": f"{name}. {safe(c['text'])}", "links": [x["url"]], "yours": True, "lead": c["id"],
+                            "ask": {"title": f"Um achado nosso: {name}", "saw": safe(c["text"]), "doubt": "Pode ser só um relato novo, sem peso. Ninguém conferiu ainda.", "yes": "uma sessão relê a fonte e corrige ou retira o achado. Nada é enviado. **Se não:** o aviso não repete isto."}})
+    down = [f"{called.get(x['claim'], x['claim'])} ({x['source']})" for x in lines if x["answer"] == "no"]
+    asked = len({x["claim"] for x in lines})
+    return out, f"{asked} achados, em {', '.join(sorted({x['source'] for x in lines}))}. {'Nada mudou' if not out else 'Mudou: ' + str(len(out))}{' no que respondeu' if down else ''}.", [f"Uma fonte não respondeu, e estes achados não foram relidos: {', '.join(down)}."] * bool(down)
 
 
 KEY = {"batch": "answer-key", "what": "o gabarito de 29/12/2026, 20 casos", "at": "2026-12-29T17:00Z", "dollars": 4.80, "worst": False}  # paid before there was a book
@@ -266,12 +284,13 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
     """Everything that the notice and the reviewer may speak of. Code writes each sentence."""
     leads, known = queue(state, now, root)
     github, lost = of_github(hub, now)
-    looked, wrong = of_robot(state, now)
+    sources, again, silent = of_sources(load(hub / "reread.json" if hub else None, None), root)
+    looked, wrong = of_robot(state, now, root)
     month = f"{now:%Y-%m}"
     bill = spent(state, month)
     money = {"kind": "money", "text": f"A API da Claude gastou {dollars(sum(b['dollars'] for b in bill))} neste mês, de {dollars(CAP)}.", "links": [f"{REPO}/blob/main/docs/rhythm.md"], "yours": False}
-    every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
-    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "lost": lost, "spent": bill, "new_cases": len(decided(root)), "facts": every}
+    every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *sources, *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
+    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "sources": coverage.turned_on(f"{now.astimezone(BRASILIA).date() - dt.timedelta(days=7)}", root), "again": again, "lost": [*lost, *silent], "spent": bill, "new_cases": len(decided(root)), "facts": every}
 
 
 # ---------------------------------------------------------------- the notice
@@ -315,10 +334,14 @@ def notice(f: dict, answers: dict | None) -> str:
     for n, x in enumerate(asks, 1):
         q = x["ask"]
         doubt, ai = opinion(leads[x["lead"]], opinions.get(x["lead"])) if x["kind"] == "lead" else (q["doubt"], "")
+        ai = ai or "não olha este item. É só código." * (x["kind"] == "source")
         third = " ".join(filter(None, (f"**A IA:** {ai}" if ai else "", says.get(x["id"], "" if ai else "**Revisor:** nada a dizer."))))
         top += [f"### {n}. {q['title']}", "", f"- **Vimos:** {q['saw']}{see(x)}", f"- **Pode estar errado:** {doubt}", f"- {third}", f"- **Se sim:** {q['yes']}", ""]
     line = lambda x: f"- {x['text']}{see(x)}" + (f" {says[x['id']]}" if x["id"] in says else "")  # noqa: E731
-    searched = [f"- {NAMES[x['project']]}: {x['looked']} {x['of']}." if x["days"] else f"- {NAMES[x['project']]}: sem busca." for x in f["looked"]]
+    week = lambda x: f"{x['looked']} {x['of']}" if x["days"] else "sem busca"  # noqa: E731
+    searched = [f"- {NAMES[x['project']]}: {week(x)}. {x['left']}".rstrip() for x in f["looked"]]
+    searched += [f"- {f['sources']}"] * bool(f.get("sources"))
+    searched.append(f"- O que cada um olha, o que não olha e por quê: [a página inteira]({REPO}/blob/main/docs/coverage.md).")
     missing = [*f["lost"], *dict.fromkeys(a.get("problems", []))]
     if answers is None:
         missing.append("A parte da IA não terminou: a semana ficou sem a opinião e sem o revisor.")
@@ -333,7 +356,7 @@ def notice(f: dict, answers: dict | None) -> str:
     wrong = [*(line(x) for x in by("problem")), *(f"- {m}" for m in missing)]
     quiet, mail, prs = [line(x) for x in by("lead")], [line(x) for x in by("outside", "waiting")], [line(x) for x in by("pr")]
     known = [f"- {x['what']['pt']}{see(x)}" for x in f["known"]]
-    parts = [("Pistas que ainda não pedem resposta", quiet), ("Asteroides conhecidos, vistos em foto mais antiga", known), ("Procurado na semana", searched), ("Mensagens à espera", mail),
+    parts = [("Pistas que ainda não pedem resposta", quiet), ("Asteroides conhecidos, vistos em foto mais antiga", known), ("Procurado na semana, e o que falta", searched), ("Achados relidos na fonte", [f"- {f['again']}"] * bool(f.get("again"))), ("Mensagens à espera", mail),
              ("Propostas abertas", prs), ("Problemas", wrong), ("Gasto com a IA", [f"- {dollars(now)} nesta semana{guess}, e {dollars(before + now)} no mês, de {dollars(CAP)}."])]
     many = lambda n, one, more: f"{n} {one if n == 1 else more}"  # noqa: E731
     short = [many(len(quiet), "pista esperando", "pistas esperando")] * bool(quiet) + [many(len(known), "asteroide conhecido", "asteroides conhecidos")] * bool(known)

@@ -292,8 +292,36 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: {"items": []})
         self.assertEqual([[r["custom_id"] for r in lot.requests] for lot in service.lots.values()], [["review"]])
         notice = week.notice(self.facts(), got)
-        for words in ("Nada pede a sua resposta nesta semana", "Planetas: sem busca."):
+        for words in ("Nada pede a sua resposta nesta semana", "Planetas: sem busca.", "blob/main/docs/coverage.md"):
             self.assertIn(words, notice)
+
+    def test_one_line_for_each_project_says_what_is_left(self):
+        self.search(lead(again=again()))
+        looked, _ = week.of_robot(self.state, NOW)  # with the tables of the repository
+        self.assertEqual([x["project"] for x in looked if "Falta: " in x["left"]], list(week.SEARCHING))
+        notice = week.notice(self.facts() | {"looked": looked}, None)
+        self.assertEqual(sum(" Falta: " in line for line in notice.split("<details>")[1].splitlines()), 5)
+        self.assertNotIn(" Falta: 1", notice.split("<details>")[0])
+
+    def test_a_source_that_changed_asks_for_the_owner_until_a_session_decides(self):
+        line = {"claim": "witness-sn-2020xqj", "source": "TNS", "url": "https://www.wis-tns.org/object/2020xqj", "answer": "yes", "changes": []}
+        change = {"id": "again-witness-sn-2020xqj-first-x", "text": "A primeira detecção no TNS agora é de 16/10/2020."}
+        say = lambda *lines: (self.hub / "reread.json").write_text(json.dumps(lines), "utf8")  # noqa: E731
+        self.assertIn("não foram relidos nesta semana", week.notice(self.facts(), None))  # the program stopped
+        say(line)
+        self.assertIn("1 achados, em TNS. Nada mudou.", week.notice(self.facts(), None))
+        say(line | {"changes": [change]}, {**line, "claim": "stars-1986g", "source": "VSX", "answer": "no", "why": "HTTP 500"})
+        f = self.facts()
+        got, service = self.asked(lambda m, b: {"items": []})
+        self.assertNotIn("again-witness", json.dumps(service.lots["msgbatch_0"].requests))  # only code looks at it
+        top, rest = week.notice(f, got).split("<details>")
+        self.assertIn("agora é de 16/10/2020", top)
+        self.assertIn("não olha este item. É só código.", top)
+        self.assertIn("Uma fonte não respondeu, e estes achados não foram relidos: stars-1986g (VSX)", rest)
+        self.assertNotIn("Nada mudou.", rest)
+        (self.repo / "modules/witness/hunts").mkdir(parents=True, exist_ok=True)
+        (self.repo / "modules/witness/hunts/decided.csv").write_text(f"id,decision,who,url,day\n{change['id']},not real,luz-2,x,2027-01-05\n", "utf8")
+        self.assertNotIn("16/10/2020", week.notice(self.facts(), None))
 
     def test_no_money(self):
         self.search(lead(again=again()))

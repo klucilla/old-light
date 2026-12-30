@@ -1,0 +1,7 @@
+source,state,since,why
+"ZTF, no IRSA",used,,"As fotos do céu, desde 2018"
+"Bright Transient Survey, do ZTF",used,,A lista das estrelas que explodiram
+TNS,used,,O primeiro registro de cada uma
+TESS,used,,"Os filmes do satélite, em uma caçada só"
+"NOIRLab, câmera DECam",missing,,"Vem depois da caçada das brilhantes. Não tem foto de diferença pronta, então a medida precisa ser nossa"
+AstroBin,missing,,Eles não fazem buscas para outros projetos

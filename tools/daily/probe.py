@@ -10,7 +10,6 @@ import datetime as dt
 import io
 import json
 import os
-import re
 import sys
 import time
 import urllib.error
@@ -246,15 +245,14 @@ def page(url, word):
     return ask
 
 
-def applause():
-    """One line of the plates of the fourth release. On 30 December 2026 the page of the service answered and the database did not."""
-    try:
-        text = get('https://www.plate-archive.org/tap/sync', {'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'csv', 'QUERY': 'SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate'}, timeout=120).decode('utf-8', 'replace')
-    except urllib.error.HTTPError as e:  # the reason is in the middle of a table
-        raise ValueError(f"HTTP {e.code}: {' '.join(re.sub(r'<[^>]+>', ' ', e.read(5000).decode('utf-8', 'replace')).split())[:150]}") from None
-    if not text.lstrip().startswith('plate_id'):
-        raise ValueError(' '.join(text.split())[:150])
-    return ' '.join(text.split())[:60]
+def nasa_vsx():
+    """The copy of VSX at HEASARC, by the TAP that they document: the list that Stars asks for every day, whole, and the day of its edition."""
+    text = get('https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync', {'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'text/plain', 'QUERY': 'SELECT source_number, name FROM aavsovsx WHERE max_mag < 13.5 AND min_mag > 14 AND variability_flag = 0'}, timeout=60, limit=8_000_000).decode('utf-8', 'replace')
+    said, rows = text.partition('Number of rows:')[2].split(), [line for line in text.splitlines() if line.split('|')[0].strip().isdigit()]
+    if not said or int(said[0]) != len(rows) or len(rows) < 10_000:
+        raise ValueError(f'{len(rows)} rows, and it says {said[:1]}')
+    page = ' '.join(get('https://heasarc.gsfc.nasa.gov/W3Browse/all/aavsovsx.html', timeout=60, limit=3_000_000).decode('utf-8', 'replace').split())
+    return f"{len(rows)} variable stars, last updated on {page.partition('last updated on ')[2][:16] or '?'}"
 
 
 SITES = [
@@ -269,6 +267,7 @@ SITES = [
     [('Stars', 'Harvard plates (StarGlass)', starglass)],
     [('Stars', 'VSX, in the copy of VizieR at Harvard', vsx('vizier.cfa.harvard.edu'))],
     [('Stars', 'VSX, in the copy of VizieR at the CDS', vsx('vizier.cds.unistra.fr'))],
+    [('Stars', 'VSX, in the copy of VizieR in South Africa', vsx('vizier.idia.ac.za'))],
     [('Asteroids', 'JPL small-body database', sbdb)],
     [('Asteroids', 'JPL Horizons', horizons)],
     [('Asteroids', 'SkyBoT', skybot)],
@@ -276,9 +275,10 @@ SITES = [
     [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
     [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
     [('Worlds', 'LROC releases', lroc)],
+    [('NASA', 'VSX, in the copy of HEASARC', nasa_vsx)],
     [('Next', 'ASAS-SN Sky Patrol V3', page('https://asassn-v3.ifa.hawaii.edu/v3/status', 'status'))],
     [('Next', 'ALeRCE: Rubin by TAP', page('https://tap.alerce.online/tap/availability', 'true'))],
-    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true')), ('Next', 'APPLAUSE: the plates', applause)],
+    [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true'))],  # its database is asked only by check-keys, once every 30 minutes at most
     [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
@@ -307,7 +307,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next', 'NASA'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

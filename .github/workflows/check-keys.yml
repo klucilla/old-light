@@ -1,11 +1,22 @@
-# Tries the three query keys, by hand: Actions, check-keys, Run workflow.
+# Tries the query keys, by hand: Actions, check-keys, Run workflow.
 # It writes only "ok" or "falhou" for each one. The keys and the answers never reach the log.
+# APPLAUSE has two answers, because the key can be good while the database of the plates has no free connection. That is no error of ours, so it does not fail.
+# Its database is asked at most once every 30 minutes: choose APPLAUSE to ask only there.
 name: check-keys
 
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: One key, so the other services are left in peace
+        type: choice
+        options: [all, APPLAUSE]
+        default: all
 
 permissions: {}
+
+concurrency: # one connection at a time
+  group: check-keys
 
 jobs:
   check-keys:
@@ -18,6 +29,8 @@ jobs:
           ADS: ${{ secrets.ADS }}
           STARGLASS: ${{ secrets.STARGLASS }}
           ATLAS: ${{ secrets.ATLAS }}
+          APPLAUSE: ${{ secrets.APPLAUSE }}
+          ONLY: ${{ inputs.only }}
         run: |
           failed=0
           # check <name> <header with the key> <what a good answer looks like> <query>
@@ -33,6 +46,25 @@ jobs:
               failed=1
             fi
           }
+          applause() {
+            local site=https://www.plate-archive.org/tap answer
+            # The list of our own requests there needs the key, and not the database of the plates.
+            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 60 -o /dev/null -w '%{http_code}' -H @- "$site/async")
+            case $answer in
+              200) ;;
+              401 | 403) echo 'APPLAUSE chave recusada'; failed=1; return ;;
+              *) echo 'APPLAUSE não respondeu'; return ;;
+            esac
+            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 120 -H @- -d REQUEST=doQuery -d LANG=ADQL -d FORMAT=csv \
+              --data-urlencode 'QUERY=SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate' "$site/sync" | tr -d '\0' | head -c 5000)
+            case $answer in
+              plate_id*) echo 'APPLAUSE chave ok, banco ok' ;;
+              *'connection slots'*) echo 'APPLAUSE chave ok, banco sem conexão' ;;
+              *) echo 'APPLAUSE chave ok, banco falhou' ;;
+            esac
+          }
+          applause
+          if [ "$ONLY" = APPLAUSE ]; then exit $failed; fi
           check ADS "Authorization: Bearer $ADS" 'a.response.numFound > 0' \
             'https://api.adsabs.harvard.edu/v1/search/query?q=star&rows=1'
           check STARGLASS "x-api-key: $STARGLASS" 'Array.isArray(a) && a.length > 1' \

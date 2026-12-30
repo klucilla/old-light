@@ -35,6 +35,16 @@ class Stop(Exception):
     """In words of ours. The answer of the server is never shown."""
 
 
+class Still(urllib.request.HTTPRedirectHandler):
+    """The key goes to the address we wrote and nowhere else."""
+
+    def redirect_request(self, *a, **k):
+        return None
+
+
+OPENER = urllib.request.build_opener(Still)
+
+
 def pixel(ra: float, dec: float, side: int = SIDE) -> int:
     """The HEALPix pixel of a place, in the nested order (Gorski and others, 2005)."""
     z, t = math.sin(math.radians(dec)), (ra % 360) / 90
@@ -60,9 +70,11 @@ def ask(sql: str, key: str) -> list[dict]:
     head = {"User-Agent": daily.AGENT, "Authorization": f"Token {key}"}
     first = re.search(r"SELECT (?:DISTINCT )?(?:\w\.)?(\w+)", sql)[1]
     try:
-        with urllib.request.urlopen(urllib.request.Request(SITE, body, head), timeout=WAIT) as r:
+        with OPENER.open(urllib.request.Request(SITE, body, head), timeout=WAIT) as r:
             text = r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
+        if 300 <= e.code < 400:
+            raise Stop("APPLAUSE sent us to another address, and the key does not go there") from None
         full = b"connection slots" in e.read(20000)
         raise Stop("the database has no free connection" if full else f"APPLAUSE refused the question, HTTP {e.code}") from None
     except (OSError, ValueError):

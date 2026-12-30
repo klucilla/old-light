@@ -2,9 +2,11 @@
 import csv
 import io
 import re
+import threading
 import urllib.error
 import urllib.parse
 from collections import Counter
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
@@ -44,7 +46,7 @@ def server(monkeypatch):
         return io.BytesIO(text.encode())
 
     monkeypatch.setattr(applause, "PAUSE", 0)
-    monkeypatch.setattr(applause.urllib.request, "urlopen", answer)
+    monkeypatch.setattr(applause.OPENER, "open", answer)
     return asked
 
 
@@ -66,16 +68,53 @@ def test_a_database_with_no_free_connection_stops_it_at_once(server, tmp_path, m
         calls.append(1)
         raise urllib.error.HTTPError(request.full_url, 400, "x", {}, io.BytesIO(f"remaining connection slots are reserved {KEY}".encode()))
 
-    monkeypatch.setattr(applause.urllib.request, "urlopen", full)
+    monkeypatch.setattr(applause.OPENER, "open", full)
     with pytest.raises(applause.Stop, match="no free connection") as e:
         applause.account(tmp_path, KEY, STARS)
     assert len(calls) == 1 and KEY not in str(e.value) and not list(tmp_path.iterdir())
 
 
+@pytest.mark.parametrize("code", [301, 302, 303, 307, 308])
+def test_the_key_does_not_follow_to_another_address(monkeypatch, code):
+    got = {"first": [], "second": []}
+
+    def serve(name, to=None):
+        class Here(BaseHTTPRequestHandler):
+            def do_GET(self):
+                got[name].append(self.headers.get("Authorization"))
+                self.rfile.read(int(self.headers.get("Content-Length") or 0))
+                self.send_response(code if to else 200)
+                if to:
+                    self.send_header("Location", to)
+                self.end_headers()
+
+            do_POST = do_GET
+
+            def log_message(self, *_):
+                pass
+
+        s = HTTPServer(("127.0.0.1", 0), Here)
+        threading.Thread(target=s.serve_forever, daemon=True).start()
+        return s, f"http://127.0.0.1:{s.server_port}/"
+
+    second, there = serve("second")
+    first, here = serve("first", there)
+    monkeypatch.setattr(applause, "SITE", here)
+    monkeypatch.setattr(applause, "PAUSE", 0)
+    try:
+        with pytest.raises(applause.Stop, match="another address") as e:
+            applause.ask("SELECT plate_id FROM x", KEY)
+    finally:
+        for s in (first, second):
+            s.shutdown()
+            s.server_close()
+    assert got == {"first": [f"Token {KEY}"], "second": []} and KEY not in str(e.value) and there not in str(e.value)
+
+
 def test_an_answer_that_looks_cut_is_not_kept(tmp_path, monkeypatch):
     monkeypatch.setattr(applause, "PAUSE", 0)
     for text in ("plate_id,ra_icrs,dec_icrs\n1,2,3", "plate_id,ra_icrs,dec_icrs\n1,2", "<html>"):
-        monkeypatch.setattr(applause.urllib.request, "urlopen", lambda *_, text=text, **__: io.BytesIO(text.encode()))
+        monkeypatch.setattr(applause.OPENER, "open", lambda *_, text=text, **__: io.BytesIO(text.encode()))
         with pytest.raises(applause.Stop):
             applause.account(tmp_path, KEY, STARS)
     assert not list(tmp_path.iterdir())

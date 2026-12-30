@@ -91,7 +91,10 @@ The cuts are the ones above. None was changed after the first plate.
 
 **Fixed on 30 December 2026: a piece of every night was missing.** No cut changed. Two mistakes in how we asked Fink, and both took alerts away in silence:
 
-- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01. Midnight is not alone: on 6 December, from 04:48:00 and from 12:00:00 nothing came, and one second later 5,226 and 7,977 alerts did, up to the same end. These hours are round fractions of a day (0.2 and 0.5), so the program starts no question at one
+- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01. Midnight is not alone: on 6 December, from 04:48:00 and from 12:00:00 nothing came, and one second later 5,226 and 7,977 alerts did, up to the same end. 02:24:00 does it too: for 28 December, up to 04:48, nothing came from 02:24:00, and 12,992 alerts from 02:24:01, asked twice, in separate sessions. These hours are round fractions of a day, so the program starts no question at one
+  - **A likely cause, not tested:** the Julian day goes as text into the key of the search, and at these seconds it ends in an exact tenth, such as .5 or .6
+  - **The end of a question** looks sound: up to 04:48:00 or 04:48:01, the same 12,992 came. What protects both ends is the count of Fink, [below](#did-the-whole-night-come)
+  - **The owner told Fink** on 30 December 2026, in [issue 226](https://github.com/astrolabsoftware/fink-object-api/issues/226). Even if they correct it, the start stays at 00:00:01 until the test of that issue is made again: the night of 29 December 2026, class "Unknown", from 00:00:00 and from 00:00:01. The two numbers have to be the same
 - **The slices.** The night comes in slices of 20,000 alerts. Each slice ended one second after the one before, and the rest of the photo where it was cut did not come. Now two slices share a minute
 
 | Night | Alerts that Fink counts in "Unknown" | Now we get | Stars that changed, before and now |

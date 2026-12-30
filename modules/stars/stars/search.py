@@ -29,7 +29,10 @@ from . import api, daily, flash, hunt
 FINK = "https://api.ztf.fink-portal.org/api/v1/"
 CLASSES, SLICE = ("Unknown", "Star"), 20000  # alerts in one question. The service gives up when it is asked for many more
 SHORT, FEW = 0.02, 20  # how much of a night may be missing: a part of what Fink counts, or so many alerts
-PARTS, LAP, SECOND = 6, dt.timedelta(minutes=1), dt.timedelta(seconds=1)  # a full answer is asked again in so many parts, and two of them share a minute
+PARTS, LAP = 6, dt.timedelta(minutes=1)  # a full answer is asked again in so many parts, and two of them share a minute
+# A night starts at 00:00:01, and never at 00:00:00, even if Fink corrects https://github.com/astrolabsoftware/fink-object-api/issues/226. It may change only after this test:
+# the night of 29 December 2026, class "Unknown", from 00:00:00 and from 00:00:01. The two numbers have to be the same. On 30 December 2026 they were 0 and 1,890.
+SECOND = dt.timedelta(seconds=1)
 COLUMNS = "i:objectId,i:ra,i:dec,i:jd,i:fid,i:magpsf,i:isdiffpos,i:magnr,i:distnr,i:ndethist,i:drb"
 ON_STAR, REAL, REACH, CHANGE, ALERTS = 1.5, 0.8, 15.5, 0.3, 5  # arcseconds, score, magnitude, magnitudes from the usual, alerts in its life
 AGAIN, WEEK = 0.2, 8  # magnitudes and days: the second alert that says it was no accident
@@ -86,7 +89,7 @@ def night(day: dt.date) -> list[dict]:
 
 def after(start: dt.datetime) -> dt.datetime:
     """The start of a question. At a round fraction of a day the service leaves out what comes next: from 00:00:00, everything until 02:24,
-    one tenth of a day, and that was the whole night of 29 December 2026. From 04:48:00 and 12:00:00 it does the same, and one second later it does not."""
+    one tenth of a day, and that was the whole night of 29 December 2026. From 02:24:00, 04:48:00 and 12:00:00 it does the same, and one second later it does not."""
     start = start.replace(microsecond=0)
     return start + SECOND if (start - dt.datetime.combine(start, dt.time())).seconds % 216 == 0 else start  # 216 seconds are 0.0025 of a day
 

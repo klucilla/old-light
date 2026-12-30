@@ -60,3 +60,11 @@ The file `vsx_csv.dat.gz` of the AAVSO is not used. On 30 December it has 20 byt
 - **A doubt between two kinds** is written `N|ZAND` in VSX and `N!ZAND` in NASA. The program puts the bar back. We saw this after the first two runs, so the proof was run twice again with the final program, and those are the runs in the file
 - **The mark of amplitude is `Y`,** and not `(` as the documentation says. The program takes any mark as an amplitude
 - **What was not proved:** the numbers of the whole night, star by star. That waits for Harvard or France
+
+### Checked later, by number, and outside the cut
+
+This was done after the proof, by the session that coordinates the project, and it changes no cut. The copy of VizieR in China answers, but its edition is of 14 December 2025. That is too old for the search, and good enough to compare numbers. The same whole list of `variables()` was asked there and at NASA, and compared line by line.
+
+- China has 17,890 stars and NASA 17,970. **17,880 have the same number in both**, all less than 5 arcseconds apart. Only one is more than 1 apart: PNV J12312434-5907133, now N Cru 2025, at 2.2
+- No star has the same name and another number. The mark of amplitude is the same in all of them
+- 22 names, 39 kinds, 34 maxima and 34 minima differ, which fits ten months between the two editions. 10 stars are only in China, and 90 only in NASA

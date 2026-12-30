@@ -6,13 +6,14 @@ Both lists were fixed before we looked at any of their plate curves.
 - The limits come from other stars: everything in one field around T Coronae Borealis.
 """
 import csv
+import http.client
 import json
 import re
 from pathlib import Path
 
 import numpy as np
 
-from . import api, curve
+from . import api, curve, daily
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "tests" / "data"
@@ -31,7 +32,10 @@ VARIABLES = [
     ("X Ari", 47.12867, 10.44589, "RR Lyrae, pulses in 16 hours"),
     ("W Vir", 201.50829, -3.37872, "Cepheid, pulses in 17 days"),
 ]
-LANDOLT = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=II/183A/table2&-out.max=unlimited&-out.all&-oc.form=d"
+# This list does not change, so any copy of VizieR serves, if its answer is whole. In this order: Harvard, France, South Africa, China
+COPIES = [*daily.VIZIER, daily.SPARE, "http://vizier.china-vo.org/viz-bin/asu-tsv"]
+LANDOLT = "?-source=II/183A/table2&-out.max=unlimited&-out.all&-oc.form=d"  # as it is: VizieR reads "-out.all=" as another thing
+STANDARDS, LAST = 526, ("PG2349+002", "13.277")  # how many stars the table has, and its last one, with its V magnitude
 FIELD = (239.87567, 25.92017)  # T Coronae Borealis
 
 
@@ -48,10 +52,34 @@ def in_plates(ra: float, dec: float, b: float) -> bool:
         return False
 
 
+def whole(text: str) -> bool:
+    """Does the answer have every star of Landolt (1992), to the last one?"""
+    lines = [line for line in text.splitlines() if line.strip() and not line.startswith("#")]
+    rows = list(csv.DictReader([lines[0], *lines[3:]], delimiter="\t")) if len(lines) > 3 else []
+    return "#Name: II/183A/table2" in text and len(rows) == STANDARDS and (rows[-1].get("Star", "").strip(), (rows[-1].get("Vmag") or "").strip()) == LAST
+
+
+def standards() -> str:
+    """The list of Landolt, from the file kept here or, without one, from the first copy of VizieR that sends all of it."""
+    file = ROOT / "raw" / "landolt1992.tsv"
+    if file.exists():
+        return file.read_text("utf8")
+    for base in COPIES:
+        try:
+            text = daily.get(base + LANDOLT, timeout=75, tries=1).decode("utf-8", "replace")
+        except (OSError, http.client.HTTPException):
+            continue
+        if whole(text):
+            file.parent.mkdir(exist_ok=True)
+            file.write_text(text, encoding="utf8", newline="\n")
+            return text
+    raise LookupError("no copy of VizieR sent the whole list of Landolt")
+
+
 def stable(count: int = 10) -> list[tuple[str, float, float, str]]:
     """B from 9.5 to 12.5, colour of a normal star, at least 10 nights. The steadiest first, one per 0.5 degree.
     Skips a star that Harvard's catalogue does not have at that place."""
-    lines = [l for l in (ROOT / "raw" / "landolt1992.tsv").read_text("utf8").splitlines() if l and not l.startswith("#")]
+    lines = [l for l in standards().splitlines() if l and not l.startswith("#")]
     rows = list(csv.DictReader([lines[0], *lines[3:]], delimiter="\t"))
     pool = []
     for r in rows:

@@ -10,7 +10,7 @@ State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, 
 
 Written before the program exists, and before opening any photo that is not of the sky.
 
-**Words.** The *work image* is the photo with its longest side reduced to 3,000 pixels at most. *r* is 0.2% of the longest side of the work image: 6 pixels in 3,000. The *points* are the 200 brightest spots found in it, or all of them if there are fewer. The *stars* are as many of the brightest catalog stars as there are points, among those that a place and a lens put inside the frame. A *match* is one point and one star, each used once, less than *r* apart.
+**Words.** The *work image* is the photo with its longest side reduced to 3,000 pixels at most. *r* is 0.2% of the longest side of the work image: 6 pixels in 3,000. The *points* are the 200 brightest spots found in it that look like stars, or all of them if there are fewer (see "What changed"). The *stars* are as many of the brightest catalog stars as there are points, among those that a place and a lens put inside the frame. A *match* is one point and one star, each used once, less than *r* apart.
 
 **The lens** has six numbers: three for where it points and turns, one for the zoom, two for the bend towards the edges. The long side of the photo may cover from 8 to 120 degrees.
 
@@ -29,6 +29,21 @@ If any fails, the page says that it could not recognize the sky, and gives no pl
 
 **Bright enough?** The page has three answers: yes, no, and we cannot tell. The faintest star that shows is measured in each photo. If the catalog ends before the photo does, the limit is "at least this faint", and something fainter than that is "we cannot tell".
 
+### What changed, on 30 December 2026
+
+Written after the free photos of the sky were opened, and before any photo of "What must never fit" was. The four conditions and all their limits are the same.
+
+The first program knew 4 of the first 8 free photos that it tried. In the others, the brightest spots were windows, snow, leaves and lamps, and the stars came after them. So what counts as a point changed:
+
+- **It has to look like a star:** small, round, and with an even background around it. Its light is summed over its own size.
+- **It cannot be on the ground:** a piece of the photo where most of the strong spots do not look like stars is left out.
+- **At most three from the same small corner,** 1.2% of the longest side, so that a row of lamps does not take the list.
+- **Two readings of each photo.** One is strict about the even background, for photos with trees and roofs. The other is not, for a sky so full of stars that they touch. Each one is judged by itself with the four conditions, and the places tried in both are added in condition 2.
+
+The search also goes deeper in wide photos: up to the 24 brightest points, and more stars of the list. Every place tried is counted.
+
+The free photos were used to make these choices. So the number of them that the program knows says that it works on those, and does not measure how often it will work on a new photo.
+
 ## The answer key
 
 **Private photos.** Eight photos that are not ours to show. The test reads them in memory, from a path in an environment variable, and is skipped without it. The path, the names, the dates, the places on Earth, the points and the pictures never go to the repository, to a log or to a message. A failure says only which number in the list failed.
@@ -44,17 +59,18 @@ Five have an answer written before, by another program. Their order is not used:
 
 The other three have no answer: what comes out is reported, and is not counted as right.
 
-First run, 30 December 2026, in Node on a computer, with the photos opened by Python and the stars of Hipparcos. It is not the browser and not a phone yet.
+Run of 30 December 2026, in Node on a computer, with the photos opened by Python and the stars of the SAO catalog. It is not the browser and not a phone yet.
 
 | What | Five with an answer | The other three |
 | --- | --- | --- |
 | Got a place | 5 | 3 |
 | Center, from the expected one | 0.03 to 0.05 degree | no answer to compare |
-| Stars down to 6.5 near a point | 767 to 807, of 769 to 810 in the frame | 762 to 776, of 768 to 781 |
-| Median distance, photo in full size | 0.65 to 0.70 pixel | 0.68 to 0.71 pixel |
+| Stars down to 6.5 near a point | 761 to 801, of 764 to 807 in the frame | 754 to 773, of 761 to 780 |
+| The same, with a smaller circle and without luck | 720 to 762 | 722 to 728 |
+| Median distance, photo in full size | 0.66 to 0.71 pixel | 0.65 to 0.70 pixel |
 
-Before the axis of the lens was free, the median was 1.2 to 1.4 pixels, over the limit of 1.0. The limit did not change. These photos have 13,000 to 20,000 points, so a few of the stars counted may be near a point by luck.
-
+- **The first run failed the last line.** The median was 1.2 to 1.4 pixels, over the limit of 1.0. The distances were not spread at random: they pointed the same way in each part of the photo, and turned together with the photos that were turned. So it was the camera: the axis of its lens does not fall in the middle of the photo. The two numbers measured after a photo is accepted are for that. No limit changed, and neither did the way a photo is accepted.
+- **Stars near a point by luck.** These photos have 13,000 to 20,000 points. We move the sky 2 to 5 degrees, eight times, and count the stars that still fall near a point: about 2 in 100. The number that the page shows has them taken away (`measure.ts`).
 
 **The sum of seven of those photos** is the ready example of the page, by permission of its author, who is not named. It has no place on Earth inside. It proves nothing about the program, because it is cleaner than a common photo. The names on it have to come from the program, running there. On 30 December the thirteen places of the program fell within 1.5 pixel of a picture made before by another program, which shows Antares, Shaula, Kaus Australis, M4, M6, M7, M8, M17, M19, M22, M28, M62 and the direction of the center of the galaxy.
 
@@ -82,23 +98,44 @@ Each free photo of the sky is also mirrored. It has to come out with the notice,
 
 ## Sources
 
-Read on 30 December 2026. Nothing here was downloaded to the repository yet.
+Read on 30 December 2026. Only the stars and their names are in the repository, in `site/public/data/sky/`, written by `sky/stars.py`.
 
 | List | Source | Terms | Goes with Apache 2.0 |
 | --- | --- | --- | --- |
-| Stars | **Not decided.** We suggest [Hipparcos](https://www.cosmos.esa.int/web/hipparcos/catalogues), by ESA, as the page of Witness already does | CC BY-NC 3.0 IGO, "Credit: ESA" | No: not for commercial use. It would be a file of its own, with its own terms |
-| Names of the stars | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | The names are "free to use" and in the public domain. The texts about them are CC BY, and we do not use them | Yes |
+| Stars | [SAO Star Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html), Smithsonian 1966, in the version of 1989, from NASA's HEASARC | NASA lists it as "Work of the US Gov. Public Use Permitted". See below | Yes |
+| Names of the stars | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | The names are "free to use" and in the public domain. The [table](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt) that we read says CC BY for everything the IAU makes, so we name the source | Yes |
 | Figures of the constellations | [d3-celestial](https://github.com/ofrohn/d3-celestial), already in `site/public/data/adopt/sky.json` | BSD 3-Clause | Yes, with its notice |
 | Clusters and nebulae | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), the Messier objects | CC0 | Yes |
 | Novae | [Koji's List of Recent Galactic Novae](https://asd.gsfc.nasa.gov/Koji.Mukai/novae/novae.html), NASA/GSFC, since 2008 | [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/): generally not subject to copyright in the United States, with NASA acknowledged | Yes, with the credit |
 | Supernovae | [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae), stopped in March 2023 | MIT for the repository | Yes, with its notice |
 
-**Why the stars are not decided.** Wikidata looked like the way out, because it declares CC0 and has a place and a V brightness for 8,728 of the stars in the Bright Star Catalogue. But its own references say where the numbers come from: the places are from Gaia for about 7,850 of them and from Hipparcos for about 1,090, and the brightness is from Tycho-2 for about 5,200. Those are data of ESA, under CC BY-NC. A label of CC0 put on them by somebody else does not settle it. We did not find a list of bright stars free of this.
+**The stars: SAO, and not Hipparcos.** By the order of the owner of 30 December 2026: SAO if the terms and the answer key allow it, and if not, Hipparcos in a file of its own.
+
+What we found about the terms:
+
+- NASA's report server has the four printed volumes of 1966 ([part 1](https://ntrs.nasa.gov/citations/19660017606), [2](https://ntrs.nasa.gov/citations/19660017607), [3](https://ntrs.nasa.gov/citations/19660017608), [4](https://ntrs.nasa.gov/citations/19660017609)) and the [manual of the version of 1989](https://ntrs.nasa.gov/citations/19910021722), and marks all five as public use permitted.
+- That manual says where the numbers come from: the tape of the Smithsonian, corrected by NASA's Astronomical Data Center up to May 1989, with places for the year 2000 computed by Clayton A. Smith, of the U.S. Naval Observatory. The Hipparcos satellite was launched in August 1989, so nothing in it can come from ESA. We looked for a restriction in the text of the manual and found none.
+- HEASARC says that its table came from CDS (I/131A), and puts no note about licences on it. On the page of the Yale catalogue it does put one.
+
+What we did not find:
+
+- **The page of CDS for I/131A.** Its server answered 404 at every address that we tried. The [general terms of CDS](https://cds.unistra.fr/legals/) send the reader to the licence of each catalogue, and that one could not be read.
+- **A sentence of the Smithsonian itself about copyright.** The printed introduction of 1966 was not read.
+- **The terms of the older catalogues** that the Smithsonian joined in 1966.
+
+What changes in the sky:
+
+- **No star with a famous name is missing.** Every star that the IAU has named and that is brighter than 6 is there. All the stars of Hipparcos down to 6.5 were looked up by place: 8,862 of 8,870 are in SAO, with a median difference of 0.9 arcsecond. The brightest of the 8 that are not has magnitude 5.0 and no name.
+- **Why there are 868 down to 4.5, and not 919.** Looking star by star, 85 of Hipparcos pass to the other side of 4.5, and about 30 come from it. Of the 85, 64 changed by 0.3 or less, because the brightness was measured in another way. The largest changes, up to 1.6, are double stars: SAO gives each star of the pair, and Hipparcos the light of both. So we join the stars closer than 60 arcseconds, which are one point of light in a photo of a phone. A star whose pair is not in SAO stays fainter than it looks.
+- **The HD number.** For a pair with two numbers in a row, SAO gives only the lower one. Without knowing that, Castor and Toliman had no name.
+
+**Why not Wikidata.** It declares CC0, and has a place and a V brightness for 8,728 of the stars in the Bright Star Catalogue. But its own references say that the places are from Gaia for about 7,850 of them and from Hipparcos for about 1,090, and the brightness from Tycho-2 for about 5,200. Those are data of ESA, under CC BY-NC. A label put on them by somebody else does not settle it.
 
 The references of the Messier objects were not traced yet.
 
 **Not used, and why**
 
+- **Hipparcos** ([ESA](https://www.cosmos.esa.int/web/hipparcos/catalogues)): CC BY-NC 3.0 IGO. The page of Witness uses it, with the credit and the terms written there.
 - **Gaia** ([ESA](https://www.cosmos.esa.int/web/gaia-users/license)) and **Tycho-2**, which came from the same ESA mission as Hipparcos: Gaia is CC BY-NC 3.0 IGO. The terms of Tycho-2 itself were not read.
 - **HYG** ([Codeberg](https://codeberg.org/astronexus/hyg)): CC BY-SA 4.0, and it is built on Hipparcos.
 - **Yale Bright Star Catalogue** ([HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/all/bsc5p.html)): offered only for scientific research, by someone who does not own the rights.

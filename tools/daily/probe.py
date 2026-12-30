@@ -222,6 +222,19 @@ def tepcat():
     return f'{len(rows) - 1} planets, {len(rows[0])} columns'
 
 
+def ctx():
+    """Three blocks of 4,096 lines of old photos of Mars, 21 MB each, as the search of Worlds would ask for them. Only the lines, never a whole photo."""
+    said, wide = [], 5056
+    for name in ('mrox_0234/data/P12_005636_1757_XI_04S060W', 'mrox_0231/data/P12_005600_2065_XN_26N162W', 'mrox_0231/data/P12_005602_1815_XN_01N213W'):
+        url, start = f'https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/{name}.IMG', time.time()
+        body = get(url, headers={'Range': f'bytes={wide}-{wide * 4097 - 1}'}, timeout=300)
+        if len(body) != wide * 4096:
+            raise ValueError(f'{len(body)} bytes: it did not send only the lines')
+        said.append(f'{len(body) / 1e6:.0f} MB in {time.time() - start:.0f} s')
+        time.sleep(1)
+    return ', '.join(said)
+
+
 SITES = [
     [('TEPCat', 'TEPCat', tepcat)],
     [('Planets', 'NASA Exoplanet Archive', nasa)],
@@ -241,6 +254,7 @@ SITES = [
     [('Worlds', 'USGS: which HiRISE photos cover the place', orbit_list)],
     [('Worlds', 'USGS: a piece of a HiRISE photo', orbit_piece)],
     [('Worlds', 'LROC releases', lroc)],
+    [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
     [('Planets, Stars', 'STScI: Palomar plates', lambda: picture(get('https://archive.stsci.edu/cgi-bin/dss_search', {'v': 'poss1_red', 'r': 180, 'd': 20, 'e': 'J2000', 'h': 5, 'w': 5, 'f': 'gif'}, timeout=120)))],
@@ -268,7 +282,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] != 'TEPCat')] for site in SITES) if s]  # TEPCat is not a source of ours yet, so its silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars'))] for site in SITES) if s]  # TEPCat and the CTX camera are not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

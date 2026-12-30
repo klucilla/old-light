@@ -126,3 +126,12 @@ date,since,catalog,planet,what,column,before,now
 2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis,3.53,3.59
 2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis_error_max,0.04,0.3
 2026-12-29,2026-12-28,Exoplanet.eu,eps Eridani b,changed,semi_major_axis_error_min,0.04,0.3
+2026-12-30,2026-12-29,Exoplanet.eu,AD Leo b,changed,alternate_names,Gl 388 b,"Gl 388 b, Gaia DR4 1129149723913123456 b"
+2026-12-30,2026-12-29,Exoplanet.eu,G 254-29 b,new,,,
+2026-12-30,2026-12-29,Exoplanet.eu,GJ 876 b,changed,alternate_names,IL Aqr b,"IL Aqr b, Gaia DR4 2603090003484152064 b"
+2026-12-30,2026-12-29,Exoplanet.eu,GJ 9066 c,changed,alternate_names,TZ Ari b,"TZ Ari b, Gaia DR4 76868614540049408 b"
+2026-12-30,2026-12-29,Exoplanet.eu,L 143-23 b,new,,,
+2026-12-30,2026-12-29,Exoplanet.eu,LP 368-128 b,new,,,
+2026-12-30,2026-12-29,Exoplanet.eu,Proxima Centauri c,changed,alternate_names,,Gaia DR4 5853498713190525696 b
+2026-12-30,2026-12-29,Exoplanet.eu,TOI-4647 b,new,,,
+2026-12-30,2026-12-29,Exoplanet.eu,eps Eridani b,changed,alternate_names,"HD 22049, GJ 144, SAO 130564, HR 1084","HD 22049 b, GJ 144 b, SAO 130564 b, HR 1084 b, Gaia DR4 5164707970261890560 b"

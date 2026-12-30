@@ -94,6 +94,10 @@ Planetas, Testemunha e Estrelas já escrevem os três. Em Asteroides, `about` fi
 
 Fila do "Adote": o `id` e a frase não dizem que pedaço é, nenhuma foto sai, e a memória na branch `daily` tem uma marca no lugar de cada nome.
 
+## O dia sem nada para procurar
+
+Quando não há o que procurar, ou quando a busca não funciona, o robô grava o motivo em `searches/<dia>/<projeto>.md`, na branch `daily`, com as palavras do programa. A última linha que o programa escreve, com o código 3, é a que aparece ali: por isso ela precisa dizer o porquê, e não só "nada novo". O arquivo some quando a busca do dia dá uma tabela.
+
 ## O que acontece com uma pista
 
 1. Ela fica em `searches/<dia>/<projeto>.json`, na branch `daily`, e o robô abre um aviso no GitHub no mesmo dia.

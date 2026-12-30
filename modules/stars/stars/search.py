@@ -10,6 +10,7 @@ import argparse
 import datetime as dt
 import json
 import math
+import re
 import sys
 import tempfile
 import time
@@ -118,10 +119,11 @@ def listed(stars: list[dict]) -> dict[str, dict]:
     for i in range(0, len(stars), LIST_SIZE):
         part = stars[i:i + LIST_SIZE]
         ask = f"-source=B/vsx/vsx\n-out.max=unlimited\n-out=_q,OID,Name,Type,max,f_min,min\n-c.rs={LISTED}\n-c=<<====end\n" + "\n".join(f"{s['ra']:.5f} {s['dec']:+.5f}" for s in part) + "\n====end\n"
-        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0]]
+        copies = [daily.VIZIER[0], *daily.VIZIER, daily.VIZIER[0], daily.SPARE]
         for k, base in enumerate(copies):
             try:
-                found = vsx(post(base, ask.encode()), len(part))
+                text = post(base, ask.encode())
+                found = vsx(daily.edition(text) if base == daily.SPARE else text, len(part))
                 break
             except (OSError, LookupError):
                 if k == len(copies) - 1:
@@ -142,7 +144,8 @@ def post(url: str, body: bytes) -> str:
 
 def vsx(text: str, asked: int) -> list[tuple[int, dict]]:
     """The answer of VizieR, which has one block for each place. One that is cut short must not make a known star look new."""
-    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not text.endswith(("#Title:\n", "\n\n")):
+    alone = asked == 1 and re.search(r"\n#Column\tmin\t[^\n]*\n\Z", text)  # one place, with nothing there: the answer ends with the names of the columns
+    if "#Name: B/vsx" not in text or text.count("\n#Table\t") != asked or not (alone or text.endswith(("#Title:\n", "\n\n"))):
         raise LookupError("VizieR did not answer about VSX, or not to the end")
     rows = [line.split("\t") for line in text.splitlines() if line and line[0] != "#"]
     return [(int(r[0]), {"name": r[2].strip(), "type": r[3].strip(), "max": r[4].strip(), "min": "" if r[5].strip() else r[6].strip()}) for r in rows if len(r) > 6 and r[0].strip().isdigit()]

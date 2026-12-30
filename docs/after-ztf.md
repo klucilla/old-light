@@ -7,7 +7,7 @@ Escrito em 30/12/2026 pela luz-3, a pedido do dono. Só leitura: nada foi ligado
 1. **O telescópio do ZTF deve continuar em 2027. Sobre os avisos públicos, nada está escrito.** O Caltech escreveu, na chamada para o primeiro semestre de 2027: ["ZTF operations will continue through CY2027"](https://sites.astro.caltech.edu/research/coo/solicit/2027A/Call2027A.html), ou seja, até o fim de 2027. O texto não diz se os avisos continuam públicos, nem se as fotos continuam abrindo depois de 60 dias. A [página pública do ZTF](https://www.ztf.caltech.edu/ztf-public-releases.html) ainda para em 31/12/2026.
 2. **Se os avisos pararem, nenhuma fonte aberta que testamos entra sozinha no lugar do ZTF em Estrelas.** Estrelas passa então para o acervo antigo das placas, um pouco por dia, como o dono pediu. O ASAS-SN pode ajudar, mas precisa de regra e prova próprias.
 3. **Testemunha tem de onde tirar a lista de supernovas novas.** O que ela não tem é outra foto de diferença aberta.
-4. **O ATLAS confere, mas não procura.** Ele mede um lugar por vez, com a conta do dono, e a lista de lugares precisa vir de outra fonte. Serve de segunda opinião para um achado, inclusive em parte do céu do sul. No lugar do ZTF, não serve.
+4. **O ATLAS confere, mas não procura.** Ele mede um lugar por vez, com a conta do dono, e a lista de lugares precisa vir de outra fonte. Serve de segunda opinião para um achado, e também viu duas das seis supernovas do sul que testamos. No lugar do ZTF, não serve.
 
 ## Até quando cada busca anda sozinha
 
@@ -62,7 +62,7 @@ A câmera DECam, do NOIRLab, não foi testada aqui: ela já está na lista da lu
 
 ### 4. O ATLAS, para conferir
 
-O [ATLAS](https://fallingstar-data.com/forcedphot/) tem telescópios próprios no Havaí, no Chile e na África do Sul. As estrelas e as supernovas do teste foram escolhidas antes do primeiro pedido. As doze respostas estão em `modules/witness/hunts/atlas-south.csv`, e os pedidos foram apagados de lá.
+O [ATLAS](https://fallingstar-data.com/forcedphot/) tem telescópios próprios no Havaí, no Chile e na África do Sul. As estrelas e as supernovas do teste foram escolhidas antes do primeiro pedido. As doze respostas estão em `modules/witness/hunts/atlas-south.csv`, e os pedidos foram apagados de lá. Foi uma rodada só, e as respostas inteiras não foram guardadas, então nenhum número daqui vale como achado.
 
 **Seis supernovas do céu do sul, achadas por outros telescópios.** Entre 32 e 50 graus ao sul. A pergunta: ele vê a estrela depois da descoberta?
 
@@ -75,26 +75,26 @@ O [ATLAS](https://fallingstar-data.com/forcedphot/) tem telescópios próprios n
 | AT 2026amms | 50,3 | Nenhuma foto |
 | AT 2026apjr | 45,9 | Nenhuma foto |
 
-Onde havia visitas depois da descoberta, ele viu a estrela. Mas isso só aconteceu em duas das seis. Não sabemos por que faltam fotos nas outras. O que ele mediu antes de cada descoberta não foi guardado nem mostrado, porque olhar ali já seria uma busca.
+Onde havia visitas depois da descoberta, ele viu a estrela. Mas isso só aconteceu em duas das seis. Não sabemos por que faltam fotos nas outras. Não é só por estarem mais ao sul: a SN 2026albk e a SN 2026alzj estão à mesma altura, e uma tem 19 visitas e a outra uma foto. As três quase vazias ficam no mesmo lado do céu, entre 179 e 199 graus de ascensão reta. O que ele mediu antes de cada descoberta não foi guardado nem mostrado, porque olhar ali já seria uma busca.
 
 **As mesmas seis estrelas do ZTF que o ASAS-SN mediu na mesma hora.** São da noite de 28/12.
 
 - Ele tem de 20 a 45 visitas de cada estrela em 62 dias, ou seja, uma a cada 1,4 a 3,1 dias
-- Só uma das seis tinha visita a menos de 3 horas do aviso. O ZTF viu essa estrela mudar 0,51, e o ATLAS 0,07. Uma estrela só não diz qual dos dois está certo, nem se os filtros diferentes explicam
-- Nas outras cinco não dá para comparar. Muitas dessas estrelas mudam por poucas horas, e o ATLAS quase nunca estava olhando naquela hora
+- Só uma das seis deu comparação. Para isso, ela precisava de uma visita a menos de 3 horas do aviso e de pelo menos 10 visitas no mesmo filtro. O ZTF viu essa estrela mudar 0,51, e o ATLAS 0,07. Uma estrela só não diz qual dos dois está certo, nem se os filtros diferentes explicam
+- Nas outras cinco não dá para comparar. Como muitas dessas estrelas mudam por poucas horas, uma visita a cada dois ou três dias perde boa parte das mudanças
 
-**Profundidade e atraso.** Ele alcança perto de 19,1 no filtro laranja e 19,5 no ciano, muito mais do que as placas pedem. A foto mais nova que veio é de 30/12, às 2h26 UTC, e o nosso pedido ia só até as 12h.
+**Profundidade e atraso.** Ele alcança perto de 19,1 no filtro laranja e 19,5 no ciano, muito mais do que as placas pedem. A foto mais nova que veio é de 30/12, às 2h26 UTC, e o nosso pedido ia só até as 12h. Ela é das estrelas, medidas sem comparação. O atraso das fotos de diferença não foi medido.
 
 **As fotos de comparação novas atrapalharam?** O ATLAS trocou as dele em 17/12/2026, às 19h45 UTC.
 
-- **Nas supernovas, não:** as duas que ele viu têm só fotos de antes da troca. Pelo mesmo motivo, o teste não diz nada sobre a diferença com as fotos novas
+- **Nas supernovas, não dá para dizer:** nenhuma foto de diferença que veio é de depois da troca, e a mais nova é de 15/12. Isso vale também para as duas supernovas em que o nosso pedido passava do dia 17
 - **Nas estrelas, não:** pedimos a medida na própria foto, sem comparação
 
 **Quanto custa**
 
 | | Tempo da máquina deles | Pelo relógio, com a fila |
 | --- | --- | --- |
-| Uma estrela, 62 dias | 34 segundos, em média de seis | De 0,7 a 4,3 minutos, nas três rodadas de hoje |
+| Um pedido | 34 segundos por estrela de 62 dias, em média de seis | De 0,7 a 4,3 minutos, nas três rodadas de hoje, contando as das supernovas |
 | 25 estrelas por dia | 14 minutos | De 18 minutos a 1h50 |
 | As nossas 477 estrelas, uma vez | 4 horas e meia | De 6 a 34 horas |
 

@@ -20,6 +20,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from collections import Counter
 from pathlib import Path
 
 from witness.disk import disk
@@ -31,7 +32,7 @@ QUEUE = f"{SITE}/forcedphot/queue/"
 AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 SPAN, YEAR = 30.0, 365.0  # days to each side of our first photo, and how much earlier the control is
 PAUSE, LOOK, LONGEST = 3, 30, 160 * 60  # seconds: between two requests, between two looks at the line, and the whole run
-PATIENCE, AGAIN = 20, 2  # failures in a row, and new requests for one that failed there
+PATIENCE, MOST, UNSEEN, PAGES = 20, 3, 5, 30  # failures in a row, requests for one place in a run counting every one, and looks at the line without a request that got in, and pages of the line
 
 FIRST = {name: photos[0][1] for name, photos in OURS.items()} | {"SN 2024jz": 60311.55956}  # of SN 2024jz, the first that passed our cut
 RECORD = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59402.28600, "SN 2022ubg": 59832.54,
@@ -75,6 +76,14 @@ class Still(urllib.request.HTTPRedirectHandler):
 
 
 OPENER = urllib.request.build_opener(Still)
+
+
+def fits(task: dict, want: dict) -> bool:
+    """Is it the request that we made? If ATLAS rounded a number or left the comment out, it is not known as ours, and nobody may ask again because of that."""
+    try:
+        return task["comment"] == want["comment"] and not task.get("use_reduced") and int(task["id"]) > 0 and all(abs(task[k] - want[k]) < 1e-6 for k in ("ra", "dec", "mjd_min", "mjd_max"))
+    except (KeyError, TypeError, ValueError):
+        return False
 
 
 class Atlas:
@@ -125,7 +134,9 @@ class Atlas:
         """Our own requests that are in the line now. The others of the same account are not touched."""
         out, url, wants = {}, f"{QUEUE}?format=json&pagesize=100", wanted()
         names = {w["comment"]: r for r, w in wants.items()}
-        while url:
+        for _ in range(PAGES):
+            if not url:
+                break
             try:
                 page = json.loads(self.call(url)[1])
                 tasks, url = page["results"], page.get("next")
@@ -133,9 +144,24 @@ class Atlas:
                 raise Stop("the line of ATLAS came in another form") from None
             for t in tasks:
                 request = names.get(t.get("comment"))
-                if request and not t.get("use_reduced") and all(t.get(k) is not None and abs(t[k] - wants[request][k]) < 1e-6 for k in ("ra", "dec", "mjd_min", "mjd_max")):
+                if request and fits(t, wants[request]):
                     out.setdefault(request, t)
+        if url:
+            raise Stop("the line of ATLAS has no end")
         return out
+
+    def new(self, want: dict) -> bool:
+        """Makes one request. False if no answer came back, and then the line has to be read before another try."""
+        status, body = self.call(QUEUE, want)
+        if not status:
+            return False
+        try:
+            task = json.loads(body)
+        except ValueError:
+            task = None
+        if status != 201 or not isinstance(task, dict) or not fits(task, want):
+            raise Stop("ATLAS took a request and did not give it back as we made it, so we would not know it in the line. Nothing more was asked")
+        return True
 
     def remove(self, task: dict) -> bool:
         return self.call(f"{QUEUE}{int(task['id'])}/", method="DELETE")[0] in (204, 404)
@@ -144,22 +170,31 @@ class Atlas:
 def ask(out: Path, key: str) -> None:
     """Asks what is not in the line yet, waits, saves everything, and only then deletes the requests there."""
     out.mkdir(parents=True, exist_ok=True)
-    atlas, wants, tries, saved = Atlas(key), wanted(), {}, {}
+    atlas, wants, made, unseen, saved = Atlas(key), wanted(), Counter(), Counter(), {}
+    inside = set()  # got in, and did not fail there
     while len(saved) < len(wants):
         line = atlas.mine()
         for request, want in wants.items():
             if request in saved:
                 continue
             task = line.get(request)
-            if task is None:
+            if task is None and request in inside:  # never asked again: the line may be late
+                unseen[request] += 1
+                if unseen[request] > UNSEEN:
+                    raise Stop("a request that got in is not in the line of ATLAS")
+            elif task is None:
+                if made[request] >= MOST:
+                    raise Stop(f"{MOST} requests for one place, and no answer. Nothing more was asked")
                 atlas.wait(PAUSE)
-                atlas.call(QUEUE, want)
+                made[request] += 1
+                if atlas.new(want):
+                    inside.add(request)
             elif task.get("finishtimestamp"):
                 text = answer(atlas, task)
                 if text is None:
-                    tries[request] = tries.get(request, 0) + 1
-                    if tries[request] > AGAIN or not atlas.remove(task):
+                    if not atlas.remove(task):
                         raise Stop("ATLAS could not measure one of the places")
+                    inside.discard(request)
                     continue
                 (out / file(request)).write_text(text, encoding="utf-8", newline="\n")
                 saved[request] = task

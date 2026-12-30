@@ -32,6 +32,7 @@ class Server:
 
     def __init__(self):
         self.tasks, self.next, self.asked, self.headers, self.script, self.errors = {}, 100, [], [], [], {}
+        self.gives = lambda task: task  # what comes back of a request
         self.foreign = {"id": 7, "comment": "of the owner", "ra": 1.0, "dec": 1.0, "mjd_min": 1.0, "mjd_max": 2.0, "username": ACCOUNT}
 
     def open(self, request, timeout):
@@ -48,13 +49,13 @@ class Server:
             raise urllib.error.HTTPError(url, code, f"secret {KEY}", m, io.BytesIO(f"{KEY} {ACCOUNT}".encode()))
         if method == "POST":
             self.add(json.loads(request.data))
-            return self.reply(201, {})
+            return self.reply(201, self.gives(self.tasks[self.next]))
         if method == "DELETE":
             del self.tasks[int(re.search(r"queue/(\d+)/$", url)[1])]
             return self.reply(204, None)
         if "/results/" in url:
             return self.reply(200, None, self.text(self.tasks[int(re.search(r"job(\d+)", url)[1])]))
-        done = [dict(t, finishtimestamp="2026-12-30T12:00:00Z", error_msg=self.errors.get(t["comment"]), result_url=f"http://fallingstar-data.com/results/job{i}.txt") for i, t in self.tasks.items()]
+        done = [dict(self.gives(t), finishtimestamp="2026-12-30T12:00:00Z", error_msg=self.errors.get(t["comment"]), result_url=f"http://fallingstar-data.com/results/job{i}.txt") for i, t in self.tasks.items()]
         first = "cursor" not in url
         return self.reply(200, {"next": "http://fallingstar-data.com/forcedphot/queue/?cursor=a" if first else None, "results": [self.foreign, *done[:9]] if first else done[9:]})
 
@@ -112,6 +113,37 @@ def test_it_goes_on_from_the_line(server, tmp_path):
 def test_an_answer_that_was_lost_is_not_asked_again(server, tmp_path):
     server.script = [("POST", "lost", {})]
     atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 16
+
+
+@pytest.mark.parametrize("gives", [lambda t: t | {"mjd_min": round(t["mjd_min"], 2)}, lambda t: t | {"comment": None}, lambda t: {k: v for k, v in t.items() if k != "id"}, lambda t: {}])
+def test_a_request_that_comes_back_different_is_the_last_one(server, tmp_path, gives):
+    """ATLAS rounds a number, leaves the comment or the id out, or gives nothing back: the line would never show it as ours."""
+    server.gives = gives
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
+    assert len(server.asked) == 1 and not list(tmp_path.iterdir())
+
+
+@pytest.mark.parametrize("what", ["lost", "broken"])
+def test_no_place_is_asked_more_than_three_times(server, tmp_path, monkeypatch, what):
+    first = "old-light atlas-eight SN 2024ahv main"
+    if what == "lost":  # it gets in, no answer comes, and the line never shows it
+        real = server.add
+        monkeypatch.setattr(server, "add", lambda body: (real(body), server.tasks.pop(server.next)))
+        server.script = [("POST", "lost", {})] * 99
+    else:
+        server.errors = {first: "it broke"}
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
+    counts = [sum(a["comment"] == c for a in server.asked) for c in {a["comment"] for a in server.asked}]
+    assert sum(a["comment"] == first for a in server.asked) == 3 and max(counts) <= 3
+
+
+def test_a_request_that_the_line_does_not_show_is_not_asked_again(server, tmp_path, monkeypatch):
+    monkeypatch.setattr(atlas.Atlas, "mine", lambda self: {})
+    with pytest.raises(atlas.Stop):
+        atlas.ask(tmp_path, KEY)
     assert len(server.asked) == 16
 
 

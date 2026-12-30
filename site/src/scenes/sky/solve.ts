@@ -38,6 +38,12 @@ export function ball(ra: ArrayLike<number>, dec: ArrayLike<number>, mag: ArrayLi
   return { n, at, mag: Float32Array.from(mag) };
 }
 
+/** `stars.bin`, as modules/sky/sky/stars.py writes it: how many, all the RA, all the Dec, and the magnitudes. */
+export function unpack(b: Uint8Array): Stars {
+  const n = new DataView(b.buffer, b.byteOffset, b.byteLength).getUint32(0, true), three = (o: number) => (b[o]! | (b[o + 1]! << 8) | (b[o + 2]! << 16)) / 2 ** 24, all = range(n);
+  return ball(all.map((i) => three(4 + 3 * i) * 360), all.map((i) => three(4 + 3 * n + 3 * i) * 180 - 90), all.map((i) => b[4 + 6 * n + i]! / 20 - 2));
+}
+
 /** From an angle to the axis of the lens, to a distance on the photo in units of `f`. A straight lens has a = 1/3 and b = 2/15. */
 const bend = (t: number, l: Lens) => t * (1 + t * t * (l.a + t * t * l.b));
 const unbend = (r: number, l: Lens): number => {

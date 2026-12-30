@@ -7,7 +7,7 @@ O que muda todo dia, como o tamanho da fila da Testemunha, está no aviso de seg
 | Projeto | Já olhamos | Falta | Fontes que usamos | Fontes que faltam, e por quê |
 | --- | --- | --- | --- | --- |
 | Planetas | 8.626 planetas e 2.610 artigos | 150 artigos sem saber se têm errata | NASA Exoplanet Archive; Exoplanet.eu; Open Exoplanet Catalogue; Crossref | TEPCat: o servidor recusa a conexão desde 30/12/2026, do PC do projeto e do GitHub. Uma tentativa por dia até 05/01/2027. |
-| Testemunha | 201 explosões | 8.325 supernovas que passam na lista e nunca foram olhadas | ZTF, no IRSA; Bright Transient Survey, do ZTF; TNS; TESS | NOIRLab, câmera DECam: vem depois da caçada das brilhantes. Não tem foto de diferença pronta, então a medida precisa ser nossa. AstroBin: eles não fazem buscas para outros projetos. |
+| Testemunha | 201 explosões | 8.319 supernovas que passam na lista e nunca foram olhadas | ZTF, no IRSA; Bright Transient Survey, do ZTF; TNS; TESS | NOIRLab, câmera DECam: vem depois da caçada das brilhantes. Não tem foto de diferença pronta, então a medida precisa ser nossa. AstroBin: eles não fazem buscas para outros projetos. |
 | Estrelas | 492 estrelas | as estrelas fora do sorteio, que ninguém contou | Chapas de Harvard, DASCH; Avisos do ZTF, no ALeRCE; Gaia; VSX | APPLAUSE: chapas de outros observatórios. Ainda sem teste. |
 | Asteroides | 1 pedaço de céu com busca própria, e 131 asteroides na fila do "Adote" | cinco respostas para cada um dos 131 asteroides da fila | ZTF, no IRSA; JPL; SkyBoT; Minor Planet Center | SSOIS: acharia o mesmo asteroide em outro telescópio. Ainda sem teste. |
 | Mundos | 60 faixas da Lua, 3.998 km² | 99,99% da Lua | LRO, câmera NAC | Mars Reconnaissance Orbiter, câmera CTX: as fotos de Marte. Ainda sem teste. |
@@ -39,7 +39,8 @@ O que muda todo dia, como o tamanho da fila da Testemunha, está no aviso de seg
 
 | Não olha | Por quê | Quanto |
 | --- | --- | ---: |
-| Supernovas da mesma lista | Cada uma leva minutos. A caçada de agora é das 683 mais brilhantes | 8.325 |
+| Supernovas da mesma lista | Cada uma leva minutos. A caçada que começou em 30/12/2026 é das 681 mais brilhantes | 8.319 |
+| Supernovas que saíram antes das fotos | Pela página do TNS, o ZTF foi o primeiro a ver, ou a data não serve para a pergunta | 127 |
 | Supernovas já procuradas, sem nenhuma foto boa no período | O ZTF não passou por ali, muitas vezes porque o Sol estava perto | 43 |
 | Filmes do TESS cegos | A luz espalhada da Terra e da Lua cobre a estrela | 84 de 113 |
 | O céu do sul, abaixo de 28 graus | O ZTF fica na Califórnia e não vê | não contado |

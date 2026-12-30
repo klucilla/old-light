@@ -396,3 +396,15 @@ def test_who_is_measured_leaves_out_what_vsx_has(monkeypatch, tmp_path):
     monkeypatch.setattr(search, "ordinary", lambda e: [entry(ref=2), entry(ref=3)])
     search_measure.lists(["2026-12-28"])
     assert [p["oid"] for p in json.loads((tmp_path / "lists.json").read_text())["ordinary"]] == ["9-2"]
+
+
+def test_the_width_of_a_star_is_the_same_on_a_fine_and_a_coarse_picture():
+    from stars.crowded import width
+
+    noise = np.random.default_rng(1)
+    for scale in (0.65, 1.44):
+        n = int(120 / scale)
+        y, x = np.mgrid[:n, :n]
+        for wide in (8, 12, 20):
+            star = 1000 * np.exp(-4 * np.log(2) * ((x - n / 2 - 0.3) ** 2 + (y - n / 2 + 0.4) ** 2) * scale**2 / wide**2)
+            assert abs(width(star + noise.normal(100, 20, (n, n)), n / 2 + 1, n / 2, scale) - wide) < 0.4

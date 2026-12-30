@@ -1,0 +1,11 @@
+name,vsx,ra,dec,neighbour,series,good,events,opened,found,kind,plates
+V1637 Sgr,29337,280.12917,-28.40692,56.1,a b c ee i ir j ma mc md mf,148,4,16,no,,
+MW Her,15096,263.91668,15.58674,88.5,a b bm br c dsb dsr dsy ee i ir j ma mb mc md mf rb rh rl,44,4,4,yes,fade,ir02237 ir02233 rh08291 rh08271
+QY Sgr,28033,285.95321,-26.98369,61.9,a b c ee i ir j ma mc md mf rl,180,1,2,no,,
+RU Lyn,17909,114.98771,36.66664,55.9,a b c ee i ir j ma mc md mf,26,0,0,no,,
+OU Aql,1447,297.46498,9.39573,58.7,a b c ee i ir j ma mc md mf rl,89,0,0,no,,
+V0873 Oph,21359,271.7975,8.41731,49.0,a c i ir j ma mc md mf,36,0,0,no,,
+EQ Sgr,27860,291.60704,-14.10686,57.6,a b c ee i ir j ma mc md mf rl,62,0,0,no,,
+AO Lac,16657,340.67454,51.522,53.6,a b c ee i ir j ma mc md mf,62,0,0,no,,
+T Cam,4536,70.03696,66.14683,50.5,a c i ir j ma mc md mf,37,0,0,no,,
+AU Her,14885,269.33216,29.77464,89.3,a b bm br c dsb dsr dsy ee i ir j ma mb mc md mf rb rh rl,31,2,4,yes,fade,rh09761 rh09740 rh09690

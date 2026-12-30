@@ -89,6 +89,23 @@ The cuts are the ones above. None was changed after the first plate.
 
 **Measured again, from nothing (changed later on 29 December 2026).** The first `--again` downloaded only the plates again. Now it also asks again for the alerts and for VSX, so a lead comes back only if it passes the whole rule. No cut changed. With the folder that the robot keeps and BX Tau put in it as if it had been a lead, it takes about 1 minute. It says that the star is in VSX, as it should, and gives the same numbers in two separate runs. In the second one we took the answer of VSX away, to see a lead that comes back: no real lead exists yet. `again.json` also has each number behind the lead, for the check that comes after it. If a service is down, the program ends with an error, and that does not knock a lead down.
 
+**Fixed on 30 December 2026: a piece of every night was missing.** No cut changed. Two mistakes in how we asked Fink, and both took alerts away in silence:
+
+- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01
+- **The slices.** The night comes in slices of 20,000 alerts. Each slice ended one second after the one before, and the rest of the photo where it was cut did not come. Now two slices share a minute
+
+| Night | Alerts that Fink counts in "Unknown" | Now we get | Stars that changed, before and now |
+| --- | --- | --- | --- |
+| 28 December | 103,783 | 103,487 | 2,819 and 2,914 |
+| 29 December | 1,891 | 1,890 | 0 and 46 |
+
+- We do not know why the last few alerts do not come. Sharing 30, 60 or 120 seconds gives the same number
+- **29 December:** ZTF took only 16 photos, all inside the hole of the start, so the program said that nothing was new, and that was wrong. Of the 46 stars, 11 we had already met and 30 are in VSX. The other 5 were left out by the rule, so no star was looked at and there is no lead
+- **28 December:** of the 95 stars that were missing, 91 are in VSX. The other 4 were not looked at. They come back only if they change again
+- **The false alarm and the key** were measured star by star, with stars of nights that had the same holes. The rate for each star does not depend on which minute it was photographed, and the limit of 25 stars a day is the same
+
+When there is nothing to search, the last line now says why, with the photos that ZTF took. A night with no alert stays open, and the next run of the day asks again.
+
 The tables are in `daily-changed/`: `key.csv`, `ordinary.csv`, and `lists.json`, with who was measured. `grew` 99 means that the star is on one plate and missing on the other. In that case the program also asks that the other plate shows 80% of the stars about as bright as this one, to know that it goes that deep.
 
 ## What this search cannot see

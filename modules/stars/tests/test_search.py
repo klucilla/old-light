@@ -376,11 +376,98 @@ def test_no_answer_from_harvard_is_not_a_star_looked_at(monkeypatch, tmp_path):
     assert not (tmp_path / "s" / "search.json").exists()
 
 
-def test_an_empty_night_is_nothing_new(monkeypatch, tmp_path):
+def fink(monkeypatch, answers):
+    """The service that counts the photos, with an answer or an error for each day."""
+    asked = []
+
+    def get(url, params=None, timeout=45, tries=2):
+        assert url == search.FINK + "statistics"
+        asked.append(params["date"])
+        got = answers.get(params["date"], [])
+        if isinstance(got, Exception):
+            raise got
+        return got if isinstance(got, bytes) else json.dumps([{"basic:exposures": str(got)}] if got != [] else []).encode()
+
+    monkeypatch.setattr(daily, "get", get)
+    return asked
+
+
+def nothing(monkeypatch, tmp_path, capsys):
+    """What the robot reads when the search ends with 3."""
+    monkeypatch.setattr(sys, "argv", ["search", "--day", str(DAY), "--state", str(tmp_path / "s"), "--out", str(tmp_path / "a")])
+    assert search.main() == 3
+    said = capsys.readouterr().out.strip()
+    assert "\n" not in said and len(said) <= 300 and said.startswith("Nothing new: ")
+    return said.removeprefix("Nothing new: ")
+
+
+def test_a_night_that_has_not_come_is_asked_again(monkeypatch, tmp_path, capsys):
     ready(monkeypatch, False)
+    come = search.night
     monkeypatch.setattr(search, "night", lambda day: [])
-    with pytest.raises(search.Nothing):
-        search.run(DAY, tmp_path / "s", tmp_path / "a")
+    asked = fink(monkeypatch, {"20261228": 355})
+    assert nothing(monkeypatch, tmp_path, capsys) == "Fink, which brings the photos of ZTF, has nothing from 29 December yet. ZTF may have taken none, or they may come later"
+    assert asked == ["20261229"]
+    monkeypatch.setattr(search, "night", come)  # later on the same day the night is there
+    search.run(DAY, tmp_path / "s", tmp_path / "b")
+    assert json.loads((tmp_path / "b" / "search.json").read_text(encoding="utf8"))["looked"] == 1
+
+
+STARS = "none of the 3 stars that changed was new: 2 we had met before, and 1 in VSX, the list of known variable stars"
+
+
+@pytest.mark.parametrize("answers,want", [
+    ({"20261229": 16, "20261228": 355}, f"ZTF took 16 photos on 29 December (355 the night before), and {STARS}"),
+    ({"20261229": 1}, f"ZTF took 1 photo on 29 December, and {STARS}"),
+    ({"20261229": 16, "20261228": OSError("closed")}, f"ZTF took 16 photos on 29 December, and {STARS}"),
+    ({"20261229": TimeoutError()}, STARS), ({"20261229": b"<html>"}, STARS), ({"20261229": b'[{"key:key": "x"}]'}, STARS), ({}, STARS)])
+def test_a_day_with_nothing_new_says_why(monkeypatch, tmp_path, capsys, answers, want):
+    calls = ready(monkeypatch, False)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "search.json").write_text(json.dumps({"known": ["ZTF18aaa", "ZTF18ccc"], "waiting": [], "leads": {}, "last": {}}))
+    fink(monkeypatch, answers)
+    assert nothing(monkeypatch, tmp_path, capsys) == want
+    assert nothing(monkeypatch, tmp_path, capsys) == want and len(calls) == 1  # the same day again does not ask for the night
+
+
+def test_a_day_that_the_older_program_closed_is_asked_again(monkeypatch, tmp_path):
+    calls = ready(monkeypatch, False)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "search.json").write_text(json.dumps({"known": [], "waiting": [], "leads": {}, "last": {"day": str(DAY), "answer": None}}))
+    search.run(DAY, tmp_path / "s", tmp_path / "a")
+    assert len(calls) == 1 and (tmp_path / "a" / "search.json").exists()
+
+
+def test_a_night_is_asked_from_one_second_after_midnight(monkeypatch):
+    asked = []
+    monkeypatch.setattr(daily, "get", lambda url, params, timeout, tries: asked.append((params["startdate"], params["stopdate"])) or b"[]")
+    assert search.night(dt.date(2026, 12, 29)) == [] and set(asked) == {("2026-12-29 00:00:01", "2026-12-30 00:00:00")}
+
+
+def test_two_slices_share_a_minute(monkeypatch):
+    """The service here does as the real one: it cuts a photo in the middle, and a question that ends a second after that photo comes without it."""
+    rows = [{"i:objectId": f"ZTF{n:03}", "i:jd": 2461403.6 + (n // 4) * 45 / 86400} for n in range(40)]
+    monkeypatch.setattr(search, "SLICE", 10)
+
+    def get(url, params, timeout, tries):
+        end = (dt.datetime.fromisoformat(params["stopdate"]) - dt.datetime(1858, 11, 17)) / dt.timedelta(1) + 2400000.5
+        return json.dumps(sorted((r for r in rows if r["i:jd"] < end - 5 / 86400), key=lambda r: -r["i:jd"])[:params["n"]] if params["class"] == "Unknown" else []).encode()
+
+    monkeypatch.setattr(daily, "get", get)
+    assert len(search.night(dt.date(2026, 12, 29))) == 40
+
+
+@pytest.mark.parametrize("had,want", [
+    ({"alerts": 0, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no alert of that night has come to us yet. The next run of the day asks again"),
+    ({"alerts": 9, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no star that the plates can show changed")])
+def test_photos_without_alerts_are_not_a_quiet_night(monkeypatch, had, want):
+    fink(monkeypatch, {"20261229": 16})
+    assert search.reason(dt.date(2026, 12, 29), had) == want
+
+
+def test_the_longest_reason_fits(monkeypatch):
+    fink(monkeypatch, {"20260930": 99999, "20260929": 99999})
+    assert len("Nothing new: " + search.reason(dt.date(2026, 9, 30), {"alerts": 1, "changed": 99999, "seen": 49999})) <= 300
 
 
 def test_the_rule_is_where_the_answer_says():

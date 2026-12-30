@@ -4,6 +4,8 @@
 
 **Written on 30 December 2026, before any photo of its two tests was opened.** This is the last try of Worlds at a search of every day. If it fails, the search stays off for good, with the reason written here. The two rules for the Moon, [the first](daily-pairs.md) and [the second](daily-pairs-2.md), failed and stay as they are.
 
+**Corrected on the same day, before any piece of the closed part was opened:** the first lists had a mistake of ours, and the places were drawn again. See [What changed](#what-changed).
+
 Em português simples: todo dia o robô olha 12 pedaços de Marte, cada um fotografado em dois dias diferentes, e avisa se apareceu uma mancha escura que não estava lá.
 
 ## What we look for
@@ -77,7 +79,7 @@ So a doubt counts against the search. In the tables, the words stay separate, an
 
 ## The two tests
 
-The places were drawn by `worlds/mars_lots.py`, with the seed 20261230. It read tables only and opened no photo. The lists are [mars-known.csv](mars-known.csv) and [mars-random.csv](mars-random.csv).
+The places were drawn by `worlds/mars_lots.py`, with the seed 20261230. It read tables only and opened no photo. The lists are [mars-known.csv](mars-known.csv) and [mars-random.csv](mars-random.csv). This is the second draw: see [What changed](#what-changed).
 
 | | Tuning part, to choose the numbers | Closed part, opened once |
 | --- | --- | --- |
@@ -103,10 +105,10 @@ The places were drawn by `worlds/mars_lots.py`, with the seed 20261230. It read 
 ## What this choice favours
 
 - **The answer key was found in CTX, by people who noticed dark spots.** It has the spots that are easy to see, on bright and dusty ground. Our result with it will be better than with all the impacts that really happen. On dark or rocky ground, we may find none.
-- **Only 331 of the 1,203 can be used.** Of the others, 527 have no photo before that shows the place and follows our limits, 132 have no pair with the same light, 118 are too far from the equator, 44 have no third photo, 43 have no dark soil around them, and 8 have no photo after. Of the 331, 91 were left over by the draw.
+- **Only 340 of the 1,203 can be used.** Of the others, 532 have no photo before that shows the place and follows our limits, 127 have no pair with the same light, 118 are too far from the equator, 43 have no dark soil around them, 36 have no third photo, and 7 have no photo after. Of the 340, 100 were left over by the draw.
 - **They are not as fresh as a new one.** Half of the pairs are more than nine years apart, and these spots fade. This works against us.
 - The false alarm is measured on random places of every kind, also the ones with streaks, dunes and dust devils. This is the honest number, and it is harder than on calm ground.
-- Known impacts closer than 60 km went to the same part. No two pieces of different parts share ground, but some long photos are in both, at different places.
+- Known impacts closer than 60 km went to the same part. No two pieces of different parts share ground: their middles are at least 45 km apart, and a piece is about 28 by 25 km. But 50 long photos are in both parts, at different places.
 - The daily places have a later photo from December 2019 or after. The known impacts can be older: we need them all to have enough.
 
 ## What to expect if it is turned on
@@ -115,7 +117,19 @@ A year of search covers about 1.7 million km2. The ground that has everything th
 
 ## What we had seen before writing this
 
-The pair of the table above, which is in neither test. We read the text of the paper of Wagstaff, not its figures. The columns of the table of Daubar and the index of CTX were read to count and to draw. No other CTX photo was opened for this.
+The pair of the table above, which is in neither test, and what is in [What changed](#what-changed). We read the text of the paper of Wagstaff, not its figures. The columns of the table of Daubar and the index of CTX were read to count and to draw. No other CTX photo was opened before the first draw.
+
+## What changed
+
+On 30 December 2026, after the first draw and before the first round of tuning.
+
+- **The mistake:** the index of CTX gives planetographic latitudes, and we read them as planetocentric ones, as in the table of Daubar. The two are up to 20 km apart at 40 degrees. So most pieces of the known impacts did not show the impact.
+- **How we noticed:** the program found none of the first five known impacts of the tuning part. We opened their pictures, and there was no spot in any. The label of the index says which latitude it uses. The trial with one pair could not show this, because both photos were wrong by the same amount.
+- **How we checked the correction:** a CTX photo that the USGS laid on the map (B01_009840_1654) agrees with our place for it within 350 metres. Then we looked at five more known impacts of the tuning part, in pieces that held both answers. In three, a new dark spot is at the corrected place. At the other place, one has new dark streaks, and none has a spot. One of the five is now a test of the program: its black spot is 0.6 km from where the reader says, and the old reader was wrong by more than 1,000 lines.
+- **What was drawn again:** both lists, with the same seed and the corrected reader. The first ones are in commit 66dadc1. Many places changed part.
+- **What had been seen or downloaded:** the ten known impacts above, six random pieces that the program measured, and other blocks that were only downloaded. All of this ground is in [mars-opened.csv](mars-opened.csv), and it can only be in the tuning part. No piece of the closed part is less than 65 km from it. The ten blocks of the speed test at the top are not in the list: they were not kept, and nobody looked at them.
+- **A sentence that was too strong:** 40 km between two places did not promise that their pieces share no ground. Now the distance is between the middles of the pieces.
+- **What did not change:** the numbers to pass, the words, the 12 pieces a day, the way to pick the photos, and the three rounds. None of the three was used.
 
 ## What was not read
 

@@ -2,7 +2,9 @@
 
 The archive keeps each photo as one block of bytes, not compressed, so we ask only for the lines we need.
 Where each photo is comes from the index of the archive, which counts longitude to the WEST and rounds it
-to 0.01 degree. So the index says roughly where to look, and the ground itself says the rest.
+to 0.01 degree. Its latitudes are planetographic, measured from the slope of the flattened planet. Maps and lists
+use planetocentric ones, measured from the middle of it: at 40 degrees the two are 20 km apart. We turn them into
+planetocentric when we read the index. So the index says roughly where to look, and the ground itself says the rest.
 """
 
 from __future__ import annotations
@@ -25,6 +27,7 @@ from .sources import patient
 SITE = "https://planetarydata.jpl.nasa.gov/img/data/mro/ctx/"
 AGENT = {"User-Agent": "OldLight/1.0 (+https://oldlight.refute.science)"}
 DEGREE = 3389500 * np.pi / 180  # metres
+FLAT = (3376.2 / 3396.19) ** 2  # the radius to the pole over the one to the equator, squared
 WIDTH = 5056  # bytes in a line, and in the label before the first line
 FIRST, LAST = 46, 5028  # the columns that see Mars
 GRID = 6.0  # metres per pixel once laid on the ground, north up
@@ -37,8 +40,13 @@ NUMBERS = (
 )  # fmt: skip
 
 
+def centric(latitude: np.ndarray) -> np.ndarray:
+    """Planetographic latitude, in degrees, to planetocentric."""
+    return np.degrees(np.arctan(FLAT * np.tan(np.radians(latitude))))
+
+
 def read_index(folder: Path) -> dict[str, np.ndarray]:
-    """The photos we can use: good quality, full resolution, full width, light and view not too low. Longitude to the EAST."""
+    """The photos we can use: good quality, full resolution, full width, light and view not too low. Longitude to the EAST, latitude planetocentric."""
     label = (folder / "cumindex.lbl").read_text(encoding="latin1")
     names = [n.strip().strip('"') for n in re.findall(r"^\s*NAME\s*=\s*(.+?)\s*$", label, re.M)]
     at = {n: i for i, n in enumerate(names)}
@@ -55,6 +63,8 @@ def read_index(folder: Path) -> dict[str, np.ndarray]:
     for n in out:
         if n.endswith("longitude") and n != "solar_longitude":
             out[n] = (360 - out[n]) % 360
+        if n.endswith("latitude"):
+            out[n] = centric(out[n])
     out["name"] = column("PRODUCT_ID")
     out["path"] = np.array([f"{v.lower()}/data/{Path(p).name}" for v, p in zip(column("VOLUME_ID"), column("FILE_SPECIFICATION_NAME"), strict=True)])
     out["day"] = np.array([datetime.fromisoformat(t[:19] + "+00:00").timestamp() / 86400 for t in column("IMAGE_TIME")])
@@ -214,20 +224,31 @@ def shift(before: np.ndarray, after: np.ndarray) -> tuple[float, float]:
     return (i - reach) * 8.0, (j - reach) * 8.0
 
 
-def lay_pair(before: Shot, after: Shot, first: int, count: int, keep: Path | None = None) -> Piece:
-    """Lines `first` to `first + count` of the later photo, and the same ground in the earlier one."""
+def ground_of(after: Shot, first: int, count: int) -> tuple[tuple[float, float], np.ndarray]:
+    """The middle of a piece, as longitude and latitude, and its four corners in metres from there."""
     middle = after.ground(after.centre, WIDTH / 2, first + count / 2)
     about = (after.centre[0] + middle[0] / DEGREE / np.cos(np.radians(after.centre[1])), after.centre[1] + middle[1] / DEGREE)
-    edge = after.ground(about, np.array([0, WIDTH, 0, WIDTH]), np.array([first, first, first + count, first + count]))
+    return about, after.ground(about, np.array([0, WIDTH, 0, WIDTH]), np.array([first, first, first + count, first + count]))
+
+
+def same_ground(other: Shot, about: tuple[float, float], edge: np.ndarray) -> tuple[int, int]:
+    """The lines of another photo that see the piece, with a margin."""
+    reach = [other.find(about, e)[0][1] for e in edge]
+    start, end = max(0, int(min(reach)) - MARGIN), min(other.lines, int(max(reach)) + MARGIN)
+    if end - start < 1200:
+        raise ValueError("The two photos share too little ground")
+    return start, end
+
+
+def lay_pair(before: Shot, after: Shot, first: int, count: int, keep: Path | None = None) -> Piece:
+    """Lines `first` to `first + count` of the later photo, and the same ground in the earlier one."""
+    about, edge = ground_of(after, first, count)
     size = tuple(int(2 * np.abs(edge[:, i]).max() / GRID) + 2 for i in (0, 1))
     spot, turn = after.find(about)
     new = lay(light(lines(after, first, count, keep)), first, spot, turn, size)
     into = np.column_stack([turn @ np.diag([GRID, -GRID]), spot - turn @ np.diag([GRID, -GRID]) @ [size[0] / 2, size[1] / 2]])
     spot, turn = before.find(about)
-    reach = [before.find(about, e)[0][1] for e in edge]
-    start, end = max(0, int(min(reach)) - MARGIN), min(before.lines, int(max(reach)) + MARGIN)
-    if end - start < 1200:
-        raise ValueError("The two photos share too little ground")
+    start, end = same_ground(before, about, edge)
     raw = light(lines(before, start, end - start, keep))
     old = lay(raw, start, spot, turn, size)
     jump = shift(old, new)

@@ -230,6 +230,22 @@ def of_the_outbox(now: dt.datetime, root: Path = ROOT) -> list[dict]:
     return out
 
 
+def of_sources(lines: list[dict] | None, root: Path = ROOT) -> tuple[list[dict], str, list[str]]:
+    """(what changed in the sources behind our findings, one line about the rest, what is missing), from tools/reread/reread.py. Only a session changes a finding."""
+    if lines is None:
+        return [], "", ["Os nossos achados não foram relidos nesta semana: o programa parou."]
+    called, done, out = names(root, "README.pt-BR.md"), decided(root), []
+    for x in lines:
+        for c in x.get("changes", []):
+            if c["id"] not in done:
+                name = called.get(x["claim"], x["claim"])
+                out.append({"kind": "source", "text": f"{name}. {safe(c['text'])}", "links": [x["url"]], "yours": True, "lead": c["id"],
+                            "ask": {"title": f"Um achado nosso: {name}", "saw": safe(c["text"]), "doubt": "Pode ser só um relato novo, sem peso. Ninguém conferiu ainda.", "yes": "uma sessão relê a fonte e corrige ou retira o achado. Nada é enviado. **Se não:** o aviso não repete isto."}})
+    down = [f"{called.get(x['claim'], x['claim'])} ({x['source']})" for x in lines if x["answer"] == "no"]
+    asked = len({x["claim"] for x in lines})
+    return out, f"{asked} achados, em {', '.join(sorted({x['source'] for x in lines}))}. {'Nada mudou' if not out else 'Mudou: ' + str(len(out))}{' no que respondeu' if down else ''}.", [f"Uma fonte não respondeu, e estes achados não foram relidos: {', '.join(down)}."] * bool(down)
+
+
 KEY = {"batch": "answer-key", "what": "o gabarito de 29/12/2026, 20 casos", "at": "2026-12-29T17:00Z", "dollars": 4.80, "worst": False}  # paid before there was a book
 
 
@@ -268,12 +284,13 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
     """Everything that the notice and the reviewer may speak of. Code writes each sentence."""
     leads, known = queue(state, now, root)
     github, lost = of_github(hub, now)
+    sources, again, silent = of_sources(load(hub / "reread.json" if hub else None, None), root)
     looked, wrong = of_robot(state, now, root)
     month = f"{now:%Y-%m}"
     bill = spent(state, month)
     money = {"kind": "money", "text": f"A API da Claude gastou {dollars(sum(b['dollars'] for b in bill))} neste mês, de {dollars(CAP)}.", "links": [f"{REPO}/blob/main/docs/rhythm.md"], "yours": False}
-    every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
-    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "lost": lost, "spent": bill, "new_cases": len(decided(root)), "facts": every}
+    every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *sources, *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
+    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "again": again, "lost": [*lost, *silent], "spent": bill, "new_cases": len(decided(root)), "facts": every}
 
 
 # ---------------------------------------------------------------- the notice
@@ -317,6 +334,7 @@ def notice(f: dict, answers: dict | None) -> str:
     for n, x in enumerate(asks, 1):
         q = x["ask"]
         doubt, ai = opinion(leads[x["lead"]], opinions.get(x["lead"])) if x["kind"] == "lead" else (q["doubt"], "")
+        ai = ai or "não olha este item. É só código." * (x["kind"] == "source")
         third = " ".join(filter(None, (f"**A IA:** {ai}" if ai else "", says.get(x["id"], "" if ai else "**Revisor:** nada a dizer."))))
         top += [f"### {n}. {q['title']}", "", f"- **Vimos:** {q['saw']}{see(x)}", f"- **Pode estar errado:** {doubt}", f"- {third}", f"- **Se sim:** {q['yes']}", ""]
     line = lambda x: f"- {x['text']}{see(x)}" + (f" {says[x['id']]}" if x["id"] in says else "")  # noqa: E731
@@ -337,7 +355,7 @@ def notice(f: dict, answers: dict | None) -> str:
     wrong = [*(line(x) for x in by("problem")), *(f"- {m}" for m in missing)]
     quiet, mail, prs = [line(x) for x in by("lead")], [line(x) for x in by("outside", "waiting")], [line(x) for x in by("pr")]
     known = [f"- {x['what']['pt']}{see(x)}" for x in f["known"]]
-    parts = [("Pistas que ainda não pedem resposta", quiet), ("Asteroides conhecidos, vistos em foto mais antiga", known), ("Procurado na semana, e o que falta", searched), ("Mensagens à espera", mail),
+    parts = [("Pistas que ainda não pedem resposta", quiet), ("Asteroides conhecidos, vistos em foto mais antiga", known), ("Procurado na semana, e o que falta", searched), ("Achados relidos na fonte", [f"- {f['again']}"] * bool(f.get("again"))), ("Mensagens à espera", mail),
              ("Propostas abertas", prs), ("Problemas", wrong), ("Gasto com a IA", [f"- {dollars(now)} nesta semana{guess}, e {dollars(before + now)} no mês, de {dollars(CAP)}."])]
     many = lambda n, one, more: f"{n} {one if n == 1 else more}"  # noqa: E731
     short = [many(len(quiet), "pista esperando", "pistas esperando")] * bool(quiet) + [many(len(known), "asteroide conhecido", "asteroides conhecidos")] * bool(known)

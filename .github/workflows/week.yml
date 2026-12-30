@@ -64,7 +64,7 @@ jobs:
         if: steps.due.outputs.go == 'yes'
       - name: The tests, without the internet
         if: steps.due.outputs.go == 'yes'
-        run: python3 -m unittest discover -b tools/check && python3 -m unittest discover -b tools/week
+        run: python3 -m unittest discover -b tools/check && python3 -m unittest discover -b tools/week && python3 -m unittest discover -b tools/reread
       - name: Plant the two leads marked TESTE, and measure them again
         if: steps.due.outputs.go == 'yes' && inputs.kind == 'trial' && inputs.break != 'no leads'
         run: |
@@ -73,6 +73,13 @@ jobs:
           if [ "$BREAK" = 'site down' ]; then export UV_OFFLINE=1 HTTPS_PROXY=http://127.0.0.1:9 HTTP_PROXY=http://127.0.0.1:9; fi # nobody answers there
           uv run --no-project python tools/daily/robot.py again --project planets-search --state ../state --result ../results/one
           python3 tools/daily/robot.py keep --state ../state --results ../results
+      - name: Read the sources of our findings again
+        if: steps.due.outputs.go == 'yes'
+        timeout-minutes: 14
+        continue-on-error: true # the notice says so
+        run: |
+          mkdir -p "$WEEK/hub"
+          python3 tools/reread/reread.py --out "$WEEK/hub/reread.json" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: The facts
         if: steps.due.outputs.go == 'yes'
         run: |

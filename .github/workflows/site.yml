@@ -46,7 +46,7 @@ jobs:
         run: python3 -m unittest discover tools/outbox
       - name: The coverage
         working-directory: .
-        run: python3 -m unittest discover tools/coverage
+        run: python3 -m unittest discover tools/coverage && python3 -m unittest discover tools/reread
 
       - name: The check by the AI, without calling it
         working-directory: .

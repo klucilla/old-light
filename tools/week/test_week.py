@@ -292,8 +292,16 @@ class Week(unittest.TestCase):
         got, service = self.asked(lambda m, b: {"items": []})
         self.assertEqual([[r["custom_id"] for r in lot.requests] for lot in service.lots.values()], [["review"]])
         notice = week.notice(self.facts(), got)
-        for words in ("Nada pede a sua resposta nesta semana", "Planetas: sem busca."):
+        for words in ("Nada pede a sua resposta nesta semana", "Planetas: sem busca.", "blob/main/docs/coverage.md"):
             self.assertIn(words, notice)
+
+    def test_one_line_for_each_project_says_what_is_left(self):
+        self.search(lead(again=again()))
+        looked, _ = week.of_robot(self.state, NOW)  # with the tables of the repository
+        self.assertEqual([x["project"] for x in looked if "Falta: " in x["left"]], list(week.SEARCHING))
+        notice = week.notice(self.facts() | {"looked": looked}, None)
+        self.assertEqual(sum(" Falta: " in line for line in notice.split("<details>")[1].splitlines()), 5)
+        self.assertNotIn(" Falta: 1", notice.split("<details>")[0])
 
     def test_no_money(self):
         self.search(lead(again=again()))

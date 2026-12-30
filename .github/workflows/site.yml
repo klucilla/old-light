@@ -44,6 +44,9 @@ jobs:
       - name: The outbox
         working-directory: .
         run: python3 -m unittest discover tools/outbox
+      - name: The coverage
+        working-directory: .
+        run: python3 -m unittest discover tools/coverage
 
       - name: The check by the AI, without calling it
         working-directory: .

@@ -34,7 +34,7 @@ Regra do dono, 29/12/2026, 16h30: ele responde em dois minutos, no celular.
 
 - **Em cima, só o que pede resposta.** Cada item tem até quatro linhas curtas: o que vimos, por que pode estar errado, o que a IA achou e o que acontece com um sim. A opinião do revisor vai nessa terceira linha.
 - **Se os dois modelos acham que cai, o aviso sugere "não"** e diz por quê. A pista continua na fila do mesmo jeito, até ele responder.
-- **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo.
+- **O resto fica fechado**, atrás de "Ver detalhes", com uma linha de resumo. Lá há uma linha por projeto, com o que foi procurado na semana e o que falta (ordem do dono, 30/12/2026). A página inteira é [coverage.md](coverage.md).
 - **Onde ele responde** (regra do dono, 29/12/2026, 18h): ele copia o aviso, responde pelos números e cola na sessão luz-0-maestro. Nenhum programa lê comentário no GitHub, e o aviso diz isso. A luz-0-maestro confere os números com o campo `asked` da semana do título.
 - **Português simples.** Nenhum código interno, nenhuma palavra em inglês. Para a sessão que lê a resposta, o número de cada item está em um comentário escondido no fim do aviso e em `week/<segunda>.json`, no campo `asked`.
 - **Uma proposta do GitHub só vai para cima se pedir o dono**, com esta linha no texto dela, em português: `Precisa do dono: o quê | por que pode dar errado | o que acontece com um sim`. Só vale em proposta do próprio projeto.

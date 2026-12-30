@@ -294,6 +294,21 @@ def search_file(state: Path, day: str, project: str) -> Path:
     return state / "searches" / day / f"{project}.json"
 
 
+def note_why(state: Path, project: str, r: dict) -> None:
+    """A day without a table says why, beside where the table would be. It is written once for each reason, so a run that finds the same writes nothing."""
+    file = search_file(state, r["day"], project).with_suffix(".md")
+    if search_file(state, r["day"], project).is_file():
+        return
+    told = r["said"] if r["code"] == NOTHING_NEW or project != "asteroids" else "the reason is in the log of the run"  # an error could carry a name of the queue of Adopt
+    said = "`" + re.sub(r"\s+", " ", told or "no reason was given").replace("`", "'") + "`"  # the words of a site stay words, and never a link
+    if file.is_file() and said in file.read_text(encoding="utf-8").splitlines():
+        return
+    what = ("There was nothing to search, so there is no table. It is not a failure.", "Não havia o que procurar, então não há tabela. Não é defeito.") if r["code"] == NOTHING_NEW else \
+        ("The search did not work. The robot tries again in its next run of the day.", "A busca não funcionou. O robô tenta de novo na próxima rodada do dia.")
+    file.parent.mkdir(parents=True, exist_ok=True)
+    file.write_text("\n".join([f"# {project}, {r['day']}", "", *(f"{w}\n" for w in what), "In its own words / Nas palavras do programa:", "", said, "", f"First said at / Dito pela primeira vez às {r['at'][11:16]} UTC.", ""]), encoding="utf-8", newline="\n")
+
+
 def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> str:
     """Adds one search to its day. A lead that was already told, on any day, does not come back, and the same data do not count twice."""
     told = {x["id"] for f in state.glob(f"searches/*/{project}.json") for kind in KINDS for x in load(f, {}).get(kind, [])}
@@ -303,6 +318,7 @@ def keep_search(state: Path, project: str, day: str, found: dict, at: str) -> st
     read = [found["data"]] if found.get("data") else []
     if read and any(read[0] in load(f, {}).get("read", []) for f in state.glob(f"searches/*/{project}.json")):
         return f"it had already searched {read[0]}"
+    file.with_suffix(".md").unlink(missing_ok=True)  # the reason why there was no table
     save(file, {**found, "day": day, "project": project, "at": at, "looked": before["looked"] + found["looked"], "read": before["read"] + read,
                 **{kind: before.get(kind, []) + fresh[kind] for kind in KINDS}, "left_out": before["left_out"] + found.get("left_out", [])})
     return f"looked at {found['looked']} {found['of']['en']}, {len(fresh['leads'])} leads" + (f", {len(fresh['known'])} known" if fresh["known"] else "")
@@ -579,10 +595,13 @@ def keep(state: Path, results: Path, now: dt.datetime) -> dict:
             sound(r, folder)
             need(r["code"] or file.is_file(), "it says that it searched, and left no search.json")
             report[name] = keep_search(state, project, r["day"], check_search(file, project), r["at"]) if file.is_file() else r["said"] or "nothing to search today"
-            if file.is_file() and project in COLLECTS:
+            if not file.is_file():
+                note_why(state, project, r)
+            elif project in COLLECTS:
                 save(second_turn(state), load(second_turn(state), {}) | {project: r["day"]})
         except Refused as e:
             report[name] = str(e)
+            note_why(state, project, r | {"code": 1, "said": str(e)})
             continue
         finally:
             seconds.append((name, folder))

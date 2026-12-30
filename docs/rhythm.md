@@ -56,7 +56,7 @@ Os achados de Planetas ficam de fora, porque o diário dos catálogos já os rel
 
 - **Se algo mudou**, vira item do aviso de segunda. Nenhum achado muda de estado sozinho.
 - **O item volta toda segunda** até uma sessão corrigir o achado, anotar a leitura em `tools/reread/read.csv`, ou escrever a decisão em `decided.csv`.
-- **O TNS recusa as máquinas do GitHub** (erro 403, testado em 30/12/2026), e ninguém contorna isso. As páginas são lidas do PC, com `python tools/reread/reread.py pc`, que leva dois minutos e escreve `tools/reread/tns.json`. O robô confere esse arquivo com os achados. Com mais de 8 dias, ele não vale, e o aviso diz.
+- **O TNS recusa as máquinas do GitHub** (erro 403, testado em 30/12/2026), e ninguém contorna isso. As páginas são lidas do PC pela luz-0-maestro, toda segunda, depois do aviso, com `python tools/reread/reread.py pc`, que leva dois minutos e escreve `tools/reread/tns.json`. O robô confere esse arquivo com os achados. A leitura vale para o aviso da segunda seguinte. Com mais de 8 dias, ela não vale, e o aviso diz.
 - **Fonte sem resposta é "sem resposta"**, nunca "nada mudou". O aviso diz quais ficaram sem reler.
 
 ## A fila

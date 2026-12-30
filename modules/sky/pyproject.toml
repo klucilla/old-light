@@ -1,0 +1,14 @@
+[project]
+name = "old-light-sky"
+version = "0.1.0"
+description = "Old Light: the light catalogs of the page 'What sky is this?'"
+license = "Apache-2.0"
+requires-python = ">=3.13"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=9"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

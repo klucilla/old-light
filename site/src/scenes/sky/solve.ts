@@ -67,17 +67,19 @@ const ray = (x: number, y: number, l: Lens): [number, number, number] => {
   return [x * s, y * s, Math.cos(t)];
 };
 
-/** The turn that takes the stars s1, s2 to the rays p1, p2, by the frame that each pair makes. */
-function turnOf(s1: number[], s2: number[], p1: number[], p2: number[], flip: number): number[] {
-  const frame = (a: number[], b: number[], sign: number) => {
-    const m = [a[0]! + b[0]!, a[1]! + b[1]!, a[2]! + b[2]!], d = [b[0]! - a[0]!, b[1]! - a[1]!, b[2]! - a[2]!];
-    const ml = Math.hypot(m[0]!, m[1]!, m[2]!), dl = Math.hypot(d[0]!, d[1]!, d[2]!);
-    for (let i = 0; i < 3; i++) { m[i]! /= ml; d[i]! /= dl; }
-    return [m, d, [sign * (m[1]! * d[2]! - m[2]! * d[1]!), sign * (m[2]! * d[0]! - m[0]! * d[2]!), sign * (m[0]! * d[1]! - m[1]! * d[0]!)]];
-  };
-  const S = frame(s1, s2, 1), P = frame(p1, p2, flip), r = new Array<number>(9).fill(0);
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) for (let k = 0; k < 3; k++) r[3 * i + j]! += P[k]![i]! * S[k]![j]!;
-  return r;
+/** The frame that a pair of directions makes: the middle, the way from one to the other, and the one that stands on both. */
+function frame(out: Float64Array, ax: number, ay: number, az: number, bx: number, by: number, bz: number): Float64Array {
+  let mx = ax + bx, my = ay + by, mz = az + bz, dx = bx - ax, dy = by - ay, dz = bz - az;
+  const m = 1 / Math.sqrt(mx * mx + my * my + mz * mz), d = 1 / Math.sqrt(dx * dx + dy * dy + dz * dz);
+  mx *= m; my *= m; mz *= m; dx *= d; dy *= d; dz *= d;
+  out[0] = mx; out[1] = my; out[2] = mz; out[3] = dx; out[4] = dy; out[5] = dz;
+  out[6] = my * dz - mz * dy; out[7] = mz * dx - mx * dz; out[8] = mx * dy - my * dx;
+  return out;
+}
+
+/** The turn from the sky to the photo, when frame S on the sky is frame P on the photo. */
+function turnOf(r: Float64Array, S: Float64Array, P: Float64Array, flip: number): void {
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) r[3 * i + j] = P[i]! * S[j]! + P[3 + i]! * S[3 + j]! + flip * P[6 + i]! * S[6 + j]!;
 }
 
 /** Chance (base 10) that at least `k` of `n` points fall near a star by luck. */
@@ -213,22 +215,50 @@ export function refine(place: Place, w: number, h: number, found: Point[], stars
   return { ...place, lens, matches: m };
 }
 
-type Shape = { stars: number; next: { to: Int32Array; far: Float64Array }[] };
+const STEP = 1.06, SUB = 0.022; // from one width to the next, and the three zooms tried inside each step
+const LOOSE = 0.038, TIGHT = 0.015; // how far the first side of a triangle may be from the width that is tried, and the other two from the first
+
+/** The sky as the six faces of a cube, `side` cells wide each. Which cells have a bright star within `near` (radians). One look says if a point of the photo could be a star. */
+function map(stars: Stars, n: number, near: number, side: number): Uint8Array {
+  const m = new Uint8Array(6 * side * side), at = stars.at, k = Math.ceil(near * 1.8 * side) + 1;
+  for (let i = 0; i < n; i++) {
+    const x = at[3 * i]!, y = at[3 * i + 1]!, z = at[3 * i + 2]!, big = Math.max(Math.abs(x), Math.abs(y), Math.abs(z)), e = Math.abs(x) === big ? 0 : 1;
+    // points of a small square on the sky, close enough to leave no hole
+    const u = e === 0 ? [0, 1, 0] : [1, 0, 0], dot = u[0]! * x + u[1]! * y, a = [u[0]! - dot * x, u[1]! - dot * y, -dot * z], al = Math.hypot(a[0]!, a[1]!, a[2]!);
+    a[0]! /= al; a[1]! /= al; a[2]! /= al;
+    const b = [y * a[2]! - z * a[1]!, z * a[0]! - x * a[2]!, x * a[1]! - y * a[0]!];
+    for (let p = -k; p <= k; p++) for (let q = -k; q <= k; q++) {
+      const s = (p / k) * near, t = (q / k) * near;
+      if (s * s + t * t <= near * near) m[cellOf(x + s * a[0]! + t * b[0]!, y + s * a[1]! + t * b[1]!, z + s * a[2]! + t * b[2]!, side)] = 1;
+    }
+  }
+  return m;
+}
+
+function cellOf(x: number, y: number, z: number, side: number): number {
+  const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z);
+  let face, u, v;
+  if (ax >= ay && ax >= az) { face = x > 0 ? 0 : 1; u = y / ax; v = z / ax; }
+  else if (ay >= az) { face = y > 0 ? 2 : 3; u = x / ay; v = z / ay; }
+  else { face = z > 0 ? 4 : 5; u = x / az; v = y / az; }
+  return (face * side + Math.min(side - 1, ((v + 1) * side) >> 1)) * side + Math.min(side - 1, ((u + 1) * side) >> 1);
+}
+
+type Shape = { to: Int32Array; far: Float64Array }[];
 
 /** For the brightest `n` stars, the others closer than `reach`, in order of distance. */
 function around(stars: Stars, n: number, reach: number): Shape {
-  const at = stars.at, c = Math.cos(reach), next = [];
+  const at = stars.at, c = Math.cos(reach), next: Shape = [], order = Int32Array.from(range(n)).sort((a, b) => at[3 * a + 2]! - at[3 * b + 2]!), z = Float64Array.from(order, (i) => at[3 * i + 2]!);
   for (let i = 0; i < n; i++) {
-    const list: [number, number][] = [];
-    for (let j = 0; j < n; j++) {
-      if (i === j) continue;
-      const d = at[3 * i]! * at[3 * j]! + at[3 * i + 1]! * at[3 * j + 1]! + at[3 * i + 2]! * at[3 * j + 2]!;
-      if (d > c) list.push([Math.acos(Math.min(1, d)), j]);
+    const x = at[3 * i]!, y = at[3 * i + 1]!, h = at[3 * i + 2]!, list: number[] = [], far: number[] = [];
+    for (let k = from(z, h - reach); k < n && z[k]! <= h + reach; k++) {
+      const j = order[k]!, d = x * at[3 * j]! + y * at[3 * j + 1]! + h * z[k]!;
+      if (d > c && j !== i) { list.push(j); far.push(Math.acos(Math.min(1, d))); }
     }
-    list.sort((a, b) => a[0] - b[0]);
-    next.push({ to: Int32Array.from(list, (x) => x[1]), far: Float64Array.from(list, (x) => x[0]) });
+    const by = range(list.length).sort((a, b) => far[a]! - far[b]!);
+    next.push({ to: Int32Array.from(by, (k) => list[k]!), far: Float64Array.from(by, (k) => far[k]!) });
   }
-  return { stars: n, next };
+  return next;
 }
 
 const from = (v: Float64Array, x: number) => { let a = 0, b = v.length; while (a < b) { const m = (a + b) >> 1; if (v[m]! < x) a = m + 1; else b = m; } return a; };
@@ -243,52 +273,66 @@ export function solve(w: number, h: number, found: Point[], stars: Stars, choice
   const long = Math.max(w, h), near = RULE.near * long;
   let tried = 0, kept: Place | null = null;
   const seen = new Set<string>();
+  const at = stars.at, S = new Float64Array(9), r = new Float64Array(9), angle = (a: number[], b: number[]) => Math.acos(Math.min(1, a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!));
   for (const zoom of choice.zooms ?? zooms()) {
     const l0 = { r: [], f: long / 2 / Math.tan((zoom / 2) * DEG), a: 1 / 3, b: 2 / 15 }, corner = Math.atan(Math.hypot(w, h) / 2 / l0.f);
-    // as many stars of the list as would give about 25 in a photo of this width
-    const part = ((2 * Math.atan(w / 2 / l0.f)) * (2 * Math.atan(h / 2 / l0.f))) / (4 * Math.PI), many = Math.min(stars.n, Math.max(120, Math.round(25 / part)));
-    const shape = around(stars, many, Math.min(1.4, 2 * corner)), top = Math.min(n, many > 3000 ? 9 : 14), rays = range(Math.min(n, 40)).map((i) => ray(fr.px[i]!, fr.py[i]!, l0));
-    const angle = (a: number[], b: number[]) => Math.acos(Math.min(1, a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!)), at = stars.at, star = (i: number) => [at[3 * i]!, at[3 * i + 1]!, at[3 * i + 2]!];
-    const loose = 0.035, rough: { hits: number; l: Lens }[] = [];
-    for (let c = 2; c < top; c++) for (let b = 1; b < c; b++) for (let a = 0; a < b; a++) {
-      const A = rays[a]!, B = rays[b]!, C = rays[c]!, ab = angle(A, B), ac = angle(A, C), bc = angle(B, C);
-      if (Math.min(ab, ac, bc) < 0.12 * corner) continue;
-      const hand = A[0]! * (B[1]! * C[2]! - B[2]! * C[1]!) + A[1]! * (B[2]! * C[0]! - B[0]! * C[2]!) + A[2]! * (B[0]! * C[1]! - B[1]! * C[0]!);
-      for (let i = 0; i < many; i++) {
-        const { to, far } = shape.next[i]!;
-        const c0 = from(far, ac * (1 - loose)), c1 = from(far, ac * (1 + loose));
-        if (c0 === c1) continue;
-        for (let u = from(far, ab * (1 - loose)); u < far.length && far[u]! < ab * (1 + loose); u++) {
-          const j = to[u]!;
-          for (let v = c0; v < c1; v++) {
-            const k = to[v]!;
-            if (k === j) continue;
-            const d = Math.acos(Math.min(1, at[3 * j]! * at[3 * k]! + at[3 * j + 1]! * at[3 * k + 1]! + at[3 * j + 2]! * at[3 * k + 2]!));
-            if (Math.abs(d / bc - 1) > loose) continue;
-            const S = star(i), T = star(j), U = star(k), sky = S[0]! * (T[1]! * U[2]! - T[2]! * U[1]!) + S[1]! * (T[2]! * U[0]! - T[0]! * U[2]!) + S[2]! * (T[0]! * U[1]! - T[1]! * U[0]!);
-            // seen from inside, with y down, the sky keeps the hand of the photo. A mirrored photo changes it
-            const flip = hand * sky > 0 ? 1 : -1, r = turnOf(S, T, A, B, flip);
-            tried++;
-            const l: Lens = { ...l0, r, f: l0.f * ((far[u]! ? ab / far[u]! : 1)) };
-            const hits = quick(stars, l, fr, rays.length, many);
-            if (hits >= 7) rough.push({ hits, l });
+    // the list down to where a photo of this width would hold about 25 stars, and the corners of the triangles from the brightest 16
+    const part = (4 * Math.atan(w / 2 / l0.f) * Math.atan(h / 2 / l0.f)) / (4 * Math.PI), many = Math.min(stars.n, Math.max(120, Math.round(25 / part))), tops = Math.min(many, Math.max(80, Math.round(16 / part)));
+    const next = around(stars, tops, Math.min(1.4, 2 * corner * 1.05)), top = Math.min(n, tops > 2000 ? 9 : 12);
+    const net = 0.024 * Math.tan((zoom / 2) * DEG), side = Math.min(1024, 2 ** Math.ceil(Math.log2(2 / net))), there = map(stars, many, net, side);
+    // the same points through three zooms, so that the step between two widths can be large
+    const views = [-1, 0, 1].map((v) => range(Math.min(n, 40)).map((i) => ray(fr.px[i]!, fr.py[i]!, { ...l0, f: l0.f / (1 + v * SUB) }))), rays = views[1]!, flat = views.map((v) => Float64Array.from(v.flat()));
+    for (let c = 2; c < top; c++) {
+      const rough: { hits: number; l: Lens }[] = [];
+      for (let b = 1; b < c; b++) for (let a = 0; a < b; a++) {
+        const A = rays[a]!, B = rays[b]!, C = rays[c]!, ab = angle(A, B), ac = angle(A, C), bc = angle(B, C);
+        if (Math.min(ab, ac, bc) < 0.12 * corner) continue;
+        const hand = A[0]! * (B[1]! * C[2]! - B[2]! * C[1]!) + A[1]! * (B[2]! * C[0]! - B[0]! * C[2]!) + A[2]! * (B[0]! * C[1]! - B[1]! * C[0]!);
+        const P = views.map((v) => frame(new Float64Array(9), ...(v[a]! as [number, number, number]), ...(v[b]! as [number, number, number])));
+        for (let i = 0; i < tops; i++) {
+          const { to, far } = next[i]!, sx = at[3 * i]!, sy = at[3 * i + 1]!, sz = at[3 * i + 2]!;
+          for (let u = from(far, ab * (1 - LOOSE)); u < far.length && far[u]! < ab * (1 + LOOSE); u++) {
+            // the first side gives the zoom, and the other two have to follow it
+            const size = far[u]! / ab, end = ac * size * (1 + TIGHT);
+            let v = from(far, ac * size * (1 - TIGHT));
+            if (v === far.length || far[v]! > end) continue;
+            const j = to[u]!, tx = at[3 * j]!, ty = at[3 * j + 1]!, tz = at[3 * j + 2]!, least = Math.cos(bc * size * (1 + TIGHT)), most = Math.cos(bc * size * (1 - TIGHT));
+            for (; v < far.length && far[v]! < end; v++) {
+              const k = to[v]!;
+              if (k === j) continue;
+              const ux = at[3 * k]!, uy = at[3 * k + 1]!, uz = at[3 * k + 2]!, d = tx * ux + ty * uy + tz * uz;
+              if (d < least || d > most) continue;
+              // seen from inside, with y down, the sky keeps the hand of the photo. A mirrored photo changes it
+              const flip = hand * (sx * (ty * uz - tz * uy) + sy * (tz * ux - tx * uz) + sz * (tx * uy - ty * ux)) > 0 ? 1 : -1, view = size < 1 - SUB / 2 ? 0 : size > 1 + SUB / 2 ? 2 : 1, q = flat[view]!;
+              turnOf(r, frame(S, sx, sy, sz, tx, ty, tz), P[view]!, flip);
+              tried++;
+              // the points of the photo, turned to the sky. Most wrong places show after the first 14
+              let hits = 0;
+              for (let g = 0; g < q.length; g += 3) {
+                const x = q[g]!, y = q[g + 1]!, e = q[g + 2]!;
+                hits += there[cellOf(r[0]! * x + r[3]! * y + r[6]! * e, r[1]! * x + r[4]! * y + r[7]! * e, r[2]! * x + r[5]! * y + r[8]! * e, side)]!;
+                if (g === 39 && hits < 5) break;
+              }
+              if (hits < 9) continue;
+              const l: Lens = { ...l0, r: Array.from(r), f: l0.f / size }, sure = quick(stars, l, fr, rays.length, many);
+              if (sure >= 7) rough.push({ hits: sure, l });
+            }
           }
         }
       }
+      rough.sort((x, y) => y.hits - x.hits);
+      for (const { l } of rough.slice(0, 20)) {
+        const id = [l.r[6]!, l.r[7]!, l.r[8]!, l.r[0]!, l.r[1]!].map((x) => Math.round(x * 25)).join() + Math.round(Math.log(l.f) * 12);
+        if (seen.has(id)) continue;
+        seen.add(id);
+        const j = judge(l, stars, fr, near, tried), wide = (2 * unbend(long / 2 / j.lens.f, j.lens)) / DEG;
+        if (j.m.length < RULE.matches || j.judged < RULE.judged || j.chance > RULE.chance || j.median > RULE.median * near || !(wide >= RULE.narrow && wide <= RULE.wide)) continue;
+        const place = tell(j.lens, j.m, tried, j, wide, near);
+        if (!place.mirrored) return { place, why: '', tried };
+        if (!kept || place.chance < kept.chance) kept = place; // the mirrored sky only counts when the other one fails
+      }
+      if (now() > end) return { place: kept, why: kept ? '' : 'time', tried };
     }
-    rough.sort((x, y) => y.hits - x.hits);
-    for (const { l } of rough.slice(0, 40)) {
-      const id = [l.r[6]!, l.r[7]!, l.r[8]!, l.r[0]!, l.r[1]!].map((x) => Math.round(x * 25)).join() + Math.round(Math.log(l.f) * 12);
-      if (seen.has(id)) continue;
-      seen.add(id);
-      const j = judge(l, stars, fr, near, tried);
-      const wide = (2 * unbend(long / 2 / j.lens.f, j.lens)) / DEG;
-      if (j.m.length < RULE.matches || j.judged < RULE.judged || j.chance > RULE.chance || j.median > RULE.median * near || !(wide >= RULE.narrow && wide <= RULE.wide)) continue;
-      const place = tell(j.lens, j.m, tried, j, wide, near);
-      if (!place.mirrored) return { place, why: '', tried };
-      if (!kept || place.chance < kept.chance) kept = place; // the mirrored sky only counts when the other one fails
-    }
-    if (now() > end) return { place: kept, why: kept ? '' : 'time', tried };
   }
   return { place: kept, why: kept ? '' : 'no fit', tried };
 }
@@ -304,7 +348,7 @@ function quick(stars: Stars, l: Lens, fr: Frame, top: number, many: number): num
 /** The widths to try, in degrees on the long side. The usual ones of a phone come first. */
 export function zooms(): number[] {
   const all: number[] = [];
-  for (let z = RULE.narrow; z < RULE.wide; z *= 1.045) all.push(z);
+  for (let z = RULE.narrow; z < RULE.wide; z *= STEP) all.push(z);
   return all.sort((a, b) => Math.abs(Math.log(a / 68)) - Math.abs(Math.log(b / 68)));
 }
 

@@ -31,7 +31,8 @@ uv run --locked python -X utf8 -m <pasta>.search --day 2026-12-30 --state <pasta
 - Até 20 minutos, em uma máquina do GitHub. As buscas rodam uma de cada vez. No máximo 2 conexões por site, com pausa.
 - **O trabalho separado,** `slow-search.yml`, tem até 2 horas para cada busca, uma depois da outra e com uma conexão, porque uma foto pode levar minutos. Ele é de Asteroides e, desde 30/12/2026, também da fila da Testemunha. O robô o acorda por último e não espera por ele. Em um dia em que Asteroides mede alguma coisa, roda uma vez só. Enquanto nenhum pedaço tem cinco respostas, ele acorda junto com cada coleta, vê isso em segundos, sem pedir foto, e para. Se ele quebrar no meio, a próxima coleta o acorda de novo, e ele começa do zero. Enquanto ele trabalha, a Testemunha e a noite inteira não são coletadas, então ninguém mais pede ao IRSA ao mesmo tempo. O que não terminou começa do zero no dia seguinte: nenhuma foto fica guardada no GitHub, porque em um repositório público outras pessoas podem abrir o que um trabalho guarda.
 - Falta de resposta de um site não conta como lugar procurado.
-- Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado.
+- Repetir o mesmo dia com o mesmo `--state` dá o mesmo resultado. Uma exceção: se a noite ainda não chegou, a busca não fecha o dia, e a próxima rodada pergunta de novo.
+- "Nada novo" também se confere. Se a fonte diz quantas fotos ou avisos a noite teve, compare com o que chegou. Em 30/12/2026, Estrelas disse "nada novo" porque a pergunta perdia o começo de cada noite, e ninguém percebeu pela mensagem.
 - Os testes não usam a internet.
 
 Quando a busca já acontece dentro do coletor de histórias, como na Testemunha, ele deixa o mesmo `search.json` em `--out`, e não precisa de `search.py`.

@@ -571,8 +571,8 @@ class TheSearch(unittest.TestCase):
         file = robot.search_file(self.state, DAY, "planets").with_suffix(".md")
         robot.keep(self.state, self.result(None, code=3, said="no star\nchanged"), NOON)
         text = file.read_text(encoding="utf-8")
-        self.assertIn("It is not a failure", text)
-        self.assertIn("Não é defeito", text)
+        self.assertIn("The program ended well and says", text)  # the robot repeats the program, and does not swear for it: on 30 December 2026 the program was wrong
+        self.assertIn("O programa terminou bem e diz", text)
         self.assertIn("\n`no star changed`\n", text)
         (self.root / "modules/planets/planets").mkdir()
         (self.root / "modules/planets/planets/search.py").write_text("", encoding="utf-8")

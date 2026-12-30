@@ -27,7 +27,9 @@ import numpy as np
 from . import api, daily, flash, hunt
 
 FINK = "https://api.ztf.fink-portal.org/api/v1/"
-CLASSES, SLICE, LAP = ("Unknown", "Star"), 20000, 60 / 86400  # alerts in one question, and days that two of them share. The service gives up when it is asked for many more
+CLASSES, SLICE = ("Unknown", "Star"), 20000  # alerts in one question. The service gives up when it is asked for many more
+SHORT, FEW = 0.02, 20  # how much of a night may be missing: a part of what Fink counts, or so many alerts
+PARTS, LAP, SECOND = 6, dt.timedelta(minutes=1), dt.timedelta(seconds=1)  # a full answer is asked again in so many parts, and two of them share a minute
 COLUMNS = "i:objectId,i:ra,i:dec,i:jd,i:fid,i:magpsf,i:isdiffpos,i:magnr,i:distnr,i:ndethist,i:drb"
 ON_STAR, REAL, REACH, CHANGE, ALERTS = 1.5, 0.8, 15.5, 0.3, 5  # arcseconds, score, magnitude, magnitudes from the usual, alerts in its life
 AGAIN, WEEK = 0.2, 8  # magnitudes and days: the second alert that says it was no accident
@@ -56,33 +58,58 @@ class Nothing(Exception):
     """Everything answered, and there is no star to look at."""
 
 
+class Short(Exception):
+    """A piece of the night did not come."""
+
+
 # ---------------------------------------------------------------- the alerts
 
-def iso(jd: float) -> str:
-    return (dt.datetime(1858, 11, 17) + dt.timedelta(days=jd - 2400000.5)).strftime("%Y-%m-%d %H:%M:%S")
-
-
 def night(day: dt.date) -> list[dict]:
-    """Every alert of one day, in UTC, from the last to the first, a slice at a time. It starts one second after midnight: asked from 00:00:00,
-    the service leaves out everything until 02:24, one tenth of a day, and that was the whole night of 29 December 2026.
-    Each slice starts a minute inside the one before: with one second, the rest of the photo where it was cut did not come."""
+    """Every alert of one day, in UTC. An answer that is full does not count as whole: the service may leave photos out in the middle of it,
+    as it did with three of 6 December 2026. So that piece of the day is asked again in parts, until each answer has room to spare."""
     out = {}
     for kind in CLASSES:
-        stop = f"{day + dt.timedelta(1)} 00:00:00"
-        while True:
-            rows = json.loads(daily.get(FINK + "latests", {"class": kind, "columns": COLUMNS, "n": SLICE, "startdate": f"{day} 00:00:01", "stopdate": stop}, timeout=170, tries=4))
-            before = len(out)
-            out |= {(r["i:objectId"], r["i:jd"]): r for r in rows}
-            if len(rows) < SLICE or len(out) == before:
-                break
-            stop = iso(min(r["i:jd"] for r in rows) + LAP)
+        midnight = dt.datetime.combine(day, dt.time())
+        todo = [(midnight, midnight + dt.timedelta(1))]
+        while todo:
+            start, stop = todo.pop()
+            rows = json.loads(daily.get(FINK + "latests", {"class": kind, "columns": COLUMNS, "n": SLICE, "startdate": str(after(start)), "stopdate": f"{stop:%Y-%m-%d %H:%M:%S}"}, timeout=170, tries=4))
+            out |= {(r["i:objectId"], r["i:jd"]): r | {"kind": kind} for r in rows}
+            if len(rows) < SLICE:
+                continue
+            if stop - start < 2 * LAP:
+                raise Short(f"Fink has more alerts between {start:%H:%M:%S} and {stop:%H:%M:%S} than one answer can bring")
+            part = (stop - start) / PARTS
+            todo += [(start + n * part - (n > 0) * LAP, start + (n + 1) * part) for n in range(PARTS)]
     return list(out.values())
 
 
-def photos(day: dt.date) -> int | None:
-    """How many photos of ZTF the service has from one day, in UTC. None when it has nothing written about that day."""
-    rows = json.loads(daily.get(FINK + "statistics", {"date": f"{day:%Y%m%d}"}, timeout=15, tries=1))
-    return int(rows[0]["basic:exposures"]) if rows else None
+def after(start: dt.datetime) -> dt.datetime:
+    """The start of a question. At a round fraction of a day the service leaves out what comes next: from 00:00:00, everything until 02:24,
+    one tenth of a day, and that was the whole night of 29 December 2026. One second later it does not. Any other second is asked as it is."""
+    start = start.replace(microsecond=0)
+    return start + SECOND if (start - dt.datetime.combine(start, dt.time())).seconds % 216 == 0 else start  # 216 seconds are 0.0025 of a day
+
+
+def counted(day: dt.date, what: str, tries: int = 1) -> int | None:
+    """A number that the service itself gives about one day, in UTC. None when it has nothing written about that day."""
+    rows = json.loads(daily.get(FINK + "statistics", {"date": f"{day:%Y%m%d}"}, timeout=15, tries=tries))
+    return int(rows[0][what]) if rows else None
+
+
+def whole(day: dt.date, alerts: list[dict]) -> bool:
+    """Did the whole night come? The service counts its own alerts of the first class, and has no count for the other.
+    False when it does not say how many, so nobody could check. A night with too many missing stops the search."""
+    try:
+        count = counted(day, f"class:{CLASSES[0]}", tries=3)
+    except Exception:  # noqa: BLE001 without the count the search goes on, and says so
+        count = None
+    if count is None:
+        return False
+    came = sum(r["kind"] == CLASSES[0] for r in alerts)
+    if count - came > max(FEW, SHORT * count):
+        raise Short(f"Fink counts {count} alerts on {day.day} {day:%B}, and {came} came to us. The night stays open, and the next run of the day asks again")
+    return True
 
 
 def reason(day: dt.date, had: dict) -> str:
@@ -96,16 +123,21 @@ def reason(day: dt.date, had: dict) -> str:
         stars = f"none of the {count(changed, 'star')} that changed was new: {seen} we had met before, and {changed - seen} in VSX, the list of known variable stars"
     name = f"{day.day} {day:%B}"
     try:
-        here = photos(day)
+        here = counted(day, "basic:exposures")
         if here is None:
             return f"Fink, which brings the photos of ZTF, has nothing from {name} yet. ZTF may have taken none, or they may come later" if not had["alerts"] else stars
         try:
-            before = photos(day - dt.timedelta(1))
+            before = counted(day - dt.timedelta(1), "basic:exposures")
         except Exception:  # noqa: BLE001 the comparison is only a help
             before = None
         return f"ZTF took {count(here, 'photo')} on {name}{'' if before is None else f' ({before} the night before)'}, and {stars}"
     except Exception:  # noqa: BLE001 the reason never stops the search
         return stars
+
+
+def unchecked(had: dict | None) -> str:
+    """What the last line adds when the service did not say how many alerts the night has. A night of the older program was not checked either."""
+    return "" if had and (had.get("whole") or not had["alerts"]) else ". Fink did not say how many alerts it has, so we could not check that all came"
 
 
 def away(r: dict) -> float | None:
@@ -341,9 +373,10 @@ def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter, dict]:
     out, known = Counter(), set(state["known"])
     waiting = {s["oid"]: s for s in state["waiting"]}
     alerts = night(day)
+    checked = whole(day, alerts)
     changed = moved(alerts)
     new = [s for s in changed if s["oid"] not in known and s["oid"] not in waiting]
-    had = {"alerts": len(alerts), "changed": len(changed), "seen": len(changed) - len(new)}
+    had = {"alerts": len(alerts), "changed": len(changed), "seen": len(changed) - len(new), "whole": checked}
     found = listed(new)
     known |= set(found)
     for s in (s for s in new if s["oid"] not in found):
@@ -408,9 +441,9 @@ def run(day: dt.date, folder: Path, to: Path) -> str:
         part.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
         part.replace(file)
     if not answer:
-        raise Nothing(reason(data, had))
+        raise Nothing(reason(data, had) + unchecked(had))
     (to / "search.json").write_text(json.dumps(answer, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
-    return f"{answer['looked']} stars looked at, {len(answer['leads'])} leads"
+    return f"{answer['looked']} stars looked at, {len(answer['leads'])} leads{unchecked(had)}"
 
 
 def facts(star: dict, alerts: list[dict], entry: dict | None, near: list[dict], seen: dict | None) -> list[dict]:
@@ -524,8 +557,8 @@ def main() -> int:
     except Nothing as e:
         print(f"Nothing new: {e}")
         return 3
-    except Exception as e:  # the robot shows the last line
-        print(f"It did not work: {type(e).__name__}, {e}".replace("\n", " "))
+    except Exception as e:  # the robot shows the last line, and after an error it reads this one last
+        print(f"It did not work: {'' if isinstance(e, Short) else type(e).__name__ + ', '}{e}".replace("\n", " "), file=sys.stderr)
         return 1
     return 0
 

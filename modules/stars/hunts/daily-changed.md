@@ -99,7 +99,7 @@ The cuts are the ones above. None was changed after the first plate.
 | 28 December | 103,783 | 103,487 | 2,819 and 2,914 |
 | 29 December | 1,891 | 1,890 | 0 and 46 |
 
-- We do not know why the last few alerts do not come. Sharing 30, 60 or 120 seconds gives the same number
+- The last few alerts that do not come are not ours to find: see "Did the whole night come?", below
 - **29 December:** ZTF took only 16 photos, all inside the hole of the start, so the program said that nothing was new, and that was wrong. Of the 46 stars, 11 we had already met and 30 are in VSX. The other 5 were left out by the rule, so no star was looked at and there is no lead
 - **28 December:** of the 95 stars that were missing, 91 are in VSX. The other 4 were not looked at. They come back only if they change again
 - **The false alarm and the key** were measured star by star, with stars of nights that had the same holes. The rate for each star does not depend on which minute it was photographed, and the limit of 25 stars a day is the same
@@ -110,6 +110,37 @@ The cuts are the ones above. None was changed after the first plate.
 - **Twice,** in separate runs, each from nothing: the alerts, VSX, Harvard's catalogue and the plates are downloaded again. If the two differ, neither counts
 - **They do not enter the sum of the site,** whatever comes out: the robot counted that night on 29 December, and it does not count a night twice
 - **A lead** goes first to luz-0-maestro, and is not written here or anywhere else before that
+
+**What came out:** none of the four can be looked at, so no plate was opened and there is no lead. The two runs gave the same. The 91 others that were missing are in VSX, in the copy of NASA.
+
+| Star | Change that night, below zero is brighter | Why it stops, in the rule |
+| --- | --- | --- |
+| ZTF18abvmpib | 0.49 | Touches another star on the plates |
+| ZTF19aaevbms | 0.38 | Touches another star on the plates |
+| ZTF20aabemyt | -0.43 | Too few plates show it |
+| ZTF18acgrzhy | 0.31 | Too few plates show it |
+
+They are not in the sum of the site.
+
+**A third piece was missing, found by counting.** We measured how much is missing on twelve nights of December, chosen only for their size. On 6 December, the biggest, it was 4%. When an answer comes full, with 20,000 alerts, the service may leave photos out in the middle of it: that night it left out three, and part of a fourth, between 12:15 and 12:18 UTC. Now a full answer is never believed. That piece of the day is asked again in six parts, until each answer has room to spare. The nights of 28 and 29 December, the only two that the robot had read, come out the same with the new way. A big night now takes 3 to 4 minutes to arrive, and not 2 to 3.
+
+## Did the whole night come?
+
+Fink says how many alerts a night has in the class "Unknown". It has no count for the class "Star", which brought none on these twelve nights. In every run the program compares that count with what came:
+
+- **More than 2% missing, and more than 20 alerts:** the search ends with an error that says the two numbers. Nothing is written down as looked at, and the next run of the day asks for the night again
+- **Fink does not give the count:** the search goes on, and its last line says that nobody could check
+
+**Why 2%.** The limit was written after seeing the twelve nights in [nights.csv](daily-changed/nights.csv). With the program of today, from 0.05% to 1.32% is missing. For 20 December, where most is missing, and 6 December, the biggest night, we also asked for the whole night in short pieces of 30 and 5 minutes, and got exactly as many alerts. So this small part is a difference between the count of Fink and its own list, and we do not know why.
+
+| Fault | Missing | Would the limit have seen it? |
+| --- | --- | --- |
+| 29 December, from 00:00:00 | 100% | Yes |
+| 28 December, as the first program read it | 3.3% | Yes |
+| 6 December, the hole in a full answer | 4.0% | Yes |
+| 28 December, only the cuts between slices | 1.8% | **No.** A limit that sees this one is too close to a normal night |
+
+A night that stays short in every run of its day is not searched: the robot shows the error, and the next day it goes on to the next night.
 
 When there is nothing to search, the last line now says why, with the photos that ZTF took. A night with no alert stays open, and the next run of the day asks again.
 

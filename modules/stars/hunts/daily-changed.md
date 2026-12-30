@@ -91,7 +91,7 @@ The cuts are the ones above. None was changed after the first plate.
 
 **Fixed on 30 December 2026: a piece of every night was missing.** No cut changed. Two mistakes in how we asked Fink, and both took alerts away in silence:
 
-- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01
+- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01. Midnight is not alone: on 6 December, from 04:48:00 and from 12:00:00 nothing came, and one second later 5,226 and 7,977 alerts did, up to the same end. These hours are round fractions of a day (0.2 and 0.5), so the program starts no question at one
 - **The slices.** The night comes in slices of 20,000 alerts. Each slice ended one second after the one before, and the rest of the photo where it was cut did not come. Now two slices share a minute
 
 | Night | Alerts that Fink counts in "Unknown" | Now we get | Stars that changed, before and now |

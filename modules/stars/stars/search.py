@@ -86,7 +86,7 @@ def night(day: dt.date) -> list[dict]:
 
 def after(start: dt.datetime) -> dt.datetime:
     """The start of a question. At a round fraction of a day the service leaves out what comes next: from 00:00:00, everything until 02:24,
-    one tenth of a day, and that was the whole night of 29 December 2026. One second later it does not. Any other second is asked as it is."""
+    one tenth of a day, and that was the whole night of 29 December 2026. From 04:48:00 and 12:00:00 it does the same, and one second later it does not."""
     start = start.replace(microsecond=0)
     return start + SECOND if (start - dt.datetime.combine(start, dt.time())).seconds % 216 == 0 else start  # 216 seconds are 0.0025 of a day
 

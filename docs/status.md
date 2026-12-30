@@ -31,11 +31,20 @@ What each project looks at, what it does not, and which sources it uses or lacks
 
 | Source | Project | State on 30 December 2026 |
 | --- | --- | --- |
-| Mars, CTX camera | worlds | Started: first, does it fit in two hours a day? |
-| APPLAUSE plates | stars | After Mars |
+| Mars, CTX camera | worlds | The photos of the tuning part are being downloaded. The rule, the known impacts and the random places are in `modules/worlds/hunts/daily-mars.md`. The closed part was not opened |
+| APPLAUSE plates | stars | The rule and the program are ready (`modules/stars/hunts/2026-12-applause.md`). Their database has no free connection. One try every 30 minutes, from GitHub, until the end of 5 January 2027 |
 | TEPCat | planets | The server refuses every connection, from our computer and from GitHub. One try a day until 5 January 2027 |
 | NOIRLab, DECam | witness | After hunt 4 |
 | SSOIS | asteroids | The last one |
+
+Also answered on 30 December 2026, with the accounts that the owner has:
+
+| What | Answer |
+| --- | --- |
+| ATLAS on the eight supernovas | "Can't tell" for all eight, and none seen before our photo. In six of them ATLAS took no photo between ours and the first record (`modules/witness/hunts/atlas-eight.md`) |
+| StarGlass, whole plates for the crowded places | No. A star is as wide on the whole plate as on the cutout, and 2 of 10 known stars came back, where the cut was 5 (`modules/stars/hunts/crowded.md`) |
+| The list of variable stars, VSX | VizieR was down at Harvard and in France. Stars now asks NASA next, and South Africa last (`modules/stars/hunts/2026-12-vsx-nasa.md`) |
+| What feeds Stars and Witness if the alerts of ZTF stop | `docs/after-ztf.md`. The telescope goes on in 2027. Nothing says that the alerts stay public |
 
 ## The week
 

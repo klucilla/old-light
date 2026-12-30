@@ -1,6 +1,7 @@
 """The eight supernovas in the photos of ATLAS, another telescope. The rule is in hunts/atlas-eight.md.
 
     python -X utf8 -m witness.atlas ask --out <folder>                # only on GitHub: brings the sixteen answers
+    python -X utf8 -m witness.atlas south --out <folder>              # only on GitHub: can ATLAS serve when the alerts of ZTF stop?
     python -X utf8 -m witness.atlas table <folder 1> <folder 2>       # compares two separate rounds, writes atlas-eight.csv
     python -X utf8 -m witness.atlas judge [--visits]                  # applies the rule to that file, read from the disk
 
@@ -17,6 +18,7 @@ import os
 import re
 import statistics
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -49,7 +51,20 @@ SEES, WEAK, REST = 5.0, 3.0, 3.0
 PHOTOS, GAP, ZEROS, CONTROLS, AFTER = 3, 0.15, 4, 10, 2
 EARLY, BEFORE_RECORD = 10.0, 0.05
 
-Request = tuple[str, str]  # the supernova, and "main" or "control"
+# The test for docs/after-ztf.md, chosen on 30 December 2026 before any request. The supernovas are the six southernmost, below -30 degrees, that the
+# public list of the ASAS-SN Sky Patrol V3 had with a kind, magnitude 19 or brighter at the discovery, a discoverer that is not ATLAS, and 9 days or more between the discovery and LAST: place, MJD of the discovery.
+# Changed still before any request: AT 2026aqny left, because only 4 days had passed since its discovery, and the next one of the list, AT 2026alxu, came in.
+LAST = 61404.5  # no request ends later than this, 30 December 2026 at 12:00 UTC, so it is the same request on any day
+SOUTH = {"AT 2026amms": (178.85198, -50.3021, 61381.0600), "AT 2026apjr": (199.16841, -45.89874, 61395.0700), "AT 2026amyp": (338.55993, -41.23468, 61385.4488),
+         "SN 2026alzj": (183.89546, -35.62976, 61379.0600), "SN 2026albk": (48.11613, -35.59054, 61373.4739),
+         "AT 2026alxu": (45.22804, -32.59123, 61379.4822)}
+# The six stars of 28 December that ZTF saw changing and ASAS-SN measured in the same hours: place, MJD of the alert, change in magnitudes, below zero is brighter.
+CHANGED = {"ZTF18acmrfpz": (108.22270, -4.15901, 61402.37863, -0.91), "ZTF18achctoi": (91.14692, 21.75444, 61402.35134, 0.51), "ZTF18adaihgh": (115.97013, -17.78472, 61402.37720, -0.47),
+           "ZTF18adawpem": (115.40832, -24.70973, 61402.37672, 0.43), "ZTF19aadledt": (120.67524, -9.42887, 61402.44183, 0.32), "ZTF19aakqkjr": (120.38129, -22.04411, 61402.37672, -0.32)}
+CHANGED_AGAIN = 61391.823  # 17 December 2026, 19:45 UTC: new reference photos, in the middle of the days of most of the six in the south
+SAME_HOURS, CHANGE = 0.125, 0.3  # days to each side of the alert, and the change that Stars asks for
+
+Request = tuple[str, str]  # the supernova, and "main" or "control". In the other test, "south" or "star"
 
 
 class Stop(Exception):
@@ -64,6 +79,16 @@ def wanted() -> dict[Request, dict]:
             out[name, window] = {"ra": ra, "dec": dec, "mjd_min": round(middle - SPAN, 5), "mjd_max": round(middle + SPAN, 5), "use_reduced": False,
                                  "send_email": False, "comment": f"old-light atlas-eight {name} {window}"}
     return out
+
+
+def wanted_south() -> dict[Request, dict]:
+    """The supernovas on the difference photos. The stars on the photos themselves, because ATLAS changed its reference photos on 17 December 2026."""
+    out = {}
+    for name, (ra, dec, when) in SOUTH.items():
+        out[name, "south"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 30, 5), "mjd_max": round(min(when + 10, LAST), 5), "use_reduced": False}
+    for name, (ra, dec, when, _) in CHANGED.items():
+        out[name, "star"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 60, 5), "mjd_max": round(min(when + 5, LAST), 5), "use_reduced": True}
+    return {r: w | {"send_email": False, "comment": f"old-light after-ztf {r[0]} {r[1]}"} for r, w in out.items()}
 
 
 # ---- the requests
@@ -81,14 +106,14 @@ OPENER = urllib.request.build_opener(Still)
 def fits(task: dict, want: dict) -> bool:
     """Is it the request that we made? If ATLAS rounded a number or left the comment out, it is not known as ours, and nobody may ask again because of that."""
     try:
-        return task["comment"] == want["comment"] and not task.get("use_reduced") and int(task["id"]) > 0 and all(abs(task[k] - want[k]) < 1e-6 for k in ("ra", "dec", "mjd_min", "mjd_max"))
+        return task["comment"] == want["comment"] and bool(task.get("use_reduced")) == want["use_reduced"] and int(task["id"]) > 0 and all(abs(task[k] - want[k]) < 1e-6 for k in ("ra", "dec", "mjd_min", "mjd_max"))
     except (KeyError, TypeError, ValueError):
         return False
 
 
 class Atlas:
-    def __init__(self, key: str):
-        self.key, self.end, self.failures = key, time.monotonic() + LONGEST, 0
+    def __init__(self, key: str, wants: dict[Request, dict] | None = None):
+        self.key, self.wants, self.end, self.failures = key, wants or wanted(), time.monotonic() + LONGEST, 0
 
     def wait(self, seconds: float) -> None:
         if time.monotonic() + seconds > self.end:
@@ -132,7 +157,7 @@ class Atlas:
 
     def mine(self) -> dict[Request, dict]:
         """Our own requests that are in the line now. The others of the same account are not touched."""
-        out, url, wants = {}, f"{QUEUE}?format=json&pagesize=100", wanted()
+        out, url, wants = {}, f"{QUEUE}?format=json&pagesize=100", self.wants
         names = {w["comment"]: r for r, w in wants.items()}
         for _ in range(PAGES):
             if not url:
@@ -167,10 +192,11 @@ class Atlas:
         return self.call(f"{QUEUE}{int(task['id'])}/", method="DELETE")[0] in (204, 404)
 
 
-def ask(out: Path, key: str) -> None:
+def ask(out: Path, key: str, wants: dict[Request, dict] | None = None) -> dict[Request, dict]:
     """Asks what is not in the line yet, waits, saves everything, and only then deletes the requests there."""
     out.mkdir(parents=True, exist_ok=True)
-    atlas, wants, made, unseen, saved = Atlas(key), wanted(), Counter(), Counter(), {}
+    wants = wants or wanted()
+    atlas, made, unseen, saved = Atlas(key, wants), Counter(), Counter(), {}
     inside = set()  # got in, and did not fail there
     while len(saved) < len(wants):
         line = atlas.mine()
@@ -209,6 +235,7 @@ def ask(out: Path, key: str) -> None:
     for _ in range(3):  # a request that went in twice
         left += sum(not atlas.remove(t) for t in atlas.mine().values())
     print(f"{left} requests could not be deleted there" if left else "all requests deleted there")
+    return saved
 
 
 def answer(atlas: Atlas, task: dict) -> str | None:
@@ -226,7 +253,7 @@ def answer(atlas: Atlas, task: dict) -> str | None:
 
 
 def file(request: Request) -> str:
-    return f"{request[0].removeprefix('SN ')}-{request[1]}.txt"
+    return f"{request[0].split()[-1]}-{request[1]}.txt"
 
 
 # ---- the table
@@ -376,6 +403,46 @@ def judge(source: Path = TABLE) -> dict[str, dict]:
     return out
 
 
+# ---- could it serve when the alerts of ZTF stop?
+
+def south(out: Path, key: str) -> None:
+    """Keeps only what answers that. What ATLAS measured before a discovery is not kept or shown: looking there is a hunt, and a hunt needs its own rule first."""
+    with tempfile.TemporaryDirectory() as folder:
+        saved = ask(Path(folder), key, wanted_south())
+        rows = [south_line(r, read((Path(folder) / file(r)).read_text(encoding="utf-8")), t) for r, t in saved.items()]
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "south.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, ["name", "what", "photos", "good", "visits", "telescopes", "limit_c", "limit_o", "last_photo", "waited", "ran", "known", "atlas", "agrees"], lineterminator="\n", restval="")
+        w.writeheader()
+        w.writerows(rows)
+
+
+def south_line(request: Request, rows: list[dict], task: dict) -> dict:
+    name, what = request
+    fine, some = [r for r in rows if good(r)], visits(rows)
+    out = {"name": name, "what": what, "photos": len(rows), "good": len(fine), "visits": len(some), "telescopes": " ".join(sorted({r["Obs"][:3] for r in rows})),
+           "last_photo": max((r["MJD"] for r in rows), key=float, default=""), "waited": round(task.get("waittime") or 0), "ran": round(task.get("runtime") or 0)}
+    for band in CLOSE:
+        if limits := [float(r["mag5sig"]) for r in fine if r["F"] == band]:
+            out[f"limit_{band}"] = round(statistics.median(limits), 2)
+    if what == "south":  # the known example: visits that see the star after the discovery
+        when = SOUTH[name][2]
+        main, _, _ = settle(some, [], when)
+        later = [v for v in main if v["start"] > when]
+        old, new = ([v for v in later if (v["start"] < CHANGED_AGAIN) == o] for o in (True, False))
+        said = ", ".join(f"seen in {sum(sees(v) for v in some)} of {len(some)} with the {w} reference" for some, w in ((old, "old"), (new, "new")) if some)
+        return out | {"known": "in the sky", "atlas": said, "agrees": "yes" if any(sees(v) for v in later) else "no" if later else ""}
+    when, step = CHANGED[name][2:]
+    steps = {}
+    for band in CLOSE:
+        flux = [v["flux"] for v in some if v["band"] == band and v["flux"] > 0]
+        now = [v["flux"] for v in some if v["band"] == band and v["flux"] > 0 and v["start"] - SAME_HOURS <= when <= v["end"] + SAME_HOURS]
+        if now and len(flux) >= 10:
+            steps[band] = -2.5 * math.log10(statistics.median(now) / statistics.median(flux))
+    told = " ".join(f"{b} {s:+.2f}" for b, s in steps.items())
+    return out | {"known": f"{step:+.2f}", "atlas": told, "agrees": "" if not steps else "yes" if any(s * step > 0 and abs(s) >= CHANGE for s in steps.values()) else "no"}
+
+
 def show(v: dict, name: str = "") -> str:
     hope = f", expected {expected(name, v):.0f}" if name else ""
     return f"    {v['start']:.4f} to {v['end']:.4f} {v['telescope']} {v['band']} {v['photos']} photos: {v['flux']:.1f} ± {v['error']:.1f} uJy, {v['signal']:.1f} times the noise, {v['rest']:.1f} without the brightest{hope}"
@@ -385,17 +452,18 @@ def main() -> None:
     p = argparse.ArgumentParser()
     does = p.add_subparsers(dest="does", required=True)
     does.add_parser("ask").add_argument("--out", type=Path, required=True)
+    does.add_parser("south").add_argument("--out", type=Path, required=True)
     t = does.add_parser("table")
     t.add_argument("one", type=Path)
     t.add_argument("two", type=Path)
     does.add_parser("judge").add_argument("--visits", action="store_true")
     a = p.parse_args()
     try:
-        if a.does == "ask":
+        if a.does in ("ask", "south"):
             key = os.environ.get("ATLAS", "").strip()
             if not re.fullmatch(r"[A-Za-z0-9]{20,100}", key):
                 raise Stop("there is no key in ATLAS, or it has another form")
-            ask(a.out, key)
+            (ask if a.does == "ask" else south)(a.out, key)
         elif a.does == "table":
             differ = table(a.one, a.two)
             print("the two rounds differ in:" if differ else "the two rounds are the same", *(f"{n} {w}" for n, w in differ))
@@ -412,7 +480,7 @@ def main() -> None:
     except Stop as e:
         sys.exit(str(e))
     except Exception as e:  # noqa: BLE001 the text of an error could carry an address or an answer
-        if a.does != "ask":
+        if a.does not in ("ask", "south"):
             raise
         sys.exit(f"stopped: {type(e).__name__}")
 

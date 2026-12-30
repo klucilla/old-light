@@ -4,6 +4,8 @@
     python tools/coverage/coverage.py --check    stops with 1 when the page is old
 
 Every number on the page comes from a table of a hunt, so nobody types one. The words are here. It is in Portuguese because the owner reads it.
+The sources of each project are in modules/<name>/hunts/sources.csv: source, state (used or missing), since (the day it was turned on, empty for the ones of the beginning) and why.
+Only the session of the project changes that table, in the pull request that turns a source on or gives up on it.
 The page only knows what is in the repository. What changes every day is in the branch `daily`, and `line` puts it in the notice of Monday.
 """
 import argparse
@@ -11,6 +13,7 @@ import csv
 import gzip
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -129,6 +132,26 @@ def worlds(root: Path) -> dict:
 OF = {"planets": planets, "witness": witness, "stars": stars, "asteroids": asteroids, "worlds": worlds}
 
 
+# ---------------------------------------------------------------- the sources
+
+def sources(project: str, root: Path = ROOT) -> list[dict]:
+    out = rows(f"{project}/hunts/sources.csv", root)
+    for r in out:
+        if r["state"] not in ("used", "missing") or not r["why"] or r["since"] and not re.fullmatch(r"\d{4}-\d\d-\d\d", r["since"]):
+            raise ValueError(f"modules/{project}/hunts/sources.csv: {r}")
+    return out
+
+
+def turned_on(first: str, root: Path = ROOT) -> str:
+    """One line for the notice: the sources that were turned on from that day on."""
+    try:
+        new = [f"{r['source']}, em {NAMES[p]}" for p in OF for r in sources(p, root) if r["state"] == "used" and r["since"] >= first]
+    except (OSError, ValueError, KeyError) as e:
+        print(f"the sources: {type(e).__name__} {e}", file=sys.stderr)
+        return ""
+    return f"Fontes que ligaram nesta semana: {'; '.join(new) or 'nenhuma'}."
+
+
 # ---------------------------------------------------------------- the page
 
 def page(root: Path = ROOT) -> str:
@@ -136,7 +159,10 @@ def page(root: Path = ROOT) -> str:
     out = ["# Cobertura: o que cada projeto olha, e o que não olha", "",
            "Feita por `python tools/coverage/coverage.py`, a partir das tabelas das caçadas. Não edite aqui.", "",
            "O que muda todo dia, como o tamanho da fila da Testemunha, está no aviso de segunda, em \"Ver detalhes\".", "",
-           "| Projeto | Já olhamos | Falta |", "| --- | --- | --- |", *(f"| {NAMES[p]} | {x['done']} | {x['left']} |" for p, x in every.items())]
+           "| Projeto | Já olhamos | Falta | Fontes que usamos | Fontes que faltam, e por quê |", "| --- | --- | --- | --- | --- |"]
+    for p, x in every.items():
+        used, wanted = ([r for r in sources(p, root) if r["state"] == s] for s in ("used", "missing"))
+        out.append(f"| {NAMES[p]} | {x['done']} | {x['left']} | {'; '.join(r['source'] for r in used)} | {' '.join(r['source'] + ': ' + r['why'][0].lower() + r['why'][1:].rstrip('.') + '.' for r in wanted) or 'nenhuma'} |")
     for p, x in every.items():
         out += ["", f"## {NAMES[p]}", "", "**Olha:**", "", *(f"- {t}" for t in x["looks"]), "", "| Não olha | Por quê | Quanto |", "| --- | --- | ---: |", *(f"| {a} | {b} | {c} |" for a, b, c in x["not"])]
     return "\n".join(out) + "\n"

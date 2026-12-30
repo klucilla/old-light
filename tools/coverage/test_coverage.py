@@ -6,6 +6,7 @@ import unittest
 from contextlib import redirect_stderr
 from io import StringIO
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import coverage
@@ -21,6 +22,14 @@ class Coverage(unittest.TestCase):
             self.assertTrue(x["looks"] and x["done"] and x["left"], project)
             for what, why, much in x["not"]:
                 self.assertTrue(what and why and much and "|" not in what + why + much, (project, what))
+
+    def test_the_sources(self):
+        for project in coverage.OF:
+            self.assertTrue([r for r in coverage.sources(project) if r["state"] == "used"], project)
+        new = {"source": "APPLAUSE", "state": "used", "since": "2027-01-05", "why": "x"}
+        with mock.patch.object(coverage, "sources", lambda p, root: [new] if p == "stars" else []):
+            self.assertEqual(coverage.turned_on("2027-01-04"), "Fontes que ligaram nesta semana: APPLAUSE, em Estrelas.")
+            self.assertEqual(coverage.turned_on("2027-01-11"), "Fontes que ligaram nesta semana: nenhuma.")
 
     def test_no_word_that_the_owner_does_not_use(self):
         for word in ("candidat", "descobert", "\u2014", "luz-"):

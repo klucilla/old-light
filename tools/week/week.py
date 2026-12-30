@@ -290,7 +290,7 @@ def facts(state: Path, hub: Path | None, now: dt.datetime, trial=False, root: Pa
     bill = spent(state, month)
     money = {"kind": "money", "text": f"A API da Claude gastou {dollars(sum(b['dollars'] for b in bill))} neste mês, de {dollars(CAP)}.", "links": [f"{REPO}/blob/main/docs/rhythm.md"], "yours": False}
     every = [{"id": f"F{n}", **f} for n, f in enumerate([*map(of_lead, leads), *sources, *of_the_outbox(now, root), *of_drafts(state, hub, now), *github, *wrong, money], 1)]
-    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "again": again, "lost": [*lost, *silent], "spent": bill, "new_cases": len(decided(root)), "facts": every}
+    return {"week": f"{monday(now)}", "at": f"{now:%Y-%m-%dT%H:%MZ}", "month": month, "trial": trial, "leads": leads, "known": known, "looked": looked, "sources": coverage.turned_on(f"{now.astimezone(BRASILIA).date() - dt.timedelta(days=7)}", root), "again": again, "lost": [*lost, *silent], "spent": bill, "new_cases": len(decided(root)), "facts": every}
 
 
 # ---------------------------------------------------------------- the notice
@@ -340,6 +340,7 @@ def notice(f: dict, answers: dict | None) -> str:
     line = lambda x: f"- {x['text']}{see(x)}" + (f" {says[x['id']]}" if x["id"] in says else "")  # noqa: E731
     week = lambda x: f"{x['looked']} {x['of']}" if x["days"] else "sem busca"  # noqa: E731
     searched = [f"- {NAMES[x['project']]}: {week(x)}. {x['left']}".rstrip() for x in f["looked"]]
+    searched += [f"- {f['sources']}"] * bool(f.get("sources"))
     searched.append(f"- O que cada um olha, o que não olha e por quê: [a página inteira]({REPO}/blob/main/docs/coverage.md).")
     missing = [*f["lost"], *dict.fromkeys(a.get("problems", []))]
     if answers is None:

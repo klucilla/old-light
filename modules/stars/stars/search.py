@@ -63,18 +63,48 @@ def iso(jd: float) -> str:
 
 
 def night(day: dt.date) -> list[dict]:
-    """Every alert of one day, in UTC, from the last to the first, a slice at a time."""
+    """Every alert of one day, in UTC, from the last to the first, a slice at a time. It starts one second after midnight: asked from 00:00:00,
+    the service leaves out everything until 02:24, one tenth of a day, and that was the whole night of 29 December 2026."""
     out = {}
     for kind in CLASSES:
         stop = f"{day + dt.timedelta(1)} 00:00:00"
         while True:
-            rows = json.loads(daily.get(FINK + "latests", {"class": kind, "columns": COLUMNS, "n": SLICE, "startdate": f"{day} 00:00:00", "stopdate": stop}, timeout=170, tries=4))
+            rows = json.loads(daily.get(FINK + "latests", {"class": kind, "columns": COLUMNS, "n": SLICE, "startdate": f"{day} 00:00:01", "stopdate": stop}, timeout=170, tries=4))
             before = len(out)
             out |= {(r["i:objectId"], r["i:jd"]): r for r in rows}
             if len(rows) < SLICE or len(out) == before:
                 break
             stop = iso(min(r["i:jd"] for r in rows) + 1 / 86400)
     return list(out.values())
+
+
+def photos(day: dt.date) -> int | None:
+    """How many photos of ZTF the service has from one day, in UTC. None when it has nothing written about that day."""
+    rows = json.loads(daily.get(FINK + "statistics", {"date": f"{day:%Y%m%d}"}, timeout=15, tries=1))
+    return int(rows[0]["basic:exposures"]) if rows else None
+
+
+def reason(day: dt.date, had: dict) -> str:
+    """Why there was nothing to search on that day, in one line. A service that is down only makes the line shorter."""
+    changed, seen, count = had["changed"], had["seen"], lambda n, what: f"{n} {what}{'' if n == 1 else 's'}"
+    if not had["alerts"]:
+        stars = "no alert of that night has come to us yet. The next run of the day asks again"
+    elif not changed:
+        stars = "no star that the plates can show changed"
+    else:
+        stars = f"none of the {count(changed, 'star')} that changed was new: {seen} we had met before, and {changed - seen} in VSX, the list of known variable stars"
+    name = f"{day.day} {day:%B}"
+    try:
+        here = photos(day)
+        if here is None:
+            return f"Fink, which brings the photos of ZTF, has nothing from {name} yet. ZTF may have taken none, or they may come later" if not had["alerts"] else stars
+        try:
+            before = photos(day - dt.timedelta(1))
+        except Exception:  # noqa: BLE001 the comparison is only a help
+            before = None
+        return f"ZTF took {count(here, 'photo')} on {name}{'' if before is None else f' ({before} the night before)'}, and {stars}"
+    except Exception:  # noqa: BLE001 the reason never stops the search
+        return stars
 
 
 def away(r: dict) -> float | None:
@@ -305,11 +335,14 @@ def numbers(star: dict, seen: dict) -> dict:
     return out | ({"times_the_field": seen["grew"]} if seen["grew"] < MISSING else {})  # a star that is missing on a plate has no such number
 
 
-def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter]:
-    """The new stars of the night, added to the queue, and why the others are out."""
+def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter, dict]:
+    """The new stars of the night, added to the queue, why the others are out, and what the night had."""
     out, known = Counter(), set(state["known"])
     waiting = {s["oid"]: s for s in state["waiting"]}
-    new = [s for s in moved(night(day)) if s["oid"] not in known and s["oid"] not in waiting]
+    alerts = night(day)
+    changed = moved(alerts)
+    new = [s for s in changed if s["oid"] not in known and s["oid"] not in waiting]
+    had = {"alerts": len(alerts), "changed": len(changed), "seen": len(changed) - len(new)}
     found = listed(new)
     known |= set(found)
     for s in (s for s in new if s["oid"] not in found):
@@ -322,18 +355,19 @@ def fresh(state: dict, day: dt.date) -> tuple[list[dict], Counter]:
         else:
             waiting[s["oid"]] = s | {"entry": {k: entry[k] for k in ("ref_text", "ref_number", "gsc_bin_index", "ra_deg", "dec_deg", "stdmag", "num_matches")}}
     state["known"] = sorted(known)
-    return sorted(waiting.values(), key=lambda s: (-abs(s["step"]), s["oid"])), out
+    return sorted(waiting.values(), key=lambda s: (-abs(s["step"]), s["oid"])), out, had
 
 
 def run(day: dt.date, folder: Path, to: Path) -> str:
     file = folder / "search.json"
     state = json.loads(file.read_text(encoding="utf8")) if file.exists() else {"known": [], "waiting": [], "leads": {}, "last": {}}
     to.mkdir(parents=True, exist_ok=True)
-    if state["last"].get("day") == str(day):  # the same day again: the same answer
-        answer = state["last"]["answer"]
+    data = day - dt.timedelta(1)
+    if state["last"].get("day") == str(day) and (state["last"]["answer"] or "night" in state["last"]):  # the same day again: the same answer
+        answer, had = state["last"]["answer"], state["last"].get("night")
     else:
-        clock, data = daily.Clock(TIME), day - dt.timedelta(1)
-        queue, out = fresh(state, data)
+        clock = daily.Clock(TIME)
+        queue, out, had = fresh(state, data)
         left, looked, leads = [], 0, []
 
         def one(s: dict):
@@ -366,13 +400,14 @@ def run(day: dt.date, folder: Path, to: Path) -> str:
         state["waiting"] = left + queue[A_DAY:]
         answer = {"looked": looked, "of": {"en": "stars that changed this week", "pt": "estrelas que mudaram nesta semana"}, "rule": RULE, "data": str(data),
                   "left_out": [{"n": n, "why": why} for why, n in sorted(out.items())], "leads": leads} if queue or out else None
-        state["last"] = {"day": str(day), "answer": answer}
+        if answer or had["alerts"]:  # a night without one alert may still come, so the next run of the day asks again
+            state["last"] = {"day": str(day), "answer": answer, "night": had}
         folder.mkdir(parents=True, exist_ok=True)
         part = file.with_suffix(".part")
         part.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
         part.replace(file)
     if not answer:
-        raise Nothing("no star changed that we have not looked at")
+        raise Nothing(reason(data, had))
     (to / "search.json").write_text(json.dumps(answer, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
     return f"{answer['looked']} stars looked at, {len(answer['leads'])} leads"
 

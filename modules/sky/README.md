@@ -4,7 +4,7 @@ A person picks a photo of the sky, and their own phone finds which stars are in 
 
 This folder makes the light catalogs and holds the answer key. The program that finds the place is TypeScript, the same one that runs on the phone.
 
-State on 30 December 2026: this rule and the sources. No program and no page yet.
+State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, and there is no page. What must never fit was not tried yet.
 
 ## The rule for "it fits"
 
@@ -22,6 +22,8 @@ A photo gets a place only if all four are true:
 4. **Median distance of the matches at most half of *r*.** Matches by luck have a median of 0.71 *r*.
 
 If any fails, the page says that it could not recognize the sky, and gives no place, not even as a guess.
+
+**After a photo is accepted,** the lens is measured once more, with up to 800 points and two numbers more, for how far the axis of the lens falls from the middle of the photo. That is for the names and the measures. It never decides if a photo fits.
 
 **A mirrored photo.** The mirrored sky is also tried. If only that one fits, the page gives the place together with a notice that the photo is mirrored. It never gives it without the notice.
 
@@ -41,6 +43,20 @@ Five have an answer written before, by another program. Their order is not used:
 | Median distance | at most 1.0 pixel of the photo in full size |
 
 The other three have no answer: what comes out is reported, and is not counted as right.
+
+First run, 30 December 2026, in Node on a computer, with the photos opened by Python and the stars of Hipparcos. It is not the browser and not a phone yet.
+
+| What | Five with an answer | The other three |
+| --- | --- | --- |
+| Got a place | 5 | 3 |
+| Center, from the expected one | 0.03 to 0.05 degree | no answer to compare |
+| Stars down to 6.5 near a point | 767 to 807, of 769 to 810 in the frame | 762 to 776, of 768 to 781 |
+| Median distance, photo in full size | 0.65 to 0.70 pixel | 0.68 to 0.71 pixel |
+
+Before the axis of the lens was free, the median was 1.2 to 1.4 pixels, over the limit of 1.0. The limit did not change. These photos have 13,000 to 20,000 points, so a few of the stars counted may be near a point by luck.
+
+
+**The sum of seven of those photos** is the ready example of the page, by permission of its author, who is not named. It has no place on Earth inside. It proves nothing about the program, because it is cleaner than a common photo. The names on it have to come from the program, running there. On 30 December the thirteen places of the program fell within 1.5 pixel of a picture made before by another program, which shows Antares, Shaula, Kaus Australis, M4, M6, M7, M8, M17, M19, M22, M28, M62 and the direction of the center of the galaxy.
 
 **Free photos of the sky.** At least 8, from other cameras and lenses, from a phone to a wide angle. The author, the licence and the link of each are written down, and only public domain, CC0 or CC BY are used. The place of each is written before the program sees it, from the caption or from a person who knows the constellations. They run on GitHub.
 
@@ -89,6 +105,8 @@ The references of the Messier objects were not traced yet.
 - **OpenNGC** ([GitHub](https://github.com/mattiaverga/OpenNGC)): CC BY-SA 4.0. It would have to stay in a file of its own under that licence.
 
 **The brightness on that night.** The NASA list gives the date of discovery and the brightness at the peak. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night.
+
+**Times.** No page says how long it takes before it is measured on a phone.
 
 ## The method
 

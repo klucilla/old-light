@@ -556,3 +556,31 @@ O fluxo está em [rhythm.md](rhythm.md).
 >
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
 > PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### Lista de variáveis pela NASA, 30/12/2026, 13h25
+
+> LISTA DE VARIÁVEIS PELA NASA, 30/12, 13h25. Não parem nada do que está rodando.
+>
+> O VizieR da África do Sul também parou: três testes do PC entre 13h18 e 13h23, zero bytes em até 65 segundos, até com uma estrela só. Aumentar o limite de tempo não basta.
+>
+> 1. NOVA CÓPIA DO VSX (luz-3, agora, antes do conserto do Landolt).
+>    - Endereço: https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync, tabela aavsovsx, FORMAT=text/plain. É o TAP público que a NASA documenta em https://heasarc.gsfc.nasa.gov/docs/archive/vo
+>    - Do PC: 17.970 linhas em 4 s com max_mag < 13.5, min_mag > 14 e variability_flag = 0. 50 lugares em 1,5 s.
+>    - source_number é o OID da AAVSO (omi Cet = 9237 nos dois). Confiram as outras colunas uma por uma, principalmente a que marca amplitude, o nosso f_min.
+>    - A resposta não traz a edição. Leiam a data em https://heasarc.gsfc.nasa.gov/W3Browse/all/aavsovsx.html ("last updated on") e recusem se for mais velha que 2026-10-18.
+>
+> 2. ORDEM DAS CÓPIAS: Harvard, França, NASA e, por último, África do Sul.
+>    - Passem rápido para a próxima quando vier erro ou resposta vazia.
+>
+> 3. PROVA ANTES DE LIGAR.
+>    - Um teste a partir do GitHub.
+>    - As estrelas que o VSX já nos respondeu em outros dias têm de aparecer também na NASA, com o mesmo número. Escrevam o corte antes de olhar.
+>    - Resposta curta, cortada ou vazia conta como falha, nunca como "estrela nova".
+>    - Pista que só a NASA conferiu leva a mesma marca que a da terceira cópia.
+>
+> 4. NÃO USEM vsx_csv.dat.gz, da AAVSO: hoje tem 20 bytes, está vazio.
+>
+> 5. ESTRELAS DE HOJE: a busca de 30/12 ainda não está no ramo daily. Se falhou por falta da lista, rodem de novo depois do conserto.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 3 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.

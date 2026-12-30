@@ -584,3 +584,27 @@ O fluxo está em [rhythm.md](rhythm.md).
 >
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 3 cumprido.
 > PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### Sim, adiantem o SSOIS, 30/12/2026, 15h10
+
+> SIM, ADIANTEM O SSOIS, 30/12, 15h10. Não parem a caçada nem Marte.
+>
+> 1. SSOIS (luz-4, agora).
+>    - Só os dez asteroides públicos de adopt-10.md. Nada da fila do Adote, nem foto nem posição.
+>    - Regra, corte e limite de download em commit antes de abrir a primeira foto.
+>    - Comecem só pela lista: para cada asteroide, quais telescópios têm foto do lugar, em que data, e se ele estaria claro o bastante.
+>    - Só depois baixem, começando pelos recortes pequenos. No máximo 10 GB no total e 2 conexões por site.
+>    - Pergunta: outro telescópio mostra o mesmo asteroide onde a órbita diz? Resposta: vi, devia ver e não vi, ou não dá para dizer.
+>    - Alarme falso medido em lugares sem asteroide, com o mesmo corte.
+>    - Crédito: Gwyn, Hill e Kavelaars 2012, e a frase do CADC.
+>    - É teste. Não liguem nada na busca diária.
+>
+> 2. ESTRELAS DE HOJE. O Fink mostra 16 fotos do ZTF em 29/12, contra 355 em 28/12.
+>    - Confirmem no registro da rodada se foi "nada novo" ou falha.
+>    - Quando não houver o que procurar, o projeto grava o motivo do dia, para não parecer que quebrou.
+>
+> 3. LISTA DE LIMPEZA. Preparem a de 31/12 com o que passou das 48 horas. Só a lista. Nada sai sem o meu sim.
+>
+> 4. PARA NÃO PARAR À TOA. Se todas as sessões estiverem esperando, adiantem o próximo item já aprovado da fila que não dispute servidor nem processador. Não precisam perguntar.
+>
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.

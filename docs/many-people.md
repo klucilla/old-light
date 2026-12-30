@@ -439,3 +439,25 @@ O fluxo está em [rhythm.md](rhythm.md).
 > 3. STATUS: quatro buscas ligadas (Planetas, Testemunha, Estrelas e Asteroides) e Mundos desligada, com o motivo.
 > 4. As fotos da segunda prova entram na lista de limpeza, pela regra das 48 horas.
 > 5. Depois disso, descansem até segunda. Não arquivo nenhuma sessão antes da limpeza.
+
+## Cobertura, 30/12/2026, 10h
+
+> COBERTURA, 30/12, 10h. Quero procurar de verdade em tudo o que dá. Ordem: 1, 2, 3, 4.
+>
+> 1. TESTEMUNHA, TODO DIA (luz-2): na noite de 28/10, 34 lugares passaram do limite e 3 ficaram sem resposta, e a regra não volta a eles. Criem uma fila: o que não foi olhado volta nos dias seguintes, até ser olhado ou ter um motivo escrito. Usem um trabalho separado de até 2 horas, como o de Asteroides, sem passar de 2 conexões no IRSA somando tudo. Comecem pelos 37 de 28/10.
+>
+> 2. CAÇADA NO PASSADO (luz-2, no meu PC): 8.499 supernovas passam nas colunas da caçada 3 e nunca foram olhadas. Comecem pelas 690 com brilho de pico abaixo de 17.
+>    a. A regra da caçada 3, com uma mudança escrita em commit antes: a ordem é pelo brilho. O corte sai do alarme falso, antes de abrir a janela da busca.
+>    b. Só código, uma conexão, retoma se o PC parar e deixa os primeiros processadores livres. TNS como visitante, com 12 segundos entre páginas.
+>    c. Candidata passa pelos quatro testes. Nada é enviado sem o meu sim.
+>
+> 3. DEPOIS DO ZTF (luz-3): a fase atual acaba em 31/12, sem texto oficial sobre 2027. Digam até 05/01 qual fonte aberta pode alimentar Estrelas e Testemunha se ele parar, com um teste. Se nenhuma servir, Estrelas passa a procurar no acervo antigo das placas, um pouco por dia.
+>
+> 4. MUNDOS (luz-5): terceira e última tentativa, com outra pergunta: "o chão mudou?", e não "há cratera nova?". Regra e limites em commit antes, teste em fotos que ninguém abriu. Se passar, mostrem antes de ligar. Se falhar, encerrem de vez, com o motivo.
+>
+> 5. ASTEROIDES: nada muda. Continua esperando cinco respostas.
+>
+> 6. COBERTURA À VISTA: uma página docs/coverage.md com o que cada projeto olha, o que não olha, por quê e quanto falta. No aviso de segunda, uma linha por projeto em "ver detalhes". Corrijam também o status.md: a mensagem do lugar 8-1 já foi enviada.
+>
+> CONSUMO: uma sessão por vez. Durante a caçada, a sessão descansa enquanto o código roda.
+> INCORPORAR: sim para 1, 3 e 6, com testes verdes. Resultado de 2 e ligar 4: PARADA.

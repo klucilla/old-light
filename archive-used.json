@@ -1,12 +1,14 @@
 {
  "asteroids": [
   "ceres",
-  "line-over-the-comet"
+  "line-over-the-comet",
+  "eros"
  ],
  "witness": [
   "doomed-star"
  ],
  "worlds": [
-  "torn-wheel"
+  "torn-wheel",
+  "08-lone-stone"
  ]
 }

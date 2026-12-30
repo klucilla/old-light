@@ -45,6 +45,7 @@ OLD, APART = 20, 3  # days: when the last ZTF photo is too old to be "now", and 
 FAINTEST, CLEAR = 18.7, 8.0  # the star at its strongest: magnitude, and times the noise of the picture
 ROUGH = 2.0  # a first photo with this many times the noise of the three shows only noise
 WIDE, TALL, VIEW, STEP = 900, 560, 63, 1.012  # pixels of the picture, then pixels of a ZTF alert photo and arcseconds in each
+PATIENCE = {"timeout": 30, "turns": 2}  # for one small file of IRSA. When a disk of theirs is out, the file hangs, so the wait is short. The queue, witness/search.py, waits longer
 BANDS = {1: "g", 2: "r", 3: "i"}
 
 ZTF = "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
@@ -237,9 +238,9 @@ def later(known: list[dict], shot: list[dict]) -> list[dict]:
 # ---------------------------------------------------------------- the search: hunts/daily-night.md
 
 def gently(url: str) -> bytes | None:
-    """One small file from IRSA. When a disk of theirs is out, the file hangs, so the wait is short."""
+    """One small file from IRSA."""
     try:
-        return get(url, timeout=30, turns=2)
+        return get(url, **PATIENCE)
     except OSError as e:
         raise hunt.NoAnswer(f"IRSA did not give a photo ({type(e).__name__})") from None
 

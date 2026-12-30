@@ -95,6 +95,17 @@ class Reread(unittest.TestCase):
                 self.assertEqual(reread.pages(sleep=lambda s: None), {})
             self.assertEqual(get.call_count, 2)  # after two pages without an answer it leaves the site in peace
 
+    def test_the_marker_is_never_said(self):
+        secret = 'tns_marker{"tns_id": 1, "type": "user", "name": "somebody"}'
+        with mock.patch.dict("os.environ", {"TNS_MARKER": ""}), mock.patch.object(reread, "get") as get:
+            self.assertIn("nothing was asked", reread.marker())
+            get.assert_not_called()
+        with mock.patch.dict("os.environ", {"TNS_MARKER": secret}):
+            for answer, said in ((html().encode(), "yes, the page opened"), (b"<html></html>", "no: a page without the table"), (reread.NoAnswer("HTTP 403"), "no: HTTP 403")):
+                with mock.patch.object(reread, "get", side_effect=[answer]) as get:
+                    self.assertEqual(reread.marker(), said)
+                self.assertEqual(get.call_args.kwargs["agent"], secret)
+
     def test_the_pages_count_for_eight_days(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.object(reread, "get", side_effect=lambda url, t=0: html("2020-10-16 20:00:00").encode()), mock.patch.object(reread, "stream", side_effect=OSError):
             file = Path(tmp) / "tns.json"

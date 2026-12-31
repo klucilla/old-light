@@ -274,7 +274,11 @@ function nightHtml(n: Night, when: string): string {
         : { en: `We cannot tell if ${one ? 'it was' : 'they were'} bright enough for this photo.`, pt: `Não dá para saber se ${one ? 'ela era brilhante' : 'elas eram brilhantes'} o bastante para esta foto.` };
     out.push(both(`${start.en}: ${who('en')}. ${could.en}`, `${start.pt}: ${who('pt')}. ${could.pt}`));
   }
-  if (!n.bursts.length && (n.lists.novae || n.lists.supernovae)) out.push(both('No nova or supernova of our lists was there around that date.', 'Nenhuma nova ou supernova das nossas listas estava ali perto dessa data.'));
+  // Only the lists that cover the date were looked at, so only they are named
+  const none: Text | null = n.lists.novae && n.lists.supernovae ? { en: 'No nova or supernova of our lists', pt: 'Nenhuma nova ou supernova das nossas listas' }
+    : n.lists.novae ? { en: 'No nova of our list', pt: 'Nenhuma nova da nossa lista' }
+      : n.lists.supernovae ? { en: 'No supernova of our list', pt: 'Nenhuma supernova da nossa lista' } : null;
+  if (!n.bursts.length && none) out.push(both(`${none.en} was there around that date.`, `${none.pt} estava ali perto dessa data.`));
   if (!n.lists.novae) out.push(both('Our list of novae does not cover this date.', 'Nossa lista de novas não cobre esta data.'));
   if (!n.lists.supernovae) out.push(when > '2020' ? both('Our list of supernovae ends in 2020, before this date.', 'Nossa lista de supernovas termina em 2020, antes desta data.') : both('Our list of supernovae does not cover this date.', 'Nossa lista de supernovas não cobre esta data.'));
   return `<p><strong>${both(day(when, 'en-GB'), day(when, 'pt-BR'))}</strong></p>${out.map((t) => `<p>${t}</p>`).join('')}`;

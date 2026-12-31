@@ -160,6 +160,24 @@ test('it works with the keyboard, in the two languages, and promises nothing', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('it only speaks for the lists that cover the date', async ({ page }) => {
+  const file = await photo(page);
+  await visit(page);
+  await chosen(page, file);
+  await expect(step(page)).toHaveAttribute('data-step', 'result');
+  const said = { both: ['No nova or supernova of our lists', 'Nenhuma nova ou supernova das nossas listas'], novae: ['No nova of our list was', 'Nenhuma nova da nossa lista'], supernovae: ['No supernova of our list was', 'Nenhuma supernova da nossa lista'] };
+  // The supernovae end in December 2020, and the novae begin in March 2008
+  for (const [day, which] of [['2015-02-22', 'both'], ['2021-02-22', 'novae'], ['2008-02-01', 'supernovae']] as const) {
+    await page.locator('#when').fill(`${day}T21:00`);
+    await page.locator('.night button').click();
+    await expect(page.locator('.night strong')).toContainText(day.slice(0, 4));
+    for (const [k, l] of (['en', 'pt'] as const).entries()) {
+      const words = (await page.locator(`.night .there [data-l=${l}]`).allTextContents()).join(' ');
+      for (const [name, one] of Object.entries(said)) expect(words.includes(one[k]!), `${day} ${l} ${name}: ${words}`).toBe(name === which);
+    }
+  }
+});
+
 test('the light crosses the photo once and rests with the names on the screen', async ({ page }) => {
   await visit(page);
   await page.locator('[data-do=example]:visible').first().click();

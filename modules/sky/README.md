@@ -135,7 +135,12 @@ By the order of the owner of 30 December 2026. The photos above were used to imp
 | Star trails | 4 |
 | The person could not tell which stars are there | 1 |
 
-The run is `python -m sky.once`, with one processor for each photo and nothing else running in this session. It keeps each answer and refuses to look twice at the same photo.
+**Two more rules, also written before the run.**
+
+- The number of the page is only one: how many of the 21 come out right within 5 seconds. The ones within 10 seconds and with no limit are information, and do not take its place.
+- If the phone, once measured, is more than 6 times slower, the number is made again from the same times, already written in `once.jsonl`. Never from another run.
+
+The run is `python -m sky.once`, one photo at a time, on four processors where nothing else of this project runs. The search uses one thread. It keeps each answer and refuses to look twice at the same photo.
 
 ## What must never fit
 

@@ -61,9 +61,9 @@ A robot could compare one pair of old photos a day, about 60 km2 of the Moon, wi
 
 We then wrote a second rule, with one more cut, and tested it on 40 strips that nobody had opened. **It failed too:** it found 9 of 22 published craters, and it needed 11. So the search stays off. The numbers are in [hunts/daily-pairs-2.md](hunts/daily-pairs-2.md).
 
-The last try was on Mars, with old photos of the CTX camera: a new dark spot between two photos of the same place. **It failed while we were still tuning it.** In three rounds, the best official count was 44 of 120 known impacts with at most one false alarm, and it needed 60. So the closed test was never opened, and Worlds stops trying a search of every day. The rule, the numbers and what fooled it are in [hunts/daily-mars.md](hunts/daily-mars.md).
+The last try was on Mars, with old photos of the CTX camera: a new dark spot between two photos of the same place. **It failed while we were still tuning it.** In three rounds, the best official count was 43 of 120 known impacts with at most one false alarm, and it needed 60. So the closed test was never opened, and Worlds stops trying a search of every day. The rule, the numbers and what fooled it are in [hunts/daily-mars.md](hunts/daily-mars.md).
 
-> Em português: a busca diária da Lua fica desligada porque, no teste, ela achou só 9 de 22 crateras já conhecidas, e precisava achar 11. Em Marte, a última tentativa, ela achou 44 de 120 impactos já conhecidos, e precisava de 60.
+> Em português: a busca diária da Lua fica desligada porque, no teste, ela achou só 9 de 22 crateras já conhecidas, e precisava achar 11. Em Marte, a última tentativa, ela achou 43 de 120 impactos já conhecidos, e precisava de 60.
 
 ```powershell
 uv run python -m worlds.trial practice      # the test that failed, about 12 GB. Erases each pair when it is done

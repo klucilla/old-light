@@ -1,6 +1,6 @@
 # The search of every day on Mars: new dark spots
 
-**State: failed. The search is off for good.** None of the three rounds of tuning reached 60 of 120. The best official count was 44. The closed part was never opened. [The result](#round-three-failed).
+**State: failed. The search is off.** None of the three rounds of tuning reached 60 of 120. The best official count was 43. The closed part was never opened. [The result](#round-three-failed).
 
 **Written on 30 December 2026, before any photo of its two tests was opened.** This is the last try of Worlds at a search of every day. If it fails, the search stays off for good, with the reason written here. The two rules for the Moon, [the first](daily-pairs.md) and [the second](daily-pairs-2.md), failed and stay as they are.
 
@@ -188,30 +188,47 @@ The recipe changed once after the count of round two: each limit now drops 1 per
 
 ### Round three: failed
 
-**44 of 120**, and it needed 60. By steps 5 and 6, as they were written before the measurement.
+**43 of 120**, and it needed 60. By steps 5 and 6, as they were written before the measurement.
 
 | How we count | Cut | Known places above it | Of them, with the word `new spot` |
 | --- | ---: | ---: | ---: |
-| **Official:** a random spot that both of us called `new spot`, blind, is not false | 0.735 | 54 | **44** |
+| **Official:** a random spot that both of us called `new spot`, blind, is not false. Its second mark is false, because luz-0-maestro never saw it | 0.910 | 53 | **43** |
+| Only as information: the two marks count as one spot | 0.735 | 54 | 44 |
 | Harder, only as information: every random spot is false | 1.188 | 47 | 39 |
-| Only as information: the official count, with the words of luz-0-maestro in the known pictures where we differ | 0.735 | 54 | 46 |
+| Only as information: the 44, with the words of luz-0-maestro in the known pictures where we differ | 0.735 | 54 | 46 |
 
-- **No word could change the result.** If every known spot had the word `new spot`, the count would be 54.
-- **Where the 120 are lost:** 2 places did not line up, and 25 have no right spot in the list. Of the 93 marks, 1 has no third photo, 10 are outside the limits, and 28 are below the cut. Of the 54 above it, 10 did not get the word.
-- **One spot of a random place may be real.** Both of us called it `new spot`, each without the other's word. The program listed it twice, small and large, 2 pixels apart, and we count both as the same spot. If only one of them counted, the result would be 43. It is a clue, and nothing more. It has no number in our tables, and its picture is kept out, until the owner of the project has seen it.
+- **No word could change the result.** If every known spot had the word `new spot`, the count would be 53, or 54 with the two marks as one.
+- **Where the 120 are lost:** 2 places did not line up, and 25 have no right spot in the list. Of the 93 marks, 1 has no third photo, 10 are outside the limits, and 29 are not above the cut. Of the 53 above it, 10 did not get the word.
+- **One spot of a random place may be real.** Both of us called it `new spot`, each without the other's word. The program listed it twice, small and large, 2 pixels apart, and luz-0-maestro was only shown one of the two. By the letter of step 6, the other one is false, and that gives 43. We first wrote 44 here. The two marks are the same spot, in two sizes, and we only thought of that after the scores. So the letter of the rule stands. What this spot is comes in [After the end](#after-the-end).
 - **What still fools the program:** dark streaks on slopes, wide patches of dust, and shadows in old craters and dunes.
 
-**The words of two sessions.** luz-0-maestro looked at 24 of the pictures: 12 known places and 12 random ones. Its words are in `mars-words-maestro.csv`, in a commit made before it opened the key. They differ from ours in **7 of 24**: pictures 2, 3, 5, 13, 15, 21 and 23. In 2, 5 and 13, which are known impacts, it said `new spot` and we said `cannot tell`. Two of the three are above the cut, so its words would give 46. In the other four, all random, both words mean false. Both are sessions of the same kind of AI, and not people.
+**The words of two sessions.** luz-0-maestro looked at 24 of the pictures: 12 known places and 12 random ones. Its words are in `mars-words-maestro.csv`, in a commit made before it opened the key. They differ from ours in **7 of 24**: pictures 2, 3, 5, 13, 15, 21 and 23. In 2, 5 and 13, which are known impacts, it said `new spot` and we said `cannot tell`. Two of the three are above the cut, so its words would give 45, or 46 with the two marks as one. In the other four, all random, both words mean false. Both are sessions of the same kind of AI, and not people.
 
 **A mistake of ours in the sheet.** It did not show the date of the third photo. When that photo had no spot, we said `cannot tell`, also when it was older than the impact and so agreed. That took the word from some of the known places. We did not change any word afterwards. As said above, it does not change the result.
 
 **In picture 9** of the 24, the spot is only in the third photo. The panels are in the right order. The earlier photo is from 2007, the later one from 2025 and the third from 2018: the spot had almost faded by 2025. So a pair of photos very far apart in time can miss an impact that came and faded between them.
 
-**How it was measured.** All 289 pieces were measured once, 120 known places and 169 random ones. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. Then luz-0-maestro made it again with a program of its own, written before it read ours, and got the same 44, 43 and 39. It also ran `mars_score.py` again: all 30,968 lines of scores were the same. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
+**How it was measured.** All 289 pieces were measured once, 120 known places and 169 random ones. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. Then luz-0-maestro made it again with a program of its own, written before it read ours, and got the same 43, 44 and 39. It also ran `mars_score.py` again: all 30,968 lines of scores were the same. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
 
 **What happens now.** By step 7, the search stays off and the closed part stays closed. There is no fourth round. Worlds ends its tries at a search of every day.
 
-Em português simples: a busca diária em Marte não passou no teste. Ela achou 44 de 120 impactos já conhecidos, e precisava de 60. Fica desligada.
+Em português simples: a busca diária em Marte não passou no teste. Ela achou 43 de 120 impactos já conhecidos, e precisava de 60. Fica desligada.
+
+### After the end
+
+Written on 30 December 2026, after the result. Nothing here changes a count.
+
+- **One of our false leads is in a catalogue that was already public:** Paata Ivanisvili, [A catalogue of 166 candidate new impact sites on Mars from repeat Context Camera imaging](https://paatai.github.io/papers/mars-new-impacts-catalogue.pdf), November 2026, with [a page](https://paatai.github.io/vibe-projects/mars/) and a table of all the places. It uses the same photos and the same idea: compare photos of one place from different years. The credit for this spot goes to that catalogue.
+- **Which one:** the spot of random place 35 that both of us called `new spot` is its candidate 150. The two positions are 0.3 km apart. It uses the same five photos, and gives the same window, from 13 March 2021 to 31 December 2022. It gives the spot 85 per cent of being a new impact. No HiRISE photo covers it.
+- **It is a candidate, not a confirmed impact.** The catalogue says so of all its 166 places, and it does not say that it was reviewed by other scientists.
+- **So not every false lead was false.** The result is still the one that the rule gives, 43 of 120. A rule written before does not change because of what we learned later.
+- **None of our other strongest spots in the random places is there.** We compared the 20 with its 166 candidates and its 339 rejected or known places. Apart from the two marks of place 35, the nearest is 34 km away.
+- **Our mistake:** we should have looked for this catalogue before we started. The rules of this project ask for that, and the catalogue is dated November 2026.
+
+**For whoever comes back to Mars, ask these lists too, before the first photo:**
+
+- the catalogue of Ivanisvili above, and its table, which also has what was rejected and why;
+- Podobnaya, E. and others (2026), An extended catalog of recent impact sites on Mars, version 1.5, 1,335 impacts, [10.5281/zenodo.18728234](https://doi.org/10.5281/zenodo.18728234), CC BY 4.0. Our key, the table of Daubar, has 1,203. None of our 20 spots is within 13 km of one of them.
 
 ## What was not read
 

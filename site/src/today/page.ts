@@ -13,6 +13,12 @@ const get = async <T>(file: string): Promise<T> => {
   return (await answer.json()) as T;
 };
 
+/** The sky of the city is one piece that stays while the stories change. It comes after them, and they do not wait for it. */
+let sky: HTMLElement | undefined;
+const place = () => {
+  if (sky && !sky.isConnected) main.insertBefore(sky, main.querySelector('.days'));
+};
+
 async function show(index: DailyIndex): Promise<void> {
   const [asked = '', what] = location.hash.slice(1).split('/');
   const day = index.days.includes(asked) ? asked : index.days[0]!;
@@ -21,10 +27,11 @@ async function show(index: DailyIndex): Promise<void> {
     + inOrder(stories).map((s, i) => storyHtml(s, { base, day, first: !i })).join('')
     + (night ? nightHtml(night) : '')
     + daysHtml(index.days.filter((d) => d !== day).map((d) => ({ day: d })), base, { en: 'Other days', pt: 'Outros dias' });
+  place();
   initStories(main);
   initShare(main);
-  const place = what ? document.getElementById(`today-${what}`) : null;
-  if (place) place.scrollIntoView({ behavior: 'instant' });
+  const to = what ? document.getElementById(`today-${what}`) : null;
+  if (to) to.scrollIntoView({ behavior: 'instant' });
   else scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -38,4 +45,10 @@ try {
 } catch {
   main.innerHTML = `<header class="day-head"><h1><span data-l="en">No stories here yet</span><span data-l="pt" lang="pt-BR">Ainda não há histórias aqui</span></h1>
   <p><a href="/"><span data-l="en">See the five projects</span><span data-l="pt" lang="pt-BR">Veja os cinco projetos</span></a></p></header>`;
+}
+try {
+  sky = (await import('./city')).initCity();
+  place();
+} catch {
+  // Without it, the stories are still here
 }

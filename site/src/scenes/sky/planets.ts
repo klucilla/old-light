@@ -5,7 +5,7 @@
  */
 const DEG = Math.PI / 180;
 export type Body = 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'moon';
-export type Spot = { body: Body; ra: number; dec: number; /** degrees from the Sun */ sun: number };
+export type Spot = { body: Body; ra: number; dec: number; /** degrees from the Sun */ sun: number; /** how bright, in magnitudes */ mag: number };
 
 /** a, e, I, L, long. of perihelion, long. of node, and how much each changes in a century */
 const ELEMENTS: Record<'earth' | Exclude<Body, 'moon'>, number[]> = {
@@ -36,21 +36,44 @@ function equator([x, y, z]: V): { ra: number; dec: number } {
   return { ra: (Math.atan2(v, x) / DEG + 360) % 360, dec: Math.atan2(u, Math.hypot(x, v)) / DEG };
 }
 
+/** Brightness, from the formulas of the Astronomical Almanac that J. Meeus gives in "Astronomical Algorithms", chapter 41. `i`: degrees between the Sun and us, seen from the planet. */
+const BRIGHT: Record<Exclude<Body, 'moon'>, (i: number) => number> = {
+  mercury: (i) => -0.42 + 0.038 * i - 0.000273 * i ** 2 + 0.000002 * i ** 3,
+  venus: (i) => -4.4 + 0.0009 * i + 0.000239 * i ** 2 - 0.00000065 * i ** 3,
+  mars: (i) => -1.52 + 0.016 * i,
+  jupiter: (i) => -9.4 + 0.005 * i,
+  saturn: (i) => -8.88 + 0.044 * i,
+};
+/** What the rings of Saturn add. `to`: from us to Saturn. */
+function rings(to: V): number {
+  const l = Math.atan2(to[1], to[0]), b = Math.atan2(to[2], Math.hypot(to[0], to[1])), i = 28.075 * DEG;
+  const open = Math.abs(Math.sin(i) * Math.cos(b) * Math.sin(l - 169.51 * DEG) - Math.cos(i) * Math.sin(b));
+  return -2.6 * open + 1.25 * open ** 2;
+}
+
+/** The Sun among the stars of 2000. */
+export function sunOf(when: number): { ra: number; dec: number } {
+  return equator(minus([0, 0, 0], at('earth', century(when))));
+}
+const century = (when: number) => (when / 86400000 + 2440587.5 + 69 / 86400 - 2451545) / 36525;
+
 /** The years for which the elements above are good. */
 export const KNOWN = { from: 1800, to: 2050 };
 
 /** `when` in milliseconds since 1970, UTC. */
 export function planets(when: number): Spot[] {
-  const T = (when / 86400000 + 2440587.5 + 69 / 86400 - 2451545) / 36525, earth = at('earth', T), sun = minus([0, 0, 0], earth), s = (d: number) => Math.sin(d * DEG);
+  const T = century(when), earth = at('earth', T), sun = minus([0, 0, 0], earth), s = (d: number) => Math.sin(d * DEG);
   const out: Spot[] = (['mercury', 'venus', 'mars', 'jupiter', 'saturn'] as const).map((body) => {
     // the light left the planet a little before
     let to = minus(at(body, T), earth);
     to = minus(at(body, T - (Math.hypot(...to) * 0.0057755183) / 36525), earth);
-    return { body, ...equator(to), sun: apart(to, sun) };
+    const from = minus(to, sun), phase = apart(to, from);
+    return { body, ...equator(to), sun: apart(to, sun), mag: BRIGHT[body](phase) + 5 * Math.log10(Math.hypot(...to) * Math.hypot(...from)) + (body === 'saturn' ? rings(to) : 0) };
   });
   const long = 218.32 + 481267.881 * T + 6.29 * s(135 + 477198.87 * T) - 1.27 * s(259.3 - 413335.36 * T) + 0.66 * s(235.7 + 890534.22 * T) + 0.21 * s(269.9 + 954397.74 * T) - 0.19 * s(357.5 + 35999.05 * T) - 0.11 * s(186.5 + 966404.03 * T);
   const lat = 5.13 * s(93.3 + 483202.02 * T) + 0.28 * s(228.2 + 960400.89 * T) - 0.28 * s(318.3 + 6003.15 * T) - 0.17 * s(217.6 - 407332.21 * T), l = (long - 1.397 * T) * DEG, b = lat * DEG; // 1.397: back to the sky of 2000
   const moon: V = [Math.cos(b) * Math.cos(l), Math.cos(b) * Math.sin(l), Math.sin(b)];
-  out.push({ body: 'moon', ...equator(moon), sun: apart(moon, sun) });
+  const away = 180 - apart(moon, sun);
+  out.push({ body: 'moon', ...equator(moon), sun: apart(moon, sun), mag: -12.73 + 0.026 * away + 4e-9 * away ** 4 });
   return out;
 }

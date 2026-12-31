@@ -135,3 +135,17 @@ date,since,catalog,planet,what,column,before,now
 2026-12-30,2026-12-29,Exoplanet.eu,Proxima Centauri c,changed,alternate_names,,Gaia DR4 5853498713190525696 b
 2026-12-30,2026-12-29,Exoplanet.eu,TOI-4647 b,new,,,
 2026-12-30,2026-12-29,Exoplanet.eu,eps Eridani b,changed,alternate_names,"HD 22049, GJ 144, SAO 130564, HR 1084","HD 22049 b, GJ 144 b, SAO 130564 b, HR 1084 b, Gaia DR4 5164707970261890560 b"
+2026-12-31,2026-12-30,Exoplanet.eu,EGGR 41 b,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,G 254-29 b,changed,star_name,Gj 445,GJ 445
+2026-12-31,2026-12-30,Exoplanet.eu,GJ 3512 c,changed,alternate_names,,Gaia DR4 1040827088726734976 b
+2026-12-31,2026-12-30,Exoplanet.eu,GJ 4248 b,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,Gl 4053 b,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,L 35-12 b,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,L 788-34 d,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,LP 368-128 b,changed,alternate_names,LHS 2090 b,"LHS 2090 b, Gaia DR4 685103912857072640"
+2026-12-31,2026-12-30,Exoplanet.eu,LP 655-48 b,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,PM J20502-3424,new,,,
+2026-12-31,2026-12-30,Exoplanet.eu,TOI-1820 Ab,changed,semi_major_axis,0.069,0.061
+2026-12-31,2026-12-30,Exoplanet.eu,TOI-1820 Ab,changed,semi_major_axis_error_max,0.05,0.003
+2026-12-31,2026-12-30,Exoplanet.eu,TOI-1820 Ab,changed,semi_major_axis_error_min,0.05,0.003
+2026-12-31,2026-12-30,Exoplanet.eu,V374 Peg b,new,,,

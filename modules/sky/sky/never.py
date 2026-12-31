@@ -42,7 +42,9 @@ def chance(i: int) -> dict:
     """From 12 to 200 points anywhere, the first one the brightest."""
     r = np.random.default_rng([SEED, 2, i])
     w, h = SIZES[r.integers(len(SIZES))]
-    return {"w": w, "h": h, "points": [[round(float(a), 2), round(float(b), 2)] for a, b in zip(r.uniform(0, w, n := int(r.integers(12, 201))), r.uniform(0, h, n))]}
+    n = int(r.integers(12, 201))
+    x, y = r.uniform(0, w, n), r.uniform(0, h, n)
+    return {"w": w, "h": h, "points": [[round(float(a), 2), round(float(b), 2)] for a, b in zip(x, y)]}
 
 
 def cases(what: str) -> list[tuple[str, callable]]:

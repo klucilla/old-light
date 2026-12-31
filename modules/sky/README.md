@@ -4,7 +4,7 @@ A person picks a photo of the sky, and their own phone finds which stars are in 
 
 This folder makes the light catalogs and holds the answer key. The program that finds the place is TypeScript, the same one that runs on the phone.
 
-State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, and there is no page. What must never fit was not tried yet.
+State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, and there is no page. The false alarm is still running: see "What came out" below.
 
 ## The rule for "it fits"
 
@@ -68,17 +68,43 @@ Run of 30 December 2026, in Node on a computer, with the photos opened by Python
 | What | Five with an answer | The other three |
 | --- | --- | --- |
 | Got a place | 5 | 3 |
-| Center, from the expected one | 0.03 to 0.05 degree | no answer to compare |
-| Stars down to 6.5 near a point | 761 to 801, of 764 to 807 in the frame | 754 to 773, of 761 to 780 |
-| The same, with a smaller circle and without luck | 720 to 762 | 722 to 728 |
-| Median distance, photo in full size | 0.66 to 0.71 pixel | 0.65 to 0.70 pixel |
+| Center, from the expected one | 0.03 to 0.06 degree | no answer to compare |
+| Stars down to 6.5 near a point | 756 to 800, of 764 to 807 in the frame | 752 to 772, of 761 to 780 |
+| The same, with a smaller circle and without luck | 721 to 761 | 723 to 730 |
+| Median distance, photo in full size | 0.59 to 0.65 pixel | 0.60 to 0.63 pixel |
+
+The more than 700 stars are asked of the smaller number, the one without luck. The table is of the program as it is now, and two runs gave the same numbers.
 
 - **The first run failed the last line.** The median was 1.2 to 1.4 pixels, over the limit of 1.0. The distances were not spread at random: they pointed the same way in each part of the photo, and turned together with the photos that were turned. So it was the camera: the axis of its lens does not fall in the middle of the photo. The two numbers measured after a photo is accepted are for that. No limit changed, and neither did the way a photo is accepted.
-- **Stars near a point by luck.** These photos have 13,000 to 20,000 points. We move the sky 2 to 5 degrees, eight times, and count the stars that still fall near a point: about 2 in 100. The number that the page shows has them taken away (`measure.ts`).
+- **Stars near a point by luck.** These photos have 7,000 to 8,800 points. We move the sky 2 to 5 degrees, eight times, and count the stars that still fall near a point: about 1 in 100. The number that the page shows has them taken away (`measure.ts`).
 
 **The sum of seven of those photos** is the ready example of the page, by permission of its author, who is not named. It has no place on Earth inside. It proves nothing about the program, because it is cleaner than a common photo. The names on it have to come from the program, running there. On 30 December the thirteen places of the program fell within 1.5 pixel of a picture made before by another program, which shows Antares, Shaula, Kaus Australis, M4, M6, M7, M8, M17, M19, M22, M28, M62 and the direction of the center of the galaxy.
 
 **Free photos of the sky.** At least 8, from other cameras and lenses, from a phone to a wide angle. The author, the licence and the link of each are written down, and only public domain, CC0 or CC BY are used. The place of each is written before the program sees it, from the caption or from a person who knows the constellations. They run on GitHub.
+
+Run of 30 December 2026, on one processor of a computer. "Off" is how far the landmark fell from where a person had put it, in parts of the longest side.
+
+| Photo | What a person saw before | Place | Off | Time |
+| --- | --- | --- | --- | --- |
+| sky-01 | Orion, no position written | yes | by eye | 0.6 s |
+| sky-02 | Pleiades and Orion's belt | yes | 0.1% | 3.4 s |
+| sky-03 | Orion nebula | yes | 0.2% | 0.1 s |
+| sky-04 | Orion over a house | yes | 0.2% | 7 s |
+| sky-05 | Orion nebula and Pleiades | yes | 0.2% | 5 s |
+| sky-06 | Big Dipper, no position written | yes | by eye | 0.2 s |
+| sky-08 | Southern Cross, no position written | yes | by eye | 0.4 s |
+| sky-09 | Milky Way behind trees | **no** | | 62 s, to the end |
+| sky-10 | Milky Way over hills | **no** | | 57 s, to the end |
+| sky-14 | center of the Milky Way, no position written | yes | by eye | 55 s |
+
+- **8 of the 10 that count got a place,** and in all 8 the landmarks are where they should be. In four of them nobody had written the position before, only the name: we drew the place of the star over the photo and looked. That is a weaker check.
+- **With a limit of 10 seconds they would be 7.** sky-14 needs almost a minute here, and more on a phone.
+- **sky-02 passes close to the limit:** its chance is 1 in 10 to the 10, and the rule asks for 9.
+- Two photos have no caption that says what they are, sky-07 and sky-12. Both got a place, and do not count.
+- sky-13 covers about 4 degrees, less than the rule accepts. It got no place, as it should.
+- **Mirrored,** the ten that had a place came out in the same place with the notice, and the other three without a place.
+
+GitHub runs copies of eight of them, reduced to 500 KB at most: 01, 02, 03, 04, 05, 07, 08 and 12. sky-06 stays out because it shows three people, and sky-14 because it is slow.
 
 ## What must never fit
 
@@ -101,6 +127,22 @@ For the real dark photos we planned 2 kept closed, and found only five in all wi
 The search runs to its end in all of these, with no limit of time. The page will have one, and will stop earlier in the same order, so it tries fewer places and never others. What is invented goes first, and the photos after it. `sky/never.py` makes the cases and writes down each answer.
 
 Each free photo of the sky is also mirrored. It has to come out with the notice, or without a place.
+
+### What came out
+
+Up to 30 December 2026, with the program as it is in the commit `a160d0a`. The lines with less than the whole are still running.
+
+| What | Tried | Got a place |
+| --- | --- | --- |
+| Photos of city lights at night | 6 of 6 | 0 |
+| Photos of rain or snow | 6 of 6 | 0 |
+| Photos of blurred lights | 6 of 6 | 0 |
+| Dark photos with hot pixels, real | 4 of 4 | 0 |
+| Dark photos with hot pixels, invented | 13 of 200 | 0 |
+| Points by chance | 13 of 1,000 | 0 |
+| Scrambled catalog, over 13 photos | 13 of 1,300 | 0 |
+
+One of the photos had fewer than 12 points, and the search did not even start. The 7 photos kept closed are still closed.
 
 **If the rule changes.** The change is written here with its reason. If it happens after a photo of the first table was opened, the photos kept closed are used, with new seeds, and new photos take their place.
 
@@ -155,4 +197,4 @@ The references of the Messier objects were not traced yet.
 
 ## The method
 
-The idea comes from [tetra3](https://github.com/esa/tetra3), by ESA, and [cedar-solve](https://github.com/smroid/cedar-solve), both under Apache 2.0: patterns of four stars, and a chance of being wrong that decides. The code is ours. [Astrometry.net](https://github.com/dstndstn/astrometry.net) is under the GPL as a whole, and no code comes from it.
+The idea comes from [tetra3](https://github.com/esa/tetra3), by ESA, and [cedar-solve](https://github.com/smroid/cedar-solve), both under Apache 2.0: patterns of a few stars, and a chance of being wrong that decides. The code is ours, and uses triangles. [Astrometry.net](https://github.com/dstndstn/astrometry.net) is under the GPL as a whole, and no code comes from it.

@@ -317,10 +317,11 @@ const daysPage = () => `${topBar()}
 ${onwardHtml({ en: 'And what have we found by looking again?', pt: 'E o que já achamos olhando de novo?' }, { en: 'See what we have found', pt: 'Ver o que já achamos' }, '/findings/')}
 ${footHtml(pageLink('/today/', 'today', { en: 'What is new in the sky today? See it here:', pt: 'O que há de novo no céu hoje? Veja aqui:' }))}`;
 
-/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
+/** "What sky is this?". Not a module either. Its own program fills `main`, and nothing links to it yet. */
 const skyPage = () => `${topBar()}
 <main class="sky"></main>
 ${footHtml(pageLink('/sky/', 'sky', { en: 'What sky is this? Choose a photo and see the names of the stars:', pt: 'Que céu é este? Escolha uma foto e veja o nome das estrelas:' }))}`;
+/** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
 const adoptPage = () => `${topBar()}
 <main class="adopt"></main>
 ${footHtml(pageLink('/adopt/', 'adopt', { en: 'Do you see a dot in the circle? Help to find an asteroid:', pt: 'Você vê um ponto no círculo? Ajude a achar um asteroide:' }))}`;

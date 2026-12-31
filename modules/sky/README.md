@@ -106,6 +106,17 @@ Run of 30 December 2026, on one processor of a computer. "Off" is how far the la
 
 GitHub runs copies of eight of them, reduced to 500 KB at most: 01, 02, 03, 04, 05, 07, 08 and 12. sky-06 stays out because it shows three people, and sky-14 because it is slow.
 
+### New photos, one time
+
+By the order of the owner of 30 December 2026. The photos above were used to improve the program, so 8 of 10 cannot be the number of the page. This one can. Written before looking for any of the new photos.
+
+- **The program is frozen.** It is `points.ts` and `solve.ts` of the commit `a160d0a`. It runs one time over the new photos, and nothing in it is adjusted because of what comes out.
+- **The limit of time of the page is 30 seconds of search on the phone.** We take a phone to be 6 times slower than one processor of this computer, which is still to be measured on a real one. So here a photo counts only if its place comes within **5 seconds** of search. The search goes on to the end anyway, and the table also says how many had a place within 10 seconds and with no limit.
+- **Which photos.** At least 10, from Wikimedia Commons, public domain, CC0 or CC BY, in the order that the search of the site gives them. One for each author, and no author of the photos above. At least 4 taken with a phone, by the camera written in the file, and at least 4 with ground in them.
+- **Left out by looking:** star trails, telescopes and other narrow views, fisheyes and panoramas over 120 degrees, montages, drawings or words over the sky, less than 1,000 pixels, and photos where the person cannot tell which stars are there. How many were left out, and why, goes in the table. The last reason makes the photos easier than what people will bring, because a sky that nobody can read does not come in.
+- **The answer** is one or two landmarks for each photo, with the position in the photo, written and committed before the program sees it.
+- **Right** is a place, not mirrored, with every landmark less than 2% of the longest side from where the person put it. A place with a landmark out of there is a wrong place, and is counted apart.
+
 ## What must never fit
 
 None may be accepted. The seed of everything invented is 20261230.

@@ -67,7 +67,7 @@ const skyPicture = (lang: 'en' | 'pt', tag: string, alt: string) => `<span data-
 const skyHtml = (): string => `<section class="your-sky" id="your-sky">
   <a class="named" href="/sky/">${skyPicture('en', 'en', 'A photo of the sky with the names of the stars: Antares, Shaula, Scorpius')}${skyPicture('pt', 'pt-BR', 'Uma foto do céu com o nome das estrelas: Antares, Shaula, Escorpião')}</a>
   <div><h2>${both({ en: 'Your photo of the sky, with the names of the stars.', pt: 'Sua foto do céu, com o nome das estrelas.' })}</h2><p>${both({ en: 'The photo never leaves your device.', pt: 'A foto não sai do seu aparelho.' })}</p><a class="pill main" href="/sky/">${both({ en: 'Try it with a photo', pt: 'Experimentar com uma foto' })}</a>
-  <a class="tonight" href="/today/#today-sky">${both({ en: 'No photo? See the sky of your city tonight', pt: 'Sem foto? Veja o céu da sua cidade nesta noite' })}</a></div>
+  <a class="tonight" href="/today/#today-sky">${both({ en: 'See the sky of your city tonight', pt: 'Veja o céu da sua cidade nesta noite' })}</a></div>
 </section>
 `;
 

@@ -130,7 +130,7 @@ test('the sky stays while the stories change, and it is there without them', asy
   await expect(card(page).locator('.there')).toBeVisible();
 });
 
-for (const [lang, line] of [['pt', 'Sem foto? Veja o céu da sua cidade nesta noite'], ['en', 'No photo? See the sky of your city tonight']] as const)
+for (const [lang, line] of [['pt', 'Veja o céu da sua cidade nesta noite'], ['en', 'See the sky of your city tonight']] as const)
   test(`the home page has one line that takes straight to it, in ${lang}`, async ({ page }) => {
     await page.goto(`?lang=${lang}`);
     const link = page.locator('#your-sky .tonight');

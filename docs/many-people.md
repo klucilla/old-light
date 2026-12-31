@@ -151,7 +151,7 @@ A resposta do dono à PARADA 5. A letra B saiu: foi trocada pela ordem seguinte.
 > - O exemplo aparece só uma vez por aparelho e com aparência bem diferente das fotos reais.
 > - Ninguém abre as fotos da fila para testar.
 >
-> D. "MANDE SUA FOTO DO CÉU", na própria página, sem cadastro e sem GitHub
+> D. [trocado em 30/12/2026 por "Que céu é este?", no fim deste arquivo] "MANDE SUA FOTO DO CÉU", na própria página, sem cadastro e sem GitHub
 > - Passos: escolher a foto; o aparelho confere se há estrelas; confirmar a data; cidade em uma lista, opcional; marcar "A foto é minha e vocês podem usar"; enviar.
 > - O aparelho reduz a foto para menos de 1,5 MB e apaga a localização e os outros dados escondidos antes de enviar. Não pedir nome nem e-mail.
 > - Foto sem estrelas não é enviada, com uma explicação gentil.
@@ -534,3 +534,179 @@ O fluxo está em [rhythm.md](rhythm.md).
 >
 > INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
 > PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### VizieR e APPLAUSE, 30/12/2026, 13h05
+
+> VIZIER E APPLAUSE, 30/12, 13h05. Não parem nada do que está rodando.
+>
+> 1. VIZIER. Testado às 12h58 do PC: África do Sul e China respondem certo. França, Harvard, Japão, Índia e Rússia não.
+>    - Lista de variáveis (VSX): fica como a luz-3 fez. A China não entra, porque a edição dela é de 14/12/2025.
+>    - Catálogos que não mudam, como o de Landolt: podem usar África do Sul e depois China, com o mesmo teste de linha conhecida.
+>    - França e Harvard continuam em primeiro lugar quando voltarem.
+>    - Não troquem para o astroquery. A escolha automática de espelho (find_mirror) só vê se o site abre, e o limite padrão é de 50 linhas.
+>
+> 2. APPLAUSE. O erro é "remaining connection slots are reserved": o banco deles está sem conexão livre. Não é recusa.
+>    - O dono já guardou o token no segredo APPLAUSE. Incluam no check-keys, com resposta separada para "chave recusada" e "banco sem conexão".
+>    - Uso só no GitHub Actions, no cabeçalho "Authorization: Token ...". Nunca em arquivo, log, PR ou chat.
+>    - Uma tentativa a cada 30 minutos, uma conexão por vez, consultas pequenas. Nada de insistir em sequência.
+>    - Quando voltar: regra em commit antes, exemplo conhecido e alarme falso medido, como no item 4 das 10h30.
+>    - Se não voltar até 05/01, fica como "tentada" na página de cobertura, e a fila segue.
+>
+> 3. ENQUANTO ISSO, a luz-3 segue no ATLAS das oito e no StarGlass.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 4 das 10h30 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### Lista de variáveis pela NASA, 30/12/2026, 13h25
+
+> LISTA DE VARIÁVEIS PELA NASA, 30/12, 13h25. Não parem nada do que está rodando.
+>
+> O VizieR da África do Sul também parou: três testes do PC entre 13h18 e 13h23, zero bytes em até 65 segundos, até com uma estrela só. Aumentar o limite de tempo não basta.
+>
+> 1. NOVA CÓPIA DO VSX (luz-3, agora, antes do conserto do Landolt).
+>    - Endereço: https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync, tabela aavsovsx, FORMAT=text/plain. É o TAP público que a NASA documenta em https://heasarc.gsfc.nasa.gov/docs/archive/vo
+>    - Do PC: 17.970 linhas em 4 s com max_mag < 13.5, min_mag > 14 e variability_flag = 0. 50 lugares em 1,5 s.
+>    - source_number é o OID da AAVSO (omi Cet = 9237 nos dois). Confiram as outras colunas uma por uma, principalmente a que marca amplitude, o nosso f_min.
+>    - A resposta não traz a edição. Leiam a data em https://heasarc.gsfc.nasa.gov/W3Browse/all/aavsovsx.html ("last updated on") e recusem se for mais velha que 2026-10-18.
+>
+> 2. ORDEM DAS CÓPIAS: Harvard, França, NASA e, por último, África do Sul.
+>    - Passem rápido para a próxima quando vier erro ou resposta vazia.
+>
+> 3. PROVA ANTES DE LIGAR.
+>    - Um teste a partir do GitHub.
+>    - As estrelas que o VSX já nos respondeu em outros dias têm de aparecer também na NASA, com o mesmo número. Escrevam o corte antes de olhar.
+>    - Resposta curta, cortada ou vazia conta como falha, nunca como "estrela nova".
+>    - Pista que só a NASA conferiu leva a mesma marca que a da terceira cópia.
+>
+> 4. NÃO USEM vsx_csv.dat.gz, da AAVSO: hoje tem 20 bytes, está vazio.
+>
+> 5. ESTRELAS DE HOJE: a busca de 30/12 ainda não está no ramo daily. Se falhou por falta da lista, rodem de novo depois do conserto.
+>
+> INCORPORAR E LIGAR: sim, com testes verdes e o item 3 cumprido.
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### Sim, adiantem o SSOIS, 30/12/2026, 15h10
+
+> SIM, ADIANTEM O SSOIS, 30/12, 15h10. Não parem a caçada nem Marte.
+>
+> 1. SSOIS (luz-4, agora).
+>    - Só os dez asteroides públicos de adopt-10.md. Nada da fila do Adote, nem foto nem posição.
+>    - Regra, corte e limite de download em commit antes de abrir a primeira foto.
+>    - Comecem só pela lista: para cada asteroide, quais telescópios têm foto do lugar, em que data, e se ele estaria claro o bastante.
+>    - Só depois baixem, começando pelos recortes pequenos. No máximo 10 GB no total e 2 conexões por site.
+>    - Pergunta: outro telescópio mostra o mesmo asteroide onde a órbita diz? Resposta: vi, devia ver e não vi, ou não dá para dizer.
+>    - Alarme falso medido em lugares sem asteroide, com o mesmo corte.
+>    - Crédito: Gwyn, Hill e Kavelaars 2012, e a frase do CADC.
+>    - É teste. Não liguem nada na busca diária.
+>
+> 2. ESTRELAS DE HOJE. O Fink mostra 16 fotos do ZTF em 29/12, contra 355 em 28/12.
+>    - Confirmem no registro da rodada se foi "nada novo" ou falha.
+>    - Quando não houver o que procurar, o projeto grava o motivo do dia, para não parecer que quebrou.
+>
+> 3. LISTA DE LIMPEZA. Preparem a de 31/12 com o que passou das 48 horas. Só a lista. Nada sai sem o meu sim.
+>
+> 4. PARA NÃO PARAR À TOA. Se todas as sessões estiverem esperando, adiantem o próximo item já aprovado da fila que não dispute servidor nem processador. Não precisam perguntar.
+>
+> PARADA: só se pedir dinheiro, envio, conta nova ou apagar arquivo.
+
+### "Que céu é este?", 30/12/2026, 18h50
+
+O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são particulares, ou corrigido depois. Na mesma noite, o dono autorizou a soma das fotos como exemplo da página, sem o nome dele: veja a ordem seguinte.
+
+> "QUE CÉU É ESTE?", 30/12, 18h50. Não parem Marte, a caçada nem o SSOIS. Troca o item D ("Mande sua foto do céu") de 29/12.
+>
+> 1. IDEIA (luz-1). A pessoa escolhe uma foto do céu, e o próprio aparelho reconhece as estrelas. A foto NÃO é enviada: sem servidor, sem cadastro, sem custo.
+>
+> 2. O QUE ELA RECEBE
+>    - A foto com os nomes: estrelas, constelações, aglomerados, nebulosas e planetas.
+>    - Quantas estrelas apareceram e até que brilho.
+>    - "O que acontecia ali naquela noite": novas e supernovas conhecidas, e se estavam claras o bastante para a foto.
+>    - Botão para guardar e compartilhar a imagem nova, sem localização nem outros dados escondidos.
+>
+> 3. COMO
+>    - Achar os pontos, casar com um catálogo pequeno e medir a lente. Em Python, as 8 fotos do dono levaram 7 segundos. [corrigido pelo dono na mesma noite: cerca de 17 segundos no total. Os 7 eram só o encaixe no catálogo]
+>    - Confiram a licença do catálogo antes. Usei o HYG para testar.
+>    - Foto sem estrelas ou sem encaixe: explicação gentil, nunca um palpite.
+>
+> 4. GABARITO: [fotos particulares do dono. O endereço delas e as respostas ficam fora do repositório]
+>    - NÃO copiem para o repositório: as fotos têm localização. Só para teste, nada publicado.
+>    - [...]
+>    - Testem também com fotos de outras câmeras, de licença livre, e com fotos que não são do céu. Nenhuma destas pode ganhar um lugar.
+>
+> 5. LINGUAGEM: não prometer descoberta. Ponto sem explicação é "não sabemos ainda", com os motivos comuns: avião, satélite, defeito da foto.
+>
+> PARADA: quando eu puder testar no celular, antes de ir ao ar. Mostrem as telas em imagem.
+
+### Respostas do dono e ajustes, 30/12/2026, noite
+
+> RESPOSTAS DO DONO E AJUSTES (30/12, noite)
+>
+> 1. FINK: SIM, VAMOS AVISAR. O texto já está pronto na tela do dono, como issue em astrolabsoftware/fink-object-api. A luz-3 NÃO precisa escrever outro. Quem publica é o dono. Quando ele disser "criado", registrem o link em docs/status.md e acompanhem a resposta.
+>    Para registrar: a falha acontece também às 02:24:00 (0 avisos, contra 12.992 às 02:24:01, noite de 28/12), não só à meia-noite. Causa provável, não testada: o dia juliano entra como texto na chave da busca. Mantenham o começo em 00:00:01.
+>
+> 2. PÁGINA "QUE CÉU É ESTE?": o dono autorizou usar a SOMA das fotos dele como exemplo da página, SEM o nome dele. As imagens estão em captures/que-ceu-e-este/ (via-lactea-soma-de-7-fotos.jpg e via-lactea-com-nomes.png), sem localização. Atualizem o pedido registrado no PR #238. As fotos ORIGINAIS continuam fora do repositório, porque têm localização.
+>    Correção de tempo: as 8 fotos levaram cerca de 17 segundos no total (uns 2 por foto) num computador de 2 núcleos, e não 7. Os 7 eram só o encaixe no catálogo. Meçam de novo no celular antes de escrever qualquer tempo na página.
+>
+> 3. LIMPEZA, ADIANTEM A PREPARAÇÃO: hoje tools/clean/clean.py mostra 4,1 GB prontos para sair e 26,5 GB "sem prova", dos quais 24,7 GB em modules/worlds/raw da luz-5.
+>    - Quando a rodada de Marte terminar, a luz-5 grava a impressão digital e o endereço desses arquivos e testa baixar uma parte de novo. Não atrapalhem a rodada.
+>    - As outras sessões fazem o mesmo com o que é delas e está "sem prova".
+>    - O que não tiver prova fica.
+>    - Lista única em 31/12, depois das 19h. NADA sai antes do sim do dono a essa lista.
+>
+> 4. SEGUEM SEM ESPERAR: caça 4, Marte, SSOIS e a página. Se a caça 4 ou Marte terminarem antes, já escrevam o resultado em docs/status.md, com o que deu certo e o que não deu.
+>
+> PARADA quando: a página estiver pronta para o dono testar no celular (antes de ir ao ar), OU a lista de limpeza estiver pronta, OU aparecer um achado para confirmar.
+
+### Fink avisado, 30/12/2026, 19h
+
+> FINK: CRIADO (30/12, 19h00)
+>
+> O dono publicou o aviso: https://github.com/astrolabsoftware/fink-object-api/issues/226
+>
+> 1. Registrem o link em docs/status.md, como "avisado, sem resposta ainda".
+> 2. Olhem a issue uma vez por dia. Se a equipe do Fink responder ou perguntar algo, preparem a resposta em inglês e mostrem ao dono. Quem responde é ele.
+> 3. Mantenham o começo em 00:00:01 mesmo se eles corrigirem. Só mudem depois de repetir o teste: noite de 29/12/2026, classe Unknown, começando às 00:00:00 e às 00:00:01. Os dois números têm que ser iguais.
+>
+> Não é PARADA. Sigam com o resto.
+
+### Lista de estrelas, 30/12/2026, 19h45
+
+> LISTA DE ESTRELAS PARA "QUE CÉU É ESTE?" (30/12, 19h45)
+>
+> Conferi o relatório das 19h: tudo certo. Este recado é para a luz-1.
+>
+> 1. CANDIDATA: catálogo SAO (Smithsonian, 1966), tabela "sao" no TAP da NASA HEASARC (https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync). É muito anterior ao Hipparcos. As posições J2000 vieram do Observatório Naval dos EUA. Contei hoje: 258.944 estrelas; até V 6,5 são 9.023 (Hipparcos: 8.874); até V 4,5 são 868 (Hipparcos: 921).
+>
+> 2. ANTES DE USAR, confirmem a licença. O data.gov marca a SAO como "government works", mas marca igual a Tycho-2, que veio de missão da ESA. Então o selo não basta: leiam a origem e os termos do próprio catálogo (CDS I/131A) e escrevam no README o que acharam e o que não acharam.
+>
+> 3. TESTE: a mesma régua do README, sem mudar nenhum limite (centro até 0,5 grau, mais de 700 estrelas, mediana até 1 pixel). Vejam por que faltam cerca de 50 das mais brilhantes: podem ser estrelas duplas ou brilho anotado diferente. Se faltar alguma famosa, digam qual.
+>
+> 4. SE NÃO PASSAR na licença ou no teste: usem a Hipparcos em arquivo separado, com o crédito da ESA e os termos dela ao lado. O projeto não vende nada. Não parem para perguntar.
+>
+> 5. O README diz que a página da Testemunha já usa a Hipparcos. Confirmem que o crédito e os termos estão escritos lá. Se a SAO passar, digam se vale trocar lá também.
+>
+> Juntem os PRs 240 e 241 se estiver tudo certo. O resto segue igual: caça 4, Marte, SSOIS, provas até 18h de 31/12 e lista única às 19h07.
+
+### Revisão do PR 244, 30/12/2026, 21h40
+
+> REVISÃO DO PR 244 (30/12, 21h40)
+>
+> 1. O PR 244 ESTÁ VERMELHO. O "build" falha no passo "What the next release would hold" (tools/release.py). Repeti aqui: 13 arquivos sem lugar no DATA.md, que são as 12 fotos de modules/sky/tests/photos/ e site/public/data/sky/stars.bin.
+>    - stars.bin: entra no DATA.md (SAO, com os termos já escritos no README) e na lista PICTURES.
+>    - As 12 fotos: autor, licença e link de cada uma no DATA.md, ou uma linha que aponte para modules/sky/tests/photos.json, que já tem tudo.
+>    - Sugiro deixar as 12 fora do pacote mensal, como site/tests/daily/photos/. Com elas o pacote vai de 16,8 para 20,6 MB, e o limite é 25.
+>    Só juntem com tudo verde.
+>
+> 2. TESTE HONESTO ANTES DA PÁGINA: o "8 de 10" foi medido nas mesmas fotos usadas para melhorar o programa. Com o programa congelado, separem pelo menos 10 fotos livres NOVAS do céu, incluindo fotos de celular e paisagens. Escrevam antes o que deve aparecer, com a posição do marco. Rodem UMA vez, com o limite de tempo que a página vai ter, e publiquem o número que sair, sem ajustar nada depois. É esse número que a página pode usar.
+>
+> 3. TEMPO: com limite de 10 segundos no PC são 7 de 10, e o celular é mais lento. Quando o tempo acabar, a página diz com gentileza que não reconheceu o céu e dá uma dica simples. Nunca dá palpite.
+>
+> 4. TESTEMUNHA: concordo, fica com a Hipparcos, com o crédito e os termos que já estão lá.
+>
+> 5. PRs 242 e 243 (luz-3): verdes e parados desde as 20h. Revisem e juntem se estiver tudo certo.
+>
+> 6. CONTA LONGA da luz-1 (cerca de 10 horas): vejam de manhã se continua rodando. Se o PC tiver reiniciado, religuem de onde parou, com cores.ps1.
+>
+> 7. MARTE: se a 3ª rodada não passar, registrem o resultado e parem ali, como a regra manda. Não criem uma 4ª.
+>
+> Não é PARADA. A próxima continua sendo: página pronta para o dono testar no celular, lista de limpeza (31/12, 19h07) ou achado para confirmar.

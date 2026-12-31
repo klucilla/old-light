@@ -562,10 +562,32 @@ class TheSearch(unittest.TestCase):
 
     def test_nothing_to_search_is_not_a_problem_and_a_broken_one_leaves_no_trace(self):
         self.assertEqual(robot.keep(self.state, self.result(None, code=3, said="no new rows"), NOON), {"planets-search": "no new rows"})
-        self.assertFalse((self.state / "searches").exists())
+        self.assertEqual(list(self.state.glob("searches/*/*.json")), [])
         for result, why in ((self.result(self.found(), "stars", code=1, said="503"), "503"), (self.result(None, "stars"), "left no search.json"), (self.result(self.found(), "stars"), "there is no rule")):
             self.assertIn(why, robot.keep(self.state, result, NOON)["stars-search"])
         self.assertFalse((self.state / "state" / "stars-search").exists())
+
+    def test_a_day_without_a_table_says_why(self):
+        file = robot.search_file(self.state, DAY, "planets").with_suffix(".md")
+        robot.keep(self.state, self.result(None, code=3, said="no star\nchanged"), NOON)
+        text = file.read_text(encoding="utf-8")
+        self.assertIn("The program ended well and says", text)  # the robot repeats the program, and does not swear for it: on 30 December 2026 the program was wrong
+        self.assertIn("O programa terminou bem e diz", text)
+        self.assertIn("\n`no star changed`\n", text)
+        (self.root / "modules/planets/planets").mkdir()
+        (self.root / "modules/planets/planets/search.py").write_text("", encoding="utf-8")
+        self.assertEqual(robot.plan(self.state, NOON)["searches"], ["planets-search"])  # it is asked again on the same day
+        robot.keep(self.state, self.result(None, code=3, said="no star changed"), NOON + dt.timedelta(hours=2))
+        self.assertEqual(file.read_text(encoding="utf-8"), text)  # the same reason writes nothing
+        robot.keep(self.state, self.result(None, code=1, said="HTTP 503 [here](https://x.y) `a`"), NOON)
+        self.assertIn("`HTTP 503 [here](https://x.y) 'a'`", file.read_text(encoding="utf-8"))
+        self.assertIn("did not work", file.read_text(encoding="utf-8"))
+        robot.keep(self.state, self.result(self.found()), NOON)
+        self.assertFalse(file.exists())  # the table came
+        robot.keep(self.state, self.result(None, code=3, said="nothing more"), NOON)
+        self.assertFalse(file.exists())
+        robot.keep(self.state, self.result(None, "asteroids", code=1, said="HTTP 500 for 2019 XX"), NOON)
+        self.assertNotIn("2019 XX", robot.search_file(self.state, DAY, "asteroids").with_suffix(".md").read_text(encoding="utf-8"))
 
     def test_what_may_not_go_in(self):
         self.refused("something broke", self.found(leads=[f"a-{i}" for i in range(6)]))

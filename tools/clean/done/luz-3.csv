@@ -1,2 +1,3 @@
 folder,date,why
 modules/stars/raw/shelf/,2026-12-29,"The cuts of the archive are made and in the repository. Only stars/shelf.py reads these photos, to cut a story again, and it downloads the one that is missing. The tests and the daily search do not read them"
+modules/stars/raw/sky/,2026-12-30T20:03,"The cuts are made and in the repository. Only stars/build.py and stars/showcase.py read these photos, to make an example again, and they download the one that is missing. The tests and the daily search do not read them"

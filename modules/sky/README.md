@@ -1,0 +1,211 @@
+# What sky is this?
+
+A person picks a photo of the sky, and their own phone finds which stars are in it. The photo is not sent anywhere.
+
+This folder makes the light catalogs and holds the answer key. The program that finds the place is TypeScript, the same one that runs on the phone.
+
+State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, and there is no page. The false alarm is still running: see "What came out" below.
+
+## The rule for "it fits"
+
+Written before the program exists, and before opening any photo that is not of the sky.
+
+**Words.** The *work image* is the photo with its longest side reduced to 3,000 pixels at most. *r* is 0.2% of the longest side of the work image: 6 pixels in 3,000. The *points* are the 200 brightest spots found in it that look like stars, or all of them if there are fewer (see "What changed"). The *stars* are as many of the brightest catalog stars as there are points, among those that a place and a lens put inside the frame. A *match* is one point and one star, each used once, less than *r* apart.
+
+**The lens** has six numbers: three for where it points and turns, one for the zoom, two for the bend towards the edges. The long side of the photo may cover from 8 to 120 degrees.
+
+A photo gets a place only if all four are true:
+
+1. **At least 12 matches.** They give 24 numbers, for the six of the lens.
+2. **Chance below one in a billion, on matches that did not make the lens.** The lens is measured with half of the matches, taken by turns in order of brightness, and judged with the points of the other half. The chance is the binomial one that tetra3 uses: each point has the chance *p* = stars × π *r*² / area of falling near a star by luck. It is multiplied by the number of places tried in that photo, with every zoom and with both the normal and the mirrored sky, and has to stay under 1e-9.
+3. **At least 5 matches in the half that judges.**
+4. **Median distance of the matches at most half of *r*.** Matches by luck have a median of 0.71 *r*.
+
+If any fails, the page says that it could not recognize the sky, and gives no place, not even as a guess.
+
+**After a photo is accepted,** the lens is measured once more, with up to 800 points and two numbers more, for how far the axis of the lens falls from the middle of the photo. That is for the names and the measures. It never decides if a photo fits.
+
+**A mirrored photo.** The mirrored sky is also tried. If only that one fits, the page gives the place together with a notice that the photo is mirrored. It never gives it without the notice. If both fit, the photo shows a sky and its reflection, and the one with the smaller chance of being luck stays.
+
+**Bright enough?** The page has three answers: yes, no, and we cannot tell. The faintest star that shows is measured in each photo. If the catalog ends before the photo does, the limit is "at least this faint", and something fainter than that is "we cannot tell".
+
+### What changed, on 30 December 2026
+
+Written after the free photos of the sky were opened, and before any photo of "What must never fit" was. The four conditions and all their limits are the same.
+
+The first program knew 3 of the first 7 free photos that it tried, with 8 seconds for each. In the others, the brightest spots were windows, snow, leaves and lamps, and the stars came after them. So what counts as a point changed:
+
+- **It has to look like a star:** small, round, and with an even background around it. Its light is summed over its own size.
+- **It cannot be on the ground:** a piece of the photo where most of the strong spots do not look like stars is left out.
+- **At most three from the same small corner,** 1.2% of the longest side, so that a row of lamps does not take the list.
+- **Three readings of each photo.** One takes only the upper half, where there is no ground and no water. One takes the whole photo and is strict about the even background, for photos with trees and roofs. The last one takes the whole photo and is not strict, for a sky so full of stars that they touch. Each one is judged by itself with the four conditions, with the area and the stars of its own part. The places tried in all three are added in condition 2.
+
+The search also goes deeper in wide photos: up to the 16 brightest points, and more stars of the list. Every place tried is counted.
+
+**The lake.** The reading of the upper half came from one photo. The program said that it was mirrored, and no caption said what it was. With only the sky of that photo, it found the same region the right way round. With only the water, it found it mirrored. It had read the reflection of the stars in the lake, and the notice would have been wrong. Now it reads the sky first.
+
+The same photo, mirrored by us, then came out as a normal sky without the notice, because the reflection of a reflection looks right. So when a mirrored sky fits, or when every match is in the lower half, the program looks for the other sky with the same lens, and keeps the stronger. Water shows fewer stars.
+
+The free photos were used to make these choices. So the number of them that the program knows says that it works on those, and does not measure how often it will work on a new photo.
+
+## The answer key
+
+**Private photos.** Eight photos that are not ours to show. The test reads them in memory, from a path in an environment variable, and is skipped without it. The path, the names, the dates, the places on Earth, the points and the pictures never go to the repository, to a log or to a message. A failure says only which number in the list failed.
+
+Five have an answer written before, by another program. Their order is not used: the five centers found have to be the five expected ones.
+
+| What | Has to be |
+| --- | --- |
+| Center | within 0.5 degree of the expected one |
+| Two photos of the same place, one of them turned | the same center within 0.5 degree, and a different turn |
+| Stars down to magnitude 6.5 that match | more than 700 in each |
+| Median distance | at most 1.0 pixel of the photo in full size |
+
+The other three have no answer: what comes out is reported, and is not counted as right.
+
+Run of 30 December 2026, in Node on a computer, with the photos opened by Python and the stars of the SAO catalog. It is not the browser and not a phone yet.
+
+| What | Five with an answer | The other three |
+| --- | --- | --- |
+| Got a place | 5 | 3 |
+| Center, from the expected one | 0.03 to 0.06 degree | no answer to compare |
+| Stars down to 6.5 near a point | 756 to 800, of 764 to 807 in the frame | 752 to 772, of 761 to 780 |
+| The same, with a smaller circle and without luck | 721 to 761 | 723 to 730 |
+| Median distance, photo in full size | 0.59 to 0.65 pixel | 0.60 to 0.63 pixel |
+
+The more than 700 stars are asked of the smaller number, the one without luck. The table is of the program as it is now, and two runs gave the same numbers.
+
+- **The first run failed the last line.** The median was 1.2 to 1.4 pixels, over the limit of 1.0. The distances were not spread at random: they pointed the same way in each part of the photo, and turned together with the photos that were turned. So it was the camera: the axis of its lens does not fall in the middle of the photo. The two numbers measured after a photo is accepted are for that. No limit changed, and neither did the way a photo is accepted.
+- **Stars near a point by luck.** These photos have 7,000 to 8,800 points. We move the sky 2 to 5 degrees, eight times, and count the stars that still fall near a point: about 1 in 100. The number that the page shows has them taken away (`measure.ts`).
+
+**The sum of seven of those photos** is the ready example of the page, by permission of its author, who is not named. It has no place on Earth inside. It proves nothing about the program, because it is cleaner than a common photo. The names on it have to come from the program, running there. On 30 December the thirteen places of the program fell within 1.5 pixel of a picture made before by another program, which shows Antares, Shaula, Kaus Australis, M4, M6, M7, M8, M17, M19, M22, M28, M62 and the direction of the center of the galaxy.
+
+**Free photos of the sky.** At least 8, from other cameras and lenses, from a phone to a wide angle. The author, the licence and the link of each are written down, and only public domain, CC0 or CC BY are used. The place of each is written before the program sees it, from the caption or from a person who knows the constellations. They run on GitHub.
+
+Run of 30 December 2026, on one processor of a computer. "Off" is how far the landmark fell from where a person had put it, in parts of the longest side.
+
+| Photo | What a person saw before | Place | Off | Time |
+| --- | --- | --- | --- | --- |
+| sky-01 | Orion, no position written | yes | by eye | 0.6 s |
+| sky-02 | Pleiades and Orion's belt | yes | 0.1% | 3.4 s |
+| sky-03 | Orion nebula | yes | 0.2% | 0.1 s |
+| sky-04 | Orion over a house | yes | 0.2% | 7 s |
+| sky-05 | Orion nebula and Pleiades | yes | 0.2% | 5 s |
+| sky-06 | Big Dipper, no position written | yes | by eye | 0.2 s |
+| sky-08 | Southern Cross, no position written | yes | by eye | 0.4 s |
+| sky-09 | Milky Way behind trees | **no** | | 62 s, to the end |
+| sky-10 | Milky Way over hills | **no** | | 57 s, to the end |
+| sky-14 | center of the Milky Way, no position written | yes | by eye | 55 s |
+
+- **8 of the 10 that count got a place,** and in all 8 the landmarks are where they should be. In four of them nobody had written the position before, only the name: we drew the place of the star over the photo and looked. That is a weaker check.
+- **With a limit of 10 seconds they would be 7.** sky-14 needs almost a minute here, and more on a phone.
+- **sky-02 passes close to the limit:** its chance is 1 in 10 to the 10, and the rule asks for 9.
+- Two photos have no caption that says what they are, sky-07 and sky-12. Both got a place, and do not count.
+- sky-13 covers about 4 degrees, less than the rule accepts. It got no place, as it should.
+- **Mirrored,** the ten that had a place came out in the same place with the notice, and the other three without a place.
+
+GitHub runs copies of eight of them, reduced to 500 KB at most: 01, 02, 03, 04, 05, 07, 08 and 12. sky-06 stays out because it shows three people, and sky-14 because it is slow.
+
+### New photos, one time
+
+By the order of the owner of 30 December 2026. The photos above were used to improve the program, so 8 of 10 cannot be the number of the page. This one can. Written before looking for any of the new photos.
+
+- **The program is frozen.** It is `points.ts` and `solve.ts` of the commit `a160d0a`. It runs one time over the new photos, and nothing in it is adjusted because of what comes out.
+- **The limit of time of the page is 30 seconds of search on the phone.** We take a phone to be 6 times slower than one processor of this computer, which is still to be measured on a real one. So here a photo counts only if its place comes within **5 seconds** of search. The search goes on to the end anyway, and the table also says how many had a place within 10 seconds and with no limit.
+- **Which photos.** At least 10, from Wikimedia Commons, public domain, CC0 or CC BY, in the order that the search of the site gives them. One for each author, and no author of the photos above. At least 4 taken with a phone, by the camera written in the file, and at least 4 with ground in them.
+- **Left out by looking:** star trails, telescopes and other narrow views, fisheyes and panoramas over 120 degrees, montages, drawings or words over the sky, less than 1,000 pixels, and photos where the person cannot tell which stars are there. How many were left out, and why, goes in the table. The last reason makes the photos easier than what people will bring, because a sky that nobody can read does not come in.
+- **The answer** is one or two landmarks for each photo, with the position in the photo, written and committed before the program sees it.
+- **Right** is a place, not mirrored, with every landmark less than 2% of the longest side from where the person put it. A place with a landmark out of there is a wrong place, and is counted apart.
+
+## What must never fit
+
+None may be accepted. The seed of everything invented is 20261230.
+
+| What | How many | Kept closed |
+| --- | --- | --- |
+| Photos of city lights at night | 6 | 2 |
+| Photos of rain or snow | 6 | 2 |
+| Photos of blurred lights | 6 | 2 |
+| Dark photos with hot pixels, real | 4 | 1 |
+| Dark photos with hot pixels, invented | 200 | |
+| Points by chance, from 12 to 200 of them | 1,000 | |
+| Each free photo of the sky, against a scrambled catalog | 100 for each photo | |
+
+In a scrambled catalog each star keeps its brightness and its height in the sky, and gets another right ascension by chance. A sky that is only turned or mirrored would still be a sky, and would be no test.
+
+For the real dark photos we planned 2 kept closed, and found only five in all with a licence that we can use.
+
+The search runs to its end in all of these, with no limit of time. The page will have one, and will stop earlier in the same order, so it tries fewer places and never others. What is invented goes first, and the photos after it. `sky/never.py` makes the cases and writes down each answer.
+
+Each free photo of the sky is also mirrored. It has to come out with the notice, or without a place.
+
+### What came out
+
+Up to 30 December 2026, with the program as it is in the commit `a160d0a`. The lines with less than the whole are still running.
+
+| What | Tried | Got a place |
+| --- | --- | --- |
+| Photos of city lights at night | 6 of 6 | 0 |
+| Photos of rain or snow | 6 of 6 | 0 |
+| Photos of blurred lights | 6 of 6 | 0 |
+| Dark photos with hot pixels, real | 4 of 4 | 0 |
+| Dark photos with hot pixels, invented | 13 of 200 | 0 |
+| Points by chance | 13 of 1,000 | 0 |
+| Scrambled catalog, over 13 photos | 13 of 1,300 | 0 |
+
+One of the photos had fewer than 12 points, and the search did not even start. The 7 photos kept closed are still closed.
+
+**If the rule changes.** The change is written here with its reason. If it happens after a photo of the first table was opened, the photos kept closed are used, with new seeds, and new photos take their place.
+
+## Sources
+
+Read on 30 December 2026. Only the stars and their names are in the repository, in `site/public/data/sky/`, written by `sky/stars.py`.
+
+| List | Source | Terms | Goes with Apache 2.0 |
+| --- | --- | --- | --- |
+| Stars | [SAO Star Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html), Smithsonian 1966, in the version of 1989, from NASA's HEASARC | NASA lists it as "Work of the US Gov. Public Use Permitted". See below | Yes |
+| Names of the stars | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | The names are "free to use" and in the public domain. The [table](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt) that we read says CC BY for everything the IAU makes, so we name the source | Yes |
+| Figures of the constellations | [d3-celestial](https://github.com/ofrohn/d3-celestial), already in `site/public/data/adopt/sky.json` | BSD 3-Clause | Yes, with its notice |
+| Clusters and nebulae | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), the Messier objects | CC0 | Yes |
+| Novae | [Koji's List of Recent Galactic Novae](https://asd.gsfc.nasa.gov/Koji.Mukai/novae/novae.html), NASA/GSFC, since 2008 | [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/): generally not subject to copyright in the United States, with NASA acknowledged | Yes, with the credit |
+| Supernovae | [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae), stopped in March 2023 | MIT for the repository | Yes, with its notice |
+
+**The stars: SAO, and not Hipparcos.** By the order of the owner of 30 December 2026: SAO if the terms and the answer key allow it, and if not, Hipparcos in a file of its own.
+
+What we found about the terms:
+
+- NASA's report server has the four printed volumes of 1966 ([part 1](https://ntrs.nasa.gov/citations/19660017606), [2](https://ntrs.nasa.gov/citations/19660017607), [3](https://ntrs.nasa.gov/citations/19660017608), [4](https://ntrs.nasa.gov/citations/19660017609)) and the [manual of the version of 1989](https://ntrs.nasa.gov/citations/19910021722), and marks all five as public use permitted.
+- That manual says where the numbers come from: the tape of the Smithsonian, corrected by NASA's Astronomical Data Center up to May 1989, with places for the year 2000 computed by Clayton A. Smith, of the U.S. Naval Observatory. The Hipparcos satellite was launched in August 1989, so nothing in it can come from ESA. We looked for a restriction in the text of the manual and found none.
+- HEASARC says that its table came from CDS (I/131A), and puts no note about licences on it. On the page of the Yale catalogue it does put one.
+
+What we did not find:
+
+- **The page of CDS for I/131A.** Its server answered 404 at every address that we tried. The [general terms of CDS](https://cds.unistra.fr/legals/) send the reader to the licence of each catalogue, and that one could not be read.
+- **A sentence of the Smithsonian itself about copyright.** The printed introduction of 1966 was not read.
+- **The terms of the older catalogues** that the Smithsonian joined in 1966.
+
+What changes in the sky:
+
+- **No star with a famous name is missing.** Every star that the IAU has named and that is brighter than 6 is there. All the stars of Hipparcos down to 6.5 were looked up by place: 8,862 of 8,870 are in SAO, with a median difference of 0.9 arcsecond. The brightest of the 8 that are not has magnitude 5.0 and no name.
+- **Why there are 868 down to 4.5, and not 919.** Looking star by star, 85 of Hipparcos pass to the other side of 4.5, and about 30 come from it. Of the 85, 64 changed by 0.3 or less, because the brightness was measured in another way. The largest changes, up to 1.6, are double stars: SAO gives each star of the pair, and Hipparcos the light of both. So we join the stars closer than 60 arcseconds, which are one point of light in a photo of a phone. A star whose pair is not in SAO stays fainter than it looks.
+- **The HD number.** For a pair with two numbers in a row, SAO gives only the lower one. Without knowing that, Castor and Toliman had no name.
+
+**Why not Wikidata.** It declares CC0, and has a place and a V brightness for 8,728 of the stars in the Bright Star Catalogue. But its own references say that the places are from Gaia for about 7,850 of them and from Hipparcos for about 1,090, and the brightness from Tycho-2 for about 5,200. Those are data of ESA, under CC BY-NC. A label put on them by somebody else does not settle it.
+
+The references of the Messier objects were not traced yet.
+
+**Not used, and why**
+
+- **Hipparcos** ([ESA](https://www.cosmos.esa.int/web/hipparcos/catalogues)): CC BY-NC 3.0 IGO. The page of Witness uses it, with the credit and the terms written there.
+- **Gaia** ([ESA](https://www.cosmos.esa.int/web/gaia-users/license)) and **Tycho-2**, which came from the same ESA mission as Hipparcos: Gaia is CC BY-NC 3.0 IGO. The terms of Tycho-2 itself were not read.
+- **HYG** ([Codeberg](https://codeberg.org/astronexus/hyg)): CC BY-SA 4.0, and it is built on Hipparcos.
+- **Yale Bright Star Catalogue** ([HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/all/bsc5p.html)): offered only for scientific research, by someone who does not own the rights.
+- **OpenNGC** ([GitHub](https://github.com/mattiaverga/OpenNGC)): CC BY-SA 4.0. It would have to stay in a file of its own under that licence.
+
+**The brightness on that night.** The NASA list gives the date of discovery and the brightness at the peak. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night.
+
+**Times.** No page says how long it takes before it is measured on a phone.
+
+## The method
+
+The idea comes from [tetra3](https://github.com/esa/tetra3), by ESA, and [cedar-solve](https://github.com/smroid/cedar-solve), both under Apache 2.0: patterns of a few stars, and a chance of being wrong that decides. The code is ours, and uses triangles. [Astrometry.net](https://github.com/dstndstn/astrometry.net) is under the GPL as a whole, and no code comes from it.

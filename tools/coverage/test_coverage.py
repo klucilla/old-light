@@ -31,6 +31,12 @@ class Coverage(unittest.TestCase):
             self.assertEqual(coverage.turned_on("2027-01-04"), "Fontes que ligaram nesta semana: APPLAUSE, em Estrelas.")
             self.assertEqual(coverage.turned_on("2027-01-11"), "Fontes que ligaram nesta semana: nenhuma.")
 
+    def test_a_source_that_was_tried(self):
+        old = {"source": "APPLAUSE", "state": "tried", "since": "", "why": "O banco deles não respondeu"}
+        with mock.patch.object(coverage, "sources", lambda p, root: [old] if p == "stars" else []):
+            self.assertIn("| APPLAUSE (tentada): o banco deles não respondeu. |", coverage.page())
+            self.assertIn("nenhuma", coverage.turned_on("2027-01-04"))
+
     def test_no_word_that_the_owner_does_not_use(self):
         for word in ("candidat", "descobert", "\u2014", "luz-"):
             self.assertNotIn(word, coverage.page().lower())

@@ -1,0 +1,13 @@
+name,what,photos,good,visits,telescopes,limit_c,limit_o,last_photo,waited,ran,known,atlas,agrees
+AT 2026amms,south,0,0,0,,,,,201,5,in the sky,,
+AT 2026apjr,south,0,0,0,,,,,204,4,in the sky,,
+AT 2026amyp,south,97,92,22,01a 03a 04a,19.44,18.91,61378.093433,207,12,in the sky,,
+SN 2026alzj,south,1,1,0,01a,,19.06,61385.631493,217,5,in the sky,,
+SN 2026albk,south,80,79,19,01a 02a 03a 04a,19.28,19.12,61383.304801,220,11,in the sky,seen in 3 of 3 with the old reference,yes
+AT 2026alxu,south,66,66,15,01a 02a 04a,19.25,19.2,61389.135651,229,9,in the sky,seen in 3 of 3 with the old reference,yes
+ZTF18acmrfpz,star,173,164,40,01a 03a 04a,19.59,19.05,61403.926534,236,30,-0.91,,
+ZTF18achctoi,star,92,91,23,01a 02a,19.45,19.15,61402.470430,265,20,+0.51,o +0.07,no
+ZTF18adaihgh,star,115,114,27,01a 02a 03a 04a,19.7,19.06,61404.101620,284,19,-0.47,,
+ZTF18adawpem,star,87,84,20,01a 02a 04a,19.71,19.09,61403.518970,301,95,+0.43,,
+ZTF19aadledt,star,194,186,45,01a 02a 03a 04a,19.59,19.08,61403.975414,395,24,+0.32,,
+ZTF19aakqkjr,star,90,89,22,01a 02a 04a,19.38,19.11,61403.550014,417,14,-0.32,,

@@ -25,7 +25,7 @@ Tried on 29 December 2026, with open services, no key, and only catalogues and a
 2. On a star of the reference photo of ZTF, within 1.5 arcseconds. Score of a real change (`drb`) of 0.8 or more. The star, or its usual self, is brighter than 15.5.
 3. Its light in the alert is 0.3 magnitude or more away from the reference. It has at least 5 alerts in its life.
 4. **It changed this week, and it is not an accident of one photo.** In the last 8 days there is a second alert, on another night or in another colour, 0.2 magnitude or more away from the reference on the same side.
-5. It is not in VSX: nothing within 5 arcseconds in the copy at VizieR.
+5. It is not in VSX: nothing within 5 arcseconds in the copy at VizieR. When the two copies we ask first are down, [the one of NASA](2026-12-vsx-nasa.md) is asked, and then one in South Africa. Those two only count with the edition of 18 October 2026 or a newer one. A lead that was asked only there says so, with the edition: whoever checks it has to look at the VSX of the day, at the AAVSO. If none answers, the search stops with an error (added on 30 December 2026, and no cut changed).
 6. Harvard's catalogue has it within 3 arcseconds, with 40 plates or more where it was seen, a B magnitude that is not more than 1 brighter than ZTF sees (that would be another star), and nobody within 90 arcseconds unless 2 magnitudes fainter.
 7. It was not looked at before. Those that change most go first, 25 a day at most. The others wait.
 
@@ -88,6 +88,64 @@ The cuts are the ones above. None was changed after the first plate.
 **The first real day.** The whole program ran for the night of 28 December, from an empty folder as on GitHub, in 10 minutes and 19 seconds, with 2 connections at most. A star with a lead takes about 1 minute more, and after 15 minutes no new star is opened: the others wait for the next day. It **looked at 7 stars and found no lead.** Left out: 75 that touch another star, 48 with too few plates, 20 that are not in Harvard's catalogue with a brightness, 3 with a brighter star at the place, 3 without a second alert, and 1 with too few good plates. The same day again gives the same file. The day after a night without photos ends with "nothing new". `--again` was tested on BX Tau, a star of the key, because there was no lead: from an empty folder, it gave the same numbers.
 
 **Measured again, from nothing (changed later on 29 December 2026).** The first `--again` downloaded only the plates again. Now it also asks again for the alerts and for VSX, so a lead comes back only if it passes the whole rule. No cut changed. With the folder that the robot keeps and BX Tau put in it as if it had been a lead, it takes about 1 minute. It says that the star is in VSX, as it should, and gives the same numbers in two separate runs. In the second one we took the answer of VSX away, to see a lead that comes back: no real lead exists yet. `again.json` also has each number behind the lead, for the check that comes after it. If a service is down, the program ends with an error, and that does not knock a lead down.
+
+**Fixed on 30 December 2026: a piece of every night was missing.** No cut changed. Two mistakes in how we asked Fink, and both took alerts away in silence:
+
+- **The start.** We asked for a day from 00:00:00, and with that exact hour the service leaves out everything until 02:24 UTC, one tenth of a day. Now we ask from 00:00:01. Midnight is not alone: on 6 December, from 04:48:00 and from 12:00:00 nothing came, and one second later 5,226 and 7,977 alerts did, up to the same end. 02:24:00 does it too: for 28 December, up to 04:48, nothing came from 02:24:00, and 12,992 alerts from 02:24:01, asked twice, in separate sessions. These hours are round fractions of a day, so the program starts no question at one
+  - **A likely cause, not tested:** the Julian day goes as text into the key of the search, and at these seconds it ends in an exact tenth, such as .5 or .6
+  - **The end of a question** looks sound: up to 04:48:00 or 04:48:01, the same 12,992 came. What protects both ends is the count of Fink, [below](#did-the-whole-night-come)
+  - **The owner told Fink** on 30 December 2026, in [issue 226](https://github.com/astrolabsoftware/fink-object-api/issues/226). Even if they correct it, the start stays at 00:00:01 until the test of that issue is made again: the night of 29 December 2026, class "Unknown", from 00:00:00 and from 00:00:01. The two numbers have to be the same
+- **The slices.** The night comes in slices of 20,000 alerts. Each slice ended one second after the one before, and the rest of the photo where it was cut did not come. Now two slices share a minute
+
+| Night | Alerts that Fink counts in "Unknown" | Now we get | Stars that changed, before and now |
+| --- | --- | --- | --- |
+| 28 December | 103,783 | 103,487 | 2,819 and 2,914 |
+| 29 December | 1,891 | 1,890 | 0 and 46 |
+
+- The last few alerts that do not come are not ours to find: see "Did the whole night come?", below
+- **29 December:** ZTF took only 16 photos, all inside the hole of the start, so the program said that nothing was new, and that was wrong. Of the 46 stars, 11 we had already met and 30 are in VSX. The other 5 were left out by the rule, so no star was looked at and there is no lead
+- **28 December:** of the 95 stars that were missing, 91 are in VSX. The other 4 were not looked at. They come back only if they change again
+- **The false alarm and the key** were measured star by star, with stars of nights that had the same holes. The rate for each star does not depend on which minute it was photographed, and the limit of 25 stars a day is the same
+
+**The four stars of 28 December that nobody looked at.** Written on 30 December 2026, before their catalogue entry, curve or plates were opened. They are the stars that changed that night, are not in VSX, and did not come to the older program.
+
+- **How:** the program of today, with no cut changed, on this PC, from the folder that the robot keeps (`state/stars-search` of the branch `daily`, commit `99f44a1`). In a copy of it, every star that the older program did see that night counts as already met, so only the missing ones are new
+- **Twice,** in separate runs, each from nothing: the alerts, VSX, Harvard's catalogue and the plates are downloaded again. If the two differ, neither counts
+- **They do not enter the sum of the site,** whatever comes out: the robot counted that night on 29 December, and it does not count a night twice
+- **A lead** goes first to luz-0-maestro, and is not written here or anywhere else before that
+
+**What came out:** none of the four can be looked at, so no plate was opened and there is no lead. The two runs gave the same. The 91 others that were missing are in VSX, in the copy of NASA.
+
+| Star | Change that night, below zero is brighter | Why it stops, in the rule |
+| --- | --- | --- |
+| ZTF18abvmpib | 0.49 | Touches another star on the plates |
+| ZTF19aaevbms | 0.38 | Touches another star on the plates |
+| ZTF20aabemyt | -0.43 | Too few plates show it |
+| ZTF18acgrzhy | 0.31 | Too few plates show it |
+
+They are not in the sum of the site.
+
+**A third piece was missing, found by counting.** We measured how much is missing on twelve nights of December, chosen only for their size. On 6 December, the biggest, it was 4%. When an answer comes full, with 20,000 alerts, the service may leave photos out in the middle of it: that night it left out three, and part of a fourth, between 12:15 and 12:18 UTC. Now a full answer is never believed. That piece of the day is asked again in six parts, until each answer has room to spare. The nights of 28 and 29 December, the only two that the robot had read, come out the same with the new way. A big night now takes 3 to 4 minutes to arrive, and not 2 to 3.
+
+## Did the whole night come?
+
+Fink says how many alerts a night has in the class "Unknown". It has no count for the class "Star", which brought none on these twelve nights. In every run the program compares that count with what came:
+
+- **More than 2% missing, and more than 20 alerts:** the search ends with an error that says the two numbers. Nothing is written down as looked at, and the next run of the day asks for the night again
+- **Fink does not give the count:** the search goes on, and its last line says that nobody could check
+
+**Why 2%.** The limit was written after seeing the twelve nights in [nights.csv](daily-changed/nights.csv). With the program of today, from 0.05% to 1.32% is missing. For 20 December, where most is missing, and 6 December, the biggest night, we also asked for the whole night in short pieces of 30 and 5 minutes, and got exactly as many alerts. So this small part is a difference between the count of Fink and its own list, and we do not know why.
+
+| Fault | Missing | Would the limit have seen it? |
+| --- | --- | --- |
+| 29 December, from 00:00:00 | 100% | Yes |
+| 28 December, as the first program read it | 3.3% | Yes |
+| 6 December, the hole in a full answer | 4.0% | Yes |
+| 28 December, only the cuts between slices | 1.8% | **No.** A limit that sees this one is too close to a normal night |
+
+A night that stays short in every run of its day is not searched: the robot shows the error, and the next day it goes on to the next night.
+
+When there is nothing to search, the last line now says why, with the photos that ZTF took. A night with no alert stays open, and the next run of the day asks again.
 
 The tables are in `daily-changed/`: `key.csv`, `ordinary.csv`, and `lists.json`, with who was measured. `grew` 99 means that the star is on one plate and missing on the other. In that case the program also asks that the other plate shows 80% of the stars about as bright as this one, to know that it goes that deep.
 

@@ -1,2 +1,3 @@
 folder,date,why
 modules/asteroids/cache/proof-2/,2026-12-29T19:36,"The proof is over and its table is in the repository. Only asteroids/proof.py reads these photos. The daily search does not, and the same 35 photos of 27 December stay in cache/adopt/cuts/"
+modules/asteroids/cache/ssois/cuts/,2026-12-30T22:03,"The SSOIS test was measured twice and its table is in the repository. Only asteroids/elsewhere.py reads these photos. The daily search and Adopt do not"

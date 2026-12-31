@@ -1,5 +1,7 @@
 """The daily search, without the internet: every answer here is small and made up in the form the real ones have."""
 import datetime as dt
+import http.client
+import io
 import json
 import re
 import sys
@@ -18,7 +20,13 @@ DAY = dt.date(2026, 12, 30)
 
 def alert(oid="ZTF18aaa", step_mag=14.0, usual=14.5, up=True, jd=2461403.8, band=1, **more):
     return {"i:objectId": oid, "i:ra": 100.0, "i:dec": 20.0, "i:jd": jd, "i:fid": band, "i:magpsf": step_mag, "i:isdiffpos": "t" if up else "f",
-            "i:magnr": usual, "i:distnr": 0.3, "i:ndethist": 40, "i:drb": 0.99} | more
+            "i:magnr": usual, "i:distnr": 0.3, "i:ndethist": 40, "i:drb": 0.99, "kind": "Unknown"} | more
+
+
+@pytest.fixture(autouse=True)
+def no_internet(monkeypatch):
+    """A test that needs an answer brings its own."""
+    monkeypatch.setattr(daily.urllib.request, "urlopen", lambda *a, **k: (_ for _ in ()).throw(OSError("no internet here")))
 
 
 def test_brighter_is_below_zero_and_fainter_above():
@@ -60,12 +68,171 @@ def test_a_list_cut_short_is_not_an_answer():
             search.vsx(text, asked)
 
 
+def down(*a, **k):
+    raise OSError("down")
+
+
 def test_a_list_with_almost_nobody_is_not_believed(monkeypatch):
+    monkeypatch.setattr(daily, "nasa_edition", down)
     monkeypatch.setattr(search, "post", lambda url, body: answer(body.count(b" +")))
     stars = [{"oid": str(i), "ra": 1.0, "dec": 1.0} for i in range(120)]
     with pytest.raises(LookupError):
         search.listed(stars)
     assert list(search.listed(stars[:5])) == ["1"]
+
+
+def dated(text, day="2026-10-18"):
+    """Only the first place says which edition it is, as in the real answers."""
+    return text.replace("#Title:\n", f"#Title: Variable Star indeX, Version {day}\n", 1)
+
+
+def test_one_place_with_nothing_there_is_an_answer():
+    columns = "#Column\tmax\t(F7.3)\tbrightest\n#Column\tmin\t(F7.3)\tfaintest\n"
+    assert search.vsx(dated(answer(1)) + columns, 1) == []
+    for text, asked in ((dated(answer(1)) + columns[:-3], 1), (dated(answer(1)) + columns, 2), (dated(answer(1)), 1)):
+        with pytest.raises(LookupError):
+            search.vsx(text, asked)
+
+
+def nasa_text(*rows, said=None):
+    """An answer of NASA, in the form of the real ones."""
+    heads = list(daily.COLUMNS.values())
+    lines = [" |".join(heads), *("|".join(r) for r in rows)]
+    return "\n".join(lines) + f"\n\nNumber of rows:    {len(rows) if said is None else said}\nNumber of columns: {len(heads)}\n\n\n"
+
+
+TCRB = ("        10602", "T CrB", "239.87567", "25.92017", "NR+ELL", "    2.0", "V", "null", "   10.8", "V", "227.6")
+MIRA = ("            7", "X Mir", "359.99990", "1.00000", "M", "    8.0", "V", "null", "   15.0", "V", "300")
+DOUBT = ("            9", "Z Dou", "3.00000", "1.00000", "N!ZAND", "    8.0", "V", "null", "   15.0", "V", "null")
+SMALL = ("            8", "Y Sma", "2.00000", "1.00000", "EA", "   12.0", "V", "(", "    0.5", "V", "null")
+PAGE = b"<p>The AAVSOVSX database table was last updated on <b>18 October\n 2026</b>."
+
+
+@pytest.fixture
+def from_nasa(monkeypatch):
+    """The two copies of VizieR are down. What NASA sends is in the box, and so is what was asked."""
+    box = {"text": nasa_text(TCRB, MIRA, SMALL), "page": PAGE, "asked": []}
+
+    def post(url, body):
+        box["asked"].append(url)
+        if url in daily.VIZIER or "spare" not in box:
+            raise OSError("down")
+        return box["spare"]
+
+    def urlopen(request, timeout):
+        box["asked"].append(request.full_url)
+        return io.BytesIO(box["text"].encode() if request.data else box["page"])
+
+    monkeypatch.setattr(search, "post", post)
+    monkeypatch.setattr(daily.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(daily.time, "sleep", lambda s: None)
+    return box
+
+
+def test_nasa_answers_when_the_two_are_down(from_nasa):
+    stars = [{"oid": "a", "ra": 0.0001, "dec": 1.0}, {"oid": "b", "ra": 2.0, "dec": 1.0}, {"oid": "c", "ra": 2.0, "dec": 1.0015}, *({"oid": str(i), "ra": 0.0001, "dec": 1.0} for i in range(400))]
+    found = search.listed(stars)
+    assert found["a"] == {"name": "X Mir", "type": "M", "max": "8.0", "min": "15.0"}  # on the other side of 0 h
+    assert found["b"]["min"] == "" and "c" not in found and len(found) == 402  # an amplitude is not a minimum. 5.4 arcseconds are too many
+    assert {s["third_copy"] for s in stars} == {20261018} and {s["copy"] for s in stars} == {daily.NASA}
+    assert [from_nasa["asked"].count(u) for u in (*daily.VIZIER, daily.NASA_PAGE, daily.NASA)] == [1, 1, 1, 2]  # one that failed is not asked again
+
+
+@pytest.mark.parametrize("text", ["", nasa_text(), nasa_text(MIRA, SMALL), nasa_text(TCRB, MIRA, said=3), nasa_text(TCRB, MIRA)[:200], nasa_text(TCRB, MIRA[:5]),
+                                  "\n---- Messages ----\nFailure: Query Error\n", nasa_text(TCRB, MIRA).replace("min_mag_type", "min_mag_kind")])
+def test_a_short_cut_or_empty_answer_of_nasa_is_a_failure(from_nasa, text):
+    from_nasa["text"] = text
+    with pytest.raises((OSError, LookupError)):
+        search.listed([{"oid": "a", "ra": 50.0, "dec": 1.0}])
+    from_nasa["spare"] = dated(answer(5))  # then South Africa is asked, the last
+    stars = [{"oid": str(i), "ra": 1.0, "dec": 1.0} for i in range(5)]
+    assert list(search.listed(stars)) == ["1"] and {s["copy"] for s in stars} == {daily.SPARE}
+
+
+@pytest.mark.parametrize("page", [b"", PAGE.replace(b"October", b"September"), PAGE.replace(b"2026", b"2025"), PAGE.replace(b"October", b"Oct."), b"last updated on Tuesday"])
+def test_an_old_table_of_nasa_or_one_without_a_day_is_refused(from_nasa, page):
+    from_nasa["page"] = page
+    with pytest.raises((OSError, LookupError)):
+        search.listed([{"oid": "a", "ra": 0.0, "dec": 1.0}])
+    assert daily.NASA not in from_nasa["asked"]
+
+
+def test_a_connection_cut_in_the_middle_goes_to_the_next_copy(from_nasa, monkeypatch):
+    def cut(url, body):
+        if url == daily.SPARE:
+            return dated(answer(5))
+        raise http.client.IncompleteRead(b"x")
+
+    monkeypatch.setattr(search, "post", cut)
+    stars = [{"oid": str(i), "ra": 2.0, "dec": 1.0} for i in range(5)]
+    assert len(search.listed(stars)) == 5 and {s["copy"] for s in stars} == {daily.NASA}
+
+    class Cut(io.BytesIO):
+        def read(self, *_):
+            raise http.client.IncompleteRead(b"x")
+
+    monkeypatch.setattr(daily.urllib.request, "urlopen", lambda request, timeout: Cut() if request.data else io.BytesIO(PAGE))
+    assert list(search.listed(stars)) == ["1"] and {s["copy"] for s in stars} == {daily.SPARE}
+
+
+def test_a_doubt_between_two_kinds_reads_as_in_vsx(from_nasa):
+    from_nasa["text"] = nasa_text(TCRB, DOUBT)
+    assert search.listed([{"oid": "a", "ra": 3.0, "dec": 1.0}])["a"]["type"] == "N|ZAND"
+    assert ("Z Dou", "nova") in [(s["name"], s["family"]) for s in daily.variables()]
+
+
+def test_the_known_variables_can_come_from_nasa(from_nasa):
+    stars = daily.variables()
+    assert [(s["vsx"], s["name"], s["family"], s["max"], s["min"], s["period"]) for s in stars if s["family"] == "mira"] == [(7, "X Mir", "mira", 8.0, 15.0, 300.0)]
+
+
+def test_the_third_copy_answers_when_the_two_are_down(monkeypatch):
+    stars, asked = [{"oid": str(i), "ra": 1.0, "dec": 1.0} for i in range(5)], []
+
+    def post(url, body):
+        asked.append(url)
+        if url in daily.VIZIER:
+            raise OSError("down")
+        return dated(answer(5))
+
+    monkeypatch.setattr(search, "post", post)
+    monkeypatch.setattr(daily, "nasa_edition", down)
+    assert list(search.listed(stars)) == ["1"]
+    assert {s["third_copy"] for s in stars} == {20261018}
+    assert asked[-1] == daily.SPARE and asked.count(daily.SPARE) == 1 and set(asked[:-1]) == set(daily.VIZIER)
+    asked.clear()
+    monkeypatch.setattr(search, "post", lambda url, body: asked.append(url) or answer(5))
+    fresh = [{"oid": "0", "ra": 1.0, "dec": 1.0}, {"oid": "1", "ra": 1.0, "dec": 1.0}, *({"oid": str(i), "ra": 1.0, "dec": 1.0} for i in (2, 3, 4))]
+    assert list(search.listed(fresh)) == ["1"] and daily.SPARE not in asked  # nobody asks it while another one answers
+    assert not any("third_copy" in s for s in fresh)
+
+
+def test_a_lead_says_that_only_the_third_copy_was_asked():
+    star = {"oid": "ZTF18aaa", "step": -1.0, "ra": 1.0, "dec": 1.0, "usual": 14.0, "band": 1, "jd": alert()["i:jd"]}
+    seen = {"usual": 14.0, "kind": "fade", "size": 2.0, "nights": 2, "start": 2430000.0, "plates": ["a", "b"], "opened": 6, "grew": 4.0}
+    mark = "vsx_only_third_copy_edition"
+    assert mark not in search.numbers(star, seen) and search.numbers(star | {"third_copy": 20261018}, seen)[mark] == 20261018
+    assert robot.good_numbers(search.numbers(star | {"third_copy": 20261018}, seen))
+    said = lambda s: [d for d in search.facts(s, [alert()], None, [], None) if "spare copy" in d["name"]]  # noqa: E731
+    assert not said(star) and [d["value"] for d in said(star | {"third_copy": 20261018})] == [20261018]
+    assert said(star | {"third_copy": 20261018, "copy": daily.NASA})[0]["source"] == daily.NASA
+
+
+@pytest.mark.parametrize("third", [None, dated(answer(5), "2025-12-14"), answer(5), "<html>try later</html>"])
+def test_with_the_three_down_or_old_the_search_stops(monkeypatch, tmp_path, third):
+    def post(url, body):
+        if url in daily.VIZIER or third is None:
+            raise OSError("down")
+        return third
+
+    changed = [alert(), alert(jd=2461402.8)]
+    monkeypatch.setattr(search, "post", post)
+    monkeypatch.setattr(daily, "nasa_edition", down)
+    monkeypatch.setattr(search, "night", lambda day: changed)
+    monkeypatch.setattr(search, "place", lambda *a: pytest.fail("a star that nobody checked went on"))
+    with pytest.raises((OSError, LookupError)):
+        search.run(DAY, tmp_path / "state", tmp_path / "out")
+    assert not list(tmp_path.rglob("*.json"))  # no lead, and nothing marked as looked at
 
 
 def entry(ra=100.0, dec=20.0, mag=14.8, seen=300, ref=1):
@@ -215,11 +382,158 @@ def test_no_answer_from_harvard_is_not_a_star_looked_at(monkeypatch, tmp_path):
     assert not (tmp_path / "s" / "search.json").exists()
 
 
-def test_an_empty_night_is_nothing_new(monkeypatch, tmp_path):
+def fink(monkeypatch, answers, alerts=3):
+    """The service that counts the photos and the alerts, with an answer or an error for each day."""
+    asked = []
+
+    def get(url, params=None, timeout=45, tries=2):
+        assert url == search.FINK + "statistics"
+        asked.append(params["date"])
+        got = answers.get(params["date"], [])
+        if isinstance(got, Exception):
+            raise got
+        return got if isinstance(got, bytes) else json.dumps([{"basic:exposures": str(got)} | ({} if alerts is None else {"class:Unknown": str(alerts)})] if got != [] else []).encode()
+
+    monkeypatch.setattr(daily, "get", get)
+    return asked
+
+
+def nothing(monkeypatch, tmp_path, capsys):
+    """What the robot reads when the search ends with 3."""
+    monkeypatch.setattr(sys, "argv", ["search", "--day", str(DAY), "--state", str(tmp_path / "s"), "--out", str(tmp_path / "a")])
+    assert search.main() == 3
+    said = capsys.readouterr().out.strip()
+    assert "\n" not in said and len(said) <= 300 and said.startswith("Nothing new: ")
+    return said.removeprefix("Nothing new: ")
+
+
+def test_a_night_that_has_not_come_is_asked_again(monkeypatch, tmp_path, capsys):
     ready(monkeypatch, False)
+    come = search.night
     monkeypatch.setattr(search, "night", lambda day: [])
-    with pytest.raises(search.Nothing):
-        search.run(DAY, tmp_path / "s", tmp_path / "a")
+    asked = fink(monkeypatch, {"20261228": 355})
+    assert nothing(monkeypatch, tmp_path, capsys) == "Fink, which brings the photos of ZTF, has nothing from 29 December yet. ZTF may have taken none, or they may come later"
+    assert set(asked) == {"20261229"}
+    monkeypatch.setattr(search, "night", come)  # later on the same day the night is there
+    search.run(DAY, tmp_path / "s", tmp_path / "b")
+    assert json.loads((tmp_path / "b" / "search.json").read_text(encoding="utf8"))["looked"] == 1
+
+
+NOBODY = ". Fink did not say how many alerts it has, so we could not check that all came"
+STARS = "none of the 3 stars that changed was new: 2 we had met before, and 1 in VSX, the list of known variable stars"
+
+
+@pytest.mark.parametrize("answers,want", [
+    ({"20261229": 16, "20261228": 355}, f"ZTF took 16 photos on 29 December (355 the night before), and {STARS}"),
+    ({"20261229": 1}, f"ZTF took 1 photo on 29 December, and {STARS}"),
+    ({"20261229": 16, "20261228": OSError("closed")}, f"ZTF took 16 photos on 29 December, and {STARS}"),
+    ({"20261229": TimeoutError()}, STARS + NOBODY), ({"20261229": b"<html>"}, STARS + NOBODY), ({"20261229": b'[{"key:key": "x"}]'}, STARS + NOBODY), ({}, STARS + NOBODY)])
+def test_a_day_with_nothing_new_says_why(monkeypatch, tmp_path, capsys, answers, want):
+    calls = ready(monkeypatch, False)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "search.json").write_text(json.dumps({"known": ["ZTF18aaa", "ZTF18ccc"], "waiting": [], "leads": {}, "last": {}}))
+    fink(monkeypatch, answers)
+    assert nothing(monkeypatch, tmp_path, capsys) == want
+    assert nothing(monkeypatch, tmp_path, capsys) == want and len(calls) == 1  # the same day again does not ask for the night
+
+
+def test_a_day_that_the_older_program_closed_is_asked_again(monkeypatch, tmp_path):
+    calls = ready(monkeypatch, False)
+    (tmp_path / "s").mkdir()
+    (tmp_path / "s" / "search.json").write_text(json.dumps({"known": [], "waiting": [], "leads": {}, "last": {"day": str(DAY), "answer": None}}))
+    search.run(DAY, tmp_path / "s", tmp_path / "a")
+    assert len(calls) == 1 and (tmp_path / "a" / "search.json").exists()
+
+
+def test_a_night_is_asked_from_one_second_after_midnight(monkeypatch):
+    asked = []
+    monkeypatch.setattr(daily, "get", lambda url, params, timeout, tries: asked.append((params["startdate"], params["stopdate"])) or b"[]")
+    assert search.night(dt.date(2026, 12, 29)) == [] and set(asked) == {("2026-12-29 00:00:01", "2026-12-30 00:00:00")}
+    assert [str(search.after(dt.datetime(2026, 12, 29, h, m, s)))[11:] for h, m, s in ((12, 0, 0), (2, 24, 0), (3, 59, 0), (0, 3, 36))] == ["12:00:01", "02:24:01", "03:59:00", "00:03:37"]
+
+
+def like_fink(monkeypatch, rows, full):
+    """A service with the three faults of the real one: from a round fraction of a day it leaves out one tenth of a day, a question that ends a second
+    after a photo comes without it, and an answer that is full may have a hole in the middle."""
+    monkeypatch.setattr(search, "SLICE", full)
+    asked = []
+
+    def get(url, params, timeout, tries):
+        first, last = ((dt.datetime.fromisoformat(params[k]) - dt.datetime(1858, 11, 17)) / dt.timedelta(1) + 2400000.5 for k in ("startdate", "stopdate"))
+        first += 0.1 * (abs(first * 100 - round(first * 100)) < 1e-6)
+        asked.append(params["startdate"])
+        found = sorted((r for r in rows if first <= r["i:jd"] < last - 5 / 86400 and params["class"] == "Unknown"), key=lambda r: -r["i:jd"])
+        return json.dumps(found if len(found) < full else found[:full // 2] + found[-(full - full // 2):]).encode()
+
+    monkeypatch.setattr(daily, "get", get)
+    return asked
+
+
+@pytest.mark.parametrize("since", [0.01, 0.35, 0.499, 0.6])
+def test_a_full_answer_is_not_believed(monkeypatch, since):
+    rows = [{"i:objectId": f"ZTF{n:03}", "i:jd": 2461403.5 + since + (n // 4) * 45 / 86400} for n in range(400)]
+    asked = like_fink(monkeypatch, rows, 100)
+    assert len(search.night(dt.date(2026, 12, 29))) == 400 and len(asked) < 40
+
+
+def test_more_alerts_in_a_minute_than_an_answer_brings(monkeypatch):
+    like_fink(monkeypatch, [{"i:objectId": f"ZTF{n:03}", "i:jd": 2461403.8} for n in range(400)], 100)
+    with pytest.raises(search.Short):
+        search.night(dt.date(2026, 12, 29))
+
+
+@pytest.mark.parametrize("had,want", [
+    ({"alerts": 0, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no alert of that night has come to us yet. The next run of the day asks again"),
+    ({"alerts": 9, "changed": 0, "seen": 0}, "ZTF took 16 photos on 29 December, and no star that the plates can show changed")])
+def test_photos_without_alerts_are_not_a_quiet_night(monkeypatch, had, want):
+    fink(monkeypatch, {"20261229": 16})
+    assert search.reason(dt.date(2026, 12, 29), had) == want
+
+
+def test_the_longest_reason_fits(monkeypatch):
+    fink(monkeypatch, {"20260930": 99999, "20260929": 99999})
+    had = {"alerts": 1, "changed": 99999, "seen": 49999, "whole": False}
+    assert search.unchecked(had) == NOBODY and len("Nothing new: " + search.reason(dt.date(2026, 9, 30), had) + NOBODY) <= 300
+
+
+def broken(monkeypatch, tmp_path, capsys):
+    """What the robot keeps when the search ends with 1: the last line, where the errors go."""
+    monkeypatch.setattr(sys, "argv", ["search", "--day", str(DAY), "--state", str(tmp_path / "s"), "--out", str(tmp_path / "a")])
+    assert search.main() == 1
+    said = capsys.readouterr().err.strip()
+    assert "\n" not in said and len(said) <= 300
+    return said
+
+
+def test_the_night_of_29_december_as_it_came_before(monkeypatch, tmp_path, capsys):
+    """16 photos, 1,891 alerts in the count of Fink, and none here. It said "nothing new", and that was wrong."""
+    ready(monkeypatch, False)
+    come = search.night
+    monkeypatch.setattr(search, "night", lambda day: [])
+    fink(monkeypatch, {"20261229": 16, "20261228": 355}, alerts=1891)
+    assert broken(monkeypatch, tmp_path, capsys) == "It did not work: Fink counts 1891 alerts on 29 December, and 0 came to us. The night stays open, and the next run of the day asks again"
+    assert not list(tmp_path.rglob("*.json"))
+    monkeypatch.setattr(search, "night", lambda day: come(day) * 630)  # later on the same day 1,890 of them come
+    search.run(DAY, tmp_path / "s", tmp_path / "b")
+    assert json.loads((tmp_path / "b" / "search.json").read_text(encoding="utf8"))["looked"] == 1
+
+
+def test_how_many_may_be_missing(monkeypatch):
+    """Only the class that Fink counts is compared."""
+    day, other = dt.date(2026, 12, 29), [alert(kind="Star")] * 50
+    for count, may in ((100, search.FEW), (100000, int(search.SHORT * 100000))):
+        fink(monkeypatch, {"20261229": 16}, alerts=count)
+        assert search.whole(day, [alert()] * (count - may) + other) and search.whole(day, [alert()] * (count + 5))
+        with pytest.raises(search.Short):
+            search.whole(day, [alert()] * (count - may - 1) + other)
+
+
+@pytest.mark.parametrize("answers,alerts", [({"20261229": OSError("closed")}, 9), ({"20261229": b"<html>"}, 9), ({"20261229": 16}, None), ({}, 9)])
+def test_without_the_count_the_search_goes_on_and_says_so(monkeypatch, tmp_path, answers, alerts):
+    ready(monkeypatch, False)
+    fink(monkeypatch, answers, alerts)
+    said = search.run(DAY, tmp_path / "s", tmp_path / "a")
+    assert said == "1 stars looked at, 0 leads" + NOBODY and search.run(DAY, tmp_path / "s", tmp_path / "b") == said
 
 
 def test_the_rule_is_where_the_answer_says():
@@ -235,3 +549,15 @@ def test_who_is_measured_leaves_out_what_vsx_has(monkeypatch, tmp_path):
     monkeypatch.setattr(search, "ordinary", lambda e: [entry(ref=2), entry(ref=3)])
     search_measure.lists(["2026-12-28"])
     assert [p["oid"] for p in json.loads((tmp_path / "lists.json").read_text())["ordinary"]] == ["9-2"]
+
+
+def test_the_width_of_a_star_is_the_same_on_a_fine_and_a_coarse_picture():
+    from stars.crowded import width
+
+    noise = np.random.default_rng(1)
+    for scale in (0.65, 1.44):
+        n = int(120 / scale)
+        y, x = np.mgrid[:n, :n]
+        for wide in (8, 12, 20):
+            star = 1000 * np.exp(-4 * np.log(2) * ((x - n / 2 - 0.3) ** 2 + (y - n / 2 + 0.4) ** 2) * scale**2 / wide**2)
+            assert abs(width(star + noise.normal(100, 20, (n, n)), n / 2 + 1, n / 2, scale) - wide) < 0.4

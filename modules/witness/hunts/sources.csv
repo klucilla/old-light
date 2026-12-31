@@ -3,5 +3,6 @@ source,state,since,why
 "Bright Transient Survey, do ZTF",used,,A lista das estrelas que explodiram
 TNS,used,,O primeiro registro de cada uma
 TESS,used,,"Os filmes do satélite, em uma caçada só"
+"ATLAS, medida sob pedido",used,2026-12-30,"Confere um lugar por vez, quando a gente pede. Não procura sozinho"
 "NOIRLab, câmera DECam",missing,,"Vem depois da caçada das brilhantes. Não tem foto de diferença pronta, então a medida precisa ser nossa"
 AstroBin,missing,,Eles não fazem buscas para outros projetos

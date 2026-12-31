@@ -22,7 +22,7 @@ Rules and contract in `docs/daily-search.md`. A program only gives leads: it nev
 | planets | On. The first day only kept the copy of the three catalogs, so it looked at 0 rows | 0.3 to 1.2 a month. It does not see an old number that stayed after an erratum (0 of 14) |
 | witness | On. Since 30 December 2026 it also has a queue: a place that stayed behind comes back until it is looked at or a reason is written. The first run of the robot closed the 37 places of 28 October in 3 minutes, with 0 leads: 32 without the star, 3 unclear, 2 without a usable photo. It was the same as on our computer | 0 in 2,937 empty places. With the queue, one a week at the very worst |
 | asteroids | On since 29 December 2026, 22:33 UTC. It measures a piece of "Adopt" only after five people answered. The proof with a known asteroid came out the same in two separate runs, on 29 December 2026: 35 photos downloaded again from the archive in each, 26.43 and 26.44 for the signal. The archive lists 36 and does not have one of them. The second measure has a job of its own, of up to two hours (`slow-search.yml`) | 1 in 1,000 |
-| stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
+| stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer. On 30 December 2026 it said "nothing new", and that was wrong: our question to Fink lost the start of every night. It was fixed on the same day, and the night of 29 December was searched again, with 0 leads. Since then the program compares the night that came with the count of Fink, and does not close a night that comes short | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
 | worlds | Off. Two rules were written, and both failed their own tests: the second found 9 of 22 published craters, and it needed 11 (`modules/worlds/hunts/daily-pairs-2.md`). The third and last try is on Mars, with the CTX camera, by the owner's order of 30 December 2026 | 0.7 to 1.1 a week, and the limit is 1. In the practice test of the first rule 3 of 10 leads were false, and of the second 2 of 6. The limit was 1 |
 
 ## The sources
@@ -31,11 +31,36 @@ What each project looks at, what it does not, and which sources it uses or lacks
 
 | Source | Project | State on 30 December 2026 |
 | --- | --- | --- |
-| Mars, CTX camera | worlds | Started: first, does it fit in two hours a day? |
-| APPLAUSE plates | stars | After Mars |
+| Mars, CTX camera | worlds | Two of three rounds of tuning did not pass: 38 and 42 of 120 known impacts, where it needed 60. The third one is being measured, and it is the last: if it does not pass, the search stays off. The rule, the known impacts and the random places are in `modules/worlds/hunts/daily-mars.md`. The closed part was not opened |
+| APPLAUSE plates | stars | The rule and the program are ready (`modules/stars/hunts/2026-12-applause.md`). Their database has no free connection. One try every 30 minutes, from GitHub, until the end of 5 January 2027 |
 | TEPCat | planets | The server refuses every connection, from our computer and from GitHub. One try a day until 5 January 2027 |
 | NOIRLab, DECam | witness | After hunt 4 |
-| SSOIS | asteroids | The last one |
+| SSOIS | asteroids | The rule and the list are ready (`modules/asteroids/hunts/2026-12-ssois.md`): 60 photos of six of the ten public asteroids. They are being downloaded, and none was measured |
+
+## Told to a source
+
+What we found wrong in a service that we use. The owner writes, with his own account, and he is the one who answers. We look once a day.
+
+| Source | What | Where | State |
+| --- | --- | --- | --- |
+| Fink, the alerts of ZTF | A question that starts exactly at 00:00:00 or at 02:24:00 UTC loses alerts, with no error | [fink-object-api, issue 226](https://github.com/astrolabsoftware/fink-object-api/issues/226), 30 December 2026 | Told, no answer yet. After that we saw the same from 04:48:00 and from 12:00:00, on 6 December, and that an answer with the most alerts it can bring, 20,000, may leave out photos from the middle |
+
+Our question starts at 00:00:01, and it stays so even if they fix it. It only changes after the same test gives two equal numbers: the night of 29 December 2026, class Unknown, asked from 00:00:00 and from 00:00:01. On 30 December it gave 0 and 1,890.
+
+## Answered with the accounts of the owner
+
+On 30 December 2026:
+
+| What | Answer |
+| --- | --- |
+| ATLAS on the eight supernovas | "Can't tell" for all eight, and none seen before our photo. In six of them ATLAS took no photo between ours and the first record (`modules/witness/hunts/atlas-eight.md`) |
+| StarGlass, whole plates for the crowded places | No. A star is as wide on the whole plate as on the cutout, and 2 of 10 known stars came back, where the cut was 5 (`modules/stars/hunts/crowded.md`) |
+| The list of variable stars, VSX | VizieR was down at Harvard and in France. Stars now asks NASA next, and South Africa last (`modules/stars/hunts/2026-12-vsx-nasa.md`) |
+| What feeds Stars and Witness if the alerts of ZTF stop | `docs/after-ztf.md`. The telescope goes on in 2027. Nothing says that the alerts stay public |
+
+## A new page: "What sky is this?"
+
+By the order of the owner of 30 December 2026, with luz-1. The visitor picks a photo of the sky, and the device itself names the stars: the photo is not sent anywhere. The licences, the program and its answer key are ready (`modules/sky/README.md`), and there is no page yet. A test with 21 photos that the program never saw comes before the page, one time only, and its number is the one that the page may use. The page waits for the owner to try it on his phone before it goes live.
 
 ## The week
 

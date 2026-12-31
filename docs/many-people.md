@@ -710,3 +710,29 @@ O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são p
 > 7. MARTE: se a 3ª rodada não passar, registrem o resultado e parem ali, como a regra manda. Não criem uma 4ª.
 >
 > Não é PARADA. A próxima continua sendo: página pronta para o dono testar no celular, lista de limpeza (31/12, 19h07) ou achado para confirmar.
+
+### Teste no celular e próximos passos, 30/12/2026, 23h55
+
+> TESTE NO CELULAR E PRÓXIMOS PASSOS (30/12, 23h55)
+>
+> 1. TESTE NO CELULAR: feito pelo dono, FUNCIONOU.
+>    Tempo que apareceu no fim de "Como sabemos?": ____ segundos. Celular: ____
+>    (Se estiver em branco, tirem da página a frase sobre medir em um celular só depois de ter o número.)
+>
+> 2. PODE IR AO AR (PR 248). Antes de juntar:
+>    - Troquem "aparecem nela" por "aparecem nesta foto". O "nela" fica solto depois do título.
+>    - Ponham um convite na página principal, com a imagem do exemplo e uma frase simples. Sem link, ninguém acha a página.
+>    - Façam uma imagem própria para quando o link for compartilhado. Hoje usa a geral do site.
+>    - Tudo verde, e depois confiram no site de verdade, em português e em inglês.
+>
+> 3. MARTE, PISTA 2: sigam com o teste das fotos de 2005 e 2015.
+>    - A regra mudou às 23h51 (Mudança 1), depois de baixar as fotos e com a mancha tampada. As duas impressões digitais estão guardadas. Digam isso no resultado.
+>    - Se a pista sobreviver, procurem antes de comemorar: outras fotos da CTX entre 2008 e 2022, fotos da HiRISE no lugar e os catálogos já citados.
+>    - Preparem, sem enviar, uma sugestão para o HiWish (https://uahirise.org/hiwish/), que recebe pedidos de foto do público. O dono cria a conta e envia.
+>    - O lugar exato fica fora do repositório até lá. Nunca "descoberta", só "candidato".
+>
+> 4. SSOIS: SIM como segunda olhada à mão, só para conferir candidatos. A busca diária fica desligada.
+>
+> 5. Seguem: caça 4, conta longa da luz-1 e lista de limpeza em 31/12, 19h07.
+>
+> PARADA quando: a página estiver no ar, OU o resultado da pista 2 sair, OU a lista de limpeza estiver pronta.

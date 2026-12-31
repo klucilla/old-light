@@ -35,7 +35,7 @@ What each project looks at, what it does not, and which sources it uses or lacks
 | APPLAUSE plates | stars | The rule and the program are ready (`modules/stars/hunts/2026-12-applause.md`). Their database has no free connection. One try every 30 minutes, from GitHub, until the end of 5 January 2027 |
 | TEPCat | planets | The server refuses every connection, from our computer and from GitHub. One try a day until 5 January 2027 |
 | NOIRLab, DECam | witness | After hunt 4 |
-| SSOIS | asteroids | Tested, and off (`modules/asteroids/hunts/2026-12-ssois.md`). **What worked:** another telescope shows six of the ten public asteroids where the orbit says, in 32 of 48 photos, measured twice, with 7 false alarms in 9,400 empty places. One photo is from 2016, four years before the first report. **What did not:** four of the ten had no photo to look at, and one photo in three says nothing. It may serve as a second look by hand, and that is for the owner to decide |
+| SSOIS | asteroids | Tested, and used only by hand, to check a candidate, by the owner's decision of 30 December 2026. The search of every day does not use it (`modules/asteroids/hunts/2026-12-ssois.md`). **What worked:** another telescope shows six of the ten public asteroids where the orbit says, in 32 of 48 photos, measured twice, with 7 false alarms in 9,400 empty places. One photo is from 2016, four years before the first report. **What did not:** four of the ten had no photo to look at, and one photo in three says nothing. |
 
 ## Told to a source
 
@@ -60,7 +60,7 @@ On 30 December 2026:
 
 ## A new page: "What sky is this?"
 
-By the order of the owner of 30 December 2026, with luz-1. The visitor picks a photo of the sky, and the device itself names the stars: the photo is not sent anywhere. The licences, the program and its answer key are ready (`modules/sky/README.md`), and so is the page, in a pull request. In a test with 21 photos that the program had never seen, one time only, it named the sky in 15 within the time that the page gives, none in a wrong place. That time was measured on a computer: how long a real phone takes is still to be measured, and the page gives no time until then. It waits for the owner to try it on his phone before it goes live.
+By the order of the owner of 30 December 2026, with luz-1. The visitor picks a photo of the sky, and the device itself names the stars: the photo is not sent anywhere. The licences, the program and its answer key are ready (`modules/sky/README.md`), and so is the page, in a pull request. In a test with 21 photos that the program had never seen, one time only, it named the sky in 15 within the time that the page gives, none in a wrong place. That time was measured on a computer: how long a real phone takes is still to be measured, and the page gives no time until then. The owner tried it on his phone on 30 December 2026 and it worked. It goes live after three changes that he asked for: a clearer sentence, an invitation on the home page, and a picture of its own for the shared link.
 
 ## The week
 

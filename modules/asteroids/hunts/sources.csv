@@ -3,4 +3,4 @@ source,state,since,why
 JPL,used,,Onde cada asteroide devia estar
 SkyBoT,used,,Os asteroides de cada foto
 Minor Planet Center,used,,Quem já viu cada um
-SSOIS,missing,,"Acha o mesmo asteroide em outro telescópio. Testado em 30/12/2026: achou seis de dez, e os outros quatro não tinham foto que servisse. Ligar ou não é decisão do dono"
+"SSOIS, só à mão, para conferir um candidato",used,2026-12-30,"Acha o mesmo asteroide em outro telescópio. Testado em 30/12/2026: achou seis de dez, e os outros quatro não tinham foto que servisse. A busca diária não usa, por decisão do dono"

@@ -58,7 +58,7 @@ sheet.setAttribute('aria-labelledby', 'how-sky');
 sheet.innerHTML = `<div class="sheet"><button class="pill close" type="button">${both('Close', 'Fechar')}</button>
 <h2 id="how-sky">${HOW}</h2>${lines(words.story)}
 <h3>${both('Your photo stays with you', 'Sua foto fica com você')}</h3>${lines(words.private)}
-<h3>${both('How often it gets it right', 'Quanto ela acerta')}</h3>${lines(words.test)}
+<h3>${both('How often the page gets it right', 'Quanto a página acerta')}</h3>${lines(words.test)}
 <h3>${both('The example', 'O exemplo')}</h3>${lines(words.example)}
 <h3>${both('How this could be wrong', 'Como isto pode estar errado')}</h3><ul>${words.limits.map((t) => `<li>${of(t)}</li>`).join('')}</ul>
 <h3>${both('Sources', 'Fontes')}</h3><ul>${words.sources.map((s) => `<li><a href="${esc(s.url)}">${of(s.label)}</a></li>`).join('')}</ul>${TIMED ? '<p class="took"></p>' : ''}</div>`;
@@ -163,14 +163,14 @@ function sorry(why: keyof typeof words.sorry): void {
 
 /* 3. The names */
 const depth = ({ limit, seen = 0, inside: all = 0 }: Seen): string => {
-  if (limit === null || limit === undefined) return seen > all / 2 ? both('It goes deeper than the eye can see in the darkest place.', 'Ela vai mais fundo do que o olho alcança no lugar mais escuro.') : '';
-  if (limit >= 5.8) return both('It shows stars as faint as the eye can see in a very dark place.', 'Ela mostra estrelas tão fracas quanto o olho vê em um lugar bem escuro.');
-  if (limit >= 4.2) return both('It shows stars as faint as the eye can see in a small town.', 'Ela mostra estrelas tão fracas quanto o olho vê em uma cidade pequena.');
-  return both('It shows only the brightest ones, as the eye sees in a big city.', 'Ela mostra só as mais brilhantes, como o olho vê em uma cidade grande.');
+  if (limit === null || limit === undefined) return seen > all / 2 ? both('The photo goes deeper than the eye can see in the darkest place.', 'A foto vai mais fundo do que o olho alcança no lugar mais escuro.') : '';
+  if (limit >= 5.8) return both('The photo shows stars as faint as the eye can see in a very dark place.', 'A foto mostra estrelas tão fracas quanto o olho vê em um lugar bem escuro.');
+  if (limit >= 4.2) return both('The photo shows stars as faint as the eye can see in a small town.', 'A foto mostra estrelas tão fracas quanto o olho vê em uma cidade pequena.');
+  return both('The photo shows only the brightest ones, as the eye sees in a big city.', 'A foto mostra só as mais brilhantes, como o olho vê em uma cidade grande.');
 };
 const many = (r: Seen): string => {
   const n = r.seen ?? 0;
-  return `${n > 1 ? both(`At least ${n.toLocaleString('en')} known stars show in it.`, `Pelo menos ${n.toLocaleString('pt-BR')} estrelas conhecidas aparecem nela.`) : ''} ${depth(r)}`;
+  return `${n > 1 ? both(`At least ${n.toLocaleString('en')} known stars show in this photo.`, `Pelo menos ${n.toLocaleString('pt-BR')} estrelas conhecidas aparecem nesta foto.`) : ''} ${depth(r)}`;
 };
 
 function result(x: Shown): void {

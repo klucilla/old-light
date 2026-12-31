@@ -60,5 +60,13 @@ for (const section of document.querySelectorAll<HTMLElement>('.card')) {
   cards.set(section, mountStage({ section, where: 'home', example, load: async () => (await scene()).default }));
   near.observe(section);
 }
+
+/** The picture of the invitation. "lazy" alone is not enough: on a slow connection Chrome asks for it before the first screen is ready. It still keeps the one of the other language away. */
+const invitation = document.querySelector<HTMLElement>('.your-sky')!;
+new IntersectionObserver(([seen], me) => {
+  if (!seen!.isIntersecting) return;
+  me.disconnect();
+  for (const img of invitation.querySelectorAll('img')) img.src = img.dataset.src!;
+}, { rootMargin: '600px' }).observe(invitation);
 initLang();
 initShare();

@@ -194,19 +194,20 @@ The recipe changed once after the count of round two: each limit now drops 1 per
 | --- | ---: | ---: | ---: |
 | **Official:** a random spot that both of us called `new spot`, blind, is not false | 0.735 | 54 | **44** |
 | Harder, only as information: every random spot is false | 1.188 | 47 | 39 |
+| Only as information: the official count, with the words of luz-0-maestro in the known pictures where we differ | 0.735 | 54 | 46 |
 
 - **No word could change the result.** If every known spot had the word `new spot`, the count would be 54.
 - **Where the 120 are lost:** 2 places did not line up, and 25 have no right spot in the list. Of the 93 marks, 1 has no third photo, 10 are outside the limits, and 28 are below the cut. Of the 54 above it, 10 did not get the word.
-- **One spot of a random place may be real.** Both of us called it `new spot`, each without the other's word. The program listed it twice, small and large, 2 pixels apart, and we count both as the same spot. If only one of them counted, the result would be 43. It is a clue, and nothing more: it still has to be looked for in the other lists of impacts. It has no number in our tables until the owner of the project has seen it.
+- **One spot of a random place may be real.** Both of us called it `new spot`, each without the other's word. The program listed it twice, small and large, 2 pixels apart, and we count both as the same spot. If only one of them counted, the result would be 43. It is a clue, and nothing more. It has no number in our tables, and its picture is kept out, until the owner of the project has seen it.
 - **What still fools the program:** dark streaks on slopes, wide patches of dust, and shadows in old craters and dunes.
 
-**The words of two sessions.** luz-0-maestro looked at 24 of the pictures: 12 known places and 12 random ones. Its words are in `mars-words-maestro.csv`, in a commit made before it opened the key. They differ from ours in **7 of 24**: pictures 2, 3, 5, 13, 15, 21 and 23. In 2, 5 and 13, which are known impacts, it said `new spot` and we said `cannot tell`. In the other four, all random, both words mean false. Both are sessions of the same kind of AI, and not people.
+**The words of two sessions.** luz-0-maestro looked at 24 of the pictures: 12 known places and 12 random ones. Its words are in `mars-words-maestro.csv`, in a commit made before it opened the key. They differ from ours in **7 of 24**: pictures 2, 3, 5, 13, 15, 21 and 23. In 2, 5 and 13, which are known impacts, it said `new spot` and we said `cannot tell`. Two of the three are above the cut, so its words would give 46. In the other four, all random, both words mean false. Both are sessions of the same kind of AI, and not people.
 
 **A mistake of ours in the sheet.** It did not show the date of the third photo. When that photo had no spot, we said `cannot tell`, also when it was older than the impact and so agreed. That took the word from some of the known places. We did not change any word afterwards. As said above, it does not change the result.
 
-**In picture 9** of the 24, the spot is only in the third photo. The panels are in the right order. The earlier photo is from 2007, the later one from 2025 and the third from 2018: the spot had almost faded by 2025.
+**In picture 9** of the 24, the spot is only in the third photo. The panels are in the right order. The earlier photo is from 2007, the later one from 2025 and the third from 2018: the spot had almost faded by 2025. So a pair of photos very far apart in time can miss an impact that came and faded between them.
 
-**How it was measured.** All 289 pieces were measured once, 120 known places and 169 random ones. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
+**How it was measured.** All 289 pieces were measured once, 120 known places and 169 random ones. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. Then luz-0-maestro made it again with a program of its own, written before it read ours, and got the same 44, 43 and 39. It also ran `mars_score.py` again: all 30,968 lines of scores were the same. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
 
 **What happens now.** By step 7, the search stays off and the closed part stays closed. There is no fourth round. Worlds ends its tries at a search of every day.
 

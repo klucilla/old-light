@@ -38,6 +38,9 @@ def node_is_new() -> bool:
 # on GitHub a missing Node is a failure: a key that is skipped says nothing
 needs_node = pytest.mark.skipif(not node_is_new() and not os.environ.get("CI"), reason="needs Node 22.18 or newer")
 
+# the photos do not go in the release file, only their authors and links
+needs_photos = pytest.mark.skipif(not SKIES and not os.environ.get("CI"), reason="the photos are on GitHub, and not in the release")
+
 
 def photo(name: str) -> Image.Image:
     return gray((PHOTOS / f"{name}.webp").read_bytes())
@@ -93,6 +96,7 @@ def test_a_free_photo_of_the_sky(name):
 
 
 @needs_node
+@needs_photos
 @pytest.mark.parametrize("name", ["sky-01", "sky-03", "sky-07"])
 def test_a_mirrored_photo_says_so(name):
     im = photo(name)
@@ -102,6 +106,7 @@ def test_a_mirrored_photo_says_so(name):
 
 
 @needs_node
+@needs_photos
 def test_what_is_not_a_sky_gets_no_place():
     jobs = {name: job(name, photo(name)) for name in OTHERS}
     jobs |= {f"dark {i}": job("dark", dark(i)) for i in range(2)}

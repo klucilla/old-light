@@ -181,6 +181,11 @@ The recipe changed once after the count of round two: each limit now drops 1 per
 - One mark for each place. The program now looks for small and large spots in two lists, so the same spot can be there twice. When two are within 5 pixels, the mark is the one that comes first in the list. We chose this now, before any score.
 - 82 marks come from round two, by position. 11 are new. In place 116 the spot is weak in the later photo and clear only in the third. In place 108 the mark is one point inside a large dark area.
 
+#### The words, written before the key was opened
+
+- The sheet had 113 pictures: the 93 marks and the 20 strongest spots of the random places, shuffled, with only a number. Each picture has the earlier, the later and the third photo. The program that made it did not show the scores or the count.
+- The words are in `mars-round3-words.csv`, by picture. The key is a file with the SHA-256 `db4755ddcfb6fad2e9edda618353472581843753a7e4353769130a2e3ba02eb0`. When this was committed, it had not been opened.
+
 ## What was not read
 
 - **The list of Bickel and others:** [the site that keeps it](https://doi.org/10.48620/417) stops robots, and we do not go around that. Until a person downloads it, a lead has to be checked in it by hand.

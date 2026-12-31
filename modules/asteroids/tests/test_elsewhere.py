@@ -1,9 +1,12 @@
 """A made-up photo with everything known: the reading has to find what we put, and only that."""
 
+import io
+
 import numpy as np
 import pytest
 
 pytest.importorskip("astropy")
+from astropy.io import fits
 from astropy.wcs import WCS
 
 from asteroids import elsewhere as e
@@ -150,3 +153,15 @@ def test_the_three_answers():
                 (yes, "", 200, 3, 100, 100, "NSC", True), (yes, "", 99, 0, 99, 99, "NSC", True), (yes, "", 200, 0, 100, 100, "NSC", False),
                 ({"why": "sharper than a star", "signal": 9.0}, "", 200, 0, 100, 100, "NSC", True)]:  # fmt: skip
         assert answer(*bad) == "cannot tell"
+
+
+def test_a_copy_with_another_hour_in_the_header_has_the_same_pixels():
+    def photo(value, hour):
+        made = io.BytesIO()
+        head = fits.Header({"HOUR": hour})
+        fits.HDUList([fits.PrimaryHDU(), fits.ImageHDU(np.full((4, 4), value, np.float32), head)]).writeto(made)
+        return made.getvalue()
+
+    assert e.same(photo(1, 1), photo(1, 1)) == "the same bytes"
+    assert e.same(photo(1, 1), photo(1, 2)) == "the same pixels"
+    assert e.same(photo(1, 1), photo(2, 1)) == "NOT THE SAME"

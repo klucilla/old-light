@@ -2,16 +2,20 @@
 
     python -m asteroids.elsewhere try        the photos that do not enter: only their stars, empty places and fakes
     python -m asteroids.elsewhere get        download the 60
+    python -m asteroids.elsewhere second     another photo of the same field, where the catalogue is too shallow
     python -m asteroids.elsewhere measure 1  the first run, and then 2, in another process
     python -m asteroids.elsewhere answer     compare the two and write hunts/2026-12-ssois-answers.csv
+    python -m asteroids.elsewhere sums       where each photo came from, its fingerprint, and a sample asked for again
 
 The rule is in hunts/2026-12-ssois.md, and was public before any photo was opened. The names in capitals below are its limits.
 """
 
 import csv
+import hashlib
 import io
 import json
 import math
+import random
 import re
 import sys
 import time
@@ -98,6 +102,11 @@ def fetch(line: dict) -> list[Path]:
     """The photo, and its mask when that is another file."""
     if here_already(line):
         return names(line)
+    return [download(json.loads(ask(url))["url"] if url.startswith(ssois.LCO) else url, file) for url, file in wanted(line)]
+
+
+def wanted(line: dict) -> list[tuple[str, Path]]:
+    """The address of each file. LCO gives a new one each time, so there it is the address that gives it."""
     folder = CUTS / slug(line["asteroid"])
     row = {"Image": f"{line['file']} {line['md5']}"} if "md5" in line else listed(line)
     if line["camera"] == "DECam":
@@ -112,13 +121,43 @@ def fetch(line: dict) -> list[Path]:
             "outfields": ["md5sum", "archive_filename", "prod_type"],
             "search": [["instrument", "decam"], ["proc_type", "instcal"], ["prod_type", "dqmask"], ["caldat", night, night], ["archive_filename", want, "contains"]]}))  # fmt: skip
         mask = next(m["md5sum"] for m in json.loads(text)[1:] if m["archive_filename"].endswith(want))
-        return [download(f"{NOIRLAB}/retrieve/{m}/?hdus=0,{n}", folder / f"{stem}.{kind}.fits") for m, kind in ((md5, "photo"), (mask, "mask"))]
+        return [(f"{NOIRLAB}/retrieve/{m}/?hdus=0,{n}", folder / f"{stem}.{kind}.fits") for m, kind in ((md5, "photo"), (mask, "mask"))]
     if line["camera"] == "MegaCam":
         url = f"https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/data/pub/CFHT/{line['file']}?" + urllib.parse.urlencode({"cutout": f"[{line['chip']}]"})
-        return [download(url, folder / f"{line['file'].split('.')[0]}.{line['chip']}.photo.fits")]
+        return [(url, folder / f"{line['file'].split('.')[0]}.{line['chip']}.photo.fits")]
     n = re.search(r"frames/(\d+)", row["Datalink"])[1]
-    file = folder / line["file"]
-    return [file if file.exists() else download(json.loads(ask(f"{ssois.LCO}/{n}/"))["url"], file)]
+    return [(f"{ssois.LCO}/{n}/", folder / line["file"])]
+
+
+def same(a: bytes, b: bytes) -> str:
+    if a == b:
+        return "the same bytes"
+    from astropy.io import fits
+
+    one, two = fits.open(io.BytesIO(a)), fits.open(io.BytesIO(b))
+    pixels = len(one) == len(two) and all((x.data is None and y.data is None) or (x.data is not None and y.data is not None and x.data.tobytes() == y.data.tobytes()) for x, y in zip(one, two, strict=True))
+    return "the same pixels" if pixels else "NOT THE SAME"
+
+
+def sums() -> None:
+    """The fingerprint and the address of every photo and mask on the disk, and a sample asked for again and compared: 12 of DECam and 2 of LCO, drawn by lot, and all of MegaCam, where CADC writes the hour of the download inside the file."""
+    with open(HUNTS / "2026-12-ssois-fields.csv", encoding="utf8") as f:
+        every = {str(file): (url, file, line["camera"]) for line in [x for x in lines() if x["enters"]] + attempts() + list(csv.DictReader(f)) for url, file in wanted(line)}
+    lost = {str(f) for f in CUTS.rglob("*") if f.is_file()} ^ set(every)
+    if lost:
+        raise SystemExit(f"files without an address, or the other way round: {lost}")
+    lot, rows = random.Random(SEED), []
+    again = {k for c in {x[2] for x in every.values()} for k in lot.sample(sorted(k for k, x in every.items() if x[2] == c), {"DECam": 12, "MegaCam": sum(x[2] == c for x in every.values())}.get(c, 2))}
+    for k, (url, file, _) in sorted(every.items()):
+        data = disk(file)
+        row = {"file": file.relative_to(CUTS).as_posix(), "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(), "url": url, "asked_again": ""}
+        if k in again:
+            where = json.loads(ask(url))["url"] if url.startswith(ssois.LCO) else url
+            with urllib.request.urlopen(urllib.request.Request(where, headers={"User-Agent": AGENT}), timeout=300) as answer:
+                row["asked_again"] = same(data, answer.read())
+            print(row["file"], row["asked_again"], flush=True)
+        rows.append(row)
+    ssois.write(HUNTS / "2026-12-ssois-sums.csv", list(rows[0]), rows)
 
 
 # --- the catalogues ---
@@ -934,6 +973,8 @@ def main() -> None:
                 print(x["file"], x["chip"], f"{spent() / 1e6:.0f} MB", flush=True)
     elif what == "measure":
         run(only[0])
+    elif what == "sums":
+        sums()
     elif what == "answer":
         answer()
 

@@ -3,3 +3,7 @@ modules/worlds/raw/AS15-P-9527_0004_rows7500-17500.bin,2026-12-29,"only makes th
 modules/worlds/raw/M108971316LC_rows0-52224.bin,2026-12-29,"only makes the first example again, which is on the site. No test, hunt or daily search opens it"
 modules/worlds/raw/M108971316RC_rows0-52224.bin,2026-12-29,"only makes the first example again, which is on the site. No test, hunt or daily search opens it"
 modules/worlds/raw/M1488735380RC_rows9000-45000.bin,2026-12-29,"only makes the first example again, which is on the site. No test, hunt or daily search opens it"
+modules/worlds/raw/mars/tuning/,2026-12-30T23:06,"the search on Mars failed and is closed: its rule, words and scores are in modules/worlds/hunts. The three photos of the one clue were copied to raw/mars/clue, which stays"
+modules/worlds/raw/mars/pilot/,2026-12-30T23:06,"a try before the rule was written. No test, hunt or daily search opens it"
+modules/worlds/raw/mars/W13_094184_1767.IMG,2026-12-30T23:06,"a try before the rule was written. No test, hunt or daily search opens it"
+modules/worlds/raw/mars/ortho.tif,2026-12-30T23:06,"a try before the rule was written. No test, hunt or daily search opens it"

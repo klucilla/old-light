@@ -117,6 +117,26 @@ By the order of the owner of 30 December 2026. The photos above were used to imp
 - **The answer** is one or two landmarks for each photo, with the position in the photo, written and committed before the program sees it.
 - **Right** is a place, not mirrored, with every landmark less than 2% of the longest side from where the person put it. A place with a landmark out of there is a wrong place, and is counted apart.
 
+**The photos, chosen before the program saw any.** 21 photos of 21 authors, 6 of them taken with a phone and 16 with ground. The answers, the links and the list of what was left out are in [`new-photos.json`](tests/new-photos.json).
+
+- The searches on Commons gave 311 photos. Four of the searches were refused by the site, which was busy. We went down the list until the minimums above were met, and stopped at photo 93.
+- The stars of each photo were named by looking. A separate calculation, which uses nothing of the program, then checked that the distances between the named stars fit the sky and that the photo is not mirrored. The landmarks fit within 0.6% of the longest side.
+- Looking for the first time was not enough for one of them: `new-16`, of a phone, was almost left out for having few stars, until the pattern of Capella, Gemini and Betelgeuse was found.
+
+| Left out | How many |
+| --- | --- |
+| Telescope or other narrow view | 16 |
+| Drawing, or words over the sky | 12 |
+| Same photo or same author as another one, or the agency of two of the old photos | 9 |
+| Fisheye, or panorama over 120 degrees | 8 |
+| Day, ground or another subject | 8 |
+| No stars, or too few of them to tell where it is | 8 |
+| Montage, or made of pictures taken apart | 6 |
+| Star trails | 4 |
+| The person could not tell which stars are there | 1 |
+
+The run is `python -m sky.once`, with one processor for each photo and nothing else running in this session. It keeps each answer and refuses to look twice at the same photo.
+
 ## What must never fit
 
 None may be accepted. The seed of everything invented is 20261230.

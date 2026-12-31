@@ -35,7 +35,7 @@ What each project looks at, what it does not, and which sources it uses or lacks
 | APPLAUSE plates | stars | The rule and the program are ready (`modules/stars/hunts/2026-12-applause.md`). Their database has no free connection. One try every 30 minutes, from GitHub, until the end of 5 January 2027 |
 | TEPCat | planets | The server refuses every connection, from our computer and from GitHub. One try a day until 5 January 2027 |
 | NOIRLab, DECam | witness | After hunt 4 |
-| SSOIS | asteroids | The rule and the list are ready (`modules/asteroids/hunts/2026-12-ssois.md`): 60 photos of six of the ten public asteroids. They are being downloaded, and none was measured |
+| SSOIS | asteroids | Tested, and off (`modules/asteroids/hunts/2026-12-ssois.md`). **What worked:** another telescope shows six of the ten public asteroids where the orbit says, in 32 of 48 photos, measured twice, with 7 false alarms in 9,400 empty places. One photo is from 2016, four years before the first report. **What did not:** four of the ten had no photo to look at, and one photo in three says nothing. It may serve as a second look by hand, and that is for the owner to decide |
 
 ## Told to a source
 

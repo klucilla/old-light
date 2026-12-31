@@ -211,6 +211,10 @@ for (const [lang, sentence, stays] of [['pt', 'Sua foto do céu, com o nome das 
   test(`the home page invites, with one picture that is asked for only when it is near, ${lang}`, async ({ page }) => {
     const asked: string[] = [];
     page.on('request', (r) => { if (/data\/sky\//.test(r.url())) asked.push(r.url().split('/').pop()!); });
+    // A slow phone: there Chrome asks early for pictures that are far away
+    const wire = await page.context().newCDPSession(page), slow = { offline: false, latency: 400, downloadThroughput: 180_000, uploadThroughput: 180_000 };
+    await wire.send('Network.enable');
+    await wire.send('Network.emulateNetworkConditions', { ...slow, connectionType: 'cellular3g' });
     await page.goto(`?lang=${lang}`);
     await page.waitForSelector('.hero[data-ready="true"]');
     expect(asked, 'the first screen does not wait for it').toEqual([]);

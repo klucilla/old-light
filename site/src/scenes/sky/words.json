@@ -26,12 +26,12 @@
   ],
   "test": [
     {
-      "en": "We tested it one time with 21 new photos, of 21 authors. It recognized 15 in the time that the page allows, and none in a wrong place. For the other 6 it said that it could not. That time was measured on a computer and converted to a phone. A real phone is still to be measured.",
-      "pt": "Testamos uma vez com 21 fotos novas, de 21 autores. Ela reconheceu 15 no tempo que a página dá, e nenhuma no lugar errado. Nas outras 6, disse que não conseguiu. Esse tempo foi medido em um computador e convertido para um celular. Falta medir em um celular de verdade."
+      "en": "We tested it one time with 21 new photos, of 21 authors. The page recognized 15 in the time that it allows, and none in a wrong place. For the other 6 it said that it could not. That time was measured on a computer and converted to a phone. A real phone is still to be measured.",
+      "pt": "Testamos uma vez com 21 fotos novas, de 21 autores. A página reconheceu 15 no tempo que ela dá, e nenhuma no lugar errado. Nas outras 6, disse que não conseguiu. Esse tempo foi medido em um computador e convertido para um celular. Falta medir em um celular de verdade."
     },
     {
-      "en": "We also gave it 22 photos with no stars to find, such as city lights, rain and blurred lamps. It accepted none.",
-      "pt": "Também demos a ela 22 fotos sem estrelas para achar, como luzes de cidade, chuva e lâmpadas borradas. Ela não aceitou nenhuma."
+      "en": "We also gave the page 22 photos with no stars to find, such as city lights, rain and blurred lamps. It accepted none.",
+      "pt": "Também demos à página 22 fotos sem estrelas para achar, como luzes de cidade, chuva e lâmpadas borradas. Ela não aceitou nenhuma."
     }
   ],
   "example": [

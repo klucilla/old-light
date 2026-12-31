@@ -61,9 +61,9 @@ const topBar = (home = false, today = '/today/') => `<nav class="top"><a class="
   <a href="${today}">${both({ en: 'Today', pt: 'Hoje' })}</a><a href="/findings/">${both({ en: 'Findings', pt: 'Achados' })}</a><a class="wide" href="${home ? '' : '/'}#projects">${both({ en: 'Projects', pt: 'Projetos' })}</a><a class="join" href="${home ? '' : '/'}#help">${both({ en: 'Help', pt: 'Ajudar' })}</a>
   <button class="lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">PT<span class="vh"> Português</span></span><span data-l="pt" lang="en">EN<span class="vh"> English</span></span></button></nav>`;
 
-/** The way into "What sky is this?", between the news and what we have found. The two pictures come from modules/sky/pictures.mjs, and only the one in the language of the reader is asked for, when the page gets near it. */
+/** The way into "What sky is this?", between the news and what we have found. The two pictures come from modules/sky/pictures.mjs, and only the one in the language of the reader is asked for, when the page gets near it (home.ts). */
 const SKY_LINK = '/data/sky/link.*.jpg';
-const skyPicture = (lang: 'en' | 'pt', tag: string, alt: string) => `<span data-l="${lang}" lang="${tag}"><img src="/data/sky/invite.${lang}.webp" width="900" height="600" alt="${alt}" loading="lazy" decoding="async"></span>`;
+const skyPicture = (lang: 'en' | 'pt', tag: string, alt: string) => `<span data-l="${lang}" lang="${tag}"><img data-src="/data/sky/invite.${lang}.webp" width="900" height="600" alt="${alt}" loading="lazy" decoding="async"></span>`;
 const skyHtml = (): string => `<section class="your-sky" id="your-sky">
   <a class="named" href="/sky/">${skyPicture('en', 'en', 'A photo of the sky with the names of the stars: Antares, Shaula, Scorpius')}${skyPicture('pt', 'pt-BR', 'Uma foto do céu com o nome das estrelas: Antares, Shaula, Escorpião')}</a>
   <div><h2>${both({ en: 'Your photo of the sky, with the names of the stars.', pt: 'Sua foto do céu, com o nome das estrelas.' })}</h2><p>${both({ en: 'The photo never leaves your device.', pt: 'A foto não sai do seu aparelho.' })}</p><a class="pill main" href="/sky/">${both({ en: 'Try it with a photo', pt: 'Experimentar com uma foto' })}</a></div>

@@ -24,6 +24,7 @@ Our license does not cover any of this. The exact credit sentence of each source
 | Photos of the Moon and Mars | `site/public/data/worlds/`, `modules/worlds/tests/photos/`, `modules/worlds/daily/`, `modules/worlds/hunts/` | NASA, and the teams of each camera. Mars from orbit, in the daily stories: the copies of the USGS | Public domain, or CC0, with credit |
 | Measurements from glass plates | `modules/stars/tests/data/`, `modules/stars/hunts/`, `site/public/data/stars/` | DASCH, Harvard | [Credit and citation](https://dasch.cfa.harvard.edu/citing/) |
 | Light and X-rays of two supernovas, in numbers | `site/public/data/witness/`, `modules/witness/hunts/` | TESS, by way of MAST. Swift, by way of HEASARC | NASA asks for a sentence of credit |
+| The stars of "What sky is this?" and their names | `site/public/data/sky/` | The [SAO Star Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html), Smithsonian 1966, in the version of 1989 of NASA's Astronomical Data Center, by way of HEASARC. The names are from the [IAU](https://exopla.net/star-names/modern-iau-star-names/) | NASA marks the catalog as public use permitted. The table of names is CC BY, with credit. What we found and did not find about the terms is in the [README of the module](modules/sky/README.md#sources) |
 | Known variable stars | `modules/stars/hunts/`, a name and a kind next to each star | VSX, by the AAVSO: Watson, Henden and Price 2006, read in the copy at VizieR | The site of VSX did not answer us in December 2026, so we did not read its terms |
 
 ## On GitHub and on the site, but not in the releases
@@ -40,5 +41,6 @@ A release goes to Zenodo and stays there for good. So the pictures below, which 
 | The map of the sky behind "The night that opened" | `site/public/today/` | 2MASS, by way of the CDS |
 | The two pictures of each finding, and the ones that go with a link | `site/public/data/findings/`, `site/stills/` | Made from ZTF, from the glass plates of Harvard and from the scenes of the site, with the photos above in them. Each finding shows the credit of its photos |
 | The pictures of the README, and small ones for the tests of the page | `docs/media/`, `site/tests/daily/photos/` | Made from the ones above |
+| Photos by other people, for the tests of "What sky is this?" | `modules/sky/tests/photos/` | From Wikimedia Commons, reduced: CC0 or CC BY. The author, the license and the link of each one are in [`photos.json`](modules/sky/tests/photos.json), which does go in the release. They stay out because of the size |
 
 If something of yours is here and should not be, [tell us](https://github.com/klucilla/old-light/issues/new) and we take it down.

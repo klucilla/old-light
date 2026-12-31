@@ -85,6 +85,38 @@ test('a night that does not get dark says so, and with reduced motion nothing mo
   expect(await shot()).toBe(first);
 });
 
+test('the golden circle does not cut a name, and no name is over another', async ({ page }) => {
+  // Every word of the drawing with its box, and the middle of the circle
+  await page.addInitScript(() => {
+    const seen = ((window as unknown as { drawn: object }).drawn = { words: {} as Record<string, number[]>, ring: [] as number[] }), p = CanvasRenderingContext2D.prototype, { fillText, arc } = p;
+    p.fillText = function (text, x, y, ...rest) {
+      const m = this.measureText(text);
+      if (!this.canvas.isConnected) seen.words[text] = [x - m.actualBoundingBoxLeft, y - m.actualBoundingBoxAscent, x + m.actualBoundingBoxRight, y + m.actualBoundingBoxDescent];
+      return fillText.call(this, text, x, y, ...rest);
+    };
+    p.arc = function (x, y, ...rest) {
+      if (this.canvas.isConnected) seen.ring = [x, y];
+      return arc.call(this, x, y, ...rest);
+    };
+  });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await at(page, '2026-12-31T17:00:00Z');
+  for (const [lang, city, target, figure] of [['pt', 'São Paulo', 'Sirius', 'CÃO MAIOR'], ['en', 'São Paulo', 'Sirius', 'CANIS MAJOR'], ['pt', 'Lisbon', 'Saturno', 'PEIXES'], ['en', 'Lisbon', 'Saturn', 'PISCES']] as const) {
+    await page.goto(`today/?lang=${lang}`);
+    await page.evaluate(() => localStorage.clear());
+    await page.reload();
+    await choose(page, city);
+    const { words, ring } = await page.evaluate(() => (window as unknown as { drawn: { words: Record<string, number[]>; ring: number[] } }).drawn);
+    expect(Object.keys(words), city).toEqual(expect.arrayContaining([target, figure]));
+    const [x, y] = ring as [number, number];
+    for (const [text, [a, b, c, d]] of Object.entries(words) as [string, [number, number, number, number]][]) {
+      // The circle grows to 28 pixels
+      expect(Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - y, 0, y - d)), `${text}, ${city}, ${lang}`).toBeGreaterThan(28);
+      for (const [other, o] of Object.entries(words) as [string, [number, number, number, number]][]) if (other !== text) expect(c <= o[0] || a >= o[2] || d <= o[1] || b >= o[3], `${text} over ${other}, ${city}, ${lang}`).toBe(true);
+    }
+  }
+});
+
 test('the sky stays while the stories change, and it is there without them', async ({ page }) => {
   await page.goto('today/?lang=pt');
   await choose(page, 'Recife');

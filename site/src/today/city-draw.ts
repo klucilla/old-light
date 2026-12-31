@@ -9,6 +9,8 @@ const COLOR: Record<string, string> = { mercury: '#ffe2c4', venus: '#fffdf4', ma
 export interface Scene { sky: Tonight; here: Here; stars: Star[]; figures: Figure[] }
 type Place = { x: number; y: number };
 type Box = [number, number, number, number];
+/** The circle around the target grows from 12 pixels to this one. No name enters it. */
+const RING = 28;
 
 /** The town is invented, and it is always the same one. Each house: side, half its width, height. All in degrees, all lower than what we count as hidden. */
 const TOWN = (() => {
@@ -109,7 +111,7 @@ export class Drawing {
       dot(g, p.x, p.y, r, '#fff6e6');
       g.globalAlpha = 1;
       if (mag < 2.6) this.twinkle.push({ x: p.x, y: p.y, r, at: ra });
-      if (name && mag < 1.3 && canSee('star', o.alt, sky.sunAt.alt)) words.push({ x: p.x, y: p.y, text: name, size: 14, color: '#fff6e6', weight: 500, pad: r + 7, must: t?.name === name });
+      if (name && mag < 1.3 && canSee('star', o.alt, sky.sunAt.alt)) words.push({ x: p.x, y: p.y, text: name, size: 14, color: '#fff6e6', weight: 500, pad: t?.name === name ? RING + 4 : r + 7, must: t?.name === name });
     }
 
     this.goal = null;
@@ -124,7 +126,7 @@ export class Drawing {
       const r = b.body === 'moon' ? big * 14 : big * clamp(4.6 - 0.55 * b.mag, 3.6, 7);
       if (b.body === 'moon') moon(g, p, r, sky, put, b);
       else glow(g, p.x, p.y, r * 4.5, '255,236,200', 0.5), dot(g, p.x, p.y, r, COLOR[b.body]!);
-      words.push({ x: p.x, y: p.y, text: BODY[b.body][lang], size: 17, color: b.body === 'moon' ? '#fff6e6' : '#ffd977', weight: 750, pad: r + 8, must: true });
+      words.push({ x: p.x, y: p.y, text: BODY[b.body][lang], size: 17, color: b.body === 'moon' ? '#fff6e6' : '#ffd977', weight: 750, pad: t?.body === b.body ? RING + 4 : r + 8, must: true });
       taken.push([p.x - r - 2, p.y - r - 2, p.x + r + 2, p.y + r + 2]);
     }
 
@@ -155,8 +157,7 @@ export class Drawing {
     g.textBaseline = 'middle';
     const box = (x: number, y: number, a: number, b: number): Box => [x, y - b / 2, x + a, y + b / 2];
     const apart = (b: Box) => (o: Box) => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3];
-    // Only the name of the target may enter its circle
-    const ring: Box | null = this.goal && [this.goal.x - 22, this.goal.y - 22, this.goal.x + 22, this.goal.y + 22];
+    const out = RING + 3, ring: Box | null = this.goal && [this.goal.x - out, this.goal.y - out, this.goal.x + out, this.goal.y + out]; // 3: the accents
     const free = (b: Box) => b[0] > 4 && b[2] < w - 4 && b[1] > 4 && b[3] < h * 0.93 && taken.every(apart(b));
     for (let k = 0; k < 8; k++) {
       const p = put(-4.6, k * 45);
@@ -170,12 +171,12 @@ export class Drawing {
     }
     g.textAlign = 'left';
     g.lineJoin = 'round';
-    for (const n of words.sort((a, b) => Number(!!b.must) - Number(!!a.must) || Number(!!a.free) - Number(!!b.free) || b.size - a.size)) {
+    for (const n of words.sort((a, b) => Number(b.pad > RING) - Number(a.pad > RING) || Number(!!b.must) - Number(!!a.must) || Number(!!a.free) - Number(!!b.free) || b.size - a.size)) {
       g.font = `${n.weight} ${n.size}px ${FONT}`;
       g.letterSpacing = n.free ? '1.5px' : '0px';
       const a = g.measureText(n.text).width, b = n.size * 1.25;
       const spots: Box[] = n.free ? [0, -22, 22, -44, 44].map((dy) => box(n.x - a / 2, n.y + dy, a, b)) : [box(n.x + n.pad, n.y, a, b), box(n.x - n.pad - a, n.y, a, b), box(n.x - a / 2, n.y + n.pad + b / 2, a, b), box(n.x - a / 2, n.y - n.pad - b / 2, a, b)];
-      const spot = spots.find((b) => free(b) && (n.must || !ring || apart(b)(ring)));
+      const spot = spots.find((b) => free(b) && (!ring || apart(b)(ring)));
       if (!spot) continue;
       taken.push([spot[0] - 3, spot[1], spot[2] + 3, spot[3]]);
       g.strokeStyle = 'rgba(14,11,28,.75)';
@@ -201,7 +202,7 @@ export class Drawing {
       g.strokeStyle = `rgba(255,217,119,${still ? 0.9 : 0.95 * (1 - beat)})`;
       g.lineWidth = 2;
       g.beginPath();
-      g.arc(this.goal.x, this.goal.y, 12 + beat * 16, 0, TAU);
+      g.arc(this.goal.x, this.goal.y, 12 + beat * (RING - 12), 0, TAU);
       g.stroke();
     }
     if (out < 1) {

@@ -1,0 +1,46 @@
+/* What sky is this? It uses the glass, the ink, the band and the buttons of the rest of the site */
+.sky{position:relative;min-height:calc(100vh - var(--top));min-height:calc(100dvh - var(--top));background:var(--night);color:var(--white)}
+.sky .ex{height:calc(100vh - var(--top));height:calc(100dvh - var(--top))}
+.sky .ex .old{color:var(--silver)}
+.sky h1:focus{outline:0}
+.sky .stays{margin-top:12px;font:600 16px/1.35 var(--modern);letter-spacing:0}
+.sky .stage{touch-action:pan-y pinch-zoom}
+
+.sky[data-step="wait"],.sky[data-step="sorry"]{display:grid;place-content:center;padding:28px max(5vw,20px)}
+.doing{max-width:620px}
+.doing h1{font:800 clamp(30px,4.4vw,52px)/1.12 var(--modern);letter-spacing:-.03em;text-wrap:balance}
+.doing p{margin-top:14px;font-size:19px;line-height:1.4;max-width:44ch}
+.doing .frame{position:relative;width:fit-content;margin-bottom:24px;overflow:hidden}
+.doing .frame:empty{display:none}
+.doing canvas{display:block;width:auto;height:auto;max-width:100%;max-height:46vh}
+/* the light goes over the photo while the device works */
+.doing .frame::after{content:"";position:absolute;inset:0 auto 0 0;width:22%;background:linear-gradient(90deg,transparent,rgba(255,246,230,.5),transparent);animation:over 2.6s ease-in-out infinite alternate}
+.still .frame::after{display:none}
+@keyframes over{from{translate:-60% 0}to{translate:420% 0}}
+
+.sky .photo{width:100%;max-width:calc((100vh - var(--top) - 24px)*var(--ratio));max-width:calc((100dvh - var(--top) - 24px)*var(--ratio));margin-inline:auto;background:var(--night)}
+.sky .photo .stage{width:100%;aspect-ratio:var(--ratio)}
+.tell{padding:20px max(5vw,20px) 44px}
+.tell h1{font:800 clamp(27px,3vw,44px)/1.14 var(--modern);letter-spacing:-.03em;text-wrap:balance}
+.tell h2{margin-top:36px;font:700 clamp(24px,2.2vw,32px)/1.14 var(--antique);text-wrap:balance}
+.tell p{margin-top:12px;font-size:18px;line-height:1.45;max-width:56ch}
+.tell .unknown{color:#9ff0d0}
+.tell .share .wa{display:none} /* that link takes no picture along. The menu of the phone does, and it has the same app */
+.tell .go{margin-top:20px}
+.night label{display:block;margin-top:14px;font-size:18px;line-height:1.4;max-width:44ch}
+.night form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.night label{flex-basis:100%}
+.night input{min-height:48px;padding:8px 12px;border:1.5px solid var(--white);border-radius:3px;background:var(--white);color:var(--silver);font:600 17px/1.2 var(--modern)}
+.sky :focus-visible{outline-color:#aebcff}
+@media(min-width:900px){
+ .sky[data-step="result"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,32vw);align-items:start}
+ .sky .photo{position:sticky;top:calc(var(--top) + 12px)}
+ .tell{padding:28px 32px 56px}
+}
+@media(max-width:759px){
+ .sky .ex{grid-template-rows:0 minmax(0,1fr) auto}
+ .sky .ex .txt{padding-right:20px}
+ .sky .ex .go{margin-right:0}
+ .sky .note{top:8px;right:8px}
+}
+.sky:is([data-step="wait"])+.trio{display:none}

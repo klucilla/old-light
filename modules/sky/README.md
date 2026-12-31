@@ -226,18 +226,44 @@ One of the photos had fewer than 12 points, and the search did not even start. T
 
 **If the rule changes.** The change is written here with its reason. If it happens after a photo of the first table was opened, the photos kept closed are used, with new seeds, and new photos take their place.
 
+## The page
+
+`/sky/`, in `site/src/scenes/sky/`. A person chooses a photo, and the device itself finds the stars and writes the names.
+
+| File | What it does |
+| --- | --- |
+| `photo.ts` | Opens the photo the way the phone turned it, at most 3,000 pixels, and reads its date |
+| `when.ts` | Reads the date and the time zone from the EXIF of a JPEG, and passes over the rest |
+| `worker.ts` | The sums, away from the screen: `points.ts`, `solve.ts`, `measure.ts`, `names.ts` |
+| `planets.ts` | Where the planets and the Moon are on a date |
+| `draw.ts` | The names over the photo, the same on the screen and in the picture that is saved |
+
+**The photo is not sent.** `site/tests/e2e/sky.spec.ts` puts in a photo with a place, a date, a name of a phone and a name of a file, and reads everything that leaves: every request has to be a plain GET of a file of the site, with no body and nothing after the address. The page also carries a rule for the browser that forbids it to talk to any other site. The picture that is saved is read byte by byte: no EXIF, GPS, XMP or comment, and none of those words.
+
+**The time.** The search has 30 seconds. When they are over, the page says that it did not recognize the sky and gives one tip. The only time that the page shows is the one that it has just measured on that device, in "How do we know?".
+
+**The planets.** Compared with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) on five dates from 2009 to 2026 (`tests/horizons.json`): the planets are off by at most 0.12 degrees, and the Moon by at most 0.09, seen from the middle of the Earth. From the ground the Moon can be 1 degree away from there, because we do not know where the person was. So its ring is wide. When the photo does not say its time zone, we use the one of the device: 12 hours wrong move the Moon by about 6 degrees, and the fastest planets by less than 1.
+
+**A point with no name** gets a green ring and the words "we do not know yet", with the usual reasons: a plane, a satellite, a lamp, a flaw, or a planet when there is no date. The page never calls it a finding.
+
+**The example** is the sum of 7 photos of 32 seconds, taken with a phone on 21 April 2021. Their author allowed the sum, and only the sum, to be here. It was made with the help of AI. `sky/example.py` remakes it from its pixels as WebP and puts the names with the same program. It does not prove that the program works, because a sum shows more stars than one photo.
+
+**Not measured yet:** the time on a real phone.
+
 ## Sources
 
-Read on 30 December 2026. Only the stars and their names are in the repository, in `site/public/data/sky/`, written by `sky/stars.py`.
+Read on 30 December 2026. The lists are in `site/public/data/sky/`, written by `sky/stars.py` and `sky/things.py`.
 
 | List | Source | Terms | Goes with Apache 2.0 |
 | --- | --- | --- | --- |
 | Stars | [SAO Star Catalog](https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html), Smithsonian 1966, in the version of 1989, from NASA's HEASARC | NASA lists it as "Work of the US Gov. Public Use Permitted". See below | Yes |
 | Names of the stars | [IAU Catalog of Star Names](https://exopla.net/star-names/modern-iau-star-names/) | The names are "free to use" and in the public domain. The [table](https://www.pas.rochester.edu/~emamajek/WGSN/IAU-CSN.txt) that we read says CC BY for everything the IAU makes, so we name the source | Yes |
 | Figures of the constellations | [d3-celestial](https://github.com/ofrohn/d3-celestial), already in `site/public/data/adopt/sky.json` | BSD 3-Clause | Yes, with its notice |
-| Clusters and nebulae | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), the Messier objects | CC0 | Yes |
+| Clusters, nebulae and galaxies | [Messier table](https://heasarc.gsfc.nasa.gov/W3Browse/general-catalog/messier.html) of NASA's HEASARC, those brighter than magnitude 7 and a few famous ones | NASA lists it as a [government work](https://www.usa.gov/government-works) for public access. HEASARC compiled it mostly from Sky Catalogue 2000.0 (Sky Publishing, 1985), a printed book: we use the place, the size and the brightness, which are facts | Yes, with the credit |
+| Five of the south that Messier never saw | [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing): only the place, rounded to a hundredth of a degree | CC0 | Yes |
 | Novae | [Koji's List of Recent Galactic Novae](https://asd.gsfc.nasa.gov/Koji.Mukai/novae/novae.html), NASA/GSFC, since 2008 | [NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/): generally not subject to copyright in the United States, with NASA acknowledged | Yes, with the credit |
-| Supernovae | [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae), stopped in March 2023 | MIT for the repository | Yes, with its notice |
+| Planets | [Approximate positions](https://ssd.jpl.nasa.gov/planets/approx_pos.html), E. M. Standish, NASA/JPL, table 1. The Moon: the short formula of the Astronomical Almanac | Formulas and numbers, which are facts | Yes |
+| Supernovae | [Open Supernova Catalog](https://github.com/astrocatalogs/supernovae), its last supernova is of 2 December 2020 | MIT for the repository | Yes, with its notice |
 
 **The stars: SAO, and not Hipparcos.** By the order of the owner of 30 December 2026: SAO if the terms and the answer key allow it, and if not, Hipparcos in a file of its own.
 
@@ -261,7 +287,7 @@ What changes in the sky:
 
 **Why not Wikidata.** It declares CC0, and has a place and a V brightness for 8,728 of the stars in the Bright Star Catalogue. But its own references say that the places are from Gaia for about 7,850 of them and from Hipparcos for about 1,090, and the brightness from Tycho-2 for about 5,200. Those are data of ESA, under CC BY-NC. A label put on them by somebody else does not settle it.
 
-The references of the Messier objects were not traced yet.
+The references of the Messier objects on Wikidata were traced: they are mixed, mostly 2MASS, articles and SIMBAD, and about ten places come from Gaia. One table with one origin is simpler, so they come from HEASARC.
 
 **Not used, and why**
 
@@ -271,7 +297,7 @@ The references of the Messier objects were not traced yet.
 - **Yale Bright Star Catalogue** ([HEASARC](https://heasarc.gsfc.nasa.gov/w3browse/all/bsc5p.html)): offered only for scientific research, by someone who does not own the rights.
 - **OpenNGC** ([GitHub](https://github.com/mattiaverga/OpenNGC)): CC BY-SA 4.0. It would have to stay in a file of its own under that licence.
 
-**The brightness on that night.** The NASA list gives the date of discovery and the brightness at the peak. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night.
+**The brightness on that night.** The NASA list gives the date of discovery and the brightness at the peak. We found no light curve that we may use: the terms of AAVSO could not be read. So the page says "at its brightest", and never the brightness of that night. The list of supernovae does not say the colour in which the brightness was measured. One nova of the list, V6345 Sgr, has only an infrared value, which a phone does not see, and stays out.
 
 **Times.** No page says how long it takes before it is measured on a phone.
 

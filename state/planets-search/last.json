@@ -1,5 +1,5 @@
 {
- "day": "2026-12-30",
+ "day": "2026-12-31",
  "code": 0,
  "search": {
   "looked": 1,
@@ -8,8 +8,13 @@
    "pt": "linhas de planetas em três listas"
   },
   "rule": "modules/planets/hunts/daily-rows.md",
-  "data": "2026-12-30",
-  "left_out": [],
+  "data": "2026-12-31",
+  "left_out": [
+   {
+    "n": 8,
+    "why": "a new or changed row with nothing beside its new numbers to compare"
+   }
+  ],
   "leads": []
  }
 }

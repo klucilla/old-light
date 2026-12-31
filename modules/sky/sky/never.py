@@ -54,7 +54,7 @@ def cases(what: str) -> list[tuple[str, callable]]:
         return [(f"points/{i}", lambda i=i: job("points", **chance(i))) for i in range(1000)]
     if what == "dark":
         return [(f"dark/{i}", lambda i=i: job("dark", dark(i))) for i in range(200)]
-    names = [p.stem for p in sorted(PHOTOS.glob("*.jpg")) if not p.stem.startswith("sky") and "closed" not in p.stem]
+    names = [p.stem for p in sorted(PHOTOS.glob("*.jpg")) if not p.stem.startswith(("sky", "new")) and "closed" not in p.stem]
     return [(k, lambda k=k: job(k, gray((PHOTOS / f"{k}.jpg").read_bytes()))) for k in names]
 
 

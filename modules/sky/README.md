@@ -4,7 +4,7 @@ A person picks a photo of the sky, and their own phone finds which stars are in 
 
 This folder makes the light catalogs and holds the answer key. The program that finds the place is TypeScript, the same one that runs on the phone.
 
-State on 30 December 2026: the program finds the sky in `site/src/scenes/sky/`, and there is no page. The false alarm is still running: see "What came out" below.
+State on 31 December 2026: the program finds the sky in `site/src/scenes/sky/`, and the page is live at https://oldlight.refute.science/sky/. The run of the false alarm is over, and nothing got a place: see "What came out" below.
 
 ## The rule for "it fits"
 
@@ -210,7 +210,7 @@ Each free photo of the sky is also mirrored. It has to come out with the notice,
 
 ### What came out
 
-Up to 30 December 2026, with the program as it is in the commit `a160d0a`. The lines with less than the whole are still running.
+The run ended on 31 December 2026, with every case done. The files that find the points and the place, and the catalog, are the ones of the commit `a160d0a`: they did not change while it ran.
 
 | What | Tried | Got a place |
 | --- | --- | --- |
@@ -218,11 +218,13 @@ Up to 30 December 2026, with the program as it is in the commit `a160d0a`. The l
 | Photos of rain or snow | 6 of 6 | 0 |
 | Photos of blurred lights | 6 of 6 | 0 |
 | Dark photos with hot pixels, real | 4 of 4 | 0 |
-| Dark photos with hot pixels, invented | 13 of 200 | 0 |
-| Points by chance | 13 of 1,000 | 0 |
-| Scrambled catalog, over 13 photos | 13 of 1,300 | 0 |
+| Dark photos with hot pixels, invented | 200 of 200 | 0 |
+| Points by chance | 1,000 of 1,000 | 0 |
+| Scrambled catalog, over 13 photos | 1,300 of 1,300 | 0 |
 
 One of the photos had fewer than 12 points, and the search did not even start. The 7 photos kept closed are still closed.
+
+Every case is in [`never.csv`](tests/never.csv): how many points it had and how many places were tried. We ran 40 of them again, chosen by chance, and all 40 gave the same three answers: the same points, the same number of places tried and no place. **What zero does not say:** that a wrong place is impossible. With 1,000 sets of points and none accepted, the true rate can still be up to about 3 in 1,000, with 95% confidence. The 1,300 scrambled cases come from only 13 photos, and the real photos that are not of the sky are only 22, so they say less than their number seems to.
 
 **If the rule changes.** The change is written here with its reason. If it happens after a photo of the first table was opened, the photos kept closed are used, with new seeds, and new photos take their place.
 

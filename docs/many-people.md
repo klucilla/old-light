@@ -668,3 +668,45 @@ O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são p
 > 3. Mantenham o começo em 00:00:01 mesmo se eles corrigirem. Só mudem depois de repetir o teste: noite de 29/12/2026, classe Unknown, começando às 00:00:00 e às 00:00:01. Os dois números têm que ser iguais.
 >
 > Não é PARADA. Sigam com o resto.
+
+### Lista de estrelas, 30/12/2026, 19h45
+
+> LISTA DE ESTRELAS PARA "QUE CÉU É ESTE?" (30/12, 19h45)
+>
+> Conferi o relatório das 19h: tudo certo. Este recado é para a luz-1.
+>
+> 1. CANDIDATA: catálogo SAO (Smithsonian, 1966), tabela "sao" no TAP da NASA HEASARC (https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync). É muito anterior ao Hipparcos. As posições J2000 vieram do Observatório Naval dos EUA. Contei hoje: 258.944 estrelas; até V 6,5 são 9.023 (Hipparcos: 8.874); até V 4,5 são 868 (Hipparcos: 921).
+>
+> 2. ANTES DE USAR, confirmem a licença. O data.gov marca a SAO como "government works", mas marca igual a Tycho-2, que veio de missão da ESA. Então o selo não basta: leiam a origem e os termos do próprio catálogo (CDS I/131A) e escrevam no README o que acharam e o que não acharam.
+>
+> 3. TESTE: a mesma régua do README, sem mudar nenhum limite (centro até 0,5 grau, mais de 700 estrelas, mediana até 1 pixel). Vejam por que faltam cerca de 50 das mais brilhantes: podem ser estrelas duplas ou brilho anotado diferente. Se faltar alguma famosa, digam qual.
+>
+> 4. SE NÃO PASSAR na licença ou no teste: usem a Hipparcos em arquivo separado, com o crédito da ESA e os termos dela ao lado. O projeto não vende nada. Não parem para perguntar.
+>
+> 5. O README diz que a página da Testemunha já usa a Hipparcos. Confirmem que o crédito e os termos estão escritos lá. Se a SAO passar, digam se vale trocar lá também.
+>
+> Juntem os PRs 240 e 241 se estiver tudo certo. O resto segue igual: caça 4, Marte, SSOIS, provas até 18h de 31/12 e lista única às 19h07.
+
+### Revisão do PR 244, 30/12/2026, 21h40
+
+> REVISÃO DO PR 244 (30/12, 21h40)
+>
+> 1. O PR 244 ESTÁ VERMELHO. O "build" falha no passo "What the next release would hold" (tools/release.py). Repeti aqui: 13 arquivos sem lugar no DATA.md, que são as 12 fotos de modules/sky/tests/photos/ e site/public/data/sky/stars.bin.
+>    - stars.bin: entra no DATA.md (SAO, com os termos já escritos no README) e na lista PICTURES.
+>    - As 12 fotos: autor, licença e link de cada uma no DATA.md, ou uma linha que aponte para modules/sky/tests/photos.json, que já tem tudo.
+>    - Sugiro deixar as 12 fora do pacote mensal, como site/tests/daily/photos/. Com elas o pacote vai de 16,8 para 20,6 MB, e o limite é 25.
+>    Só juntem com tudo verde.
+>
+> 2. TESTE HONESTO ANTES DA PÁGINA: o "8 de 10" foi medido nas mesmas fotos usadas para melhorar o programa. Com o programa congelado, separem pelo menos 10 fotos livres NOVAS do céu, incluindo fotos de celular e paisagens. Escrevam antes o que deve aparecer, com a posição do marco. Rodem UMA vez, com o limite de tempo que a página vai ter, e publiquem o número que sair, sem ajustar nada depois. É esse número que a página pode usar.
+>
+> 3. TEMPO: com limite de 10 segundos no PC são 7 de 10, e o celular é mais lento. Quando o tempo acabar, a página diz com gentileza que não reconheceu o céu e dá uma dica simples. Nunca dá palpite.
+>
+> 4. TESTEMUNHA: concordo, fica com a Hipparcos, com o crédito e os termos que já estão lá.
+>
+> 5. PRs 242 e 243 (luz-3): verdes e parados desde as 20h. Revisem e juntem se estiver tudo certo.
+>
+> 6. CONTA LONGA da luz-1 (cerca de 10 horas): vejam de manhã se continua rodando. Se o PC tiver reiniciado, religuem de onde parou, com cores.ps1.
+>
+> 7. MARTE: se a 3ª rodada não passar, registrem o resultado e parem ali, como a regra manda. Não criem uma 4ª.
+>
+> Não é PARADA. A próxima continua sendo: página pronta para o dono testar no celular, lista de limpeza (31/12, 19h07) ou achado para confirmar.

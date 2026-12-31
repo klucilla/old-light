@@ -156,5 +156,58 @@
 "pool": 111,
 "none": 0,
 "ask": "How big can a star get?"
+},
+{
+"day": "2026-12-31",
+"star": {
+"vsx": 5287,
+"name": "DL CMa",
+"ra": 102.95238,
+"dec": -19.03828,
+"type": "M",
+"family": "mira",
+"max": 9.8,
+"min": 15.0,
+"period": 425.0,
+"oid": "ZTF18acvubey"
+},
+"change": {
+"last": {
+"mjd": 61402.443240699824,
+"band": "r",
+"mag": 12.497124,
+"err": 0.012714046,
+"photo": "3648443240115015000"
+},
+"old": {
+"mjd": 61393.240289399866,
+"band": "r",
+"mag": 12.660916,
+"err": 0.024112374,
+"photo": "3639240280115015000"
+},
+"step": -0.16379200000000083
+},
+"lit": {
+"plate": "a14404",
+"solution": 0,
+"jd": 2425953.570671,
+"limit": 17.24084,
+"mag": 14.249549,
+"series": "a",
+"size": 9.8244
+},
+"dim": {
+"plate": "a14669",
+"solution": 0,
+"jd": 2426084.228,
+"limit": 16.884386,
+"mag": null,
+"series": "a",
+"size": 0.0
+},
+"pool": 111,
+"none": 1,
+"ask": "Who painted this star red?"
 }
 ]

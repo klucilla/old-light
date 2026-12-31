@@ -248,7 +248,11 @@ One of the photos had fewer than 12 points, and the search did not even start. T
 
 **The example** is the sum of 7 photos of 32 seconds, taken with a phone on 21 April 2021. Their author allowed the sum, and only the sum, to be here. It was made with the help of AI. `sky/example.py` remakes it from its pixels as WebP and puts the names with the same program. It does not prove that the program works, because a sum shows more stars than one photo.
 
-**Not measured yet:** the time on a real phone.
+**Not measured yet: the time on a real phone.** What we have is from this PC, with its four processors shared with another long run:
+
+- The page opens in 0.4 to 1.0 seconds, and three free photos took 0.9 to 4.7 seconds from the choice to the names.
+- The browser can pretend to be a slow device, but it does not slow the worker, where the search is. So we ran the same worker file in the page itself, which it does slow. Asked for 4 and 6 times slower, it was really 2.1 and 2.3 times slower, by a fixed sum. There the same three photos took 1.5 to 3.9 seconds.
+- An estimate, not a measure: on a device 6 times slower than this PC, the 30 seconds of the page are worth 5 seconds here. Within 5 seconds, 15 of the 21 new photos were right and none was wrong.
 
 ## Sources
 

@@ -54,6 +54,7 @@
 .your-sky p{margin:12px 0 20px;font-size:clamp(18px,1.5vw,22px);color:#e5dcd6}
 .your-sky .pill{padding:12px 24px;border-radius:26px;font-size:18px;background:var(--white);color:var(--silver);border-color:var(--white)}
 .your-sky .pill:hover{background:#fff}
+.your-sky .tonight{display:block;width:fit-content;margin-top:14px;padding:10px 0;color:var(--white);font-size:18px;text-underline-offset:4px}
 .your-sky :focus-visible{outline-color:#aebcff}
 @media(min-width:760px){
  .your-sky{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:max(4vw,36px);align-items:center;padding-block:64px}

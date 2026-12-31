@@ -736,3 +736,25 @@ O que está entre colchetes foi tirado daqui, porque as fotos do gabarito são p
 > 5. Seguem: caça 4, conta longa da luz-1 e lista de limpeza em 31/12, 19h07.
 >
 > PARADA quando: a página estiver no ar, OU o resultado da pista 2 sair, OU a lista de limpeza estiver pronta.
+
+### Decisões de 31/12/2026, manhã
+
+> DECISÕES DO DONO (31/12, manhã)
+>
+> 1. "O CÉU DA SUA CIDADE" (PR 253): SIM, pode ir ao ar. O dono viu a tela. Depois confiram no site de verdade, em português e em inglês, e ponham um convite curto na página principal, sem encher a tela.
+>
+> 2. CAÇA 4: o corte 33 fica como resultado OFICIAL, como a regra manda. ANTES de abrir a janela de busca, escrevam e façam commit de uma segunda leitura:
+>    - Motivo: 16 dos 17 alarmes no corte 5 vêm de um lugar só (SN 2024gyr), ao lado de ZTF23aagkutf, já anunciado pela ZTF.
+>    - Regra nova, igual para as 247 e feita por programa, não à mão: sai da segunda leitura todo lugar com outro objeto já anunciado nos avisos da ZTF, a poucos segundos de arco e antes da janela de busca. Definam a distância e o prazo antes de consultar.
+>    - Recalculem o corte só com os lugares que ficarem, esperando menos de 1 alarme falso.
+>    - Abram a janela UMA vez. Publiquem as duas leituras, dizendo que a segunda foi escrita depois de conhecer o corte 33 e antes de ver a busca. Somem os alarmes falsos esperados das duas.
+>    - O que só aparecer na segunda é "pista", e passa pelos quatro testes antes de virar candidato.
+>
+>    Podem começar já: o PC está livre.
+>
+> 3. MARTE, PISTA 2: o dono vai olhar as seis fotos e escrever a frase dele. NÃO enviem nada. Não meçam mais nada. Conferi no arquivo da NASA: 4 fotos da CTX cobrem o lugar (as que vocês usaram) e nenhuma da HiRISE.
+>    Façam uma versão CURTA do texto 3 (Special Notes), com até 1.200 letras: posição, datas com e sem a mancha, as duas medidas e onde discordam, o uso de IA. A versão longa fica guardada.
+>
+> 4. LIMPEZA: lista única hoje, 19h07. Nada sai antes do sim do dono.
+>
+> PARADA quando: a caça 4 tiver resultado, OU a lista de limpeza estiver pronta, OU aparecer um achado para confirmar.

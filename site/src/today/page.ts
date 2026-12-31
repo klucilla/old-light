@@ -18,6 +18,8 @@ let sky: HTMLElement | undefined;
 const place = () => {
   if (sky && !sky.isConnected) main.insertBefore(sky, main.querySelector('.days'));
 };
+/** The home page sends people straight to it: `/today/#today-sky`. */
+const wanted = () => (location.hash === '#today-sky' ? sky : undefined);
 
 async function show(index: DailyIndex): Promise<void> {
   const [asked = '', what] = location.hash.slice(1).split('/');
@@ -30,7 +32,7 @@ async function show(index: DailyIndex): Promise<void> {
   place();
   initStories(main);
   initShare(main);
-  const to = what ? document.getElementById(`today-${what}`) : null;
+  const to = what ? document.getElementById(`today-${what}`) : wanted();
   if (to) to.scrollIntoView({ behavior: 'instant' });
   else scrollTo({ top: 0, behavior: 'instant' });
 }
@@ -49,6 +51,7 @@ try {
 try {
   sky = (await import('./city')).initCity();
   place();
+  wanted()?.scrollIntoView({ behavior: 'instant' });
 } catch {
   // Without it, the stories are still here
 }

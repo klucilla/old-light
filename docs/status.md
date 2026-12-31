@@ -23,7 +23,7 @@ Rules and contract in `docs/daily-search.md`. A program only gives leads: it nev
 | witness | On. Since 30 December 2026 it also has a queue: a place that stayed behind comes back until it is looked at or a reason is written. The first run of the robot closed the 37 places of 28 October in 3 minutes, with 0 leads: 32 without the star, 3 unclear, 2 without a usable photo. It was the same as on our computer | 0 in 2,937 empty places. With the queue, one a week at the very worst |
 | asteroids | On since 29 December 2026, 22:33 UTC. It measures a piece of "Adopt" only after five people answered. The proof with a known asteroid came out the same in two separate runs, on 29 December 2026: 35 photos downloaded again from the archive in each, 26.43 and 26.44 for the signal. The archive lists 36 and does not have one of them. The second measure has a job of its own, of up to two hours (`slow-search.yml`) | 1 in 1,000 |
 | stars | On. The first run of the robot looked at 7 stars in 9 minutes, with 0 leads, the same as on our computer. On 30 December 2026 it said "nothing new", and that was wrong: our question to Fink lost the start of every night. It was fixed on the same day, and the night of 29 December was searched again, with 0 leads. Since then the program compares the night that came with the count of Fink, and does not close a night that comes short | 0 in 667 ordinary stars. It gave back 14 of 17 known ones |
-| worlds | Off. Two rules were written, and both failed their own tests: the second found 9 of 22 published craters, and it needed 11 (`modules/worlds/hunts/daily-pairs-2.md`). The third and last try is on Mars, with the CTX camera, by the owner's order of 30 December 2026 | 0.7 to 1.1 a week, and the limit is 1. In the practice test of the first rule 3 of 10 leads were false, and of the second 2 of 6. The limit was 1 |
+| worlds | Off. Two rules were written, and both failed their own tests: the second found 9 of 22 published craters, and it needed 11 (`modules/worlds/hunts/daily-pairs-2.md`). The third and last try was on Mars, with the CTX camera, by the owner's order of 30 December 2026. It failed too: 43 of 120 known impacts, where it needed 60. There is no fourth try, by the owner's order of the same night | 0.7 to 1.1 a week, and the limit is 1. In the practice test of the first rule 3 of 10 leads were false, and of the second 2 of 6. The limit was 1 |
 
 ## The sources
 
@@ -31,7 +31,7 @@ What each project looks at, what it does not, and which sources it uses or lacks
 
 | Source | Project | State on 30 December 2026 |
 | --- | --- | --- |
-| Mars, CTX camera | worlds | Two of three rounds of tuning did not pass: 38 and 42 of 120 known impacts, where it needed 60. The third one is being measured, and it is the last: if it does not pass, the search stays off. The rule, the known impacts and the random places are in `modules/worlds/hunts/daily-mars.md`. The closed part was not opened |
+| Mars, CTX camera | worlds | Failed, and off (`modules/worlds/hunts/daily-mars.md`). Three rounds of tuning found 38, 42 and 43 of 120 known impacts, and it needed 60. The part kept closed for the final test was never opened. **What worked:** the photos open without an account, and 286 of 289 pieces line up. The right spot is in the list in 93 of the 120. One of the false alarms was not false: somebody else had already published that spot, in November 2026, as a [candidate new impact](https://paatai.github.io/papers/mars-new-impacts-catalogue.pdf), number 150. **What did not:** dark streaks on slopes, patches of dust and shadows in old craters score as high as an impact. And we met that catalogue only after the last round, when it had to be the first thing to look for |
 | APPLAUSE plates | stars | The rule and the program are ready (`modules/stars/hunts/2026-12-applause.md`). Their database has no free connection. One try every 30 minutes, from GitHub, until the end of 5 January 2027 |
 | TEPCat | planets | The server refuses every connection, from our computer and from GitHub. One try a day until 5 January 2027 |
 | NOIRLab, DECam | witness | After hunt 4 |
@@ -60,7 +60,7 @@ On 30 December 2026:
 
 ## A new page: "What sky is this?"
 
-By the order of the owner of 30 December 2026, with luz-1. The visitor picks a photo of the sky, and the device itself names the stars: the photo is not sent anywhere. The licences, the program and its answer key are ready (`modules/sky/README.md`), and there is no page yet. A test with 21 photos that the program never saw comes before the page, one time only, and its number is the one that the page may use. The page waits for the owner to try it on his phone before it goes live.
+By the order of the owner of 30 December 2026, with luz-1. The visitor picks a photo of the sky, and the device itself names the stars: the photo is not sent anywhere. The licences, the program and its answer key are ready (`modules/sky/README.md`), and so is the page, in a pull request. In a test with 21 photos that the program had never seen, one time only, it named the sky in 15 within the time that the page gives, none in a wrong place. That time was measured on a computer: how long a real phone takes is still to be measured, and the page gives no time until then. It waits for the owner to try it on his phone before it goes live.
 
 ## The week
 

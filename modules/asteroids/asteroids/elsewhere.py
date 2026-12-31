@@ -30,7 +30,7 @@ import numpy as np
 
 from . import ssois
 from .disk import disk
-from .ssois import AGENT, COLOUR, HUNTS, NOIRLAB, WORK, ask, kept, kept_part, mjd, path, slug
+from .ssois import AGENT, COLOUR, HUNTS, NOIRLAB, WORK, ask, kept, mjd, path, slug
 
 CUTS = WORK / "cuts"
 CEILING = 10e9  # bytes, of everything this test downloads

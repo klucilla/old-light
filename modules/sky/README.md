@@ -260,7 +260,9 @@ The program, the lists, the example and the letters go inside, 1.1 MB. This file
 
 **The example** is the sum of 7 photos of 32 seconds, taken with a phone on 21 April 2021. Their author allowed the sum, and only the sum, to be here. It was made with the help of AI. `sky/example.py` remakes it from its pixels as WebP and puts the names with the same program. It does not prove that the program works, because a sum shows more stars than one photo.
 
-**Not measured yet: the time on a real phone.** What we have is from this PC, with its four processors shared with another long run:
+**The invitation and the link.** The home page has one picture of the example with its names, one sentence and one button. The link to the page has a picture of its own. `node modules/sky/pictures.mjs` makes the two, in the two languages, with the same `draw.ts`, and shows only the best known names, because the pictures are small. The home page asks for its picture only when the person comes near it, about 75 kB, and before that it weighs 0.4 kB more than without the invitation.
+
+**On a real phone.** The page was tried on one, on 30 December 2026, from the single file, and it worked. **Not measured yet: the time there.** What we have is from this PC, with its four processors shared with another long run:
 
 - The page opens in 0.4 to 1.0 seconds, and three free photos took 0.9 to 4.7 seconds from the choice to the names.
 - The browser can pretend to be a slow device, but it does not slow the worker, where the search is. So we ran the same worker file in the page itself, which it does slow. Asked for 4 and 6 times slower, it was really 2.1 and 2.3 times slower, by a fixed sum. There the same three photos took 1.5 to 3.9 seconds.

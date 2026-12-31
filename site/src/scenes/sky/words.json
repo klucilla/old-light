@@ -77,11 +77,11 @@
     },
     "heic": {
       "title": { "en": "This browser cannot open this kind of photo", "pt": "Este navegador não abre este tipo de foto" },
-      "tip": { "en": "It is a HEIC, the format of the iPhone. Open this page on the iPhone itself, or send the photo to yourself as JPEG and choose that one.", "pt": "Ela é HEIC, o formato do iPhone. Abra esta página no próprio iPhone, ou mande a foto para você em JPEG e escolha essa." }
+      "tip": { "en": "The photo is a HEIC, the format of the iPhone. Open this page on the iPhone itself, or send the photo to yourself as JPEG and choose that one.", "pt": "A foto está em HEIC, o formato do iPhone. Abra esta página no próprio iPhone, ou mande a foto para você em JPEG e escolha essa." }
     },
     "not-photo": {
       "title": { "en": "We could not open this file", "pt": "Não conseguimos abrir este arquivo" },
-      "tip": { "en": "Choose a photo in JPEG, PNG or WebP. If it is very large, a smaller copy may open.", "pt": "Escolha uma foto em JPEG, PNG ou WebP. Se ela for muito grande, uma cópia menor pode abrir." }
+      "tip": { "en": "Choose a photo in JPEG, PNG or WebP. If the photo is very large, a smaller copy may open.", "pt": "Escolha uma foto em JPEG, PNG ou WebP. Se a foto for muito grande, uma cópia menor pode abrir." }
     },
     "lost": {
       "title": { "en": "The list of stars did not arrive", "pt": "A lista de estrelas não chegou" },

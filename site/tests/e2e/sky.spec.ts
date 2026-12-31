@@ -205,3 +205,41 @@ test('with reduced motion nothing moves, and the names are there', async ({ page
   await page.waitForTimeout(400);
   expect(await look()).toBe(first);
 });
+
+// One visit for each language: Chrome does not wait to show a picture that it already has in memory
+for (const [lang, sentence, stays] of [['pt', 'Sua foto do céu, com o nome das estrelas.', 'A foto não sai do seu aparelho.'], ['en', 'Your photo of the sky, with the names of the stars.', 'The photo never leaves your device.']] as const)
+  test(`the home page invites, with one picture that is asked for only when it is near, ${lang}`, async ({ page }) => {
+    const asked: string[] = [];
+    page.on('request', (r) => { if (/data\/sky\//.test(r.url())) asked.push(r.url().split('/').pop()!); });
+    await page.goto(`?lang=${lang}`);
+    await page.waitForSelector('.hero[data-ready="true"]');
+    expect(asked, 'the first screen does not wait for it').toEqual([]);
+    const box = page.locator('#your-sky'), size = page.viewportSize()!;
+    expect((await box.boundingBox())!.y, 'below the first screen').toBeGreaterThan(size.height);
+    await box.scrollIntoViewIfNeeded();
+    const picture = box.locator('img:visible');
+    await expect(picture).toHaveCount(1);
+    await expect.poll(() => picture.evaluate((e: HTMLImageElement) => e.complete && e.naturalWidth)).toBe(900);
+    expect(asked, 'and only in one language').toEqual([`invite.${lang}.webp`]);
+    await expect(box.locator('h2')).toHaveText(sentence, { useInnerText: true });
+    await expect(box.locator('p')).toHaveText(stays, { useInnerText: true });
+    const tops = await page.evaluate(() => ['.hero', '#today', '#your-sky', '#projects', '#help'].map((s) => document.querySelector(s)!.getBoundingClientRect().top));
+    expect(tops).toEqual([...tops].sort((a, b) => a - b));
+    await page.locator('#your-sky .pill').click();
+    await expect(page).toHaveURL(/\/sky\/$/);
+  });
+
+test('a link to the page shows its own picture, title and words', async ({ request }, info) => {
+  test.skip(info.project.name === 'phone', 'same file on both');
+  const html = await (await request.get('sky/')).text(), tag = (name: string) => [...html.matchAll(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`, 'g'))].map((m) => m[1]);
+  expect(tag('og:title')).toEqual(['Que céu é este?']);
+  expect(tag('og:description')[0]).toContain('A foto não sai do seu aparelho.');
+  expect(tag('og:image')).toEqual(['https://oldlight.refute.science/data/sky/link.pt.jpg']);
+  expect(tag('twitter:image')).toEqual(tag('og:image'));
+  for (const lang of ['pt', 'en']) {
+    const file = await (await request.get(`data/sky/link.${lang}.jpg`)).body();
+    expect(file.length, 'WhatsApp shows no heavy picture').toBeLessThan(300_000);
+    const at = file.indexOf(Buffer.from([0xff, 0xc2])); // the size stands in the frame of a progressive JPEG
+    expect([file.readUInt16BE(at + 7), file.readUInt16BE(at + 5)]).toEqual([1200, 630]);
+  }
+});

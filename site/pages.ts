@@ -318,6 +318,9 @@ ${onwardHtml({ en: 'And what have we found by looking again?', pt: 'E o que já 
 ${footHtml(pageLink('/today/', 'today', { en: 'What is new in the sky today? See it here:', pt: 'O que há de novo no céu hoje? Veja aqui:' }))}`;
 
 /** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
+const skyPage = () => `${topBar()}
+<main class="sky"></main>
+${footHtml(pageLink('/sky/', 'sky', { en: 'What sky is this? Choose a photo and see the names of the stars:', pt: 'Que céu é este? Escolha uma foto e veja o nome das estrelas:' }))}`;
 const adoptPage = () => `${topBar()}
 <main class="adopt"></main>
 ${footHtml(pageLink('/adopt/', 'adopt', { en: 'Do you see a dot in the circle? Help to find an asteroid:', pt: 'Você vê um ponto no círculo? Ajude a achar um asteroide:' }))}`;
@@ -397,6 +400,10 @@ export function pages(): Plugin {
         const place = (about: About, body: string) =>
           html.replace('<!--head-->', () => head(about)).replace('<!--body-->', () => BODY[0] + body.replace(/href="\/(?!\/)/g, `href="${base}`) + BODY[1]);
         const dir = basename(dirname(filename));
+        if (dir === 'sky') {
+          const words = JSON.parse(read('src/scenes/sky/words.json')) as { title: Text; description: Text };
+          return place({ ...words, path: '/sky/' }, skyPage());
+        }
         if (dir === 'adopt') {
           const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
           return place({ ...words, path: '/adopt/', image: linkImage('page-adopt') }, adoptPage());

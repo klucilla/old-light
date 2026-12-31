@@ -238,7 +238,19 @@ One of the photos had fewer than 12 points, and the search did not even start. T
 | `planets.ts` | Where the planets and the Moon are on a date |
 | `draw.ts` | The names over the photo, the same on the screen and in the picture that is saved |
 
-**The photo is not sent.** `site/tests/e2e/sky.spec.ts` puts in a photo with a place, a date, a name of a phone and a name of a file, and reads everything that leaves: every request has to be a plain GET of a file of the site, with no body and nothing after the address. The page also carries a rule for the browser that forbids it to talk to any other site. The picture that is saved is read byte by byte: no EXIF, GPS, XMP or comment, and none of those words.
+**The photo is not sent.** `site/tests/e2e/sky.spec.ts` puts in a photo that we filled with invented secrets: a place, a date, a name of a phone, a comment and a name of a file. It reads everything that leaves, from the choice to after the button that saves. Every request has to be a plain GET of a file of the site, with no body and nothing after the address, and the program may not hold any other way to send. The picture that is saved is read byte by byte: no EXIF, GPS, XMP or comment, and none of those words. We broke the page on purpose, one thing at a time, to see the test fail. It failed for a photo sent by the worker, a question to another address, a socket, a photo sent by the page without the rule below, a beacon, a date inside the address of an image, and a saved picture that kept the hidden parts.
+
+The page also carries a rule for the browser, which forbids it to talk to other sites. With the rule in place, the photo that the broken page tried to send did not leave. The rule does not reach the worker, which is where the sums are: there, what protects the photo is the test.
+
+**In one file.** To try the page on a phone without a server:
+
+```powershell
+cd site
+npm run build
+node ../modules/sky/onefile.mjs C:/some/folder/que-ceu-e-este.html
+```
+
+The program, the lists, the example and the letters go inside, 1.1 MB. This file forbids every address, for the worker too. We tried seven ways to leave it, to a server that answered, and none got there. From a page with no rule, all seven did. The links of the bar go to the site.
 
 **The time.** The search has 30 seconds. When they are over, the page says that it did not recognize the sky and gives one tip. The only time that the page shows is the one that it has just measured on that device, in "How do we know?".
 

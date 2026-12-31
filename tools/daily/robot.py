@@ -303,7 +303,7 @@ def note_why(state: Path, project: str, r: dict) -> None:
     said = "`" + re.sub(r"\s+", " ", told or "no reason was given").replace("`", "'") + "`"  # the words of a site stay words, and never a link
     if file.is_file() and said in file.read_text(encoding="utf-8").splitlines():
         return
-    what = ("There was nothing to search, so there is no table. It is not a failure.", "Não havia o que procurar, então não há tabela. Não é defeito.") if r["code"] == NOTHING_NEW else \
+    what = ("The program ended well and says that there was nothing to search, so there is no table.", "O programa terminou bem e diz que não havia o que procurar. Por isso não há tabela.") if r["code"] == NOTHING_NEW else \
         ("The search did not work. The robot tries again in its next run of the day.", "A busca não funcionou. O robô tenta de novo na próxima rodada do dia.")
     file.parent.mkdir(parents=True, exist_ok=True)
     file.write_text("\n".join([f"# {project}, {r['day']}", "", *(f"{w}\n" for w in what), "In its own words / Nas palavras do programa:", "", said, "", f"First said at / Dito pela primeira vez às {r['at'][11:16]} UTC.", ""]), encoding="utf-8", newline="\n")

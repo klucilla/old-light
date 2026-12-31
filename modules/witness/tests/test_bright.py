@@ -123,3 +123,79 @@ def test_the_pieces_cover_everybody_and_a_stuck_one_does_not_stop_the_others(mon
     for n in range(3):
         bright.piece("control", n)
     assert names == [str(n) for n in range(2 * bright.PIECE + 1)]
+
+
+def star(**other) -> dict:
+    return {"name": "2024a", "ztf_name": "ZTF24own", "ra": 10.0, "dec": 60.0, "mjd0": 60400.0} | other
+
+
+def alert(oid: str, first: float | None, north: float = 0.0, east: float = 0.0) -> dict:
+    """An object `north` and `east` arcseconds from the place in the list."""
+    return {"oid": oid, "meanra": (10 + east / 3600 / 0.5) % 360, "meandec": 60 + north / 3600} | ({} if first is None else {"firstmjd": first})
+
+
+def test_the_second_reading_leaves_out_a_place_with_another_object_from_before():
+    ask = lambda *a: [(f["other"], f["before_the_window"]) for f in bright.beside(star(), {"items": a})]
+    assert ask(alert("ZTF23old", 60369.9, 2.9)) == [("ZTF23old", "yes")]
+    assert ask(alert("ZTF23old", 60370.0, 2.9)) == [("ZTF23old", "no")]  # the hunt window is open: it can be the supernova
+    assert ask(alert("ZTF23old", 60000, east=2.9)) == [("ZTF23old", "yes")]
+    assert not ask(alert("ZTF23far", 60000, 3.1)) and not ask(alert("ZTF23far", 60000, east=3.1))
+    assert not ask(alert("ZTF24own", None))  # the date of the supernova itself is not even read
+    assert not ask()
+    with pytest.raises(SystemExit):
+        bright.beside(star(), {"items": [], "has_next": True})
+
+
+def test_no_date_is_written(monkeypatch, tmp_path):
+    monkeypatch.setattr(hunt3, "supernovas", lambda: [star(), star(name="2024b")])
+    monkeypatch.setattr(hunt, "CACHE", tmp_path)
+    (tmp_path / "alerts-2024a.json").write_text(json.dumps({"items": [alert("ZTF24own", 60399.123), alert("ZTF23old", 60001.456, 1), alert("ZTF24new", 60401.789, 2)]}))
+    (tmp_path / "alerts-2024b.json").write_text(json.dumps({"items": [alert("ZTF24own", 60399.123)]}))
+    table = bright.places()
+    assert [(r["name"], r["second_reading"], r["other"]) for r in table] == [("2024a", "out", "ZTF23old"), ("2024a", "out", "ZTF24new"), ("2024b", "in", "")]
+    assert bright.left_out(table) == {"2024a"}
+    assert not any(d in json.dumps(table) for d in ("60399", "60001", "60401"))
+
+
+def test_what_only_the_second_reading_shows_is_a_lead():
+    assert [bright.outcome("nothing", v) for v in ("seen", "lead", "nothing", "not in this reading")] == ["lead", "lead", "nothing", "nothing"]
+    assert [bright.outcome(v, "seen") for v in ("seen", "lead", "not checked", "no photo")] == ["seen", "lead", "not checked", "lead"]
+    assert bright.outcome("seen", "not in this reading") == "seen"
+
+
+@pytest.mark.parametrize("step", [["search"], ["piece", "search", "0"], ["again", "search"], ["judge"]])
+def test_the_window_stays_shut_without_the_two_cuts(monkeypatch, step):
+    asked = []
+
+    def committed(*paths):
+        asked.extend(paths)
+        raise SystemExit("not in a commit yet")
+
+    monkeypatch.setattr(hunt3, "committed", committed)
+    monkeypatch.setattr(bright, "cut_short", set)
+    for door in ("measure", "piece"):
+        monkeypatch.setattr(bright, door, lambda *a: pytest.fail("it opened"))
+    monkeypatch.setattr(hunt3, "second_look", lambda *a: pytest.fail("it opened"))
+    monkeypatch.setattr(hunt3, "twice", lambda *a: pytest.fail("it opened"))
+    with pytest.raises(SystemExit, match="commit"):
+        bright.main(step)
+    assert {hunt3.RULE, hunt3.LIST, hunt3.CUT, bright.PLACES, bright.SECOND_CUT} <= set(asked)
+
+
+def test_the_second_cut_uses_only_the_places_that_are_left(monkeypatch, tmp_path):
+    monkeypatch.setattr(hunt3, "CUT", tmp_path / "cut.json")
+    hunt3.CUT.write_text('{"expected_false_hits": 0.96}')
+    monkeypatch.setattr(bright, "PLACES", tmp_path / "places.csv")
+    monkeypatch.setattr(bright, "SECOND_CUT", tmp_path / "second.json")
+    monkeypatch.setattr(bright, "places", lambda: [{"name": n, "second_reading": r} for n, r in (("a", "out"), ("b", "in"), ("c", "in"))])
+    monkeypatch.setattr(hunt3, "supernovas", lambda: [{"name": n, "ra": 1.0, "dec": 1.0, "mjd0": 1.0} for n in "abc"])
+    monkeypatch.setattr(hunt, "read", lambda path: [])
+    monkeypatch.setattr(hunt3, "missing", lambda targets, windows: [])
+    monkeypatch.setattr(hunt, "position", lambda *a: (1.0, 1.0))
+    monkeypatch.setattr(hunt, "photos", lambda *a: [{}, {}])
+    names = []
+    monkeypatch.setattr(hunt3, "alarms", lambda rows, left, size: names.extend(left) or {"cut": 6.0, "expected_false_hits": 0.5})
+    bright.second_cut()
+    answer = json.loads(bright.SECOND_CUT.read_text())
+    assert names == ["b", "c"] and answer["left_out"] == ["a"] and answer["cut"] == 6.0
+    assert answer["expected_false_hits_of_both_readings"] == 1.46 and hunt3.CUT.read_text() == '{"expected_false_hits": 0.96}'

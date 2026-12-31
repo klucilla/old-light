@@ -54,6 +54,43 @@ The list of hunt 3 took types that begin with "SN" and names that begin with "SN
 - The cut gets its own commit before the hunt window is opened, and the program refuses to open it before that. We keep whatever comes out, even if the search gets nearly blind.
 - The less than 1 is for this hunt alone. It adds to the 0.81 of hunt 3. If the supernovas with a fainter peak are searched one day, that is another hunt, with its own cut.
 
+## The second reading, written after the cut of 33 and before the search
+
+Written on 31 December 2026, by a decision of the owner of the project. **When we wrote it, we knew that the cut was 33. No photo of the hunt window had been asked for.**
+
+**The cut of 33 stays the official result**, as the rule above says. The second reading does not replace it. Both are published, whatever they show.
+
+**The new rule, the same for all 247 supernovas, applied by the program and not by hand:**
+
+1. A place leaves the second reading if another object of the ZTF alerts is within **3 arcseconds** of the position in our list, and its first alert is from **before the hunt window opens**, 30 days before T0. 3 arcseconds is the radius of the rule of the position and of the search for the peak.
+2. "Another object" means a ZTF name that is not the name of the supernova in our list. An object that ZTF announced later than that date takes nobody out, because it can be a second name of the supernova itself.
+3. The restless spots of window B stay out, as before.
+4. The cut is calculated again with the places that are left, with the same formula: it starts at 5 and goes up in steps of 0.5 until less than 1 false hit is expected.
+5. The measurements are the same in both readings: same photos, same positions, same signals. Only who is in and the cut change.
+6. **The hunt window is opened once**, for both readings, after both cuts are in a commit. The program refuses before that.
+7. **What only the second reading shows is a "lead"**, even where the rule of hunt 3 would say "seen". It passes the four tests before anybody calls it a candidate.
+
+The program compares the dates of the alerts and does not show them. It writes the names, the distances, and "yes" or "no".
+
+**Limits.**
+
+- The position is the median of the alerts within 3 arcseconds, and it can fall between two objects, or away from the supernova. We found this after the control was measured, and it does not change here. Some of these places are in the second reading too. There the search can miss light, with any cut.
+- **The false hits expected in the two readings are added.** The sum is an upper limit, because the photos are the same. It also adds to the 0.81 of hunt 3.
+- This reading was chosen after we saw the control. That is why it is not the official one.
+
+The places are in [bright-supernovas-second-places.csv](bright-supernovas-second-places.csv) and the cut in [bright-supernovas-second-cut.json](bright-supernovas-second-cut.json). Each gets its commit before the search.
+
+## Why the reading was added, and what was already known then
+
+**Why.** At a cut of 5 there are 17 false alarms in C, and 16 of them are at one place: SN 2024gyr, beside ZTF23aagkutf, an object that ZTF had announced in its own alerts in 2023. One known light sets the cut for the other supernovas. At 33, the search sees 25% of the stars of magnitude 19.
+
+**What we knew when we wrote the second reading.**
+
+- Which objects ZTF announced within 3 arcseconds of each of the 247 places. Their names carry the year.
+- That without SN 2024gyr, and with nothing else changed, the cut would be 5, with 0.96 false hits expected. We had not calculated it with this rule.
+- That the 17th alarm is at SN 2022eui. By the letter of item 2 it stays in, because its only object has the name in our list, even if that name is from 2018. Its alarm counts. SN 2022eui and SN 2024fjp are measured away from their place in the list, 1.24 and 0.59 arcseconds.
+- For SN 2024gyr, the session that runs this hunt also saw the dates of the first and last ZTF alerts of the supernova itself, on 31 December 2026, after the cut of 33 was calculated. The hunt is not supposed to see them. If SN 2024gyr gives any signal, another session judges it.
+
 ## The run
 
 - One connection to IRSA. The daily robot of this module has the other.

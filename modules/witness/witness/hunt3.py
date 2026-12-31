@@ -350,20 +350,23 @@ def alarms(rows: list[dict], names: list[str], size: dict[str, int]) -> dict:
             "supernovas": len(names), "restless_spots": restless}
 
 
-def choose_cut() -> None:
+def choose_cut(out: frozenset[str] = frozenset(), path: Path | None = None) -> dict:
+    """`out` are supernovas that stay out of this calculation, for the second reading of hunt 4."""
     if any(r["window"] == "hunt" for r in hunt.read(PHOTOS)):
         raise SystemExit("The hunt window is already open. The cut had to come first")
     separate(hunt.read(PHOTOS), hunt.read(AGAIN))
     unsure = hopeless(hunt.read(PHOTOS), hunt.read(AGAIN))
-    targets = [s for s in supernovas() if s["name"] not in unsure]
+    searched = [s for s in supernovas() if s["name"] not in out]
+    targets = [s for s in searched if s["name"] not in unsure]
     if lacking := missing(targets, CONTROL):
         raise SystemExit(f"The control is not complete: {lacking}")
     size = {s["name"]: len(hunt.photos(s["name"], *hunt.position(s["name"], s["ra"], s["dec"]), s["mjd0"], "hunt")) for s in targets}
     names = [s["name"] for s in targets]
     good, _ = settle(hunt.read(PHOTOS), hunt.read(AGAIN))
-    answer = alarms(hunt.signals([r for r in good if r["name"] in size]), names, size) | {"not_checked": sorted(unsure & {s["name"] for s in supernovas()})}
-    CUT.write_text(json.dumps(answer, indent=1) + "\n", encoding="utf8", newline="\n")
+    answer = alarms(hunt.signals([r for r in good if r["name"] in size]), names, size) | {"not_checked": sorted(unsure & {s["name"] for s in searched})}
+    (path or CUT).write_text(json.dumps(answer, indent=1) + "\n", encoding="utf8", newline="\n")
     print(answer)
+    return answer
 
 
 def write(path: Path, table: list[dict]) -> None:

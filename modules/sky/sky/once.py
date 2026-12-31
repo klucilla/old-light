@@ -1,6 +1,6 @@
 """The test with new photos, one time (README, "New photos, one time"). The originals go in cache/photos/new-NN.jpg.
 
-`python -m sky.once <name>...` looks at those photos to the end of the search, writes one line for each in cache/once.jsonl, and refuses a photo that already has one.
+`python -m sky.once <name>...` looks at those photos to the end of the search, writes one line for each in tests/once.jsonl, and refuses a photo that already has one.
 `python -m sky.once` counts.
 """
 import hashlib
@@ -13,7 +13,7 @@ from .look import gray, job, look
 
 HERE = Path(__file__).resolve().parents[1]
 KEY = HERE / "tests" / "new-photos.json"
-OUT = HERE / "cache" / "once.jsonl"
+OUT = HERE / "tests" / "once.jsonl"
 NEAR = 0.02  # of the longest side
 SECONDS = (5, 10, math.inf)
 

@@ -46,7 +46,7 @@ def votable(raw: bytes) -> list[dict]:
                 n = struct.unpack_from(">i", data, at)[0]
                 row[name], at = data[at + 4:at + 4 + n].decode("latin1"), at + 4 + n
             else:
-                code, size = {"double": ("d", 8), "short": ("h", 2), "int": ("i", 4)}[kind]
+                code, size = {"double": ("d", 8), "float": ("f", 4), "short": ("h", 2), "int": ("i", 4)}[kind]
                 row[name], at = struct.unpack_from(">" + code, data, at)[0], at + size
         rows.append(row)
     return rows

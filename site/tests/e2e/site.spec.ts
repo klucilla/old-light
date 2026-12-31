@@ -122,7 +122,7 @@ test('the home page goes in order: what this is, the news, the projects, how to 
 /** Everything a person can press or read in the bar, from left to right. */
 const bar = (page: Page) => page.locator('.top').evaluate((nav) => [...nav.children].map((e) => e.getBoundingClientRect()).filter((r) => r.width).map((r) => ({ left: r.left, right: r.right, top: r.top, height: r.height })));
 
-const EVERY = [...PAGES, 'today/', 'findings/', 'adopt/', '404.html'];
+const EVERY = [...PAGES, 'today/', 'findings/', 'adopt/', 'sky/', '404.html'];
 for (const path of EVERY)
   test(`${path || 'home'} has the bar, and it fits the narrowest phone`, async ({ page }, info) => {
     const phone = info.project.name === 'phone';

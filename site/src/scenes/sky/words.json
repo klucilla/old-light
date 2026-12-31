@@ -1,0 +1,91 @@
+{
+  "title": { "en": "What sky is this? | Old Light", "pt": "Que céu é este? | Old Light" },
+  "description": {
+    "en": "Choose a photo of the sky and see the names of the stars. The photo never leaves your device.",
+    "pt": "Escolha uma foto do céu e veja o nome das estrelas. A foto não sai do seu aparelho."
+  },
+  "story": [
+    {
+      "en": "The page looks for the points of light in the photo and measures the triangles that they make. Then it looks for the same triangles in a list of almost 39,000 stars. When enough stars fall in their places, it knows where the photo points, and writes the names.",
+      "pt": "A página procura os pontos de luz da foto e mede os triângulos que eles formam. Depois procura os mesmos triângulos em uma lista de quase 39 mil estrelas. Quando estrelas suficientes caem no lugar certo, ela sabe para onde a foto aponta e escreve os nomes."
+    },
+    {
+      "en": "Only half of the stars choose the place. The other half check it. If the check could pass by luck, the page says that it did not recognize the sky. It never gives a guess.",
+      "pt": "Só metade das estrelas escolhe o lugar. A outra metade confere. Se a conferência pudesse dar certo por sorte, a página diz que não reconheceu o céu. Ela nunca dá um palpite."
+    }
+  ],
+  "private": [
+    {
+      "en": "The photo is opened and read by your own device. No photo, date or place is sent, to us or to anybody. The page downloads the list of stars, and nothing goes back. A test checks this on every new version.",
+      "pt": "A foto é aberta e lida pelo seu próprio aparelho. Nenhuma foto, data ou lugar é enviado, nem para nós nem para ninguém. A página baixa a lista de estrelas, e nada volta. Um teste confere isso em cada versão nova."
+    },
+    {
+      "en": "The picture that you save is drawn again from the start. It does not carry the place, the date, the phone or the name of the file.",
+      "pt": "A imagem que você salva é desenhada de novo, do zero. Ela não leva o lugar, a data, o celular nem o nome do arquivo."
+    }
+  ],
+  "test": [
+    {
+      "en": "We tested it one time with 21 new photos, of 21 authors. The page recognized 15 in the time that it allows, and none in a wrong place. For the other 6 it said that it could not. That time was measured on a computer and converted to a phone. A real phone is still to be measured.",
+      "pt": "Testamos uma vez com 21 fotos novas, de 21 autores. A página reconheceu 15 no tempo que ela dá, e nenhuma no lugar errado. Nas outras 6, disse que não conseguiu. Esse tempo foi medido em um computador e convertido para um celular. Falta medir em um celular de verdade."
+    },
+    {
+      "en": "We also gave the page 22 photos with no stars to find, such as city lights, rain and blurred lamps. It accepted none.",
+      "pt": "Também demos à página 22 fotos sem estrelas para achar, como luzes de cidade, chuva e lâmpadas borradas. Ela não aceitou nenhuma."
+    }
+  ],
+  "example": [
+    {
+      "en": "The example is the sum of 7 photos of 32 seconds, taken with a phone on 21 April 2021. The sum was made with the help of AI, and the names were put by this page.",
+      "pt": "O exemplo é a soma de 7 fotos de 32 segundos, tiradas com um celular em 21 de abril de 2021. A soma foi feita com a ajuda de IA, e os nomes foram postos por esta página."
+    },
+    {
+      "en": "It shows what the page does, but it does not prove that the program works: adding photos makes the stars easier to find. One photo of yours will show fewer.",
+      "pt": "Ele mostra o que a página faz, mas não prova que o programa acerta: somar fotos deixa as estrelas mais fáceis de achar. Uma foto só, como a sua, vai mostrar menos."
+    }
+  ],
+  "limits": [
+    { "en": "Star trails, telescopes, fisheyes and very wide panoramas do not work.", "pt": "Rastros de estrelas, telescópios, lentes olho de peixe e panoramas muito abertos não funcionam." },
+    { "en": "The number of stars is a count of our list, down to what the eye sees in a very dark place. The photo may have more.", "pt": "O número de estrelas é uma contagem da nossa lista, até onde o olho alcança em um lugar bem escuro. A foto pode ter mais." },
+    { "en": "The planets and the Moon depend on the date. If the clock of the camera was wrong, they come out in the wrong place. The Moon also moves its own width every hour and changes with where you were, so its ring is wide.", "pt": "Os planetas e a Lua dependem da data. Se o relógio da câmera estava errado, eles saem no lugar errado. A Lua também anda a própria largura a cada hora e muda com o lugar onde você estava, então o círculo dela é largo." },
+    { "en": "When the photo does not say its time zone, we use the one of this device.", "pt": "Quando a foto não diz o fuso horário, usamos o deste aparelho." },
+    { "en": "For stars that exploded, we know the day they were found and how bright they got. We do not know how bright they were on your night.", "pt": "Das estrelas que explodiram, sabemos o dia em que foram achadas e o brilho máximo. Não sabemos o brilho na sua noite." },
+    { "en": "The list of novae starts in 2008, and the one of supernovae ends in December 2020.", "pt": "A lista de novas começa em 2008, e a de supernovas termina em dezembro de 2020." }
+  ],
+  "sources": [
+    { "url": "https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html", "label": { "en": "Stars: SAO Star Catalog, Smithsonian, by NASA's HEASARC", "pt": "Estrelas: SAO Star Catalog, Smithsonian, pelo HEASARC da NASA" } },
+    { "url": "https://exopla.net/star-names/modern-iau-star-names/", "label": { "en": "Names of the stars: IAU Catalog of Star Names", "pt": "Nomes das estrelas: catálogo da União Astronômica Internacional" } },
+    { "url": "https://github.com/ofrohn/d3-celestial", "label": { "en": "Figures of the constellations: d3-celestial, by Olaf Frohn", "pt": "Figuras das constelações: d3-celestial, de Olaf Frohn" } },
+    { "url": "https://heasarc.gsfc.nasa.gov/W3Browse/general-catalog/messier.html", "label": { "en": "Clusters and nebulae: Messier table, by NASA's HEASARC, and Wikidata", "pt": "Aglomerados e nebulosas: tabela Messier, do HEASARC da NASA, e Wikidata" } },
+    { "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html", "label": { "en": "Planets: approximate positions, by NASA/JPL", "pt": "Planetas: posições aproximadas, da NASA/JPL" } },
+    { "url": "https://asd.gsfc.nasa.gov/Koji.Mukai/novae/novae.html", "label": { "en": "Novae: Koji's List of Recent Galactic Novae, NASA/GSFC", "pt": "Novas: Koji's List of Recent Galactic Novae, NASA/GSFC" } },
+    { "url": "https://github.com/astrocatalogs/supernovae", "label": { "en": "Supernovae: Open Supernova Catalog", "pt": "Supernovas: Open Supernova Catalog" } },
+    { "url": "https://github.com/klucilla/old-light/blob/main/modules/sky/README.md", "label": { "en": "The tests, photo by photo, and the terms of each list", "pt": "Os testes, foto por foto, e os termos de cada lista" } }
+  ],
+  "sorry": {
+    "few": {
+      "title": { "en": "We could hardly see any stars in this photo", "pt": "Quase não vimos estrelas nesta foto" },
+      "tip": { "en": "Try the night mode, with the phone leaning on something still, far from lamps.", "pt": "Tente o modo noturno, com o celular apoiado em algo firme, longe de lâmpadas." }
+    },
+    "time": {
+      "title": { "en": "We did not recognize this sky", "pt": "Não reconhecemos este céu" },
+      "tip": { "en": "Try a photo with more sky and less ground, with no zoom.", "pt": "Tente uma foto com mais céu e menos chão, sem zoom." }
+    },
+    "fit": {
+      "title": { "en": "We did not recognize this sky", "pt": "Não reconhecemos este céu" },
+      "tip": { "en": "Try a photo with sharp stars, more sky and less ground. Clouds, lamps and shaking make it hard.", "pt": "Tente uma foto com estrelas nítidas, mais céu e menos chão. Nuvens, lâmpadas e tremido atrapalham." }
+    },
+    "heic": {
+      "title": { "en": "This browser cannot open this kind of photo", "pt": "Este navegador não abre este tipo de foto" },
+      "tip": { "en": "The photo is a HEIC, the format of the iPhone. Open this page on the iPhone itself, or send the photo to yourself as JPEG and choose that one.", "pt": "A foto está em HEIC, o formato do iPhone. Abra esta página no próprio iPhone, ou mande a foto para você em JPEG e escolha essa." }
+    },
+    "not-photo": {
+      "title": { "en": "We could not open this file", "pt": "Não conseguimos abrir este arquivo" },
+      "tip": { "en": "Choose a photo in JPEG, PNG or WebP. If the photo is very large, a smaller copy may open.", "pt": "Escolha uma foto em JPEG, PNG ou WebP. Se a foto for muito grande, uma cópia menor pode abrir." }
+    },
+    "lost": {
+      "title": { "en": "The list of stars did not arrive", "pt": "A lista de estrelas não chegou" },
+      "tip": { "en": "Check your connection and choose the photo again.", "pt": "Confira a internet e escolha a foto de novo." }
+    }
+  }
+}

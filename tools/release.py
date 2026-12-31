@@ -19,7 +19,7 @@ import zenodo
 
 ROOT = Path(__file__).parents[1]
 LIMIT = 25_000_000  # bytes
-OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "modules/sky/tests/photos/", "site/stills/", "site/public/data/findings/", "docs/media/")
+OUT = ("site/public/data/adopt/", "site/public/data/witness/sky.json", "site/public/today/", "site/tests/daily/photos/", "modules/sky/tests/photos/", "site/public/data/sky/example.webp", "site/public/data/sky/invite.", "site/public/data/sky/link.", "site/stills/", "site/public/data/findings/", "docs/media/")
 PICTURE = re.compile(r"\.(webp|png|jpe?g|gif|avif|bin|fits)$", re.I)
 # the only places where a picture may be, and whose they are in DATA.md
 PICTURES = ("site/public/data/asteroids/", "site/public/data/sky/stars.bin", "site/public/data/worlds/", "modules/worlds/tests/photos/", "modules/worlds/daily/", "modules/worlds/hunts/", "site/public/og.en.jpg", "site/public/og.pt.jpg")

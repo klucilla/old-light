@@ -61,6 +61,15 @@ const topBar = (home = false, today = '/today/') => `<nav class="top"><a class="
   <a href="${today}">${both({ en: 'Today', pt: 'Hoje' })}</a><a href="/findings/">${both({ en: 'Findings', pt: 'Achados' })}</a><a class="wide" href="${home ? '' : '/'}#projects">${both({ en: 'Projects', pt: 'Projetos' })}</a><a class="join" href="${home ? '' : '/'}#help">${both({ en: 'Help', pt: 'Ajudar' })}</a>
   <button class="lang" type="button" data-action="lang"><span data-l="en" lang="pt-BR">PT<span class="vh"> Português</span></span><span data-l="pt" lang="en">EN<span class="vh"> English</span></span></button></nav>`;
 
+/** The way into "What sky is this?", between the news and what we have found. The two pictures come from modules/sky/pictures.mjs, and only the one in the language of the reader is asked for, when the page gets near it (home.ts). */
+const SKY_LINK = '/data/sky/link.*.jpg';
+const skyPicture = (lang: 'en' | 'pt', tag: string, alt: string) => `<span data-l="${lang}" lang="${tag}"><img data-src="/data/sky/invite.${lang}.webp" width="900" height="600" alt="${alt}" loading="lazy" decoding="async"></span>`;
+const skyHtml = (): string => `<section class="your-sky" id="your-sky">
+  <a class="named" href="/sky/">${skyPicture('en', 'en', 'A photo of the sky with the names of the stars: Antares, Shaula, Scorpius')}${skyPicture('pt', 'pt-BR', 'Uma foto do céu com o nome das estrelas: Antares, Shaula, Escorpião')}</a>
+  <div><h2>${both({ en: 'Your photo of the sky, with the names of the stars.', pt: 'Sua foto do céu, com o nome das estrelas.' })}</h2><p>${both({ en: 'The photo never leaves your device.', pt: 'A foto não sai do seu aparelho.' })}</p><a class="pill main" href="/sky/">${both({ en: 'Try it with a photo', pt: 'Experimentar com uma foto' })}</a></div>
+</section>
+`;
+
 /** What a page says about itself: to a search engine, and to the app that shows a link. The people who send links here speak Portuguese. */
 export interface About {
   title: Text;
@@ -86,6 +95,7 @@ export const aboutHtml = ({ title, description, path, image, question }: About):
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ROOT}${(image ?? OG).replace('*', 'pt')}">
 <link rel="canonical" href="${ROOT}${path}">
 <script>(function(d){d.titleEn=${JSON.stringify(title.en).replaceAll('<', '\\u003c')};d.titlePt=${JSON.stringify(title.pt).replaceAll('<', '\\u003c')}})(document.documentElement.dataset)</script>${MARKS[1]}`;
 
@@ -225,7 +235,7 @@ function home(): string {
   ${shareHtml(HOME)}
 </header>
 <main>
-${stories}${best ? bestHtml(best, count(claims)) : ''}<section class="projects" id="projects">
+${stories}${skyHtml()}${best ? bestHtml(best, count(claims)) : ''}<section class="projects" id="projects">
 <div class="intro"><h2>${both({ en: 'What we are looking for', pt: 'O que estamos procurando' })}</h2><p>${both({ en: 'Five projects, one idea: the photo already exists, and somebody has to look at it again. Open one to see it move.', pt: 'Cinco projetos, uma ideia: a foto já existe, e alguém precisa olhar de novo. Abra um para ver as fotos se mexendo.' })}</p></div>
 <div class="cards">
 ${MODULES.map((id) => project(id, scores[id])).join('\n')}
@@ -317,6 +327,10 @@ const daysPage = () => `${topBar()}
 ${onwardHtml({ en: 'And what have we found by looking again?', pt: 'E o que já achamos olhando de novo?' }, { en: 'See what we have found', pt: 'Ver o que já achamos' }, '/findings/')}
 ${footHtml(pageLink('/today/', 'today', { en: 'What is new in the sky today? See it here:', pt: 'O que há de novo no céu hoje? Veja aqui:' }))}`;
 
+/** "What sky is this?". Not a module either. Its own program fills `main`, and nothing links to it yet. */
+const skyPage = () => `${topBar()}
+<main class="sky"></main>
+${footHtml({ path: '/sky/', say: { en: 'What sky is this? Choose a photo and see the names of the stars:', pt: 'Que céu é este? Escolha uma foto e veja o nome das estrelas:' }, image: SKY_LINK })}`;
 /** "Adopt an asteroid". Not a module: no parade, no examples and no scoreboard. Its own program fills `main`. */
 const adoptPage = () => `${topBar()}
 <main class="adopt"></main>
@@ -397,6 +411,10 @@ export function pages(): Plugin {
         const place = (about: About, body: string) =>
           html.replace('<!--head-->', () => head(about)).replace('<!--body-->', () => BODY[0] + body.replace(/href="\/(?!\/)/g, `href="${base}`) + BODY[1]);
         const dir = basename(dirname(filename));
+        if (dir === 'sky') {
+          const words = JSON.parse(read('src/scenes/sky/words.json')) as { title: Text; description: Text };
+          return place({ ...words, question: { en: 'What sky is this?', pt: 'Que céu é este?' }, path: '/sky/', image: SKY_LINK }, skyPage());
+        }
         if (dir === 'adopt') {
           const words = JSON.parse(read('src/scenes/adopt/words.json')) as { title: Text; description: Text };
           return place({ ...words, path: '/adopt/', image: linkImage('page-adopt') }, adoptPage());

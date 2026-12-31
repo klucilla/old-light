@@ -129,3 +129,18 @@ test('the sky stays while the stories change, and it is there without them', asy
   await expect(page.locator('h1')).toContainText('Ainda não há histórias aqui');
   await expect(card(page).locator('.there')).toBeVisible();
 });
+
+for (const [lang, line] of [['pt', 'Sem foto? Veja o céu da sua cidade nesta noite'], ['en', 'No photo? See the sky of your city tonight']] as const)
+  test(`the home page has one line that takes straight to it, in ${lang}`, async ({ page }) => {
+    await page.goto(`?lang=${lang}`);
+    const link = page.locator('#your-sky .tonight');
+    await expect(link).toHaveText(line, { useInnerText: true });
+    await link.scrollIntoViewIfNeeded();
+    expect((await link.boundingBox())!.height, 'a finger can press it, and it is one line').toBeLessThan(60);
+    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await link.click();
+    await expect(page).toHaveURL(/\/today\/#today-sky$/);
+    await expect(card(page).locator('h2').first()).toBeInViewport();
+    await page.waitForLoadState('networkidle');
+    await expect(page.locator('#city'), 'still there when the pictures have arrived').toBeInViewport();
+  });

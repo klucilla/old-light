@@ -2,13 +2,15 @@
  "asteroids": [
   "ceres",
   "line-over-the-comet",
-  "eros"
+  "eros",
+  "giant-wing"
  ],
  "witness": [
   "doomed-star"
  ],
  "worlds": [
   "torn-wheel",
-  "08-lone-stone"
+  "08-lone-stone",
+  "bitten-sun"
  ]
 }

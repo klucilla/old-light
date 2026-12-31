@@ -154,7 +154,10 @@ export class Drawing {
     // The names. A name that does not fit is left out, and the list under the drawing has it
     g.textBaseline = 'middle';
     const box = (x: number, y: number, a: number, b: number): Box => [x, y - b / 2, x + a, y + b / 2];
-    const free = (b: Box) => b[0] > 4 && b[2] < w - 4 && b[1] > 4 && b[3] < h * 0.93 && taken.every((o) => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3]);
+    const apart = (b: Box) => (o: Box) => b[2] < o[0] || b[0] > o[2] || b[3] < o[1] || b[1] > o[3];
+    // Only the name of the target may enter its circle
+    const ring: Box | null = this.goal && [this.goal.x - 22, this.goal.y - 22, this.goal.x + 22, this.goal.y + 22];
+    const free = (b: Box) => b[0] > 4 && b[2] < w - 4 && b[1] > 4 && b[3] < h * 0.93 && taken.every(apart(b));
     for (let k = 0; k < 8; k++) {
       const p = put(-4.6, k * 45);
       if (p.front < 0.05 || p.x < -20 || p.x > w + 20) continue;
@@ -172,7 +175,7 @@ export class Drawing {
       g.letterSpacing = n.free ? '1.5px' : '0px';
       const a = g.measureText(n.text).width, b = n.size * 1.25;
       const spots: Box[] = n.free ? [0, -22, 22, -44, 44].map((dy) => box(n.x - a / 2, n.y + dy, a, b)) : [box(n.x + n.pad, n.y, a, b), box(n.x - n.pad - a, n.y, a, b), box(n.x - a / 2, n.y + n.pad + b / 2, a, b), box(n.x - a / 2, n.y - n.pad - b / 2, a, b)];
-      const spot = spots.find(free);
+      const spot = spots.find((b) => free(b) && (n.must || !ring || apart(b)(ring)));
       if (!spot) continue;
       taken.push([spot[0] - 3, spot[1], spot[2] + 3, spot[3]]);
       g.strokeStyle = 'rgba(14,11,28,.75)';

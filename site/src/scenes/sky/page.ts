@@ -5,7 +5,7 @@ import { context, hexToRgb } from '../../shared/paint';
 import { givePicture, initShare } from '../../shared/share';
 import { mountStage, reduced, twinText, type Mounted } from '../../shared/stage';
 import type { Ctx, Lang, Stage, Text } from '../../shared/types';
-import { drawNames } from './draw';
+import { drawNames, type Box } from './draw';
 import type { Mark, Night } from './names';
 import type { Photo } from './photo';
 import type { Ask, Reply, Seen } from './worker';
@@ -15,6 +15,7 @@ import './sky.css';
 
 const main = document.querySelector<HTMLElement>('main.sky')!, BASE = import.meta.env.BASE_URL, GLASS = '#cfd2cc';
 const LIMIT = 30_000; // milliseconds of search
+const TIMED = import.meta.env.VITE_SKY_TIME === '1'; // off on the site, until a real phone is measured
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const both = (en: string, pt: string) => `<span data-l="en">${esc(en)}</span><span data-l="pt" lang="pt-BR">${esc(pt)}</span>`;
 const of = (t: Text) => both(t.en, t.pt);
@@ -60,7 +61,7 @@ sheet.innerHTML = `<div class="sheet"><button class="pill close" type="button">$
 <h3>${both('How often it gets it right', 'Quanto ela acerta')}</h3>${lines(words.test)}
 <h3>${both('The example', 'O exemplo')}</h3>${lines(words.example)}
 <h3>${both('How this could be wrong', 'Como isto pode estar errado')}</h3><ul>${words.limits.map((t) => `<li>${of(t)}</li>`).join('')}</ul>
-<h3>${both('Sources', 'Fontes')}</h3><ul>${words.sources.map((s) => `<li><a href="${esc(s.url)}">${of(s.label)}</a></li>`).join('')}</ul><p class="took"></p></div>`;
+<h3>${both('Sources', 'Fontes')}</h3><ul>${words.sources.map((s) => `<li><a href="${esc(s.url)}">${of(s.label)}</a></li>`).join('')}</ul>${TIMED ? '<p class="took"></p>' : ''}</div>`;
 document.body.append(sheet);
 sheet.addEventListener('click', (e) => { if (e.target === sheet || (e.target as Element).closest('.close')) sheet.close(); });
 
@@ -120,7 +121,7 @@ async function showExample(): Promise<void> {
 
 /* 2. Look at the photo */
 async function look(file: File): Promise<void> {
-  show('wait', `<div class="doing"><div class="frame"></div><h1 role="status">${both('Opening your photo', 'Abrindo sua foto')}</h1><p>${both('It stays on your device.', 'Ela fica no seu aparelho.')}</p><p>${button('stop', both('Stop', 'Parar'))}</p></div>`);
+  show('wait', `<div class="doing"><div class="frame"></div><h1 role="status">${both('Opening your photo', 'Abrindo sua foto')}</h1><p>${both('The photo stays on your device.', 'A foto fica no seu aparelho.')}</p><p>${button('stop', both('Stop', 'Parar'))}</p></div>`);
   const mine = step, status = main.querySelector('h1')!;
   on('stop', () => { stop(); start(); });
   let photo: Photo;
@@ -141,7 +142,7 @@ async function look(file: File): Promise<void> {
     if (r.did === 'step') status.innerHTML = r.step === 'stars' ? both('Looking for the stars', 'Procurando as estrelas') : both('Comparing with the sky', 'Comparando com o céu');
     else if (r.did === 'lost') sorry('lost');
     else if (r.did === 'look') {
-      took(r);
+      if (TIMED) took(r);
       if (r.why) sorry(r.why === 'few points' ? 'few' : r.why === 'time' ? 'time' : 'fit');
       else result({ picture: photo.picture, w: photo.w, h: photo.h, seen: r, night: null, when: photo.when });
     }
@@ -150,7 +151,7 @@ async function look(file: File): Promise<void> {
   worker.postMessage(ask, [gray.buffer]);
 }
 const stop = () => { worker?.terminate(); worker = undefined; };
-/** How long it took here. It is the only time on the page, and it was measured on this device. */
+/** How long it took on this device. Only the file for the test on a phone says it: see modules/sky/onefile.mjs. */
 const took = (r: Seen) => { const s = (v: number, l: string) => (v / 1000).toLocaleString(l, { maximumFractionDigits: 1 }); sheet.querySelector('.took')!.innerHTML = both(`Your last photo took ${s(r.ms, 'en')} s on this device, ${s(r.search, 'en')} s of them searching.`, `Sua última foto levou ${s(r.ms, 'pt-BR')} s neste aparelho, ${s(r.search, 'pt-BR')} s deles na busca.`); };
 
 function sorry(why: keyof typeof words.sorry): void {
@@ -181,13 +182,15 @@ function result(x: Shown): void {
 <h2>${both('What was going on there that night', 'O que acontecia ali naquela noite')}</h2><div class="night" aria-live="polite"></div>
 <p class="go">${button('how', HOW)}</p></div>`);
   const section = main.querySelector<HTMLElement>('section')!, marks = (): Mark[] => (ready ? (seen.marks ?? []) : [...(seen.marks ?? []).filter((m) => !x.night || m.kind !== 'unknown'), ...(x.night?.marks ?? [])]);
-  const paintNames = (g: Ctx, w: number, h: number, lang: Lang, size: number) => { g.drawImage(x.picture, 0, 0, w, h); drawNames(g, w, h, seen.lines ?? [], marks(), lang, size); };
-  let again = () => {};
+  const paintNames = (g: Ctx, w: number, h: number, lang: Lang, size: number, kept?: Box[]) => { g.drawImage(x.picture, 0, 0, w, h); drawNames(g, w, h, seen.lines ?? [], marks(), lang, size, kept); };
+  /** On the screen, the light rests at the left, with its round handle near the bottom. */
+  const onScreen = (s: Stage) => (g: Ctx) => paintNames(g, s.w, s.h, s.lang, s.wide ? 16 : 13, [[0, 0, s.w * 0.02 + 9, s.h], [0, s.h - 80, s.w * 0.02 + 30, s.h]]);
+  let again = () => {}, crossed = false;
   stage = mountStage({ section, where: 'page', example: 'photo', load: async () => (s) => {
-    let named = layer(s, (g) => paintNames(g, s.w, s.h, s.lang, s.wide ? 16 : 13));
-    again = () => { named = layer(s, (g) => paintNames(g, s.w, s.h, s.lang, s.wide ? 16 : 13)); s.repaint(); };
-    // The light crosses the photo once, and the names stay
-    return { drawOld: (g) => g.drawImage(x.picture, 0, 0, s.w, s.h), drawNew: (g) => g.drawImage(named, 0, 0, s.w, s.h), rest: 0.02, path: (t) => 0.02 + 0.96 * (1 - Math.min(1, Math.max(0, (t - 0.5) / 2.4))) ** 2, dispose: () => { named.width = 1; } };
+    let named = layer(s, onScreen(s));
+    again = () => { named = layer(s, onScreen(s)); s.repaint(); };
+    // The light crosses the photo once, and the names stay, also for who goes down to read and comes back
+    return { drawOld: (g) => g.drawImage(x.picture, 0, 0, s.w, s.h), drawNew: (g) => g.drawImage(named, 0, 0, s.w, s.h), rest: 0.02, path: (t) => { crossed ||= t > 2.9; return crossed ? 0.02 : 0.02 + 0.96 * (1 - Math.min(1, Math.max(0, (t - 0.5) / 2.4))) ** 2; }, dispose: () => { named.width = 1; } };
   } });
   void stage.wake();
 

@@ -4,11 +4,11 @@ import type { Ctx, Lang } from '../../shared/types';
 import type { Kind, Mark } from './names';
 
 const COLOR: Record<Kind, string> = { figure: '#aebcff', star: '#fff6e6', cluster: '#ffc9a3', planet: '#ffe07a', moon: '#ffe07a', event: '#ff9d8a', unknown: '#9ff0d0' };
-type Box = [number, number, number, number];
+export type Box = [number, number, number, number];
 const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 
-/** `size` is the height of the letters, in the pixels of the drawing. A small drawing gets fewer names, and one that would cover another is left out, the least important first. */
-export function drawNames(g: Ctx, w: number, h: number, lines: number[][], marks: Mark[], lang: Lang, size: number): void {
+/** `size` is the height of the letters, in the pixels of the drawing. A small drawing gets fewer names, and one that would cover another is left out, the least important first. `kept` are places with something else on top, such as the handle of the light. */
+export function drawNames(g: Ctx, w: number, h: number, lines: number[][], marks: Mark[], lang: Lang, size: number, kept: Box[] = []): void {
   const long = Math.max(w, h), k = size / 15;
   g.save();
   g.lineCap = 'round';
@@ -21,23 +21,24 @@ export function drawNames(g: Ctx, w: number, h: number, lines: number[][], marks
     g.lineTo(x1 - ((x1 - x0) * gap) / l, y1 - ((y1 - y0) * gap) / l);
   }
   g.stroke();
-  const used: Box[] = marks.filter((m) => m.kind !== 'figure' && m.rank < 30).map((m) => [m.x * w - 3 * k, m.y * h - 3 * k, m.x * w + 3 * k, m.y * h + 3 * k]);
+  let room = Math.round(w / size / 2);
+  const shown = [...marks].sort((a, b) => a.rank - b.rank).filter((m) => m.kind === 'figure' || m.rank <= 9 || room-- > 0);
+  // No name goes over the ring of another star
+  const ring = (m: Mark): Box => [m.x * w - 6 * k, m.y * h - 6 * k, m.x * w + 6 * k, m.y * h + 6 * k], rings = new Map(shown.filter((m) => m.kind !== 'figure').map((m) => [m, ring(m)])), used: Box[] = [...kept];
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
-  let room = Math.round(w / size / 2);
-  for (const m of [...marks].sort((a, b) => a.rank - b.rank)) {
-    if (m.kind !== 'figure' && m.rank > 9 && room-- <= 0) continue;
+  for (const m of shown) {
     const big = m.kind === 'figure', bold = big || m.rank < 5, s = big ? size * 1.12 : size, text = big ? m.name[lang].toUpperCase() : m.name[lang];
     g.font = `${bold ? 700 : 600} ${s}px ${MODERN}`;
     g.letterSpacing = big ? `${s * 0.12}px` : '0px';
     const tw = g.measureText(text).width, x = m.x * w, y = m.y * h, r = big ? 0 : Math.max(m.r * long, 5 * k), o = r + 5 * k, up = r + s * 0.75;
     const tries: [number, number][] = big ? [[-tw / 2, 0], [-tw / 2, -2 * s], [-tw / 2, 2 * s], [-tw / 2, -4 * s], [-tw / 2, 4 * s]] : [[o, 0], [-o - tw, 0], [-tw / 2, -up], [-tw / 2, up], [o * 0.7, -up], [o * 0.7, up], [-o * 0.7 - tw, -up], [-o * 0.7 - tw, up]];
-    const edge = 4 * k, own: Box = [x - 3 * k, y - 3 * k, x + 3 * k, y + 3 * k];
+    const edge = 4 * k, others = [...rings].filter(([other]) => other !== m).map(([, box]) => box);
     const at = tries.map(([a, b]) => [x + a, y + b] as const).find(([a, b]) => {
       const box: Box = [a - 2 * k, b - s * 0.62, a + tw + 2 * k, b + s * 0.62];
-      return box[0] > edge && box[1] > edge && box[2] < w - edge && box[3] < h - edge && !used.some((u) => (u[0] !== own[0] || u[1] !== own[1]) && hits(u, box));
+      return box[0] > edge && box[1] > edge && box[2] < w - edge && box[3] < h - edge && ![...used, ...others].some((u) => hits(u, box));
     });
-    if (!at && m.rank > 9) continue;
+    if (!at && m.rank > 9) { rings.delete(m); continue; }
     if (r) {
       g.beginPath();
       g.arc(x, y, r, 0, Math.PI * 2);

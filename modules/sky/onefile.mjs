@@ -4,7 +4,8 @@
  *   cd site && npm run build && node ../modules/sky/onefile.mjs C:/some/folder/que-ceu-e-este.html
  *
  * The program, the lists of stars, the example and the letters go inside. The file asks for nothing: its first lines
- * forbid the browser to talk to any address, and that holds for the worker too. Write it outside the repository.
+ * forbid the browser to talk to any address, and that holds for the worker too. Unlike the site, it says at the end of
+ * "How do we know?" how long the last photo took, because that is what the test is for. Write it outside the repository.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -24,7 +25,7 @@ return Promise.resolve(new Response(Uint8Array.from(atob(b),function(c){return c
 
 /** One program in one piece, without imports. */
 async function pack(entry, plugins = []) {
-  const { output } = [await vite.build({ configFile: false, root: SITE, base: './', logLevel: 'error', plugins, publicDir: false, build: { write: false, target: 'es2022', assetsInlineLimit: 1e9, cssCodeSplit: false, modulePreload: false, rolldownOptions: { input: resolve(SITE, entry), output: { format: 'iife', codeSplitting: false } } } })].flat()[0];
+  const { output } = [await vite.build({ configFile: false, root: SITE, base: './', logLevel: 'error', plugins, define: { 'import.meta.env.VITE_SKY_TIME': '"1"' }, publicDir: false, build: { write: false, target: 'es2022', assetsInlineLimit: 1e9, cssCodeSplit: false, modulePreload: false, rolldownOptions: { input: resolve(SITE, entry), output: { format: 'iife', codeSplitting: false } } } })].flat()[0];
   const js = output.filter((o) => o.type === 'chunk');
   if (js.length !== 1) throw new Error(`${entry} came out in ${js.length} pieces`);
   return js[0].code;

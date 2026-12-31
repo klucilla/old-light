@@ -160,6 +160,23 @@ test('it works with the keyboard, in the two languages, and promises nothing', a
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
+test('the light crosses the photo once and rests with the names on the screen', async ({ page }) => {
+  await visit(page);
+  await page.locator('[data-do=example]:visible').first().click();
+  const light = page.locator('.photo .grip'), at = async () => Number(await light.getAttribute('aria-valuenow'));
+  await expect(page.locator('.photo')).toHaveAttribute('data-ready', 'true');
+  await expect.poll(at, { timeout: 8000 }).toBeLessThanOrEqual(2);
+  await page.waitForTimeout(1500);
+  expect(await at()).toBeLessThanOrEqual(2);
+  // Who goes down to read and comes back still finds the names
+  await page.locator('footer').scrollIntoViewIfNeeded();
+  await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(300);
+  expect(await at()).toBeLessThanOrEqual(2);
+});
+
 test('with reduced motion nothing moves, and the names are there', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await visit(page);

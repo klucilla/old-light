@@ -252,7 +252,7 @@ node ../modules/sky/onefile.mjs C:/some/folder/que-ceu-e-este.html
 
 The program, the lists, the example and the letters go inside, 1.1 MB. This file forbids every address, for the worker too. We tried seven ways to leave it, to a server that answered, and none got there. From a page with no rule, all seven did. The links of the bar go to the site.
 
-**The time.** The search has 30 seconds. When they are over, the page says that it did not recognize the sky and gives one tip. The only time that the page shows is the one that it has just measured on that device, in "How do we know?".
+**The time.** The search has 30 seconds. When they are over, the page says that it did not recognize the sky and gives one tip. The page shows no time. Only the file for the test on a phone does, at the end of "How do we know?": what it has just measured on that device.
 
 **The planets.** Compared with [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) on five dates from 2009 to 2026 (`tests/horizons.json`): the planets are off by at most 0.12 degrees, and the Moon by at most 0.09, seen from the middle of the Earth. From the ground the Moon can be 1 degree away from there, because we do not know where the person was. So its ring is wide. When the photo does not say its time zone, we use the one of the device: 12 hours wrong move the Moon by about 6 degrees, and the fastest planets by less than 1.
 

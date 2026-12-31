@@ -174,6 +174,13 @@ The recipe changed once after the count of round two: each limit now drops 1 per
 - **A limit of the blind look:** luz-0-maestro had already been told what the spot of one random place looks like. To make up for it, the sheet is shuffled, says nothing about where a picture comes from, and nobody tells how many come from random places. The words of luz-0-maestro are committed before the key is opened.
 - **One picture is kept out for now.** The rule says that every lead in a random place goes in the pull request as a picture. One of them may be a real new spot, so its picture and its number wait until the owner of the project has seen it.
 
+#### The marks, written after the measurement and before any score
+
+- All 120 known places and 168 random pieces were measured. Known places 2 and 34 and random piece 156 did not line up, so number 169 took the place of 156, as in round two.
+- We looked at the known places and marked the right spot in **93** of them. The table is `mars-round3-marks.csv`: the number of the spot in the list, and how far it is from the published place, in pixels of 6 metres.
+- One mark for each place. The program now looks for small and large spots in two lists, so the same spot can be there twice. When two are within 5 pixels, the mark is the one that comes first in the list. We chose this now, before any score.
+- 82 marks come from round two, by position. 11 are new. In place 116 the spot is weak in the later photo and clear only in the third. In place 108 the mark is one point inside a large dark area.
+
 ## What was not read
 
 - **The list of Bickel and others:** [the site that keeps it](https://doi.org/10.48620/417) stops robots, and we do not go around that. Until a person downloads it, a lead has to be checked in it by hand.

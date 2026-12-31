@@ -1,0 +1,18 @@
+{
+ "cut": 33.0,
+ "photos_in_c": 4871,
+ "hits_in_c": 1,
+ "photos_to_search": 4688,
+ "expected_false_hits": 0.96,
+ "hits_in_c_at_5": 17,
+ "empty_spots": 280080,
+ "hits_in_empty_spots": 72,
+ "supernovas": 247,
+ "restless_spots": [
+  "2023eb",
+  "2023kuy",
+  "2025ina",
+  "2025msz"
+ ],
+ "not_checked": []
+}

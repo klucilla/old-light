@@ -1,0 +1,58 @@
+/* The sky of a city. Without a city it is a strip of clear glass that asks. With one, the night falls. */
+.city-sky{background:var(--glass);color:var(--silver);transition:background .9s,color .9s}
+.city-sky.chosen{background:var(--night);color:var(--white)}
+.city-sky .pick{display:grid;gap:12px 28px;align-items:center;justify-items:start}
+.city-sky h2{font-family:var(--antique);font-weight:700;letter-spacing:-.015em;line-height:1.05;text-wrap:balance}
+.city-sky select{min-height:52px;width:min(100%,340px);padding:10px 16px;border:1.5px solid var(--ink);border-radius:26px;background:var(--white);color:var(--silver);font:600 18px/1.3 var(--modern)}
+.city-sky .which{width:100%}
+.city-sky .keep{font-size:15px;line-height:1.4}
+.city-sky.chosen .keep{color:#cfc4c8}
+.city-sky.chosen :focus-visible{outline-color:#aebcff}
+.city-sky .how :focus-visible{outline-color:var(--ink)}
+.city-sky .q{font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.city-sky .help{color:#dcd2d3}
+.city-sky .view{position:relative}
+.city-sky canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.city-sky canvas:active{cursor:grabbing}
+.city-sky .drawn{position:absolute;left:0;top:0;padding:4px 10px;background:rgba(19,14,22,.72);color:#e6dcdb;font-size:14px;line-height:1.4;pointer-events:none}
+.city-sky .turn{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#3a323e}
+.city-sky .turn button{min-height:48px;padding:6px 2px;border:0;background:#211a26;color:var(--white);font:600 16px/1.2 var(--modern);cursor:pointer}
+.city-sky .turn button:hover{background:#2f2735}
+.city-sky .turn [aria-pressed="true"]{background:var(--white);color:var(--silver)}
+.city-sky .turn button:focus-visible{outline-offset:-4px}
+.city-sky .turn span::first-letter{text-transform:uppercase}
+.city-sky .turn span{display:inline-block}
+html[lang="en"] .city-sky .turn [data-l="pt"],html[lang="pt-BR"] .city-sky .turn [data-l="en"]{display:none}
+.city-sky .more table{width:100%;border-collapse:collapse}
+.city-sky .more tbody :is(th,td){padding:11px 12px 11px 0;border-bottom:1px solid #3a323e;text-align:left;font-weight:400;vertical-align:baseline;line-height:1.3}
+.city-sky .more tbody th{font-weight:700;color:#ffd977}
+.city-sky .more tbody td:last-child{padding-right:0;text-align:right}
+.city-sky .more p{margin-top:14px;line-height:1.4}
+.city-sky .figures h3{margin-top:22px;font-size:17px;font-weight:700}
+.city-sky .figures ul{list-style:none;margin:6px 0 0;padding:0;color:#cfc4c8;line-height:1.5}
+.city-sky .clouds{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+@media(max-width:759px){
+ .city-sky .pick{padding:24px 20px}
+ .city-sky.chosen .pick{padding:18px 20px 14px;gap:10px}
+ .city-sky.chosen h2{font-size:25px;letter-spacing:-.02em}
+ .city-sky.chosen .keep{display:none}
+ .city-sky.chosen select{min-height:46px;padding:8px 14px}
+ .city-sky h2{font-size:31px}
+ .city-sky .words{padding:0 20px 14px;font-size:17px;line-height:1.4}
+ .city-sky .q{font-size:25px}
+ .city-sky .help{margin-top:8px}
+ .city-sky canvas{height:clamp(300px,50svh,440px)}
+ .city-sky .more{padding:10px 20px 34px;font-size:16px}
+}
+@media(min-width:760px){
+ .city-sky .pick{grid-template-columns:auto minmax(200px,340px) 1fr;padding:22px max(5vw,28px)}
+ .city-sky h2{font-size:clamp(28px,2.9vw,44px)}
+ .city-sky .there:not([hidden]){display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);grid-template-rows:auto 1fr;column-gap:max(3vw,28px);padding-right:max(5vw,28px)}
+ .city-sky .view{grid-row:1/3}
+ .city-sky canvas{height:clamp(420px,calc(100svh - var(--top) - 150px),760px)}
+ .city-sky .words{grid-column:2;grid-row:1;padding-top:22px;font-size:18px;line-height:1.45}
+ .city-sky .q{font-size:clamp(25px,2.3vw,37px)}
+ .city-sky .help{margin-top:10px}
+ .city-sky .more{grid-column:2;padding:12px 0 28px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.city-sky{transition:none}}

@@ -45,6 +45,8 @@ export function bodies(when: number, here: Here): Lit[] {
 
 /** Lower than this, houses, trees and haze hide it. */
 export const LOW = 10;
+/** Nobody finds a planet that is there for less than this. */
+const SHORT = 20 * MINUTE;
 /** How far the Sun must be under the horizon. */
 export const DARK = -6, DARKER = -9, NIGHT = -12;
 const needs = (body: Body | 'star') => (body === 'moon' || body === 'venus' || body === 'jupiter' ? DARK : DARKER);
@@ -75,6 +77,15 @@ function stretches(from: number, to: number, yes: (when: number) => boolean): [n
   return out;
 }
 
+/** The same moment is asked many times: count it once. */
+function once<T>(f: (when: number) => T): (when: number) => T {
+  const kept = new Map<number, T>();
+  return (when) => {
+    if (!kept.has(when)) kept.set(when, f(when));
+    return kept.get(when)!;
+  };
+}
+
 export interface Window { from: number; to: number; /** the side at the first moment that still matters */ az: number; /** from the first dark until the last */ early: boolean; late: boolean }
 export interface Target { body: Body | 'star'; name?: string; alt: number; az: number; best: boolean }
 export interface Tonight {
@@ -94,10 +105,11 @@ export interface Tonight {
   /** How much of the Moon is lit, from 0 to 1, and if it grows. */
   lit: number;
   grows: boolean;
-  seen: { body: Body; window: Window | null }[];
+  /** `gone`: it could be seen earlier in this night. */
+  seen: { body: Body; window: Window | null; gone: boolean }[];
 }
 
-/** What to look for at one moment: the brightest point, or the planet that is easiest to find. */
+/** What to look for at one moment: the brightest point. When no point wins, a planet that is not about to go, or a star. */
 export function targetAt(when: number, here: Here, stars: Star[]): Target | null {
   const sun = sunUp(when, here).alt;
   const all = [
@@ -107,7 +119,7 @@ export function targetAt(when: number, here: Here, stars: Star[]): Target | null
   const see = all.filter((p) => canSee(p.body, p.alt, sun));
   if (!see.length) return null;
   const best = see[0] === all[0] && (all.length < 2 || all[1]!.looks - all[0]!.looks >= 0.3);
-  const { body, name, alt, az } = best ? see[0]! : see.find((p) => p.body !== 'star') ?? see[0]!;
+  const { body, name, alt, az } = best ? see[0]! : see.find((p) => p.body !== 'star' && p.alt >= LOW + 5) ?? see.find((p) => p.body === 'star') ?? see[0]!;
   return { body, name, alt, az, best };
 }
 
@@ -119,7 +131,7 @@ export const nextHalf = (when: number, minute: (when: number) => number): number
 
 /** The night that matters now: the one that is going on, or the next one. */
 export function tonight(now: number, here: Here, stars: Star[], minute: (when: number) => number): Tonight {
-  const sun = (t: number) => sunUp(t, here).alt;
+  const sun = once((t) => sunUp(t, here).alt), all = once((t) => bodies(t, here));
   const s = sunOf(now), H = (((280.46061837 + 360.98564736629 * (now / DAY + 2440587.5 - 2451545) + here.lon - s.ra - 1.28 * centuries(now)) % 360) + 360) % 360;
   let noon = now - (H / 360) * DAY;
   // In the morning, with light, the night that ended does not matter anymore
@@ -137,11 +149,11 @@ export function tonight(now: number, here: Here, stars: Star[], minute: (when: n
   }
   const moonNow = planets(when).at(-1)!, later = planets(when + DAY / 4).at(-1)!, start = Math.max(noon, now);
   const seen = planets(when).map(({ body }) => {
-    const of = (t: number) => bodies(t, here).find((x) => x.body === body)!;
-    const window = stretches(a, b, (t) => canSee(body, of(t).alt, sun(t))).find((w) => w[1] > start + 10 * MINUTE);
-    if (!dark.length || !window) return { body, window: null };
+    const of = (t: number) => all(t).find((x) => x.body === body)!;
+    const every = dark.length ? stretches(a, b, (t) => canSee(body, of(t).alt, sun(t))) : [], window = every.find((w) => w[1] - Math.max(w[0], start) > SHORT);
+    if (!window) return { body, window: null, gone: every.some((w) => w[1] - w[0] > SHORT && w[0] < now) };
     const usable = stretches(a, b, (t) => sun(t) <= needs(body));
-    return { body, window: { from: window[0], to: window[1], az: of(Math.max(start, window[0])).az, early: window[0] - usable[0]![0] < 10 * MINUTE, late: usable.at(-1)![1] - window[1] < 10 * MINUTE } };
+    return { body, window: { from: window[0], to: window[1], az: of(Math.max(start, window[0])).az, early: window[0] - usable[0]![0] < 10 * MINUTE, late: usable.at(-1)![1] - window[1] < 10 * MINUTE }, gone: false };
   });
   return {
     kind: dark.length ? 'night' : 'pale',

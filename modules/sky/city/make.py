@@ -58,7 +58,7 @@ OLD = {"Asia/Yangon": "Asia/Rangoon"}
 # The name that people use for the pair
 CALLED = {"Toliman": "Alpha Centauri", "Rigil Kentaurus": "Alpha Centauri"}
 # The figures that people know, or that help to find the way
-FIGURES = "Ori Tau Gem CMa Leo Vir Lib Sco Sgr Cap Aqr Psc Ari Cnc Cru Cen Car Vel Eri Gru PsA Phe Pav TrA Cas UMa UMi Cyg Lyr Aql Peg And Per Aur Boo CrB Her Cet Crv Hya".split()
+FIGURES = "Ori Tau Gem CMa Leo Vir Lib Sco Sgr Cap Aqr Psc Ari Cnc Cru Cen Car Vel Eri Cas UMa UMi Cyg Lyr Aql Peg And Per Aur Boo CrB Her".split()
 
 
 def cities(source: str) -> list:

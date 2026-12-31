@@ -320,3 +320,16 @@ The references of the Messier objects on Wikidata were traced: they are mixed, m
 ## The method
 
 The idea comes from [tetra3](https://github.com/esa/tetra3), by ESA, and [cedar-solve](https://github.com/smroid/cedar-solve), both under Apache 2.0: patterns of a few stars, and a chance of being wrong that decides. The code is ours, and uses triangles. [Astrometry.net](https://github.com/dstndstn/astrometry.net) is under the GPL as a whole, and no code comes from it.
+
+## The sky of your city tonight
+
+A card on the Today page, after the stories. The person chooses one of 180 cities in a list, and the page draws the sky over it: the horizon, the four sides, the figures, the planets that the eye can see and the Moon with its real phase. One sentence says what to look for, to what side and when. The words under the drawing say the same as the drawing.
+
+- **Nothing goes out.** The city is not asked from the device, not guessed, and not sent. The choice stays in `localStorage`. The list, the stars and the figures come with the program, so choosing a city asks for nothing.
+- **What counts as right** was written before the comparison: [`city/RULE.md`](city/RULE.md). The answer key is JPL Horizons, asked from the ground of 12 cities at 8 moments from 2026 to 2030 (`tests/city.json`, made by `city/key.py`).
+- **Result:** 672 places, none outside the limits, in the first run. The largest errors: 0.07 degrees for a planet, 0.26 for the Moon, 0.11 magnitudes for a brightness. In 92 sunrises and sunsets, our Sun was at most 0.24 degrees away from the horizon at the minute of Horizons, which is given in whole minutes.
+- **Where it is:** the calculation in `site/src/today/heaven.ts`, the sentences in `tonight.ts`, the drawing in `city-draw.ts`, the card in `city.ts`. The lists `cities.json` and `stars.json` come from `city/make.py`.
+- **Left out:** "the star of the story of the day is there". The stories do not carry the place in the sky, so the page cannot know. It would need a new field from the robot.
+- **Not done:** a real phone. Hills, buildings, clouds and the light of the city do not enter, and the page says so.
+
+Sources: the cities and their places are from [Natural Earth](https://www.naturalearthdata.com/) 5.1.2, in the public domain. "Made with Natural Earth." Its time zones are wrong for some cities (Prague has the one of Chicago), so the zones come from the [IANA list](https://www.iana.org/time-zones), in the public domain. The brightness of the 24 stars with a name is from the Yale Bright Star Catalogue, by way of [HEASARC](https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html). The rest is from the lists above.

@@ -28,6 +28,7 @@ The last two are in degrees and not in minutes because near the poles the Sun go
 
 - **Dark:** the Sun is at least 6 degrees under the horizon for the Moon, Venus and Jupiter, and at least 9 for Mercury, Mars, Saturn and the stars. Never with the Sun above the horizon.
 - **High enough:** at least 10 degrees above the horizon. Lower than that, houses, trees and haze hide it.
+- **Long enough:** in the list of the night, at least 20 minutes. Added after the first run of our own test, before anything was shown: in Natal, Jupiter was "visible" for one minute before dawn.
 - **"The brightest point"** only when it wins, after the air dims each one by its height, by at least 0.3 magnitudes against every other planet and every star that is up. The Moon is not a point: when it is up, the sentence says so.
 - **Never:** that the sky will be clear. Clouds, city lights and buildings do not enter, and the page says it.
 

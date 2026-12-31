@@ -1,0 +1,831 @@
+{
+ "photos": {
+  "new-01": {
+   "title": "Photo of the constellation Scorpius produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (scorpius).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Scorpius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(scorpius).jpg",
+   "author": "E. Slawik/NOIRLab/NSF/AURA/M. Zamani",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "",
+   "size": [
+    5000,
+    5000
+   ],
+   "sha256": "6a57def6a6dc4568a9debe37ae79a22d716cf256a9c65c4faa9551372ef4144f",
+   "phone": false,
+   "ground": false,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.6042,
+      0.4586
+     ]
+    },
+    {
+     "what": "Shaula",
+     "ra": 263.402,
+     "dec": -37.104,
+     "at": [
+      0.3066,
+      0.7022
+     ]
+    }
+   ]
+  },
+  "new-02": {
+   "title": "Zion Night Sky - Flickr - Joe Parks.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Zion_Night_Sky_-_Flickr_-_Joe_Parks.jpg",
+   "author": "Joe Parks from Berkeley, CA",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "camera": "Canon Canon EOS 6D",
+   "size": [
+    5472,
+    3648
+   ],
+   "sha256": "81dccd48323572559f3d25ea9b371b81c6e072ef138b28db0b3fecd6fff01003",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Betelgeuse",
+     "ra": 88.793,
+     "dec": 7.407,
+     "at": [
+      0.6022,
+      0.3514
+     ]
+    },
+    {
+     "what": "Rigel",
+     "ra": 78.634,
+     "dec": -8.202,
+     "at": [
+      0.8406,
+      0.4013
+     ]
+    }
+   ]
+  },
+  "new-03": {
+   "title": "Thursday Night (54060631028).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Thursday_Night_(54060631028).jpg",
+   "author": "James Loesch",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "camera": "Apple iPhone 16 Pro Max",
+   "size": [
+    4032,
+    3024
+   ],
+   "sha256": "b3b80d08cfcf273c4d4d9f759c57c82974e2ceb4044a322d314519c52275e823",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Polaris",
+     "ra": 37.955,
+     "dec": 89.264,
+     "at": [
+      0.3622,
+      0.3181
+     ]
+    },
+    {
+     "what": "Capella",
+     "ra": 79.172,
+     "dec": 45.998,
+     "at": [
+      0.8898,
+      0.62
+     ]
+    }
+   ]
+  },
+  "new-04": {
+   "title": "Sailing the Celestial Seas (ann23043z).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sailing_the_Celestial_Seas_(ann23043z).jpg",
+   "author": "Lucy Yunxi Hu/IAU OAE (CC BY 4.0)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "HUAWEI VOG-AL10",
+   "size": [
+    3000,
+    2248
+   ],
+   "sha256": "ad7b495787ff0d3c9d5bc8ee6712dcc4057ef0abd78ff4c20c6ac7716c1c4485",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.461,
+      0.4546
+     ]
+    },
+    {
+     "what": "Shaula",
+     "ra": 263.402,
+     "dec": -37.104,
+     "at": [
+      0.6954,
+      0.5416
+     ]
+    }
+   ]
+  },
+  "new-05": {
+   "title": "Milky way in Elbrus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Milky_way_in_Elbrus.jpg",
+   "author": "oliwok",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "Canon Canon EOS R6",
+   "size": [
+    3648,
+    5472
+   ],
+   "sha256": "d63c51651ff220983db323a0a65fb5e8c983c80c3b229d07f59f72d19d997457",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Altair",
+     "ra": 297.696,
+     "dec": 8.868,
+     "at": [
+      0.4463,
+      0.2734
+     ]
+    },
+    {
+     "what": "Rasalhague",
+     "ra": 263.734,
+     "dec": 12.56,
+     "at": [
+      0.9337,
+      0.2434
+     ]
+    }
+   ]
+  },
+  "new-06": {
+   "title": "SR Milky Way - Sagittarius (15335215902).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:SR_Milky_Way_-_Sagittarius_(15335215902).jpg",
+   "author": "vastateparksstaff",
+   "licence": "CC BY 2.0",
+   "licence_url": "https://creativecommons.org/licenses/by/2.0",
+   "camera": "Canon Canon EOS REBEL T3i",
+   "size": [
+    3456,
+    5184
+   ],
+   "sha256": "aeecef281c57aabdfb05289f69b6ccf1d885b06d538f6c6ed041e7a2fd7f2368",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Altair",
+     "ra": 297.696,
+     "dec": 8.868,
+     "at": [
+      0.37,
+      0.0846
+     ]
+    },
+    {
+     "what": "Nunki",
+     "ra": 283.816,
+     "dec": -26.297,
+     "at": [
+      0.2806,
+      0.675
+     ]
+    }
+   ]
+  },
+  "new-07": {
+   "title": "Amundsen-Scott marsstation ray h edit.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amundsen-Scott_marsstation_ray_h_edit.jpg",
+   "author": "Photo by Chris Danals, National Science Foundation",
+   "licence": "Public domain",
+   "licence_url": "",
+   "camera": "Canon Canon EOS DIGITAL REBEL",
+   "size": [
+    3072,
+    2048
+   ],
+   "sha256": "6f846631c17e00f9d1abffdf00d927cb96c16064b8ca7eca1cb078b6a30f499e",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.0078,
+      0.223
+     ]
+    },
+    {
+     "what": "Shaula",
+     "ra": 263.402,
+     "dec": -37.104,
+     "at": [
+      0.2714,
+      0.0699
+     ]
+    }
+   ]
+  },
+  "new-08": {
+   "title": "Constellation Scorpius (ground-based image) (heic0211e).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Constellation_Scorpius_(ground-based_image)_(heic0211e).jpg",
+   "author": "Akira Fujii",
+   "licence": "Public domain",
+   "licence_url": "",
+   "camera": "",
+   "size": [
+    3148,
+    2436
+   ],
+   "sha256": "7e671cd14676e41a564c4de5b1fe1812431f161c355545d3e4e2e1a048f357be",
+   "phone": false,
+   "ground": false,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.6382,
+      0.3327
+     ]
+    },
+    {
+     "what": "Shaula",
+     "ra": 263.402,
+     "dec": -37.104,
+     "at": [
+      0.2174,
+      0.644
+     ]
+    }
+   ]
+  },
+  "new-09": {
+   "title": "Milky Way from Simeon, Virginia.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_from_Simeon,_Virginia.png",
+   "author": "Brandon Ghany / Horizon Productions SFL",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "camera": "",
+   "size": [
+    10050,
+    6700
+   ],
+   "sha256": "6e248983cff41677c16dfaff21c0612c968b0cc12786e4b78068c8181b988b5b",
+   "phone": false,
+   "ground": false,
+   "expect": [
+    {
+     "what": "M8",
+     "ra": 270.92,
+     "dec": -24.38,
+     "at": [
+      0.495,
+      0.505
+     ]
+    },
+    {
+     "what": "M7",
+     "ra": 268.46,
+     "dec": -34.79,
+     "at": [
+      0.06,
+      0.64
+     ]
+    }
+   ]
+  },
+  "new-10": {
+   "title": "The Geminid Fireball (ann23043v).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Geminid_Fireball_(ann23043v).jpg",
+   "author": "Jianfeng Dai/IAU OAE (CC BY 4.0)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "vivo V2227A",
+   "size": [
+    3056,
+    4080
+   ],
+   "sha256": "d5a24d4fa0718c09a163e715c969b511f1c1e801693760549351f2463a0a797f",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Betelgeuse",
+     "ra": 88.793,
+     "dec": 7.407,
+     "at": [
+      0.3972,
+      0.4218
+     ]
+    },
+    {
+     "what": "Aldebaran",
+     "ra": 68.98,
+     "dec": 16.509,
+     "at": [
+      0.3977,
+      0.1366
+     ]
+    }
+   ]
+  },
+  "new-11": {
+   "title": "Orion, Sirius, Lepus.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Orion,_Sirius,_Lepus.jpg",
+   "author": "Davydushta",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "SONY DSC-HX300",
+   "size": [
+    4485,
+    2920
+   ],
+   "sha256": "f66b18931dc3022019b867243c51b73ee9e6e63071c4b033fe44e3d75f297fda",
+   "phone": false,
+   "ground": false,
+   "expect": [
+    {
+     "what": "Betelgeuse",
+     "ra": 88.793,
+     "dec": 7.407,
+     "at": [
+      0.5082,
+      0.3009
+     ]
+    },
+    {
+     "what": "Procyon",
+     "ra": 114.825,
+     "dec": 5.225,
+     "at": [
+      0.1698,
+      0.6377
+     ]
+    }
+   ]
+  },
+  "new-12": {
+   "title": "Beneath the Milky Way.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Beneath_the_Milky_Way.jpg",
+   "author": "ESO/Luis Calçada/Herbert Zodet",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "",
+   "size": [
+    5760,
+    3840
+   ],
+   "sha256": "33934c940e660e37ab6d84bbba6800a73aa8b54b45cb7b198d821c4bbf64d188",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.5006,
+      0.0321
+     ]
+    },
+    {
+     "what": "M8",
+     "ra": 270.92,
+     "dec": -24.38,
+     "at": [
+      0.5335,
+      0.333
+     ]
+    }
+   ]
+  },
+  "new-13": {
+   "title": "The famous Great Bear constellation, looking with its 7 stars on a cooking pan. Wonderfull skies with clear views at the stars at Dordogne. - panoramio.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_famous_Great_Bear_constellation,_looking_with_its_7_stars_on_a_cooking_pan._Wonderfull_skies_with_clear_views_at_the_stars_at_Dordogne._-_panoramio.jpg",
+   "author": "Henk Monster",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "camera": "NIKON CORPORATION NIKON D300",
+   "size": [
+    3002,
+    2252
+   ],
+   "sha256": "53e808782cd54d5258af02a973e58a6c5f7bffd5bad260d851b5783886de82ae",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Dubhe",
+     "ra": 165.932,
+     "dec": 61.751,
+     "at": [
+      0.6778,
+      0.3816
+     ]
+    },
+    {
+     "what": "Alkaid",
+     "ra": 206.885,
+     "dec": 49.313,
+     "at": [
+      0.1298,
+      0.0312
+     ]
+    }
+   ]
+  },
+  "new-14": {
+   "title": "The Atacama Large Millimeter Array (ALMA) by night, under the Magellanic Clouds.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Atacama_Large_Millimeter_Array_(ALMA)_by_night,_under_the_Magellanic_Clouds.jpg",
+   "author": "ESO/C. Malin",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "",
+   "size": [
+    4256,
+    2832
+   ],
+   "sha256": "ffe00da229ba2953a021a074df3b80cec6420eeafc86b1c1025ae6115fdf74af",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Canopus",
+     "ra": 95.988,
+     "dec": -52.696,
+     "at": [
+      0.2426,
+      0.2462
+     ]
+    },
+    {
+     "what": "47 Tucanae",
+     "ra": 6.02,
+     "dec": -72.08,
+     "at": [
+      0.6554,
+      0.0917
+     ]
+    }
+   ]
+  },
+  "new-15": {
+   "title": "Untreusee bei Nacht 20200408 003.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Untreusee_bei_Nacht_20200408_003.jpg",
+   "author": "PantheraLeo1359531",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "SONY ILCE-7",
+   "size": [
+    6000,
+    4000
+   ],
+   "sha256": "375623d6b8da053e9dd9dd43f721c5795e211dec4a59366ba48c6f4181152091",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Pleiades",
+     "ra": 56.75,
+     "dec": 24.12,
+     "at": [
+      0.515,
+      0.64
+     ]
+    },
+    {
+     "what": "Capella",
+     "ra": 79.172,
+     "dec": 45.998,
+     "at": [
+      0.561,
+      0.0393
+     ]
+    }
+   ]
+  },
+  "new-16": {
+   "title": "11 October 2024 - 18 - 00 33 51 (54058897137).png",
+   "page": "https://commons.wikimedia.org/wiki/File:11_October_2024_-_18_-_00_33_51_(54058897137).png",
+   "author": "Jodiepedia",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "camera": "Apple iPhone SE (3rd generation)",
+   "size": [
+    3024,
+    4032
+   ],
+   "sha256": "ed4fc28a6b781bab21671fe65b9968d2e586ab78a57917950b69b7cbc3c8c297",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Capella",
+     "ra": 79.172,
+     "dec": 45.998,
+     "at": [
+      0.4296,
+      0.3038
+     ]
+    },
+    {
+     "what": "Betelgeuse",
+     "ra": 88.793,
+     "dec": 7.407,
+     "at": [
+      0.9779,
+      0.7386
+     ]
+    }
+   ]
+  },
+  "new-17": {
+   "title": "Orion nebula taken with an 18-55mm kit lens.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Orion_nebula_taken_with_an_18-55mm_kit_lens.jpg",
+   "author": "Jan Jakubas",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "",
+   "size": [
+    1973,
+    1606
+   ],
+   "sha256": "06fe5818be57e8584948dd44ce3c8ff1f47c6365c83f39056dcc78c21747baf2",
+   "phone": false,
+   "ground": false,
+   "expect": [
+    {
+     "what": "M42",
+     "ra": 83.82,
+     "dec": -5.39,
+     "at": [
+      0.395,
+      0.71
+     ]
+    },
+    {
+     "what": "Rigel",
+     "ra": 78.634,
+     "dec": -8.202,
+     "at": [
+      0.9045,
+      0.8988
+     ]
+    }
+   ]
+  },
+  "new-18": {
+   "title": "Core Of The Milky Way (153344677).jpeg",
+   "page": "https://commons.wikimedia.org/wiki/File:Core_Of_The_Milky_Way_(153344677).jpeg",
+   "author": "Yinan Chen",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0",
+   "camera": "NIKON CORPORATION NIKON D750",
+   "size": [
+    2048,
+    1221
+   ],
+   "sha256": "7114d8fcbb612283a7b3e61d3a51c4bab09390a65874512fc048ef76a83a6866",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.7253,
+      0.595
+     ]
+    },
+    {
+     "what": "M7",
+     "ra": 268.46,
+     "dec": -34.79,
+     "at": [
+      0.473,
+      0.77
+     ]
+    }
+   ]
+  },
+  "new-19": {
+   "title": "Milky Way over the valley of Marukha River, Arkhyz, Russiа.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_valley_of_Marukha_River,_Arkhyz,_Russi%D0%B0.jpg",
+   "author": "Alexander Kurilov",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "",
+   "size": [
+    5384,
+    3612
+   ],
+   "sha256": "494f4a882668f9ef682a9be634d6e9011d8ec75d29145596708b8b37df3ade5a",
+   "phone": false,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Antares",
+     "ra": 247.352,
+     "dec": -26.432,
+     "at": [
+      0.5522,
+      0.3921
+     ]
+    },
+    {
+     "what": "Dschubba",
+     "ra": 240.083,
+     "dec": -22.622,
+     "at": [
+      0.6382,
+      0.2853
+     ]
+    }
+   ]
+  },
+  "new-20": {
+   "title": "La Osa Mayor.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:La_Osa_Mayor.jpg",
+   "author": "Juan Mt",
+   "licence": "CC0",
+   "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "camera": "samsung SM-A715F",
+   "size": [
+    4624,
+    2604
+   ],
+   "sha256": "a3dd2723392eabd88568a29f796b255feda61fbf9d2e9df3fbf9fb45c7287fb4",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Dubhe",
+     "ra": 165.932,
+     "dec": 61.751,
+     "at": [
+      0.3354,
+      0.495
+     ]
+    },
+    {
+     "what": "Alkaid",
+     "ra": 206.885,
+     "dec": 49.313,
+     "at": [
+      0.659,
+      0.3763
+     ]
+    }
+   ]
+  },
+  "new-21": {
+   "title": "Orion constellation , Jupiter, and Aldebaran.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Orion_constellation_,_Jupiter,_and_Aldebaran.jpg",
+   "author": "SPJ777",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0",
+   "camera": "realme realme 10 Pro 5G",
+   "size": [
+    4000,
+    3000
+   ],
+   "sha256": "edaf709b3b2879436049433756815c4a593135f0780286c99d0ea2b537181287",
+   "phone": true,
+   "ground": true,
+   "expect": [
+    {
+     "what": "Sirius",
+     "ra": 101.287,
+     "dec": -16.716,
+     "at": [
+      0.4638,
+      0.4653
+     ]
+    },
+    {
+     "what": "Rigel",
+     "ra": 78.634,
+     "dec": -8.202,
+     "at": [
+      0.5842,
+      0.0813
+     ]
+    }
+   ]
+  }
+ },
+ "left_out": {
+  "star trails": [
+   "Sternenhimmel über Hof (Saale) 20230821 HOF06617 RAW-Export.png",
+   "Sternenhimmel über Hof (Saale) 20230821 HOF06617 RAW-Export (high contrast).png",
+   "Paranal at night (eso9701a).jpg",
+   "Paranal at night (eso9701a).tiff"
+  ],
+  "telescope or other narrow view": [
+   "Carina Nebula Complex (1532284 - 50-Cropped).jpg",
+   "The Great Orion Nebula in Narrowband.jpg",
+   "Sagittarius A (Chandra).jpg",
+   "M101 hires STScI-PRC2006-10a.jpg",
+   "NGC 3184 (NGC 3180), (Little Pinwheel Galaxy), NGC 3179, Ursa Major (51608042545).jpg",
+   "Vela supernova - VST - Eso2214a.jpg",
+   "Little Ball of Light Double Arch Edition.jpg",
+   "Sagittarius A*- Chandra Catches Milky Way Monster Snacking (2001-0204flare - 0204flare xray).tiff",
+   "Andromeda Galaxy Hubble M31Mosaic 2025 42208x9870.jpg",
+   "MapCam images the Milky Way galaxy.png",
+   "Star Lore Of All Ages (1911), 0531, The Milky Way in Sagittarius.png",
+   "Andromeda galaxy Ssc2005-20a1.jpg",
+   "M82 HST ACS 2006-14-a-large web.jpg",
+   "Pinwheel galaxy.jpg",
+   "Sagittarius A*- Milky Way Monster Stars in Cosmic Reality Show (2003-0203long - 0203long xray).tiff",
+   "Fireworks of newborn stars (potw2442a).tiff"
+  ],
+  "fisheye, or panorama over 120 degrees": [
+   "Pilatus Sternenhimmel - Creative Commons.jpg",
+   "My First Milky Way Panoramic. (EXPLORE) - Flickr - Ryan Hallock.jpg",
+   "ESO - Milky Way.jpg",
+   "Sherwin Summit, hwy 395, night pano.jpg",
+   "Black and white view of the Milky Way and starry night sky over Great Basin National Park, Nevada. (0d531812-1dd8-b71b-0be5-9d415b31201d).jpg",
+   "Up high Cerro Paranal.jpg",
+   "A Dark Sky Over Sequoia National Park.jpg",
+   "ALMA and the centre of the Milky Way.jpg"
+  ],
+  "montage, or made of pictures taken apart": [
+   "Guisard - Milky Way.jpg",
+   "A 340-million pixel starscape from Paranal.tif",
+   "Constellation Scorpius with Digitized Sky Survey insert (ground-based image) (heic0211d).tiff",
+   "Constellation Scorpius with Digitized Sky Survey insert (ground-based image) (heic0211d).jpg",
+   "2011-08-02 00-31-00-constellations.jpg",
+   "Milky Way over Oklahoma.jpg"
+  ],
+  "drawing, or words over the sky": [
+   "Johannes Hevelius - Ursa Major.jpg",
+   "The HII region LHA 120-N 180B in the constellation Mensa (eso1903d).jpg",
+   "75. Circumpolar stars and key (22126797733).jpg",
+   "Scorpius (Annotated) (scorpius-ann).tiff",
+   "The HII region LHA 120-N 180B in the constellation Mensa (eso1903d).tiff",
+   "2021 — Zweite Julireise Mateus2019 Batch (53).jpg",
+   "Scorpius (Annotated) (scorpius-ann).jpg",
+   "Milky Way galaxy1.jpg",
+   "Gwiazdozbiór ORION z animacją.gif",
+   "Josef Püttner Dogana und Santa Maria della Salute bei Nacht 1860.jpg",
+   "Milky Way full annotated russian.jpg",
+   "1856 Burritt - Huntington Map of the Stars ^ Constellations of the Northern Hemisphere - Geographicus - ConstNorth-burritt-1856.jpg"
+  ],
+  "day, ground or another subject": [
+   "Blick in unser Sonnensystem – Sternenfreunde des FEZ erklären den Sternenhimmel über Berlin (35104535513).jpeg",
+   "Kreuzkröte (Epidalea calamita) unter dem Sternenhimmel auf Norderney 02.jpg",
+   "Mushroom-like telescopes capture cosmic signals (potw2453a).jpg",
+   "Kreuzkröte (Epidalea calamita) unter dem Sternenhimmel auf Norderney 03.jpg",
+   "Mushroom-like telescopes capture cosmic signals (potw2453a).tiff",
+   "Kreuzkröte (Epidalea calamita) unter dem Sternenhimmel auf Norderney 01.jpg",
+   "BridgeSunset.jpg",
+   "ND-Amiens agreste2.JPG"
+  ],
+  "no stars, or too few of them to tell where it is": [
+   "Wilhelm-Kohlhoff-Straße bei Nacht 20230821 HOF06616 RAW-Export cens.png",
+   "Mars-on-a-phone-picture.jpg",
+   "11 October 2024 - 16 - 00 30 41 (54060232465).png",
+   "Moon (8343323023).jpg",
+   "11 October 2024 - 17 - 00 31 07 (54060107199).png",
+   "Aurora Australis From ISS.JPG",
+   "밤하늘에 떠있는 달 2026년9월26일20시29분11초.jpg",
+   "11 October 2024 - 15 - 00 29 55 (54060107874).png"
+  ],
+  "the person could not tell which stars are there": [
+   "Winter cottage at night at Pokljuka.jpg"
+  ],
+  "same photo or same author as another one, or the agency of two of the old photos": [
+   "Photo of the constellation Scorpius produced by NOIRLab in collaboration with Eckhard Slawik, a German astrophotographer (scorpius).tiff",
+   "Constellation Scorpius (ground-based image) (heic0211e).tiff",
+   "11 October 2024 - 26 - 00 51 48 (54058895372).png",
+   "Black and white photo of the Milky Way and a constellation of stars over snow-capped Wheeler Peak at Great Basin National Park. (0d575687-1dd8-b71b-0beb-5db03efaf04b).jpg",
+   "11 October 2024 - 12 - 00 26 58 (54059780436).png",
+   "11 October 2024 - 13 - 00 27 24 (54060025753).png",
+   "11 October 2024 - 03 - 00 15 59 (54059782166).png",
+   "La Osa Mayor, una fotografía nocturna.jpg",
+   "11 October 2024 - 07 - 00 23 24 (54060234280).png"
+  ]
+ }
+}

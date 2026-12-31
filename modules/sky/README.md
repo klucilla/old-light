@@ -117,6 +117,75 @@ By the order of the owner of 30 December 2026. The photos above were used to imp
 - **The answer** is one or two landmarks for each photo, with the position in the photo, written and committed before the program sees it.
 - **Right** is a place, not mirrored, with every landmark less than 2% of the longest side from where the person put it. A place with a landmark out of there is a wrong place, and is counted apart.
 
+**The photos, chosen before the program saw any.** 21 photos of 21 authors, 6 of them taken with a phone and 16 with ground. The answers, the links and the list of what was left out are in [`new-photos.json`](tests/new-photos.json).
+
+- The searches on Commons gave 311 photos. Four of the searches were refused by the site, which was busy. We went down the list until the minimums above were met, and stopped at photo 93.
+- The stars of each photo were named by looking. A separate calculation, which uses nothing of the program, then checked that the distances between the named stars fit the sky and that the photo is not mirrored. The landmarks fit within 0.6% of the longest side.
+- Looking for the first time was not enough for one of them: `new-16`, of a phone, was almost left out for having few stars, until the pattern of Capella, Gemini and Betelgeuse was found.
+
+| Left out | How many |
+| --- | --- |
+| Telescope or other narrow view | 16 |
+| Drawing, or words over the sky | 12 |
+| Same photo or same author as another one, or the agency of two of the old photos | 9 |
+| Fisheye, or panorama over 120 degrees | 8 |
+| Day, ground or another subject | 8 |
+| No stars, or too few of them to tell where it is | 8 |
+| Montage, or made of pictures taken apart | 6 |
+| Star trails | 4 |
+| The person could not tell which stars are there | 1 |
+
+**Two more rules, also written before the run.**
+
+- The number of the page is only one: how many of the 21 come out right within 5 seconds. The ones within 10 seconds and with no limit are information, and do not take its place.
+- If the phone, once measured, is more than 6 times slower, the number is made again from the same times, already written in [`once.jsonl`](tests/once.jsonl). Never from another run.
+
+The run is `python -m sky.once`, one photo at a time, on four processors where nothing else of this project runs. The search uses one thread. It keeps each answer and refuses to look twice at the same photo.
+
+### What came out of the new photos
+
+Run on 30 December 2026, one time. **Within 5 seconds, 15 of the 21 came out right, and none in a wrong place.** This is the number of the page.
+
+| | Right | Wrong place | No place |
+| --- | --- | --- | --- |
+| **Within 5 seconds, the number of the page** | **15** | **0** | **6** |
+| Within 10 seconds, for information | 16 | 0 | 5 |
+| With no limit, for information | 20 | 0 | 1 |
+
+Of the 6 taken with a phone, 5 came out right within 5 seconds. Of the 16 with ground, 12.
+
+"Off" is the distance from the program to the worst landmark, as a part of the longest side of the photo. The rule asks for less than 2%. "Seconds" is the search only, on one processor of this computer.
+
+| Photo | Landmarks | Phone | Ground | Width | Seconds | Off | |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [new-01](https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Scorpius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_%28scorpius%29.jpg) | Antares, Shaula |  |  | 45° | 0.67 | 0.23% | right |
+| [new-02](https://commons.wikimedia.org/wiki/File:Zion_Night_Sky_-_Flickr_-_Joe_Parks.jpg) | Betelgeuse, Rigel |  | yes | 75° | 0.75 | 0.03% | right |
+| [new-03](https://commons.wikimedia.org/wiki/File:Thursday_Night_%2854060631028%29.jpg) | Polaris, Capella | yes | yes | 71° | 0.05 | 0.03% | right |
+| [new-04](https://commons.wikimedia.org/wiki/File:Sailing_the_Celestial_Seas_%28ann23043z%29.jpg) | Antares, Shaula | yes | yes | 65° | 0.09 | 0.18% | right |
+| [new-05](https://commons.wikimedia.org/wiki/File:Milky_way_in_Elbrus.jpg) | Altair, Rasalhague |  | yes | 96° | 52.91 | 0.04% | right, but after 5 s |
+| [new-06](https://commons.wikimedia.org/wiki/File:SR_Milky_Way_-_Sagittarius_%2815335215902%29.jpg) | Altair, Nunki |  | yes | 62° | 0.57 | 0.11% | right |
+| [new-07](https://commons.wikimedia.org/wiki/File:Amundsen-Scott_marsstation_ray_h_edit.jpg) | Antares, Shaula |  | yes | 65° | 0.14 | 0.04% | right |
+| [new-08](https://commons.wikimedia.org/wiki/File:Constellation_Scorpius_%28ground-based_image%29_%28heic0211e%29.jpg) | Antares, Shaula |  |  | 35° | 2.85 | 0.42% | right |
+| [new-09](https://commons.wikimedia.org/wiki/File:Milky_Way_from_Simeon,_Virginia.png) | M8, M7 |  |  | 24° | 8.22 | 0.48% | right, but after 5 s |
+| [new-10](https://commons.wikimedia.org/wiki/File:The_Geminid_Fireball_%28ann23043v%29.jpg) | Betelgeuse, Aldebaran | yes | yes | 73° | 1.61 | 0.09% | right |
+| [new-11](https://commons.wikimedia.org/wiki/File:Orion,_Sirius,_Lepus.jpg) | Betelgeuse, Procyon |  |  | 64° | 0.43 | 1.48% | right |
+| [new-12](https://commons.wikimedia.org/wiki/File:Beneath_the_Milky_Way.jpg) | Antares, M8 |  | yes | 97° | 53.31 | 0.12% | right, but after 5 s |
+| [new-13](https://commons.wikimedia.org/wiki/File:The_famous_Great_Bear_constellation,_looking_with_its_7_stars_on_a_cooking_pan._Wonderfull_skies_with_clear_views_at_the_stars_at_Dordogne._-_panoramio.jpg) | Dubhe, Alkaid |  | yes | 41° | 1.67 | 0.02% | right |
+| [new-14](https://commons.wikimedia.org/wiki/File:The_Atacama_Large_Millimeter_Array_%28ALMA%29_by_night,_under_the_Magellanic_Clouds.jpg) | Canopus, 47 Tucanae |  | yes | 87° | 86.79 | 0.03% | right, but after 5 s |
+| [new-15](https://commons.wikimedia.org/wiki/File:Untreusee_bei_Nacht_20200408_003.jpg) | Pleiades, Capella |  | yes | 65° | 1.54 | 0.24% | right |
+| [new-16](https://commons.wikimedia.org/wiki/File:11_October_2024_-_18_-_00_33_51_%2854058897137%29.png) | Capella, Betelgeuse | yes | yes | | 53.98 | | no place |
+| [new-17](https://commons.wikimedia.org/wiki/File:Orion_nebula_taken_with_an_18-55mm_kit_lens.jpg) | M42, Rigel |  |  | 11° | 16.85 | 0.12% | right, but after 5 s |
+| [new-18](https://commons.wikimedia.org/wiki/File:Core_Of_The_Milky_Way_%28153344677%29.jpeg) | Antares, M7 |  | yes | 68° | 0.23 | 0.24% | right |
+| [new-19](https://commons.wikimedia.org/wiki/File:Milky_Way_over_the_valley_of_Marukha_River,_Arkhyz,_Russi%D0%B0.jpg) | Antares, Dschubba |  | yes | 63° | 0.21 | 0.03% | right |
+| [new-20](https://commons.wikimedia.org/wiki/File:La_Osa_Mayor.jpg) | Dubhe, Alkaid | yes | yes | 69° | 0.04 | 0.03% | right |
+| [new-21](https://commons.wikimedia.org/wiki/File:Orion_constellation_,_Jupiter,_and_Aldebaran.jpg) | Sirius, Rigel | yes | yes | 71° | 0.06 | 0.04% | right |
+
+- Five came out right, but late: the three widest, of 87 to 97 degrees (`new-05`, `new-12` and `new-14`), and the two narrowest, of 11 and 24 degrees (`new-17` and `new-09`). The program tries the usual widths of a phone first.
+- The one with no place is `new-16`, of a phone, with few stars. It is the same one that a person almost could not read.
+- **One slip.** The rule above says that nothing else of this project runs on those four processors. During the run, around `new-11` and `new-12`, another script of ours was started there by mistake, and stopped by an error within seconds. A few other short scripts ran without being tied to any processor. All of this can only make a photo slower, so it can only take from the 15, never add to it. No photo has a time between 2.9 and 8.2 seconds, so a small delay moves none of them over the line.
+- With 21 photos the number is rough: 15 of 21 fits a true rate between about 50% and 86% (Wilson, 95%). It is also for photos in which a person could tell the stars.
+- The raw rows are in [`once.jsonl`](tests/once.jsonl), just as the run wrote them. Nothing in the program was changed because of this table.
+
 ## What must never fit
 
 None may be accepted. The seed of everything invented is 20261230.

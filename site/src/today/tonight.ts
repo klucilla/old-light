@@ -1,6 +1,6 @@
 /** What the page says about the night of a city, in the two languages. The numbers come from `heaven.ts`. */
 import type { Lang, Text } from '../shared/types';
-import { up, DARKER, LOW, MINUTE, type Here, type Tonight, type Window } from './heaven.ts';
+import { up, DARKER, DAY, LOW, MINUTE, type Here, type Tonight, type Window } from './heaven.ts';
 import type { Body } from '../scenes/sky/planets.ts';
 
 export type City = [zone: string, lat: number, lon: number, en: string, pt: string];
@@ -63,6 +63,7 @@ const phase = (lit: number, grows: boolean): Text =>
 function stretch(w: Window, now: number, clock: Clock): Text {
   const ten = 10 * MINUTE, from = clock(Math.ceil(w.from / ten) * ten), to = clock(Math.floor(w.to / ten) * ten);
   const end = both((l) => (w.late ? (l === 'pt' ? 'clarear' : 'dawn') : time(to, l)));
+  if (w.to - w.from > DAY - ten) return { en: 'all day and all night', pt: 'o dia e a noite toda' };
   if (w.from <= now) return { en: `now, until ${end.en}`, pt: `agora, até ${end.pt}` };
   if (w.early && w.late) return { en: 'all night', pt: 'a noite toda' };
   if (w.early) return { en: `from nightfall until ${end.en}`, pt: `do escurecer até ${end.pt}` };

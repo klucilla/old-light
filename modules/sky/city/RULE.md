@@ -28,7 +28,6 @@ The last two are in degrees and not in minutes because near the poles the Sun go
 
 - **Dark:** the Sun is at least 6 degrees under the horizon for the Moon, Venus and Jupiter, and at least 9 for Mercury, Mars, Saturn and the stars. Never with the Sun above the horizon.
 - **High enough:** at least 10 degrees above the horizon. Lower than that, houses, trees and haze hide it.
-- **Long enough:** in the list of the night, at least 20 minutes. Added after the first run of our own test, before anything was shown: in Natal, Jupiter was "visible" for one minute before dawn.
 - **"The brightest point"** only when it wins, after the air dims each one by its height, by at least 0.3 magnitudes against every other planet and every star that is up. The Moon is not a point: when it is up, the sentence says so.
 - **Never:** that the sky will be clear. Clouds, city lights and buildings do not enter, and the page says it.
 
@@ -40,3 +39,14 @@ The last two are in degrees and not in minutes because near the poles the Sun go
 - If the Sun does not go 6 degrees under the horizon, the page says that the night does not get dark. If it does not set, it says that. If it does not rise, it says that too.
 - The hour is the one of the city, never the one of the device.
 - Without a city, the page does not guess: not from the clock, not from the language, not from the address.
+
+## Changes
+
+All on 31 December 2026, after the comparison with Horizons, which had nothing outside the limits. None of them touches the comparison or its limits. They are about what the page says.
+
+- **Long enough:** a planet or the Moon enters the list of the night only when it can be seen for 20 minutes. Our own test found Jupiter "visible" for one minute before dawn in Natal.
+- **The first minutes of the dark:** when the Sun is 6 to 12 degrees under the horizon and nothing can be seen yet, the page speaks of the hour when it will be dark, and not of now.
+- **When no point wins:** the page names a planet that is at least 15 degrees high, and if there is none, the brightest star. A planet lower than that may go in a few minutes.
+- **Already gone** is not the same as **not tonight**. The page first said "not tonight" of Saturn, in Lisbon, after it had set.
+- **Dark for 24 hours:** the page counts from now to the same hour of the next day, and promises no dawn. With the noon as the end of the night, it said in Longyearbyen that Jupiter and Saturn had gone, and both were still to come.
+- **Figures:** 32 that people know or that show the way. The faint ones left the list, because nobody finds them from a city.

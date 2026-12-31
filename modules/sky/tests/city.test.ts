@@ -91,6 +91,19 @@ describe('the night', () => {
     expect([0, 30]).toContain(minute(nextHalf(Date.parse('2027-05-01T13:52Z'), (w) => minute(w).minute)).minute);
     expect(night('Tokyo', '2026-12-31T06:00Z').w.look.en).toMatch(/^At [56](:30)? PM, look /);
   });
+  it('counts the next 24 hours where it is dark all day, and promises no dawn', () => {
+    for (const hour of ['2026-12-31T09:00Z', '2026-12-31T11:00Z', '2026-12-31T20:00Z', '2027-01-20T09:00Z']) {
+      const { t, w } = night('Longyearbyen', hour), c = city('Longyearbyen'), here = { lat: c[1], lon: c[2] }, now = Date.parse(hour);
+      expect(t.live).toBe(true);
+      expect(JSON.stringify(w.rows)).not.toMatch(/dawn|nightfall|"all night"/);
+      for (const { body, window } of t.seen) {
+        const up = Array.from({ length: 24 * 6 }, (_, i) => now + i * 600_000).filter((m) => canSee(body, bodies(m, here).find((b) => b.body === body)!.alt, sunUp(m, here).alt)).length;
+        if (up > 4) expect(window, `${body}, ${hour}`).not.toBeNull();
+        if (!up) expect(window, `${body}, ${hour}`).toBeNull();
+      }
+    }
+    expect(night('Longyearbyen', '2026-12-31T11:00Z').w.rows.map((r) => r.body)).toEqual(['saturn', 'jupiter', 'mars']);
+  });
   it('says when the Sun does not set, does not rise, or does not go low enough', () => {
     const summer = night('Tromsø', '2027-06-21T11:00Z'), winter = night('Tromsø', '2026-12-31T11:00Z'), pale = night('Helsinki', '2027-06-21T11:00Z');
     expect(summer.w.look.en).toBe('Tonight the sky does not get dark.');

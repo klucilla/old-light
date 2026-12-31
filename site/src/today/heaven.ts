@@ -136,6 +136,9 @@ export function tonight(now: number, here: Here, stars: Star[], minute: (when: n
   let noon = now - (H / 360) * DAY;
   // In the morning, with light, the night that ended does not matter anymore
   if (now - noon > DAY / 2 && (sun(now) > DARK || (sun(now) > NIGHT && !targetAt(now, here, stars) && !canSee('moon', bodies(now, here).at(-1)!.alt, sun(now))))) noon += DAY;
+  // Where it is dark for 24 hours, noon does not end anything: the night that matters is from now to the same hour tomorrow
+  const always = sun(noon) <= DARK && sun(noon + DAY) <= DARK && sun(now) <= DARK;
+  if (always) noon = now;
   const end = noon + DAY, low = noon + DAY / 2;
   const day = stretches(noon, end, (t) => sun(t) < -0.833), dark = stretches(noon, end, (t) => sun(t) <= DARK);
   const [a, b] = dark.length ? [dark[0]![0], dark.at(-1)![1]] : [low, low];
@@ -153,7 +156,7 @@ export function tonight(now: number, here: Here, stars: Star[], minute: (when: n
     const every = dark.length ? stretches(a, b, (t) => canSee(body, of(t).alt, sun(t))) : [], window = every.find((w) => w[1] - Math.max(w[0], start) > SHORT);
     if (!window) return { body, window: null, gone: every.some((w) => w[1] - w[0] > SHORT && w[0] < now) };
     const usable = stretches(a, b, (t) => sun(t) <= needs(body));
-    return { body, window: { from: window[0], to: window[1], az: of(Math.max(start, window[0])).az, early: window[0] - usable[0]![0] < 10 * MINUTE, late: usable.at(-1)![1] - window[1] < 10 * MINUTE }, gone: false };
+    return { body, window: { from: window[0], to: window[1], az: of(Math.max(start, window[0])).az, early: !always && window[0] - usable[0]![0] < 10 * MINUTE, late: !always && usable.at(-1)![1] - window[1] < 10 * MINUTE }, gone: false };
   });
   return {
     kind: dark.length ? 'night' : 'pale',

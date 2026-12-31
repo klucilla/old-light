@@ -1,0 +1,24 @@
+{
+ "left_out": [
+  "2023exm",
+  "2023kuy",
+  "2023ndu",
+  "2024gyr",
+  "2025msz"
+ ],
+ "cut": 5.0,
+ "photos_in_c": 4807,
+ "hits_in_c": 1,
+ "photos_to_search": 4610,
+ "expected_false_hits": 0.96,
+ "hits_in_c_at_5": 1,
+ "empty_spots": 276600,
+ "hits_in_empty_spots": 174,
+ "supernovas": 242,
+ "restless_spots": [
+  "2023eb",
+  "2025ina"
+ ],
+ "not_checked": [],
+ "expected_false_hits_of_both_readings": 1.92
+}

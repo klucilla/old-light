@@ -26,6 +26,7 @@
   {"match": "modules/stars/raw/osc/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
   {"match": "modules/stars/raw/sn/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
   {"match": "modules/stars/raw/gaia/*", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
-  {"match": "modules/stars/raw/*.tsv", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"}
+  {"match": "modules/stars/raw/*.tsv", "why": "supports SN 1986G, an open candidate: the reports, papers and lists that were read"},
+  {"match": "modules/stars/raw/*", "why": "the owner said on 29 December 2026 that everything of Stars stays while SN 1986G is open"}
  ]
 }

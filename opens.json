@@ -15,7 +15,8 @@
   "2027-01-10": "archive/ball-on-a-blue-wheel",
   "2027-01-11": "archive/black-ball-on-the-sun",
   "2027-01-12": "archive/lost-clouds-of-neptune",
-  "2027-01-13": "archive/grew-in-a-day"
+  "2027-01-13": "archive/grew-in-a-day",
+  "2027-01-14": "archive/not-the-moon"
  },
  "witness": {
   "2026-12-28": "archive/doomed-star",
@@ -34,7 +35,8 @@
   "2027-01-10": "archive/bent-by-a-giant",
   "2027-01-11": "archive/blue-goodbye",
   "2027-01-12": "archive/blue-dot",
-  "2027-01-13": "archive/cartwheel"
+  "2027-01-13": "archive/cartwheel",
+  "2027-01-14": "archive/green-ribbons"
  },
  "stars": {
   "2026-12-29": "archive/v0384-gem",
@@ -52,7 +54,8 @@
   "2027-01-10": "archive/spot-bigger-than-earth",
   "2027-01-11": "archive/runaway-star",
   "2027-01-12": "archive/cz-ori",
-  "2027-01-13": "archive/ghost-with-wings"
+  "2027-01-13": "archive/ghost-with-wings",
+  "2027-01-14": "archive/star-that-blew-up"
  },
  "asteroids": {
   "2026-12-28": "archive/ceres",
@@ -71,7 +74,8 @@
   "2027-01-10": "archive/hole-in-the-desert",
   "2027-01-11": "example/two-tails",
   "2027-01-12": "archive/falling-star",
-  "2027-01-13": "archive/just-passing-by"
+  "2027-01-13": "archive/just-passing-by",
+  "2027-01-14": "archive/ida"
  },
  "worlds": {
   "2026-12-29": "archive/torn-wheel",
@@ -89,6 +93,7 @@
   "2027-01-10": "archive/sponge-moon",
   "2027-01-11": "archive/blue-sunset",
   "2027-01-12": "archive/six-sides",
-  "2027-01-13": "archive/family-photo"
+  "2027-01-13": "archive/family-photo",
+  "2027-01-14": "archive/drawn-island"
  }
 }

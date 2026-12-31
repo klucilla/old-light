@@ -167,6 +167,13 @@ It is the last one. One measurement, one count.
 
 The recipe changed once after the count of round two: each limit now drops 1 per cent, and not 3. We tried six settings on the measurements of round two and kept this one. With it, round two gives 57 with at most one false lead, and 60 with at most two, before any word. We do not count that as a pass: the setting was chosen after the count, and one lost word would undo it.
 
+#### Notes added while the measurement ran, before any score
+
+- **The text of this round was made again once.** It gave the number of one random place, and the public table links that number to its photos. Only that number was taken out. The original is commit `64063753867ab7f511558a21aee44b072ab5f146`, of 20:05 on 30 December 2026. luz-0-maestro read it at 22:06, with the measurement still running, and keeps it. The programs are the same, byte for byte.
+- **A doubt about steps 5 and 6, solved before any score.** For a while, the plan was to call every spot in a random place false, even one that both of us call `new spot`. That is harder than what is written above. A rule written before does not change in the middle, not even to become harder. So steps 5 and 6 stay as they are and give the official result. The harder count goes beside it, only as information.
+- **A limit of the blind look:** luz-0-maestro had already been told what the spot of one random place looks like. To make up for it, the sheet is shuffled, says nothing about where a picture comes from, and nobody tells how many come from random places. The words of luz-0-maestro are committed before the key is opened.
+- **One picture is kept out for now.** The rule says that every lead in a random place goes in the pull request as a picture. One of them may be a real new spot, so its picture and its number wait until the owner of the project has seen it.
+
 ## What was not read
 
 - **The list of Bickel and others:** [the site that keeps it](https://doi.org/10.48620/417) stops robots, and we do not go around that. Until a person downloads it, a lead has to be checked in it by hand.

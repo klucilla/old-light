@@ -60,6 +60,14 @@ describe('the sky over a city', () => {
   });
 });
 
+it('calls a star the brightest point only by a wide lead, because its brightness comes from an old list', () => {
+  const here = { lat: -23.5, lon: -46.6 }, when = Date.parse('2027-01-01T02:00Z');
+  // Brighter than any planet, and at the same height: only the lead between the two changes
+  const best = (lead: number) => targetAt(when, here, [[96, -52.7, -9, 'One'], [96, -52.7, -9 + lead, 'Two']])!;
+  expect([best(0.45), best(0.55), best(0.65)].map((t) => t.best)).toEqual([false, false, true]);
+  expect(best(0.65).name).toBe('One');
+});
+
 describe('the night', () => {
   it('keeps its word in every city, all year', () => {
     for (const [i, c] of all.entries()) for (let k = i % 2; k < 12; k += 2) {

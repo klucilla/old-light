@@ -49,4 +49,5 @@ All on 31 December 2026, after the comparison with Horizons, which had nothing o
 - **When no point wins:** the page names a planet that is at least 15 degrees high, and if there is none, the brightest star. A planet lower than that may go in a few minutes.
 - **Already gone** is not the same as **not tonight**. The page first said "not tonight" of Saturn, in Lisbon, after it had set.
 - **Dark for 24 hours:** the page counts from now to the same hour of the next day, and promises no dawn. With the noon as the end of the night, it said in Longyearbyen that Jupiter and Saturn had gone, and both were still to come.
+- **A star needs a wider lead:** a planet is "the brightest point" when it wins by 0.3 magnitudes, as before. A star now has to win by 0.6. The brightness of the stars comes from SAO, an old list, and with 0.3 the page called Canopus the brightest when Alpha Centauri was.
 - **Figures:** 32 that people know or that show the way. The faint ones left the list, because nobody finds them from a city.

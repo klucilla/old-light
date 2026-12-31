@@ -109,6 +109,8 @@ export interface Tonight {
   seen: { body: Body; window: Window | null; gone: boolean }[];
 }
 
+/** How much brighter than all the others the winner must look. The brightness of a star comes from an old list, so a star needs more. */
+const LEAD = { planet: 0.3, star: 0.6 };
 /** What to look for at one moment: the brightest point. When no point wins, a planet that is not about to go, or a star. */
 export function targetAt(when: number, here: Here, stars: Star[]): Target | null {
   const sun = sunUp(when, here).alt;
@@ -118,7 +120,7 @@ export function targetAt(when: number, here: Here, stars: Star[]): Target | null
   ].filter((p) => p.alt > 0).map((p) => ({ ...p, looks: through(p.mag, p.alt) })).sort((a, b) => a.looks - b.looks);
   const see = all.filter((p) => canSee(p.body, p.alt, sun));
   if (!see.length) return null;
-  const best = see[0] === all[0] && (all.length < 2 || all[1]!.looks - all[0]!.looks >= 0.3);
+  const best = see[0] === all[0] && (all.length < 2 || all[1]!.looks - all[0]!.looks >= LEAD[see[0]!.body === 'star' ? 'star' : 'planet']);
   const { body, name, alt, az } = best ? see[0]! : see.find((p) => p.body !== 'star' && p.alt >= LOW + 5) ?? see.find((p) => p.body === 'star') ?? see[0]!;
   return { body, name, alt, az, best };
 }

@@ -1,16 +1,14 @@
 """Writes the two light lists behind "The sky of your city tonight": `site/src/today/cities.json` and `site/src/today/stars.json`.
 
-    uv run --project modules/sky python -X utf8 modules/sky/city/make.py <ne_10m_populated_places.geojson>
+    uv run --project modules/sky --with tzdata python -X utf8 modules/sky/city/make.py <ne_10m_populated_places.geojson>
 
 Cities: name and place from Natural Earth 5.1.2 (public domain). Its time zones are not used: it gives Prague the zone of
 Chicago. The zone comes from the IANA list, `zone.tab`: the one of the country, and where a country has several, the
 choice is written below and must be one of that country.
-Stars, names and figures: the files that the site already has, in `site/public/data/`. The brightness of the stars with a
-name comes from the Yale Bright Star Catalogue (`bsc5p` at NASA's HEASARC), because the older one is off by up to 0.8 there,
-and "the brightest point" hangs on it. Two stars that the eye sees as one count together: Alpha Centauri, Acrux, Castor.
+Stars, names and figures: the files that the site already has, in `site/public/data/`. Nothing else is read for them. The
+brightness is the one of SAO, which is old: `heaven.ts` asks for a wider lead before it calls a star the brightest point.
 """
 import json
-import math
 import struct
 import sys
 from collections import defaultdict
@@ -19,9 +17,6 @@ from pathlib import Path
 import tzdata
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "modules/sky"))
-from sky.stars import TAP, apart, fetch, votable  # noqa: E402
-
 SITE = ROOT / "site"
 WORLD = """Lisbon|Porto|Madrid|Barcelona|Paris|London|Edinburgh|Dublin|Brussels|Amsterdam|Berlin|Munich|Vienna|Zürich|Rome|Milan|Athens
 Prague|Warsaw|Budapest|Bucharest|Sofia|Belgrade|Copenhagen|Stockholm|Oslo|Tromsø|Helsinki|Reykjavik|Kyiv|Moscow|Saint Petersburg|Istanbul|Longyearbyen
@@ -86,14 +81,6 @@ def cities(source: str) -> list:
 
 
 def stars() -> dict:
-    yale = [(r["ra"], r["dec"], r["vmag"]) for r in votable(fetch("bsc.xml", TAP, {"REQUEST": "doQuery", "LANG": "ADQL", "QUERY": "SELECT hr,name,ra,dec,vmag FROM bsc5p WHERE vmag<3.5"}))]
-
-    def bright(ra: float, dec: float, old: float) -> float:
-        near = [m for a, d, m in yale if apart((a, d), (ra, dec)) < 120]
-        new = round(-2.5 * math.log10(sum(10 ** (-0.4 * m) for m in near)), 1) + 0.0 if near else old
-        assert near and abs(new - old) < 1, (ra, dec, old, near)
-        return new
-
     data = SITE / "public/data"
     raw = (data / "sky/stars.bin").read_bytes()
     n = struct.unpack_from("<I", raw)[0]
@@ -106,7 +93,7 @@ def stars() -> dict:
         mag, ra, dec = raw[4 + 6 * n + i] / 20 - 2, three(4 + 3 * i) * 360, three(4 + 3 * n + 3 * i) * 180 - 90
         if mag <= 4.3:
             named = mag < 1.7 and i in names
-            out.append([round(ra, 1), round(dec, 1), bright(ra, dec, mag) if named else round(mag, 1)] + ([CALLED.get(names[i], names[i])] if named else []))
+            out.append([round(ra, 1), round(dec, 1), round(mag, 1) + 0.0] + ([CALLED.get(names[i], names[i])] if named else []))
     return {"from": figures["from"], "licence": figures["licence"], "stars": out, "figures": [{"name": called[k], "lines": figures["lines"][k]} for k in FIGURES]}
 
 

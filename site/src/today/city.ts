@@ -56,7 +56,6 @@ const HOW = `<dialog class="how" aria-labelledby="city-how"><div class="sheet">
   <ul>${link('https://ssd.jpl.nasa.gov/planets/approx_pos.html', { en: 'Planets: approximate positions, by NASA/JPL', pt: 'Planetas: posições aproximadas, da NASA/JPL' })}
   ${link('https://ssd.jpl.nasa.gov/horizons/', { en: 'The comparison: JPL Horizons', pt: 'A comparação: JPL Horizons' })}
   ${link('https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/sao.html', { en: "Stars: SAO Star Catalog, Smithsonian, by NASA's HEASARC", pt: 'Estrelas: SAO Star Catalog, Smithsonian, pelo HEASARC da NASA' })}
-  ${link('https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html', { en: 'Brightness of the stars with a name: Yale Bright Star Catalog, by HEASARC', pt: 'Brilho das estrelas com nome: Yale Bright Star Catalog, pelo HEASARC' })}
   ${link('https://exopla.net/star-names/modern-iau-star-names/', { en: 'Names of the stars: IAU Catalog of Star Names', pt: 'Nomes das estrelas: catálogo da União Astronômica Internacional' })}
   ${link('https://github.com/ofrohn/d3-celestial', { en: 'Figures of the constellations: d3-celestial, by Olaf Frohn', pt: 'Figuras das constelações: d3-celestial, de Olaf Frohn' }, sky.licence)}
   ${link('https://www.naturalearthdata.com/', { en: 'Cities: Natural Earth', pt: 'Cidades: Natural Earth' }, 'Made with Natural Earth.')}

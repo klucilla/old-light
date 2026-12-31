@@ -101,7 +101,8 @@ export function luck(n: number, k: number, p: number): number {
   return Math.min(0, (log + Math.log(sum)) / Math.LN10);
 }
 
-type Frame = { w: number; h: number; px: Float64Array; py: Float64Array; n: number };
+/** `low` is how far down from the middle this reading goes: the whole photo, or only its upper half. */
+type Frame = { w: number; h: number; low: number; px: Float64Array; py: Float64Array; n: number };
 
 /** The stars of the list that a lens puts inside the photo, the brightest first, at most `most`. */
 function inside(stars: Stars, l: Lens, fr: Frame, most: number, upTo = stars.n): { id: number; x: number; y: number }[] {
@@ -110,7 +111,7 @@ function inside(stars: Stars, l: Lens, fr: Frame, most: number, upTo = stars.n):
     const x = at[3 * i]!, y = at[3 * i + 1]!, z = at[3 * i + 2]!;
     if (r[6]! * x + r[7]! * y + r[8]! * z < reach) continue;
     const p = project(l, x, y, z);
-    if (p && Math.abs(p[0]) < hw && Math.abs(p[1]) < hh) out.push({ id: i, x: p[0], y: p[1] });
+    if (p && Math.abs(p[0]) < hw && p[1] > -hh && p[1] < fr.low) out.push({ id: i, x: p[0], y: p[1] });
   }
   return out;
 }
@@ -203,13 +204,13 @@ function judge(l: Lens, stars: Stars, fr: Frame, near: number, tried: number) {
   const order = [...m].sort((a, b) => a.point - b.point), makes = order.filter((_, i) => i % 2 === 0), makers = new Set(makes.map((x) => x.point)), taken = new Set(makes.map((x) => x.star));
   const half = fit(lens, stars, fr, makes, makes.length < 8 ? 4 : 6, 6);
   const judges = range(fr.n).filter((p) => !makers.has(p)), there = inside(stars, half, fr, fr.n).filter((s) => !taken.has(s.id));
-  const right = pair(fr, judges, there, near), p = (there.length * Math.PI * near * near) / (fr.w * fr.h);
+  const right = pair(fr, judges, there, near), p = (there.length * Math.PI * near * near) / (fr.w * (fr.h / 2 + fr.low));
   return { lens, m, chance: Math.min(0, luck(judges.length, right.length, p) + Math.log10(Math.max(1, tried))), judged: right.length, median: median(m.map((x) => x.off)) };
 }
 
 /** After a photo was accepted by the rule: the same lens measured again with more stars, and with its axis free. It never decides if a photo fits. */
 export function refine(place: Place, w: number, h: number, found: Point[], stars: Stars, most = 800): Place {
-  const n = Math.min(most, found.length), fr: Frame = { w, h, n, px: Float64Array.from(found.slice(0, n), (p) => p.x + 0.5 - w / 2), py: Float64Array.from(found.slice(0, n), (p) => p.y + 0.5 - h / 2) };
+  const n = Math.min(most, found.length), fr: Frame = { w, h, low: h / 2, n, px: Float64Array.from(found.slice(0, n), (p) => p.x + 0.5 - w / 2), py: Float64Array.from(found.slice(0, n), (p) => p.y + 0.5 - h / 2) };
   const near = RULE.near * Math.max(w, h);
   let lens = place.lens, m = place.matches;
   for (const room of [1, 1, 0.7, 0.7]) {
@@ -269,7 +270,8 @@ function around(stars: Stars, n: number, reach: number): Shape {
 
 const from = (v: Float64Array, x: number) => { let a = 0, b = v.length; while (a < b) { const m = (a + b) >> 1; if (v[m]! < x) a = m + 1; else b = m; } return a; };
 
-export type Choice = { zooms?: number[]; limit?: number; now?: () => number };
+/** `against` is a place already found, when what is wanted is the sky of the other hand. */
+export type Choice = { zooms?: number[]; limit?: number; now?: () => number; against?: Place };
 
 /** The points that the search uses, from the brightest. No more than three of them in the same small corner: a row of lights or a branch is not a constellation. */
 export function chosen(found: Point[], long: number): Point[] {
@@ -286,11 +288,14 @@ export function chosen(found: Point[], long: number): Point[] {
 /** `w` and `h` of the work image, its points from the brightest, and the stars. */
 export function solve(w: number, h: number, found: Point[], stars: Stars, choice: Choice = {}): Answer {
   const now = choice.now ?? (() => performance.now()), end = now() + (choice.limit ?? 60_000), long = Math.max(w, h), near = RULE.near * long;
-  // two readings of the same photo: only what is clear, for a photo with trees and roofs, and everything, for a sky full of stars
-  const lists = [found.filter((p) => p.clear), found].map((l) => chosen(l, long)).filter((l) => l.length >= RULE.matches);
-  if (!lists.length) return { place: null, why: 'few points', tried: 0 };
-  const frames = lists.map((l): Frame => ({ w, h, n: l.length, px: Float64Array.from(l, (p) => p.x + 0.5 - w / 2), py: Float64Array.from(l, (p) => p.y + 0.5 - h / 2) }));
-  let tried = 0, kept: Place | null = null;
+  // three readings of the same photo: only its upper half, without the ground or the water. What is clear, for a photo with trees and roofs. And everything, for a sky full of stars
+  const read = (l: Point[], low: number): Frame[] => {
+    const c = chosen(l, long);
+    return c.length < RULE.matches ? [] : [{ w, h, low, n: c.length, px: Float64Array.from(c, (p) => p.x + 0.5 - w / 2), py: Float64Array.from(c, (p) => p.y + 0.5 - h / 2) }];
+  };
+  const frames = [...read(found.filter((p) => p.y + 0.5 < h / 2), 0), ...read(found.filter((p) => p.clear), h / 2), ...read(found, h / 2)];
+  if (!frames.length) return { place: null, why: 'few points', tried: 0 };
+  let tried = choice.against?.tried ?? 0;
   const seen = new Set<string>();
   const at = stars.at, S = new Float64Array(9), r = new Float64Array(9), angle = (a: number[], b: number[]) => Math.acos(Math.min(1, a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!));
   // all the widths with the brightest points first, and only then deeper, in the wide ones: there are fewer places to try, and more stars to choose from
@@ -298,8 +303,8 @@ export function solve(w: number, h: number, found: Point[], stars: Stars, choice
   for (const [round, widths] of [all, deep].entries()) for (const zoom of widths) {
     const l0 = { r: [], f: long / 2 / Math.tan((zoom / 2) * DEG), a: 1 / 3, b: 2 / 15 }, corner = Math.atan(Math.hypot(w, h) / 2 / l0.f);
     // the list down to where a photo of this width would hold about 25 stars, and the corners of the triangles from the brightest 16
-    const part = (4 * Math.atan(w / 2 / l0.f) * Math.atan(h / 2 / l0.f)) / (4 * Math.PI), many = Math.min(stars.n, Math.max(round ? 700 : 120, Math.round(25 / part))), tops = Math.min(many, Math.max(round ? 350 : 80, Math.round(16 / part)));
-    const next = around(stars, tops, Math.min(1.4, 2 * corner * 1.05)), first = round ? 24 : tops > 2000 ? 9 : 11, before = round ? 11 : 2;
+    const part = (4 * Math.atan(w / 2 / l0.f) * Math.atan(h / 2 / l0.f)) / (4 * Math.PI), many = Math.min(stars.n, Math.max(round ? 450 : 120, Math.round(25 / part))), tops = Math.min(many, Math.max(round ? 250 : 80, Math.round(16 / part)));
+    const next = around(stars, tops, Math.min(1.4, 2 * corner * 1.05)), first = round ? 16 : tops > 2000 ? 9 : 11, before = round ? 11 : 2;
     const net = 0.024 * Math.tan((zoom / 2) * DEG), side = Math.min(1024, 2 ** Math.ceil(Math.log2(2 / net))), there = map(stars, many, net, side);
     for (const fr of frames) {
     const n = fr.n, top = Math.min(n, first);
@@ -351,14 +356,17 @@ export function solve(w: number, h: number, found: Point[], stars: Stars, choice
         const j = judge(l, stars, fr, near, tried), wide = (2 * unbend(long / 2 / j.lens.f, j.lens)) / DEG;
         if (j.m.length < RULE.matches || j.judged < RULE.judged || j.chance > RULE.chance || j.median > RULE.median * near || !(wide >= RULE.narrow && wide <= RULE.wide)) continue;
         const place = tell(j.lens, j.m, tried, j, wide, near);
-        if (!place.mirrored) return { place, why: '', tried };
-        if (!kept || place.chance < kept.chance) kept = place; // the mirrored sky only counts when the other one fails
+        if (choice.against) { if (place.mirrored === choice.against.mirrored) continue; return { place, why: '', tried }; }
+        // A lake shows the sky twice, once in each hand. When that may be, the other one is looked for with the same lens, and the stronger stays: water shows fewer stars
+        if (!place.mirrored && place.matches.some((m) => fr.py[m.point]! < 0)) return { place, why: '', tried };
+        const other = solve(w, h, found, stars, { now, limit: end - now(), zooms: [wide, wide / STEP, wide * STEP], against: place });
+        return { place: other.place && other.place.chance < place.chance ? other.place : place, why: '', tried: other.tried };
       }
-      if (now() > end) return { place: kept, why: kept ? '' : 'time', tried };
+      if (now() > end) return { place: null, why: 'time', tried };
     }
     }
   }
-  return { place: kept, why: kept ? '' : 'no fit', tried };
+  return { place: null, why: 'no fit', tried };
 }
 
 /** How many of the brightest points have a star near, with a wide net: the lens is not known yet. */

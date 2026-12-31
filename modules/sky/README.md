@@ -25,7 +25,7 @@ If any fails, the page says that it could not recognize the sky, and gives no pl
 
 **After a photo is accepted,** the lens is measured once more, with up to 800 points and two numbers more, for how far the axis of the lens falls from the middle of the photo. That is for the names and the measures. It never decides if a photo fits.
 
-**A mirrored photo.** The mirrored sky is also tried. If only that one fits, the page gives the place together with a notice that the photo is mirrored. It never gives it without the notice.
+**A mirrored photo.** The mirrored sky is also tried. If only that one fits, the page gives the place together with a notice that the photo is mirrored. It never gives it without the notice. If both fit, the photo shows a sky and its reflection, and the one with the smaller chance of being luck stays.
 
 **Bright enough?** The page has three answers: yes, no, and we cannot tell. The faintest star that shows is measured in each photo. If the catalog ends before the photo does, the limit is "at least this faint", and something fainter than that is "we cannot tell".
 
@@ -38,9 +38,13 @@ The first program knew 3 of the first 7 free photos that it tried, with 8 second
 - **It has to look like a star:** small, round, and with an even background around it. Its light is summed over its own size.
 - **It cannot be on the ground:** a piece of the photo where most of the strong spots do not look like stars is left out.
 - **At most three from the same small corner,** 1.2% of the longest side, so that a row of lamps does not take the list.
-- **Two readings of each photo.** One is strict about the even background, for photos with trees and roofs. The other is not, for a sky so full of stars that they touch. Each one is judged by itself with the four conditions, and the places tried in both are added in condition 2.
+- **Three readings of each photo.** One takes only the upper half, where there is no ground and no water. One takes the whole photo and is strict about the even background, for photos with trees and roofs. The last one takes the whole photo and is not strict, for a sky so full of stars that they touch. Each one is judged by itself with the four conditions, with the area and the stars of its own part. The places tried in all three are added in condition 2.
 
-The search also goes deeper in wide photos: up to the 24 brightest points, and more stars of the list. Every place tried is counted.
+The search also goes deeper in wide photos: up to the 16 brightest points, and more stars of the list. Every place tried is counted.
+
+**The lake.** The reading of the upper half came from one photo. The program said that it was mirrored, and no caption said what it was. With only the sky of that photo, it found the same region the right way round. With only the water, it found it mirrored. It had read the reflection of the stars in the lake, and the notice would have been wrong. Now it reads the sky first.
+
+The same photo, mirrored by us, then came out as a normal sky without the notice, because the reflection of a reflection looks right. So when a mirrored sky fits, or when every match is in the lower half, the program looks for the other sky with the same lens, and keeps the stronger. Water shows fewer stars.
 
 The free photos were used to make these choices. So the number of them that the program knows says that it works on those, and does not measure how often it will work on a new photo.
 
@@ -85,12 +89,16 @@ None may be accepted. The seed of everything invented is 20261230.
 | Photos of city lights at night | 6 | 2 |
 | Photos of rain or snow | 6 | 2 |
 | Photos of blurred lights | 6 | 2 |
-| Dark photos with hot pixels, real | 4 | 2 |
+| Dark photos with hot pixels, real | 4 | 1 |
 | Dark photos with hot pixels, invented | 200 | |
 | Points by chance, from 12 to 200 of them | 1,000 | |
 | Each free photo of the sky, against a scrambled catalog | 100 for each photo | |
 
 In a scrambled catalog each star keeps its brightness and its height in the sky, and gets another right ascension by chance. A sky that is only turned or mirrored would still be a sky, and would be no test.
+
+For the real dark photos we planned 2 kept closed, and found only five in all with a licence that we can use.
+
+The search runs to its end in all of these, with no limit of time. The page will have one, and will stop earlier in the same order, so it tries fewer places and never others. What is invented goes first, and the photos after it. `sky/never.py` makes the cases and writes down each answer.
 
 Each free photo of the sky is also mirrored. It has to come out with the notice, or without a place.
 

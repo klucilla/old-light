@@ -111,6 +111,41 @@
   "licence": "Public domain",
   "licence_url": ""
  },
+ "dark-01": {
+  "title": "Dark Frame Master.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dark_Frame_Master.jpg",
+  "author": "HiyoriX",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "dark-02": {
+  "title": "Темновой кадр.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D0%BC%D0%BD%D0%BE%D0%B2%D0%BE%D0%B9_%D0%BA%D0%B0%D0%B4%D1%80.jpg",
+  "author": "sl2va",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "dark-03": {
+  "title": "Content shadowcam calibration images C002681677S thru C002681691S.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Content_shadowcam_calibration_images_C002681677S_thru_C002681691S.png",
+  "author": "NASA/KARI/ASU",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "dark-04": {
+  "title": "Blue Noise.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue_Noise.jpg",
+  "author": "MaZzuk",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "dark-closed-01": {
+  "title": "Bad pixels (badcol).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bad_pixels_(badcol).jpg",
+  "author": "ESO",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0"
+ },
  "rain-01": {
   "title": "Snowfall at night over Brofjorden and Preemraff oil refinery.jpg",
   "page": "https://commons.wikimedia.org/wiki/File:Snowfall_at_night_over_Brofjorden_and_Preemraff_oil_refinery.jpg",

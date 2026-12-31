@@ -220,6 +220,7 @@ Written on 30 December 2026, after the result. Nothing here changes a count.
 
 - **One of our false leads is in a catalogue that was already public:** Paata Ivanisvili, [A catalogue of 166 candidate new impact sites on Mars from repeat Context Camera imaging](https://paatai.github.io/papers/mars-new-impacts-catalogue.pdf), November 2026, with [a page](https://paatai.github.io/vibe-projects/mars/) and a table of all the places. It uses the same photos and the same idea: compare photos of one place from different years. The credit for this spot goes to that catalogue.
 - **Which one:** the spot of random place 35 that both of us called `new spot` is its candidate 150. The two positions are 0.3 km apart. It uses the same five photos, and gives the same window, from 13 March 2021 to 31 December 2022. It gives the spot 85 per cent of being a new impact. No HiRISE photo covers it.
+- **Why its number is here now:** the notes above say that it waits for the owner of the project. The place is already public in that catalogue, so luz-0-maestro said that it may be written.
 - **It is a candidate, not a confirmed impact.** The catalogue says so of all its 166 places, and it does not say that it was reviewed by other scientists.
 - **So not every false lead was false.** The result is still the one that the rule gives, 43 of 120. A rule written before does not change because of what we learned later.
 - **None of our other strongest spots in the random places is there.** We compared the 20 with its 166 candidates and its 339 rejected or known places. Apart from the two marks of place 35, the nearest is 34 km away.
@@ -233,7 +234,10 @@ Written on 30 December 2026, after the result. Nothing here changes a count.
 ## What was not read
 
 - **The list of Bickel and others:** [the site that keeps it](https://doi.org/10.48620/417) stops robots, and we do not go around that. Until a person downloads it, a lead has to be checked in it by hand.
+  By the catalogue of Ivanisvili, that list only goes up to 50 degrees from InSight, so it cannot have the spot of place 35.
 - The lists that the teams of CTX and HiRISE keep and do not publish.
+- **The catalogue of Ivanisvili:** we read its summary, its data and checks, the page of candidate 150 and its table of places. We did not read the pages of the other 165 candidates.
+- **The catalogue of Podobnaya and others:** we read the table of places. We did not open the file with the data of each impact.
 
 ## Sources and terms
 

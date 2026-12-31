@@ -10,7 +10,7 @@ O que muda todo dia, como o tamanho da fila da Testemunha, está no aviso de seg
 | Testemunha | 201 explosões | 8.319 supernovas que passam na lista e nunca foram olhadas | ZTF, no IRSA; Bright Transient Survey, do ZTF; TNS; TESS; ATLAS, medida sob pedido | NOIRLab, câmera DECam: vem depois da caçada das brilhantes. Não tem foto de diferença pronta, então a medida precisa ser nossa. AstroBin: eles não fazem buscas para outros projetos. |
 | Estrelas | 492 estrelas | as estrelas fora do sorteio, que ninguém contou | Chapas de Harvard, DASCH; Avisos do ZTF, no ALeRCE; Gaia; VSX | APPLAUSE: chapas de outros observatórios. Ainda sem teste. |
 | Asteroides | 1 pedaço de céu com busca própria, e 131 asteroides na fila do "Adote" | cinco respostas para cada um dos 131 asteroides da fila | ZTF, no IRSA; JPL; SkyBoT; Minor Planet Center | SSOIS: acha o mesmo asteroide em outro telescópio. Testado em 30/12/2026: achou seis de dez, e os outros quatro não tinham foto que servisse. Ligar ou não é decisão do dono. |
-| Mundos | 60 faixas da Lua, 3.998 km² | 99,99% da Lua | LRO, câmera NAC | Mars Reconnaissance Orbiter, câmera CTX: as fotos de Marte. Ainda sem teste. |
+| Mundos | 60 faixas da Lua, 3.998 km² | 99,99% da Lua | LRO, câmera NAC | Mars Reconnaissance Orbiter, câmera CTX: as fotos de Marte. Testada em 30/12/2026 e desligada: no ajuste, achou 44 de 120 impactos conhecidos com no máximo um alarme falso, e precisava de 60. |
 
 ## Planetas
 

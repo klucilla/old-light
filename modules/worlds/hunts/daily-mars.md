@@ -206,7 +206,7 @@ The recipe changed once after the count of round two: each limit now drops 1 per
 
 **In picture 9** of the 24, the spot is only in the third photo. The panels are in the right order. The earlier photo is from 2007, the later one from 2025 and the third from 2018: the spot had almost faded by 2025.
 
-**How it was measured.** All 288 places were measured once. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
+**How it was measured.** All 289 pieces were measured once, 120 known places and 169 random ones. Eight of them, chosen by us, were measured again in a separate run, and every number and picture came out the same. The count was made twice, in two runs, with the same result. The scores and words are in `mars-round3-scores.csv`. There, `known` is the order of the place in the tuning part of `mars-known.csv`, from 0, and the 20 random spots have no number.
 
 **What happens now.** By step 7, the search stays off and the closed part stays closed. There is no fourth round. Worlds ends its tries at a search of every day.
 

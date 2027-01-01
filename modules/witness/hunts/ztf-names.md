@@ -8,7 +8,7 @@ In the [ZTF Explanatory Supplement](https://irsa.ipac.caltech.edu/data/ZTF/docs/
 - When the alert program notices a light in a new spot, the spot gets a name (ZTF21..., with letters). Names are given in order. So the names that the public objects were getting at a given hour say when another name was given.
 
 ## What we looked at, twice, on 31 December 2026 and 1 January 2027
-- The program of each photo, and the day it opened: columns `ipac_gid` and `ipac_pub_date` of `ztf_current_meta_sci`, in IRSA.
+- The program of each photo, and the day it opened: columns `ipac_gid` and `ipac_pub_date` of `ztf_current_meta_sci`, in IRSA. On 1 January another program, written apart and without seeing this table, asked IRSA again for the 18 photos of seven of the eight, all but SN 2022ubg, in two separate runs. The program and the day were the same in all 18.
 - The public alerts: the light curve of each object in [ALeRCE](https://alerce.online/). "As empty" means that the alert program lists the photo as one without a detection, with a limit.
 - The hour of the name: all the public objects first seen in each hour around our photo, up to 300, and the middle one of their names.
 

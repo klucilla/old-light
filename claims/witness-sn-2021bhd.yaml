@@ -23,6 +23,8 @@ could_be_wrong:
   - >-
     The alert robot of ZTF lists the first photo as one without a detection, with a limit of 20.6, fainter than the star, and the TNS page copies that. We see the star in the photo and don't know why the robot made no alert
   - >-
+    The second photo is from the time of the partners of ZTF (program 2), and opened to everyone on 2022-09-07. ZTF gives names in order, and the name of this star falls among those given in the hour of our photo, so the alert program of ZTF probably noticed it that night. We found no public alert from that night. See modules/witness/hunts/ztf-names.md
+  - >-
     A green photo of the same night, ztf_20210117428588 at MJD 59231.42866, 1.2 hours before our first hit, has only 3.5 times the noise. A very red star would do that, and would also fit what ATLAS did not see in cyan, but that is our reading and not a measurement
   - >-
     ATLAS did not see it on 2021-01-24, a week after our first photo, with a limit of 19.85 in its cyan filter. There is no usable ZTF photo between 18 January and the first record

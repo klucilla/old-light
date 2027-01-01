@@ -34,6 +34,8 @@ https://doi.org/10.5281/zenodo.25760119
 
 **The text ends here.**
 
+**Before sending, the text needs one more line:** the alert program of ZTF probably noticed SN 2021smj that same night, in photos that were not public at the time. See [hunts/ztf-names.md](../hunts/ztf-names.md).
+
 **Before sending:** ask the ZTF forced photometry service for the same three positions, and compare. They go in [one request with the other five](../hunts/zfps-eight.md). It needs an account, so it is the owner's step. What counts as a match is in [hunts/zfps-three.md](../hunts/zfps-three.md), written before the request.
 
 **Second measurement, recorded on 28 December 2026.** The project measured the three supernovas again, separately, on the same photos in the ZTF archive. In all three the star is at the right place and is absent from a photo of days before. It is the same project and the same photos, so do not present it as an independent confirmation.

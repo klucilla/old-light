@@ -24,4 +24,6 @@ checks:
       second measurement is not in this repository.
 could_be_wrong:
   - The core of the galaxy NGC 4442 is close and does not subtract well. The star is a separate point in all four photos
+  - >-
+    The alert robot of ZTF lists two of the four photos as ones without a detection. In exposure 20210622192593 its limit is 19.4, and we measure 17.4. In 20210622280093 it is 18.4, and we measure 18.2. We see the star in both and don't know why the robot made no alert. The other two are from the time of the partners of ZTF (program 2), and opened to everyone on 2023-01-09. See modules/witness/hunts/ztf-names.md
   - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

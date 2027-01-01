@@ -38,6 +38,8 @@ https://doi.org/10.5281/zenodo.25760119
 
 **The text ends here.**
 
+**Before sending, the text needs one more line:** the alert program of ZTF probably noticed SN 2022acfz and SN 2021bhd that same night, in photos that were not public at the time. See [hunts/ztf-names.md](../hunts/ztf-names.md).
+
 **Before sending:** ask the ZTF forced photometry service for the same positions, and compare. It needs an account, so it is the owner's step. It would also settle why the alerts show nothing in the photos of SN 2021bhd and SN 2022ubg.
 
 **Left out, and not part of the text to send:** SN 2024jz. By decision of the owner, it stays out of this message and out of the stories until the ZTF forced photometry service confirms it. It stays in `claims/` as a weak candidate.

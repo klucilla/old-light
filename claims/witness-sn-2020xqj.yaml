@@ -29,6 +29,6 @@ could_be_wrong:
   - >-
     Gaia may have recorded the star before its first detection in the TNS. Its own table (http://gsaweb.ast.cam.ac.uk/alerts/alert/Gaia20evm/) marks two passes on 2020-10-18, at 10:37 and 12:23, as "untrusted", which for Gaia means that something was recorded but the brightness can't be used. They are 22 and 24 hours after our first photo, not before it. The TNS shows the second one as an empty photo, limit 21.5
   - >-
-    These photos are not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
+    These photos are not in the public ZTF alerts. They are from the time of the partners of ZTF (program 2), and opened to everyone on 2022-05-09. The ZTF team may have seen the star and not said so in public. See modules/witness/hunts/ztf-names.md
   - >-
     Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

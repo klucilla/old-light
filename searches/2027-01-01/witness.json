@@ -1,10 +1,11 @@
 {
- "looked": 44,
+ "looked": 67,
  "of": {
   "en": "places where a star exploded",
   "pt": "lugares onde uma estrela explodiu"
  },
  "rule": "modules/witness/hunts/daily-night.md",
+ "data": "2026-10-26",
  "left_out": [
   {
    "n": 3,
@@ -13,12 +14,26 @@
   {
    "n": 43,
    "why": "noticed more than 30 days after that night"
+  },
+  {
+   "n": 1,
+   "why": "the photos of that night can't be used"
+  },
+  {
+   "n": 33,
+   "why": "the limit of photos or of time of one day was reached"
+  },
+  {
+   "n": 44,
+   "why": "noticed more than 30 days after that night"
   }
  ],
  "leads": [],
  "day": "2027-01-01",
  "project": "witness",
- "at": "2027-01-01T10:26Z",
- "read": [],
+ "at": "2027-01-01T13:06Z",
+ "read": [
+  "2026-10-26"
+ ],
  "known": []
 }

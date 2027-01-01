@@ -1,0 +1,89 @@
+{
+ "day": "2027-01-01",
+ "project": "witness",
+ "kind": "new",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2026-10-26",
+   "file": "029bdcee25735d65.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 10282,
+   "phrase": {
+    "en": "This photo opened to everyone a few days ago. The light by the marks is not the new star.",
+    "pt": "Esta foto se abriu para todos há poucos dias. A luz junto às marcas não é a estrela nova."
+   },
+   "alt": {
+    "en": "A piece of the night sky, in colour, with four short marks around the middle, where there is no new star.",
+    "pt": "Um pedaço do céu à noite, em cores, com quatro marcas curtas em volta do meio, onde não há estrela nova."
+   },
+   "source": {
+    "name": "ZTF, public photos at IRSA",
+    "url": "https://irsa.ipac.caltech.edu/Missions/ztf.html",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  },
+  {
+   "when": "after",
+   "date": "2026-11-18",
+   "file": "2dbd48be644cda35.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 5734,
+   "phrase": {
+    "en": "23 days later, a star that exploded shines there.",
+    "pt": "23 dias depois, uma estrela que explodiu brilha ali."
+   },
+   "alt": {
+    "en": "The same piece of sky, with a bright dot between the four marks.",
+    "pt": "O mesmo pedaço do céu, com um ponto brilhante entre as quatro marcas."
+   },
+   "source": {
+    "name": "ZTF public alerts, through ALeRCE",
+    "url": "https://alerce.online/object/ZTF26acektne",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  },
+  {
+   "when": "now",
+   "date": "2026-12-18",
+   "file": "d6a4f6de302bf302.webp",
+   "w": 900,
+   "h": 560,
+   "bytes": 6072,
+   "phrase": {
+    "en": "Now it is going out.",
+    "pt": "Agora ela está se apagando."
+   },
+   "alt": {
+    "en": "The same piece of sky in the newest photo, with the dot between the marks.",
+    "pt": "O mesmo pedaço do céu na foto mais nova, com o ponto entre as marcas."
+   },
+   "source": {
+    "name": "ZTF public alerts, through ALeRCE",
+    "url": "https://alerce.online/object/ZTF26acektne",
+    "credit": "Based on observations obtained with the Samuel Oschin Telescope 48-inch and the 60-inch Telescope at the Palomar Observatory as part of the Zwicky Transient Facility project. ZTF is supported by the National Science Foundation under Grants No. AST-1440341 and AST-2034437 and a collaboration including current partners Caltech, IPAC, the Oskar Klein Center at Stockholm University, the University of Maryland, University of California, Berkeley, the University of Wisconsin at Milwaukee, University of Warwick, Ruhr University, Cornell University, Northwestern University and Drexel University. Operations are conducted by COO, IPAC, and UW."
+   }
+  }
+ ],
+ "question": {
+  "en": "Who noticed this new light first?",
+  "pt": "Quem notou primeiro esta luz nova?"
+ },
+ "how": [
+  {
+   "en": "Programs do. Every night they compare each new photo with an old one of the same place. The star is the supernova SN 2026aifu, type II, already known. Its galaxy is about 300 million light-years away. In magnitude, where a smaller number is brighter, it had 18.3 in the filter g and 17.9 in the filter r on 18 November 2026, then 19.5 in the filter g and 18.4 in the filter r on 18 December 2026.",
+   "pt": "São os programas. Toda noite, eles comparam cada foto nova com uma antiga do mesmo lugar. A estrela é a supernova SN 2026aifu, tipo II, já conhecida. A galáxia dela está a cerca de 300 milhões de anos-luz. Em magnitude, em que número menor é mais forte, ela tinha 18,3 no filtro g e 17,9 no filtro r em 18 de novembro de 2026, e depois 19,5 no filtro g e 18,4 no filtro r em 18 de dezembro de 2026."
+  },
+  {
+   "en": "The first photo opened to the public 60 days after it was taken. A program measured the middle of 4 photos of that night, and the star does not show: the strongest signal is 1.3 times the noise, and it takes 5 to count. The first ZTF alert about it came 9 days later. We did not check other telescopes.",
+   "pt": "A primeira foto se abriu ao público 60 dias depois de tirada. Um programa mediu o meio de 4 fotos daquela noite, e a estrela não aparece: o sinal mais forte é 1,3 vezes o ruído, e só conta a partir de 5. O primeiro alerta do ZTF sobre ela veio 9 dias depois. Não conferimos outros telescópios."
+  },
+  {
+   "en": "The three photos show the same piece of sky, about 1 arcminute wide, with the same scale of brightness. What already shines in the first one was there before: a galaxy or other stars. The marks are ours. The colours come from two photos of the same night, one through a green filter and one through a red one, a little smoothed.",
+   "pt": "As três fotos mostram o mesmo pedaço do céu, com cerca de 1 minuto de arco de largura, na mesma escala de brilho. O que já brilha na primeira estava lá antes: uma galáxia ou outras estrelas. As marcas são nossas. As cores vêm de duas fotos da mesma noite, uma com filtro verde e uma com filtro vermelho, um pouco suavizadas."
+  }
+ ]
+}

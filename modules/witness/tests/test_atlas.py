@@ -318,17 +318,17 @@ def test_one_spoiled_photo_is_not_a_star():
 def test_what_we_expect():
     v = {"band": "o", "end": atlas.FIRST["SN 2022ubg"] + 6}
     r = (175.457 - 6.092) * 10 ** -0.44
-    assert atlas.expected("SN 2022ubg", v) == pytest.approx(r * 10 ** -0.2)
-    assert atlas.expected("SN 2022ubg", v | {"band": "c"}) == pytest.approx((76.391 - 6.348) * 10 ** -0.64)
-    assert atlas.expected("SN 2024ahv", {"band": "c", "end": 60324.5}) == pytest.approx((825.659 - 63.569) * 10 ** -0.84)
+    assert atlas.expected(zfps.OURS["SN 2022ubg"], v) == pytest.approx(r * 10 ** -0.2)
+    assert atlas.expected(zfps.OURS["SN 2022ubg"], v | {"band": "c"}) == pytest.approx((76.391 - 6.348) * 10 ** -0.64)
+    assert atlas.expected(zfps.OURS["SN 2024ahv"], {"band": "c", "end": 60324.5}) == pytest.approx((825.659 - 63.569) * 10 ** -0.84)
 
 
 def test_the_night_of_january_that_we_knew():
     """SN 2021bhd, 24 January, cyan, limit 19.85: the rule expects 20.15 there, so it is not a miss."""
-    hope = atlas.expected("SN 2021bhd", {"band": "c", "end": 59238.65})
+    hope = atlas.expected(zfps.OURS["SN 2021bhd"], {"band": "c", "end": 59238.65})
     assert -2.5 * atlas.math.log10(hope) + 23.9 == pytest.approx(20.15, abs=0.01)
     limit = 10 ** (0.4 * (23.9 - 19.85))
-    assert not atlas.misses("SN 2021bhd", {"band": "c", "end": 59238.65, "signal": 0.0, "flux": 0.0, "error": limit / 5})
+    assert not atlas.misses(zfps.OURS["SN 2021bhd"], {"band": "c", "end": 59238.65, "signal": 0.0, "flux": 0.0, "error": limit / 5})
 
 
 def test_the_new_reference_photos_leave_the_control():
@@ -360,3 +360,107 @@ def test_a_download_cut_in_the_middle_is_tried_again(server, monkeypatch):
 
     monkeypatch.setattr(server, "open", open_)
     assert atlas.Atlas(KEY).mine() == {} and server.slept == [30.0]
+
+
+# ---- the twelve places. The places, the photos and the closed file of these tests are invented
+
+T = 60400.0
+LIMIT = 10 ** (0.4 * (23.9 - 18.0))  # magnitude 18 in microjansky
+
+
+def twelve(tmp_path, monkeypatch, between="", control="", note=T - 5, photos=((T - 10, 1000.0),), nights=14, other_control="", quiet=0.0):
+    """Two places: X1, where our photos have the star, and X2, where they do not."""
+    monkeypatch.setattr(atlas, "TWELVE", {"X1": (10.0, 20.0, T), "X2": (11.0, 21.0, T)})
+    closed = {"places": {"X1": {"photos": [["e", m, "r", f, 10.0] for m, f in photos]}}, "nothing": [{"label": n, "mjd": note, "telescope": "01", "band": "o", "limit": 18.0} for n in ("X1", "X2")]}
+    (tmp_path / "closed.json").write_text(json.dumps(closed), newline="\n")
+    monkeypatch.setattr(atlas, "SEALED", atlas.hashlib.sha256((tmp_path / "closed.json").read_bytes()).hexdigest())
+    rows = []
+    for name, more in (("X1", control), ("X2", other_control)):
+        main = "".join(visit(T - 59 + 1.3 * i, quiet) for i in range(35)) + between + visit(T + 1, 2000) + visit(T + 3, 2000)
+        last = "".join(visit(T - 365 - 59 + 2 * i, quiet) for i in range(nights)) + more
+        rows += [{"name": name, "window": w, "same": "yes"} | r for w, text in (("main", main), ("control", last)) for r in atlas.read(HEAD + text)]
+    with (tmp_path / "t.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, ["name", "window", "same", *atlas.COLUMNS])
+        w.writeheader()
+        w.writerows(rows)
+    return atlas.judge_twelve(tmp_path / "t.csv", tmp_path / "closed.json")
+
+
+def test_the_requests_of_the_twelve(server, tmp_path, capsys):
+    wants = atlas.wanted_twelve()
+    assert len(wants) == 24 and all(w["mjd_max"] - w["mjd_min"] == pytest.approx(90) for w in wants.values())
+    for (name, window), w in wants.items():
+        assert w["mjd_max"] == pytest.approx(atlas.TWELVE[name][2] + 30 - (365 if window == "control" else 0)) and w["comment"] == f"old-light atlas-twelve {name} {window}"
+    atlas.ask(tmp_path / "1", KEY, wants)
+    atlas.ask(tmp_path / "2", KEY, wants)
+    assert len(server.asked) == 48 and not server.tasks and atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv", wants) == []
+    assert KEY not in capsys.readouterr().out
+    with pytest.raises(atlas.Stop):  # the eight and the twelve are not mixed
+        atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv")
+
+
+def test_the_closed_file_is_the_one_of_the_rule(tmp_path, monkeypatch):
+    twelve(tmp_path, monkeypatch)
+    with (tmp_path / "closed.json").open("a") as f:
+        f.write(" ")
+    with pytest.raises(atlas.Stop):
+        atlas.judge_twelve(tmp_path / "t.csv", tmp_path / "closed.json")
+    assert len(atlas.SEALED) == 64
+
+
+def test_the_rule_has_the_same_seal():
+    rule = (atlas.TABLE.parent / "atlas-twelve.md").read_text(encoding="utf-8")
+    assert atlas.SEALED in rule and all(f"| {n} | {ra:.6f} | {dec:.6f} | {t:.5f} |" in rule for n, (ra, dec, t) in atlas.TWELVE.items())
+
+
+def test_the_same_answers_as_the_eight(tmp_path, monkeypatch):
+    out = twelve(tmp_path, monkeypatch, visit(T - 5, 900))
+    assert out["X1"]["answer"] == "saw it" == out["X2"]["answer"]
+    out = twelve(tmp_path, monkeypatch, visit(T - 5, 0))
+    assert out["X1"]["answer"] == "should have seen it, and did not" and out["X2"]["answer"] == "can't tell"  # X2 has no photo of ours to compare
+    assert "too few" in twelve(tmp_path, monkeypatch, visit(T - 5, 900), nights=5)["X1"]["why"]
+
+
+def test_what_atlas_wrote_that_it_did_not_see(tmp_path, monkeypatch):
+    def said(between, **more):
+        out = twelve(tmp_path, monkeypatch, between, **{"note": T - 5.5} | more)
+        return [out[n]["nothing"][0]["answer"] for n in ("X1", "X2")]
+
+    clear = T - 5.5  # the other visits of the place end 14 days before the record
+    assert said(visit(clear, LIMIT * 1.5)) == ["the light is there, brighter than their limit"] * 2
+    assert said(visit(clear, LIMIT * 0.5)) == ["the light is there, fainter than their limit"] * 2
+    assert said(visit(clear, 0)) == ["good photo, deep enough, and the light is not there", "nothing there, and we have no photo of the star before it"]
+    assert said(visit(clear, 0, error=300))[0] == "can't tell"
+    assert said("") == ["no good photo there"] * 2 == said(visit(clear, 900, n=2)) == said(visit(clear, 900, Sky=16))
+    assert said(visit(clear, 900, telescope="02a")) == ["no good photo there"] * 2 == said(visit(clear, 900, band="c"))
+    assert said(visit(clear, 0), photos=((T - 1, 1000.0),))[0] == "nothing there, and we have no photo of the star before it"
+    assert said(visit(clear, LIMIT * 1.5), control=visit(T - 350.3, 900)) == ["can't tell", "the light is there, brighter than their limit"]
+    assert said(visit(clear, LIMIT * 1.5), control=visit(T - 350.3, 900), other_control=visit(T - 350.3, 900)) == ["can't tell"] * 2
+
+
+def test_two_rounds_that_differ_give_no_answer(tmp_path, monkeypatch):
+    twelve(tmp_path, monkeypatch, visit(T - 5.5, 900))
+    f = tmp_path / "t.csv"
+    f.write_text(f.read_text().replace("X1,main,yes", "X1,main,no", 1), newline="\n")
+    d = atlas.judge_twelve(f, tmp_path / "closed.json")["X1"]
+    assert d["answer"] == "no answer" == d["nothing"][0]["answer"]
+
+
+def test_only_the_longer_side_of_a_change_of_reference_stays():
+    some = [{"start": t, "end": t + 0.04} for t in (58400, 58416, 58418, 58470)]
+    assert [v["start"] for v in atlas.one_reference(some, 58391, 58481)] == [58418, 58470]
+    assert [v["start"] for v in atlas.one_reference(some, 58340, 58430)] == [58400, 58416]
+    assert atlas.one_reference(some, 58420, 58510) == some
+
+
+def test_how_fast_it_would_have_to_fade():
+    ours = [("a", T - 12, "r", 1000.0, 10.0), ("b", T - 10, "r", 1000.0, 10.0), ("c", T - 1, "r", 9000.0, 10.0)]
+    v = {"telescope": "01a", "band": "o", "photos": 4, "start": T - 5, "end": T - 4.96, "flux": 0.0, "signal": 0.0, "rest": 0.0}
+    hope = atlas.expected(ours, v | {"error": 1.0})
+    days, rate = atlas.fading(ours, v | {"error": hope / 5 / 10 ** 0.4})  # the limit is 1 magnitude below what we expect, and 5 days passed
+    assert (days, rate) == (pytest.approx(5), pytest.approx(0.2))
+    assert atlas.fading(ours, v | {"error": hope})[1] == 0  # not deep enough, even without fading
+    assert atlas.fading([], v | {"error": 1.0}) is None and atlas.fading(ours[2:], v | {"error": 1.0}) is None
+    assert atlas.fading([("a", T - 4.98, "r", 1000.0, 10.0)], v | {"error": 1.0}) is None  # our photo is from the middle of the visit
+    said = atlas.show(v | {"error": hope / 5 / 10 ** 0.4}, ours)
+    assert "5.00 days after our last photo" in said and "0.20 magnitudes a day" in said and "days after" not in atlas.show(v | {"error": 1.0}, [])

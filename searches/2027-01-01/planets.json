@@ -1,0 +1,109 @@
+{
+ "looked": 2,
+ "of": {
+  "en": "rows of planets in three lists",
+  "pt": "linhas de planetas em três listas"
+ },
+ "rule": "modules/planets/hunts/daily-rows.md",
+ "data": "2027-01-01",
+ "left_out": [
+  {
+   "n": 3,
+   "why": "a new or changed row with nothing beside its new numbers to compare"
+  }
+ ],
+ "leads": [
+  {
+   "id": "eu-toi-4361-mass",
+   "what": {
+    "en": "In a world list, the weight of a planet is about 324 times away from what its other numbers give.",
+    "pt": "Em uma lista mundial, o peso de um planeta está a cerca de 324 vezes do que os outros números dele dão."
+   },
+   "numbers": {
+    "listed": 17.5992470155,
+    "expected": 0.0542731371827,
+    "times": 324.272,
+    "sigma": 22.6517
+   },
+   "links": [
+    "https://exoplanet.eu/catalog/hd_81466_b--13195/",
+    "https://doi.org/10.1051/0004-6361/202661017",
+    "https://doi.org/10.48550/arXiv.2512.00967"
+   ],
+   "again": {
+    "id": "eu-toi-4361-mass",
+    "passes": true,
+    "numbers": {
+     "listed": 17.5992470155,
+     "expected": 0.0542731371827,
+     "times": 324.272,
+     "sigma": 22.6517
+    },
+    "data": [
+     {
+      "name": "mass of the planet",
+      "value": 17.6,
+      "unit": "Jupiter masses",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "speed of the star, pulled by the planet",
+      "value": 4.02,
+      "unit": "m/s",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "period",
+      "value": 26.479374,
+      "unit": "days",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "eccentricity",
+      "value": 0.39,
+      "unit": "",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "inclination",
+      "value": 89.47,
+      "unit": "degrees",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "mass of the star",
+      "value": 1.0,
+      "unit": "Suns",
+      "source": "Exoplanet.eu, row of HD 81466 b"
+     },
+     {
+      "name": "mass of the planet × sin of the inclination, from the row",
+      "value": 17.5992470155,
+      "unit": "Jupiter masses",
+      "source": "the numbers above"
+     },
+     {
+      "name": "mass of the planet × sin of the inclination, expected",
+      "value": 0.0542731371827,
+      "unit": "Jupiter masses",
+      "source": "the speed and the mass of the star, the period and the eccentricity"
+     }
+    ],
+    "about": [
+     "HD 81466 b",
+     "TOI-4361 b",
+     "TOI-4361",
+     "HD 81466"
+    ],
+    "at": "2027-01-01T10:24Z"
+   }
+  }
+ ],
+ "day": "2027-01-01",
+ "project": "planets",
+ "at": "2027-01-01T10:22Z",
+ "read": [
+  "2027-01-01"
+ ],
+ "known": []
+}

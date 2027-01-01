@@ -246,6 +246,14 @@ def page(url, word):
     return ask
 
 
+def ptf_photos():
+    """The list of public PTF photos of one place in 90 days. This part of IRSA is slow: up to 3 minutes in a day of 2027."""
+    rows = list(csv.DictReader(io.StringIO(get('https://irsa.ipac.caltech.edu/ibe/search/ptf/images/level1', {
+        'POS': '210.80,54.35', 'INTERSECT': 'CENTER', 'ct': 'csv', 'columns': 'obsmjd,filter,seeing', 'where': 'obsmjd>55000 and obsmjd<55090'}, timeout=240).decode())))
+    nights = {int(float(r['obsmjd'])) for r in rows}
+    return f'{len(rows)} photos in {len(nights)} nights'
+
+
 def nasa_vsx():
     """The copy of VSX at HEASARC, by the TAP that they document: the list that Stars asks for every day, whole, and the day of its edition."""
     text = get('https://heasarc.gsfc.nasa.gov/xamin/vo/tap/sync', {'REQUEST': 'doQuery', 'LANG': 'ADQL', 'FORMAT': 'text/plain', 'QUERY': 'SELECT source_number, name FROM aavsovsx WHERE max_mag < 13.5 AND min_mag > 14 AND variability_flag = 0'}, timeout=60, limit=8_000_000).decode('utf-8', 'replace')
@@ -261,7 +269,7 @@ SITES = [
     [('Planets', 'NASA Exoplanet Archive', nasa)],
     [('Planets', 'Exoplanet.eu', exoplanet_eu)],
     [('Planets', 'Open Exoplanet Catalogue', oec)],
-    [('Witness', 'IRSA: which ZTF nights opened', ztf_nights), ('Witness', 'IRSA: a ZTF photo', ztf_photo)],
+    [('Witness', 'IRSA: which ZTF nights opened', ztf_nights), ('Witness', 'IRSA: a ZTF photo', ztf_photo), ('PTF', 'IRSA: the list of PTF photos', ptf_photos)],
     [('Witness', 'Bright Transient Survey', bts)],
     [('Witness, Stars', 'ALeRCE: ZTF alerts', alerce_ztf), ('Witness, Stars', 'ALeRCE: ZTF stamps', alerce_ztf_stamp), ('Stars', 'ALeRCE: a ZTF stamp in FITS', alerce_ztf_fits)],
     [('Witness, Stars', 'ALeRCE: Rubin alerts and stamps', alerce_rubin)],
@@ -316,7 +324,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next', 'New', 'NASA'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next', 'New', 'PTF', 'NASA'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

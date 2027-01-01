@@ -17,6 +17,7 @@ import urllib.parse
 import urllib.request
 
 AGENT = 'OldLight/1.0 (+https://oldlight.refute.science)'
+TAP = 'REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY='
 NOW = dt.datetime.now(dt.timezone.utc)
 MJD = (NOW - dt.datetime(1858, 11, 17, tzinfo=dt.timezone.utc)).total_seconds() / 86400
 
@@ -279,6 +280,14 @@ SITES = [
     [('Next', 'ASAS-SN Sky Patrol V3', page('https://asassn-v3.ifa.hawaii.edu/v3/status', 'status'))],
     [('Next', 'ALeRCE: Rubin by TAP', page('https://tap.alerce.online/tap/availability', 'true'))],
     [('Next', 'APPLAUSE: the service', page('https://www.plate-archive.org/tap/availability', 'true'))],  # its database is asked only by check-keys, once every 30 minutes at most
+    [('New', 'Gaia DR4: its planet candidates, at ESA', page(f"https://gea.esac.esa.int/tap-server/tap/sync?{TAP}{urllib.parse.quote('SELECT COUNT(*) AS n FROM gaiadr4.gaia_exoplanet_candidates')}", '9595'))],
+    [('New', 'CATCH: its queue', page('https://catch-api.astro.umd.edu/status/queue', 'depth'))],
+    [('New', 'SkyMapper DR4: tables, in the copy at the MAST', page(f"https://mast.stsci.edu/vo-tap/api/v0.1/skymapperdr4/sync?{TAP}{urllib.parse.quote('select top 1 image_id, filter, exp_time from dr4.images')}", 'image_id'))],
+    [('New', 'SkyMapper DR4: at SkyMapper', page(f"https://api.skymapper.nci.org.au/public/tap/sync?{TAP}{urllib.parse.quote('select top 1 image_id, filter, exp_time from dr4.images')}", 'image_id'))],
+    [('New', 'ASAS: one light curve', page('https://www.astrouw.edu.pl/cgi-asas/asas_cgi_get_data?131441-3839.1,asas3', 'All Sky Automated Survey'))],
+    [('New', 'SuperWASP, at the NASA Exoplanet Archive', page('https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+sourceid,obsstart,obsstop,npts+from+superwasptimeseries+where+dec+between+-81.447+and+-81.444+and+ra+between+198.80+and+198.83&format=csv', '1SWASP')),
+     ('New', 'KELT, at the NASA Exoplanet Archive', page('https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kelt_sourceid,obsstart,obsstop,npts+from+kelttimeseries+where+dec+between+-16.27+and+-16.26+and+ra+between+117.15+and+117.17&format=csv', 'KELT'))],
+    [('New', 'THEMIS: the site', page('https://themis.mars.asu.edu/', 'THEMIS'))],
     [('Mars', 'NASA PDS: lines of CTX photos', ctx)],
     [('All', 'CDS: Digitized Sky Survey', hips('CDS/P/DSS2/color', 83.82, -5.39, 0.5)), ('Worlds', 'CDS: Mars from orbit', hips('CDS/P/Mars/MRO-CTX', 77.2327, 18.4356, 0.05))],
     [('All', 'Legacy Survey pictures', lambda: picture(get('https://www.legacysurvey.org/viewer/cutout.jpg', {'ra': 180, 'dec': 20, 'layer': 'ls-dr10', 'pixscale': 1, 'size': 64})))],
@@ -307,7 +316,7 @@ def ask(checks):
 
 def main():
     only = ' '.join(sys.argv[1:]).strip()  # one project, or all of them
-    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next', 'NASA'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
+    sites = [s for s in ([c for c in site if only in c[0] and (only or c[0] not in ('TEPCat', 'Mars', 'Next', 'New', 'NASA'))] for site in SITES) if s]  # not sources of ours yet, so their silence is no alarm
     if not sites:
         sys.exit(f'no source for {only!r}')
     with cf.ThreadPoolExecutor(len(sites)) as pool:

@@ -7,7 +7,7 @@ on:
       only:
         description: One project, so the other sources are left in peace. Findings reads the sources of our findings again, as the week does
         type: choice
-        options: ['', Findings, TNS, TEPCat, Mars, Next, NASA, Planets, Witness, Stars, Asteroids, Worlds]
+        options: ['', Findings, TNS, TEPCat, Mars, Next, New, NASA, Planets, Witness, Stars, Asteroids, Worlds]
 
 permissions:
   contents: read

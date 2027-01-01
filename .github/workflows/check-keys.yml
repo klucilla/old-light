@@ -46,6 +46,20 @@ jobs:
               failed=1
             fi
           }
+          # Which kind of wrong answer it is, in words of ours: the answer itself stays out of the log.
+          kind() {
+            case ${1,,} in
+              '') echo 'resposta vazia' ;;
+              *'starting up'* | *'shutting down'* | *'recovery mode'*) echo 'banco reiniciando' ;;
+              *'could not connect'* | *'connection refused'* | *'connection to server'*) echo 'banco desligado' ;;
+              *'timeout'* | *'timed out'*) echo 'tempo esgotado' ;;
+              *'does not exist'*) echo 'tabela ausente' ;;
+              *'permission denied'* | *'not allowed'*) echo 'sem permissão' ;;
+              *'<!doctype html'* | *'<html'*) echo 'página da web' ;;
+              *'query_status'*) echo 'erro do serviço' ;;
+              *) echo 'outra resposta' ;;
+            esac
+          }
           applause() {
             local site=https://www.plate-archive.org/tap answer
             # The list of our own requests there needs the key, and not the database of the plates.
@@ -55,12 +69,12 @@ jobs:
               401 | 403) echo 'APPLAUSE chave recusada'; failed=1; return ;;
               *) echo 'APPLAUSE não respondeu'; return ;;
             esac
-            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 120 -H @- -d REQUEST=doQuery -d LANG=ADQL -d FORMAT=csv \
-              --data-urlencode 'QUERY=SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate' "$site/sync" | tr -d '\0' | head -c 5000)
+            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 120 -w '%{stderr}%{http_code}' -H @- -d REQUEST=doQuery -d LANG=ADQL -d FORMAT=csv \
+              --data-urlencode 'QUERY=SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate' "$site/sync" 2>"$RUNNER_TEMP/code" | tr -d '\0' | head -c 5000) || true # no answer in two minutes is an empty answer
             case $answer in
               plate_id*) echo 'APPLAUSE chave ok, banco ok' ;;
               *'connection slots'*) echo 'APPLAUSE chave ok, banco sem conexão' ;;
-              *) echo 'APPLAUSE chave ok, banco falhou' ;;
+              *) echo "APPLAUSE chave ok, banco falhou: HTTP $(cat "$RUNNER_TEMP/code"), ${#answer} letras, $(kind "$answer")" ;;
             esac
           }
           applause

@@ -1,0 +1,98 @@
+{
+ "day": "2027-01-01",
+ "project": "planets",
+ "kind": "new",
+ "label": "story",
+ "claim": "planets-eu-km-per-second",
+ "seal": "possible-error",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2024-03",
+   "file": "a61710d285a888ee.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 17278,
+   "phrase": {
+    "en": "The paper: in 10 hours the star moves 43,600 km.",
+    "pt": "O artigo: em 10 horas a estrela anda 43.600 km."
+   },
+   "alt": {
+    "en": "A star moving to the right, beside the Earth, over a real photo of the sky. The paper: in 10 hours the star moves 43,600 km.",
+    "pt": "Uma estrela andando para a direita, ao lado da Terra, sobre uma foto real do céu. O artigo: em 10 horas a estrela anda 43.600 km."
+   },
+   "source": {
+    "name": "Šubjak et al. 2024",
+    "url": "https://arxiv.org/abs/2403.12311",
+    "credit": "NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "after",
+   "date": "2026-07-24",
+   "file": "1d04e364c0514559.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 16490,
+   "phrase": {
+    "en": "A list of planets: in 10 hours the star moves 44 km.",
+    "pt": "Uma lista de planetas: em 10 horas a estrela anda 44 km."
+   },
+   "alt": {
+    "en": "A star moving to the right, beside the Earth, over a real photo of the sky. A list of planets: in 10 hours the star moves 44 km.",
+    "pt": "Uma estrela andando para a direita, ao lado da Terra, sobre uma foto real do céu. Uma lista de planetas: em 10 horas a estrela anda 44 km."
+   },
+   "source": {
+    "name": "Exoplanet.eu",
+    "url": "https://exoplanet.eu/",
+    "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "date": "2026-12-31",
+   "file": "6dc1f66d729cc28b.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 17830,
+   "phrase": {
+    "en": "Today the list still says so. The dashed line is the paper's.",
+    "pt": "Hoje a lista ainda diz isso. A linha tracejada é a do artigo."
+   },
+   "alt": {
+    "en": "A star moving to the right, beside the Earth, over a real photo of the sky. Today the list still says so. The dashed line is the paper's.",
+    "pt": "Uma estrela andando para a direita, ao lado da Terra, sobre uma foto real do céu. Hoje a lista ainda diz isso. A linha tracejada é a do artigo."
+   },
+   "source": {
+    "name": "Exoplanet.eu",
+    "url": "https://exoplanet.eu/",
+    "credit": "This research has made use of data obtained from or tools provided by the portal exoplanet.eu of The Extrasolar Planets Encyclopaedia. NASA Goddard Space Flight Center Image by Reto Stöckli. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "How does a star lose its speed on the way to a list?",
+  "pt": "Como uma estrela perde a velocidade no caminho até uma lista?"
+ },
+ "how": [
+  {
+   "en": "BD-14 3065 b, in the column \"k\" of Exoplanet.eu: 1.21 m/s when we looked, and 1.21 m/s in the copy of 2026-12-31. In the paper, Šubjak et al. 2024: 1.21 km/s.",
+   "pt": "BD-14 3065 b, na coluna \"k\" do catálogo Exoplanet.eu: 1,21 m/s quando olhamos, e 1,21 m/s na cópia de 2026-12-31. No artigo, Šubjak et al. 2024: 1,21 km/s."
+  },
+  {
+   "en": "It looks like a swapped unit: the paper counts kilometres per second, and the list has the same number in metres per second.",
+   "pt": "Parece uma unidade trocada: o artigo conta em quilômetros por segundo, e a lista tem o mesmo número em metros por segundo."
+  },
+  {
+   "en": "The planet, its star and the lines are drawings, to scale in the numbers of the story. The star is drawn small: it is much wider than the Earth. The sky behind is real: the star of this planet is in the middle of the photo, made from plates taken between 1975 and 1999.",
+   "pt": "O planeta, a estrela dele e as linhas são desenhos, com a escala certa nos números da história. A estrela está desenhada pequena: ela é muito mais larga que a Terra. O céu atrás é real: a estrela deste planeta está no meio da foto, feita com chapas tiradas entre 1975 e 1999."
+  },
+  {
+   "en": "This is a possible error, and not a confirmed one. A catalog brings together thousands of numbers from many papers, and a few slips are to be expected.",
+   "pt": "Isto é um possível erro, e não um erro confirmado. Um catálogo junta milhares de números de muitos artigos, e alguns enganos são de esperar."
+  }
+ ]
+}

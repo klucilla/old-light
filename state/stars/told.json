@@ -209,5 +209,58 @@
 "pool": 111,
 "none": 1,
 "ask": "Who painted this star red?"
+},
+{
+"day": "2027-01-01",
+"star": {
+"vsx": 4868,
+"name": "AK Cnc",
+"ra": 133.83829,
+"dec": 11.30419,
+"type": "UGSU",
+"family": "dwarf",
+"max": 13.3,
+"min": 19.2,
+"period": 0.0651,
+"oid": "ZTF18aaaguat"
+},
+"change": {
+"last": {
+"mjd": 61402.4617130002,
+"band": "r",
+"mag": 18.465822,
+"err": 0.088169865,
+"photo": "3648461712815010004"
+},
+"old": {
+"mjd": 61394.30876159994,
+"band": "r",
+"mag": 14.760981,
+"err": 0.02132489,
+"photo": "3640308762815015007"
+},
+"step": 3.704841
+},
+"lit": {
+"plate": "md23983",
+"solution": 0,
+"jd": 2425625.812492,
+"limit": 15.538993,
+"mag": 13.868656,
+"series": "md",
+"size": 16.7184
+},
+"dim": {
+"plate": "md30731",
+"solution": 0,
+"jd": 2429638.767820602,
+"limit": 16.984472,
+"mag": null,
+"series": "md",
+"size": 0.0
+},
+"pool": 111,
+"none": 0,
+"ask": "What happens when a star eats too much?"
 }
 ]

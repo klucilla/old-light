@@ -77,6 +77,7 @@ The controls of the twelve, with the same cut. We expect some 200 visits that co
 
 - `witness.atlas twelve --out <folder>` runs only on GitHub, by hand, **twice, as two separate sets of requests**. The comment of each request has the label and no name
 - `witness.atlas table <folder 1> <folder 2> --twelve <file>` compares the two. `witness.atlas judge --twelve <file> --sealed <closed file>` applies the rule
+- **Added on 1 January 2027, after the first round was complete and before anybody looked at a number of it:** the line of ATLAS was slow, and the second round did not fit in one run. `witness.atlas collect --out <folder>` brings what is already in the line, once a day, and never makes a request. It says how many of the 24 it found and when they were asked. If one is gone, or if they were not all asked within one hour, it stops, and the second round is made again, whole. Nobody looks at the numbers of a round before both are complete
 - The program was written and tested with invented places and numbers before the first request
 - The answers go first to the owner, and not to this file. They are written here after the closed file is opened, whatever they are. If the rule has to change after we see a number, the change and its reason are written here, and the first answer stays
 

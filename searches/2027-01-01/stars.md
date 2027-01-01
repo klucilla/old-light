@@ -1,11 +1,11 @@
 # stars, 2027-01-01
 
-The program ended well and says that there was nothing to search, so there is no table.
+The search did not work. The robot tries again in its next run of the day.
 
-O programa terminou bem e diz que não havia o que procurar. Por isso não há tabela.
+A busca não funcionou. O robô tenta de novo na próxima rodada do dia.
 
 In its own words / Nas palavras do programa:
 
-`Nothing new: Fink, which brings the photos of ZTF, has nothing from 31 December yet. ZTF may have taken none, or they may come later`
+`It did not work: HTTPError, HTTP Error 504: Gateway Time-out`
 
-First said at / Dito pela primeira vez às 10:25 UTC.
+First said at / Dito pela primeira vez às 15:38 UTC.

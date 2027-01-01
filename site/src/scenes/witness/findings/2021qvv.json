@@ -51,6 +51,10 @@
       "pt": "O centro da galáxia está muito perto, e a luz dele pode enganar a medida. Nas quatro fotos a estrela é um ponto separado."
     },
     {
+      "en": "The telescope's own robot lists two of the four photos as ones with no star. We see it in all four, and we don't know why the robot gave no alert. At the time, only the team had the other two.",
+      "pt": "O robô do próprio telescópio anota duas das quatro fotos como fotos sem estrela. Nós a vemos nas quatro, e não sabemos por que ele não avisou. As outras duas, na época, eram só da equipe."
+    },
+    {
       "en": "Somebody may already have this in a measurement that we did not find.",
       "pt": "Alguém já pode ter isto em uma medida que não encontramos."
     }

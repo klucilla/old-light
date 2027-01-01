@@ -27,6 +27,6 @@ could_be_wrong:
   - >-
     The spot is close to the core of the galaxy, where the subtraction can fail. The other usable photos show nothing there
   - >-
-    This photo is not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public
+    This photo is not in the public ZTF alerts. It is from the time of the partners of ZTF (program 2), and opened to everyone on 2024-07-08. ZTF gives names in order, and the name of this star falls among those given in the hour of our photo, so the alert program of ZTF probably noticed it that night. We found no public alert from that night. See modules/witness/hunts/ztf-names.md
   - >-
     Somebody may already have this in a light curve that we did not find. We checked the TNS, the public ZTF alerts, ADS and GitHub, and list what we could not read in modules/witness/hunts/nearby-supernovas-2.md

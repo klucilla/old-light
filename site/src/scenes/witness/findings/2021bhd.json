@@ -47,8 +47,8 @@
   ],
   "wrong": [
     {
-      "en": "The telescope's own robot lists this photo as one with no star. We see it, and we don't know why the robot gave no alert.",
-      "pt": "O robô do próprio telescópio anota esta foto como uma sem estrela. Nós a vemos, e não sabemos por que ele não avisou."
+      "en": "The telescope's own robot lists this photo as one with no star. We see it, and we don't know why the robot did not. The next night, it probably noticed the star, but we found no public alert from that night.",
+      "pt": "O robô do próprio telescópio anota esta foto como uma sem estrela. Nós a vemos, e não sabemos por que ele não viu. Na noite seguinte, ele provavelmente notou a estrela, mas não achamos alerta público daquela noite."
     },
     {
       "en": "A photo through a green filter, on the same night, almost does not show it. A very red star would do that, but this is our reading.",

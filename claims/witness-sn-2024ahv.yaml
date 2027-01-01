@@ -25,4 +25,6 @@ checks:
 could_be_wrong:
   - It is a single photo, just above our limit of 10 for one photo alone. A second archive with a photo of that night would test it
   - A slow asteroid that is on no list could sit there by chance. SkyBoT knows none within 10 arcseconds
+  - >-
+    This photo is from the time of the partners of ZTF (program 2), opened to everyone on 2025-07-17, and is not in the public ZTF alerts. The ZTF team may have seen the star and not said so in public. See modules/witness/hunts/ztf-names.md
   - Somebody may already have this photo in a light curve that we did not find. We checked the TNS, the public ZTF alerts and ADS, and list what we could not read in modules/witness/hunts/nearby-supernovas.md

@@ -1,0 +1,96 @@
+{
+ "day": "2027-01-01",
+ "project": "asteroids",
+ "kind": "new",
+ "label": "story",
+ "photos": [
+  {
+   "when": "before",
+   "date": "1955-10",
+   "file": "3e1f429d1e9f4c72.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 90730,
+   "plate": true,
+   "phrase": {
+    "en": "This piece of sky in 1955. Nobody knew yet that a rock would pass here.",
+    "pt": "Este pedaço do céu em 1955. Ninguém sabia que uma pedra ia passar aqui."
+   },
+   "alt": {
+    "en": "An old glass plate, with the stars in black on white.",
+    "pt": "Uma chapa de vidro antiga, com as estrelas em preto sobre branco."
+   },
+   "source": {
+    "name": "Digitized Sky Survey",
+    "url": "https://archive.stsci.edu/dss/",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory."
+   }
+  },
+  {
+   "when": "after",
+   "date": "2026-12",
+   "file": "48143b240b8034c1.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 74844,
+   "phrase": {
+    "en": "December 2026: a dot walks through here. It is a rock about 100 km wide.",
+    "pt": "Dezembro de 2026: um ponto anda por aqui. É uma pedra de uns 100 km."
+   },
+   "alt": {
+    "en": "The same piece of sky in colour. A line of orange dots crosses it, and the last one shines.",
+    "pt": "O mesmo pedaço do céu em cores. Uma fila de pontos laranja o atravessa, e o último brilha."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons, over the Digitized Sky Survey",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2027, January, 01. Horizons System. https://ssd.jpl.nasa.gov The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "date": "2027-01-01",
+   "file": "2ecade755489cf5a.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 18570,
+   "phrase": {
+    "en": "Today the rock, in orange, is 5.0 billion km from us, the blue dot.",
+    "pt": "Hoje a pedra, em laranja, está a 5,0 bilhões de km de nós, o ponto azul."
+   },
+   "alt": {
+    "en": "The Sun in the middle, with the paths of the planets around it. A blue dot is the Earth, and an orange dot is the rock, each on its own path.",
+    "pt": "O Sol no meio, com os caminhos dos planetas em volta. Um ponto azul é a Terra, e um ponto laranja é a pedra, cada um no seu caminho."
+   },
+   "source": {
+    "name": "NASA/JPL Horizons",
+    "url": "https://ssd.jpl.nasa.gov/horizons/",
+    "credit": "NASA/JPL Solar System Dynamics. Data retrieved on 2027, January, 01. Horizons System. https://ssd.jpl.nasa.gov"
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "It was already in a photo of 2010. How many more hide in old photos?",
+  "pt": "Ela já estava numa foto de 2010. Quantas mais se escondem em fotos antigas?"
+ },
+ "how": [
+  {
+   "en": "The rock is the asteroid 2026 XO13. The name says that it was noticed in the first half of December 2026. But the oldest observation in its orbit, at NASA/JPL, is of 2010, about 16 years before: somebody measured it in a photo of that time. The width of 100 km comes from its brightness. If the rock is darker or lighter than most, it can be half or almost twice that.",
+   "pt": "A pedra é o asteroide 2026 XO13. O nome diz que ela foi notada na primeira metade de dezembro de 2026. Mas a observação mais antiga na órbita dela, na NASA/JPL, é de 2010, uns 16 anos antes: alguém a mediu numa foto daquela época. O tamanho de 100 km vem do brilho. Se a pedra for mais escura ou mais clara que a maioria, ele pode ser metade ou quase o dobro disso."
+  },
+  {
+   "en": "The first photo is a glass plate of October 1955. The orbit does not say well enough where the rock was when it was taken, and we do not say that it is in this photo. The second is the same place, over an older photo in colour, made of plates too. The orange dots are drawn: they are where the orbit puts the rock in the middle of that half month, with 2 days from one to the next.",
+   "pt": "A primeira foto é uma chapa de vidro de outubro de 1955. A órbita não diz bem onde a pedra estava quando ela foi feita, e nós não dizemos que ela está nesta foto. A segunda é o mesmo lugar, sobre uma foto mais antiga em cores, também feita com chapas. Os pontos laranja são desenho: são os lugares onde a órbita põe a pedra no meio daquela quinzena, com 2 dias de um para o outro."
+  },
+  {
+   "en": "The last picture is a drawing of the Solar System on 1 January 2027, seen from above and a little from the side. The paths are to scale, and the Sun, the Earth and the rock are not. On that day the rock was 5.0 billion km from the Earth and 5.2 billion km from the Sun, by NASA/JPL Horizons.",
+   "pt": "A última imagem é um desenho do Sistema Solar em 1º de janeiro de 2027, visto de cima e um pouco de lado. Os caminhos estão em escala, e o Sol, a Terra e a pedra não. Nesse dia a pedra estava a 5,0 bilhões de km da Terra e a 5,2 bilhões de km do Sol, pelo Horizons, da NASA/JPL."
+  },
+  {
+   "en": "Every day our robot reads the list of the asteroids noticed in the last six months. This one enters because its orbit became good: code 2, on a scale where 0 is the best and 9 the worst. The robot saw that for the first time on 1 January 2027. It did not look for the rock in any photo. The asteroids that visitors can adopt on this site never appear here: the first look is theirs.",
+   "pt": "Todo dia o nosso robô lê a lista dos asteroides notados nos últimos seis meses. Este entra porque a órbita dele ficou boa: código 2, numa escala em que 0 é a melhor e 9 a pior. O robô viu isso pela primeira vez em 1º de janeiro de 2027. Ele não procurou a pedra em foto nenhuma. Os asteroides que o visitante pode adotar neste site nunca aparecem aqui: o primeiro olhar é dele."
+  }
+ ]
+}

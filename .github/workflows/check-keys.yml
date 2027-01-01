@@ -56,7 +56,12 @@ jobs:
               *'does not exist'*) echo 'tabela ausente' ;;
               *'permission denied'* | *'not allowed'*) echo 'sem permissão' ;;
               *'<!doctype html'* | *'<html'*) echo 'página da web' ;;
-              *'query_status'*) echo 'erro do serviço' ;;
+              *'query_status'*)
+                local word found=
+                for word in adql postgresql syntax parse relation schema table column function role user password authentication token queue job limit quota 'too many' 'read-only' disk memory lock terminated cancel unavailable maintenance internal exception null; do
+                  case ${1,,} in *"$word"*) found="$found, $word" ;; esac
+                done
+                echo "erro do serviço, com as palavras: ${found#, }" ;;
               *) echo 'outra resposta' ;;
             esac
           }

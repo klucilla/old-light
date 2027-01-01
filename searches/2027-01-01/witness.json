@@ -1,0 +1,24 @@
+{
+ "looked": 44,
+ "of": {
+  "en": "places where a star exploded",
+  "pt": "lugares onde uma estrela explodiu"
+ },
+ "rule": "modules/witness/hunts/daily-night.md",
+ "left_out": [
+  {
+   "n": 3,
+   "why": "the photos of that night can't be used"
+  },
+  {
+   "n": 43,
+   "why": "noticed more than 30 days after that night"
+  }
+ ],
+ "leads": [],
+ "day": "2027-01-01",
+ "project": "witness",
+ "at": "2027-01-01T10:26Z",
+ "read": [],
+ "known": []
+}

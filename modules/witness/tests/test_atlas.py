@@ -451,3 +451,16 @@ def test_only_the_longer_side_of_a_change_of_reference_stays():
     assert [v["start"] for v in atlas.one_reference(some, 58391, 58481)] == [58418, 58470]
     assert [v["start"] for v in atlas.one_reference(some, 58340, 58430)] == [58400, 58416]
     assert atlas.one_reference(some, 58420, 58510) == some
+
+
+def test_how_fast_it_would_have_to_fade():
+    ours = [("a", T - 12, "r", 1000.0, 10.0), ("b", T - 10, "r", 1000.0, 10.0), ("c", T - 1, "r", 9000.0, 10.0)]
+    v = {"telescope": "01a", "band": "o", "photos": 4, "start": T - 5, "end": T - 4.96, "flux": 0.0, "signal": 0.0, "rest": 0.0}
+    hope = atlas.expected(ours, v | {"error": 1.0})
+    days, rate = atlas.fading(ours, v | {"error": hope / 5 / 10 ** 0.4})  # the limit is 1 magnitude below what we expect, and 5 days passed
+    assert (days, rate) == (pytest.approx(5), pytest.approx(0.2))
+    assert atlas.fading(ours, v | {"error": hope})[1] == 0  # not deep enough, even without fading
+    assert atlas.fading([], v | {"error": 1.0}) is None and atlas.fading(ours[2:], v | {"error": 1.0}) is None
+    assert atlas.fading([("a", T - 4.98, "r", 1000.0, 10.0)], v | {"error": 1.0}) is None  # our photo is from the middle of the visit
+    said = atlas.show(v | {"error": hope / 5 / 10 ** 0.4}, ours)
+    assert "5.00 days after our last photo" in said and "0.20 magnitudes a day" in said and "days after" not in atlas.show(v | {"error": 1.0}, [])

@@ -16,6 +16,10 @@ What would give it away is in a closed file, out of the repository: our photos o
 
 The program refuses any other file. It is opened when the owner decides.
 
+**Added on 31 December 2026, still before the first request:** after the seal we found in our files one more table of ATLAS numbers about one of the places, all from days that we do not ask for, and it is described in an addendum, closed too, with the SHA-256
+
+`c2807a274701a42711308c9c67306c32fff7a4243f27d25b1cefb815af4dc2b4`
+
 | Label | RA | Dec | First known record, MJD |
 | --- | --- | --- | --- |
 | P01 | 248.055458 | 44.402861 | 60683.63795 |
@@ -42,6 +46,8 @@ What follows from the longer days:
 - The zero still comes from 30 to 10 days before our first photo
 
 **Where we have no photo of the star**, the 30 days that we searched take its place: the first of those days stands for the day of our first photo. Without a brightness of ours, "should have seen it, and did not" is not possible there. If ATLAS saw the star there, it is not a false alarm: it can be the supernova itself, in days or hours without a photo of ours.
+
+**The days since our last photo** (added on 31 December 2026, still before the first request). "Should have seen it, and did not" assumes that the star did not fade since our last night, and here more days can pass than in the eight. So, for all twelve, each visit that is compared with a photo of ours is told with two numbers more: how many days passed since our last photo before it, and how many magnitudes a day the star would have to lose to be below the limit of that visit, which is 5 times its noise. The count starts from what we expect there, already half a magnitude or 1 magnitude fainter because of the color. This is only information next to the answer. No cut changes, and the answer of the program stays the same.
 
 **The reference photos.** ATLAS changed them near MJD 58417 and near MJD 58882, by its own [page of questions](https://fallingstar-data.com/forcedphot/faq/). The rule of the eight named only the second, because only that one fell in a control. The general form, for both: when a change falls in a control, only the longer side of it stays. For the eight this gives the same as before. Here it happens in P10. The control of P11 is from before the second change and its other days are from after it, the limit already described for two of the eight.
 

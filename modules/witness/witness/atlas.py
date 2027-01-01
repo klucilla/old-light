@@ -389,6 +389,15 @@ def expected(ours: list[Photo], v: dict) -> float | None:
     return least * 10 ** (-0.4 * (1.0 if v["band"] == "c" and band in "ri" else 0.5))
 
 
+def fading(ours: list[Photo], v: dict) -> tuple[float, float] | None:
+    """Days from our last photo before the visit to the visit, and the magnitudes a day that the star would have to lose to be below its limit, 5 times the noise. It decides nothing."""
+    hope = expected(ours, v)
+    if hope is None:
+        return None
+    days = v["start"] - max(p[1] for p in ours if p[1] < v["end"])
+    return (days, max(0.0, 2.5 * math.log10(hope / (SEES * v["error"])) / days)) if days > 0 else None
+
+
 def misses(ours: list[Photo], v: dict) -> bool:
     hope = expected(ours, v)
     return hope is not None and v["signal"] < WEAK and hope >= SEES * v["error"] and hope - v["flux"] >= 3 * v["error"]
@@ -532,6 +541,8 @@ def south_line(request: Request, rows: list[dict], task: dict) -> dict:
 def show(v: dict, ours: list[Photo] | None = None) -> str:
     least = expected(ours, v) if ours else None
     hope = "" if least is None else f", expected {least:.0f}"
+    if ours and (gone := fading(ours, v)):
+        hope += f", {gone[0]:.2f} days after our last photo, below its limit only if it lost {gone[1]:.2f} magnitudes a day"
     return f"    {v['start']:.4f} to {v['end']:.4f} {v['telescope']} {v['band']} {v['photos']} photos: {v['flux']:.1f} ± {v['error']:.1f} uJy, {v['signal']:.1f} times the noise, {v['rest']:.1f} without the brightest{hope}"
 
 

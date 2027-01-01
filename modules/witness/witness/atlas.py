@@ -1,15 +1,19 @@
-"""The eight supernovas in the photos of ATLAS, another telescope. The rule is in hunts/atlas-eight.md.
+"""The eight supernovas in the photos of ATLAS, another telescope. The rule is in hunts/atlas-eight.md. Twelve places more, with the same rule: hunts/atlas-twelve.md.
 
     python -X utf8 -m witness.atlas ask --out <folder>                # only on GitHub: brings the sixteen answers
     python -X utf8 -m witness.atlas south --out <folder>              # only on GitHub: can ATLAS serve when the alerts of ZTF stop?
     python -X utf8 -m witness.atlas table <folder 1> <folder 2>       # compares two separate rounds, writes atlas-eight.csv
     python -X utf8 -m witness.atlas judge [--visits]                  # applies the rule to that file, read from the disk
+    python -X utf8 -m witness.atlas twelve --out <folder>             # only on GitHub: brings the 24 answers of the twelve places
+    python -X utf8 -m witness.atlas table <1> <2> --twelve <file>     # the same comparison, to a file that is not for the repository
+    python -X utf8 -m witness.atlas judge --twelve <file> --sealed <file>  # needs the sealed part of the rule, and checks that it is the one of the rule
 
 The key comes only from the variable ATLAS. It goes to one address, is never printed and is in no file. An answer that is an error
 is never shown either: only a word of ours. The name of the account, which comes in every answer, is left out.
 """
 import argparse
 import csv
+import hashlib
 import http.client
 import io
 import json
@@ -41,7 +45,7 @@ RECORD = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59
           "SN 2021bhd": 59242.58800, "SN 2020xqj": 59140.69100, "SN 2022acfz": 59913.47551, "SN 2024jz": 60312.65}
 PAGE = {"SN 2022ubg": 59835.53825, "SN 2024jz": 60314.64131}  # the later time of the TNS page, when a note has an older one
 NOT_BLIND = {"SN 2022ubg": "not blind", "SN 2024jz": "not blind", "SN 2021bhd": "not blind for 24 January 2021"}
-NEW_REFERENCE = 58882.0  # ATLAS changed its reference photos
+NEW_REFERENCES = (58417.0, 58882.0)  # ATLAS changed its reference photos, by its own page of questions
 
 COLUMNS = ["MJD", "m", "dm", "uJy", "duJy", "F", "err", "chi/N", "RA", "Dec", "x", "y", "maj", "min", "phi", "apfit", "mag5sig", "PA_DEG", "Sky", "Obs"]
 NEEDED = {"MJD", "uJy", "duJy", "F", "err", "x", "y", "maj", "min", "apfit", "mag5sig", "Sky", "Obs"}
@@ -64,6 +68,15 @@ CHANGED = {"ZTF18acmrfpz": (108.22270, -4.15901, 61402.37863, -0.91), "ZTF18achc
 CHANGED_AGAIN = 61391.823  # 17 December 2026, 19:45 UTC: new reference photos, in the middle of the days of most of the six in the south
 SAME_HOURS, CHANGE = 0.125, 0.3  # days to each side of the alert, and the change that Stars asks for
 
+# The twelve places of hunts/atlas-twelve.md: where, and the MJD of the first known record.
+TWELVE = {"P01": (248.055458, 44.402861, 60683.63795), "P02": (253.490000, -9.702833, 59650.61169), "P03": (55.391042, -2.780556, 60295.35742),
+          "P04": (146.395500, 7.172306, 60284.57185), "P05": (251.215875, 52.767056, 60309.63751), "P06": (119.383417, 59.085528, 60561.21454),
+          "P07": (28.186958, -3.398917, 60259.87605), "P08": (146.583833, 3.071250, 60302.84800), "P09": (10.884375, 14.342750, 59509.41600),
+          "P10": (30.490542, 44.808917, 58816.33399), "P11": (67.358042, 16.570639, 59063.60600), "P12": (349.662875, 15.959194, 60504.53104)}
+SINCE, UNTIL, SEARCHED = 60.0, 30.0, 30.0  # days before and after the record that we ask for, and how long before it we searched our own photos
+SEALED = "ed85ac06ecfce491fa9538a084163d7622b02db54624eecc336f812667910894"  # SHA-256 of the part of the rule that stays closed until the owner decides
+
+Photo = tuple[str, float, str, float, float]  # exposure, MJD, filter, our brightness and our error, as in OURS
 Request = tuple[str, str]  # the supernova, and "main" or "control". In the other test, "south" or "star"
 
 
@@ -89,6 +102,12 @@ def wanted_south() -> dict[Request, dict]:
     for name, (ra, dec, when, _) in CHANGED.items():
         out[name, "star"] = {"ra": ra, "dec": dec, "mjd_min": round(when - 60, 5), "mjd_max": round(min(when + 5, LAST), 5), "use_reduced": True}
     return {r: w | {"send_email": False, "comment": f"old-light after-ztf {r[0]} {r[1]}"} for r, w in out.items()}
+
+
+def wanted_twelve() -> dict[Request, dict]:
+    return {(name, window): {"ra": ra, "dec": dec, "mjd_min": round(record - back - SINCE, 5), "mjd_max": round(record - back + UNTIL, 5), "use_reduced": False,
+                             "send_email": False, "comment": f"old-light atlas-twelve {name} {window}"}
+            for name, (ra, dec, record) in TWELVE.items() for window, back in (("main", 0.0), ("control", YEAR))}
 
 
 # ---- the requests
@@ -272,13 +291,14 @@ def read(text: str) -> list[dict]:
     return [{k: v for k, v in zip(names, r) if k in COLUMNS} for r in rows]
 
 
-def table(one: Path, two: Path, to: Path = TABLE) -> list[Request]:
+def table(one: Path, two: Path, to: Path = TABLE, wants: dict[Request, dict] | None = None) -> list[Request]:
     """Writes everything that came. The places where the two rounds differ are marked and returned."""
+    wants = wants or wanted()
     ids = [{r["request"] for r in csv.DictReader(io.StringIO(disk(f / "requests.csv").decode()))} for f in (one, two)]
-    if any(len(i) != len(wanted()) for i in ids) or ids[0] & ids[1]:
+    if any(len(i) != len(wants) for i in ids) or ids[0] & ids[1]:
         raise Stop("these are not two separate rounds")
     differ, out = [], []
-    for request in wanted():
+    for request in wants:
         first, second = (read(disk(f / file(request)).decode()) for f in (one, two))
         order = [sorted(rows, key=lambda r: (float(r["MJD"]), r["Obs"])) for rows in (first, second)]
         if order[0] != order[1]:
@@ -357,33 +377,46 @@ def sees(v: dict) -> bool:
     return v["signal"] >= SEES and v["rest"] >= REST
 
 
-def expected(name: str, v: dict) -> float:
-    """What the star has to have there at least, in microjansky, if it did not fade since our last night before the visit."""
-    before = [p for p in OURS[name] if p[1] < v["end"]]
+def expected(ours: list[Photo], v: dict) -> float | None:
+    """What the star has to have there at least, in microjansky, if it did not fade since our last night before the visit. None when no photo of ours before it has the star."""
+    before = [p for p in ours if p[1] < v["end"]]
+    if not before:
+        return None
     last = max(p[1] for p in before)
     night = [p for p in before if last - p[1] < 0.5]
     band = next(b for b in CLOSE[v["band"]] if any(p[2] == b for p in night))
-    ours = min(flux - error for _, _, b, flux, error in night if b == band) * OUR_SCALE
-    return ours * 10 ** (-0.4 * (1.0 if v["band"] == "c" and band in "ri" else 0.5))
+    least = min(flux - error for _, _, b, flux, error in night if b == band) * OUR_SCALE
+    return least * 10 ** (-0.4 * (1.0 if v["band"] == "c" and band in "ri" else 0.5))
 
 
-def misses(name: str, v: dict) -> bool:
-    hope = expected(name, v)
-    return v["signal"] < WEAK and hope >= SEES * v["error"] and hope - v["flux"] >= 3 * v["error"]
+def misses(ours: list[Photo], v: dict) -> bool:
+    hope = expected(ours, v)
+    return hope is not None and v["signal"] < WEAK and hope >= SEES * v["error"] and hope - v["flux"] >= 3 * v["error"]
+
+
+def one_reference(control: list[dict], start: float, end: float) -> list[dict]:
+    """When ATLAS changed its reference photos inside the control, only the longer side of it stays."""
+    for change in NEW_REFERENCES:
+        if start < change < end:
+            control = [v for v in control if (v["end"] < change if change - start >= end - change else v["start"] >= change)]
+    return control
 
 
 def decide(name: str, rows: list[dict], record: float | None = None) -> dict:
-    first, record = FIRST[name], record or RECORD[name]
+    first = FIRST[name]
+    return weigh(rows, first, record or RECORD[name], OURS[name], (first - YEAR - SPAN, first - YEAR + SPAN))
+
+
+def weigh(rows: list[dict], first: float, record: float, ours: list[Photo], days: tuple[float, float]) -> dict:
+    """The rule, for a place with its first photo, its record, our photos of the star and the days of the control."""
     if any(r["same"] != "yes" for r in rows):
         return {"answer": "no answer", "why": "the two rounds differ", "between": [], "before": [], "false": 0, "controls": 0, "noise": 1.0, "main": [], "control": []}
     main, control = (visits([r for r in rows if r["window"] == w]) for w in ("main", "control"))
-    if first - YEAR - SPAN < NEW_REFERENCE < first - YEAR + SPAN:
-        control = [v for v in control if v["end"] < NEW_REFERENCE]
-    main, control, noise = settle(main, control, first)
+    main, control, noise = settle(main, one_reference(control, *days), first)
     between = [v for v in main if v["end"] > first and v["end"] < record - BEFORE_RECORD]
     after = [v for v in main if v["end"] >= record - BEFORE_RECORD]
     false = sum(abs(v["signal"]) >= SEES for v in control)
-    yes, no = any(sees(v) for v in between), any(misses(name, v) for v in between)
+    yes, no = any(sees(v) for v in between), any(misses(ours, v) for v in between)
     lines = [(false > 0, "can't tell", "the control sees something too"), (len(control) < CONTROLS, "can't tell", "the control has too few visits"),
              (sum(sees(v) for v in after) < AFTER, "can't tell", "ATLAS does not show the star later either"), (not between, "can't tell", "no visit between our photo and the first record"),
              (yes and no, "can't tell", "one visit sees it and another one misses it"), (yes, "saw it", ""), (no, "should have seen it, and did not", ""), (True, "can't tell", "not deep enough")]
@@ -391,16 +424,69 @@ def decide(name: str, rows: list[dict], record: float | None = None) -> dict:
     return {"answer": answer_, "why": why, "between": between, "before": [v for v in main if v["end"] <= first and sees(v)], "false": false, "controls": len(control), "noise": noise, "main": main, "control": control}
 
 
-def judge(source: Path = TABLE) -> dict[str, dict]:
-    rows = list(csv.DictReader(io.StringIO(disk(source).decode("utf-8"))))
-    out = {name: decide(name, [r for r in rows if r["name"] == name]) for name in PLACES}
-    if sum(d["false"] > 0 for d in out.values()) > 1:  # the cut is too weak, so nothing that it saw counts
+def too_weak(out: dict[str, dict]) -> bool:
+    """If the controls of two places see something, nothing that the cut saw counts."""
+    if weak := sum(d["false"] > 0 for d in out.values()) > 1:
         for d in out.values():
             if d["answer"] == "saw it":
                 d["answer"], d["why"] = "can't tell", "the control sees something in more than one place"
+    return weak
+
+
+def judge(source: Path = TABLE) -> dict[str, dict]:
+    rows = list(csv.DictReader(io.StringIO(disk(source).decode("utf-8"))))
+    out = {name: decide(name, [r for r in rows if r["name"] == name]) for name in PLACES}
+    too_weak(out)
     for name, page in PAGE.items():
         out[name]["page"] = decide(name, [r for r in rows if r["name"] == name], page)["answer"]
     return out
+
+
+# ---- the twelve places
+
+def judge_twelve(source: Path, sealed: Path) -> dict[str, dict]:
+    body = disk(sealed)
+    if hashlib.sha256(body).hexdigest() != SEALED:
+        raise Stop("this is not the sealed file of the rule")
+    closed, rows = json.loads(body), list(csv.DictReader(io.StringIO(disk(source).decode("utf-8"))))
+    out = {}
+    for name, (_, _, record) in TWELVE.items():
+        ours = [tuple(p) for p in closed["places"].get(name, {}).get("photos", [])]
+        first = min((p[1] for p in ours), default=record - SEARCHED)
+        mine = [r for r in rows if r["name"] == name]
+        out[name] = weigh(mine, first, record, ours, (record - YEAR - SINCE, record - YEAR + UNTIL)) | {"ours": ours}
+        out[name]["nothing"] = [n | nothing(n, mine, out[name]) for n in closed["nothing"] if n["label"] == name]
+    if too_weak(out):
+        for n in (n for d in out.values() for n in d["nothing"] if n["answer"].startswith("the light is there")):
+            n["answer"], n["why"] = "can't tell", "the control sees something in more than one place"
+    return out
+
+
+def nothing(note: dict, rows: list[dict], d: dict) -> dict:
+    """The same visit in which ATLAS wrote that it saw nothing, measured again at our place."""
+    def near(start: float, end: float) -> bool:
+        return start - GAP < note["mjd"] < end + GAP
+
+    photos = [r for r in rows if r["window"] == "main" and r["Obs"][:2] == note["telescope"] and r["F"] == note["band"] and near(float(r["MJD"]), float(r["MJD"]))]
+    there = [v for v in d["main"] if v["telescope"][:2] == note["telescope"] and v["band"] == note["band"] and near(v["start"], v["end"])]
+    fine = sum(good(r) for r in photos)
+    out = {"photos": len(photos), "good": fine, "visit": None, "why": ""}
+    if d["answer"] == "no answer":
+        return out | {"answer": "no answer", "why": d["why"]}
+    if not there:
+        return out | ({"answer": "no good photo there", "why": f"{fine} good of {len(photos)}"} if fine < PHOTOS else {"answer": "can't tell", "why": "no zero for that filter, or the good photos are of two visits"})
+    v = min(there, key=lambda v: abs((v["start"] + v["end"]) / 2 - note["mjd"]))
+    out["visit"] = v
+    if d["false"]:
+        return out | {"answer": "can't tell", "why": "the control sees something too"}
+    if sees(v):
+        faint = v["flux"] < 10 ** (0.4 * (23.9 - note["limit"]))
+        return out | {"answer": "the light is there, " + ("fainter than their limit" if faint else "brighter than their limit")}
+    if misses(d["ours"], v):
+        return out | {"answer": "good photo, deep enough, and the light is not there"}
+    if expected(d["ours"], v) is None:
+        return out | {"answer": "nothing there, and we have no photo of the star before it"}
+    return out | {"answer": "can't tell", "why": "not deep enough"}
 
 
 # ---- could it serve when the alerts of ZTF stop?
@@ -443,8 +529,9 @@ def south_line(request: Request, rows: list[dict], task: dict) -> dict:
     return out | {"known": f"{step:+.2f}", "atlas": told, "agrees": "" if not steps else "yes" if any(s * step > 0 and abs(s) >= CHANGE for s in steps.values()) else "no"}
 
 
-def show(v: dict, name: str = "") -> str:
-    hope = f", expected {expected(name, v):.0f}" if name else ""
+def show(v: dict, ours: list[Photo] | None = None) -> str:
+    least = expected(ours, v) if ours else None
+    hope = "" if least is None else f", expected {least:.0f}"
     return f"    {v['start']:.4f} to {v['end']:.4f} {v['telescope']} {v['band']} {v['photos']} photos: {v['flux']:.1f} ± {v['error']:.1f} uJy, {v['signal']:.1f} times the noise, {v['rest']:.1f} without the brightest{hope}"
 
 
@@ -453,34 +540,49 @@ def main() -> None:
     does = p.add_subparsers(dest="does", required=True)
     does.add_parser("ask").add_argument("--out", type=Path, required=True)
     does.add_parser("south").add_argument("--out", type=Path, required=True)
+    does.add_parser("twelve").add_argument("--out", type=Path, required=True)
     t = does.add_parser("table")
     t.add_argument("one", type=Path)
     t.add_argument("two", type=Path)
-    does.add_parser("judge").add_argument("--visits", action="store_true")
+    t.add_argument("--twelve", type=Path)
+    j = does.add_parser("judge")
+    j.add_argument("--visits", action="store_true")
+    j.add_argument("--twelve", type=Path)
+    j.add_argument("--sealed", type=Path)
     a = p.parse_args()
+    if a.does == "judge" and bool(a.twelve) != bool(a.sealed):
+        p.error("--twelve and --sealed go together")
     try:
-        if a.does in ("ask", "south"):
+        if a.does in ("ask", "south", "twelve"):
             key = os.environ.get("ATLAS", "").strip()
             if not re.fullmatch(r"[A-Za-z0-9]{20,100}", key):
                 raise Stop("there is no key in ATLAS, or it has another form")
-            (ask if a.does == "ask" else south)(a.out, key)
+            if a.does == "south":
+                south(a.out, key)
+            else:
+                ask(a.out, key, wanted_twelve() if a.does == "twelve" else None)
         elif a.does == "table":
-            differ = table(a.one, a.two)
+            differ = table(a.one, a.two, a.twelve, wanted_twelve()) if a.twelve else table(a.one, a.two)
             print("the two rounds differ in:" if differ else "the two rounds are the same", *(f"{n} {w}" for n, w in differ))
         else:
-            for name, d in judge().items():
+            for name, d in (judge_twelve(a.twelve, a.sealed) if a.twelve else judge()).items():
                 print(f"{name}: {d['answer']}{' (' + d['why'] + ')' if d['why'] else ''}{', ' + NOT_BLIND[name] if name in NOT_BLIND else ''}{', up to the time of the page: ' + d['page'] if 'page' in d else ''}"
                       f". Control: {d['controls']} visits, {d['false']} false. Noise x{d['noise']:.2f}")
-                print(*(show(v, name) for v in d["between"]), sep="\n")
+                if d["between"]:
+                    print(*(show(v, d["ours"] if a.twelve else OURS[name]) for v in d["between"]), sep="\n")
                 for v in d["before"]:
                     print("  BEFORE OUR PHOTO" + show(v))
+                for n in d.get("nothing", []):
+                    print(f"  ATLAS wrote nothing at {n['mjd']:.4f}, limit {n['limit']}: {n['answer']}{' (' + n['why'] + ')' if n['why'] else ''}. {n['good']} good photos of {n['photos']}")
+                    if n["visit"]:
+                        print(show(n["visit"], d["ours"]))
                 if a.visits:
                     for w in ("main", "control"):
                         print(f"  {w}", *(show(v) for v in d[w]), sep="\n")
     except Stop as e:
         sys.exit(str(e))
     except Exception as e:  # noqa: BLE001 the text of an error could carry an address or an answer
-        if a.does not in ("ask", "south"):
+        if a.does not in ("ask", "south", "twelve"):
             raise
         sys.exit(f"stopped: {type(e).__name__}")
 

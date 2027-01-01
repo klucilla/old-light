@@ -5,6 +5,7 @@
     python -X utf8 -m witness.atlas table <folder 1> <folder 2>       # compares two separate rounds, writes atlas-eight.csv
     python -X utf8 -m witness.atlas judge [--visits]                  # applies the rule to that file, read from the disk
     python -X utf8 -m witness.atlas twelve --out <folder>             # only on GitHub: brings the 24 answers of the twelve places
+    python -X utf8 -m witness.atlas collect --out <folder>            # only on GitHub: brings what "twelve" asked and left in the line. It never makes a request
     python -X utf8 -m witness.atlas table <1> <2> --twelve <file>     # the same comparison, to a file that is not for the repository
     python -X utf8 -m witness.atlas judge --twelve <file> --sealed <file>  # needs the sealed part of the rule, and checks that it is the one of the rule
 
@@ -27,6 +28,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from witness.disk import disk
@@ -39,6 +41,7 @@ AGENT = "OldLight/1.0 (+https://oldlight.refute.science)"
 SPAN, YEAR = 30.0, 365.0  # days to each side of our first photo, and how much earlier the control is
 PAUSE, LOOK, LONGEST = 3, 30, 160 * 60  # seconds: between two requests, between two looks at the line, and the whole run
 PATIENCE, MOST, UNSEEN, PAGES = 20, 3, 5, 30  # failures in a row, requests for one place in a run counting every one, and looks at the line without a request that got in, and pages of the line
+ONE_ROUND = timedelta(hours=1)  # the requests of one round are made within minutes
 
 FIRST = {name: photos[0][1] for name, photos in OURS.items()} | {"SN 2024jz": 60311.55956}  # of SN 2024jz, the first that passed our cut
 RECORD = {"SN 2024ahv": 60325.85154, "SN 2021qvv": 59388.25699, "SN 2021smj": 59402.28600, "SN 2022ubg": 59832.54,
@@ -246,6 +249,42 @@ def ask(out: Path, key: str, wants: dict[Request, dict] | None = None) -> dict[R
         print(f"{len(saved)} of {len(wants)} answers", flush=True)
         if len(saved) < len(wants):
             atlas.wait(LOOK)
+    finish(atlas, out, saved)
+    return saved
+
+
+def collect(out: Path, key: str, wants: dict[Request, dict]) -> dict[Request, dict]:
+    """Brings the answers of a round that was asked before and did not fit in one run. It never makes a request, and deletes nothing before all are saved."""
+    out.mkdir(parents=True, exist_ok=True)
+    atlas, saved, unseen = Atlas(key, wants), {}, 0
+    while len(saved) < len(wants):
+        line = atlas.mine()
+        gone = [r for r in wants if r not in line and r not in saved]
+        asked = {r: datetime.fromisoformat(t["timestamp"]) for r, t in line.items()}
+        print(f"{len(line)} of {len(wants)} requests in the line" + (f", asked from {min(asked.values()):%Y-%m-%d %H:%M} to {max(asked.values()):%Y-%m-%d %H:%M}" if asked else ""), flush=True)
+        if late := [r for r, t in asked.items() if t - min(asked.values()) > ONE_ROUND]:
+            print(*(f"asked later: {' '.join(r)}, {asked[r]:%Y-%m-%d %H:%M}" for r in late), sep="\n")
+            raise Stop("these are requests of two rounds. Nothing was asked, and nothing was deleted")
+        unseen = unseen + 1 if gone else 0  # one look may miss a request, when the pages of the line move
+        if unseen > UNSEEN:
+            print("not in the line:", ", ".join(" ".join(r) for r in gone))
+            raise Stop("a request is gone. Nothing was asked, and nothing was deleted")
+        for request, task in line.items():
+            if request not in saved and task.get("finishtimestamp"):
+                text = answer(atlas, task)
+                if text is None:
+                    raise Stop(f"ATLAS could not measure {' '.join(request)}. Nothing was asked, and nothing was deleted")
+                (out / file(request)).write_text(text, encoding="utf-8", newline="\n")
+                saved[request] = task
+        print(f"{len(saved)} of {len(wants)} answers", flush=True)
+        if len(saved) < len(wants):
+            atlas.wait(LOOK)
+    finish(atlas, out, saved)
+    return saved
+
+
+def finish(atlas: Atlas, out: Path, saved: dict[Request, dict]) -> None:
+    """Everything is saved: writes the list of the requests and deletes them there."""
     with (out / "requests.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(["name", "window", "request", "asked", "finished"])
@@ -254,7 +293,6 @@ def ask(out: Path, key: str, wants: dict[Request, dict] | None = None) -> dict[R
     for _ in range(3):  # a request that went in twice
         left += sum(not atlas.remove(t) for t in atlas.mine().values())
     print(f"{left} requests could not be deleted there" if left else "all requests deleted there")
-    return saved
 
 
 def answer(atlas: Atlas, task: dict) -> str | None:
@@ -552,6 +590,7 @@ def main() -> None:
     does.add_parser("ask").add_argument("--out", type=Path, required=True)
     does.add_parser("south").add_argument("--out", type=Path, required=True)
     does.add_parser("twelve").add_argument("--out", type=Path, required=True)
+    does.add_parser("collect").add_argument("--out", type=Path, required=True)
     t = does.add_parser("table")
     t.add_argument("one", type=Path)
     t.add_argument("two", type=Path)
@@ -564,12 +603,14 @@ def main() -> None:
     if a.does == "judge" and bool(a.twelve) != bool(a.sealed):
         p.error("--twelve and --sealed go together")
     try:
-        if a.does in ("ask", "south", "twelve"):
+        if a.does in ("ask", "south", "twelve", "collect"):
             key = os.environ.get("ATLAS", "").strip()
             if not re.fullmatch(r"[A-Za-z0-9]{20,100}", key):
                 raise Stop("there is no key in ATLAS, or it has another form")
             if a.does == "south":
                 south(a.out, key)
+            elif a.does == "collect":
+                collect(a.out, key, wanted_twelve())
             else:
                 ask(a.out, key, wanted_twelve() if a.does == "twelve" else None)
         elif a.does == "table":
@@ -593,7 +634,7 @@ def main() -> None:
     except Stop as e:
         sys.exit(str(e))
     except Exception as e:  # noqa: BLE001 the text of an error could carry an address or an answer
-        if a.does not in ("ask", "south", "twelve"):
+        if a.does not in ("ask", "south", "twelve", "collect"):
             raise
         sys.exit(f"stopped: {type(e).__name__}")
 

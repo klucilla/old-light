@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       what:
-        description: 'eight: the eight supernovas of modules/witness/hunts/atlas-eight.md. south: could ATLAS serve when the alerts of ZTF stop? For docs/after-ztf.md. twelve: the twelve places of atlas-twelve.md'
+        description: 'eight: the eight supernovas of modules/witness/hunts/atlas-eight.md. south: could ATLAS serve when the alerts of ZTF stop? For docs/after-ztf.md. twelve: the twelve places of atlas-twelve.md. collect: only brings what twelve asked before, and never asks'
         type: choice
-        options: [eight, south, twelve]
+        options: [eight, south, twelve, collect]
         default: eight
 
 permissions: {}

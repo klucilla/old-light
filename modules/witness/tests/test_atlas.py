@@ -399,6 +399,77 @@ def test_the_requests_of_the_twelve(server, tmp_path, capsys):
         atlas.table(tmp_path / "1", tmp_path / "2", tmp_path / "t.csv")
 
 
+def in_line(server, wants, hours=None):
+    """Puts requests in the line, as an earlier run did. Some of them asked at another hour."""
+    for request, want in wants.items():
+        server.add(want)
+        server.tasks[server.next]["timestamp"] = f"2026-12-30T{(hours or {}).get(request, '11:20')}:00Z"
+    server.asked.clear()
+
+
+def test_collect_brings_a_round_and_never_asks(server, tmp_path, capsys):
+    wants = atlas.wanted_twelve()
+    in_line(server, wants, {("P03", "main"): "11:24"})
+    atlas.collect(tmp_path, KEY, wants)
+    said = capsys.readouterr().out
+    assert not server.asked and not server.tasks and len(list(tmp_path.glob("*.txt"))) == 24
+    assert "24 of 24 requests in the line, asked from 2026-12-30 11:20 to 2026-12-30 11:24" in said and KEY not in said and ACCOUNT not in said
+    assert {r["asked"][:13] for r in csv.DictReader((tmp_path / "requests.csv").open())} == {"2026-12-30T11"}
+
+
+def test_collect_stops_when_a_request_is_gone(server, tmp_path, capsys):
+    wants = atlas.wanted_twelve()
+    in_line(server, {r: w for r, w in wants.items() if r != ("P02", "control")})
+    with pytest.raises(atlas.Stop, match="gone"):
+        atlas.collect(tmp_path, KEY, wants)
+    said = capsys.readouterr().out
+    assert not server.asked and len(server.tasks) == 23 and "23 of 24 requests" in said and "not in the line: P02 control" in said and not (tmp_path / "requests.csv").exists()
+
+
+def test_collect_stops_with_an_empty_line(server, tmp_path):
+    with pytest.raises(atlas.Stop, match="gone"):
+        atlas.collect(tmp_path, KEY, atlas.wanted_twelve())
+    assert not server.asked
+
+
+def test_collect_does_not_mix_two_rounds(server, tmp_path, capsys):
+    wants = atlas.wanted_twelve()
+    in_line(server, wants, {("P02", "control"): "16:05"})
+    with pytest.raises(atlas.Stop, match="two rounds"):
+        atlas.collect(tmp_path, KEY, wants)
+    assert not server.asked and len(server.tasks) == 24 and not list(tmp_path.iterdir()) and "asked later: P02 control, 2026-12-30 16:05" in capsys.readouterr().out
+
+
+def test_collect_keeps_a_place_that_atlas_could_not_measure(server, tmp_path):
+    wants = atlas.wanted_twelve()
+    in_line(server, wants)
+    server.errors = {wants["P02", "control"]["comment"]: "something broke"}
+    with pytest.raises(atlas.Stop, match="P02 control"):
+        atlas.collect(tmp_path, KEY, wants)
+    assert not server.asked and len(server.tasks) == 24
+
+
+def test_collect_waits_for_what_is_not_ready(server, tmp_path):
+    """One place is not ready in the first two looks."""
+    wants, looks, real = atlas.wanted_twelve(), [], server.open
+    in_line(server, wants)
+
+    def slow(request, timeout):
+        r = real(request, timeout)
+        if "pagesize" not in request.full_url and "cursor" not in request.full_url:
+            return r
+        page = json.loads(r.read())
+        looks.append(1)
+        for t in page["results"]:
+            if t["comment"].endswith("P07 main") and len(looks) <= 4:
+                t["finishtimestamp"] = None
+        return server.reply(200, page)
+
+    server.open = slow
+    atlas.collect(tmp_path, KEY, wants)
+    assert not server.asked and not server.tasks and server.slept.count(atlas.LOOK) == 2 and len(list(tmp_path.glob("*.txt"))) == 24
+
+
 def test_the_closed_file_is_the_one_of_the_rule(tmp_path, monkeypatch):
     twelve(tmp_path, monkeypatch)
     with (tmp_path / "closed.json").open("a") as f:

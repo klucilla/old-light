@@ -1,8 +1,6 @@
 # The same stars on the plates of other observatories: APPLAUSE
 
-Written on 30 December 2026. **No brightness of any star was asked for yet.** The database of APPLAUSE had no free connection all day, so three lines of the first table are still open. `stars/applause.py account` fills them, on GitHub, and it only counts plates. The limits below do not wait for it, and the one number that does has its recipe written here. No curve is opened before those lines are filled and committed.
-
-If the database does not come back until the end of 5 January 2027, the source stays as "tried", and the work goes on without it.
+Written on 30 December 2026. **No brightness of any star was asked for yet.** The database of APPLAUSE had no free connection that day, so three lines of the first table and the range of the colour term stayed open. They were filled on 2 January 2027, from a count of plates (`stars/applause.py account`, [run 53243129538](https://github.com/klucilla/old-light/actions/runs/53243129538)). The limits did not wait for it and did not change. What the program still had to settle is in [its own section](#what-the-program-had-to-settle), also written before any curve.
 
 [APPLAUSE](https://www.plate-archive.org/) keeps the plates of Hamburg, Bamberg, Potsdam, Tautenburg, Tartu and the Vatican, with every star on them already measured. Hunt 1 looked at 477 stars on the plates of Harvard. **Did one of them flare up or vanish on a plate that Harvard does not have?**
 
@@ -14,9 +12,9 @@ A lead is a **clue found by a robot, not checked by anybody**. It touches neithe
 | --- | --- |
 | What the service gives | Ready measurements, one line for each star on each plate, 4.0 billion in all. Also which plates cover a place, and how faint each plate goes, so a missing star can be told from a plate that never looked. No photo is needed for the curve |
 | Account, cost | The questions work with no account. The project uses a free one, whose key is a secret of the repository. No cost. The data are released under [CC0](https://www.plate-archive.org/cms/project/disclaimer/) |
-| How many of the 477 have measurements | Open |
-| Which years, which observatories | Open |
-| Weight and time for each star | Open |
+| How many of the 477 have measurements | 475 were measured at least once. With the range of the colour term, below, 473 have a plate that counts and **340 have 20 or more**. Half of the 477 have 40 or more. This is the most it can be: the cuts that need a brightness were not applied yet |
+| Which years, which observatories | 1909 to 1997, half of the plates from the 1960s. Bamberg has 73 in 100 of them, with its southern station, then Hamburg with 16. Few from Boyden, Tartu, the Vatican, Tautenburg and Potsdam |
+| Weight and time for each star | Each question takes 10 to 14 seconds with the pause, however few lines come back, and the service stops it after about 10 seconds of work. Two stars fit in one question. The whole count was 865 answers in 2 hours and 45 minutes, 3.7 MB compressed |
 
 ## What the known answer favours
 
@@ -35,10 +33,49 @@ An explosion or a disappearance, on **more than one plate**, that the plates of 
 1. **One exposure only.** Plates with more than one, with a prism or a grating, or without a solved position and brightness are out.
 2. **One plate, one point.** Several scans or several runs of the same plate count once, with the median.
 3. The measurement is matched to this star: within 3 arcseconds of where the star was in the year of the plate, with the motion that Gaia gives. Our list has the numbers of Gaia DR4 and APPLAUSE those of EDR3, and they are not the same, so the match is made by the place. `model_prediction` is 0.8 or more, it is not in the outer ring of the plate (`annular_bin` 9), and SExtractor does not say that it is blended, cut or damaged. A measurement below the limit of its own plate (`phot_range_flags` 2) does not count.
-4. **Colour.** Each plate sees colours its own way. We use the difference between the measured brightness and the one that Gaia predicts for that plate (`natmag` less `cat_natmag`). [A paper of 2026](https://arxiv.org/abs/2601.06859) says that some colour terms of this release are wrong, so a plate whose term is unusual is out. **How the range is made, from the plates and with no star:** count the usable plates in steps of 0.05 of the term, take the step with most plates, and go to each side while a step still has a tenth of them. The range goes here before any curve: open
+4. **Colour.** Each plate sees colours its own way. We use the difference between the measured brightness and the one that Gaia predicts for that plate (`natmag` less `cat_natmag`). [A paper of 2026](https://arxiv.org/abs/2601.06859) says that some colour terms of this release are wrong, so a plate whose term is unusual is out. **How the range is made, from the plates and with no star:** count the usable plates in steps of 0.05 of the term, take the step with most plates, and go to each side while a step still has a tenth of them. The range, filled on 2 January 2027 and before any curve: **1.375 or more, and below 2.225**. The step with most plates is 1.90, with 3,396
 5. **Different observatories.** Each telescope is moved to agree with the others on what is usual for this star, as hunt 1 does with each camera. A telescope with fewer than 5 good points of the star is not used.
 6. **A close neighbour.** Hunt 1 already left out stars with another one within 90 arcseconds, unless 2 magnitudes fainter. The same here.
 7. **A missing star** only counts when the plate covers the place, is not in its outer ring there, nothing at all was measured within 10 arcseconds of where the star was in that year, and the plate goes 1 magnitude deeper than the fade that is claimed. Hunt 1 asked for half a magnitude. Here the limit is one number for the whole plate, so it asks for more. A star that moves more than 0.1 arcsecond a year cannot be missing here: a small error in its motion would look like a disappearance.
+
+## How many plates are left
+
+Counted twice, in separate runs, from the raw answers and with a program of its own (`2026-12-applause/recount.py`, which uses nothing of `stars/applause.py`). One line for each star is in `2026-12-applause/stars.csv`.
+
+| | Plates | Of these, measured one of the stars | Stars with 20 or more |
+| --- | --- | --- | --- |
+| Cover one of the 477 | 37,464 | | |
+| One exposure, no prism or grating, with a date and a solved brightness | 33,599 | 15,059 | 360 |
+| **And the colour term in the range** | **29,077** | **13,484** | **340** |
+
+- The range takes out 4,522 plates and leaves 87 in 100. 20 stars lose the 20 points with it, and 137 of the 477 cannot be searched here. The recipe was not touched
+- **Against the summary of the run:** every number is the same, but for two plates of the last days of 1969, which the summary puts in the 1970s because it rounds the year first. The time of the slowest question is not in the files, so it was not checked
+- Of the plates inside the range, 1,938 were taken with telescopes of Harvard in South Africa, from 1963 to 1972. We did not check if the archive of Harvard has them too
+
+## What the program had to settle
+
+Written on 2 January 2027, before any curve. No limit changed. These are the points that the text above left open.
+
+- **The colour term of a plate** is the median of its solutions, as in the count that made the range
+- **The brightness that Gaia predicts** is made from the colours of this star and the colour term of the measurement: RP + term x (BP - RP), from Gaia DR3. It is the recipe of `cat_natmag`. We make it ourselves, because the service may have paired the measurement with a neighbour
+- **Where the star was** is counted from 2016, the year of Gaia DR3. The question asks for everything within 10 arcseconds of the place in 1950, plus what the star moves in 60 years, with no cut of quality. The cuts are made afterwards, here. Otherwise "nothing was measured" could not be told from "what was measured is bad"
+- **A burnt star** (SExtractor says saturated, or `phot_range_flags` is 1) is at least that bright, as in hunt 1. It can make a plate brighter, and it is not a good point. Blended, cut and damaged are the values 2, 8 and above 8
+- **A plate says nothing** when something was measured within 10 arcseconds and none of it counts
+- **The ring, where the star is missing:** the three nearest stars measured on that plate tell it. If one of them is in the ring, or the nearest is more than 10 arcminutes away, the plate says nothing. This comes with the field, so a disappearance only passes when four nights were checked like this, or measured the star
+- **Telescope:** the names of the observatory and of the telescope, as the service writes them
+- **Night:** from noon to noon at the place of the telescope. With universal time, one night in New Zealand would be two
+- **An explosion** needs two plates of two nights, and one telescope is enough, as the text above says. Hunt 1 called this "weak"
+- **The field:** the brightness of the star is the one on that plate. Where it is missing, it is the usual one. What is usual for the other stars is what Gaia predicts, because asking for the curve of each one would take a question for each. "At least 2 times farther, by at least 1 magnitude" means twice the median distance of the others, and the median plus 1 magnitude. At most six odd plates of an event are opened, of different nights, the deepest first
+- **None of the 477 is opened by accident.** The field around an ordinary star can have one of them. Its lines are thrown away before anything is saved. The program refuses a list with any of the 477, and there is no way yet to ask for them
+
+**The ordinary stars.** From Gaia DR3, never from APPLAUSE: within 30 arcminutes of one of the 477 and within 1 magnitude of it, in the brightness of a plate with the colour term 1.9. Nobody within 90 arcseconds, unless 2 magnitudes fainter. Not in VSX within 5 arcseconds. Up to eight for each of the 477, drawn with the seed 20270102: the first of each, in a drawn order, then the second of each, and so on. The list is `2026-12-applause/ordinary.csv`.
+
+- They are looked at in that order until 600 have 20 good points. With no false lead there, it passes. With one, it goes on to 950, and passes if there is no other. With two or more, it fails
+- A tighter cut starts from the first star that no cut has used
+
+**The answer key.** The list of VSX is the edition of 18 October 2026 or a newer one, and the name of the file says which. The order of the name is the plain order of the characters. Nobody close is checked in Gaia DR3, as above. **The stars of the 477 are out:** RS Ophiuchi, VW Hydri, R Coronae Borealis, AG Pegasi and others are in both lists, and the key would open their curves too early. The list is `2026-12-applause/key.csv`.
+
+- They are looked at in that order until 30 have 20 good points, and not more than 200 are asked. If fewer than 15 are found, the key cannot say anything, and the source stays off. Between 15 and 29, at least one in three has to come back
 
 ## What makes a lead: two steps, and both have to pass
 

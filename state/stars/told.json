@@ -262,5 +262,58 @@
 "pool": 111,
 "none": 0,
 "ask": "What happens when a star eats too much?"
+},
+{
+"day": "2027-01-02",
+"star": {
+"vsx": 27297,
+"name": "CP Pyx",
+"ra": 133.17845,
+"dec": -25.24565,
+"type": "M",
+"family": "mira",
+"max": 10.85,
+"min": 15.0,
+"period": 298.0,
+"oid": "ZTF20acxjghy"
+},
+"change": {
+"last": {
+"mjd": 61402.41731479997,
+"band": "g",
+"mag": 12.921331,
+"err": 0.005345987,
+"photo": "3648417312715015000"
+},
+"old": {
+"mjd": 61398.39644679986,
+"band": "g",
+"mag": 13.074807,
+"err": 0.011121154,
+"photo": null
+},
+"step": -0.1534759999999995
+},
+"lit": {
+"plate": "mf33788",
+"solution": 0,
+"jd": 2431553.225472,
+"limit": 15.725167,
+"mag": 13.661754,
+"series": "mf",
+"size": 15.3828
+},
+"dim": {
+"plate": "mf32118",
+"solution": 0,
+"jd": 2431143.405670139,
+"limit": 17.014418,
+"mag": null,
+"series": "mf",
+"size": 0.0
+},
+"pool": 111,
+"none": 5,
+"ask": "Could we live near this star?"
 }
 ]

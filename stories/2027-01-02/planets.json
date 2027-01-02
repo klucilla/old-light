@@ -1,0 +1,98 @@
+{
+ "day": "2027-01-02",
+ "project": "planets",
+ "kind": "new",
+ "label": "story",
+ "claim": "planets-paper-tables",
+ "seal": "possible-error",
+ "photos": [
+  {
+   "when": "before",
+   "date": "2026",
+   "file": "f85b86a61559bbc1.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 35556,
+   "phrase": {
+    "en": "The numbers of the paper give: 4.8% as wide as its star.",
+    "pt": "Os números do artigo dão: 4,8% da largura da estrela."
+   },
+   "alt": {
+    "en": "A dark planet in front of its star, over a real photo of the sky. The numbers of the paper give: 4.8% as wide as its star.",
+    "pt": "Um planeta escuro na frente da estrela, sobre uma foto real do céu. Os números do artigo dão: 4,8% da largura da estrela."
+   },
+   "source": {
+    "name": "Guenther et al. 2026",
+    "url": "https://doi.org/10.3847/1538-3881/ae6449",
+    "credit": "The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "after",
+   "date": "2026-07-30",
+   "file": "c9e83960a18a5305.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 27092,
+   "phrase": {
+    "en": "A list of planets: wider than its own star.",
+    "pt": "Uma lista de planetas: mais largo que a própria estrela."
+   },
+   "alt": {
+    "en": "A dark planet in front of its star, over a real photo of the sky. A list of planets: wider than its own star.",
+    "pt": "Um planeta escuro na frente da estrela, sobre uma foto real do céu. Uma lista de planetas: mais largo que a própria estrela."
+   },
+   "source": {
+    "name": "NASA Exoplanet Archive",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  },
+  {
+   "when": "now",
+   "date": "2027-01-02",
+   "file": "5ba0b24c464613ce.webp",
+   "w": 960,
+   "h": 600,
+   "bytes": 27860,
+   "phrase": {
+    "en": "Today the list still says so. The dashed ring is the paper's.",
+    "pt": "Hoje a lista ainda diz isso. O anel tracejado é o do artigo."
+   },
+   "alt": {
+    "en": "A dark planet in front of its star, over a real photo of the sky. Today the list still says so. The dashed ring is the paper's.",
+    "pt": "Um planeta escuro na frente da estrela, sobre uma foto real do céu. Hoje a lista ainda diz isso. O anel tracejado é o do artigo."
+   },
+   "source": {
+    "name": "NASA Exoplanet Archive",
+    "url": "https://exoplanetarchive.ipac.caltech.edu/",
+    "credit": "This research has made use of the NASA Exoplanet Archive, which is operated by the California Institute of Technology, under contract with the National Aeronautics and Space Administration under the Exoplanet Exploration Program. The Digitized Sky Surveys were produced at the Space Telescope Science Institute under U.S. Government grant NAG W-2166. The images of these surveys are based on photographic data obtained using the Oschin Schmidt Telescope on Palomar Mountain and the UK Schmidt Telescope. The plates were processed into the present compressed digital form with the permission of these institutions. The National Geographic Society - Palomar Observatory Sky Atlas (POSS-I) was made by the California Institute of Technology with grants from the National Geographic Society. The Second Palomar Observatory Sky Survey (POSS-II) was made by the California Institute of Technology with funds from the National Science Foundation, the National Geographic Society, the Sloan Foundation, the Samuel Oschin Foundation, and the Eastman Kodak Corporation. The Oschin Schmidt Telescope is operated by the California Institute of Technology and Palomar Observatory. The UK Schmidt Telescope was operated by the Royal Observatory Edinburgh, with funding from the UK Science and Engineering Research Council (later the UK Particle Physics and Astronomy Research Council), until 1988 June, and thereafter by the Anglo-Australian Observatory. The blue plates of the southern Sky Atlas and its Equatorial Extension (together known as the SERC-J), as well as the Equatorial Red (ER), and the Second Epoch [red] Survey (SES) were all taken with the UK Schmidt. Supplemental funding for sky-survey work at the ST ScI is provided by the European Southern Observatory. This research made use of hips2fits, a service provided by CDS."
+   },
+   "drawn": true
+  }
+ ],
+ "question": {
+  "en": "What if the slip was already in the paper?",
+  "pt": "E se o engano já estava no artigo?"
+ },
+ "how": [
+  {
+   "en": "TOI-2049 b, in the column \"pl_ratror\" of NASA Exoplanet Archive: 1.49 when we looked, and 1.49 in the copy of 2027-01-02. In the paper, Guenther et al. 2026: 1.49 (radius ratio). With the other numbers of the paper, the right value would be about 0.04769.",
+   "pt": "TOI-2049 b, na coluna \"pl_ratror\" do catálogo NASA Exoplanet Archive: 1,49 quando olhamos, e 1,49 na cópia de 2027-01-02. No artigo, Guenther et al. 2026: 1,49 (razão entre os raios). Com os outros números do artigo, o valor certo seria perto de 0,04769."
+  },
+  {
+   "en": "The slip seems to be in the table of the paper itself: this number does not fit the others beside it, and the list repeats it.",
+   "pt": "O engano parece estar na própria tabela do artigo: esse número não combina com os outros ao lado, e a lista repete."
+  },
+  {
+   "en": "The planet, its star and the lines are drawings, to scale in the numbers of the story. The sky behind is real: the star of this planet is in the middle of the photo, made from plates taken between 1975 and 1999.",
+   "pt": "O planeta, a estrela dele e as linhas são desenhos, com a escala certa nos números da história. O céu atrás é real: a estrela deste planeta está no meio da foto, feita com chapas tiradas entre 1975 e 1999."
+  },
+  {
+   "en": "This is a possible error, and not a confirmed one. A catalog brings together thousands of numbers from many papers, and a few slips are to be expected.",
+   "pt": "Isto é um possível erro, e não um erro confirmado. Um catálogo junta milhares de números de muitos artigos, e alguns enganos são de esperar."
+  }
+ ]
+}

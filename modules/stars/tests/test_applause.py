@@ -2,8 +2,11 @@
 import csv
 import io
 import math
+import os
 import random
 import re
+import subprocess
+import sys
 import threading
 import urllib.error
 import urllib.parse
@@ -403,6 +406,24 @@ def test_the_key_runs_to_the_end_and_again_from_the_folder(sky, tmp_path):
     assert str(closed["dec"]) not in kept and str(closed["dec"] + 0.15) in kept and KEY not in kept  # the star of the 477 in the field was thrown away
     with pytest.raises(applause.Stop, match="not in the folder"):
         proofs.proof(tmp_path / "other", None, "key")
+
+
+def test_the_command_stops_in_words_of_ours(tmp_path):
+    for does, more, why in (("key", ["--stored"], "APPLAUSE stopped: the answer all-plate-001-5000 is not in the folder"), ("ordinary", ["--stored", "--cut", "1"], "APPLAUSE stopped: a tighter cut comes only after"), ("account", ["--stored"], "APPLAUSE: the key is not here")):
+        r = subprocess.run([sys.executable, "-X", "utf8", "-m", "stars.applause", does, "--out", str(tmp_path), *more], capture_output=True, text=True, encoding="utf8", env={k: v for k, v in os.environ.items() if k != "APPLAUSE"}, cwd=proofs.LISTS.parents[1])
+        assert r.returncode == 1 and r.stdout.startswith(why) and not r.stderr
+
+
+def test_a_trial_opens_one_field_and_leaves_no_verdict(sky, tmp_path):
+    save, asked, _ = sky
+    save("key", set())
+    body = (proofs.LISTS / "key.csv").read_text("utf8").splitlines(True)
+    (proofs.LISTS / "key.csv").write_text(body[0] + body[4] + "".join(body[1:4]) + "".join(body[5:]), encoding="utf8")  # the star with few plates comes first
+    said = proofs.proof(tmp_path / "out", KEY, "key", only=1)
+    assert "only a trial" in said and "2 stars asked, 1 with 20 good points" in said and sum("SELECT source_id" in q for q in asked) == 1 and not list((tmp_path / "out").glob("*.csv"))
+    many = len(asked)
+    proofs.proof(tmp_path / "out", KEY, "key")
+    assert sum("pos <@" in q for q in asked[:many]) == 1 and not set(q for q in asked[many:] if "pos <@" in q) & set(asked[:many])  # what the trial asked is not asked again
 
 
 def test_the_false_alarm_stops_when_the_rule_says(sky, tmp_path, monkeypatch):

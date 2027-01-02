@@ -265,6 +265,7 @@ def verdict(which: str, rows: list[dict], end: bool) -> str:
 
 
 def proof(out: Path, key: str | None, which: str, level: int = 0, only: int = 0) -> str:
+    """`only` is a trial: it stops at so many stars with enough good points, and opens one field of each, whatever the curve says."""
     stars, tag = chosen(which)
     desk, targets, cut, skip = Desk(out, key), listed(), CUTS[level], 0
     if which == "ordinary" and level:  # only stars that no cut has used
@@ -272,18 +273,19 @@ def proof(out: Path, key: str | None, which: str, level: int = 0, only: int = 0)
         if not all(f.exists() for f in before):
             raise Stop("a tighter cut comes only after the one before it")
         skip = sum(len(list(csv.DictReader(f.open(encoding="utf8")))) for f in before)
-    todo = stars[skip:skip + only] if only else stars[skip:MOST] if which == "key" else stars[skip:]
+    block = 2 if only else BLOCK
+    todo = stars[skip:MOST] if which == "key" else stars[skip:]
     plates, name, rows, said = archive(desk), f"{which}-{tag}", [], ""
     try:
-        for k in range(0, len(todo), BLOCK):
-            part = todo[k:k + BLOCK]
+        for k in range(0, len(todo), block):
+            part = todo[k:k + block]
             lines = curves(desk, name, skip + k, part)
             enough = [s for s, r in zip(part, lines) if points(s, r, set(), plates)[0].good.sum() >= GOOD]  # the plates without the star cannot add a good point
             cover = covering(desk, name, enough)
             for s, r in zip(part, lines):
                 p, about = points(s, r, cover.get(s["id"], set()), plates)
                 opened: dict[str, list | None] = {}
-                if only and p.good.any():  # the trial: how heavy is a field?
+                if only and p.good.sum() >= GOOD:  # how heavy is a field?
                     i = str(p.plate[p.good][0])
                     field(desk, s, int(i), about[i]["process"], plates, targets)
                 while (j := judge(s, p, about, plates, opened, cut))["needs"]:
@@ -291,7 +293,9 @@ def proof(out: Path, key: str | None, which: str, level: int = 0, only: int = 0)
                 x = j["lead"] or {}
                 rows.append({"id": s["id"], "name": s.get("name", ""), "measured": len({int(q["plate_id"]) for q in r} & set(plates)), "good": j["good"], "events": j["events"], "opened": len(opened), "lead": x.get("kind", ""), "year": x.get("year", ""),
                              "size": x.get("size", ""), "nights": x.get("nights", ""), "plates": " ".join(x.get("plates", []))})
-                if said := verdict(which, rows, False):
+                if only and sum(r["good"] >= GOOD for r in rows) >= only:
+                    said = "only a trial"
+                if said := said or verdict(which, rows, False):
                     break
             if said:
                 break
@@ -305,5 +309,5 @@ def proof(out: Path, key: str | None, which: str, level: int = 0, only: int = 0)
                 w.writeheader()
                 w.writerows(rows)
     tried = [r for r in rows if r["good"] >= GOOD]
-    return "\n".join([f"{which}, cut {level}: {'only a trial' if only else said}", f"{len(rows)} stars asked, {len(tried)} with {GOOD} good points, {sum(r['events'] > 0 for r in tried)} with an event on the curve, {sum(r['opened'] for r in rows)} fields opened",
+    return "\n".join([f"{which}, cut {level}: {said}", f"{len(rows)} stars asked, {len(tried)} with {GOOD} good points, {sum(r['events'] > 0 for r in tried)} with an event on the curve, {sum(r['opened'] for r in rows)} fields opened",
                       "leads: " + (", ".join(f"{k} {n}" for k, n in Counter(r["lead"] for r in rows if r["lead"]).items()) or "none"), f"{len(plates)} plates of the archive count. {desk.asked} questions now, the slowest {desk.slow:.0f} s without the pause of {PAUSE:.0f} s"])

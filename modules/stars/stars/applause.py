@@ -246,7 +246,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("does", choices=["account", "key", "ordinary"])
     parser.add_argument("--out", type=Path, required=True)
-    parser.add_argument("--stars", type=int, default=0, help="only the first ones")
+    parser.add_argument("--stars", type=int, default=0, help="only the first ones. In the proofs, a trial that stops at so many stars with enough good points")
     parser.add_argument("--cut", type=int, default=0, choices=[0, 1, 2, 3], help="how many times the cut was made tighter")
     parser.add_argument("--stored", action="store_true", help="only the answers that are already in the folder")
     a = parser.parse_args()
@@ -269,4 +269,5 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from .applause import main as one  # the module that applause_search also knows, and not a second copy of it, with a Stop of its own
+    sys.exit(one())

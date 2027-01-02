@@ -121,7 +121,7 @@ Estimated on 2 January 2027, before the first question. The pace is measured: 10
 | **Together** | **800 to 1,150, or 2 and a half to 4 and a half hours: 2 or 3 runs of 100 minutes** |
 | If one false lead shows up, up to 950 stars | about 300 more, one run |
 
-Before them goes a trial with one star. It opens one field too, because that question was never asked and nobody knows if the service takes it in 10 seconds. A field that is too heavy is asked in pieces, and one that does not come at all counts as a plate that does not pass.
+Before them goes a trial, which stops at the first star with 20 good points. It opens one field too, because that question was never asked and nobody knows if the service takes it in 10 seconds. A field that is too heavy is asked in pieces, and one that does not come at all counts as a plate that does not pass.
 
 ## What turns it on
 

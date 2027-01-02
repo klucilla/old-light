@@ -1,6 +1,8 @@
 # The same stars on the plates of other observatories: APPLAUSE
 
-Written on 30 December 2026. **No brightness of any star was asked for yet.** The database of APPLAUSE had no free connection that day, so three lines of the first table and the range of the colour term stayed open. They were filled on 2 January 2027, from a count of plates (`stars/applause.py account`, [run 53243129538](https://github.com/klucilla/old-light/actions/runs/53243129538)). The limits did not wait for it and did not change. What the program still had to settle is in [its own section](#what-the-program-had-to-settle), also written before any curve.
+**Result, 2 January 2027: the source stays off.** The answer key had too few stars to say anything, so the search was never tested. See [the result](#result).
+
+Written on 30 December 2026. **No brightness of any star had been asked for then.** The database of APPLAUSE had no free connection that day, so three lines of the first table and the range of the colour term stayed open. They were filled on 2 January 2027, from a count of plates (`stars/applause.py account`, [run 53243129538](https://github.com/klucilla/old-light/actions/runs/53243129538)). The limits did not wait for it and did not change. What the program still had to settle is in [its own section](#what-the-program-had-to-settle), also written before any curve.
 
 [APPLAUSE](https://www.plate-archive.org/) keeps the plates of Hamburg, Bamberg, Potsdam, Tautenburg, Tartu and the Vatican, with every star on them already measured. Hunt 1 looked at 477 stars on the plates of Harvard. **Did one of them flare up or vanish on a plate that Harvard does not have?**
 
@@ -143,6 +145,39 @@ Estimated again on 2 January 2027, after the trial. A question takes about 11 se
 | If one false lead shows up, up to 950 stars | 450 to 1,150 more | 1 to 3 runs more |
 
 The first run is the key. When a run stops for lack of time, it says how many stars and fields are ready, so the guess above can be made again with real numbers. A field that does not come at all counts as a plate that does not pass.
+
+## Result
+
+2 January 2027, [run 53269254741](https://github.com/klucilla/old-light/actions/runs/53269254741). **The key could not say anything, and by the rule the source stays off.**
+
+All the 200 known stars of the key were asked. **12 have 20 good points, and the rule needs 15:** BG Cyg, CI Cyg, AN Lyr, FZ Cyg, AX Per, KM Cyg, BS Cyg, AZ And, LX Cyg, AT Cyg, DU Cas and KN Cam. The program stopped there, as it was written to do, and no field was opened.
+
+This is not "the search looked and found nothing":
+
+- **The search was not tested.** We do not know if it finds known explosions and fades on these plates
+- **The false alarm was not measured.** No ordinary star was asked
+- **No brightness of the 477 was asked.** Of them we only know on which plates they were measured, from the count. Nothing here says if one of them changed
+- The new way to ask for a field, in "What the trial showed", was never tried on the service
+
+**Why so few.** 47 of the 200 were measured on 20 plates that count, within 3 arcseconds, before any cut of quality. These are the 7,358 measurements of all the 200 on those plates. Each one is counted once, at the first reason in this order:
+
+| | Measurements |
+| --- | --- |
+| Serve | 2,419 |
+| `model_prediction` below 0.8 | 1,042 |
+| In the outer ring of the plate | 551 |
+| No brightness | 1,889 |
+| Below the limit of the plate | 903 |
+| Blended or damaged | 554 |
+
+**Checked three times.** The run on GitHub, the same program on the files read straight from the disk, in two separate runs, and a program of its own that uses nothing of it (`2026-12-applause/key_count.py`), also in two runs. The same 12, and the same number of good points for each of the 200. luz-0-maestro counted too, with a third program, and got the same 12. One line for each star is in `2026-12-applause/key-result.csv`, with no brightness.
+
+**We did not make the list longer, and did not lower the 15.** Both would be looser limits after seeing the answer.
+
+**What would make somebody come back:**
+
+- A new release of APPLAUSE, with more plates that have a solved brightness
+- Or a new rule, with a new key, written before looking. It could count first on how many plates each known star was measured, with no brightness, and take only those with enough. This one took them by name, and three in four did not have the plates. The 200 of this key are used, and would be out. It would be another hunt, with its own false alarm, and not a repair of this one
 
 ## What turns it on
 

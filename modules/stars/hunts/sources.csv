@@ -3,4 +3,4 @@ source,state,since,why
 "Avisos do ZTF, no ALeRCE",used,,As estrelas que mudaram nesta semana
 Gaia,used,,O brilho de hoje
 VSX,used,,O que já é conhecido
-APPLAUSE,missing,,Chapas de outros observatórios. Ainda sem teste
+APPLAUSE,tried,,"Chapas de outros observatórios. Testada em 02/01/2027 e desligada: só 12 das 200 estrelas conhecidas da prova tinham 20 medidas boas, e a regra pede 15. A busca não chegou a ser testada"

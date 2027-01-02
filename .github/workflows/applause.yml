@@ -6,11 +6,21 @@ name: applause
 on:
   workflow_dispatch:
     inputs:
+      does:
+        description: The answer key, the false alarm, or the count of the plates
+        type: choice
+        options: [key, ordinary, account]
+        default: key
       stars:
-        description: How many stars, from the first of the list. 1 shows how heavy the question is, and 0 asks about all
+        description: 1 is a trial, to see how heavy the questions are, and 0 is the whole list
         type: choice
         options: ['1', '0']
         default: '1'
+      cut:
+        description: How many times the cut was made tighter. Only for the false alarm, and only after the one before failed
+        type: choice
+        options: ['0', '1', '2', '3']
+        default: '0'
 
 permissions: {}
 
@@ -42,8 +52,10 @@ jobs:
         working-directory: modules/stars
         env:
           APPLAUSE: ${{ secrets.APPLAUSE }}
+          DOES: ${{ inputs.does }}
           STARS: ${{ inputs.stars }}
-        run: uv run --locked python -X utf8 -m stars.applause account --stars "$STARS" --out "$GITHUB_WORKSPACE/applause" | tee -a "$GITHUB_STEP_SUMMARY"
+          CUT: ${{ inputs.cut }}
+        run: uv run --locked python -X utf8 -m stars.applause "$DOES" --cut "$CUT" --stars "$STARS" --out "$GITHUB_WORKSPACE/applause" | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash # with pipefail
       - name: The key is in none of the files
         if: always()

@@ -54,7 +54,7 @@ Counted twice, in separate runs, from the raw answers and with a program of its 
 
 ## What the program had to settle
 
-Written on 2 January 2027, before any curve. No limit changed. These are the points that the text above left open.
+Written on 2 January 2027, before any curve. No limit got looser, and the last point makes one tighter. These are the points that the text above left open.
 
 - **The colour term of a plate** is the median of its solutions, as in the count that made the range
 - **The brightness that Gaia predicts** is made from the colours of this star and the colour term of the measurement: RP + term x (BP - RP), from Gaia DR3. It is the recipe of `cat_natmag`. We make it ourselves, because the service may have paired the measurement with a neighbour
@@ -67,7 +67,6 @@ Written on 2 January 2027, before any curve. No limit changed. These are the poi
 - **An explosion** needs two plates of two nights, and one telescope is enough, as the text above says. Hunt 1 called this "weak"
 - **The field:** the brightness of the star is the one on that plate. Where it is missing, it is the usual one. What is usual for the other stars is what Gaia predicts, because asking for the curve of each one would take a question for each. "At least 2 times farther, by at least 1 magnitude" means twice the median distance of the others, and the median plus 1 magnitude. At most six odd plates of an event are opened, of different nights, the deepest first
 - **None of the 477 is opened by accident.** The field around an ordinary star can have one of them. Its lines are thrown away before anything is saved. The program refuses a list with any of the 477, and there is no way yet to ask for them
-
 - **The change has to be there without Gaia too.** A plate only passes when the brightness as it was measured, with the telescopes moved to agree, is also away from its own usual by the step, to the same side. Most stars of the key are very red, with BP - RP of 5 or more. There the colour term multiplies the colour into several magnitudes, and its small differences between plates could look like a change. Without this, the key could come back for the wrong reason. It makes the cut tighter for every star, and it was added before any curve
 
 **The ordinary stars.** From Gaia DR3, never from APPLAUSE: within 30 arcminutes of one of the 477 and within 1 magnitude of it, in the brightness of a plate with the colour term 1.9. Nobody within 90 arcseconds, unless 2 magnitudes fainter. Not in VSX within 5 arcseconds. Up to eight for each of the 477, drawn with the seed 20270102: the first of each, in a drawn order, then the second of each, and so on. The list is `2026-12-applause/ordinary.csv`, with 2,905 stars. If 7 in 10 have 20 good points, as the 477 do, it is enough for the first cut and two tighter ones. If it ends before the rule can answer, the source stays off.
@@ -75,7 +74,7 @@ Written on 2 January 2027, before any curve. No limit changed. These are the poi
 - They are looked at in that order until 600 have 20 good points. With no false lead there, it passes. With one, it goes on to 950, and passes if there is no other. With two or more, it fails
 - A tighter cut starts from the first star that no cut has used
 
-**The answer key.** The list of VSX is the edition of 18 October 2026 or a newer one, and the name of the file says which. The order of the name is the plain order of the characters. Nobody close is checked in Gaia DR3, against the maximum that VSX gives, and with the BP of the neighbours. With the brightness made from the colours, as for the ordinary stars, only 4 of the first 150 names were alone: the stars are so red that it comes out as faint as 22. This was changed after seeing that count, and before any curve. **The stars of the 477 are out:** RS Ophiuchi, VW Hydri, R Coronae Borealis, AG Pegasi and others are in both lists, and the key would open their curves too early. The list is `2026-12-applause/key.csv`.
+**The answer key.** The list of VSX is the edition of 18 October 2026 or a newer one, and a column of the file says which. The order of the name is the plain order of the characters. Nobody close is checked in Gaia DR3, against the maximum that VSX gives, and with the BP of the neighbours. With the brightness made from the colours, as for the ordinary stars, only 4 of the first 150 names were alone: the stars are so red that it comes out as faint as 22. This was changed after seeing that count, and before any curve. **The stars of the 477 are out:** RS Ophiuchi, VW Hydri, R Coronae Borealis, AG Pegasi and others are in both lists, and the key would open their curves too early. The list is `2026-12-applause/key.csv`.
 
 - They are looked at in that order until 30 have 20 good points, and not more than 200 are asked. If fewer than 15 are found, the key cannot say anything, and the source stays off. Between 15 and 29, at least one in three has to come back
 

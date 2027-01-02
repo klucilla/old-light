@@ -581,3 +581,11 @@ def test_the_lists_that_were_saved_before_any_curve(which, least):
     assert len(stars) >= least and len({s["id"] for s in stars}) == len(stars) and all(s["bp"] and s["rp"] for s in stars)
     if which == "key":
         assert [s["name"] for s in stars] == sorted(s["name"] for s in stars) and all(float(s["min"]) - float(s["max"]) >= 3 and float(s["max"]) <= 13 and s["vsx"] >= "2026-10-18" for s in stars)
+
+
+def test_the_result_of_the_key_is_that_of_the_text():
+    folder = proofs.LISTS
+    rows = list(csv.DictReader((folder / "key-result.csv").open(encoding="utf8")))
+    assert [r["gaia_dr3"] for r in rows] == [r["id"] for r in csv.DictReader((folder / "key.csv").open(encoding="utf8"))]
+    found = {r["name"] for r in rows if int(r["good_points"]) >= proofs.GOOD}
+    assert len(found) == 12 < proofs.FEWEST and all(n in (folder.parent / "2026-12-applause.md").read_text("utf8") for n in found) and not any("mag" in k for k in rows[0])

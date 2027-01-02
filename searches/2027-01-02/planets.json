@@ -1,0 +1,18 @@
+{
+ "looked": 0,
+ "of": {
+  "en": "rows of planets in three lists",
+  "pt": "linhas de planetas em três listas"
+ },
+ "rule": "modules/planets/hunts/daily-rows.md",
+ "data": "2027-01-02",
+ "left_out": [],
+ "leads": [],
+ "day": "2027-01-02",
+ "project": "planets",
+ "at": "2027-01-02T10:13Z",
+ "read": [
+  "2027-01-02"
+ ],
+ "known": []
+}

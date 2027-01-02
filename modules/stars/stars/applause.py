@@ -27,12 +27,16 @@ from . import daily
 SITE = "https://www.plate-archive.org/tap/sync"
 STARS = Path(__file__).resolve().parents[1] / "hunts" / "2026-12-500-stars" / "table.csv"
 SIDE, NEAR, WIDE = 1024, 3.0, 10.0  # the pixels of the sky that APPLAUSE uses, and arcseconds from the star
-BATCH, PLATES, PAUSE, WAIT = 10, 300, 3.0, 180
+BATCH, PLATES, PAUSE, WAIT, REST = 2, 300, 3.0, 180, 60.0  # the service stops a question after about 10 seconds, and ten stars together take that long
 LONGEST = 100 * 60  # seconds for one run
 
 
 class Stop(Exception):
     """In words of ours. The answer of the server is never shown."""
+
+
+class Slow(Stop):
+    """The service itself stopped the question."""
 
 
 class Still(urllib.request.HTTPRedirectHandler):
@@ -75,8 +79,10 @@ def ask(sql: str, key: str) -> list[dict]:
     except urllib.error.HTTPError as e:
         if 300 <= e.code < 400:
             raise Stop("APPLAUSE sent us to another address, and the key does not go there") from None
-        full = b"connection slots" in e.read(20000)
-        raise Stop("the database has no free connection" if full else f"APPLAUSE refused the question, HTTP {e.code}") from None
+        said = e.read(20000)
+        if b"statement timeout" in said:
+            raise Slow("the question was too slow for the service, twice. What came is kept") from None
+        raise Stop("the database has no free connection" if b"connection slots" in said else f"APPLAUSE refused the question, HTTP {e.code}") from None
     except (OSError, ValueError):
         raise Stop("APPLAUSE did not answer") from None
     finally:
@@ -130,11 +136,22 @@ def account(out: Path, key: str, stars: list[dict] | None = None) -> str:
             slow[0] = max(slow[0], time.monotonic() - start - PAUSE)
         return json.loads(file.read_text(encoding="utf8"))
 
+    def few(name: str, k: int, part: list[dict], sql) -> list[dict]:
+        """A question about some stars. When it is too slow: a rest, once more, and then each half by itself. The second time is often quick, because the service has the pages in its memory."""
+        for last in (False, True):
+            try:
+                return kept(f"{name}-{k:03d}-{len(part)}", sql(part))
+            except Slow:
+                if last and len(part) == 1:
+                    raise
+                time.sleep(REST)
+        half = len(part) // 2
+        return few(name, k, part[:half], sql) + few(name, k + half, part[half:], sql)
+
     seen, wide, over = ({s["id"]: set() for s in stars} for _ in range(3))
     for k in range(0, len(stars), BATCH):
         part = stars[k:k + BATCH]
-        for r in kept(f"seen-{k:03d}-{len(part)}", "SELECT plate_id, ra_icrs, dec_icrs FROM applause_dr4.source_calib WHERE model_prediction >= 0.8 AND annular_bin < 9"
-                      f" AND sextractor_flags < 2 AND ({places(part)})"):
+        for r in few("seen", k, part, lambda p: f"SELECT plate_id, ra_icrs, dec_icrs FROM applause_dr4.source_calib WHERE model_prediction >= 0.8 AND annular_bin < 9 AND sextractor_flags < 2 AND ({places(p)})"):
             for s in part:
                 off = daily.apart(s["ra"], s["dec"], float(r["ra_icrs"]), float(r["dec_icrs"]))
                 if off <= WIDE:
@@ -142,7 +159,7 @@ def account(out: Path, key: str, stars: list[dict] | None = None) -> str:
                 if off <= NEAR:
                     seen[s["id"]].add(int(r["plate_id"]))
         mine = {s["id"]: pixel(s["ra"], s["dec"]) for s in part}
-        for r in kept(f"over-{k:03d}-{len(part)}", f"SELECT DISTINCT plate_id, healpix1024 FROM applause_dr4.solution_healpix WHERE healpix1024 IN ({', '.join(map(str, sorted(set(mine.values()))))})"):
+        for r in few("over", k, part, lambda p: f"SELECT DISTINCT plate_id, healpix1024 FROM applause_dr4.solution_healpix WHERE healpix1024 IN ({', '.join(map(str, sorted({mine[s['id']] for s in p})))})"):
             for i, p in mine.items():
                 if p == int(r["healpix1024"]):
                     over[i].add(int(r["plate_id"]))

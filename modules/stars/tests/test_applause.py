@@ -83,6 +83,39 @@ def test_a_database_with_no_free_connection_stops_it_at_once(server, tmp_path, m
     assert len(calls) == 1 and KEY not in str(e.value) and not list(tmp_path.iterdir())
 
 
+def test_a_slow_question_is_asked_again_and_then_in_halves(server, tmp_path, monkeypatch):
+    good, asked, rests = applause.OPENER.open, [], []
+
+    def slow(request, timeout):
+        sql = urllib.parse.parse_qs(request.data.decode())["QUERY"][0]
+        asked.append(sql.count("scircle"))
+        if asked[-1] == 2:
+            raise urllib.error.HTTPError(request.full_url, 400, "x", {}, io.BytesIO(b"TAP executing error: canceling statement due to statement timeout"))
+        return good(request, timeout)
+
+    monkeypatch.setattr(applause, "REST", 0.01)
+    monkeypatch.setattr(applause.OPENER, "open", slow)
+    monkeypatch.setattr(applause.time, "sleep", rests.append)
+    said = applause.account(tmp_path, KEY, STARS)
+    assert asked[:4] == [2, 2, 1, 1] and rests.count(0.01) == 2 and "1 of 2 stars were measured" in said
+    assert {f.name for f in tmp_path.glob("seen-*")} == {"seen-000-1.json", "seen-001-1.json"}
+
+
+def test_one_star_that_is_always_slow_stops_it_and_keeps_what_came(server, tmp_path, monkeypatch):
+    good = applause.OPENER.open
+
+    def slow(request, timeout):
+        if "-75.0" in request.data.decode():
+            raise urllib.error.HTTPError(request.full_url, 400, "x", {}, io.BytesIO(b"canceling statement due to statement timeout"))
+        return good(request, timeout)
+
+    monkeypatch.setattr(applause, "REST", 0)
+    monkeypatch.setattr(applause.OPENER, "open", slow)
+    with pytest.raises(applause.Slow, match="too slow"):
+        applause.account(tmp_path, KEY, STARS)
+    assert [f.name for f in tmp_path.iterdir()] == ["seen-000-1.json"]
+
+
 @pytest.mark.parametrize("code", [301, 302, 303, 307, 308])
 def test_the_key_does_not_follow_to_another_address(monkeypatch, code):
     got = {"first": [], "second": []}

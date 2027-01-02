@@ -58,7 +58,7 @@ jobs:
               *'<!doctype html'* | *'<html'*) echo 'página da web' ;;
               *'query_status'*)
                 local word found=
-                for word in adql postgresql syntax parse relation schema table column function role user password authentication token queue job limit quota 'too many' 'read-only' disk memory lock terminated cancel unavailable maintenance internal exception null; do
+                for word in adql postgresql syntax parse relation schema table column 'not found' function role user password authentication token queue job limit quota 'too many' 'read-only' disk memory lock terminated cancel unavailable maintenance internal exception null; do
                   case ${1,,} in *"$word"*) found="$found, $word" ;; esac
                 done
                 echo "erro do serviço, com as palavras: ${found#, }" ;;
@@ -74,10 +74,10 @@ jobs:
               401 | 403) echo 'APPLAUSE chave recusada'; failed=1; return ;;
               *) echo 'APPLAUSE não respondeu'; return ;;
             esac
-            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 120 -w '%{stderr}%{http_code}' -H @- -d REQUEST=doQuery -d LANG=ADQL -d FORMAT=csv \
+            answer=$(printf 'Authorization: Token %s\n' "$APPLAUSE" | curl -s -m 120 -w '%{stderr}%{http_code}' -H @- -d REQUEST=doQuery -d LANG=ADQL \
               --data-urlencode 'QUERY=SELECT TOP 1 plate_id, archive_id FROM applause_dr4.plate' "$site/sync" 2>"$RUNNER_TEMP/code" | tr -d '\0' | head -c 5000) || true # no answer in two minutes is an empty answer
             case $answer in
-              plate_id*) echo 'APPLAUSE chave ok, banco ok' ;;
+              *'name="QUERY_STATUS" value="OK"'*'name="plate_id"'*'<TD>'*) echo 'APPLAUSE chave ok, banco ok' ;; # it answers in VOTable, whatever FORMAT asks for
               *'connection slots'*) echo 'APPLAUSE chave ok, banco sem conexão' ;;
               *) echo "APPLAUSE chave ok, banco falhou: HTTP $(cat "$RUNNER_TEMP/code"), ${#answer} letras, $(kind "$answer")" ;;
             esac

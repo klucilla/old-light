@@ -8,7 +8,6 @@ so a second run with the same folder goes on from there. On GitHub that only hol
 """
 import argparse
 import csv
-import io
 import json
 import math
 import os
@@ -19,6 +18,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
@@ -66,7 +66,7 @@ def pixel(ra: float, dec: float, side: int = SIDE) -> int:
 
 
 def ask(sql: str, key: str) -> list[dict]:
-    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "PostgreSQL", "FORMAT": "csv", "QUERY": sql}).encode()
+    body = urllib.parse.urlencode({"REQUEST": "doQuery", "LANG": "PostgreSQL", "QUERY": sql}).encode()
     head = {"User-Agent": daily.AGENT, "Authorization": f"Token {key}"}
     first = re.search(r"SELECT (?:DISTINCT )?(?:\w\.)?(\w+)", sql)[1]
     try:
@@ -83,12 +83,26 @@ def ask(sql: str, key: str) -> list[dict]:
         time.sleep(PAUSE)
     if "connection slots" in text[:20000]:
         raise Stop("the database has no free connection")
-    if not text.startswith(first):
+    return table(text, first)
+
+
+def table(text: str, first: str) -> list[dict]:
+    """The lines of a VOTable, as words, with an empty word where there is no value. The service answers in this form whatever `FORMAT` asks for."""
+    try:
+        root = ET.fromstring(text.replace("\0", ""))
+    except ET.ParseError:
+        raise Stop("the answer is not a whole VOTable") from None
+    part = lambda name: root.iterfind(f".//{{*}}{name}")
+    said = {i.get("value") for i in part("INFO") if i.get("name") == "QUERY_STATUS"}
+    if "OVERFLOW" in said:  # its limit is 5 million lines
+        raise Stop("the answer was cut at the limit of the service")
+    if said != {"OK"}:
+        raise Stop("the service says that the question failed")
+    names = [f.get("name") for f in part("FIELD")]
+    rows = [[d.text or "" for d in line] for line in part("TR")]
+    if names[:1] != [first] or any(len(r) != len(names) for r in rows):
         raise Stop("the answer is not the table that we asked for")
-    rows = list(csv.DictReader(io.StringIO(text.replace("\0", ""))))
-    if not text.endswith("\n") or rows and None in rows[-1].values():  # the limit of the service is 5 million lines
-        raise Stop("the answer looks cut")
-    return rows
+    return [dict(zip(names, r)) for r in rows]
 
 
 def places(stars: list[dict]) -> str:

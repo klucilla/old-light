@@ -16,6 +16,15 @@ KEY = "a1" * 20
 STARS = [{"id": "1", "ra": 239.87567, "dec": 25.92017}, {"id": "2", "ra": 10.0, "dec": -75.0}]
 
 
+def votable(text, status="OK"):
+    """What the service answered on 1 January 2027, with the lines of a CSV."""
+    head, *lines = [line.split(",") for line in text.splitlines()]
+    return f"""<?xml version="1.0"?>
+<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3"><RESOURCE type="results"><INFO name="QUERY_STATUS" value="{status}" /><INFO name="QUERY" value="SELECT" />
+<TABLE name="applause_user.2027">{"".join(f'<FIELD name="{n}" datatype="char"> <DESCRIPTION>x</DESCRIPTION> </FIELD>' for n in head)}<DATA><TABLEDATA>
+{"".join("<TR>" + "".join(f"<TD>{v}</TD>" for v in line) + "</TR>" for line in lines)}</TABLEDATA></DATA></TABLE></RESOURCE><RESOURCE type="meta"><PARAM name="ID" /></RESOURCE></VOTABLE>"""
+
+
 def test_the_pixels_are_those_of_healpix():  # the numbers come from astropy-healpix, which agreed on 42,000 places
     for ra, dec, want in ((239.87567, 25.92017, 2219368), (10.0, -75.0, 8522778), (200.0, 80.0, 3125691), (359.9999, 0.0, 4805973)):
         assert applause.pixel(ra, dec) == want
@@ -43,7 +52,7 @@ def server(monkeypatch):
             text = "plate_id,year_mid\n" + "".join(f"{p},19{p + 30}.5\n" for p in ids)
         else:
             text = "plate_id,color_term,faint_limit\n" + "".join(f"{p},{plates[p][2]},14.5\n" for p in ids)
-        return io.BytesIO(text.encode())
+        return io.BytesIO(votable(text).encode())
 
     monkeypatch.setattr(applause, "PAUSE", 0)
     monkeypatch.setattr(applause.OPENER, "open", answer)
@@ -111,13 +120,20 @@ def test_the_key_does_not_follow_to_another_address(monkeypatch, code):
     assert got == {"first": [f"Token {KEY}"], "second": []} and KEY not in str(e.value) and there not in str(e.value)
 
 
-def test_an_answer_that_looks_cut_is_not_kept(tmp_path, monkeypatch):
+def test_an_answer_that_is_not_good_is_not_kept(tmp_path, monkeypatch):
     monkeypatch.setattr(applause, "PAUSE", 0)
-    for text in ("plate_id,ra_icrs,dec_icrs\n1,2,3", "plate_id,ra_icrs,dec_icrs\n1,2", "<html>"):
+    good = "plate_id,ra_icrs,dec_icrs\n1,2,3"
+    for text, why in ((votable(good)[:-40], "whole"), (votable(good).replace("<TD>3</TD>", ""), "not the table"), (votable("other,ra_icrs,dec_icrs\n1,2,3"), "not the table"), (good, "whole"), ("<html>", "whole"), ("", "whole"),
+                      (votable(good, "ERROR"), "failed"), (votable(good, "OVERFLOW"), "cut"), (votable(good).replace("<TABLE ", '<INFO name="QUERY_STATUS" value="OVERFLOW" /><TABLE '), "cut")):
         monkeypatch.setattr(applause.OPENER, "open", lambda *_, text=text, **__: io.BytesIO(text.encode()))
-        with pytest.raises(applause.Stop):
+        with pytest.raises(applause.Stop, match=why):
             applause.account(tmp_path, KEY, STARS)
     assert not list(tmp_path.iterdir())
+
+
+def test_a_table_is_read_as_words_and_an_empty_one_is_no_error():
+    assert applause.table(votable("plate_id,prism,year_mid\n45,,\n3,4-deg Obj.-Prisma,1912.21733864"), "plate_id") == [{"plate_id": "45", "prism": "", "year_mid": ""}, {"plate_id": "3", "prism": "4-deg Obj.-Prisma", "year_mid": "1912.21733864"}]
+    assert applause.table(votable("plate_id,prism"), "plate_id") == []
 
 
 def test_the_range_of_the_colour_term():

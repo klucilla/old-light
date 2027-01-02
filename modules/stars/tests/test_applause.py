@@ -389,7 +389,8 @@ def test_a_field_reads_one_piece_of_the_plate_and_loses_nobody(how, monkeypatch,
     monkeypatch.setattr(applause, "ask", answer)
     rows = proofs.field(applause.Desk(tmp_path, KEY), place, 1, 9, {1: {"year": 2016, "sizes": {9: many}}}, [])
     if how == "strips":  # a piece that came out too small grows to both sides until its ends are empty
-        monkeypatch.setattr(proofs, "band", lambda *a: (44_000, 45_000))
+        ends = [int(r["source_id"]) - first for r in rows]
+        monkeypatch.setattr(proofs, "band", lambda *a: (min(ends) + len(rows) // 2, max(ends) - len(rows) // 2))
         grown = proofs.field(applause.Desk(tmp_path / "small", KEY), place, 1, 9, {1: {"year": 2016, "sizes": {9: many}}}, [])
         assert sorted(r["source_id"] for r in grown) == sorted(r["source_id"] for r in rows)
         asked = asked[:2]

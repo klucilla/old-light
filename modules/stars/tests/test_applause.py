@@ -407,7 +407,7 @@ def test_the_curves_of_the_key_come_first_and_too_few_open_no_field(sky, tmp_pat
 
 def test_marks_that_say_nothing_and_a_star_of_the_477_among_them(monkeypatch, tmp_path):
     targets = [{"ra": 50.0, "dec": 20.0}]
-    line = lambda sql: [{"source_id": i, "ra_icrs": "50.0", "dec_icrs": str(20.0 + k / 20)} for k, i in enumerate(re.findall(r"\d{14}", sql)[:here])]
+    line = lambda sql: [{"source_id": i, "ra_icrs": str(50.0 + k * 7 % 10 / 2), "dec_icrs": str(20.0 + k / 20)} for k, i in enumerate(re.findall(r"\d{14}", sql)[:here])]
     monkeypatch.setattr(applause, "ask", lambda sql, key: line(sql))
     here = 100
     lo, hi = proofs.band(applause.Desk(tmp_path / "a", KEY), 50.0, 22.5, 9, 90_000, targets)

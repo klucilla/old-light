@@ -66,6 +66,11 @@ def read(rows: list[dict[str, str]]) -> Plates:
         np.array([r["series"] for r in rows]),
         np.array([f"{r['series']}{int(r['plate_number']):05d}" for r in rows]),
     )
+    return agree(p)
+
+
+def agree(p: Plates) -> Plates:
+    """Each camera moved to agree with the others on what is usual for this star. One that saw it too few times is out."""
     keep = np.zeros(len(p.jd), dtype=bool)
     middle = np.median(p.mag[p.good]) if p.good.any() else np.nan
     for name in np.unique(p.series):

@@ -68,12 +68,14 @@ Written on 2 January 2027, before any curve. No limit changed. These are the poi
 - **The field:** the brightness of the star is the one on that plate. Where it is missing, it is the usual one. What is usual for the other stars is what Gaia predicts, because asking for the curve of each one would take a question for each. "At least 2 times farther, by at least 1 magnitude" means twice the median distance of the others, and the median plus 1 magnitude. At most six odd plates of an event are opened, of different nights, the deepest first
 - **None of the 477 is opened by accident.** The field around an ordinary star can have one of them. Its lines are thrown away before anything is saved. The program refuses a list with any of the 477, and there is no way yet to ask for them
 
-**The ordinary stars.** From Gaia DR3, never from APPLAUSE: within 30 arcminutes of one of the 477 and within 1 magnitude of it, in the brightness of a plate with the colour term 1.9. Nobody within 90 arcseconds, unless 2 magnitudes fainter. Not in VSX within 5 arcseconds. Up to eight for each of the 477, drawn with the seed 20270102: the first of each, in a drawn order, then the second of each, and so on. The list is `2026-12-applause/ordinary.csv`.
+- **The change has to be there without Gaia too.** A plate only passes when the brightness as it was measured, with the telescopes moved to agree, is also away from its own usual by the step, to the same side. Most stars of the key are very red, with BP - RP of 5 or more. There the colour term multiplies the colour into several magnitudes, and its small differences between plates could look like a change. Without this, the key could come back for the wrong reason. It makes the cut tighter for every star, and it was added before any curve
+
+**The ordinary stars.** From Gaia DR3, never from APPLAUSE: within 30 arcminutes of one of the 477 and within 1 magnitude of it, in the brightness of a plate with the colour term 1.9. Nobody within 90 arcseconds, unless 2 magnitudes fainter. Not in VSX within 5 arcseconds. Up to eight for each of the 477, drawn with the seed 20270102: the first of each, in a drawn order, then the second of each, and so on. The list is `2026-12-applause/ordinary.csv`, with 2,905 stars. If 7 in 10 have 20 good points, as the 477 do, it is enough for the first cut and two tighter ones. If it ends before the rule can answer, the source stays off.
 
 - They are looked at in that order until 600 have 20 good points. With no false lead there, it passes. With one, it goes on to 950, and passes if there is no other. With two or more, it fails
 - A tighter cut starts from the first star that no cut has used
 
-**The answer key.** The list of VSX is the edition of 18 October 2026 or a newer one, and the name of the file says which. The order of the name is the plain order of the characters. Nobody close is checked in Gaia DR3, as above. **The stars of the 477 are out:** RS Ophiuchi, VW Hydri, R Coronae Borealis, AG Pegasi and others are in both lists, and the key would open their curves too early. The list is `2026-12-applause/key.csv`.
+**The answer key.** The list of VSX is the edition of 18 October 2026 or a newer one, and the name of the file says which. The order of the name is the plain order of the characters. Nobody close is checked in Gaia DR3, against the maximum that VSX gives, and with the BP of the neighbours. With the brightness made from the colours, as for the ordinary stars, only 4 of the first 150 names were alone: the stars are so red that it comes out as faint as 22. This was changed after seeing that count, and before any curve. **The stars of the 477 are out:** RS Ophiuchi, VW Hydri, R Coronae Borealis, AG Pegasi and others are in both lists, and the key would open their curves too early. The list is `2026-12-applause/key.csv`.
 
 - They are looked at in that order until 30 have 20 good points, and not more than 200 are asked. If fewer than 15 are found, the key cannot say anything, and the source stays off. Between 15 and 29, at least one in three has to come back
 
@@ -107,6 +109,20 @@ If the third does not get there, the source stays off.
 It has to be on plates of APPLAUSE, and not of Harvard. Stars of VSX of the kinds UG, RCB, ZAND, N and M, with 3 magnitudes or more between their extremes, a maximum of 13 or brighter, 20 good points or more, and nobody close. The first 30, in the order of the name in VSX. **At least one in three has to come back**, as in the daily search.
 
 The same cuts are also tested with events planted in the ordinary stars, to say how much the search misses. That number is reported and decides nothing.
+
+## What the two proofs cost
+
+Estimated on 2 January 2027, before the first question. The pace is measured: 10 to 14 seconds for each question, with the pause, in the two runs of the count. The number of fields is a guess, because it depends on how many stars have something odd on the curve. Hunt 1 had 7 in 100.
+
+| Part | Questions |
+| --- | --- |
+| The three small tables of the archive, once | about 60 |
+| The answer key: up to 200 curves, two in each question, the plates that cover them, and the fields | 120 to 300 |
+| The false alarm: about 850 curves to have 600 stars with 20 good points, the plates that cover them, and the fields | 600 to 800 |
+| **Together** | **800 to 1,150, or 2 and a half to 4 and a half hours: 2 or 3 runs of 100 minutes** |
+| If one false lead shows up, up to 950 stars | about 300 more, one run |
+
+Before them goes a trial with one star. It opens one field too, because that question was never asked and nobody knows if the service takes it in 10 seconds. A field that is too heavy is asked in pieces, and one that does not come at all counts as a plate that does not pass.
 
 ## What turns it on
 

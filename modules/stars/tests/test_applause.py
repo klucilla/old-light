@@ -1,6 +1,8 @@
-"""The short account of APPLAUSE, with an invented server. Without the internet."""
+"""The short account of APPLAUSE and the two proofs of the search, with an invented server. Without the internet."""
 import csv
 import io
+import math
+import random
 import re
 import threading
 import urllib.error
@@ -10,7 +12,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 
-from stars import applause
+from stars import applause, applause_lists, hunt
+from stars import applause_search as proofs
 
 KEY = "a1" * 20
 STARS = [{"id": "1", "ra": 239.87567, "dec": 25.92017}, {"id": "2", "ra": 10.0, "dec": -75.0}]
@@ -98,7 +101,7 @@ def test_a_slow_question_is_asked_again_and_then_in_halves(server, tmp_path, mon
     monkeypatch.setattr(applause.time, "sleep", rests.append)
     said = applause.account(tmp_path, KEY, STARS)
     assert asked[:4] == [2, 2, 1, 1] and rests.count(0.01) == 2 and "1 of 2 stars were measured" in said
-    assert {f.name for f in tmp_path.glob("seen-*")} == {"seen-000-1.json", "seen-001-1.json"}
+    assert {f.name for f in tmp_path.glob("seen-*.json")} == {"seen-000-1.json", "seen-001-1.json"}
 
 
 def test_one_star_that_is_always_slow_stops_it_and_keeps_what_came(server, tmp_path, monkeypatch):
@@ -113,7 +116,7 @@ def test_one_star_that_is_always_slow_stops_it_and_keeps_what_came(server, tmp_p
     monkeypatch.setattr(applause.OPENER, "open", slow)
     with pytest.raises(applause.Slow, match="too slow"):
         applause.account(tmp_path, KEY, STARS)
-    assert [f.name for f in tmp_path.iterdir()] == ["seen-000-1.json"]
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["seen-000-1.json", "seen-000-2.cut"]
 
 
 @pytest.mark.parametrize("code", [301, 302, 303, 307, 308])
@@ -176,3 +179,297 @@ def test_the_range_of_the_colour_term():
 
 def test_the_list_is_that_of_hunt_1():
     assert len(applause.listed()) == 477
+
+
+def test_the_door_that_gets_tired_is_slow_and_not_a_refusal(server, tmp_path, monkeypatch):  # HTTP 504, seen once in 560 questions
+    good, asked = applause.OPENER.open, []
+
+    def tired(request, timeout):
+        asked.append(1)
+        if len(asked) == 1:
+            raise urllib.error.HTTPError(request.full_url, 504, "x", {}, io.BytesIO(b"Gateway Time-out"))
+        return good(request, timeout)
+
+    monkeypatch.setattr(applause, "REST", 0)
+    monkeypatch.setattr(applause.OPENER, "open", tired)
+    assert "1 of 2 stars were measured" in applause.account(tmp_path, KEY, STARS) and (tmp_path / "seen-000-2.json").exists()
+
+    def refused(request, timeout):
+        asked.append(1)
+        raise urllib.error.HTTPError(request.full_url, 503, "x", {}, io.BytesIO(b""))
+
+    monkeypatch.setattr(applause.OPENER, "open", refused)
+    del asked[:]
+    with pytest.raises(applause.Stop, match="HTTP 503"):
+        applause.account(tmp_path / "new", KEY, STARS)
+    assert len(asked) == 1
+
+
+# ---------------------------------------------------------------- the proofs
+
+def plate(n, **more):
+    return {"jd": 2430000.2 + 10 * n, "year": 1941 + n * 10 / 365.25, "term": 1.9, "scope": "AB"[n % 2], "limit": 15.0, "sizes": {n: 500}} | more
+
+
+def star(n, ra, dec, **more):
+    return {"id": str(n), "name": f"S{n}", "ra": ra, "dec": dec, "pmra": 0.0, "pmdec": 0.0, "pm": 0.0, "bp": 11.0, "rp": 10.0} | more  # 11.9 on these plates
+
+
+def measure(p, s, mag, **more):
+    return {"plate_id": str(p), "process_id": str(p), "ra_icrs": str(s["ra"]), "dec_icrs": str(s["dec"]), "annular_bin": "3", "sextractor_flags": "0", "model_prediction": "0.99",
+            "natmag": str(mag), "color_term": "1.9", "phot_range_flags": "0", "cat_natmag": "11.9"} | {k: str(v) for k, v in more.items()}
+
+
+def test_which_measurements_count():
+    s, plates = star(1, 50.0, 20.0), {n: plate(n) for n in range(40)}
+    rows = [measure(n, s, 11.9) for n in range(30)]
+    rows[0] |= {"sextractor_flags": "2"}  # blended
+    rows[1] |= {"annular_bin": "9"}
+    rows[2] |= {"model_prediction": ""}
+    rows[3] |= {"phot_range_flags": "2"}  # fainter than the limit
+    rows[4] |= {"sextractor_flags": "5", "natmag": "9"}  # saturated: at least that bright
+    rows[5] |= {"dec_icrs": "20.002"}  # 7 arcseconds away: something is there, and it is not this star
+    rows += [measure(6, s, 12.9, process_id=77), measure(7, s, 8.0, dec_icrs=20.0005)]  # a second scan, and a second image that is farther away
+    p, about = proofs.points(s, rows, {31, 99}, plates)
+    at = {k: i for i, k in enumerate(p.plate)}
+    assert not {"0", "1", "2", "3", "5", "30", "99"} & set(at)  # they say nothing, or are not plates that count
+    assert p.burnt[at["4"]] and not p.good[at["4"]] and abs(p.mag[at["6"]] - 0.5) < 1e-9 and abs(p.mag[at["7"]]) < 1e-9
+    assert math.isnan(p.mag[at["31"]]) and abs(p.limit[at["31"]] - (15 - 11.9 - 0.5)) < 1e-9 and about["31"]["process"] == 31 and p.good.sum() == 24
+    assert "31" not in proofs.points(s | {"pm": 150.0}, rows, {31}, plates)[0].plate  # too swift to be called missing
+
+
+def test_the_place_follows_the_star_and_the_night_follows_the_telescope(tmp_path, monkeypatch):
+    s = star(1, 50.0, 60.0, pmra=1000.0, pmdec=-500.0)
+    ra, dec = proofs.at(s, 1916)
+    assert abs((50 - ra) * 3600 * math.cos(math.radians(60)) - 100) < 1e-6 and abs((dec - 60) * 3600 - 50) < 1e-6
+    tables = {"plate": [{"plate_id": "1", "numexp": "1", "prism": "", "grating": "", "observatory": "O", "telescope": "T", "site_longitude": "170.5"}, {"plate_id": "2", "numexp": "2", "prism": "", "grating": "", "observatory": "O", "telescope": "T", "site_longitude": ""},
+                        {"plate_id": "3", "numexp": "1", "prism": "", "grating": "", "observatory": "O", "telescope": "T", "site_longitude": ""}],
+              "exposure": [{"plate_id": str(p), "jd_mid": "2438000.9", "year_mid": "1962.9"} for p in (1, 2, 3)],
+              "process": [{"process_id": str(n), "plate_id": str(p), "color_term": c, "faint_limit": "14", "num_sources": "9"} for n, p, c in ((5, 1, "1.3"), (6, 1, "1.5"), (7, 2, "1.9"), (8, 3, "2.225"))]}
+    monkeypatch.setattr(applause.Desk, "few", lambda self, name, k, part, sql: tables[name[4:]] if k == 1 else [])
+    got = proofs.archive(applause.Desk(tmp_path, KEY))
+    assert list(got) == [1] and got[1]["term"] == 1.4 and math.floor(got[1]["jd"]) == 2438001 and got[1]["sizes"] == {5: 9, 6: 9}  # two exposures, and a colour term at the end of the range, are out
+
+
+def crowd(s, mags, **more):
+    return [measure(0, star(9, s["ra"], s["dec"] + 0.02 * (k + 1)), m, **more) for k, m in enumerate(mags)]
+
+
+def test_the_field_has_to_be_quiet_and_have_ten_stars_like_it():
+    s = star(1, 50.0, 20.0)
+    quiet = crowd(s, [12.1] * 12)
+    look = lambda rows, far=2.0, cut=proofs.CUTS[0], bright=12.0: proofs.beside(s, 1941, bright, far, rows, cut)
+    assert look(quiet)["passed"] and look(quiet)["like"] == 12
+    assert not look(quiet[:9])["passed"] and not look(None)["passed"] and not look(quiet, bright=14)["passed"]
+    assert not look(quiet, far=1.1)["passed"]  # not one magnitude more than the typical one
+    assert not look(quiet + crowd(s, [12.9], cat_natmag=10.0))["passed"]  # another star is just as far
+    assert not look(crowd(s, [12.6] * 12, cat_natmag=11.5), far=2.15)["passed"] and not look(crowd(s, [12.6] * 12, cat_natmag=11.7), far=2.5, cut=proofs.CUTS[2])["passed"]
+    assert look(quiet + [measure(0, s, 12.0, cat_natmag=5)])["like"] == 12  # the star is not its own neighbour
+
+
+def test_the_ring_is_told_by_the_three_nearest():
+    s = star(1, 50.0, 20.0)
+    near = crowd(s, [12] * 4)
+    assert proofs.ring(s, near, 1941) and not proofs.ring(s, near[:2], 1941) and not proofs.ring(s, None, 1941)
+    near[2]["annular_bin"] = "9"
+    assert not proofs.ring(s, near, 1941)
+    near[2]["annular_bin"], near[3]["annular_bin"] = "8", "9"
+    assert proofs.ring(s, near, 1941) and not proofs.ring(s | {"dec": 19.8}, near, 1941)
+
+
+def solve(s, mags, field, cut=proofs.CUTS[0], **more):
+    """A star on plates 0, 1, 2... with these magnitudes. None means that it is missing."""
+    plates = {n: plate(n, **more) for n in range(len(mags))}
+    p, about = proofs.points(s, [measure(n, s, m) for n, m in enumerate(mags) if m], {n for n, m in enumerate(mags) if not m}, plates)
+    opened = {}
+    while (j := proofs.judge(s, p, about, plates, opened, cut))["needs"]:
+        opened[j["needs"]] = field(int(j["needs"]))
+    return j, opened
+
+
+def test_a_flash_needs_two_plates_of_two_nights_that_pass_the_field():
+    s, usual = star(1, 50.0, 20.0), [11.9, 12.0, 11.8, 11.9] * 6
+    quiet = lambda n: crowd(s, [9.4] * 12, cat_natmag=9.4)
+    j, opened = solve(s, usual + [9.4, 9.5] + usual, quiet)
+    assert j["lead"]["kind"] == "flash" and j["lead"]["plates"] == ["24", "25"] and 2.3 < j["lead"]["size"] < 2.6 and j["lead"]["nights"] == 2 and j["good"] == 50
+    assert solve(s, usual + [9.4] + usual, quiet)[0]["events"] == 0  # one plate is never enough
+    assert solve(s, usual + [9.4, 11.9, 9.4] + usual, quiet)[0]["lead"] is None  # a normal plate in between
+    assert solve(s, [11.9] * 19, quiet)[0] == {"good": 19, "events": 0, "lead": None, "needs": None}
+    j, opened = solve(s, usual + [9.4, 9.5, 9.4] + usual, lambda n: None if n == 24 else quiet(n))
+    assert j["lead"]["plates"] == ["25", "26"] and len(opened) == 3  # a field that is too heavy does not count, and the next one is opened
+    j, opened = solve(s, usual + [9.4] * 9 + usual, lambda n: crowd(s, [9.4] * 12))
+    assert j["lead"] is None and len(opened) == proofs.OPEN  # the whole plate is wrong, and so are the next ones
+    one = dict(scope="A")
+    assert solve(s, usual + [9.4, 9.5] + usual, quiet, **one)[0]["lead"] and not solve(s, usual + [9.4, 9.5] + usual, quiet, proofs.CUTS[1], **one)[0]["lead"]
+    assert solve(s, usual + [9.4, 9.5] + usual, quiet, proofs.CUTS[2])[0]["lead"] and not solve(s, usual + [9.4, 9.5] + usual, quiet, proofs.CUTS[3])[0]["lead"]
+
+
+def test_the_colour_alone_cannot_make_a_change():
+    """A very red star that never changes, and two plates whose colour term came out wrong."""
+    s = star(1, 50.0, 20.0, bp=16.0, rp=10.0)
+    plates = {n: plate(n) for n in range(50)}
+    rows = [measure(n, s, 12.0 + n % 3 / 10, color_term=2.3 if n in (24, 25) else 1.9) for n in range(50)]
+    p, about = proofs.points(s, rows, set(), plates)
+    field = {str(n): crowd(s, [12.0] * 12, cat_natmag=12.0) for n in range(50)}
+    j = proofs.judge(s, p, about, plates, field)
+    assert j["events"] == 1 and j["lead"] is None
+    for n in (24, 25):
+        rows[n]["natmag"] = "9.5"
+        field[str(n)] = crowd(s, [9.5] * 12, cat_natmag=9.5)
+    p, about = proofs.points(s, rows, set(), plates)
+    assert proofs.judge(s, p, about, plates, field)["lead"]["kind"] == "flash"
+
+
+def test_two_plates_of_one_night_are_one_night():
+    s, usual = star(1, 50.0, 20.0), [11.9, 12.0, 11.8, 11.9] * 6
+    plates = {n: plate(n) for n in range(50)}
+    plates[25]["jd"] = plates[24]["jd"] + 0.1
+    p, about = proofs.points(s, [measure(n, s, m) for n, m in enumerate(usual + [9.4, 9.5] + usual)], set(), plates)
+    assert proofs.judge(s, p, about, plates, {})["events"] == 0
+
+
+def test_a_missing_star_needs_four_nights_that_could_show_it():
+    s, usual = star(1, 50.0, 20.0), [11.9, 12.0, 11.8, 11.9] * 6
+    quiet = lambda n: crowd(s, [11.9] * 12)
+    j, opened = solve(s, usual + [None] * 5 + usual, quiet)
+    assert j["lead"]["kind"] == "fade" and len(opened) == 4 and j["lead"]["looks"][0]["missing"]
+    assert solve(s, usual + [None] * 3 + usual, quiet)[0]["events"] == 0
+    assert solve(s, usual + [None] * 5 + usual, quiet, limit=13.8)[0]["events"] == 0  # 1.9 deeper than usual, and it asks for 2
+    assert solve(s, usual + [None] * 5 + usual, quiet, limit=14.0)[0]["lead"]
+    j, opened = solve(s, usual + [None] * 5 + usual, lambda n: crowd(s, [11.9] * 12, annular_bin=9) if n in (24, 26) else quiet(n))
+    assert j["lead"] is None and j["events"] == 0  # two of the five are in the ring, so three nights are left
+    assert solve(s, usual + [None] * 5 + usual, quiet, scope="A")[0]["events"] == 0  # one telescope
+
+
+@pytest.fixture
+def sky(monkeypatch, tmp_path):
+    """An invented archive: 60 plates, and a list with stars that flash or not. One of the 477 is in the field of all."""
+    closed = applause.listed()[0]
+    ra, dec = closed["ra"] + 0.2, closed["dec"]
+    lists = tmp_path / "lists"
+    lists.mkdir()
+
+    def save(which, flashes, many=45):
+        rows = [star(k, ra + 0.05 * k, dec + 0.1) for k in range(many)]
+        with (lists / f"{which}.csv").open("w", encoding="utf8", newline="") as f:
+            w = csv.DictWriter(f, ["id", "name", "ra", "dec", "pmra", "pmdec", "bp", "rp"], extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+        here.update(stars=rows, flashes=flashes)
+
+    here, asked = {}, []
+
+    def answer(request, timeout):
+        sql = urllib.parse.parse_qs(request.data.decode())["QUERY"][0]
+        asked.append(sql)
+        lo, hi = (int(x) for x in (re.search(r"_id BETWEEN (\d+) AND (\d+)", sql) or [0, 0, 0]).groups()) if "_id BETWEEN" in sql else (0, 0)
+        ids = [n for n in range(1, 61) if lo <= n <= hi]
+        names = re.search(r"SELECT (?:DISTINCT )?(.*?) FROM", sql)[1].split(", ")
+        if "source_id BETWEEN" in sql:
+            n = (lo - 40_000_000_000_000) // 10_000_000
+            who = [star(0, ra + 0.05 * k, dec + 0.15) for k in range(45)] + [star(0, closed["ra"], closed["dec"])]
+            rows = [measure(n, w, 9.4 if n in (30, 31) else 11.9, cat_natmag=9.4 if n in (30, 31) else 11.9, source_id=lo) for w in who]
+        elif "source_calib" in sql:
+            places = [(float(a), float(b)) for a, b in re.findall(r"RADIANS\((-?[\d.]+)\), RADIANS\((-?[\d.]+)\)\)", sql)]
+            mine = [s for s in here["stars"] if any(abs(s["ra"] - a) < 1e-4 and abs(s["dec"] - b) < 1e-4 for a, b in places)]
+            assert len(mine) == len(places)
+            rows = [measure(n, s, 9.4 if n in (30, 31) and s["id"] in here["flashes"] else 11.9 + n % 3 / 10) for s in mine for n in range(1, 61) if s["id"] != "3" or n < 9]
+        elif "healpix" in sql:
+            rows = [{"plate_id": n, "healpix1024": h} for h in re.findall(r"\d{5,}", sql.split(" IN ")[1]) for n in range(1, 61)]
+        elif ".plate " in sql:
+            rows = [{"plate_id": n, "numexp": 1, "prism": "", "grating": "", "observatory": "O", "telescope": n % 2, "site_longitude": 11} for n in ids]
+        elif ".exposure " in sql:
+            rows = [{"plate_id": n, "jd_mid": 2430000.2 + 10 * n, "year_mid": 1941 + n / 36} for n in ids]
+        else:
+            rows = [{"process_id": n, "plate_id": n, "color_term": 1.9, "faint_limit": 15, "num_sources": 500} for n in ids]
+        return io.BytesIO(votable("\n".join([",".join(names)] + [",".join(str(r[n]) for n in names) for r in rows])).encode())
+
+    monkeypatch.setattr(applause, "PAUSE", 0)
+    monkeypatch.setattr(applause, "REST", 0)
+    monkeypatch.setattr(applause.OPENER, "open", answer)
+    monkeypatch.setattr(proofs, "LISTS", lists)
+    return save, asked, closed
+
+
+def test_the_key_runs_to_the_end_and_again_from_the_folder(sky, tmp_path):
+    save, asked, closed = sky
+    save("key", {str(k) for k in range(12)} - {"3"})
+    said = proofs.proof(tmp_path / "out", KEY, "key")
+    assert said.startswith("key, cut 0: PASSED: 11 of 30 known stars came back") and "31 stars asked" in said  # one of them has too few plates
+    body, before = (tmp_path / "out" / "key-0.csv").read_bytes(), len(asked)
+    assert proofs.proof(tmp_path / "out", None, "key").split("questions")[0][:-2] in said.replace(f" {before} questions", " 0 questions") and len(asked) == before and (tmp_path / "out" / "key-0.csv").read_bytes() == body
+    assert sum("SELECT source_id" in q for q in asked) == 22 and not any("natmag" in q and "pos <@" in q and f"{closed['ra']:.6f}" in q for q in asked)
+    kept = "".join(f.read_text("utf8") for f in (tmp_path / "out").glob("field-*.json"))
+    assert str(closed["dec"]) not in kept and str(closed["dec"] + 0.15) in kept and KEY not in kept  # the star of the 477 in the field was thrown away
+    with pytest.raises(applause.Stop, match="not in the folder"):
+        proofs.proof(tmp_path / "other", None, "key")
+
+
+def test_the_false_alarm_stops_when_the_rule_says(sky, tmp_path, monkeypatch):
+    save, asked, _ = sky
+    monkeypatch.setattr(proofs, "ENOUGH", ((15, 0), (25, 1)))
+    save("ordinary", set())
+    assert "PASSED: 0 false leads in 15 ordinary" in proofs.proof(tmp_path / "a", KEY, "ordinary")
+    save("ordinary", {"5"})
+    assert "PASSED: 1 false leads in 25 ordinary" in proofs.proof(tmp_path / "b", KEY, "ordinary")
+    with pytest.raises(applause.Stop, match="only after the one before"):
+        proofs.proof(tmp_path / "b", KEY, "ordinary", 2)
+    save("ordinary", {"5", "7"})
+    assert "FAILED: 2 false leads in 7 ordinary" in proofs.proof(tmp_path / "c", KEY, "ordinary")
+    assert "PASSED: 0 false leads in 15 ordinary" in proofs.proof(tmp_path / "c", KEY, "ordinary", 1)  # tighter, and on stars that nobody saw
+    assert next(csv.DictReader((tmp_path / "c" / "ordinary-1.csv").open()))["id"] == "8"
+    save("ordinary", {"5"}, 20)
+    assert "not enough stars in the list: 1 false leads in 19" in proofs.proof(tmp_path / "d", KEY, "ordinary")
+
+
+def test_a_run_that_stops_goes_on_and_a_heavy_field_is_given_up_once(sky, tmp_path, monkeypatch):
+    save, asked, _ = sky
+    save("key", {"0", "1"})
+    good, heavy = applause.OPENER.open, []
+
+    def slow(request, timeout):
+        sql = urllib.parse.parse_qs(request.data.decode())["QUERY"][0]
+        if "source_id BETWEEN 40000300000000" in sql:
+            heavy.append(1)
+            raise urllib.error.HTTPError(request.full_url, 504, "x", {}, io.BytesIO(b""))
+        if len(asked) == 40:
+            asked.append("")
+            raise urllib.error.HTTPError(request.full_url, 400, "x", {}, io.BytesIO(b"remaining connection slots are reserved"))
+        return good(request, timeout)
+
+    monkeypatch.setattr(applause.OPENER, "open", slow)
+    with pytest.raises(applause.Stop, match="no free connection"):
+        proofs.proof(tmp_path / "out", KEY, "key")
+    assert (tmp_path / "out" / "key-0-part.csv").exists() and heavy
+    many = len(heavy)
+    assert "FAILED: 0 of 30" in proofs.proof(tmp_path / "out", KEY, "key") and len(heavy) == many  # plate 30 cannot be opened, so one plate is left
+    assert not (tmp_path / "out" / "key-0-part.csv").exists() and "FAILED" in proofs.proof(tmp_path / "out", None, "key")
+
+
+def test_a_list_with_one_of_the_477_is_refused_before_any_question(sky, tmp_path):
+    save, asked, closed = sky
+    save("key", set())
+    with (proofs.LISTS / "key.csv").open("a", encoding="utf8") as f:
+        f.write(f"77,X,{closed['ra'] + 0.001},{closed['dec']},0,0,11,10\n")
+    with pytest.raises(applause.Stop, match="one of the 477"):
+        proofs.proof(tmp_path / "out", KEY, "key")
+    assert not asked
+
+
+def test_the_draw_takes_ordinary_stars_that_are_alone():
+    t = [{"id": "1", "ra": 50.0, "dec": 20.0, "bp": 11.0, "rp": 10.0}, {"id": "2", "ra": 90.0, "dec": 20.0, "bp": 11.0, "rp": 10.0}]
+    s = lambda n, dec, bp=11.2, rp=10.2, ra=50.0: {"id": str(n), "ra": ra, "dec": dec, "pmra": 0.0, "pmdec": 0.0, "g": 11.0, "bp": bp, "rp": rp}
+    near = {"1": [s(10, 20.1), s(11, 20.2), s(12, 20.21, 13.5, 12.0), s(13, 20.3), s(14, 20.31, 15, 14), s(15, 20.35, 14, 13), s(16, 20.49), s(17, 20.001), s(18, 20.4, None)], "2": [s(20, 20.1, ra=90.0)]}
+    got = applause_lists.draw(t, near, random.Random(1))
+    assert {r["id"] for r in got} == {"10", "13", "20"} or {r["id"] for r in got} == {"10", "11", "13", "20"}
+    red = {"id": "0", "ra": 50.0, "dec": 20.0, "g": 10.0, "bp": 15.0, "rp": 10.0}
+    assert applause_lists.alone(red, [red, s(1, 20.01, 12.5, 11.0)], 10.0) and not applause_lists.alone(red, [red, s(1, 20.01, 11.5, 10.0)], 10.0)  # 2 fainter than the maximum, in BP
+    assert len({r["near"] for r in got[:2]}) == 2 and got == applause_lists.draw(t, near, random.Random(1))  # one of each first, and always the same
+
+
+@pytest.mark.parametrize("which, least", [("ordinary", 1400), ("key", 100)])
+def test_the_lists_that_were_saved_before_any_curve(which, least):
+    stars, _ = proofs.chosen(which)  # it also refuses the 477
+    assert len(stars) >= least and len({s["id"] for s in stars}) == len(stars) and all(s["bp"] and s["rp"] for s in stars)
+    if which == "key":
+        assert [s["name"] for s in stars] == sorted(s["name"] for s in stars) and all(float(s["min"]) - float(s["max"]) >= 3 and float(s["max"]) <= 13 and s["vsx"] >= "2026-10-18" for s in stars)

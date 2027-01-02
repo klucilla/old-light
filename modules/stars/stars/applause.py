@@ -2,8 +2,11 @@
 
     python -X utf8 -m stars.applause account --out <folder> --stars 1    # only on GitHub: one star first, to see how heavy it is
     python -X utf8 -m stars.applause account --out <folder>              # then the short account, before the rule is closed
+    python -X utf8 -m stars.applause key --out <folder>                  # the two proofs, in stars/applause_search.py: the answer key
+    python -X utf8 -m stars.applause ordinary --out <folder>             # and the false alarm
+    python -X utf8 -m stars.applause key --out <folder> --stored         # the same again, from the answers in the folder. It asks for nothing and needs no key
 
-The account counts plates. It asks for no brightness of any star. One question at a time, small ones. What already came stays in the folder,
+The account counts plates. It asks for no brightness of any star. The proofs ask for it, but never for one of the 477. One question at a time, small ones. What already came stays in the folder,
 so a second run with the same folder goes on from there. On GitHub that only holds if the workflow brings the folder back.
 """
 import argparse
@@ -26,7 +29,8 @@ from . import daily
 
 SITE = "https://www.plate-archive.org/tap/sync"
 STARS = Path(__file__).resolve().parents[1] / "hunts" / "2026-12-500-stars" / "table.csv"
-SIDE, NEAR, WIDE = 1024, 3.0, 10.0  # the pixels of the sky that APPLAUSE uses, and arcseconds from the star
+LISTS = Path(__file__).resolve().parents[1] / "hunts" / "2026-12-applause"
+SIDE, NEAR, WIDE, OURS = 1024, 3.0, 10.0, 20.0  # the pixels of the sky that APPLAUSE uses, and arcseconds: on the star, around it, and too near one of the 477
 BATCH, PLATES, PAUSE, WAIT, REST = 2, 300, 3.0, 180, 60.0  # the service stops a question after about 10 seconds, and ten stars together take that long
 LONGEST = 100 * 60  # seconds for one run
 
@@ -82,6 +86,8 @@ def ask(sql: str, key: str) -> list[dict]:
         said = e.read(20000)
         if b"statement timeout" in said:
             raise Slow("the question was too slow for the service, twice. What came is kept") from None
+        if e.code == 504:  # the door of the service got tired of waiting for the database
+            raise Slow("the service did not answer in time, twice. What came is kept") from None
         raise Stop("the database has no free connection" if b"connection slots" in said else f"APPLAUSE refused the question, HTTP {e.code}") from None
     except (OSError, ValueError):
         raise Stop("APPLAUSE did not answer") from None
@@ -113,7 +119,49 @@ def table(text: str, first: str) -> list[dict]:
 
 def places(stars: list[dict]) -> str:
     """In the words of the service itself, whose search around a place uses the index of `pos`. Any other way would read four billion lines."""
-    return " OR ".join(f"pos <@ scircle(spoint(RADIANS({s['ra']:.6f}), RADIANS({s['dec']:.6f})), RADIANS({WIDE / 3600:.6f}))" for s in stars)
+    return " OR ".join(f"pos <@ scircle(spoint(RADIANS({s['ra']:.6f}), RADIANS({s['dec']:.6f})), RADIANS({s.get('reach', WIDE) / 3600:.6f}))" for s in stars)
+
+
+class Desk:
+    """One question at a time, and every answer is kept in a folder, so nothing is asked twice."""
+
+    def __init__(self, out: Path, key: str | None):
+        out.mkdir(parents=True, exist_ok=True)
+        self.out, self.key, self.end, self.slow, self.asked = out, key, time.monotonic() + LONGEST, 0.0, 0
+
+    def kept(self, name: str, sql: str, clean=lambda rows: rows) -> list[dict]:
+        """`clean` takes away, before anything is saved, the lines that nobody may see yet."""
+        file = self.out / f"{name}.json"
+        if not file.exists():
+            if self.key is None:
+                raise Stop(f"the answer {name} is not in the folder")
+            if time.monotonic() > self.end:
+                raise Stop("no time left: run it again and it goes on")
+            start = time.monotonic()
+            self.asked += 1
+            file.write_text(json.dumps(clean(ask(sql, self.key))), encoding="utf8")
+            self.slow = max(self.slow, time.monotonic() - start - PAUSE)
+        return json.loads(file.read_text(encoding="utf8"))
+
+    def few(self, name: str, k: int, part, sql, clean=lambda rows: rows, least: int = 0) -> list[dict]:
+        """A question about some stars, or about a range of numbers. When it is too slow: a rest, once more, and then each half by itself.
+        The second time is often quick, because the service has the pages in its memory. What was cut, or given up below `least`, is written down, so the next run does the same."""
+        whole = f"{name}-{k:03d}-{len(part)}"
+        cut, slow = self.out / f"{whole}.cut", self.out / f"{whole}.slow"
+        if slow.exists():
+            raise Slow("this question was given up")
+        for last in (False, True) if not cut.exists() else ():
+            try:
+                return self.kept(whole, sql(part), clean)
+            except Slow:
+                if last and len(part) <= max(least, 1):
+                    if least:
+                        slow.touch()
+                    raise
+                time.sleep(REST)
+        cut.touch()
+        half = len(part) // 2
+        return self.few(name, k, part[:half], sql, clean, least) + self.few(name, k + half, part[half:], sql, clean, least)
 
 
 def listed() -> list[dict]:
@@ -122,32 +170,14 @@ def listed() -> list[dict]:
         return [{"id": r["gaia_dr4"], "ra": float(r["ra"]), "dec": float(r["dec"])} for r in csv.DictReader(f) if r["searched"] == "1"]
 
 
+def ours(s: dict, targets: list[dict], reach: float = OURS) -> bool:
+    """Is it one of the 477? Their curves stay closed until the two proofs pass."""
+    return any(abs(s["dec"] - t["dec"]) * 3600 < reach and daily.apart(s["ra"], s["dec"], t["ra"], t["dec"]) < reach for t in targets)
+
+
 def account(out: Path, key: str, stars: list[dict] | None = None) -> str:
-    stars, end, slow = stars or listed(), time.monotonic() + LONGEST, [0.0]
-    out.mkdir(parents=True, exist_ok=True)
-
-    def kept(name: str, sql: str) -> list[dict]:
-        file = out / f"{name}.json"
-        if not file.exists():
-            if time.monotonic() > end:
-                raise Stop("no time left: run it again and it goes on")
-            start = time.monotonic()
-            file.write_text(json.dumps(ask(sql, key)), encoding="utf8")
-            slow[0] = max(slow[0], time.monotonic() - start - PAUSE)
-        return json.loads(file.read_text(encoding="utf8"))
-
-    def few(name: str, k: int, part: list[dict], sql) -> list[dict]:
-        """A question about some stars. When it is too slow: a rest, once more, and then each half by itself. The second time is often quick, because the service has the pages in its memory."""
-        for last in (False, True):
-            try:
-                return kept(f"{name}-{k:03d}-{len(part)}", sql(part))
-            except Slow:
-                if last and len(part) == 1:
-                    raise
-                time.sleep(REST)
-        half = len(part) // 2
-        return few(name, k, part[:half], sql) + few(name, k + half, part[half:], sql)
-
+    stars, desk = stars or listed(), Desk(out, key)
+    kept, few = desk.kept, desk.few
     seen, wide, over = ({s["id"]: set() for s in stars} for _ in range(3))
     for k in range(0, len(stars), BATCH):
         part = stars[k:k + BATCH]
@@ -194,7 +224,7 @@ def account(out: Path, key: str, stars: list[dict] | None = None) -> str:
     said = [f"{sum(r['seen'] > 0 for r in lines)} of {len(lines)} stars were measured at least once, {len(enough)} have 20 usable plates or more",
             f"{len(plates)} plates cover them, {len(good)} are usable", "observatories: " + ", ".join(f"{k or 'no name'} {n}" for k, n in used.most_common()),
             "years: " + ", ".join(f"{k}s {n}" for k, n in sorted(Counter(int(float(plates[p]["year"])) // 10 * 10 for p in good).items())),
-            "colour terms: " + ", ".join(f"{k:.2f} {n}" for k, n in sorted(terms.items())), f"range by the rule: {span(terms)}", f"slowest question now: {slow[0]:.0f} s"]
+            "colour terms: " + ", ".join(f"{k:.2f} {n}" for k, n in sorted(terms.items())), f"range by the rule: {span(terms)}", f"slowest question now: {desk.slow:.0f} s"]
     return "\n".join(said)
 
 
@@ -214,16 +244,24 @@ def span(terms: Counter) -> tuple[float, float] | None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("does", choices=["account"])
+    parser.add_argument("does", choices=["account", "key", "ordinary"])
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--stars", type=int, default=0, help="only the first ones")
+    parser.add_argument("--cut", type=int, default=0, choices=[0, 1, 2, 3], help="how many times the cut was made tighter")
+    parser.add_argument("--stored", action="store_true", help="only the answers that are already in the folder")
     a = parser.parse_args()
     key = os.environ.get("APPLAUSE", "")
-    if not re.fullmatch(r"[0-9A-Za-z]{20,80}", key):
+    if a.stored and a.does != "account":
+        key = None
+    elif not re.fullmatch(r"[0-9A-Za-z]{20,80}", key):
         print("APPLAUSE: the key is not here, or it does not look like one")
         return 1
     try:
-        print(account(a.out, key, listed()[:a.stars] if a.stars else None))
+        if a.does == "account":
+            print(account(a.out, key, listed()[:a.stars] if a.stars else None))
+        else:
+            from . import applause_search  # numpy comes with it
+            print(applause_search.proof(a.out, key, a.does, a.cut, a.stars))
     except Stop as e:
         print(f"APPLAUSE stopped: {e}")
         return 1

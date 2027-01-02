@@ -109,19 +109,40 @@ It has to be on plates of APPLAUSE, and not of Harvard. Stars of VSX of the kind
 
 The same cuts are also tested with events planted in the ordinary stars, to say how much the search misses. That number is reported and decides nothing.
 
+## What the trial showed, and what changed after it
+
+Written on 2 January 2027, after a trial with one star and before any result of the two proofs. [The trial](https://github.com/klucilla/old-light/actions/runs/53255924155) did not end in 100 minutes.
+
+- **The archive came whole:** 94,090 plates and 139,539 exposures, the same numbers that [APPLAUSE gives](https://www.plate-archive.org/cms/documentation/dr4/). 69,670 plates have a solved brightness in our answers, and the page says 66,328. We do not know why ours are more. With the cuts of this rule, 52,368 plates count
+- **The curve makes sense.** The star is AN Lyrae, a Mira that VSX puts between 9.3 and 15.8, with a period of 223.8 days. It has 91 good points, measured from 10.9 to 14.3. The two best periods are 112.5 days, which is half, and 225.1. They explain 40 and 32 in 100 of the changes. Shuffled 200 times, the same curve never gave more than 23
+- **The field works.** On five plates of 1952 and 1953 the star is missing, at least 3.4 magnitudes down, and 60 to 72 stars like it on the same plate are normal: the one farthest from its usual is away by 0.75
+- **Only 1 of the first 20 stars of the key has 20 good points.** Most measurements of the others are below the limit of the plate, blended, or have no brightness. At that pace 200 names give about 10, and the key needs 15 to say anything. One star is too few to know the pace. **No list and no number was changed for this**
+
+Where the 100 minutes went: about 68 were rests of 60 seconds after a question that was too slow. 34 questions about fields failed twice, because each one began with the whole plate.
+
+**How a field is asked now.** A plate is numbered in strips, from one side to the other. In the five plates that were read whole the field is one piece, from 9 to 11 in 100 of the numbers, and no star is outside it. So the first question is for 240 single measurements spread over the plate, which tell where the piece is. Then only the piece is read, with 6 arcminutes to spare on each side, at most 15,000 numbers at a time. Pieces of up to 15,000 passed 10 times in 10 on the plates with more than 180,000 numbers. On the smallest plate, with 58,337, they passed 9 times and failed 5. The service had just tried larger pieces of the same plates, which may have helped. If a star is close to the end of what was read, it reads further. A plate with no such order is read whole. This changes the questions and not the stars: tried on those five plates, with the marks outside the field invented, none is lost. **The five are of one telescope, and the question for single measurements was not tried on the service yet.**
+
+**Which plates are opened now.** No limit got looser.
+
+- A plate is opened only if its field can still change the answer. One where the brightness as it was measured did not change cannot pass, so its field is not asked
+- An event that would not pass even if every plate left to open passed is not opened at all. A disappearance needs four nights and two telescopes **among the six plates that are opened**, the deepest of different nights. The program already asked for the two telescopes, and this text did not say it. For AN Lyrae, the six deepest plates of the longest fade are all of one telescope: it could never pass, and its fields took most of the trial. This can only take leads away, never add one. It also means that the search misses long fades that one deep telescope followed, and we leave it so, because we saw it on a star of the key
+- The key asks for all its curves first. If fewer than 15 stars have 20 good points, it ends there, and no field is opened
+
 ## What the two proofs cost
 
-Estimated on 2 January 2027, before the first question. The pace is measured: 10 to 14 seconds for each question, with the pause, in the two runs of the count. The number of fields is a guess, because it depends on how many stars have something odd on the curve. Hunt 1 had 7 in 100.
+Estimated again on 2 January 2027, after the trial. A question takes about 11 seconds with the pause, and a slow one costs a rest of 60 seconds more. A field is now 2 to 4 questions, about 1 minute. **The number of fields is still a guess:** in hunt 1, 7 in 100 ordinary stars had an event on the curve, and here one telescope is enough for an explosion, so we took 5 to 15 in 100, with 4 fields each. For the key we took 15 to 30 stars with 4 to 8 fields each.
 
-| Part | Questions |
-| --- | --- |
-| The three small tables of the archive, once | about 60 |
-| The answer key: up to 200 curves, two in each question, the plates that cover them, and the fields | 120 to 300 |
-| The false alarm: about 850 curves to have 600 stars with 20 good points, the plates that cover them, and the fields | 600 to 800 |
-| **Together** | **800 to 1,150, or 2 and a half to 4 and a half hours: 2 or 3 runs of 100 minutes** |
-| If one false lead shows up, up to 950 stars | about 300 more, one run |
+| Part | Questions | Time |
+| --- | --- | --- |
+| The three small tables of the archive | 0, they came with the trial | |
+| The curves of the key. They say if the key can speak | 90 | 20 minutes |
+| The fields of the key, if it can | 120 to 960 | 1 to 4 hours |
+| The false alarm: about 860 curves and the plates that cover them | 520 | 1 and a half hours |
+| Its fields | 240 to 1,440 | 2 to 6 hours |
+| **Together** | **about 1,000 to 3,000** | **5 to 12 hours: 3 to 7 runs of 100 minutes** |
+| If one false lead shows up, up to 950 stars | 450 to 1,150 more | 1 to 3 runs more |
 
-Before them goes a trial, which stops at the first star with 20 good points. It opens one field too, because that question was never asked and nobody knows if the service takes it in 10 seconds. A field that is too heavy is asked in pieces, and one that does not come at all counts as a plate that does not pass.
+The first run is the key. When a run stops for lack of time, it says how many stars and fields are ready, so the guess above can be made again with real numbers. A field that does not come at all counts as a plate that does not pass.
 
 ## What turns it on
 

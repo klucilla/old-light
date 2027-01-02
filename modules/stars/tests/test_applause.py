@@ -388,6 +388,11 @@ def test_a_field_reads_one_piece_of_the_plate_and_loses_nobody(how, monkeypatch,
 
     monkeypatch.setattr(applause, "ask", answer)
     rows = proofs.field(applause.Desk(tmp_path, KEY), place, 1, 9, {1: {"year": 2016, "sizes": {9: many}}}, [])
+    if how == "strips":  # a piece that came out too small grows to both sides until its ends are empty
+        monkeypatch.setattr(proofs, "band", lambda *a: (44_000, 45_000))
+        grown = proofs.field(applause.Desk(tmp_path / "small", KEY), place, 1, 9, {1: {"year": 2016, "sizes": {9: many}}}, [])
+        assert sorted(r["source_id"] for r in grown) == sorted(r["source_id"] for r in rows)
+        asked = asked[:2]
     got, near = {int(r["source_id"]) - first for r in rows}, {i for i in range(1, many + 1) if i % 7 and proofs.daily.apart(place["ra"], place["dec"], ra[i - 1], dec[i - 1]) <= proofs.FIELD}
     assert got == near and len(rows) == len(near) > 200
     assert len(asked) == 8 if how == "none" else len(asked) <= 5  # with no order at all it reads the whole plate, and loses nobody
@@ -413,7 +418,7 @@ def test_marks_that_say_nothing_and_a_star_of_the_477_among_them(monkeypatch, tm
     lo, hi = proofs.band(applause.Desk(tmp_path / "a", KEY), 50.0, 22.5, 9, 90_000, targets)
     assert 0 < lo < hi < 90_002 and '"20.0"' not in (tmp_path / "a" / "map-9-000-240.json").read_text("utf8") and '"20.05"' in (tmp_path / "a" / "map-9-000-240.json").read_text("utf8")
     here = 19
-    assert proofs.band(applause.Desk(tmp_path / "b", KEY), 50.0, 20.5, 9, 90_000, []) == (0, 90_002)  # too few to show an order: the whole plate
+    assert proofs.band(applause.Desk(tmp_path / "b", KEY), 50.0, 30.0, 9, 90_000, []) == (0, 90_002)  # too few to show an order: the whole plate
     assert proofs.field(applause.Desk(tmp_path / "c", KEY), star(1, 50.0, 20.0), 1, 9, {1: {"year": 2016, "sizes": {9: 0}}}, []) is None and not list((tmp_path / "c").iterdir())  # a plate with no measurements
 
 

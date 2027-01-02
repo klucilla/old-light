@@ -144,7 +144,7 @@ class Desk:
         return json.loads(file.read_text(encoding="utf8"))
 
     def few(self, name: str, k: int, part, sql, clean=lambda rows: rows, least: int = 0) -> list[dict]:
-        """A question about some stars, or about a range of numbers. When it is too slow: a rest, once more, and then each half by itself.
+        """A question about some stars, or about a range of numbers. When it is too slow: a rest, once more, and then each half by itself, with no other rest.
         The second time is often quick, because the service has the pages in its memory. What was cut, or given up below `least`, is written down, so the next run does the same."""
         whole = f"{name}-{k:03d}-{len(part)}"
         cut, slow = self.out / f"{whole}.cut", self.out / f"{whole}.slow"
@@ -158,7 +158,8 @@ class Desk:
                     if least:
                         slow.touch()
                     raise
-                time.sleep(REST)
+                if not last:
+                    time.sleep(REST)
         cut.touch()
         half = len(part) // 2
         return self.few(name, k, part[:half], sql, clean, least) + self.few(name, k + half, part[half:], sql, clean, least)
